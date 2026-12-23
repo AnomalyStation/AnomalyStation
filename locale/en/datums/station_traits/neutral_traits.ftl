@@ -1,0 +1,15 @@
+advisory-level-clown-planet = Advisory Level: <b>Clown Planet</b></center><BR>
+your-sectors-advisory-level-is-clown-pla = Your sector's advisory level is Clown Planet! Our bike horns have picked up on a large bananium stash. Clowns show a large influx of clowns on your station. We highly advise you to slip any threats to keep Honkotrasen assets within the Banana Sector. The Department of Intelligence advises defending chemistry from any clowns that are trying to make baldium or space lube.
+advisory-level-title-here = Advisory Level: <b>(TITLE HERE)</b></center><BR>
+copy-paste-the-summary-provided-by-the = (Copy/Paste the summary provided by the Threat Intelligence Office in this field. You shouldn't have any trouble with this just make sure to replace this message before hitting the send button. Also, make sure there's coffee ready for the meeting at 06:00 when you're done.)
+we-here-at-nanotrasen-would-all-like = We here at Nanotrasen would all like to wish { $a1 } a very happy birthday.
+employee-name = Employee Name
+happy-birthday-to-nanotrasen-wishes-you = Happy birthday to { $a1 }! Nanotrasen wishes you a very happy { $a2 } birthday.
+n255th = 255th
+a-card-stating-that-its-s-birthday = A card stating that its { $a1 }'s birthday today.
+are-you-pro-skub-or-anti-skub = Are you pro-skub or anti-skub? Click to cycle through pro-skub, anti-skub, random and neutral.
+anti-skub = anti-skub
+dont-care = don't care
+on-the-best-side = on the best side
+pro-skub = pro-skub
+want-to-bring-your-innocent-pet-to = Want to bring your innocent pet to a giant metal deathtrap? Click here to customize it!

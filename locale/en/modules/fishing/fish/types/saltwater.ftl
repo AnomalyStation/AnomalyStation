@@ -1,0 +1,12 @@
+covers-themselves-in-s-residue-then-swal = { $a1 } covers themselves in { $a2 }'s residue, then swallows it whole! It looks like { $a3 } trying to commit lubide!
+bites-into-and-starts-sucking-on-it = { $a1 } bites into { $a2 } and starts sucking on it! It looks like { $a3 } trying to commit suicide!
+points-s-ink-glands-at-their-face = { $a1 } points { $a2 }'s ink glands at their face and presses INCREDIBLY hard! It looks like { $a3 } trying to commit squidcide!
+has-no-head-the-ink-goes-flying = { $a1 } has no head! The ink goes flying by!
+is-inked-by = { $a1 } is inked by { $a2 }!
+youve-been-inked-by = You've been inked by { $a1 }!
+s-head-goes-flying-off-from-the = { $a1 }'s head goes FLYING OFF from the overpressurized ink jet!
+monkfish = monkfish
+fishing-frog = fishing-frog
+frog-fish = frog-fish
+sea-devil = sea-devil
+goosefish = goosefish

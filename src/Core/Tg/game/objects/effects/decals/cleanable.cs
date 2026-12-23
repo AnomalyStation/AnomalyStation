@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_decals_cleanable;
 
 namespace Anomaly.Core.Tg;
 
@@ -149,17 +150,17 @@ public partial class obj_effect_decal_cleanable : obj_effect_decal
 
         if (!Dm.truthy((await lazy_init_reagents() as datum_reagents)?.total_volume))
         {
-            to_chat(user, span_notice(I18n.T("[] isn't thick enough to scoop up!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.isnt_thick_enough_to_scoop_up, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await ((datum_reagents)reagents).trans_to(tool, ((datum_reagents)reagents).total_volume, transferred_by: user)))
         {
-            to_chat(user, span_warning(I18n.T("[] is full!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_full, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You scoop up []\\the [] into \\the []!", ((datum_reagents)reagents).total_volume > 0 ? I18n.T("some of ") : "", this, tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_scoop_up_into, ((datum_reagents)reagents).total_volume > 0 ? I18n.T(Tx.some_of) : "", this, tool)));
         if (!Dm.truthy(((datum_reagents)reagents).total_volume)) //scooped up all of it
             qdel(this);
         return ITEM_INTERACT_SUCCESS;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_sources__fish_source;
 
 namespace Anomaly.Core.Tg;
 
@@ -370,10 +371,10 @@ public partial class datum_fish_source : datum
             Waiting.Detach(fisherman.put_in_hands((obj_item)reward)); // INVOKE_ASYNC(fisherman, TYPE_PROC_REF(/mob, put_in_hands), reward)
         else if (istype(reward, typeof(obj_effect_spawner))) // Do not attempt to forceMove() a spawner. It will break things, and the spawned item should already be at the mob's turf by now.
         {
-            fisherman.balloon_alert(fisherman, I18n.T("caught something!"));
+            fisherman.balloon_alert(fisherman, I18n.T(Tx.caught_something));
             return null;
         }
-        fisherman.balloon_alert(fisherman, I18n.T("caught []!", reward));
+        fisherman.balloon_alert(fisherman, I18n.T(Tx.caught, reward));
 
         DmList fishing_data = null;
         if (isfish(reward))
@@ -673,11 +674,11 @@ public partial class datum_fish_source : datum
         if (!Dm.truthy(length(known_fishes)))
             return;
 
-        string info = I18n.T("You can catch the following fish here");
+        string info = I18n.T(Tx.you_can_catch_the_following_fish_here);
 
         if (rod != null)
-            info = span_tooltip(I18n.T("In bold are fish you're more likely to catch with the current setup. The opposite is true for the smaller font"), info);
-        Dm.append(examine_text, span_info(I18n.T("[]: [].", info, english_list(known_fishes))));
+            info = span_tooltip(I18n.T(Tx.in_bold_are_fish_youre_more_likely), info);
+        Dm.append(examine_text, span_info(I18n.T(Tx.text, info, english_list(known_fishes))));
     }
 
     ///How much the explosive_fishing_score impacts explosive fishing. The higher the value, the stronger the malus for repeated calls

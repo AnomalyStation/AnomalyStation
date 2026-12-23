@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_pandemic;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,8 +30,8 @@ public partial class obj_machinery_computer_pandemic : obj_machinery_computer
 
         Waiting.NoSleep(AddElement(
             typeof(datum_element_contextual_screentip_bare_hands),
-            Dm.named("lmb_text", I18n.T("Open interface")),
-            Dm.named("rmb_text", I18n.T("Remove beaker"))
+            Dm.named("lmb_text", I18n.T(Tx.open_interface)),
+            Dm.named("rmb_text", I18n.T(Tx.remove_beaker))
         ));
         return dot;
     }
@@ -52,12 +53,12 @@ public partial class obj_machinery_computer_pandemic : obj_machinery_computer
             bool is_close = false;
             if (Dm.truthy(await Adjacent(user))) //don't reveal exactly what's inside unless they're close enough to see the UI anyway.
             {
-                Dm.append(dot, I18n.T("It contains \\a [].", beaker));
+                Dm.append(dot, I18n.T(Tx.it_contains, beaker));
                 is_close = true;
             }
             else
-                Dm.append(dot, I18n.T("It has a beaker inside it."));
-            Dm.append(dot, span_info(I18n.T("Alt-click to eject [].", is_close ? (object)beaker : I18n.T("the beaker"))));
+                Dm.append(dot, I18n.T(Tx.it_has_a_beaker_inside_it));
+            Dm.append(dot, span_info(I18n.T(Tx.alt_click_to_eject, is_close ? (object)beaker : I18n.T(Tx.the_beaker))));
         }
         return dot;
     }
@@ -263,7 +264,7 @@ public partial class obj_machinery_computer_pandemic : obj_machinery_computer
 
         if (!(adv_disease is datum_disease_advance) || !Dm.truthy(adv_disease.mutable))
         {
-            to_chat(usr, span_warning(I18n.T("ERROR: Cannot replicate virus strain.")));
+            to_chat(usr, span_warning(I18n.T(Tx.error_cannot_replicate_virus_strain)));
             return FALSE;
         }
         await use_energy(active_power_usage);
@@ -271,8 +272,8 @@ public partial class obj_machinery_computer_pandemic : obj_machinery_computer
         DmList data = Dm.list(Dm.kv("viruses", Dm.list(adv_disease)));
 
         obj_item_reagent_containers_cup_tube bottle = Dm.@new<obj_item_reagent_containers_cup_tube>(drop_location());
-        bottle.name = I18n.T("[] culture tube", adv_disease.name);
-        bottle.desc = I18n.T("A small test tube containing [] culture in synthblood medium.", adv_disease.agent);
+        bottle.name = I18n.T(Tx.culture_tube, adv_disease.name);
+        bottle.desc = I18n.T(Tx.a_small_test_tube_containing_culture_in, adv_disease.agent);
         await ((datum_reagents)bottle.reagents).add_reagent(typeof(datum_reagent_blood), 20, data);
         wait = TRUE;
         update_appearance();
@@ -308,7 +309,7 @@ public partial class obj_machinery_computer_pandemic : obj_machinery_computer
         object id = index;
         datum_disease disease = SSdisease.archive_diseases[id] as datum_disease;
         obj_item_reagent_containers_cup_tube bottle = Dm.@new<obj_item_reagent_containers_cup_tube>(drop_location());
-        bottle.name = I18n.T("[] vaccine tube", disease.name);
+        bottle.name = I18n.T(Tx.vaccine_tube, disease.name);
         await ((datum_reagents)bottle.reagents).add_reagent(typeof(datum_reagent_vaccine), 15, Dm.list(id));
         wait = TRUE;
         update_appearance();

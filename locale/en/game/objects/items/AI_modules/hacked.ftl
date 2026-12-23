@@ -1,0 +1,11 @@
+error-law-contains-invalid-text = Error: Law contains invalid text.
+you-can-use-this-on-an-ai = You can use this on an AI core to infect it with a virus, causing it to malfunction.
+it-can-alternatively-be-used-on-a = It can alternatively be used on a core module rack to infect the first AI linked to it, if any.
+you-have-no-clue-how-to-use = You have no clue how to use this thing.
+its-broken-and-non-functional-what-do = It's broken and non-functional, what do you want from it?
+you-can-only-use-this-on-an = You can only use this on an AI or a core module rack connected to an AI.
+an-unknown-error-has-occured-upload-canc = An unknown error has occured. Upload cancelled.
+the-virus-has-enhanced-your-system-overc = The virus has enhanced your system, overclocking your CPU 50-fold.
+you-upload-the-virus-to-successfully = You upload the virus to { $a1 } successfully.
+broken-ai-module = Broken AI Module
+a-law-upload-module-it-is-broken = A law upload module, it is broken and non-functional.

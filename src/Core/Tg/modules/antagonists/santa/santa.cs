@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_santa_santa;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class datum_antagonist_santa : datum_antagonist
 
         owner.add_traits(Dm.list(TRAIT_CANNOT_OPEN_PRESENTS, TRAIT_PRESENT_VISION), TRAIT_SANTA);
 
-        santa_prayers = await owner.AddComponent(typeof(datum_component_listen_prayers), Dm.@new<datum_callback>(this, nameof(check_if_santa_prayer)), "Santa Claus", I18n.T("Allows you to listen for prayers that mention you or Christmas.")) as datum_component_listen_prayers;
+        santa_prayers = await owner.AddComponent(typeof(datum_component_listen_prayers), Dm.@new<datum_callback>(this, nameof(check_if_santa_prayer)), "Santa Claus", I18n.T(Tx.allows_you_to_listen_for_prayers_that)) as datum_component_listen_prayers;
     }
 
     // tg: code/modules/antagonists/santa/santa.dm:18
@@ -63,7 +64,7 @@ public partial class datum_antagonist_santa : datum_antagonist
     public override async DmTask greet()
     {
         await base.greet();
-        to_chat(owner, span_bolddanger(I18n.T("Your objective is to bring joy to the people on this station. You have a magical bag, which generates presents as long as you have it! You can examine the presents to take a peek inside, to make sure that you give the right gift to the right person.")));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.your_objective_is_to_bring_joy_to)));
     }
 
     // tg: code/modules/antagonists/santa/santa.dm:44
@@ -84,7 +85,7 @@ public partial class datum_antagonist_santa : datum_antagonist
     public virtual void give_objective()
     {
         var santa_objective = Dm.@new<datum_objective>();
-        santa_objective.explanation_text = I18n.T("Bring joy and presents to the station!");
+        santa_objective.explanation_text = I18n.T(Tx.bring_joy_and_presents_to_the_station);
         santa_objective.completed = TRUE; //lets cut our santas some slack.
         santa_objective.owner = owner;
         Dm.combine(ref objectives, santa_objective);

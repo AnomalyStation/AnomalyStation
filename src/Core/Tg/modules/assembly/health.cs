@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_health;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_assembly_health : obj_item_assembly
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("[].", Dm.truthy(scanning) ? I18n.T("The sensor is on and you can see [] displayed on the screen", health_scan) : I18n.T("The sensor is off")));
+        Dm.append(ref dot, I18n.T(Tx.text, Dm.truthy(scanning) ? I18n.T(Tx.the_sensor_is_on_and_you_can, health_scan) : I18n.T(Tx.the_sensor_is_off)));
         return dot;
     }
 
@@ -96,7 +97,7 @@ public partial class obj_item_assembly_health : obj_item_assembly
 
         //do the pulse & the scan
         await pulse();
-        audible_message(span_infoplain(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T("*beep* *beep* *beep*"))));
+        audible_message(span_infoplain(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T(Tx.beep_beep_beep))));
         playsound(this, Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE);
         toggle_scan();
         return null;
@@ -129,7 +130,7 @@ public partial class obj_item_assembly_health : obj_item_assembly
     [SignalHandler]
     public virtual void on_health_changed(mob_living source = null)
     {
-        maptext = MAPTEXT(I18n.T("HP: []%", round((source.health / source.maxHealth) * 100)));
+        maptext = MAPTEXT(I18n.T(Tx.hp, round((source.health / source.maxHealth) * 100)));
     }
 
     // tg: code/modules/assembly/health.dm:90

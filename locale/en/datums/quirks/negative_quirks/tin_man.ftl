@@ -1,0 +1,1 @@
+most-of-your-internal-organs-have-been = Most of your internal organs have been replaced with surplus prosthetics. They are fragile and will easily come apart under duress. Additionally, any EMP will make them stop working entirely.

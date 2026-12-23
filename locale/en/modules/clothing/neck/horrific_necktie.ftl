@@ -1,0 +1,13 @@
+it-may-be-given-sentience-by = It may be given sentience by { $a1 }.
+using-it-in-hand = using it in hand
+you-plumb-the-depths-of-your-inland = You plumb the depths of your Inland Empire. Whispers seem to emaninate from { $a1 }, as though it had somehow come to life; could it be?
+do-you-want-to-play-as-the = Do you want to play as the spirit of { $a1 } { $a2 }?
+s = { $a1 }'s
+horrific-necktie = horrific necktie
+necktie-of = Necktie of { $a1 }
+the-whispers-coming-from-fade-and-are = The whispers coming from { $a1 } fade and are silent again... Was it all your imagination? Maybe you can try again later.
+ghost-roles-have-been-temporarily-disabl = Ghost roles have been temporarily disabled!
+you-cannot-assume-control-of-this-until = You cannot assume control of this until after the round has started!
+you-feel-like-a-voice-just-exited = You feel like a voice just exited your mind.
+you-look-down-at-and-feel-like = You look down at { $a1 } and feel like there's another thought process entering your mind.
+you-are-the-horrific-necktie-of-the = You are the horrific necktie of the person who summoned you, the only person who is able to hear you. Like a voice in their head, you are their reasoning, their second-in-command. Take good care of them.

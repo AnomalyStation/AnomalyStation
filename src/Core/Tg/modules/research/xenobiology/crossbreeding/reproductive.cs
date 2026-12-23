@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_reproductive;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_slimecross_reproductive : obj_item_slimecross
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_danger(I18n.T("It appears to have eaten [] Monkey Cube[]", Dm.length(contents), p_s())));
+        Dm.append(ref dot, span_danger(I18n.T(Tx.it_appears_to_have_eaten_monkey_cube, Dm.length(contents), p_s())));
         return dot;
     }
 
@@ -47,13 +48,13 @@ public partial class obj_item_slimecross_reproductive : obj_item_slimecross
 
         if ((last_produce + cooldown) > world.time)
         {
-            to_chat(user, span_warning(I18n.T("[] is still digesting!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_still_digesting, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.length(contents) >= feedAmount) //if for some reason the contents are full, but it didnt digest, attempt to digest again
         {
-            to_chat(user, span_warning(I18n.T("[] appears to be full but is not digesting! Maybe poking it stimulated it to digest.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.appears_to_be_full_but_is_not, this)));
             if (slime_storage != null)
                 await slime_storage.processCubes(user);
             return ITEM_INTERACT_BLOCKING;
@@ -65,10 +66,10 @@ public partial class obj_item_slimecross_reproductive : obj_item_slimecross
             await tool.atom_storage.remove_type(typeof(obj_item_food_monkeycube), this, feedAmount - Dm.length(contents), TRUE, FALSE, user, inserted);
             if (inserted.len == 0)
             {
-                to_chat(user, span_warning(I18n.T("There are no monkey cubes in the bio bag!")));
+                to_chat(user, span_warning(I18n.T(Tx.there_are_no_monkey_cubes_in_the)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(user, span_notice(I18n.T("You feed [] monkey cube[] to [], and it pulses gently.", Dm.length(inserted), Dm.length(inserted) > 1 ? "s" : "", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_feed_monkey_cube_to_and_it, Dm.length(inserted), Dm.length(inserted) > 1 ? "s" : "", this)));
             playsound(this, "sound/items/eatfood.ogg", 20, TRUE);
             if (slime_storage != null)
                 await slime_storage.processCubes(user);
@@ -80,11 +81,11 @@ public partial class obj_item_slimecross_reproductive : obj_item_slimecross
 
         if (!Dm.truthy(atom_storage?.attempt_insert(tool, user, @override: TRUE, force: STORAGE_FULLY_LOCKED)))
         {
-            to_chat(user, span_notice(I18n.T("The [] rejects []!", this, tool))); //in case it fails to insert for whatever reason you get feedback
+            to_chat(user, span_notice(I18n.T(Tx.the_rejects, this, tool))); //in case it fails to insert for whatever reason you get feedback
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You feed [] to [], and it pulses gently.", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_feed_to_and_it_pulses_gently, tool, this)));
         if (slime_storage != null)
             await slime_storage.processCubes(user);
         playsound(this, "sound/items/eatfood.ogg", 20, TRUE);

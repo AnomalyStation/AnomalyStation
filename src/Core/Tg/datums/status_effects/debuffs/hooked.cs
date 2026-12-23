@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_hooked;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,11 +54,11 @@ public partial class atom_movable_screen_alert_status_effect_hooked : atom_movab
             return dot;
         if (!Dm.truthy(owner.can_resist()))
             return dot;
-        owner.balloon_alert(owner, I18n.T("removing hook..."));
+        owner.balloon_alert(owner, I18n.T(Tx.removing_hook));
         datum_status_effect_grouped_hooked effect = owner.has_status_effect(attached_effect.type) as datum_status_effect_grouped_hooked;
         if (!Dm.truthy(await effect.try_unhook()))
             return dot;
-        owner.balloon_alert(owner, I18n.T("hook removed"));
+        owner.balloon_alert(owner, I18n.T(Tx.hook_removed));
         datum_beam_held rand_source = pick(effect.sources) as datum_beam_held;
         qdel(rand_source);
         return dot;

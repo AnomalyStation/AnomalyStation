@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_bugkiller_reagent;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class datum_element_bugkiller_reagent : datum_element
 
         if (Dm.truthy(Waiting.NoSleep(exposed_mob.apply_damage(damage, TOX))) && damage >= 6)
             // yes i know it's not burn damage. the burning is on the inside.
-            to_chat(exposed_mob, span_danger(I18n.T("You feel a burning sensation.")));
+            to_chat(exposed_mob, span_danger(I18n.T(Tx.you_feel_a_burning_sensation)));
     }
 }
 
@@ -88,7 +89,7 @@ public partial class datum_status_effect_bugkiller_death : datum_status_effect
         if (owner.stat == DEAD)
             return FALSE;
         playsound(owner, Dm.resource("sound/mobs/humanoids/human/scream/malescream_1.ogg"), 25, TRUE, extrarange: SILENCED_SOUND_EXTRARANGE, frequency: 5);
-        to_chat(owner, span_userdanger(I18n.T("The world begins to go dark...")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.the_world_begins_to_go_dark)));
         owner.spasm_animation(spasm_loops);
         await owner.adjust_eye_blur(duration);
         return TRUE;

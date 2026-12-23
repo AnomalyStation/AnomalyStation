@@ -1,0 +1,36 @@
+# machine draft
+alt-click-to-toggle-cup-lid = Alt-клик, чтобы переключить крышку стакана.
+# machine draft
+the-cap-seems-to-be-missing = Похоже, колпачка нет.
+# machine draft
+the-cap-is-firmly-on-to-prevent = Крышка плотно закрыта, чтобы не расплескать. Alt-клик, чтобы снять крышку.
+# machine draft
+the-cap-has-been-taken-off-alt = Колпачок снят. Alt-клик, чтобы надеть колпачок.
+# machine draft
+the-cap-seems-to-be-missing-where = Кажется, колпачок пропал! Куда он делся?
+# machine draft
+you-fumble-with-s-cap-the-cap = Вы возитесь с крышкой { CASE($a1, "gen") }! Крышка падает на землю и просто исчезает. Куда она, чёрт возьми, делась?
+# machine draft
+you-remove-the-cap-from = Вы снимаете колпачок с { CASE($a1, "gen") }.
+# machine draft
+you-put-the-cap-on = Вы надеваете колпачок на { CASE($a1, "acc") }.
+# machine draft
+lands-upright = { CAPITALIZE(CASE($a1, "nom")) } приземляется на ноги!
+# machine draft
+the-writing-reads = Надпись гласит: «{ $a1 }».
+# machine draft
+alt-click-to-disable-custom-drink-naming = Alt-клик, чтобы отключить своё название напитка
+# machine draft
+alt-click-to-enable-custom-drink-naming = Alt-клик, чтобы включить пользовательское название напитка
+# machine draft
+drinks-poured-from-this-shaker-will-have = Напитки, налитые из этого шейкера, будут называться так: { $a1 }
+# machine draft
+drinks-poured-from-this-shaker-will-have-2 = Напитки, налитые из этого шейкера, будут иметь следующее описание: { $a1 }
+# machine draft
+drink-name = Название напитка
+# machine draft
+set-drink-name = Задать название напитка
+# machine draft
+drink-description = Описание напитка
+# machine draft
+set-drink-description = Задать описание напитка

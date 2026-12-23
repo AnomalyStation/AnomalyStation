@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_scanners_scanner_wand;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,21 +26,21 @@ public partial class obj_item_scanner_wand : obj_item
         if ((HAS_TRAIT(user, TRAIT_CLUMSY) || HAS_TRAIT(user, TRAIT_DUMB)) && prob(25))
         {
             // tg passes to_chat's (null) result as the self message: the user reads only the backwards line
-            to_chat(user, span_info(I18n.T("You try scanning [], before realizing you're holding the scanner backwards. Whoops.", M)));
-            user.visible_message(span_warning(I18n.T("[] targets himself for scanning.", user)), null);
+            to_chat(user, span_info(I18n.T(Tx.you_try_scanning_before_realizing_youre, M)));
+            user.visible_message(span_warning(I18n.T(Tx.targets_himself_for_scanning, user)), null);
             selected_target = user;
             return null;
         }
 
         if (!ishuman(M))
         {
-            to_chat(user, span_info(I18n.T("You can only scan human-like, non-robotic beings.")));
+            to_chat(user, span_info(I18n.T(Tx.you_can_only_scan_human_like_non)));
             selected_target = null;
             return null;
         }
 
-        user.visible_message(span_notice(I18n.T("[] targets [] for scanning.", user, M)),
-            span_notice(I18n.T("You target [] vitals.", M)));
+        user.visible_message(span_notice(I18n.T(Tx.targets_for_scanning, user, M)),
+            span_notice(I18n.T(Tx.you_target_vitals, M)));
         selected_target = M;
         return null;
     }
@@ -48,7 +49,7 @@ public partial class obj_item_scanner_wand : obj_item
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         await DmTask.CompletedTask;
-        to_chat(user, span_info(I18n.T("You clear the scanner's target.")));
+        to_chat(user, span_info(I18n.T(Tx.you_clear_the_scanners_target)));
         selected_target = null;
         return null;
     }

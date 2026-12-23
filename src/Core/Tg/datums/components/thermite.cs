@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_thermite;
 
 namespace Anomaly.Core.Tg;
 
@@ -140,7 +141,7 @@ public partial class datum_component_thermite : datum_component
     [SignalHandler]
     public virtual void on_examine(turf source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_warning(I18n.T("[] covered in thermite.", source.p_Theyre())));
+        Dm.append(ref examine_list, span_warning(I18n.T(Tx.covered_in_thermite, source.p_Theyre())));
     }
 
     /// Used to maintain the thermite overlay on the parent [/turf].
@@ -248,7 +249,7 @@ public partial class datum_component_thermite : datum_component
             return NONE;
 
         Waiting.NoSleep(user.apply_damage(5, BURN, user.get_active_hand()));
-        to_chat(user, span_userdanger(I18n.T("The ignited thermite on [] burns your hand!", source)));
+        to_chat(user, span_userdanger(I18n.T(Tx.the_ignited_thermite_on_burns_your_hand, source)));
         Waiting.Detach(user.emote("scream")); // INVOKE_ASYNC(user, TYPE_PROC_REF(/mob, emote), "scream")
         playsound(source, SFX_SEAR, 50, TRUE);
         return COMPONENT_CANCEL_ATTACK_CHAIN;

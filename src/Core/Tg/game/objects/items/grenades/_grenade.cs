@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_grenades__grenade;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class obj_item_grenade : obj_item
     // tg: code/game/objects/items/grenades/_grenade.dm:67
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] primes [], then eats it! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.primes_then_eats_it_it_looks_like, user, this, user.p_theyre())));
         playsound(this, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE);
         await arm_grenade(user, det_time);
         await user.transferItemToLoc(this, user, TRUE); //>eat a grenade set to 5 seconds >rush captain
@@ -96,20 +97,20 @@ public partial class obj_item_grenade : obj_item
     {
         if (Dm.truthy(sticky) && prob(50)) // to add risk to sticky tape grenade cheese, no return cause we still prime as normal after.
         {
-            to_chat(user, span_warning(I18n.T("What the... [] is stuck to your hand!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.what_the_is_stuck_to_your_hand, this)));
             ADD_TRAIT(this, TRAIT_NODROP, STICKY_NODROP);
         }
 
         bool clumsy = HAS_TRAIT(user, TRAIT_CLUMSY);
         if (clumsy && (clumsy_check == GRENADE_CLUMSY_FUMBLE) && prob(50))
         {
-            to_chat(user, span_warning(I18n.T("Huh? How does this thing work?")));
+            to_chat(user, span_warning(I18n.T(Tx.huh_how_does_this_thing_work)));
             await arm_grenade(user, 5, FALSE);
             return TRUE;
         }
         else if (!clumsy && (clumsy_check == GRENADE_NONCLUMSY_FUMBLE))
         {
-            to_chat(user, span_warning(I18n.T("You pull the pin on []. Attached to it is a pink ribbon that says, \"[]\"", this, span_clown("HONK"))));
+            to_chat(user, span_warning(I18n.T(Tx.you_pull_the_pin_on_attached_to, this, span_clown("HONK"))));
             await arm_grenade(user, 5, FALSE);
             return TRUE;
         }
@@ -123,12 +124,12 @@ public partial class obj_item_grenade : obj_item
         if (Dm.truthy(display_timer))
         {
             if (det_time > 0)
-                Dm.append(dot, I18n.T("The timer is set to [].", DisplayTimeText(det_time)));
+                Dm.append(dot, I18n.T(Tx.the_timer_is_set_to, DisplayTimeText(det_time)));
             else
-                Dm.append(dot, I18n.T("\\The [] is set for instant detonation.", this));
+                Dm.append(dot, I18n.T(Tx.is_set_for_instant_detonation, this));
         }
         if (Dm.truthy(Dm.bitand(dud_flags, GRENADE_USED)))
-            Dm.append(dot, span_warning(I18n.T("It looks like [] already been used.", p_theyve())));
+            Dm.append(dot, span_warning(I18n.T(Tx.it_looks_like_already_been_used, p_theyve())));
         return dot;
     }
 
@@ -137,10 +138,10 @@ public partial class obj_item_grenade : obj_item
     {
         if (HAS_TRAIT(this, TRAIT_NODROP))
         {
-            to_chat(user, span_notice(I18n.T("You try prying [] off your hand...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_try_prying_off_your_hand, this)));
             if (Dm.truthy(await do_after(user, 7 * SECONDS, target: this)))
             {
-                to_chat(user, span_notice(I18n.T("You manage to remove [] from your hand.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_manage_to_remove_from_your_hand, this)));
                 REMOVE_TRAIT(this, TRAIT_NODROP, STICKY_NODROP);
             }
             return null;
@@ -177,7 +178,7 @@ public partial class obj_item_grenade : obj_item
             // tg: code/game/objects/items/grenades/_grenade.dm:157
             add_fingerprint(user);
             if (Dm.truthy(msg))
-                to_chat(user, span_warning(I18n.T("You prime []! []!", this, capitalize(DisplayTimeText(det_time)))));
+                to_chat(user, span_warning(I18n.T(Tx.you_prime, this, capitalize(DisplayTimeText(det_time)))));
         }
         if (shrapnel_type != null && Dm.truthy(shrapnel_radius))
         {
@@ -276,9 +277,9 @@ public partial class obj_item_grenade : obj_item
         {
             tool.play_tool_sound(this);
             if (det_time == 0)
-                to_chat(user, span_notice(I18n.T("You modify the time delay. It's set to be instantaneous.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_modify_the_time_delay_its_set)));
             else
-                to_chat(user, span_notice(I18n.T("You modify the time delay. It's set for [].", DisplayTimeText(det_time))));
+                to_chat(user, span_notice(I18n.T(Tx.you_modify_the_time_delay_its_set_2, DisplayTimeText(det_time))));
             return TRUE;
         }
         return null;
@@ -300,12 +301,12 @@ public partial class obj_item_grenade : obj_item
             return dot;
         if (Dm.eq(newtime, "Instant") && Dm.truthy(change_det_time(0)))
         {
-            to_chat(user, span_notice(I18n.T("You modify the time delay. It's set to be instantaneous.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_modify_the_time_delay_its_set)));
             return dot;
         }
         newtime = round(Dm.num(text2num(newtime)));
         if (Dm.truthy(change_det_time(newtime)))
-            to_chat(user, span_notice(I18n.T("You modify the time delay. It's set for [].", DisplayTimeText(det_time))));
+            to_chat(user, span_notice(I18n.T(Tx.you_modify_the_time_delay_its_set_2, DisplayTimeText(det_time))));
         return dot;
     }
 
@@ -367,7 +368,7 @@ public partial class obj_item_grenade : obj_item
         damage_type ??= BRUTE;
         if (Dm.truthy(damage) && Dm.eq(attack_type, PROJECTILE_ATTACK) && damage_type != STAMINA && prob(15))
         {
-            owner.visible_message(span_danger(I18n.T("[] hits []'s [], setting it off! What a shot!", attack_text, owner, this)));
+            owner.visible_message(span_danger(I18n.T(Tx.hits_s_setting_it_off_what_a, attack_text, owner, this)));
             turf source_turf = get_turf(this);
             string logmsg = Dm.text("held a grenade detonated by a projectile ([]) at []", hitby, COORD(source_turf));
             owner.log_message(logmsg, LOG_GAME);

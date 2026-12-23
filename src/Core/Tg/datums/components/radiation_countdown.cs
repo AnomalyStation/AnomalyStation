@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_radiation_countdown;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_component_radiation_countdown : datum_component
 
         time_added = world.time;
 
-        to_chat(parent, span_userdanger(I18n.T("The air around you feels warm...perhaps you should go somewhere else.")));
+        to_chat(parent, span_userdanger(I18n.T(Tx.the_air_around_you_feels_warm_perhaps)));
 
         start_deletion_timer();
         return null;
@@ -49,7 +50,7 @@ public partial class datum_component_radiation_countdown : datum_component
     public virtual void remove_self()
     {
         if (!HAS_TRAIT(parent, TRAIT_IRRADIATED))
-            to_chat(parent, span_notice(I18n.T("The air here feels safer.")));
+            to_chat(parent, span_notice(I18n.T(Tx.the_air_here_feels_safer)));
 
         qdel(this);
     }

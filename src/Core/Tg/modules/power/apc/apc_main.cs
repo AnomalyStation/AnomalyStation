@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_apc_apc_main;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,7 +103,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         if (!Dm.truthy(req_access))
             req_access = Dm.list(ACCESS_ENGINE_EQUIP);
         if (Dm.truthy(auto_name))
-            name = I18n.T("\\improper [] APC", get_area_name(area, TRUE));
+            name = I18n.T(Tx.apc, get_area_name(area, TRUE));
 
         //Initialize its electronics
         set_wires(Dm.@new<datum_wires_apc>(this));
@@ -139,7 +140,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         RegisterSignal(SSdcs, COMSIG_GLOB_GREY_TIDE, nameof(grey_tide));
         update_appearance();
 
-        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("rmb_text", I18n.T("Toggle interface lock"))));
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("rmb_text", I18n.T(Tx.toggle_interface_lock))));
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_mob_typechecks), Initialize__hovering_mob_typechecks));
         return dot;
     }
@@ -215,7 +216,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
     {
         object dot = base.update_name(updates);
         if (Dm.truthy(auto_name))
-            name = I18n.T("\\improper [] APC", get_area_name(area, TRUE));
+            name = I18n.T(Tx.apc, get_area_name(area, TRUE));
         return dot;
     }
 
@@ -287,28 +288,28 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (opened != APC_COVER_REMOVED)
             {
-                Dm.append(ref dot, I18n.T("The cover is broken and can probably be <i>pried</i> off with enough force."));
+                Dm.append(ref dot, I18n.T(Tx.the_cover_is_broken_and_can_probably));
                 return dot;
             }
             if (terminal != null && Dm.truthy(has_electronics))
-                Dm.append(ref dot, I18n.T("The cover is missing but can be replaced using a new frame."));
+                Dm.append(ref dot, I18n.T(Tx.the_cover_is_missing_but_can_be));
             return dot;
         }
         if (Dm.truthy(opened))
         {
             if (Dm.truthy(has_electronics) && terminal != null)
-                Dm.append(ref dot, I18n.T("The cover is [] and the power cell is [].", opened == APC_COVER_REMOVED ? I18n.T("removed") : I18n.T("open"), cell != null ? I18n.T("installed") : I18n.T("missing")));
+                Dm.append(ref dot, I18n.T(Tx.the_cover_is_and_the_power_cell, opened == APC_COVER_REMOVED ? I18n.T(Tx.removed) : I18n.T(Tx.open), cell != null ? I18n.T(Tx.installed) : I18n.T(Tx.missing)));
             else
-                Dm.append(ref dot, I18n.T("It's [] wired up.\n\n\t\t\tThe electronics are[] installed.", terminal == null ? I18n.T("not") : "", !Dm.truthy(has_electronics) ? I18n.T("n't") : ""));
+                Dm.append(ref dot, I18n.T(Tx.its_wired_up_the_electronics_are_install, terminal == null ? I18n.T(Tx.not) : "", !Dm.truthy(has_electronics) ? I18n.T(Tx.nt) : ""));
         }
         else
         {
             if (Dm.truthy(Dm.bitand(machine_stat, MAINT)))
-                Dm.append(ref dot, I18n.T("The cover is closed. Something is wrong with it. It doesn't work."));
+                Dm.append(ref dot, I18n.T(Tx.the_cover_is_closed_something_is_wrong));
             else if (Dm.truthy(malfhack))
-                Dm.append(ref dot, I18n.T("The cover is broken. It may be hard to force it open."));
+                Dm.append(ref dot, I18n.T(Tx.the_cover_is_broken_it_may_be));
             else
-                Dm.append(ref dot, I18n.T("The cover is closed."));
+                Dm.append(ref dot, I18n.T(Tx.the_cover_is_closed));
         }
         return dot;
     }
@@ -330,7 +331,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             opened = APC_COVER_REMOVED;
             coverlocked = FALSE;
-            visible_message(span_warning(I18n.T("The APC cover is knocked down!")));
+            visible_message(span_warning(I18n.T(Tx.the_apc_cover_is_knocked_down)));
             update_appearance();
         }
         return dot;
@@ -371,7 +372,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
 
             Dm.kv("powerChannels", Dm.list(
                 Dm.list(
-                    Dm.kv("title", I18n.T("Equipment")),
+                    Dm.kv("title", I18n.T(Tx.equipment)),
                     Dm.kv("powerLoad", display_power(lastused_equip)),
                     Dm.kv("status", equipment),
                     Dm.kv("topicParams", Dm.list(
@@ -381,7 +382,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
                     ))
                 ),
                 Dm.list(
-                    Dm.kv("title", I18n.T("Lighting")),
+                    Dm.kv("title", I18n.T(Tx.lighting)),
                     Dm.kv("powerLoad", display_power(lastused_light)),
                     Dm.kv("status", lighting),
                     Dm.kv("topicParams", Dm.list(
@@ -391,7 +392,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
                     ))
                 ),
                 Dm.list(
-                    Dm.kv("title", I18n.T("Environment")),
+                    Dm.kv("title", I18n.T(Tx.environment)),
                     Dm.kv("powerLoad", display_power(lastused_environ)),
                     Dm.kv("status", environ),
                     Dm.kv("topicParams", Dm.list(
@@ -413,8 +414,8 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         remote_control_user = remote_user;
         await ui_interact(remote_user);
         remote_user.log_message(Dm.text("remotely accessed [].", this), LOG_GAME);
-        await say(I18n.T("Remote access detected.[]", Dm.truthy(locked) ? I18n.T(" Interface unlocked.") : ""));
-        to_chat(remote_control_user, span_danger(Dm.text("[] []", icon2html(this, remote_control_user), I18n.T("Connected to [].", this))));
+        await say(I18n.T(Tx.remote_access_detected, Dm.truthy(locked) ? I18n.T(Tx.interface_unlocked) : ""));
+        to_chat(remote_control_user, span_danger(Dm.text("[] []", icon2html(this, remote_control_user), I18n.T(Tx.connected_to, this))));
         if (Dm.truthy(locked))
         {
             playsound(this, Dm.resource("sound/machines/terminal/terminal_on.ogg"), 25, FALSE);
@@ -437,10 +438,10 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         if (remote_control_user == null)
             return;
         locked = TRUE;
-        to_chat(remote_control_user, span_danger(Dm.text("[] []", icon2html(this, remote_control_user), I18n.T("Disconnected from [].", this))));
+        to_chat(remote_control_user, span_danger(Dm.text("[] []", icon2html(this, remote_control_user), I18n.T(Tx.disconnected_from, this))));
         if (!Dm.truthy(mute))
         {
-            await say(I18n.T("Remote access canceled. Interface locked."));
+            await say(I18n.T(Tx.remote_access_canceled_interface_locked));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 25, FALSE);
             playsound(this, Dm.resource("sound/machines/terminal/terminal_alert.ogg"), 50, FALSE);
         }
@@ -474,7 +475,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
             if (silicon_access)
             {
                 if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) || Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(BROKEN, MAINT))) || remote_control_user != null)
-                    to_chat(user, span_warning(I18n.T("The APC does not respond to the command!")));
+                    to_chat(user, span_warning(I18n.T(Tx.the_apc_does_not_respond_to_the)));
                 else
                 {
                     locked = Dm.not(locked);

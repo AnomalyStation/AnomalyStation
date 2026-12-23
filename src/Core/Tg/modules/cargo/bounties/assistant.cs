@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_bounties_assistant;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,8 +111,8 @@ public partial class datum_bounty_item_assistant_fish_fluid : datum_bounty_item_
     {
         await base.New(__extra);
         fluid_type = pick(AQUARIUM_FLUID_FRESHWATER, AQUARIUM_FLUID_SALTWATER, AQUARIUM_FLUID_SULPHWATEVER);
-        name = I18n.T("[] Fish", fluid_type);
-        description = I18n.T("We need [] fish to populate our aquariums with. Fishes that are dead or bought from cargo will only be paid half as much.", LOWER_TEXT(fluid_type));
+        name = I18n.T(Tx.fish, fluid_type);
+        description = I18n.T(Tx.we_need_fish_to_populate_our_aquariums, LOWER_TEXT(fluid_type));
     }
 
     // tg: code/modules/cargo/bounties/assistant.dm:282

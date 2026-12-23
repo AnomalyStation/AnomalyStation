@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_drug_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -146,9 +147,9 @@ public partial class obj_item_food_drug_opium : obj_item_food_drug
     {
         object dot = await base.examine(user, __extra);
         if (Dm.num(((datum_reagents)reagents).get_reagent_amount(typeof(datum_reagent_medicine_morphine))) >= 10)
-            Dm.append(ref dot, span_notice(I18n.T("The opium is large and rich in fragrance; it needs no further refinement.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_opium_is_large_and_rich_in)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The opium is still small, and can be pressed together with more to increase its potency and richness.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_opium_is_still_small_and_can)));
         return dot;
     }
 
@@ -187,7 +188,7 @@ public partial class obj_item_food_drug_opium_raw : obj_item_food_drug_opium
             float current = Dm.num(((datum_reagents)reagents).get_reagent_amount(typeof(datum_reagent_medicine_morphine)));
             if (current >= 10)
             {
-                to_chat(user, span_notice(I18n.T("This chunk can't hold any more.")));
+                to_chat(user, span_notice(I18n.T(Tx.this_chunk_cant_hold_any_more)));
                 return TRUE;
             }
 
@@ -200,12 +201,12 @@ public partial class obj_item_food_drug_opium_raw : obj_item_food_drug_opium
                 if (overflow > 0)
                     await ((datum_reagents)reagents).trans_to(other, overflow);
 
-                to_chat(user, span_notice(I18n.T("You press the chunks of opium together, enriching them.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_press_the_chunks_of_opium_together)));
                 if (!Dm.truthy(((datum_reagents)other.reagents).total_volume))
                     qdel(other);
             }
             else
-                to_chat(user, span_notice(I18n.T("The opium cannot be pressed together further.")));
+                to_chat(user, span_notice(I18n.T(Tx.the_opium_cannot_be_pressed_together_fur)));
 
             return TRUE;
         }

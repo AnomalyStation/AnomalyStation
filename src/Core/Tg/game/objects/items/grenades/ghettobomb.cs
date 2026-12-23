@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_grenades_ghettobomb;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,10 +93,10 @@ public partial class obj_item_grenade_iedcasing : obj_item_grenade
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
-        Dm.append(dot, span_notice(I18n.T("Using it in-hand activates the assembly, which means timers start timing and so on.")));
-        Dm.append(dot, span_notice(I18n.T("Using it off-hand allows you to configure the assembly, if possible.")));
+        Dm.append(dot, span_notice(I18n.T(Tx.using_it_in_hand_activates_the_assembly)));
+        Dm.append(dot, span_notice(I18n.T(Tx.using_it_off_hand_allows_you_to)));
         if (contents.len > 1) // above 1, so more than just the activator
-            Dm.append(dot, span_warning(I18n.T("It seems to have something stuffed in it.")));
+            Dm.append(dot, span_warning(I18n.T(Tx.it_seems_to_have_something_stuffed_in)));
         if (activator is not obj_item_assembly assembly)
             return dot;
         Dm.append(dot, await assembly.examine(user));
@@ -203,7 +204,7 @@ public partial class obj_item_grenade_iedcasing : obj_item_grenade
         // COOLDOWN_FINISHED(src, spam_cd) (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         if (activator is not obj_item_assembly assembly || !(spam_cd <= world.time))
         {
-            balloon_alert(user, activator == null ? I18n.T("you shouldnt be seeing this") : I18n.T("on cooldown!"));
+            balloon_alert(user, activator == null ? I18n.T(Tx.you_shouldnt_be_seeing_this) : I18n.T(Tx.on_cooldown));
             return null;
         }
         if (assembly is obj_item_assembly_signaler)
@@ -212,7 +213,7 @@ public partial class obj_item_grenade_iedcasing : obj_item_grenade
         add_fingerprint(user);
         await assembly.activate();
         await update_icon(UPDATE_ICON_STATE);
-        user.balloon_alert_to_viewers(I18n.T("arming!"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.arming));
         // COOLDOWN_START(src, spam_cd, 1 SECONDS) (__DEFINES/cooldowns.dm:110), inline (rules 11.1 (a))
         spam_cd = world.time + 1 * SECONDS;
         return null;
@@ -306,11 +307,11 @@ public partial class obj_item_sliced_pipe : obj_item
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         if (!Dm.truthy(wires_are_in))
         {
-            Dm.append(dot, span_notice(I18n.T("You could stuff something in, or fill it with fuel or some other volatile chemical..")));
-            Dm.append(dot, span_notice(I18n.T("Afterwards, add some cable.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.you_could_stuff_something_in_or_fill)));
+            Dm.append(dot, span_notice(I18n.T(Tx.afterwards_add_some_cable)));
         }
         else
-            Dm.append(dot, span_notice(I18n.T("The wires are just dangling from it, you need some sort of <i> activating assembly</i>.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_wires_are_just_dangling_from_it)));
         return dot;
     }
 
@@ -322,7 +323,7 @@ public partial class obj_item_sliced_pipe : obj_item
             // here we can stuff in additional objects for a cooler effect
             if (Dm.truthy(is_type_in_typecache(tool, allowed)) && contents.len < MAX_STUFFINGS)
             {
-                balloon_alert(user, I18n.T("stuffed in"));
+                balloon_alert(user, I18n.T(Tx.stuffed_in));
                 atom_movable to_put = tool;
                 if (tool is obj_item_stack as_stack)
                 {
@@ -340,7 +341,7 @@ public partial class obj_item_sliced_pipe : obj_item
             datum_reagents holder = (datum_reagents)reagents;
             if (Dm.num(holder.total_volume) < 5)
             {
-                balloon_alert(user, I18n.T("add more fuel!"));
+                balloon_alert(user, I18n.T(Tx.add_more_fuel));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -348,7 +349,7 @@ public partial class obj_item_sliced_pipe : obj_item
                 return ITEM_INTERACT_BLOCKING;
             if (Dm.num(coil.get_amount()) < 15)
             {
-                balloon_alert(user, I18n.T("need 15 length!"));
+                balloon_alert(user, I18n.T(Tx.need_15_length));
                 return ITEM_INTERACT_BLOCKING;
             }
             await coil.use(15);
@@ -364,7 +365,7 @@ public partial class obj_item_sliced_pipe : obj_item
             power = Dm.num(power) * cur_power;
             power = Dm.num(power) - contents.len / 2f;
 
-            balloon_alert(user, I18n.T("wires attached"));
+            balloon_alert(user, I18n.T(Tx.wires_attached));
             icon_state = Dm.text("[]-cable", icon_state);
             holder.flags = SEALED_CONTAINER;
             wires_are_in = TRUE;
@@ -376,12 +377,12 @@ public partial class obj_item_sliced_pipe : obj_item
             return ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(assembly.secured))
         {
-            balloon_alert(user, I18n.T("unsecure assembly first!"));
+            balloon_alert(user, I18n.T(Tx.unsecure_assembly_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(assembly, this)))
             return ITEM_INTERACT_BLOCKING;
-        user.balloon_alert(user, I18n.T("attached"));
+        user.balloon_alert(user, I18n.T(Tx.attached));
 
         obj_item_grenade_iedcasing pipebomb = Dm.@new<obj_item_grenade_iedcasing>(drop_location());
         foreach (atom_movable item_inside in Dm.each<atom_movable>(contents.Copy()))

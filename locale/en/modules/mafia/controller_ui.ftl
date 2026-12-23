@@ -1,0 +1,14 @@
+day = {" "}- Day { $a1 }
+list-of-players-who-no-longer-had = List of players who no longer had a body (if you see this, the game is runtiming anyway so just hit "New Game" to end it)
+you-have-a-total-player-count-of = You have a total player count of { $a1 } in this setup.
+select-a-role = Select a role!
+custom-setup-creation = Custom Setup Creation
+how-many-zero-to-cancel = How many? Zero to cancel.
+you-cannot-vote-to-start-while-a = You cannot vote to start while a game is underway!
+you-must-be-signed-up-for-this = You must be signed up for this game to vote!
+you-are-no-longer-voting-to-start = You are no longer voting to start the game early.
+you-vote-to-start-the-game-early = You vote to start the game early ({ $a1 } out of { $a2 }).
+notes-saved = notes saved
+you-have-decided-to-abstain = You have decided to abstain.
+your-vote-on-submitted-as-innocent = Your vote on { $a1 } submitted as INNOCENT!
+your-vote-on-submitted-as-guilty = Your vote on { $a1 } submitted as GUILTY!

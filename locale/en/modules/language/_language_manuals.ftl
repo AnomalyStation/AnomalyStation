@@ -1,0 +1,12 @@
+you-start-skimming-through-but-you-alrea = You start skimming through { $a1 }, but you already know { $a2 }.
+you-start-skimming-through-and = You start skimming through { $a1 }, and { $a2 }.
+smacks-s-lifeless-corpse-with = { $a1 } smacks { $a2 }'s lifeless corpse with { $a3 }.
+smacks-your-lifeless-corpse-with = { $a1 } smacks your lifeless corpse with { $a2 }.
+you-hear-smacking = You hear smacking.
+beats-over-the-head-with = { $a1 } beats { $a2 } over the head with { $a3 }!
+beats-you-over-the-head-with = { $a1 } beats you over the head with { $a2 }!
+teaches-by-beating-over-the-head-with = { $a1 } teaches { $a2 } by beating { $a3 } over the head with { $a4 }!
+as-hits-you-with = As { $a1 } hits you with { $a2 }, { $a3 }.
+the-cover-of-s-book-start-shifting = The cover of { $a1 }'s book start shifting and changing! It falls out of { $a2 } hands!
+the-cover-and-contents-of-start-shifting = The cover and contents of { $a1 } start shifting and changing! It slips out of your hands!
+you-beat-yourself-over-the-head-with = You beat yourself over the head with { $a1 }!

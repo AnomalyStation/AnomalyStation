@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_fireplace;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,12 +66,12 @@ public partial class obj_structure_fireplace : obj_structure
     {
         if (Dm.truthy(lit))
         {
-            to_chat(user, span_warning(I18n.T("It's already lit!")));
+            to_chat(user, span_warning(I18n.T(Tx.its_already_lit)));
             return FALSE;
         }
         if (!Dm.truthy(fuel_added))
         {
-            to_chat(user, span_warning(I18n.T("[] needs some fuel to burn!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_some_fuel_to_burn, this)));
             return FALSE;
         }
         object msg = await O.ignition_effect(this, user);
@@ -92,20 +93,20 @@ public partial class obj_structure_fireplace : obj_structure
             float space_for_logs = Dm.num(round(space_remaining / LOG_BURN_TIMER));
             if (space_for_logs < 1)
             {
-                to_chat(user, span_warning(I18n.T("You can't fit any more of [] in []!", tool, this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_fit_any_more_of_in, tool, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             float logs_used = Math.Min(space_for_logs, Dm.num(wood.amount));
             await wood.use(logs_used);
             adjust_fuel_timer(LOG_BURN_TIMER * logs_used);
-            user.visible_message(span_notice(I18n.T("[] tosses some wood into [].", user, this)), span_notice(I18n.T("You add some fuel to [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.tosses_some_wood_into, user, this)), span_notice(I18n.T(Tx.you_add_some_fuel_to, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (tool is obj_item_paper_bin paper_bin)
         {
-            user.visible_message(span_notice(I18n.T("[] throws [] into [].", user, tool, this)), span_notice(I18n.T("You add [] to [].", tool, this)));
+            user.visible_message(span_notice(I18n.T(Tx.throws_into, user, tool, this)), span_notice(I18n.T(Tx.you_add_to, tool, this)));
             adjust_fuel_timer(PAPER_BURN_TIMER * Dm.num(paper_bin.total_paper));
             qdel(paper_bin);
             return ITEM_INTERACT_SUCCESS;
@@ -113,7 +114,7 @@ public partial class obj_structure_fireplace : obj_structure
 
         if (tool is obj_item_paper)
         {
-            user.visible_message(span_notice(I18n.T("[] throws [] into [].", user, tool, this)), span_notice(I18n.T("You throw [] into [].", tool, this)));
+            user.visible_message(span_notice(I18n.T(Tx.throws_into, user, tool, this)), span_notice(I18n.T(Tx.you_throw_into, tool, this)));
             adjust_fuel_timer(PAPER_BURN_TIMER);
             qdel(tool);
             return ITEM_INTERACT_SUCCESS;
@@ -231,7 +232,7 @@ public partial class obj_structure_fireplace : obj_structure
         START_PROCESSING(SSobj, this);
         burning_loop.start();
         lit = TRUE;
-        desc = I18n.T("A large stone brick fireplace, warm and cozy.");
+        desc = I18n.T(Tx.a_large_stone_brick_fireplace_warm_and);
         flame_expiry_timer = world.time + fuel_added;
         fuel_added = 0;
         update_appearance();

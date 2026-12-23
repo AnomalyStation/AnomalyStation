@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_organ_sets_rat_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_organ_eyes_night_vision_rat : obj_item_organ_eyes_
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their eyes have deep, shifty black pupils, surrounded by a sickening yellow sclera."), BODY_ZONE_PRECISE_EYES));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_eyes_have_deep_shifty_blac), BODY_ZONE_PRECISE_EYES));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_rat)));
         return dot;
     }
@@ -37,7 +38,7 @@ public partial class obj_item_organ_stomach_rat : obj_item_organ_stomach
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_rat)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their mouth is drooling excessively."), BODY_ZONE_PRECISE_MOUTH));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_mouth_is_drooling_excessiv), BODY_ZONE_PRECISE_MOUTH));
         return dot;
     }
 }
@@ -51,7 +52,7 @@ public partial class obj_item_organ_heart_rat : obj_item_organ_heart
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_rat)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_They hunch%PRONOUN_es over unnaturally!")));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_they_hunch_pronoun_es_over_unnat)));
         Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_blocker)));
         return dot;
     }
@@ -82,7 +83,7 @@ public partial class obj_item_organ_tongue_rat : obj_item_organ_tongue
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their teeth are oddly shaped and yellowing."), BODY_ZONE_PRECISE_MOUTH));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_teeth_are_oddly_shaped_and), BODY_ZONE_PRECISE_MOUTH));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_rat)));
         return dot;
     }
@@ -108,9 +109,9 @@ public partial class obj_item_organ_tongue_rat : obj_item_organ_tongue
             return dot;
         string message = LOWER_TEXT(speech_args[SPEECH_MESSAGE]);
         if (message == "hi" || message == "hi.")
-            speech_args[SPEECH_MESSAGE] = I18n.T("Cheesed to meet you!");
+            speech_args[SPEECH_MESSAGE] = I18n.T(Tx.cheesed_to_meet_you);
         if (message == "hi?")
-            speech_args[SPEECH_MESSAGE] = I18n.T("Um... cheesed to meet you?");
+            speech_args[SPEECH_MESSAGE] = I18n.T(Tx.um_cheesed_to_meet_you);
         return dot;
     }
 
@@ -143,7 +144,7 @@ public partial class obj_item_organ_tongue_rat : obj_item_organ_tongue
     // tg: code/game/machinery/dna_infuser/organ_sets/rat_organs.dm:135
     public virtual async DmTask its_on_the_mouse(mob_living_carbon offerer = null, mob_living taker = null)
     {
-        await offerer.say(I18n.T("For you, it's on the mouse."));
+        await offerer.say(I18n.T(Tx.for_you_its_on_the_mouse));
         await taker.add_mood_event("it_was_on_the_mouse", typeof(datum_mood_event_it_was_on_the_mouse));
     }
 

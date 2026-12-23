@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_tether;
 
 namespace Anomaly.Core.Tg;
 
@@ -122,7 +123,7 @@ public partial class datum_component_tether : datum_component
 
         if (!isturf(new_loc))
         {
-            to_chat(source, span_warning(I18n.T("[] prevents you from entering []!", tether_name, new_loc)));
+            to_chat(source, span_warning(I18n.T(Tx.prevents_you_from_entering, tether_name, new_loc)));
             return COMPONENT_MOVABLE_BLOCK_PRE_MOVE;
         }
 
@@ -135,7 +136,7 @@ public partial class datum_component_tether : datum_component
         {
             if (!istype(anchor, typeof(atom_movable)) || Dm.truthy(anchor.anchored) || anchor.move_resist > movable_source.move_force)
             {
-                to_chat(source, span_warning(I18n.T("[] runs out of slack and prevents you from moving!", tether_name)));
+                to_chat(source, span_warning(I18n.T(Tx.runs_out_of_slack_and_prevents_you, tether_name)));
                 return COMPONENT_MOVABLE_BLOCK_PRE_MOVE;
             }
 
@@ -143,7 +144,7 @@ public partial class datum_component_tether : datum_component
             if (!Dm.truthy(Waiting.NoSleep(try_adjust_position(anchor, new_loc as atom, source))))
             {
                 force_moving_target = FALSE;
-                to_chat(source, span_warning(I18n.T("[] runs out of slack and prevents you from moving!", tether_name)));
+                to_chat(source, span_warning(I18n.T(Tx.runs_out_of_slack_and_prevents_you, tether_name)));
                 return COMPONENT_MOVABLE_BLOCK_PRE_MOVE;
             }
 
@@ -155,14 +156,14 @@ public partial class datum_component_tether : datum_component
         {
             if (!istype(anchor, typeof(atom_movable)) || Dm.truthy(anchor.anchored) || anchor.move_resist > movable_source.move_force)
             {
-                to_chat(source, span_warning(I18n.T("[] runs out of slack and prevents you from moving!", tether_name)));
+                to_chat(source, span_warning(I18n.T(Tx.runs_out_of_slack_and_prevents_you, tether_name)));
                 return COMPONENT_MOVABLE_BLOCK_PRE_MOVE;
             }
 
             // If the tether would snag on something when we move, see if we could move to the side to get LOS back
             if (!Dm.truthy(Waiting.NoSleep(try_adjust_position(anchor, new_loc as atom, source))))
             {
-                to_chat(source, span_warning(I18n.T("[] catches on [] and prevents you from moving!", tether_name, blocker)));
+                to_chat(source, span_warning(I18n.T(Tx.catches_on_and_prevents_you_from_moving, tether_name, blocker)));
                 return COMPONENT_MOVABLE_BLOCK_PRE_MOVE;
             }
         }
@@ -341,7 +342,7 @@ public partial class datum_component_tether : datum_component
         // DEVIATION(DV923): a tether a nested move already snapped (try_adjust_position moving the other end) does not snap twice
         if (QDELETED(this) || parent is not atom atom_target)
             return;
-        atom_target.visible_message(span_warning(I18n.T("[]'s [] snaps!", atom_target, tether_name)), span_userdanger(I18n.T("Your [] snaps!", tether_name)), span_hear(I18n.T("You hear a cable snapping.")));
+        atom_target.visible_message(span_warning(I18n.T(Tx.s_snaps, atom_target, tether_name)), span_userdanger(I18n.T(Tx.your_snaps, tether_name)), span_hear(I18n.T(Tx.you_hear_a_cable_snapping)));
         playsound(atom_target, Dm.resource("sound/effects/snap.ogg"), 50, TRUE);
         qdel(this);
     }
@@ -395,20 +396,20 @@ public partial class datum_component_tether : datum_component
 
         if (!Dm.truthy(await user.can_perform_action(nearest_turf)))
         {
-            nearest_turf.balloon_alert(user, I18n.T("cannot reach!"));
+            nearest_turf.balloon_alert(user, I18n.T(Tx.cannot_reach));
             return;
         }
 
         DmList modifiers = params2list(@params) as DmList;
         if (Dm.truthy(LAZYACCESS(modifiers, CTRL_CLICK)))
         {
-            location.balloon_alert(user, I18n.T("cutting the tether..."));
+            location.balloon_alert(user, I18n.T(Tx.cutting_the_tether));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, user, (user == parent || user == tether_target) ? Dm.num(Dm.bitor(IGNORE_USER_LOC_CHANGE, IGNORE_TARGET_LOC_CHANGE)) : NONE)))
                 return;
 
             qdel(this);
-            location.balloon_alert(user, I18n.T("tether cut!"));
-            to_chat(parent, span_danger(I18n.T("Your [] has been cut!", tether_name)));
+            location.balloon_alert(user, I18n.T(Tx.tether_cut));
+            to_chat(parent, span_danger(I18n.T(Tx.your_has_been_cut, tether_name)));
             return;
         }
 
@@ -416,30 +417,30 @@ public partial class datum_component_tether : datum_component
         {
             if (Dm.num(cur_dist) >= Dm.num(max_dist))
             {
-                location.balloon_alert(user, I18n.T("no coil remaining!"));
+                location.balloon_alert(user, I18n.T(Tx.no_coil_remaining));
                 return;
             }
             cur_dist = Dm.num(cur_dist) + 1;
-            location.balloon_alert(user, I18n.T("tether extended"));
+            location.balloon_alert(user, I18n.T(Tx.tether_extended));
             return;
         }
 
         if (Dm.num(cur_dist) <= 0)
         {
-            location.balloon_alert(user, I18n.T("too short!"));
+            location.balloon_alert(user, I18n.T(Tx.too_short));
             return;
         }
 
         if (Dm.num(cur_dist) > CEILING(get_dist(parent, tether_target), 1))
         {
             cur_dist = Dm.num(cur_dist) - 1;
-            location.balloon_alert(user, I18n.T("tether shortened"));
+            location.balloon_alert(user, I18n.T(Tx.tether_shortened));
             return;
         }
 
         if (!ismovable(parent) && !ismovable(tether_target))
         {
-            location.balloon_alert(user, I18n.T("too short!"));
+            location.balloon_alert(user, I18n.T(Tx.too_short));
             return;
         }
 
@@ -449,17 +450,17 @@ public partial class datum_component_tether : datum_component
         if (istype(movable_parent, typeof(atom_movable)) && !Dm.truthy(movable_parent.anchored) && movable_parent.move_resist <= movable_target.move_force && Dm.truthy(await movable_parent.Move(get_step(movable_parent.loc, get_dir(movable_parent, movable_target)))))
         {
             cur_dist = Dm.num(cur_dist) - 1;
-            location.balloon_alert(user, I18n.T("tether shortened"));
+            location.balloon_alert(user, I18n.T(Tx.tether_shortened));
             return;
         }
 
         if (istype(movable_target, typeof(atom_movable)) && !Dm.truthy(movable_target.anchored) && movable_target.move_resist <= movable_parent.move_force && Dm.truthy(await movable_target.Move(get_step(movable_target.loc, get_dir(movable_target, movable_parent)))))
         {
             cur_dist = Dm.num(cur_dist) - 1;
-            location.balloon_alert(user, I18n.T("tether shortened"));
+            location.balloon_alert(user, I18n.T(Tx.tether_shortened));
             return;
         }
 
-        location.balloon_alert(user, I18n.T("too short!"));
+        location.balloon_alert(user, I18n.T(Tx.too_short));
     }
 }

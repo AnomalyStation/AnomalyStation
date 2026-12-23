@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_decloning;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_disease_decloning : datum_disease
             if (SPT_PROB(1.5f, seconds_per_tick))
                 await affected_mob.apply_status_effect(typeof(datum_status_effect_decloning));
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your skin feels strange.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_skin_feels_strange)));
         }
         else if (stage == 4)
         {
@@ -75,7 +76,7 @@ public partial class datum_disease_decloning : datum_disease
             if (SPT_PROB(1, seconds_per_tick))
                 await affected_mob.emote("drool");
             if (SPT_PROB(2.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your skin starts degrading!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_skin_starts_degrading)));
             if (SPT_PROB(5, seconds_per_tick))
             {
                 await affected_mob.apply_status_effect(typeof(datum_status_effect_decloning));

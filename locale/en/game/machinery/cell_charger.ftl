@@ -1,0 +1,14 @@
+theres-in-the-charger = There's { $a1 } in the charger.
+text = \a { $a1 }
+no-cell = no cell
+current-charge = Current charge: { $a1 }%.
+the-status-display-reads-charging-power = The status display reads: Charging power: <b>{ $a1 }</b>.
+is-broken = { $a1 } is broken!
+isnt-attached-to-the-ground = { $a1 } isn't attached to the ground!
+there-is-already-a-cell-in-the = There is already a cell in the charger!
+blinks-red-as-you-try-to-insert = { $a1 } blinks red as you try to insert the cell!
+inserts-a-cell-into = { $a1 } inserts a cell into { $a2 }.
+you-insert-a-cell-into = You insert a cell into { $a1 }.
+removes-from = { $a1 } removes { $a2 } from { $a3 }.
+you-remove-from = You remove { $a1 } from { $a2 }.
+you-telekinetically-remove-from = You telekinetically remove { $a1 } from { $a2 }.

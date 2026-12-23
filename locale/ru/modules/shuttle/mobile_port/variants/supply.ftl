@@ -1,0 +1,22 @@
+# machine draft
+kitchen-produce-freezer = кухонная морозильная камера для продуктов
+# machine draft
+produce-order-for-the-kitchen-deliver-to = Заказ продуктов для Кухни, доставьте шеф-повару как можно скорее.
+# machine draft
+order-had-the-following-orders-adjusted = В заказе №{ $a1 } ({ $a2 }) были скорректированы следующие позиции<br>{ $a3 }<br>.
+# machine draft
+goody-order-size-exceeds-free-shipping-l = Размер заказа Goody превышает лимит бесплатной доставки: взимается сбор за доставку { $a1 } { $a2 }.
+# BandaStation: code/modules/events/shuttle_loan/shuttle_loan_event.dm
+cargo = Отдел снабжения: { $a1 }
+# machine draft
+cargo-order-rejected-due-to-lack-of = Заказ карго №{ $a1 } отклонён из-за нехватки средств. Требуется { $a2 }: { $a3 }
+# machine draft
+cargo-order-has-shipped = Грузовой заказ №{ $a1 } отправлен.
+# machine draft
+have-been-charged-to-your-bank-account = {" "}{ $a1 } { $a2 } списано с вашего банковского счёта
+# machine draft
+nobody-department-order = никто (заказ отдела)
+# machine draft
+goody-crate-purchased-by = ящик с подарками — куплен: { $a1 }
+# machine draft
+goody-case-purchased-by = кейс с подарками — куплен: { $a1 }

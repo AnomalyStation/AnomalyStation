@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_crates_large;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_structure_closet_crate_large : obj_structure_closet_cra
     {
         add_fingerprint(user);
         if (!Dm.truthy(await tear_manifest(user)))
-            to_chat(user, span_warning(I18n.T("You need a crowbar to pry this open!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_a_crowbar_to_pry_this)));
         return null;
     }
 
@@ -39,7 +40,7 @@ public partial class obj_structure_closet_crate_large : obj_structure_closet_cra
         if (Dm.truthy(user.combat_mode))
             return ITEM_INTERACT_SKIP_TO_ATTACK; //Stops it from opening and turning invisible when items are used on it.
 
-        to_chat(user, span_warning(I18n.T("You need a crowbar to pry this open!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_need_a_crowbar_to_pry_this)));
         return ITEM_INTERACT_BLOCKING; //Just stop. Do nothing. Don't turn into an invisible sprite. Don't open like a locker.
                                       //The large crate has no non-attack interactions other than the crowbar, anyway.
     }
@@ -51,9 +52,9 @@ public partial class obj_structure_closet_crate_large : obj_structure_closet_cra
             await tear_manifest(user);
         if (!Dm.truthy(await open(user)))
             return ITEM_INTERACT_BLOCKING;
-        user.visible_message(span_notice(I18n.T("[] pries \\the [] open.", user, this)),
-            span_notice(I18n.T("You pry open \\the [].", this)),
-            span_hear(I18n.T("You hear splitting wood.")));
+        user.visible_message(span_notice(I18n.T(Tx.pries_open, user, this)),
+            span_notice(I18n.T(Tx.you_pry_open, this)),
+            span_hear(I18n.T(Tx.you_hear_splitting_wood)));
         playsound(loc, "sound/items/weapons/slashmiss.ogg", 75, TRUE);
 
         turf dump = get_turf(this);

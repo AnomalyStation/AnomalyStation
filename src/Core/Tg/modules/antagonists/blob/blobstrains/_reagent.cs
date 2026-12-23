@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_blobstrains__reagent;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,9 +65,9 @@ public partial class datum_reagent_blob : datum_reagent
         await base.New(__extra);
 
         if (Dm.eq(name, "Unknown"))
-            description = I18n.T("shouldn't exist and you should adminhelp immediately.");
+            description = I18n.T(Tx.shouldnt_exist_and_you_should_adminhelp);
         else if (Dm.eq(description, ""))
-            description = I18n.T("[] is the reagent created by that type of blob.", name);
+            description = I18n.T(Tx.is_the_reagent_created_by_that_type, name);
     }
 
     /// Used by blob reagents to calculate the reaction volume they should use when exposing mobs.

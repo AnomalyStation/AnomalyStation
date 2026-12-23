@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_robot_inventory;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,13 +44,13 @@ public partial class mob_living_silicon_robot : mob_living_silicon
 
         if (Dm.truthy(activated(item_module)))
         {
-            to_chat(this, span_warning(I18n.T("That module is already activated.")));
+            to_chat(this, span_warning(I18n.T(Tx.that_module_is_already_activated)));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(disabled_modules, BORG_MODULE_ALL_DISABLED)))
         {
-            to_chat(this, span_warning(I18n.T("All modules are disabled!")));
+            to_chat(this, span_warning(I18n.T(Tx.all_modules_are_disabled)));
             return FALSE;
         }
 
@@ -58,7 +59,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
 
         if (!Dm.truthy(first_free_slot) || Dm.truthy(is_invalid_module_number(first_free_slot)))
         {
-            to_chat(this, span_warning(I18n.T("Deactivate a module first!")));
+            to_chat(this, span_warning(I18n.T(Tx.deactivate_a_module_first)));
             return FALSE;
         }
 
@@ -95,7 +96,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
 
         if (newloc != model)
         {
-            to_chat(this, span_notice(I18n.T("You can't drop your [] module.", item_dropping.name)));
+            to_chat(this, span_notice(I18n.T(Tx.you_cant_drop_your_module, item_dropping.name)));
             return FALSE;
         }
 
@@ -144,15 +145,15 @@ public partial class mob_living_silicon_robot : mob_living_silicon
                 disabled_modules = Dm.bitor(disabled_modules, BORG_MODULE_ALL_DISABLED);
 
                 playsound(this, Dm.resource("sound/machines/warning-buzzer.ogg"), 75, TRUE, TRUE);
-                audible_message(span_warning(I18n.T("[] sounds an alarm! \"CRITICAL ERROR: ALL modules OFFLINE.\"", this)));
+                audible_message(span_warning(I18n.T(Tx.sounds_an_alarm_critical_error_all_modul, this)));
 
                 if (builtInCamera != null)
                 {
                     builtInCamera.camera_enabled = FALSE;
-                    to_chat(this, span_userdanger(I18n.T("CRITICAL ERROR: Built in security camera OFFLINE.")));
+                    to_chat(this, span_userdanger(I18n.T(Tx.critical_error_built_in_security_camera)));
                 }
 
-                to_chat(this, span_userdanger(I18n.T("CRITICAL ERROR: ALL modules OFFLINE.")));
+                to_chat(this, span_userdanger(I18n.T(Tx.critical_error_all_modules_offline)));
                 break;
 
             case BORG_CHOOSE_MODULE_TWO:
@@ -162,8 +163,8 @@ public partial class mob_living_silicon_robot : mob_living_silicon
                 disabled_modules = Dm.bitor(disabled_modules, BORG_MODULE_TWO_DISABLED);
 
                 playsound(this, Dm.resource("sound/machines/warning-buzzer.ogg"), 60, TRUE, TRUE);
-                audible_message(span_warning(I18n.T("[] sounds an alarm! \"SYSTEM ERROR: Module [] OFFLINE.\"", this, module_num)));
-                to_chat(this, span_userdanger(I18n.T("SYSTEM ERROR: Module [] OFFLINE.", module_num)));
+                audible_message(span_warning(I18n.T(Tx.sounds_an_alarm_system_error_module_offl, this, module_num)));
+                to_chat(this, span_userdanger(I18n.T(Tx.system_error_module_offline, module_num)));
                 break;
 
             case BORG_CHOOSE_MODULE_THREE:
@@ -173,8 +174,8 @@ public partial class mob_living_silicon_robot : mob_living_silicon
                 disabled_modules = Dm.bitor(disabled_modules, BORG_MODULE_THREE_DISABLED);
 
                 playsound(this, Dm.resource("sound/machines/warning-buzzer.ogg"), 50, TRUE, TRUE);
-                audible_message(span_warning(I18n.T("[] sounds an alarm! \"SYSTEM ERROR: Module [] OFFLINE.\"", this, module_num)));
-                to_chat(this, span_userdanger(I18n.T("SYSTEM ERROR: Module [] OFFLINE.", module_num)));
+                audible_message(span_warning(I18n.T(Tx.sounds_an_alarm_system_error_module_offl, this, module_num)));
+                to_chat(this, span_userdanger(I18n.T(Tx.system_error_module_offline, module_num)));
                 break;
         }
 
@@ -216,7 +217,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
                 if (builtInCamera != null)
                 {
                     builtInCamera.camera_enabled = TRUE;
-                    to_chat(this, span_notice(I18n.T("You hear your built in security camera focus adjust as it comes back online!")));
+                    to_chat(this, span_notice(I18n.T(Tx.you_hear_your_built_in_security_camera)));
                 }
                 break;
 
@@ -235,7 +236,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
                 break;
         }
 
-        to_chat(this, span_notice(I18n.T("ERROR CLEARED: Module [] back online.", module_num)));
+        to_chat(this, span_notice(I18n.T(Tx.error_cleared_module_back_online, module_num)));
         atom_movable_screen_robot_module_slot module = hud_used?.screen_objects?[datum_hud.HUD_KEY_HAND_SLOT(module_num)] as atom_movable_screen_robot_module_slot;
         if (module != null)
             module.icon_state = Dm.str(module.base_icon_state);

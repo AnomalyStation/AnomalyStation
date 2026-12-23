@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_misc_shuttle_remote;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_shuttle_remote : obj_item
         object dot = await base.examine(user, __extra);
         obj_machinery_computer_shuttle our_computer = computer_ref?.resolve() as obj_machinery_computer_shuttle;
         if (Dm.truthy(may_change_docks) && our_computer != null)
-            Dm.append(ref dot, span_notice(I18n.T("You can change where the [] docks using [].", get_area_name(SSshuttle.getShuttle(our_computer.shuttleId) as atom), EXAMINE_HINT(I18n.T("alt-right-click")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_change_where_the_docks_using, get_area_name(SSshuttle.getShuttle(our_computer.shuttleId) as atom), EXAMINE_HINT(I18n.T(Tx.alt_right_click)))));
         return dot;
     }
 
@@ -60,20 +61,20 @@ public partial class obj_item_shuttle_remote : obj_item
             return NONE;
         if (our_computer != null || our_port != null)
         {
-            balloon_alert(user, I18n.T("already linked!"));
+            balloon_alert(user, I18n.T(Tx.already_linked));
             return ITEM_INTERACT_BLOCKING;
         }
         var new_computer = (obj_machinery_computer_shuttle)interacting_with;
         if (new_computer.remote_ref != null || !Dm.truthy(new_computer.may_be_remote_controlled))
         {
-            balloon_alert(user, I18n.T("occupied signal!"));
+            balloon_alert(user, I18n.T(Tx.occupied_signal));
             return ITEM_INTERACT_BLOCKING;
         }
         new_computer.remote_ref = WEAKREF(this) as datum_weakref;
         computer_ref = WEAKREF(new_computer) as datum_weakref;
         our_port = SSshuttle.getShuttle(new_computer.shuttleId) as obj_docking_port_mobile;
         playsound(this, Dm.resource("sound/machines/beep/beep.ogg"), 30);
-        balloon_alert(user, I18n.T("linked"));
+        balloon_alert(user, I18n.T(Tx.linked));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -96,7 +97,7 @@ public partial class obj_item_shuttle_remote : obj_item
 
         if (home == dock || Dm.eq(Dm.text("[]_custom", our_computer.shuttleId), dock.shuttle_id))
         {
-            object sw__1 = await tgui_alert(user, send_off_text, I18n.T("Send Off Shuttle?"), send_off_options);
+            object sw__1 = await tgui_alert(user, send_off_text, I18n.T(Tx.send_off_shuttle), send_off_options);
             if (Dm.eq(sw__1, "Yes"))
                 destination = away.shuttle_id;
         }
@@ -112,7 +113,7 @@ public partial class obj_item_shuttle_remote : obj_item
                     break;
                 }
             }
-            object sw__2 = await tgui_alert(user, send_off_text, I18n.T("Call Shuttle?"), send_off_options);
+            object sw__2 = await tgui_alert(user, send_off_text, I18n.T(Tx.call_shuttle), send_off_options);
             if (Dm.eq(sw__2, "Yes"))
                 destination = home.shuttle_id;
             else if (Dm.eq(sw__2, "Send to custom"))
@@ -123,7 +124,7 @@ public partial class obj_item_shuttle_remote : obj_item
             return null;
         if (!Dm.truthy(our_port.canDock(SSshuttle.getDock(destination) as obj_docking_port_stationary)))
         {
-            balloon_alert(user, I18n.T("destination occupied!"));
+            balloon_alert(user, I18n.T(Tx.destination_occupied));
             return null;
         }
         await transit_shuttle(user, destination);
@@ -150,11 +151,11 @@ public partial class obj_item_shuttle_remote : obj_item
         }
         if (destination_names.len < 1)
         {
-            balloon_alert(user, I18n.T("no valid destinations!"));
+            balloon_alert(user, I18n.T(Tx.no_valid_destinations));
             return NONE;
         }
-        object picked_home = await tgui_input_list(user, I18n.T("choose which dock to designate as the shuttle's home point..."), I18n.T("Choose Home Dock"), destination_names);
-        object picked_away = await tgui_input_list(user, I18n.T("choose which dock to designate as the shuttle's away point..."), I18n.T("Choose Away Dock"), destination_names);
+        object picked_home = await tgui_input_list(user, I18n.T(Tx.choose_which_dock_to_designate_as_the), I18n.T(Tx.choose_home_dock), destination_names);
+        object picked_away = await tgui_input_list(user, I18n.T(Tx.choose_which_dock_to_designate_as_the_2), I18n.T(Tx.choose_away_dock), destination_names);
         if (Dm.truthy(picked_home) && Dm.truthy(await can_use(user)))
             shuttle_home_id = LAZYACCESS(destination_ids, picked_home) as string;
         if (Dm.truthy(picked_away) && Dm.truthy(await can_use(user)))
@@ -170,32 +171,32 @@ public partial class obj_item_shuttle_remote : obj_item
             return FALSE;
         if (Dm.truthy(is_reserved_level(loc.z)))
         {
-            balloon_alert(user, I18n.T("can't use here!"));
+            balloon_alert(user, I18n.T(Tx.cant_use_here));
             return FALSE;
         }
         if (our_computer == null)
         {
-            balloon_alert(user, I18n.T("no nav computer!"));
+            balloon_alert(user, I18n.T(Tx.no_nav_computer));
             return FALSE;
         }
         if (Dm.truthy(our_computer.locked))
         {
-            balloon_alert(user, I18n.T("nav computer locked!"));
+            balloon_alert(user, I18n.T(Tx.nav_computer_locked));
             return FALSE;
         }
         if (!Dm.eq(our_port.mode, SHUTTLE_IDLE))
         {
-            balloon_alert(user, I18n.T("engines recharging!"));
+            balloon_alert(user, I18n.T(Tx.engines_recharging));
             return FALSE;
         }
         if (!Dm.truthy(our_port.canDock(SSshuttle.getDock(shuttle_home_id) as obj_docking_port_stationary)))
         {
-            balloon_alert(user, I18n.T("home dock occupied!"));
+            balloon_alert(user, I18n.T(Tx.home_dock_occupied));
             return FALSE;
         }
         if (!Dm.truthy(our_port.canDock(SSshuttle.getDock(shuttle_away_id) as obj_docking_port_stationary)))
         {
-            balloon_alert(user, I18n.T("away dock occupied!"));
+            balloon_alert(user, I18n.T(Tx.away_dock_occupied));
             return FALSE;
         }
         return TRUE;

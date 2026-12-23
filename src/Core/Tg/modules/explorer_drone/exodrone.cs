@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_explorer_drone_exodrone;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,13 +132,13 @@ public partial class obj_item_exodrone : obj_item
         switch (drone_status)
         {
             case EXODRONE_TRAVEL:
-                return Dm.truthy(travel_target) ? I18n.T("Traveling to [].", travel_target.display_name()) : I18n.T("Traveling back to station.");
+                return Dm.truthy(travel_target) ? I18n.T(Tx.traveling_to, travel_target.display_name()) : I18n.T(Tx.traveling_back_to_station);
             case EXODRONE_EXPLORATION:
             case EXODRONE_ADVENTURE:
             case EXODRONE_BUSY:
-                return I18n.T("Exploring [].", Dm.truthy(location?.display_name()) ? location.display_name() : "ERROR"); // better safe than sorry.
+                return I18n.T(Tx.exploring, Dm.truthy(location?.display_name()) ? location.display_name() : "ERROR"); // better safe than sorry.
             case EXODRONE_IDLE:
-                return I18n.T("Idle.");
+                return I18n.T(Tx.idle);
         }
         return null;
     }
@@ -170,10 +171,10 @@ public partial class obj_item_exodrone : obj_item
             await pad.fuel_up(this);
             await pad.launch_effect();
             last_pad = WEAKREF(pad) as datum_weakref;
-            drone_log__proc(I18n.T("Launched from [] and set course for []", pad.name, target_site.display_name()));
+            drone_log__proc(I18n.T(Tx.launched_from_and_set_course_for, pad.name, target_site.display_name()));
         }
         else
-            drone_log__proc(I18n.T("Launched from [] and set course for []", location.display_name(), Dm.truthy(target_site) ? target_site.display_name() : station_name()));
+            drone_log__proc(I18n.T(Tx.launched_from_and_set_course_for, location.display_name(), Dm.truthy(target_site) ? target_site.display_name() : station_name()));
         set_status(EXODRONE_TRAVEL);
         await moveToNullspace();
         float distance_to_travel = Dm.truthy(target_site) ? target_site.distance : location.distance; //If we're going home distance is distance of our current location
@@ -202,12 +203,12 @@ public partial class obj_item_exodrone : obj_item
             if (Dm.truthy(exodrone_launcher))
             {
                 await forceMove(get_turf(exodrone_launcher) as atom);
-                drone_log__proc(I18n.T("Arrived at []. Landing at [].", station_name(), exodrone_launcher));
+                drone_log__proc(I18n.T(Tx.arrived_at_landing_at, station_name(), exodrone_launcher));
             }
             else
             {
                 turf drop_zone = await drop_somewhere_on_station() as turf;
-                drone_log__proc(I18n.T("Arrived at []. Emergency landing at [].", station_name(), drop_zone.loc.name));
+                drone_log__proc(I18n.T(Tx.arrived_at_emergency_landing_at, station_name(), drop_zone.loc.name));
             }
             set_status(EXODRONE_IDLE);
         }
@@ -263,7 +264,7 @@ public partial class obj_item_exodrone : obj_item
         foreach (obj cargo in Dm.each<obj>(contents))
             Dm.append(ref dot, Dm.list(Dm.list(Dm.kv("type", "cargo"), Dm.kv("name", cargo.name), Dm.kv("ref", REF(cargo)))));
         for (float __ = 1, __end = Dm.num(space_left()); __ <= __end; __++)
-            Dm.append(ref dot, Dm.list(Dm.list(Dm.kv("type", "empty"), Dm.kv("name", I18n.T("Free space")))));
+            Dm.append(ref dot, Dm.list(Dm.list(Dm.kv("type", "empty"), Dm.kv("name", I18n.T(Tx.free_space)))));
         return dot;
     }
 
@@ -275,11 +276,11 @@ public partial class obj_item_exodrone : obj_item
         if (Dm.truthy(space_left()))
         {
             await loot.forceMove(this);
-            drone_log__proc(I18n.T("Acquired [].", loot.name));
+            drone_log__proc(I18n.T(Tx.acquired, loot.name));
         }
         else
         {
-            drone_log__proc(I18n.T("Abandoned [] due to lack of space.", loot.name));
+            drone_log__proc(I18n.T(Tx.abandoned_due_to_lack_of_space, loot.name));
             if (Dm.truthy(delete_on_failure))
                 qdel(loot);
         }
@@ -324,7 +325,7 @@ public partial class obj_item_exodrone : obj_item
             }
             if (!Dm.truthy(length(events_to_encounter)))
             {
-                drone_log__proc(I18n.T("It seems there's nothing interesting left around [].", location.name));
+                drone_log__proc(I18n.T(Tx.it_seems_theres_nothing_interesting_left, location.name));
                 return;
             }
             datum_exploration_event encountered_event = pick(events_to_encounter) as datum_exploration_event;
@@ -490,16 +491,16 @@ public partial class obj_item_exodrone : obj_item
             {
                 obj_machinery_exodrone_launcher pad = Dm.locate<obj_machinery_exodrone_launcher>(loc);
                 if (!Dm.truthy(pad))
-                    return I18n.T("No launcher");
+                    return I18n.T(Tx.no_launcher);
                 if (!Dm.truthy(pad.fuel_canister))
-                    return I18n.T("No fuel in launcher");
+                    return I18n.T(Tx.no_fuel_in_launcher);
                 if (pad.fuel_canister.uses <= 0)
-                    return I18n.T("Launcher fuel used up");
+                    return I18n.T(Tx.launcher_fuel_used_up);
                 return FALSE;
             }
             case EXODRONE_EXPLORATION:
                 if (Dm.truthy(current_event_ui_data))
-                    return I18n.T("Busy");
+                    return I18n.T(Tx.busy);
                 return FALSE;
             default:
                 return "";
@@ -511,7 +512,7 @@ public partial class obj_item_exodrone : obj_item
     public virtual async DmTask damage(object amount = null)
     {
         await take_damage(amount);
-        drone_log__proc(I18n.T("Sustained [] damage.", amount));
+        drone_log__proc(I18n.T(Tx.sustained_damage, amount));
     }
 
     // tg: code/modules/explorer_drone/exodrone.dm:343
@@ -572,7 +573,7 @@ public partial class obj_machinery_exodrone_launcher : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(fuel_canister))
-            Dm.append(ref dot, span_notice(I18n.T("You can remove the [] with a <b>prying tool</b>.", fuel_canister)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_remove_the_with_a_prying, fuel_canister)));
         return dot;
     }
 
@@ -583,7 +584,7 @@ public partial class obj_machinery_exodrone_launcher : obj_machinery
         {
             if (Dm.truthy(fuel_canister))
             {
-                to_chat(user, span_warning(I18n.T("There's already fuel loaded inside []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.theres_already_fuel_loaded_inside, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -612,7 +613,7 @@ public partial class obj_machinery_exodrone_launcher : obj_machinery
         if (!Dm.truthy(fuel_canister))
             return null;
 
-        to_chat(user, span_notice(I18n.T("You remove [] from [].", fuel_canister, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from, fuel_canister, this)));
         await fuel_canister.forceMove(drop_location() as atom);
         fuel_canister = null;
         await update_icon();

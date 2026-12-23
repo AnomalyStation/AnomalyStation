@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_megafauna_ash_drake;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,14 +96,14 @@ public partial class obj_item_melee_ghost_sword : obj_item_melee
     {
         if (!(summon_cooldown <= world.time)) // COOLDOWN_FINISHED(src, summon_cooldown), inline (rules 11.1 (a))
         {
-            to_chat(user, span_warning(I18n.T("You just recently called out for aid. You don't want to annoy the spirits!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_just_recently_called_out_for_aid)));
             return null;
         }
 
         summon_cooldown = world.time + 60 * SECONDS; // COOLDOWN_START(src, summon_cooldown, 60 SECONDS)
-        to_chat(user, span_notice(I18n.T("You call out for aid, attempting to summon spirits to your side.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_call_out_for_aid_attempting_to)));
         notify_ghosts(
-            I18n.T("[] is raising [] []!", user.real_name, user.p_their(), name),
+            I18n.T(Tx.is_raising, user.real_name, user.p_their(), name),
             source: user,
             ignore_key: POLL_IGNORE_SPECTRAL_BLADE,
             header: "Spectral blade"
@@ -146,7 +147,7 @@ public partial class obj_item_melee_ghost_sword : obj_item_melee
     public override async DmTask<object> attack__proc(mob_living target_mob = null, mob_living user = null, DmList modifiers = null, object attack_modifiers = null, params object[] __extra)
     {
         object ghost_counter = await ghost_check();
-        user.visible_message(span_danger(I18n.T("[] strikes with the force of [] vengeful spirits!", user, ghost_counter)));
+        user.visible_message(span_danger(I18n.T(Tx.strikes_with_the_force_of_vengeful_spiri, user, ghost_counter)));
         return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
     }
 
@@ -160,7 +161,7 @@ public partial class obj_item_melee_ghost_sword : obj_item_melee
         damage_type ??= BRUTE;
         float ghost_counter = Dm.num(await ghost_check());
         final_block_chance += clamp((ghost_counter * 5), 0, 75);
-        owner.visible_message(span_danger(I18n.T("[] is protected by a ring of [] ghosts!", owner, ghost_counter)));
+        owner.visible_message(span_danger(I18n.T(Tx.is_protected_by_a_ring_of_ghosts, owner, ghost_counter)));
         return await base.hit_reaction(owner, hitby, attack_text, final_block_chance, damage, attack_type, damage_type);
     }
 }
@@ -181,7 +182,7 @@ public partial class obj_item_dragons_blood : obj_item
 
         if (random == 1)
         {
-            to_chat(user, span_danger(I18n.T("Your appearance morphs to that of a very small humanoid ash dragon! You get to look like a freak with just a fragment of their abilities.")));
+            to_chat(user, span_danger(I18n.T(Tx.your_appearance_morphs_to_that_of_a)));
             consumer.dna.features = Dm.list(
                 Dm.kv(FEATURE_MUTANT_COLOR, "#A02720"),
                 Dm.kv(FEATURE_TAIL_LIZARD, "Dark Tiger"),
@@ -203,18 +204,18 @@ public partial class obj_item_dragons_blood : obj_item
         }
         else if (random == 2)
         {
-            to_chat(user, span_danger(I18n.T("Your flesh begins to melt! Miraculously, you seem fine otherwise.")));
+            to_chat(user, span_danger(I18n.T(Tx.your_flesh_begins_to_melt_miraculously_y)));
             consumer.set_species(typeof(datum_species_skeleton));
         }
         else if (random == 3)
         {
-            to_chat(user, span_danger(I18n.T("Power courses through you! You can now shift your form at will.")));
+            to_chat(user, span_danger(I18n.T(Tx.power_courses_through_you_you_can_now)));
             datum_action_cooldown_spell_shapeshift_dragon dragon_shapeshift = Dm.@new<datum_action_cooldown_spell_shapeshift_dragon>((object)user.mind ?? user);
             await dragon_shapeshift.Grant(user);
         }
         else if (random == 4)
         {
-            to_chat(user, span_danger(I18n.T("You feel like you could walk straight through lava now.")));
+            to_chat(user, span_danger(I18n.T(Tx.you_feel_like_you_could_walk_straight)));
             ADD_TRAIT(user, TRAIT_LAVA_IMMUNE, type);
         }
 
@@ -264,7 +265,7 @@ public partial class obj_item_lava_staff : obj_item
                 return ITEM_INTERACT_FAILURE;
 
             use_cooldown = world.time + reset_cooldown; // COOLDOWN_START(src, use_cooldown, reset_cooldown)
-            user.visible_message(span_danger(I18n.T("[] turns the [] into []!", user, old_name__1, reset_string)));
+            user.visible_message(span_danger(I18n.T(Tx.turns_the_into, user, old_name__1, reset_string)));
             playsound(target_turf, Dm.resource("sound/effects/magic/fireball.ogg"), 200, TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -272,7 +273,7 @@ public partial class obj_item_lava_staff : obj_item
         obj_effect_temp_visual_lavastaff lava_visual = Dm.@new<obj_effect_temp_visual_lavastaff>(target_turf);
         lava_visual.alpha = 0;
         animate(lava_visual, Dm.named("alpha", 255), Dm.named("time", create_delay));
-        user.visible_message(span_danger(I18n.T("[] points [] at []!", user, this, target_turf)));
+        user.visible_message(span_danger(I18n.T(Tx.points_at, user, this, target_turf)));
         use_cooldown = world.time + (create_delay + 1); // COOLDOWN_START(src, use_cooldown, create_delay + 1)
 
         if (!Dm.truthy(await do_after(user, create_delay, target_turf)))
@@ -291,7 +292,7 @@ public partial class obj_item_lava_staff : obj_item
         }
         target_turf = (turf_open)turf.dm_identity(target_turf); // TURF-IDENTITY: tg's target_turf names the cell, the lava from here on
 
-        user.visible_message(span_danger(I18n.T("[] turns the [] into []!", user, old_name, transform_string)));
+        user.visible_message(span_danger(I18n.T(Tx.turns_the_into, user, old_name, transform_string)));
         message_admins(Dm.text("[] fired the lava staff at []", ADMIN_LOOKUPFLW(user), ADMIN_VERBOSEJMP(target_turf)));
         user.log_message(Dm.text("fired the lava staff at [].", AREACOORD(target_turf)), LOG_ATTACK);
         use_cooldown = world.time + create_cooldown; // COOLDOWN_START(src, use_cooldown, create_cooldown)

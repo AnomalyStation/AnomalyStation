@@ -1,0 +1,10 @@
+a-dark-presence-stops-you-from-absorbing = A dark presence stops you from absorbing the crystal.
+you-feel-a-bit-safer-but-a = You feel a bit safer... but a demonic presence lurks in the back of your head...
+this-power-cannot-be-used-if-your = This power cannot be used if your entire mortal body is disintegrated...
+you-see-s-soul-dragged-out-of = You see { $a1 }'s soul dragged out of their body!
+you-feel-your-soul-dragged-away-to = You feel your soul dragged away to a fresh body!
+you-blink-and-find-yourself-in-feeling = You blink and find yourself in { $a1 }... feeling a bit darker.
+you-activate = You activate { $a1 }.
+you-deactivate = You deactivate { $a1 }.
+the-shoes-are-enabled = The shoes are enabled.
+the-shoes-are-disabled = The shoes are disabled.

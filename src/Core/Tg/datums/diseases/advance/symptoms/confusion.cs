@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_confusion;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,11 +52,11 @@ public partial class datum_symptom_confusion : datum_symptom
         if (advanced_disease.stage == 1 || advanced_disease.stage == 2 || advanced_disease.stage == 3 || advanced_disease.stage == 4)
         {
             if (prob(base_message_chance) && !Dm.truthy(suppress_warning))
-                to_chat(infected_mob, span_warning(I18n.T(Dm.str(pick(Dm.list("Your head hurts.", "Your mind blanks for a moment."))))));
+                to_chat(infected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.your_head_hurts), I18n.T(Tx.your_mind_blanks_for_a_moment))))));
         }
         else
         {
-            to_chat(infected_mob, span_userdanger(I18n.T("You can't think straight!")));
+            to_chat(infected_mob, span_userdanger(I18n.T(Tx.you_cant_think_straight)));
             await infected_mob.adjust_confusion_up_to(16 * SECONDS * Dm.num(power), 30 * SECONDS);
             if (Dm.truthy(brain_damage))
             {

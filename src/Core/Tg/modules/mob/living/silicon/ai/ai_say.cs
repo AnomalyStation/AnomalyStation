@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_ai_say;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         // Unless forced is set, as that's probably stating laws or something.
         if (!Dm.truthy(forced) && Dm.truthy(config.Get(typeof(datum_config_entry_flag_silent_ai)))) /* CONFIG_GET(flag/silent_ai) */
         {
-            to_chat(this, span_danger(I18n.T("The ability for AIs to speak is currently disabled via server config.")));
+            to_chat(this, span_danger(I18n.T(Tx.the_ability_for_ais_to_speak_is)));
             return FALSE;
         }
         return await base.try_speak(message, ignore_spam, forced, filterproof);
@@ -62,7 +63,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             return FALSE;
         if (!Dm.truthy(radio_enabled)) //AI cannot speak if radio is disabled (via intellicard) or depowered.
         {
-            to_chat(this, span_danger(I18n.T("Your radio transmitter is offline!")));
+            to_chat(this, span_danger(I18n.T(Tx.your_radio_transmitter_is_offline)));
             return FALSE;
         }
 
@@ -109,7 +110,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         // Only continue if there is a hologram and its master is the user.
         if (current is not obj_machinery_holopad active_pad || !Dm.truthy(active_pad.masters[this]))
         {
-            to_chat(this, span_alert(I18n.T("No holopad connected.")));
+            to_chat(this, span_alert(I18n.T(Tx.no_holopad_connected)));
             return;
         }
 
@@ -165,7 +166,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         ref float announcing_vox = ref TgState.Current.mob_living_silicon_ai__announcing_vox; // var/static/announcing_vox: Stores the time of the last announcement
         if (announcing_vox > world.time)
         {
-            to_chat(this, span_notice(I18n.T("Please wait [].", DisplayTimeText(announcing_vox - world.time))));
+            to_chat(this, span_notice(I18n.T(Tx.please_wait, DisplayTimeText(announcing_vox - world.time))));
             return;
         }
 
@@ -187,7 +188,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
         if (Dm.truthy(control_disabled))
         {
-            to_chat(this, span_warning(I18n.T("Wireless interface disabled, unable to interact with announcement PA.")));
+            to_chat(this, span_warning(I18n.T(Tx.wireless_interface_disabled_unable_to_in)));
             return;
         }
 
@@ -211,7 +212,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
         if (Dm.truthy(incorrect_words.len))
         {
-            to_chat(this, span_notice(I18n.T("These words are not available on the announcement system: [].", english_list(incorrect_words))));
+            to_chat(this, span_notice(I18n.T(Tx.these_words_are_not_available_on_the, english_list(incorrect_words))));
             return;
         }
 

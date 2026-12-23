@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_exploration;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,18 +70,18 @@ public partial class datum_experiment_exploration_scan_random : datum_experiment
         if (Dm.truthy(length(possible_random_conditions)))
             required_condition = pick(possible_random_conditions) as Type;
         DmList name_parts = Dm.list();
-        Dm.append(ref name_parts, I18n.T("[] scan of", required_scan_type));
+        Dm.append(ref name_parts, I18n.T(Tx.scan_of, required_scan_type));
         if (Dm.truthy(required_site_type))
         {
             Type site = required_site_type;
             Dm.append(ref name_parts, Dm.initial(site, (datum_exploration_site p) => p.name));
         }
         else
-            Dm.append(ref name_parts, I18n.T("site"));
+            Dm.append(ref name_parts, I18n.T(Tx.site));
         if (Dm.truthy(required_condition))
         {
             Type condition = required_condition;
-            Dm.append(ref name_parts, I18n.T("affected by \\the []", Dm.initial(condition, (datum_scan_condition p) => p.name)));
+            Dm.append(ref name_parts, I18n.T(Tx.affected_by, Dm.initial(condition, (datum_scan_condition p) => p.name)));
         }
         name = (string)capitalize(name_parts.Join(""));
         description = name;

@@ -1,0 +1,9 @@
+enter-the-custom-name-for-this-beacon = Enter the custom name for this beacon
+beacon-reclassification = Beacon Reclassification
+beacon-renamed = beacon renamed
+unlocked = unlocked
+locked = locked
+khz-is-printed-on-the-side = '{ $a1 } kHz' is printed on the side.
+the-blinking-red-light-on-the-front = The blinking red light on the front indicates that this beacon is LOCKED.
+the-blinking-green-light-on-the-front = The blinking green light on the front indicates that this beacon is operating normally.
+the-backside-has-instructions-in-various = The backside has instructions in various galactic languages detailing how this can be deployed <b>in hand</b> without any special tools.

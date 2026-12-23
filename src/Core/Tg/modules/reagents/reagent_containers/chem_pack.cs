@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_chem_pack;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_reagent_containers_chem_pack : obj_item_reagent_co
 
         if (iscarbon(user) && (HAS_TRAIT(user, TRAIT_CLUMSY) && prob(50)))
         {
-            to_chat(user, span_warning(I18n.T("Uh... whoops! You accidentally spill the content of the bag onto yourself.")));
+            to_chat(user, span_warning(I18n.T(Tx.uh_whoops_you_accidentally_spill_the_con)));
             await splash_reagents(user, user, allow_closed_splash: TRUE);
             return CLICK_ACTION_BLOCKING;
         }
@@ -40,9 +41,9 @@ public partial class obj_item_reagent_containers_chem_pack : obj_item_reagent_co
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(Dm.bitand((reagents as datum_reagents).flags, SEALED_CONTAINER)))
-            Dm.append(ref dot, span_notice(I18n.T("The bag is sealed shut.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_bag_is_sealed_shut)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click to seal it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_seal_it)));
         return dot;
     }
 }

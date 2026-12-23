@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_terminal;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,9 +47,9 @@ public partial class obj_machinery_power_terminal : obj_machinery_power
     {
         object dot = await base.examine(user, __extra);
         if (!QDELETED(powernet))
-            Dm.append(ref dot, span_notice(I18n.T("It's operating on the [].", LOWER_TEXT(GLOB.cable_layer_to_name[Dm.text("[]", cable_layer)]))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_operating_on_the, LOWER_TEXT(GLOB.cable_layer_to_name[Dm.text("[]", cable_layer)]))));
         else
-            Dm.append(ref dot, span_warning(I18n.T("It's disconnected from the [].", LOWER_TEXT(GLOB.cable_layer_to_name[Dm.text("[]", cable_layer)]))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_disconnected_from_the, LOWER_TEXT(GLOB.cable_layer_to_name[Dm.text("[]", cable_layer)]))));
         return dot;
     }
 
@@ -110,7 +111,7 @@ public partial class obj_machinery_power_terminal : obj_machinery_power
             turf T = loc as turf;
             if (T.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
             {
-                balloon_alert(user, I18n.T("must expose the cable terminal!"));
+                balloon_alert(user, I18n.T(Tx.must_expose_the_cable_terminal));
                 return;
             }
         }
@@ -118,8 +119,8 @@ public partial class obj_machinery_power_terminal : obj_machinery_power
         if (Dm.truthy(master) && !Dm.truthy(master.can_terminal_dismantle()))
             return;
 
-        user.visible_message(span_notice(I18n.T("[] dismantles the cable terminal from [].", user.name, master)));
-        balloon_alert(user, I18n.T("cutting the cables..."));
+        user.visible_message(span_notice(I18n.T(Tx.dismantles_the_cable_terminal_from, user.name, master)));
+        balloon_alert(user, I18n.T(Tx.cutting_the_cables));
 
         playsound(this.loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
         if (Dm.truthy(await I.use_tool(this, user, 50)))
@@ -135,7 +136,7 @@ public partial class obj_machinery_power_terminal : obj_machinery_power
 
             obj_item_stack_cable_coil cable = Dm.@new<obj_item_stack_cable_coil>(drop_location(), 10);
             qdel(this);
-            cable.balloon_alert(user, I18n.T("cable terminal dismantled"));
+            cable.balloon_alert(user, I18n.T(Tx.cable_terminal_dismantled));
         }
     }
 

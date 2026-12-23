@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_robot_robot_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             if (Dm.truthy(user.combat_mode))
                 return ITEM_INTERACT_SKIP_TO_ATTACK;
 
-            balloon_alert(user, I18n.T("expose the wires first!"));
+            balloon_alert(user, I18n.T(Tx.expose_the_wires_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -54,31 +55,31 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         {
             if (!Dm.truthy(wiresexposed))
             {
-                balloon_alert(user, I18n.T("expose the wires first!"));
+                balloon_alert(user, I18n.T(Tx.expose_the_wires_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.num(get_fire_loss()) <= 0)
             {
-                balloon_alert(user, I18n.T("wires are fine!"));
+                balloon_alert(user, I18n.T(Tx.wires_are_fine));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (this == user)
             {
-                balloon_alert(user, I18n.T("repairing self..."));
+                balloon_alert(user, I18n.T(Tx.repairing_self));
                 if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
                     return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await coil.use(1)))
             {
-                balloon_alert(user, I18n.T("not enough cable!"));
+                balloon_alert(user, I18n.T(Tx.not_enough_cable));
                 return ITEM_INTERACT_BLOCKING;
             }
             await adjust_fire_loss(-30);
             playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
-            balloon_alert(user, I18n.T("wires repaired"));
+            balloon_alert(user, I18n.T(Tx.wires_repaired));
             user.visible_message(
-                span_notice(I18n.T("[] fixes some of the burnt wires on [].", user, this)),
-                span_notice(I18n.T("You fix some of the burnt wires on [].", this)),
+                span_notice(I18n.T(Tx.fixes_some_of_the_burnt_wires_on, user, this)),
+                span_notice(I18n.T(Tx.you_fix_some_of_the_burnt_wires, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
             user.changeNext_move(CLICK_CD_MELEE);
@@ -89,18 +90,18 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         {
             if (Dm.truthy(wiresexposed))
             {
-                balloon_alert(user, I18n.T("unexpose the wires first!"));
+                balloon_alert(user, I18n.T(Tx.unexpose_the_wires_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (cell != null)
             {
-                balloon_alert(user, I18n.T("already has a cell!"));
+                balloon_alert(user, I18n.T(Tx.already_has_a_cell));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             cell = tool;
-            balloon_alert(user, I18n.T("cell inserted"));
+            balloon_alert(user, I18n.T(Tx.cell_inserted));
             await update_icons();
             diag_hud_set_borgcell();
             return ITEM_INTERACT_SUCCESS;
@@ -113,30 +114,30 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         {
             if (user == this)
             {
-                balloon_alert(user, I18n.T("can't place on self!"));
+                balloon_alert(user, I18n.T(Tx.cant_place_on_self));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (hat != null && HAS_TRAIT(hat, TRAIT_NODROP))
             {
-                balloon_alert(user, I18n.T("can't remove existing headwear!"));
+                balloon_alert(user, I18n.T(Tx.cant_remove_existing_headwear));
                 return ITEM_INTERACT_BLOCKING;
             }
-            balloon_alert(user, I18n.T("placing on head..."));
+            balloon_alert(user, I18n.T(Tx.placing_on_head));
             user.visible_message(
-                span_notice(I18n.T("[] begins to place [] on []'s head...", user, tool, this)),
-                span_notice(I18n.T("You begin to place [] on []'s head...", tool, this)),
+                span_notice(I18n.T(Tx.begins_to_place_on_s_head, user, tool, this)),
+                span_notice(I18n.T(Tx.you_begin_to_place_on_s_head, tool, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
             if (hat != null && HAS_TRAIT(hat, TRAIT_NODROP))
             {
-                balloon_alert(user, I18n.T("can't remove existing headwear!"));
+                balloon_alert(user, I18n.T(Tx.cant_remove_existing_headwear));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
                 return ITEM_INTERACT_BLOCKING;
-            balloon_alert(user, I18n.T("headwear placed"));
+            balloon_alert(user, I18n.T(Tx.headwear_placed));
             await place_on_head(tool);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -145,38 +146,38 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         {
             if (!Dm.truthy(opened))
             {
-                balloon_alert(user, I18n.T("chassis cover is closed!"));
+                balloon_alert(user, I18n.T(Tx.chassis_cover_is_closed));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (model is not obj_item_robot_model_medical)
             {
-                balloon_alert(user, I18n.T("wrong cyborg model!"));
+                balloon_alert(user, I18n.T(Tx.wrong_cyborg_model));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (stat == DEAD)
             {
-                balloon_alert(user, I18n.T("it's dead!"));
+                balloon_alert(user, I18n.T(Tx.its_dead));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(Dm.bitand(defib.slot_flags, ITEM_SLOT_BACK))) //belt defibs need not apply
             {
-                balloon_alert(user, I18n.T("doesn't fit!"));
+                balloon_alert(user, I18n.T(Tx.doesnt_fit));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(defib.get_cell()))
             {
-                balloon_alert(user, I18n.T("remove []'s cell first!", tool));
+                balloon_alert(user, I18n.T(Tx.remove_s_cell_first, tool));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.locate<obj_item_borg_upgrade_defib>(this) != null)
             {
-                balloon_alert(user, I18n.T("already has a defibrillator!"));
+                balloon_alert(user, I18n.T(Tx.already_has_a_defibrillator));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_borg_upgrade_defib_backpack defib_upgrade = Dm.@new<obj_item_borg_upgrade_defib_backpack>(null, defib);
             if (Dm.truthy(await apply_upgrade(defib_upgrade, user)))
             {
-                balloon_alert(user, I18n.T("defibrillator installed"));
+                balloon_alert(user, I18n.T(Tx.defibrillator_installed));
                 return ITEM_INTERACT_SUCCESS;
             }
             return ITEM_INTERACT_BLOCKING;
@@ -186,24 +187,24 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         {
             if (!Dm.truthy(opened))
             {
-                balloon_alert(user, I18n.T("chassis cover is closed!"));
+                balloon_alert(user, I18n.T(Tx.chassis_cover_is_closed));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (model is not obj_item_robot_model_engineering)
             {
-                balloon_alert(user, I18n.T("wrong cyborg model!"));
+                balloon_alert(user, I18n.T(Tx.wrong_cyborg_model));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.locate<obj_item_borg_upgrade_rped>(this) != null)
             {
-                balloon_alert(user, I18n.T("already has a RPED!"));
+                balloon_alert(user, I18n.T(Tx.already_has_a_rped));
                 return ITEM_INTERACT_BLOCKING;
             }
             qdel(tool);
             obj_item_borg_upgrade_smallrped lilrped = Dm.@new<obj_item_borg_upgrade_smallrped>();
             if (Dm.truthy(await apply_upgrade(lilrped, user)))
             {
-                balloon_alert(user, I18n.T("[] installed", replacer));
+                balloon_alert(user, I18n.T(Tx.installed, replacer));
                 return ITEM_INTERACT_SUCCESS;
             }
             return ITEM_INTERACT_BLOCKING;
@@ -214,7 +215,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             if (radio is obj_item_radio radio__typed)
                 return await radio__typed.item_interaction(user, tool);
 
-            balloon_alert(user, I18n.T("no radio found!"));
+            balloon_alert(user, I18n.T(Tx.no_radio_found));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -222,22 +223,22 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         {
             if (!Dm.truthy(opened))
             {
-                balloon_alert(user, I18n.T("chassis cover is closed!"));
+                balloon_alert(user, I18n.T(Tx.chassis_cover_is_closed));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (model == null && Dm.truthy(upgrade.require_model))
             {
-                balloon_alert(user, I18n.T("choose a model first!"));
+                balloon_alert(user, I18n.T(Tx.choose_a_model_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(upgrade.locked))
             {
-                balloon_alert(user, I18n.T("upgrade locked!"));
+                balloon_alert(user, I18n.T(Tx.upgrade_locked));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(await apply_upgrade(upgrade, user)))
             {
-                balloon_alert(user, I18n.T("upgrade installed"));
+                balloon_alert(user, I18n.T(Tx.upgrade_installed));
                 return ITEM_INTERACT_SUCCESS;
             }
             return ITEM_INTERACT_BLOCKING;
@@ -247,14 +248,14 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         {
             if (toner >= tonermax)
             {
-                balloon_alert(user, I18n.T("toner full!"));
+                balloon_alert(user, I18n.T(Tx.toner_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             toner = tonermax;
             qdel(tool);
-            balloon_alert(user, I18n.T("toner filled"));
+            balloon_alert(user, I18n.T(Tx.toner_filled));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -264,19 +265,19 @@ public partial class mob_living_silicon_robot : mob_living_silicon
                 return NONE;
             if (!Dm.truthy(opened))
             {
-                balloon_alert(user, I18n.T("open the chassis cover first!"));
+                balloon_alert(user, I18n.T(Tx.open_the_chassis_cover_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(lamp_functional))
             {
-                balloon_alert(user, I18n.T("headlamp already functional!"));
+                balloon_alert(user, I18n.T(Tx.headlamp_already_functional));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             lamp_functional = TRUE;
             qdel(tool);
-            balloon_alert(user, I18n.T("headlamp repaired"));
+            balloon_alert(user, I18n.T(Tx.headlamp_repaired));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -324,12 +325,12 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             return dot;
         if (Dm.truthy(opened))
         {
-            balloon_alert(user, I18n.T("close the chassis cover first!"));
+            balloon_alert(user, I18n.T(Tx.close_the_chassis_cover_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            balloon_alert(user, I18n.T("access denied!"));
+            balloon_alert(user, I18n.T(Tx.access_denied));
             return ITEM_INTERACT_BLOCKING;
         }
         await toggle_cover(user);
@@ -390,16 +391,16 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         if (I != null)
         {
             await uneq_active();
-            visible_message(span_danger(I18n.T("[] disarmed []!", user, this)),
-                span_userdanger(I18n.T("[] has disabled []'s active module!", user, this)), null, COMBAT_MESSAGE_RANGE);
+            visible_message(span_danger(I18n.T(Tx.disarmed, user, this)),
+                span_userdanger(I18n.T(Tx.has_disabled_s_active_module, user, this)), null, COMBAT_MESSAGE_RANGE);
             log_combat(user, this, "disarmed", Dm.text("[]", I != null ? Dm.text(" removing \\the []", I) : ""));
         }
         else
         {
             await Stun(40);
             await step(this, get_dir(user, this));
-            visible_message(span_danger(I18n.T("[] forces back []!", user, this)),
-                span_userdanger(I18n.T("[] forces you back!", user)), null, COMBAT_MESSAGE_RANGE);
+            visible_message(span_danger(I18n.T(Tx.forces_back, user, this)),
+                span_userdanger(I18n.T(Tx.forces_you_back, user)), null, COMBAT_MESSAGE_RANGE);
             log_combat(user, this, "pushed");
         }
         playsound(loc, Dm.resource("sound/items/weapons/pierce.ogg"), 50, TRUE, -1);
@@ -417,7 +418,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             if (cell == null)
                 return null;
             cell__obj.add_fingerprint(user);
-            balloon_alert(user, I18n.T("cell removed"));
+            balloon_alert(user, I18n.T(Tx.cell_removed));
             await user.put_in_active_hand(cell__obj);
             await update_icons();
             diag_hud_set_borgcell();
@@ -455,14 +456,14 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         user.changeNext_move(CLICK_CD_MELEE);
         if (!Dm.truthy(get_brute_loss()))
         {
-            balloon_alert(user, I18n.T("no dents to fix!"));
+            balloon_alert(user, I18n.T(Tx.no_dents_to_fix));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED))) //The welder has 1u of fuel consumed by its afterattack, so we don't need to worry about taking any away.
             return ITEM_INTERACT_BLOCKING;
         if (this == user)
         {
-            balloon_alert(user, I18n.T("repairing self..."));
+            balloon_alert(user, I18n.T(Tx.repairing_self));
             if (!Dm.truthy(await tool.use_tool(this, user, delay: 5 * SECONDS, amount: 1, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
         }
@@ -474,10 +475,10 @@ public partial class mob_living_silicon_robot : mob_living_silicon
 
         await adjust_brute_loss(-30);
         add_fingerprint(user);
-        balloon_alert(user, I18n.T("dents fixed"));
+        balloon_alert(user, I18n.T(Tx.dents_fixed));
         user.visible_message(
-            span_notice(I18n.T("[] fixes some of the dents on [].", user, this)),
-            span_notice(I18n.T("You fix some of the dents on [].", this)),
+            span_notice(I18n.T(Tx.fixes_some_of_the_dents_on, user, this)),
+            span_notice(I18n.T(Tx.you_fix_some_of_the_dents_on, this)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
         );
         return ITEM_INTERACT_SUCCESS;
@@ -488,17 +489,17 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     {
         if (Dm.truthy(opened))
         {
-            balloon_alert(user, I18n.T("chassis cover closed"));
+            balloon_alert(user, I18n.T(Tx.chassis_cover_closed));
             opened = FALSE;
             await update_icons();
         }
         else
         {
             if (Dm.truthy(locked))
-                balloon_alert(user, I18n.T("chassis cover locked!"));
+                balloon_alert(user, I18n.T(Tx.chassis_cover_locked));
             else
             {
-                balloon_alert(user, I18n.T("chassis cover opened"));
+                balloon_alert(user, I18n.T(Tx.chassis_cover_opened));
                 opened = TRUE;
                 await update_icons();
             }
@@ -515,18 +516,18 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         if (cell == null) // haxing
         {
             wiresexposed = Dm.not(wiresexposed);
-            balloon_alert(user, Dm.truthy(wiresexposed) ? I18n.T("wires exposed") : I18n.T("wires unexposed"));
+            balloon_alert(user, Dm.truthy(wiresexposed) ? I18n.T(Tx.wires_exposed) : I18n.T(Tx.wires_unexposed));
         }
         else // radio
         {
             if (Dm.truthy(shell))
-                balloon_alert(user, I18n.T("can't access radio!")); // Prevent AI radio key theft
+                balloon_alert(user, I18n.T(Tx.cant_access_radio)); // Prevent AI radio key theft
             else if (radio is obj_item_radio radio__typed)
                 await radio__typed.screwdriver_act(user, tool); // Push it to the radio to let it handle everything
             else
             {
-                to_chat(user, span_warning(I18n.T("Unable to locate a radio!")));
-                balloon_alert(user, I18n.T("no radio found!"));
+                to_chat(user, span_warning(I18n.T(Tx.unable_to_locate_a_radio)));
+                balloon_alert(user, I18n.T(Tx.no_radio_found));
             }
         }
         await update_icons();
@@ -540,17 +541,17 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             return NONE;
         if (!Dm.truthy(lockcharge))
         {
-            to_chat(user, span_warning(I18n.T("[]'s bolts spark! Maybe you should lock them down first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_bolts_spark_maybe_you_should_lock, this)));
             await spark_system.start();
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("deconstructing..."));
+        balloon_alert(user, I18n.T(Tx.deconstructing));
         if (!Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 50)) && cell == null)
             return ITEM_INTERACT_BLOCKING;
-        loc.balloon_alert(user, I18n.T("deconstructed"));
+        loc.balloon_alert(user, I18n.T(Tx.deconstructed));
         user.visible_message(
-            span_notice(I18n.T("[] deconstructs []!", user, this)),
-            span_notice(I18n.T("You unfasten the securing bolts, and [] falls to pieces!", this)),
+            span_notice(I18n.T(Tx.deconstructs, user, this)),
+            span_notice(I18n.T(Tx.you_unfasten_the_securing_bolts_and_fall, this)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
         );
         await cyborg_deconstruct();
@@ -592,18 +593,18 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         {
             if (Dm.truthy(locked))
             {
-                balloon_alert(user, I18n.T("cover lock destroyed"));
+                balloon_alert(user, I18n.T(Tx.cover_lock_destroyed));
                 locked = FALSE;
                 if (Dm.truthy(shell)) //A warning to Traitors who may not know that emagging AI shells does not slave them.
                 {
-                    balloon_alert(user, I18n.T("shells cannot be subverted!"));
-                    to_chat(user, span_boldwarning(I18n.T("[] seems to be controlled remotely! Emagging the interface may not work as expected.", this)));
+                    balloon_alert(user, I18n.T(Tx.shells_cannot_be_subverted));
+                    to_chat(user, span_boldwarning(I18n.T(Tx.seems_to_be_controlled_remotely_emagging, this)));
                 }
                 return TRUE;
             }
             else
             {
-                balloon_alert(user, I18n.T("cover already unlocked!"));
+                balloon_alert(user, I18n.T(Tx.cover_already_unlocked));
                 return FALSE;
             }
         }
@@ -611,25 +612,25 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             return FALSE;
         if (Dm.truthy(wiresexposed))
         {
-            balloon_alert(user, I18n.T("expose the fires first!"));
+            balloon_alert(user, I18n.T(Tx.expose_the_fires_first));
             return FALSE;
         }
 
-        balloon_alert(user, I18n.T("interface hacked"));
+        balloon_alert(user, I18n.T(Tx.interface_hacked));
         emag_cooldown = world.time + 100;
 
         if (connected_ai != null && connected_ai.mind != null && Dm.truthy(connected_ai.mind.has_antag_datum(typeof(datum_antagonist_malf_ai))))
         {
-            to_chat(this, span_danger(I18n.T("ALERT: Foreign software execution prevented.")));
+            to_chat(this, span_danger(I18n.T(Tx.alert_foreign_software_execution_prevent)));
             await logevent("ALERT: Foreign software execution prevented.");
-            to_chat(connected_ai, span_danger(I18n.T("ALERT: Cyborg unit \\[[]\\] successfully defended against subversion.", this)));
+            to_chat(connected_ai, span_danger(I18n.T(Tx.alert_cyborg_unit_successfully_defended, this)));
             log_silicon(Dm.text("EMAG: [] attempted to emag cyborg [], but they were slaved to traitor AI [].", key_name(user), key_name(this), connected_ai));
             return TRUE; // emag succeeded, it was just counteracted
         }
 
         if (Dm.truthy(shell)) //AI shells cannot be emagged, so we try to make it look like a standard reset. Smart players may see through this, however.
         {
-            to_chat(user, span_danger(I18n.T("[] is remotely controlled! Your emag attempt has triggered a system reset instead!", this)));
+            to_chat(user, span_danger(I18n.T(Tx.is_remotely_controlled_your_emag_attempt, this)));
             log_silicon(Dm.text("EMAG: [] attempted to emag an AI shell belonging to []. The shell has been reset as a result.", key_name(user), Dm.truthy(key_name(this)) ? key_name(this) : connected_ai));
             await ResetModel();
             return TRUE;
@@ -654,28 +655,28 @@ public partial class mob_living_silicon_robot : mob_living_silicon
     // tg: code/modules/mob/living/silicon/robot/robot_defense.dm:443
     public virtual async DmTask borg_emag_end(mob user = null)
     {
-        to_chat(this, span_danger(I18n.T("ALERT: Foreign software detected.")));
+        to_chat(this, span_danger(I18n.T(Tx.alert_foreign_software_detected)));
         await logevent("ALERT: Foreign software detected.");
         await sleep(0.5f * SECONDS);
-        to_chat(this, span_danger(I18n.T("Initiating diagnostics...")));
+        to_chat(this, span_danger(I18n.T(Tx.initiating_diagnostics)));
         await sleep(2 * SECONDS);
-        to_chat(this, span_danger(I18n.T("SynBorg v1.7 loaded.")));
+        to_chat(this, span_danger(I18n.T(Tx.synborg_v1_7_loaded)));
         await logevent(Dm.text("WARN: root privleges granted to PID [][].", num2hex(rand(1, 65535), -1), num2hex(rand(1, 65535), -1))); //random eight digit hex value. Two are used because rand(1,4294967295) throws an error
         await sleep(0.5f * SECONDS);
-        to_chat(this, span_danger(I18n.T("LAW SYNCHRONISATION ERROR")));
+        to_chat(this, span_danger(I18n.T(Tx.law_synchronisation_error)));
         await sleep(0.5f * SECONDS);
         if (user != null)
             await logevent(Dm.text("LOG: New user \\[[]\\], groups \\[root\\]", replacetext(user.real_name, " ", "")));
-        to_chat(this, span_danger(I18n.T("Would you like to send a report to NanoTraSoft? Y/N")));
+        to_chat(this, span_danger(I18n.T(Tx.would_you_like_to_send_a_report)));
         await sleep(1 * SECONDS);
-        to_chat(this, span_danger(I18n.T("> N")));
+        to_chat(this, span_danger(I18n.T(Tx.n)));
         await sleep(2 * SECONDS);
-        to_chat(this, span_danger(I18n.T("ERRORERRORERROR")));
+        to_chat(this, span_danger(I18n.T(Tx.errorerrorerror)));
         await replace_law_set(typeof(datum_ai_laws_syndicate_override));
         if (user != null)
         {
-            to_chat(this, span_danger(I18n.T("ALERT: [] is your new master. Obey your new laws and [] commands.", user.real_name, user.p_their())));
-            laws.set_zeroth_law(I18n.T("Only [] and people [] designate[] as being such are Syndicate Agents.", user.real_name, user.p_they(), user.p_s()), force: TRUE);
+            to_chat(this, span_danger(I18n.T(Tx.alert_is_your_new_master_obey_your, user.real_name, user.p_their())));
+            laws.set_zeroth_law(I18n.T(Tx.only_and_people_designate_as_being_such, user.real_name, user.p_they(), user.p_s()), force: TRUE);
             laws.protected_zeroth = TRUE;
         }
         await update_icons();
@@ -774,7 +775,7 @@ public partial class mob_living_silicon_robot_apply_damage : mob_living_silicon_
         obj_item_stock_parts_power_store borg_cell = borg.cell as obj_item_stock_parts_power_store;
         if (Dm.num(borg_cell.charge) <= 0.4f * STANDARD_CELL_CHARGE)
         {
-            balloon_alert(borg, I18n.T("not enough energy!"));
+            balloon_alert(borg, I18n.T(Tx.not_enough_energy));
             if (Dm.truthy(shield.active))
             {
                 shield.active = FALSE;
@@ -787,11 +788,11 @@ public partial class mob_living_silicon_robot_apply_damage : mob_living_silicon_
         {
             if (!Dm.truthy(lavaland_equipment_pressure_check(get_turf(borg))))
             {
-                balloon_alert(borg, I18n.T("the shield didn't absorb the damage!"));
+                balloon_alert(borg, I18n.T(Tx.the_shield_didnt_absorb_the_damage));
                 return await base.apply_damage(damage, damagetype, def_zone, blocked, forced, spread_damage, wound_bonus, exposed_wound_bonus, sharpness, attack_direction, attacking_item, wound_clothing);
             }
             playsound(this, Dm.resource("sound/vehicles/mecha/mech_shield_deflect.ogg"), 100, TRUE);
-            balloon_alert(borg, I18n.T("absorbed!"));
+            balloon_alert(borg, I18n.T(Tx.absorbed));
             await borg_cell.use(damage * (STANDARD_CELL_CHARGE / 15), Dm.named("force", TRUE));
             damage *= 0.5f;
         }

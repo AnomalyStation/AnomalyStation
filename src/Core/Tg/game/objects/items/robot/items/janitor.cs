@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_robot_items_janitor;
 
 namespace Anomaly.Core.Tg;
 
@@ -90,8 +91,8 @@ public partial class obj_item_borg_cleaner_box : obj_item_borg
         if (offered != null && offered is mob_living_carbon)
         {
             offerer.visible_message(
-                span_notice(I18n.T("[] extends the handle towards [] for their cleaning suite.", offerer, offered)),
-                span_notice(I18n.T("The handle to your [] extends towards []'s hand.", this, offered)), null, 2);
+                span_notice(I18n.T(Tx.extends_the_handle_towards_for_their_cle, offerer, offered)),
+                span_notice(I18n.T(Tx.the_handle_to_your_extends_towards_s, this, offered)), null, 2);
         }
 
         await offerer.apply_status_effect(typeof(datum_status_effect_offering), this, typeof(atom_movable_screen_alert_give_borg), offered);
@@ -111,8 +112,8 @@ public partial class obj_item_borg_cleaner_box : obj_item_borg
             return TRUE;
         }
         taker.visible_message(
-            span_notice(I18n.T("[] takes the [] from [].", taker, hose, offerer)),
-            span_notice(I18n.T("You take the [] from []", hose, offerer)));
+            span_notice(I18n.T(Tx.takes_the_from, taker, hose, offerer)),
+            span_notice(I18n.T(Tx.you_take_the_from, hose, offerer)));
         hose.do_pickup_animation(taker, offerer);
         await taker.put_in_hands(hose);
         hose.borg_hose = hose.generate_hose(offerer, taker) as datum_beam_held_vacuum;
@@ -141,7 +142,7 @@ public partial class obj_item_borg_cleaner_box : obj_item_borg
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(Dm.truthy(locked) ? I18n.T("<b>Alt-Click</b> to <b>unlock</b> the [].", this) : I18n.T("<b>Alt-Click</b> to <b>lock</b> the [].", this)));
+        Dm.append(ref dot, span_notice(Dm.truthy(locked) ? I18n.T(Tx.alt_click_to_unlock_the, this) : I18n.T(Tx.alt_click_to_lock_the, this)));
         return dot;
     }
 }
@@ -190,7 +191,7 @@ public partial class obj_item_vacuum_item : obj_item
         playsound(this, Dm.resource("sound/items/vacuum/vacuum_clack.ogg"), 30, TRUE);
         if (Dm.truthy(cleaning)) //CLEAN_SCRUB because if you get a borg to help you clean up a crime, you deserve to win.
         {
-            balloon_alert(user, I18n.T("cleaning"));
+            balloon_alert(user, I18n.T(Tx.cleaning));
             Waiting.NoSleep(AddComponent(
                 typeof(datum_component_cleaner),
                 Dm.named("base_cleaning_duration", 1 * SECONDS),
@@ -199,7 +200,7 @@ public partial class obj_item_vacuum_item : obj_item
         }
         else
         {
-            balloon_alert(user, I18n.T("vacuuming"));
+            balloon_alert(user, I18n.T(Tx.vacuuming));
             qdel(GetComponent(typeof(datum_component_cleaner)));
         }
         return COMPONENT_NO_DEFAULT_MESSAGE;
@@ -225,7 +226,7 @@ public partial class obj_item_vacuum_item : obj_item
         playsound(cleaner_resolved, Dm.resource("sound/items/vacuum/vacuum_ploop.ogg"), 100);
         if (borg_hose != null && !QDELING(borg_hose))
         {
-            balloon_alert_to_hearers(I18n.T("snap"));
+            balloon_alert_to_hearers(I18n.T(Tx.snap));
             QDEL_NULL(ref borg_hose);
         }
         bag = null;
@@ -250,7 +251,7 @@ public partial class obj_item_vacuum_item : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(Dm.truthy(cleaning) ? I18n.T("<b>Interact</b> to switch to <b>vacuum</b> mode.") : I18n.T("<b>Interact</b> to switch to <b>cleaning</b> mode.")));
+        Dm.append(ref dot, span_notice(Dm.truthy(cleaning) ? I18n.T(Tx.interact_to_switch_to_vacuum_mode) : I18n.T(Tx.interact_to_switch_to_cleaning_mode)));
         return dot;
     }
 

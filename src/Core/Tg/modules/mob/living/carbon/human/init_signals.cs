@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_init_signals;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,8 +95,8 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (!Dm.truthy(Waiting.NoSleep(dropItemToGround(changed, force: TRUE))))
             return;
         visible_message(
-            span_warning(I18n.T("[] falls out of []'s pockets!", changed, this)),
-            span_warning(I18n.T("[] falls out of your pockets!", changed)),
+            span_warning(I18n.T(Tx.falls_out_of_s_pockets, changed, this)),
+            span_warning(I18n.T(Tx.falls_out_of_your_pockets, changed)),
             vision_distance: COMBAT_MESSAGE_RANGE
         );
         playsound(this, SFX_RUSTLE, 50, TRUE, -5, frequency: 0.8f); // tg: code/modules/mob/living/carbon/human/init_signals.dm:69

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_oragami;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_action_innate_origami : datum_action_innate
     public override async DmTask<object> Activate()
     {
         ADD_TRAIT(owner, TRAIT_PAPER_MASTER, ACTION_TRAIT);
-        to_chat(owner, span_notice(I18n.T("You will now fold origami planes.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_will_now_fold_origami_planes)));
         active = TRUE;
         await build_all_button_icons(UPDATE_BUTTON_ICON);
         return null;
@@ -29,7 +30,7 @@ public partial class datum_action_innate_origami : datum_action_innate
     public override async DmTask<object> Deactivate()
     {
         REMOVE_TRAIT(owner, TRAIT_PAPER_MASTER, ACTION_TRAIT);
-        to_chat(owner, span_notice(I18n.T("You will no longer fold origami planes.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_will_no_longer_fold_origami_planes)));
         active = FALSE;
         await build_all_button_icons(UPDATE_BUTTON_ICON);
         return null;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_reagent_scoopable_atom;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class datum_element_reagent_scoopable_atom : datum_element
     [SignalHandler]
     public virtual void on_examine(atom source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_info(I18n.T("Some <b>[]</b> could probably be scooped up with a <b>container</b>.", Dm.initial(reagent_to_extract, (datum_reagent r) => r.name))));
+        Dm.append(ref examine_list, span_info(I18n.T(Tx.some_could_probably_be_scooped_up_with, Dm.initial(reagent_to_extract, (datum_reagent r) => r.name))));
     }
 
     // tg: code/datums/elements/reagent_scoopable_atom.dm:25
@@ -61,9 +62,9 @@ public partial class datum_element_reagent_scoopable_atom : datum_element
         if (reagent_to_extract == null)
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(await ((datum_reagents)container.reagents).add_reagent(reagent_to_extract, rand(5, 10))))
-            to_chat(user, span_warning(I18n.T("[] is full.", container)));
+            to_chat(user, span_warning(I18n.T(Tx.is_full, container)));
         string reagent_name = LOWER_TEXT(Dm.initial(reagent_to_extract, (datum_reagent r) => r.name));
-        user.visible_message(span_notice(I18n.T("[] scoops [] from [] with [].", user, reagent_name, source, container)), span_notice(I18n.T("You scoop out [] from [] using [].", reagent_name, source, container)));
+        user.visible_message(span_notice(I18n.T(Tx.scoops_from_with, user, reagent_name, source, container)), span_notice(I18n.T(Tx.you_scoop_out_from_using, reagent_name, source, container)));
         return ITEM_INTERACT_SUCCESS;
     }
 }

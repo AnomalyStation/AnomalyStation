@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_apc_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
         if (user != null)
         {
             user.log_message(Dm.text("emagged [].", this), LOG_ATTACK, color: "red");
-            balloon_alert(user, I18n.T("access controller shorted"));
+            balloon_alert(user, I18n.T(Tx.access_controller_shorted));
         }
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         return TRUE;
@@ -65,7 +66,7 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
         obj_flags = Dm.bitand(obj_flags, Dm.bitnot(EMAGGED));
         should_log = TRUE;
         user.log_message(Dm.text("restored the logs of [].", this), LOG_GAME);
-        log_activity(I18n.T("-=- Logging restored to full functionality at this point -=-"));
+        log_activity(I18n.T(Tx.logging_restored_to_full_functionality_a));
         restoring = FALSE;
     }
 
@@ -77,7 +78,7 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
             return;
         if (apc.remote_control_user != null)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is being controlled by someone else!", apc)));
+            to_chat(user, span_warning(I18n.T(Tx.is_being_controlled_by_someone_else, apc)));
             return;
         }
         if (active_apc != null)
@@ -85,7 +86,7 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
         playsound(this, Dm.resource("sound/machines/terminal/terminal_prompt_confirm.ogg"), 50, FALSE);
         await apc.connect_remote_access(user);
         user.log_message(Dm.text("remotely accessed [] from [].", apc, this), LOG_GAME);
-        log_activity(I18n.T("[] remotely accessed APC in []", auth_id, get_area_name(apc.area, TRUE)));
+        log_activity(I18n.T(Tx.remotely_accessed_apc_in, auth_id, get_area_name(apc.area, TRUE)));
         active_apc = apc;
         RegisterSignal(active_apc, COMSIG_QDELETING, nameof(on_apc_destroyed));
     }
@@ -198,7 +199,7 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
                 {
                     authenticated = TRUE;
                     auth_id = "Unknown (Unknown):";
-                    log_activity(I18n.T("[] logged in to the terminal", auth_id));
+                    log_activity(I18n.T(Tx.logged_in_to_the_terminal, auth_id));
                     return dot;
                 }
                 if (user == null)
@@ -210,24 +211,24 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
                     {
                         authenticated = TRUE;
                         auth_id = Dm.text("[] ([]):", user_id_card.registered_name, user_id_card.assignment);
-                        log_activity(I18n.T("[] logged in to the terminal", auth_id));
+                        log_activity(I18n.T(Tx.logged_in_to_the_terminal, auth_id));
                         playsound(this, Dm.resource("sound/machines/terminal/terminal_on.ogg"), 50, FALSE);
                     }
                     else
                     {
                         auth_id = Dm.text("[] ([]):", user_id_card.registered_name, user_id_card.assignment);
-                        log_activity(I18n.T("[] attempted to log into the terminal", auth_id));
+                        log_activity(I18n.T(Tx.attempted_to_log_into_the_terminal, auth_id));
                         playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 50, FALSE);
-                        await say(I18n.T("ID rejected, access denied!"));
+                        await say(I18n.T(Tx.id_rejected_access_denied));
                     }
                     return dot;
                 }
                 auth_id = "Unknown (Unknown):";
-                log_activity(I18n.T("[] attempted to log into the terminal", auth_id));
+                log_activity(I18n.T(Tx.attempted_to_log_into_the_terminal, auth_id));
                 break;
             }
             case "log-out":
-                log_activity(I18n.T("[] logged out of the terminal", auth_id));
+                log_activity(I18n.T(Tx.logged_out_of_the_terminal, auth_id));
                 playsound(this, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 50, FALSE);
                 authenticated = FALSE;
                 auth_id = "[NULL]";
@@ -254,10 +255,10 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
                 return TRUE;
             }
             case "check-logs":
-                log_activity(I18n.T("Checked Logs"));
+                log_activity(I18n.T(Tx.checked_logs));
                 break;
             case "check-apcs":
-                log_activity(I18n.T("Checked APCs"));
+                log_activity(I18n.T(Tx.checked_apcs));
                 break;
             case "toggle-minor":
             {
@@ -294,14 +295,14 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
                 // switch(target.vars[type]): the channel just set (rules 10.7, vars is not translated)
                 object set_value = Dm.eq(type, "equipment") ? target.equipment : Dm.eq(type, "lighting") ? target.lighting : target.environ;
                 if (Dm.eq(set_value, 0))
-                    setTo = I18n.T("Off");
+                    setTo = I18n.T(Tx.off);
                 else if (Dm.eq(set_value, 1))
-                    setTo = I18n.T("Auto Off");
+                    setTo = I18n.T(Tx.auto_off);
                 else if (Dm.eq(set_value, 2))
-                    setTo = I18n.T("On");
+                    setTo = I18n.T(Tx.on);
                 else if (Dm.eq(set_value, 3))
-                    setTo = I18n.T("Auto On");
-                log_activity(I18n.T("Set APC [] [] to []", target.area.name, type, setTo));
+                    setTo = I18n.T(Tx.auto_on);
+                log_activity(I18n.T(Tx.set_apc_to, target.area.name, type, setTo));
                 user.log_message("set APC [target.area.name] [type] to [setTo]]", LOG_GAME);
                 break;
             }
@@ -315,8 +316,8 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
                 if (breaker_target == null || !check_apc(breaker_target))
                     return dot;
                 await breaker_target.toggle_breaker(user);
-                string setTo = Dm.truthy(breaker_target.operating) ? I18n.T("On") : I18n.T("Off");
-                log_activity(I18n.T("Turned APC []'s breaker []", breaker_target.area.name, setTo));
+                string setTo = Dm.truthy(breaker_target.operating) ? I18n.T(Tx.on) : I18n.T(Tx.off);
+                log_activity(I18n.T(Tx.turned_apc_s_breaker, breaker_target.area.name, setTo));
                 return TRUE;
             }
         }
@@ -341,7 +342,7 @@ public partial class obj_machinery_computer_apc_control : obj_machinery_computer
     {
         if (!isAdminGhostAI(user))
         {
-            to_chat(user, span_warning(I18n.T("[] does not support AI control.", this))); //You already have APC access, cheater!
+            to_chat(user, span_warning(I18n.T(Tx.does_not_support_ai_control, this))); //You already have APC access, cheater!
             return null;
         }
         return await base.attack_ai(user);

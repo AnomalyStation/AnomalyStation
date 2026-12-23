@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_moon_lore;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_moon :
 
         if (Dm.truthy(target.can_block_magic(MAGIC_RESISTANCE_MOON)))
         {
-            to_chat(target, span_danger(I18n.T("You hear echoing laughter from above..but it is dull and distant.")));
+            to_chat(target, span_danger(I18n.T(Tx.you_hear_echoing_laughter_from_above_but)));
             return dot;
         }
 
@@ -37,7 +38,7 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_moon :
 
         if (target is not mob_living_carbon carbon_target)
             return dot;
-        to_chat(carbon_target, span_danger(I18n.T("You hear echoing laughter from above")));
+        to_chat(carbon_target, span_danger(I18n.T(Tx.you_hear_echoing_laughter_from_above)));
         Waiting.NoSleep(carbon_target.cause_hallucination(typeof(datum_hallucination_delusion_preset_moon), "delusion/preset/moon hallucination caused by mansus grasp"));
         Waiting.NoSleep(carbon_target.mob_mood.adjust_sanity(-30));
         return dot;
@@ -115,7 +116,7 @@ public partial class datum_heretic_knowledge_ultimate_moon_final : datum_heretic
         {
             if (amount_of_lunatics > max_lunatics)
             {
-                to_chat(crewmate, span_boldwarning(I18n.T("You feel uneasy, as if for a brief moment something was gazing at you.")));
+                to_chat(crewmate, span_boldwarning(I18n.T(Tx.you_feel_uneasy_as_if_for_a)));
                 continue;
             }
             if (Dm.truthy(await attempt_conversion(crewmate, user)))
@@ -130,13 +131,13 @@ public partial class datum_heretic_knowledge_ultimate_moon_final : datum_heretic
         // Heretics, lunatics and monsters shouldn't become lunatics because they either have a master or have a mansus grasp
         if (IS_HERETIC_OR_MONSTER(convertee))
         {
-            to_chat(convertee, span_boldwarning(I18n.T("[]'s rise is influencing those who are weak willed. Their minds shall rend.", user)));
+            to_chat(convertee, span_boldwarning(I18n.T(Tx.s_rise_is_influencing_those_who_are, user)));
             return FALSE;
         }
         // Mindshielded and anti-magic folks are immune against this effect because this is a magical mind effect
         if (HAS_MIND_TRAIT(convertee, TRAIT_UNCONVERTABLE) || Dm.truthy(convertee.can_block_magic(MAGIC_RESISTANCE)))
         {
-            to_chat(convertee, span_boldwarning(I18n.T("You feel shielded from something.")));
+            to_chat(convertee, span_boldwarning(I18n.T(Tx.you_feel_shielded_from_something)));
             return FALSE;
         }
 
@@ -183,7 +184,7 @@ public partial class datum_heretic_knowledge_ultimate_moon_final : datum_heretic
                 continue;
             Dm.@new<obj_effect_temp_visual_moon_ringleader>(get_turf(carbon_view));
             if (carbon_view.has_status_effect(typeof(datum_status_effect_confusion)) != null)
-                to_chat(carbon_view, span_big(span_hypnophrase(I18n.T("YOUR HEAD RATTLES WITH A THOUSAND VOICES JOINED IN A MADDENING CACOPHONY OF SOUND AND MUSIC. EVERY FIBER OF YOUR BEING SAYS 'RUN'."))));
+                to_chat(carbon_view, span_big(span_hypnophrase(I18n.T(Tx.your_head_rattles_with_a_thousand_voices))));
             await carbon_view.adjust_confusion(2 * SECONDS);
             await carbon_view.mob_mood.adjust_sanity(-20);
 
@@ -191,7 +192,7 @@ public partial class datum_heretic_knowledge_ultimate_moon_final : datum_heretic
                 continue;
             // So our sanity is dead, time to fuck em up
             if (SPT_PROB(20, seconds_per_tick))
-                to_chat(carbon_view, span_warning(I18n.T("it echoes through you!")));
+                to_chat(carbon_view, span_warning(I18n.T(Tx.it_echoes_through_you)));
             await visible_hallucination_pulse(
                 center: get_turf(carbon_view),
                 radius: 7,
@@ -200,7 +201,7 @@ public partial class datum_heretic_knowledge_ultimate_moon_final : datum_heretic
             if (should_mind_explode(carbon_view))
             {
                 to_chat(carbon_view, span_boldbig(span_red(I18n.T(
-                    "YOUR SENSES REEL AS YOUR MIND IS ENVELOPED BY AN OTHERWORLDLY FORCE ATTEMPTING TO REWRITE YOUR VERY BEING. YOU CANNOT EVEN BEGIN TO SCREAM BEFORE YOUR IMPLANT ACTIVATES ITS PSIONIC FAIL-SAFE PROTOCOL, TAKING YOUR HEAD WITH IT."))));
+                    Tx.your_senses_reel_as_your_mind_is))));
                 var head = carbon_view.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
                 if (head == null || !Dm.truthy(await head.dismember()))
                     await carbon_view.gib(DROP_ALL_REMAINS);

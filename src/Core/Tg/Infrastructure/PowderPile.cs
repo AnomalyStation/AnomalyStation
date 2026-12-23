@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_PowderPile;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.obj_effect_decal_cleanable_powder_pile))]
 
@@ -271,7 +272,7 @@ public partial class obj_effect_decal_cleanable_powder_pile : obj_effect_decal_c
     {
         object dot = await base.examine(user, __extra);
         if (Covers)
-            Dm.append(ref dot, span_notice(I18n.T("It covers the floor completely.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_covers_the_floor_completely)));
         return dot;
     }
 }

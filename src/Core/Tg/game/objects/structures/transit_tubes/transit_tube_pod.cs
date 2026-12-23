@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_transit_tubes_transit_tube_pod;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,8 +52,8 @@ public partial class obj_structure_transit_tube_pod : obj_structure
         tool.play_tool_sound(this);
         if (Dm.truthy(Dm.length(contents)))
         {
-            user.visible_message(span_notice(I18n.T("[] empties \\the [].", user, this)),
-                span_notice(I18n.T("You empty \\the [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.empties, user, this)),
+                span_notice(I18n.T(Tx.you_empty, this)));
             await empty_pod();
         }
         else
@@ -119,10 +120,10 @@ public partial class obj_structure_transit_tube_pod : obj_structure
         if (!Dm.truthy(moving))
         {
             user.change_next_special_move(CLICK_CD_BREAKOUT);
-            to_chat(user, span_notice(I18n.T("You start trying to escape from the pod...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_trying_to_escape_from_the)));
             if (Dm.truthy(await do_after(user, 1 * MINUTES, target: this)))
             {
-                to_chat(user, span_notice(I18n.T("You manage to open the pod.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_manage_to_open_the_pod)));
                 await empty_pod();
             }
         }
@@ -236,7 +237,7 @@ public partial class obj_structure_transit_tube_pod : obj_structure
         DmList savedcontents = contents.Copy();
         object saveddir = dir;
         turf destination = get_edge_target_turf(this, saveddir) as turf;
-        visible_message(span_warning(I18n.T("[] ejects its insides out!", this)));
+        visible_message(span_warning(I18n.T(Tx.ejects_its_insides_out, this)));
         await deconstruct(FALSE); //we automatically deconstruct the pod
         foreach (object i in Dm.each(savedcontents))
         {

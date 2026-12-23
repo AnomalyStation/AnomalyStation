@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_vote;
 
 namespace Anomaly.Core.Tg;
 
@@ -267,7 +268,7 @@ public partial class datum_controller_subsystem_vote : datum_controller_subsyste
         if (to_vote == null)
         {
             if (vote_initiator != null)
-                to_chat(vote_initiator, span_warning(I18n.T("Invalid voting choice.")));
+                to_chat(vote_initiator, span_warning(I18n.T(Tx.invalid_voting_choice)));
             return FALSE;
         }
 
@@ -328,7 +329,7 @@ public partial class datum_controller_subsystem_vote : datum_controller_subsyste
         if (!MC_RUNNING(init_stage))
         {
             if (vote_initiator != null)
-                to_chat(vote_initiator, span_warning(I18n.T("You cannot start a vote now, the server is not done initializing.")));
+                to_chat(vote_initiator, span_warning(I18n.T(Tx.you_cannot_start_a_vote_now_the)));
             return FALSE;
         }
 
@@ -339,14 +340,14 @@ public partial class datum_controller_subsystem_vote : datum_controller_subsyste
         if (next_allowed_time > world.time)
         {
             if (vote_initiator != null)
-                to_chat(vote_initiator, span_warning(I18n.T("A vote was initiated recently. You must wait [] before a new vote can be started!", DisplayTimeText(next_allowed_time - world.time))));
+                to_chat(vote_initiator, span_warning(I18n.T(Tx.a_vote_was_initiated_recently_you_must, DisplayTimeText(next_allowed_time - world.time))));
             return FALSE;
         }
 
         if (current_vote != null)
         {
             if (vote_initiator != null)
-                to_chat(vote_initiator, span_warning(I18n.T("There is already a vote in progress! Please wait for it to finish.")));
+                to_chat(vote_initiator, span_warning(I18n.T(Tx.there_is_already_a_vote_in_progress)));
             return FALSE;
         }
 
@@ -562,7 +563,7 @@ public partial class mob : atom_movable
     {
         if (!Dm.truthy(SSvote.initialized))
         {
-            to_chat(usr, span_notice(I18n.T("<i>Voting is not set up yet!</i>")));
+            to_chat(usr, span_notice(I18n.T(Tx.voting_is_not_set_up_yet)));
             return;
         }
 

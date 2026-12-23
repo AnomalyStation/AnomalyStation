@@ -1,0 +1,14 @@
+s = { $a1 } { $a2 }s { $a3 }!
+s-you = { $a1 } { $a2 }s you!
+you-hear-a-sickening-sound-of-flesh = You hear a sickening sound of flesh hitting flesh!
+you = You { $a1 } { $a2 }!
+punches = { $a1 } punches { $a2 }!
+punches-you = { $a1 } punches you!
+you-punch = You punch { $a1 }!
+knocks-down = { $a1 } knocks { $a2 } down!
+knocks-you-down = { $a1 } knocks you down!
+you-knock-down = You knock { $a1 } down!
+s-punch-misses = { $a1 }'s punch misses { $a2 }!
+you-avoid-s-punch = You avoid { $a1 }'s punch!
+you-hear-a-swoosh = You hear a swoosh!
+your-punch-misses = Your punch misses { $a1 }!

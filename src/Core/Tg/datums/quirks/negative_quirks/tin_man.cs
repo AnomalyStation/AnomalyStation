@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_tin_man;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class datum_quirk_tin_man : datum_quirk
     // tg: code/datums/quirks/negative_quirks/tin_man.dm:35
     public override DmTask post_add()
     {
-        to_chat(quirk_holder, span_bolddanger(I18n.T("Most of your internal organs have been replaced with surplus prosthetics. They are fragile and will easily come apart under duress. Additionally, any EMP will make them stop working entirely.")));
+        to_chat(quirk_holder, span_bolddanger(I18n.T(Tx.most_of_your_internal_organs_have_been)));
         return DmTask.CompletedTask;
     }
 }

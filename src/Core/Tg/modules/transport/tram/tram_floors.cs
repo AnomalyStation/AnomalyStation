@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_tram_tram_floors;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class turf_open_floor_tram : turf_open_floor
     {
         object dot = null;
         Dm.append(ref dot, await base.examine(user, __extra));
-        Dm.append(ref dot, span_notice(I18n.T("The reinforcement bolts are [] firmly in place. Use a [] to remove the plate.", EXAMINE_HINT("wrenched"), EXAMINE_HINT("wrench"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_reinforcement_bolts_are_firmly_in_pl, EXAMINE_HINT("wrenched"), EXAMINE_HINT("wrench"))));
         return dot;
     }
 
@@ -64,7 +65,7 @@ public partial class turf_open_floor_tram : turf_open_floor
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
         await base.wrench_act(user, tool);
-        to_chat(user, span_notice(I18n.T("You begin removing the plate...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_removing_the_plate)));
         if (Dm.truthy(await tool.use_tool(this, user, 30, volume: 80)))
         {
             if (this is not turf_open_floor_tram)
@@ -161,8 +162,8 @@ public partial class turf_open_floor_tram_plate_energized : turf_open_floor_tram
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(broken) || Dm.truthy(burnt))
         {
-            Dm.append(ref dot, span_danger(I18n.T("It looks damaged and the electrical components exposed!")));
-            Dm.append(ref dot, span_notice(I18n.T("The plate can be repaired using a [].", EXAMINE_HINT("titanium sheet"))));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.it_looks_damaged_and_the_electrical_comp)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_plate_can_be_repaired_using_a, EXAMINE_HINT("titanium sheet"))));
         }
         return dot;
     }
@@ -184,7 +185,7 @@ public partial class turf_open_floor_tram_plate_energized : turf_open_floor_tram
             return ITEM_INTERACT_BLOCKING;
         broken = FALSE;
         update_appearance();
-        balloon_alert(user, I18n.T("plate replaced"));
+        balloon_alert(user, I18n.T(Tx.plate_replaced));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -239,12 +240,12 @@ public partial class obj_structure_thermoplastic : obj_structure
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(secured))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It is secured with a set of [] To remove tile use a []", EXAMINE_HINT("screws."), EXAMINE_HINT("screwdriver."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_secured_with_a_set_of, EXAMINE_HINT("screws."), EXAMINE_HINT("screwdriver."))));
         }
         else
         {
-            Dm.append(ref dot, span_notice(I18n.T("You can [] to remove the tile.", EXAMINE_HINT("crowbar"))));
-            Dm.append(ref dot, span_notice(I18n.T("It can be re-secured using a []", EXAMINE_HINT("screwdriver."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_to_remove_the_tile, EXAMINE_HINT("crowbar"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_re_secured_using_a, EXAMINE_HINT("screwdriver."))));
         }
         return dot;
     }
@@ -279,20 +280,20 @@ public partial class obj_structure_thermoplastic : obj_structure
         await base.screwdriver_act_secondary(user, tool);
         if (Dm.truthy(secured))
         {
-            user.visible_message(span_notice(I18n.T("[] begins to unscrew the tile...", user)), span_notice(I18n.T("You begin to unscrew the tile...")));
+            user.visible_message(span_notice(I18n.T(Tx.begins_to_unscrew_the_tile, user)), span_notice(I18n.T(Tx.you_begin_to_unscrew_the_tile)));
             if (Dm.truthy(await tool.use_tool(this, user, 1 * SECONDS, volume: 50)))
             {
                 secured = FALSE;
-                to_chat(user, span_notice(I18n.T("The screws come out, and a gap forms around the edge of the tile.")));
+                to_chat(user, span_notice(I18n.T(Tx.the_screws_come_out_and_a_gap)));
             }
         }
         else
         {
-            user.visible_message(span_notice(I18n.T("[] begins to fasten the tile...", user)), span_notice(I18n.T("You begin to fasten the tile...")));
+            user.visible_message(span_notice(I18n.T(Tx.begins_to_fasten_the_tile, user)), span_notice(I18n.T(Tx.you_begin_to_fasten_the_tile)));
             if (Dm.truthy(await tool.use_tool(this, user, 1 * SECONDS, volume: 50)))
             {
                 secured = TRUE;
-                to_chat(user, span_notice(I18n.T("The tile is securely screwed in place.")));
+                to_chat(user, span_notice(I18n.T(Tx.the_tile_is_securely_screwed_in_place)));
             }
         }
         return ITEM_INTERACT_SUCCESS;
@@ -304,15 +305,15 @@ public partial class obj_structure_thermoplastic : obj_structure
         await base.crowbar_act_secondary(user, tool);
         if (Dm.truthy(secured))
         {
-            to_chat(user, span_warning(I18n.T("The security screws need to be removed first!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_security_screws_need_to_be_removed)));
             return FALSE;
         }
         else
         {
-            user.visible_message(span_notice(I18n.T("[] wedges [] into the tile's gap in the edge and starts prying...", user, tool)), span_notice(I18n.T("You wedge [] into the tram panel's gap in the frame and start prying...", tool)));
+            user.visible_message(span_notice(I18n.T(Tx.wedges_into_the_tiles_gap_in_the, user, tool)), span_notice(I18n.T(Tx.you_wedge_into_the_tram_panels_gap, tool)));
             if (Dm.truthy(await tool.use_tool(this, user, 1 * SECONDS, volume: 50)))
             {
-                to_chat(user, span_notice(I18n.T("The panel pops out of the frame.")));
+                to_chat(user, span_notice(I18n.T(Tx.the_panel_pops_out_of_the_frame)));
                 obj_item_stack_thermoplastic pulled_tile = Dm.@new(floor_tile) as obj_item_stack_thermoplastic;
                 pulled_tile.update_integrity(atom_integrity);
                 await user.put_in_hands(pulled_tile);
@@ -327,17 +328,17 @@ public partial class obj_structure_thermoplastic : obj_structure
     {
         if (Dm.num(atom_integrity) >= Dm.num(max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("[] is already in good condition!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_in_good_condition, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 0, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return FALSE;
-        to_chat(user, span_notice(I18n.T("You begin repairing []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_repairing, this)));
         float integrity_to_repair = Dm.num(max_integrity) - Dm.num(atom_integrity);
         if (Dm.truthy(await tool.use_tool(this, user, integrity_to_repair * 0.5f, volume: 50)))
         {
             atom_integrity = max_integrity;
-            to_chat(user, span_notice(I18n.T("You repair [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_repair, this)));
             update_appearance();
         }
         return ITEM_INTERACT_SUCCESS;
@@ -366,18 +367,18 @@ public partial class obj_item_stack_thermoplastic : obj_item_stack
             object damage_value = null;
             float throws_to_crit = ceil(MAX_LIVING_HEALTH / Dm.num(throwforce)); //throws to crit a human
             if (throws_to_crit >= 1 && throws_to_crit <= 3)
-                damage_value = I18n.T("superb");
+                damage_value = I18n.T(Tx.superb);
             else if (throws_to_crit >= 4 && throws_to_crit <= 6)
-                damage_value = I18n.T("great");
+                damage_value = I18n.T(Tx.great);
             else if (throws_to_crit >= 7 && throws_to_crit <= 9)
-                damage_value = I18n.T("good");
+                damage_value = I18n.T(Tx.good);
             else if (throws_to_crit >= 10 && throws_to_crit <= 12)
-                damage_value = I18n.T("fairly decent");
+                damage_value = I18n.T(Tx.fairly_decent);
             else if (throws_to_crit >= 13 && throws_to_crit <= 15)
-                damage_value = I18n.T("mediocre");
+                damage_value = I18n.T(Tx.mediocre);
             if (!Dm.truthy(damage_value))
                 return dot;
-            Dm.append(ref dot, span_notice(I18n.T("Those could work as a [] throwing weapon.", damage_value)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.those_could_work_as_a_throwing_weapon, damage_value)));
         }
         return dot;
     }

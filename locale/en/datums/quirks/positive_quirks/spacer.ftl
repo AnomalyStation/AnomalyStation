@@ -1,0 +1,11 @@
+given-your-background-as-a-spacer-you = Given your background as a Spacer, you are awarded with a 25% hazard pay bonus due to your { $a1 } assignment.
+station = station
+occupational = occupational
+best-to-take-one-when-travelling-to = {" "}Best to take one when travelling to a planet's surface.
+you-have-been-given-some-anti-emetic = You have{ $a1 }been given some anti-emetic patches to assist in adjusting to planetary gravity.
+also = {" "}also{" "}
+you-feel-a-bit-sick-under-the = You feel a bit sick under the gravity here.
+youve-been-here-for-too-long-the = You've been here for too long. The gravity really starts getting to you.
+you-start-feeling-better-now-that-youre = You start feeling better now that you're back in space.
+you-feel-better = You feel better.
+you-feel-like-youre-back-in-space = You feel like you're back in space!

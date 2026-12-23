@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_beds_chairs_bed;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,16 +51,16 @@ public partial class obj_structure_bed : obj_structure
         if (being_buckled == buckler)
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] lays down on [].", buckler, this)),
-                span_notice(I18n.T("You lay down on [].", this)),
+                span_notice(I18n.T(Tx.lays_down_on, buckler, this)),
+                span_notice(I18n.T(Tx.you_lay_down_on, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
         else
         {
             being_buckled.visible_message(
-                span_notice(I18n.T("[] lays [] down on [].", buckler, being_buckled, this)),
-                span_notice(I18n.T("[] lays you down on [].", buckler, this)),
+                span_notice(I18n.T(Tx.lays_down_on_2, buckler, being_buckled, this)),
+                span_notice(I18n.T(Tx.lays_you_down_on, buckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
@@ -78,16 +79,16 @@ public partial class obj_structure_bed : obj_structure
         if (being_unbuckled == unbuckler)
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] gets up from [].", unbuckler, this)),
-                span_notice(I18n.T("You get up from [].", this)),
+                span_notice(I18n.T(Tx.gets_up_from, unbuckler, this)),
+                span_notice(I18n.T(Tx.you_get_up_from, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
         else
         {
             being_unbuckled.visible_message(
-                span_notice(I18n.T("[] pulls [] up from [].", unbuckler, being_unbuckled, this)),
-                span_notice(I18n.T("[] pulls you up from [].", unbuckler, this)),
+                span_notice(I18n.T(Tx.pulls_up_from, unbuckler, being_unbuckled, this)),
+                span_notice(I18n.T(Tx.pulls_you_up_from, unbuckler, this)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
         }
@@ -98,7 +99,7 @@ public partial class obj_structure_bed : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(can_deconstruct))
-            Dm.append(ref dot, span_notice(I18n.T("It's held together by a couple of <b>bolts</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_held_together_by_a_couple_of)));
         return dot;
     }
 
@@ -191,12 +192,12 @@ public partial class obj_structure_bed_medical : obj_structure_bed
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("The brakes are applied. They can be released with an Alt-click.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_brakes_are_applied_they_can_be)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The brakes can be applied with an Alt-click.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_brakes_can_be_applied_with_an)));
 
         if (foldable_type != null)
-            Dm.append(ref dot, span_notice(I18n.T("You can fold it up with a Right-click.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_fold_it_up_with_a)));
         return dot;
     }
 
@@ -207,7 +208,7 @@ public partial class obj_structure_bed_medical : obj_structure_bed
             return CLICK_ACTION_BLOCKING;
 
         anchored = Dm.truthy(anchored) ? FALSE : TRUE;
-        balloon_alert(user, I18n.T("brakes []", Dm.truthy(anchored) ? I18n.T("applied") : I18n.T("released")));
+        balloon_alert(user, I18n.T(Tx.brakes, Dm.truthy(anchored) ? I18n.T(Tx.applied) : I18n.T(Tx.released)));
         update_appearance();
         return CLICK_ACTION_SUCCESS;
     }
@@ -286,7 +287,7 @@ public partial class obj_structure_bed_medical_emergency : obj_structure_bed_med
         obj_item_emergency_bed_silicon silicon_bed = (obj_item_emergency_bed_silicon)tool;
         if (Dm.truthy(silicon_bed.loaded))
         {
-            to_chat(user, span_warning(I18n.T("You already have a medical bed docked!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_already_have_a_medical_bed_docked)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -299,14 +300,14 @@ public partial class obj_structure_bed_medical_emergency : obj_structure_bed_med
             }
 
             unbuckle_all_mobs();
-            user.visible_message(span_notice(I18n.T("[] unbuckles all creatures from [].", user, this)));
+            user.visible_message(span_notice(I18n.T(Tx.unbuckles_all_creatures_from, user, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
 
         silicon_bed.loaded = this;
         await forceMove(silicon_bed);
-        user.visible_message(span_notice(I18n.T("[] collects [].", user, this)), span_notice(I18n.T("You collect [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.collects, user, this)), span_notice(I18n.T(Tx.you_collect, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -321,7 +322,7 @@ public partial class obj_structure_bed_medical_emergency : obj_structure_bed_med
         if (Dm.truthy(has_buckled_mobs()))
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
 
-        user.visible_message(span_notice(I18n.T("[] collapses [].", user, this)), span_notice(I18n.T("You collapse [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.collapses, user, this)), span_notice(I18n.T(Tx.you_collapse, this)));
         obj_item folding_bed = Dm.@new(foldable_type, get_turf(this)) as obj_item;
         await user.put_in_hands(folding_bed);
         qdel(this);
@@ -341,11 +342,11 @@ public partial class obj_item_emergency_bed : obj_item
         obj_item_emergency_bed_silicon silicon_bed = (obj_item_emergency_bed_silicon)tool;
         if (Dm.truthy(silicon_bed.loaded))
         {
-            to_chat(user, span_warning(I18n.T("[] already has a roller bed loaded!", silicon_bed)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_a_roller_bed_loaded, silicon_bed)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] loads [].", user, this)), span_notice(I18n.T("You load [] into [].", this, silicon_bed)));
+        user.visible_message(span_notice(I18n.T(Tx.loads, user, this)), span_notice(I18n.T(Tx.you_load_into, this, silicon_bed)));
         silicon_bed.loaded = Dm.@new<obj_structure_bed_medical_emergency>(silicon_bed);
         qdel(this); //"Load"
         return ITEM_INTERACT_SUCCESS;
@@ -395,7 +396,7 @@ public partial class obj_item_emergency_bed_silicon : obj_item_emergency_bed // 
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("The dock is [].", Dm.truthy(loaded) ? I18n.T("loaded") : I18n.T("empty")));
+        Dm.append(ref dot, I18n.T(Tx.the_dock_is, Dm.truthy(loaded) ? I18n.T(Tx.loaded) : I18n.T(Tx.empty)));
         return dot;
     }
 
@@ -405,11 +406,11 @@ public partial class obj_item_emergency_bed_silicon : obj_item_emergency_bed // 
         if (Dm.truthy(loaded))
         {
             await loaded.forceMove(location);
-            user.visible_message(span_notice(I18n.T("[] deploys [].", user, loaded)), span_notice(I18n.T("You deploy [].", loaded)));
+            user.visible_message(span_notice(I18n.T(Tx.deploys, user, loaded)), span_notice(I18n.T(Tx.you_deploy, loaded)));
             loaded = null;
         }
         else
-            to_chat(user, span_warning(I18n.T("The dock is empty!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_dock_is_empty)));
     }
 }
 
@@ -425,8 +426,8 @@ public partial class obj_structure_bed_dogbed : obj_structure_bed
             return FALSE; //Failed
 
         owned = TRUE;
-        name = I18n.T("[]'s bed", furball);
-        desc = I18n.T("[]'s bed! Looks comfy.", furball);
+        name = I18n.T(Tx.s_bed, furball);
+        desc = I18n.T(Tx.s_bed_looks_comfy, furball);
         return TRUE; // Let any callers know that this bed is ours now
     }
 

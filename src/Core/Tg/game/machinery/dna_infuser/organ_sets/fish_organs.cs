@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_organ_sets_fish_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -351,7 +352,7 @@ public partial class obj_item_organ_lungs_fish : obj_item_organ_lungs
         if (Dm.truthy(has_gills))
         {
             gills = Dm.@new<datum_bodypart_overlay_simple_gills>();
-            Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Theyve a set of gills on %PRONOUN_their neck."), BODY_ZONE_PRECISE_MOUTH));
+            Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_theyve_a_set_of_gills_on), BODY_ZONE_PRECISE_MOUTH));
         }
         Waiting.NoSleep(AddComponent(typeof(datum_component_bubble_icon_override), "fish", BUBBLE_ICON_PRIORITY_ORGAN));
         Waiting.NoSleep(AddComponent(typeof(datum_component_speechmod), Dm.named("replacements", strings("crustacean_replacement.json", "crustacean"))));
@@ -521,7 +522,7 @@ public partial class obj_item_organ_tongue_fish_inky : obj_item_organ_tongue_fis
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("Slick black ink seldom rivulets from %PRONOUN_their mouth."), BODY_ZONE_PRECISE_MOUTH));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.slick_black_ink_seldom_rivulets_from_pro), BODY_ZONE_PRECISE_MOUTH));
         return dot;
     }
 }

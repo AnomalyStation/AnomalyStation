@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial_psychotic_brawl;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,12 +71,12 @@ public partial class datum_martial_art_psychotic_brawling : datum_martial_art
                         {
                             log_combat(attacker, defender, "grabbed", addition: "aggressively");
                             defender.visible_message(
-                                span_warning(I18n.T("[] violently grabs []!", attacker, defender)),
-                                span_userdanger(I18n.T("You're violently grabbed by []!", attacker)),
-                                span_hear(I18n.T("You hear sounds of aggressive fondling!")),
+                                span_warning(I18n.T(Tx.violently_grabs, attacker, defender)),
+                                span_userdanger(I18n.T(Tx.youre_violently_grabbed_by, attacker)),
+                                span_hear(I18n.T(Tx.you_hear_sounds_of_aggressive_fondling)),
                                 null,
                                 attacker);
-                            to_chat(attacker, span_danger(I18n.T("You violently grab []!", defender)));
+                            to_chat(attacker, span_danger(I18n.T(Tx.you_violently_grab, defender)));
                             await attacker.setGrabState(GRAB_AGGRESSIVE); //Instant aggressive grab
                         }
                         else
@@ -96,12 +97,12 @@ public partial class datum_martial_art_psychotic_brawling : datum_martial_art
                 await attacker.do_attack_animation(defender, ATTACK_EFFECT_PUNCH);
                 await attacker.emote("flip");
                 defender.visible_message(
-                    span_danger(I18n.T("[] []s []!", attacker, atk_verb, defender)),
-                    span_userdanger(I18n.T("You're []ed by []!", atk_verb, attacker)),
-                    span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+                    span_danger(I18n.T(Tx.s, attacker, atk_verb, defender)),
+                    span_userdanger(I18n.T(Tx.youre_ed_by, atk_verb, attacker)),
+                    span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                     null,
                     attacker);
-                to_chat(attacker, span_danger(I18n.T("You [] []!", atk_verb, defender)));
+                to_chat(attacker, span_danger(I18n.T(Tx.you, atk_verb, defender)));
                 playsound(defender, "sound/items/weapons/punch1.ogg", 40, TRUE, -1);
                 await defender.apply_damage(defender_damage, Dm.str(attacker.get_attack_type()), BODY_ZONE_HEAD);
                 await attacker.apply_damage(rand(5, 10), Dm.str(attacker.get_attack_type()), BODY_ZONE_HEAD);
@@ -125,12 +126,12 @@ public partial class datum_martial_art_psychotic_brawling : datum_martial_art
 
                 await attacker.do_attack_animation(defender, ATTACK_EFFECT_PUNCH);
                 defender.visible_message(
-                    span_danger(I18n.T("[] []s [] with such inhuman strength that it sends [] flying backwards!", attacker, atk_verb, defender, defender.p_them())),
-                    span_userdanger(I18n.T("You're []ed by [] with such inhuman strength that it sends you flying backwards!", atk_verb, attacker)),
-                    span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+                    span_danger(I18n.T(Tx.s_with_such_inhuman_strength_that_it, attacker, atk_verb, defender, defender.p_them())),
+                    span_userdanger(I18n.T(Tx.youre_ed_by_with_such_inhuman_strength, atk_verb, attacker)),
+                    span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                     null,
                     attacker);
-                to_chat(attacker, span_danger(I18n.T("You [] [] with such inhuman strength that it sends [] flying backwards!", atk_verb, defender, defender.p_them())));
+                to_chat(attacker, span_danger(I18n.T(Tx.you_with_such_inhuman_strength_that_it, atk_verb, defender, defender.p_them())));
                 await defender.apply_damage(rand(15, 30), Dm.str(attacker.get_attack_type()));
                 playsound(defender, "sound/effects/meteorimpact.ogg", 25, TRUE, -1);
                 var throwtarget = get_edge_target_turf(attacker, get_dir(attacker, get_step_away(defender, attacker))) as atom;

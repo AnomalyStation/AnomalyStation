@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_suits_ablativecoat;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,13 +51,13 @@ public partial class obj_item_clothing_suit_hooded_ablative : obj_item_clothing_
     public override void on_hood_up(obj_item_clothing_head_hooded hood = null)
     {
         base.on_hood_up(hood);
-        balloon_alert(loc as mob, I18n.T("hud enabled"));
+        balloon_alert(loc as mob, I18n.T(Tx.hud_enabled));
     }
 
     // tg: code/modules/clothing/suits/ablativecoat.dm:57
     public override void on_hood_down(obj_item_clothing_head_hooded hood = null)
     {
-        balloon_alert(loc as mob, I18n.T("hud disabled"));
+        balloon_alert(loc as mob, I18n.T(Tx.hud_disabled));
         base.on_hood_down(hood);
     }
 }

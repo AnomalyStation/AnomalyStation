@@ -1,0 +1,13 @@
+slicing-apart = slicing apart...
+statue-of-a-lesser-drake-time-has = Statue of a lesser drake. Time has not been kind.
+sculpting-block = sculpting block...
+statue-finished = statue finished
+select-sculpt-target = select sculpt target
+sculpting-cancelled = sculpting cancelled!
+no-statues-for-material = no statues for material!
+statue-selected = statue selected
+sculpt-target-is = sculpt target is { $a1 }
+no-sculpt-target = no sculpt target!
+sculpt-target-is-too-big = sculpt target is too big!
+statue-of = statue of { $a1 }
+a-carved-statue-depicting = A carved statue depicting { $a1 }.

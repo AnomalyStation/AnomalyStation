@@ -1,0 +1,14 @@
+strobing-coloured-lights-assault-you-rel = Strobing coloured lights assault you relentlessly! You're losing your ability to think straight!
+blue-red-green-blue-red-green-blueredgre = ...blue... red... green... blue, red, green, blueredgreen{ $a1 }
+blueredgreen = blueredgreen
+pretty-colors = ...pretty colors...
+you-keep-hearing-words-but-you-cant = ...you keep hearing words, but you can't seem to understand them...
+so-peaceful = ...so peaceful...
+an-annoying-buzz-in-your-ears = ...an annoying buzz in your ears...
+pings = { $a1 } pings!
+you-see-kicking-against-the-door-of = You see { $a1 } kicking against the door of { $a2 }!
+you-lean-on-the-back-of-and = You lean on the back of { $a1 } and start pushing the door open... (this will take about { $a2 }.)
+you-hear-a-metallic-creaking-from = You hear a metallic creaking from { $a1 }.
+successfully-broke-out-of = { $a1 } successfully broke out of { $a2 }!
+you-successfully-break-out-of = You successfully break out of { $a1 }!
+s-door-wont-budge = { $a1 }'s door won't budge!

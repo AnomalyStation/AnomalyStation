@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_keybinding_mob;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_keybinding_mob_stop_pulling : datum_keybinding_mob
             return dot;
         mob M = user.mob;
         if (!Dm.truthy(M.pulling))
-            to_chat(user, span_notice(I18n.T("You are not pulling anything.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_are_not_pulling_anything)));
         else
             await M.stop_pulling();
         return TRUE;
@@ -96,7 +97,7 @@ public partial class datum_keybinding_mob_drop_item : datum_keybinding_mob
         obj_item item_dropped = user_mob.get_active_held_item() as obj_item;
         if (!Dm.truthy(item_dropped))
         {
-            to_chat(user, span_warning(I18n.T("You have nothing to drop in your hand!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_have_nothing_to_drop_in_your)));
             return TRUE;
         }
         await user.mob.dropItemToGround(item_dropped);
@@ -119,7 +120,7 @@ public partial class datum_keybinding_mob_drop_item_specific : datum_keybinding_
         obj_item item_dropped = user_mob.get_active_held_item() as obj_item;
         if (!Dm.truthy(item_dropped))
         {
-            to_chat(user, span_warning(I18n.T("You have nothing to drop in your hand!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_have_nothing_to_drop_in_your)));
             return TRUE;
         }
         if (!Dm.truthy(await user_mob.Adjacent(target)) || Dm.truthy(await target.is_blocked_turf(source_atom: item_dropped)))

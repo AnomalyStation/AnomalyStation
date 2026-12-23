@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_generic_behaviors_mine_walls;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class datum_bt_node_ai_behavior_mine_wall : datum_bt_node_ai_beha
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
         Waiting.Detach(controller.ai_interact(target));
         if (target is turf_closed_mineral_gibtonite)
-            living_pawn.manual_emote(I18n.T("sighs..."));
+            living_pawn.manual_emote(I18n.T(Tx.sighs));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }
 

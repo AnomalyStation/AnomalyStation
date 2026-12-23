@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_portable_bluespace_scrubber;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,13 +32,13 @@ public partial class obj_machinery_portable_atmospherics_scrubber_bluespace : ob
         obj_item_multitool M = (obj_item_multitool)tool;
         if (!(M.buffer is obj_machinery_portable_atmospherics_gas_receiver receiver))
         {
-            to_chat(user, span_warning(I18n.T("Invalid buffer.")));
+            to_chat(user, span_warning(I18n.T(Tx.invalid_buffer)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         set_teleport_target(receiver);
 
-        to_chat(user, span_green(I18n.T("You successfully link [] to the [].", this, M.buffer)));
+        to_chat(user, span_green(I18n.T(Tx.you_successfully_link_to_the, this, M.buffer)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -149,7 +150,7 @@ public partial class obj_machinery_portable_atmospherics_gas_receiver : obj_mach
     {
         await DmTask.CompletedTask;
         ((obj_item_multitool)tool).set_buffer(this);
-        balloon_alert(user, I18n.T("saved to multitool buffer"));
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -165,7 +166,7 @@ public partial class obj_machinery_portable_atmospherics_gas_receiver : obj_mach
         on = Dm.truthy(on) ? FALSE : TRUE;
         await update_icon_state();
 
-        balloon_alert(user, I18n.T("turned []", Dm.truthy(on) ? I18n.T("on") : I18n.T("off")));
+        balloon_alert(user, I18n.T(Tx.turned, Dm.truthy(on) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
         investigate_log(Dm.text("was turned [] by []", Dm.truthy(on) ? "on" : "off", key_name(user)), INVESTIGATE_ATMOS);
         return CLICK_ACTION_SUCCESS;
     }
@@ -221,7 +222,7 @@ public partial class obj_machinery_portable_atmospherics_gas_receiver : obj_mach
     {
         await DmTask.CompletedTask;
         lose_senders();
-        to_chat(user, span_warning(I18n.T("All scrubbers has been disconnected from receiver.")));
+        to_chat(user, span_warning(I18n.T(Tx.all_scrubbers_has_been_disconnected_from)));
         return ITEM_INTERACT_SUCCESS;
     }
 }

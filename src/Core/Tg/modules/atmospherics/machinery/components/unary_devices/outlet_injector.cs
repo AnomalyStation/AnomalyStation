@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_unary_devices_outlet_injector;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Turn []", Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.turn, Dm.truthy(on) ? "off" : "on");
         context[SCREENTIP_CONTEXT_ALT_LMB] = "Maximize transfer rate";
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -46,7 +47,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You can link it with an air sensor using a multitool.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_link_it_with_an_air)));
         return dot;
     }
 
@@ -61,7 +62,7 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
             return ITEM_INTERACT_SUCCESS;
         }
 
-        balloon_alert(user, I18n.T("injector saved in buffer"));
+        balloon_alert(user, I18n.T(Tx.injector_saved_in_buffer));
         multi_tool.set_buffer(this);
         return ITEM_INTERACT_SUCCESS;
     }

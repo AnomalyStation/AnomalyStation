@@ -1,0 +1,14 @@
+its-circuitry-is-smoking-slightly-they-m = Its circuitry is smoking slightly. They must not have been able to handle the stress of it all.
+it-seems-to-still-have-a-bit = It seems to still have a bit of energy within it, but it's rather damaged... You may be able to repair it with a <b>multitool</b>.
+you-can-feel-the-small-spark-of = You can feel the small spark of life still left in this one, but it's got some dents. You may be able to restore it with a <b>multitool</b>.
+you-can-feel-the-small-spark-of-2 = You can feel the small spark of life still left in this one.
+this-one-is-completely-devoid-of-life = This one is completely devoid of life.
+is-far-too-damaged-theres-nothing-else = { $a1 } is far too damaged, there's nothing else we can do for it!
+youre-already-repairing = you're already repairing { $a1 }!
+slowly-starts-to-repair-with = { $a1 } slowly starts to repair { $a2 } with { $a3 }.
+you-slowly-start-to-repair-with = You slowly start to repair { $a1 } with { $a2 }.
+partially-repairs-with = { $a1 } partially repairs { $a2 } with { $a3 }.
+you-partially-repair-with = You partially repair { $a1 } with { $a2 }.
+fully-repairs-with-causing-its-warning-l = { $a1 } fully repairs { $a2 } with { $a3 }, causing its warning light to stop flashing.
+you-fully-repair-with-causing-its-warnin = You fully repair { $a1 } with { $a2 }, causing its warning light to stop flashing.
+you-failed-to-repair-with = You failed to repair { $a1 } with { $a2 }!

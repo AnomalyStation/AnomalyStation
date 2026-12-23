@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_forensicsspoofer;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_forensics_spoofer : obj_item
         if (Dm.truthy(dot))
             return dot;
         scan_mode = Dm.truthy(scan_mode) ? FALSE : TRUE;
-        balloon_alert(user, I18n.T("now []", Dm.truthy(scan_mode) ? I18n.T("scanning") : I18n.T("applying")));
+        balloon_alert(user, I18n.T(Tx.now, Dm.truthy(scan_mode) ? I18n.T(Tx.scanning) : I18n.T(Tx.applying)));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 
@@ -53,7 +54,7 @@ public partial class obj_item_forensics_spoofer : obj_item
         if (Dm.truthy(silent_mode))
             return;
         playsound(this, SFX_INDUSTRIAL_SCAN, 20, TRUE, -2, TRUE, FALSE);
-        user.visible_message(span_notice(I18n.T("\\The [] points \\the [] at \\the [] and performs a forensic scan.", user, this, target)));
+        user.visible_message(span_notice(I18n.T(Tx.points_at_and_performs_a_forensic_scan, user, this, target)));
     }
 
     // tg: code/game/objects/items/forensicsspoofer.dm:62
@@ -69,24 +70,24 @@ public partial class obj_item_forensics_spoofer : obj_item
         do_fake_scan(target, user);
         if (target.forensics == null)
         {
-            target.balloon_alert(user, I18n.T("nothing!"));
+            target.balloon_alert(user, I18n.T(Tx.nothing));
             return ITEM_INTERACT_FAILURE;
         }
         DmList new_fibers = Dm.sub(LAZYCOPY(target.forensics.fibers), fibers) as DmList;
         DmList new_prints = Dm.sub(LAZYCOPY(target.forensics.fingerprints), fingerprints) as DmList;
         float new_len = length(new_fibers) + length(new_prints);
-        balloon_alert(user, I18n.T("[] new prints/fibers", new_len > 0 ? new_len : I18n.T("no")));
+        balloon_alert(user, I18n.T(Tx.new_prints_fibers, new_len > 0 ? new_len : I18n.T(Tx.no)));
         if (new_len > 0)
         {
-            DmList message = Dm.list(span_bold(I18n.T("Scan results (Unstored Only):")));
+            DmList message = Dm.list(span_bold(I18n.T(Tx.scan_results_unstored_only)));
             foreach (object text in Dm.each(new_fibers))
-                Dm.append(ref message, span_notice(I18n.T("Fiber: []", text)));
+                Dm.append(ref message, span_notice(I18n.T(Tx.fiber, text)));
             if (length(fibers) > max_storage)
-                Dm.append(ref message, span_boldwarning(I18n.T("Fiber storage full.")));
+                Dm.append(ref message, span_boldwarning(I18n.T(Tx.fiber_storage_full)));
             foreach (object text in Dm.each(new_prints))
-                Dm.append(ref message, span_notice(I18n.T("Fingerprint: []", text)));
+                Dm.append(ref message, span_notice(I18n.T(Tx.fingerprint, text)));
             if (length(fingerprints) > max_storage)
-                Dm.append(ref message, span_boldwarning(I18n.T("Fingerprint storage full.")));
+                Dm.append(ref message, span_boldwarning(I18n.T(Tx.fingerprint_storage_full)));
             to_chat(user, boxed_message(jointext(message, "\n")), type: MESSAGE_TYPE_INFO);
         }
         if (length(fingerprints) < max_storage)
@@ -94,7 +95,7 @@ public partial class obj_item_forensics_spoofer : obj_item
             while (length(fingerprints) + length(new_prints) > max_storage)
             {
                 // tg's own slip: it offers new_fibers here, so the prints cannot be picked while there are none; kept
-                object to_remove = await tgui_input_list(user, I18n.T("Too many prints, cancel to discard all"), I18n.T("What to discard"), new_fibers);
+                object to_remove = await tgui_input_list(user, I18n.T(Tx.too_many_prints_cancel_to_discard_all), I18n.T(Tx.what_to_discard), new_fibers);
                 if (to_remove == null)
                     return ITEM_INTERACT_FAILURE;
                 new_prints.Remove(to_remove);
@@ -108,7 +109,7 @@ public partial class obj_item_forensics_spoofer : obj_item
         {
             while (length(fibers) + length(new_fibers) > max_storage)
             {
-                object to_remove = await tgui_input_list(user, I18n.T("Too many prints, cancel to discard all"), I18n.T("What to discard"), new_fibers);
+                object to_remove = await tgui_input_list(user, I18n.T(Tx.too_many_prints_cancel_to_discard_all), I18n.T(Tx.what_to_discard), new_fibers);
                 if (to_remove == null)
                     return ITEM_INTERACT_FAILURE;
                 new_fibers.Remove(to_remove);
@@ -126,17 +127,17 @@ public partial class obj_item_forensics_spoofer : obj_item
         do_fake_scan(target, user);
         if ((!fibers_mode && chosen_fingerprint == null) || (fibers_mode && chosen_fiber == null))
         {
-            balloon_alert(user, I18n.T("no [] selected!", fibers_mode ? I18n.T("fiber") : I18n.T("fingerprint"))); // we CAN automatically select it but if they dont have it selected then they likely didnt know of it in the first place so they learn it now
+            balloon_alert(user, I18n.T(Tx.no_selected, fibers_mode ? I18n.T(Tx.fiber_2) : I18n.T(Tx.fingerprint_2))); // we CAN automatically select it but if they dont have it selected then they likely didnt know of it in the first place so they learn it now
             return ITEM_INTERACT_FAILURE;
         }
         if (tamper_cooldown > Dm.num(world.time)) // COOLDOWN_FINISHED, inline
         {
-            balloon_alert(user, I18n.T("please wait!"));
+            balloon_alert(user, I18n.T(Tx.please_wait));
             return ITEM_INTERACT_FAILURE;
         }
         if (target.forensics != null && Dm.truthy(LAZYFIND(fibers_mode ? target.forensics.fibers : target.forensics.fingerprints, fibers_mode ? chosen_fiber : chosen_fingerprint)))
         {
-            balloon_alert(user, I18n.T("already present!"));
+            balloon_alert(user, I18n.T(Tx.already_present));
             return ITEM_INTERACT_FAILURE;
         }
 
@@ -151,7 +152,7 @@ public partial class obj_item_forensics_spoofer : obj_item
             user.log_message(Dm.text("has tampered with the fingerprints/fibers of []. Added []", this, chosen_fingerprint), LOG_ATTACK);
         }
 
-        target.balloon_alert(user, I18n.T("[] added", fibers_mode ? I18n.T("fiber") : I18n.T("fingerprint")));
+        target.balloon_alert(user, I18n.T(Tx.added, fibers_mode ? I18n.T(Tx.fiber_2) : I18n.T(Tx.fingerprint_2)));
         target.add_hiddenprint(user);
         tamper_cooldown = Dm.num(world.time) + tamper_cooldown_time; // COOLDOWN_START, inline
 
@@ -167,7 +168,7 @@ public partial class obj_item_forensics_spoofer : obj_item
                 continue;
             return player_record.name;
         }
-        return I18n.T("Unknown");
+        return I18n.T(Tx.unknown);
     }
 
     // tg: code/game/objects/items/forensicsspoofer.dm:138

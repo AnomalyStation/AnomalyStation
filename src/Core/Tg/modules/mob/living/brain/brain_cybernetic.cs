@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_brain_brain_cybernetic;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,17 +19,17 @@ public partial class obj_item_organ_brain_cybernetic : obj_item_organ_brain
     public override object brain_damage_examine()
     {
         if (Dm.truthy(suicided))
-            return span_info(I18n.T("Its circuitry is smoking slightly. They must not have been able to handle the stress of it all."));
+            return span_info(I18n.T(Tx.its_circuitry_is_smoking_slightly_they_m));
         if (brainmob != null && (Dm.truthy(decoy_override) || brainmob.client != null || Dm.truthy(brainmob.get_ghost())))
         {
             if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)))
-                return span_info(I18n.T("It seems to still have a bit of energy within it, but it's rather damaged... You may be able to repair it with a <b>multitool</b>."));
+                return span_info(I18n.T(Tx.it_seems_to_still_have_a_bit));
             else if (damage >= BRAIN_DAMAGE_DEATH * 0.5f)
-                return span_info(I18n.T("You can feel the small spark of life still left in this one, but it's got some dents. You may be able to restore it with a <b>multitool</b>."));
+                return span_info(I18n.T(Tx.you_can_feel_the_small_spark_of));
             else
-                return span_info(I18n.T("You can feel the small spark of life still left in this one."));
+                return span_info(I18n.T(Tx.you_can_feel_the_small_spark_of_2));
         }
-        return span_info(I18n.T("This one is completely devoid of life."));
+        return span_info(I18n.T(Tx.this_one_is_completely_devoid_of_life));
     }
 
     // tg: code/modules/mob/living/brain/brain_cybernetic.dm:22
@@ -38,17 +39,17 @@ public partial class obj_item_organ_brain_cybernetic : obj_item_organ_brain
         {
             if (brainmob?.health <= brainmob?.dead_threshold) //if the brain is fucked anyway, do nothing
             {
-                to_chat(user, span_warning(I18n.T("[] is far too damaged, there's nothing else we can do for it!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_far_too_damaged_theres_nothing_else, this)));
                 return TRUE;
             }
 
             if (Dm.truthy(DOING_INTERACTION(user, this)))
             {
-                to_chat(user, span_warning(I18n.T("you're already repairing []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.youre_already_repairing, this)));
                 return TRUE;
             }
 
-            user.visible_message(span_notice(I18n.T("[] slowly starts to repair [] with [].", user, this, item)), span_notice(I18n.T("You slowly start to repair [] with [].", this, item)));
+            user.visible_message(span_notice(I18n.T(Tx.slowly_starts_to_repair_with, user, this, item)), span_notice(I18n.T(Tx.you_slowly_start_to_repair_with, this, item)));
             bool did_repair = false;
             while (damage > 0)
             {
@@ -64,12 +65,12 @@ public partial class obj_item_organ_brain_cybernetic : obj_item_organ_brain
             if (did_repair)
             {
                 if (damage > 0)
-                    user.visible_message(span_notice(I18n.T("[] partially repairs [] with [].", user, this, item)), span_notice(I18n.T("You partially repair [] with [].", this, item)));
+                    user.visible_message(span_notice(I18n.T(Tx.partially_repairs_with, user, this, item)), span_notice(I18n.T(Tx.you_partially_repair_with, this, item)));
                 else
-                    user.visible_message(span_notice(I18n.T("[] fully repairs [] with [], causing its warning light to stop flashing.", user, this, item)), span_notice(I18n.T("You fully repair [] with [], causing its warning light to stop flashing.", this, item)));
+                    user.visible_message(span_notice(I18n.T(Tx.fully_repairs_with_causing_its_warning_l, user, this, item)), span_notice(I18n.T(Tx.you_fully_repair_with_causing_its_warnin, this, item)));
             }
             else
-                to_chat(user, span_warning(I18n.T("You failed to repair [] with []!", this, item)));
+                to_chat(user, span_warning(I18n.T(Tx.you_failed_to_repair_with, this, item)));
 
             return TRUE;
         }

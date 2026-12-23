@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_multitool;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class obj_item_multitool : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Its buffer []", Dm.truthy(buffer) ? I18n.T("contains [].", buffer) : I18n.T("is empty."))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_buffer, Dm.truthy(buffer) ? I18n.T(Tx.contains, buffer) : I18n.T(Tx.is_empty))));
         return dot;
     }
 
@@ -70,7 +71,7 @@ public partial class obj_item_multitool : obj_item
         obj_machinery_power_apc power_controller = local_area.apc;
         if (!Dm.truthy(power_controller))
         {
-            user.balloon_alert(user, I18n.T("couldn't find apc!"));
+            user.balloon_alert(user, I18n.T(Tx.couldnt_find_apc));
             return;
         }
 
@@ -81,7 +82,7 @@ public partial class obj_item_multitool : obj_item
 
         if (dist == 0)
         {
-            user.balloon_alert(user, I18n.T("found apc!"));
+            user.balloon_alert(user, I18n.T(Tx.found_apc));
             return;
         }
         else if (dist >= 1 && dist <= 5)
@@ -108,7 +109,7 @@ public partial class obj_item_multitool : obj_item
     // tg: code/game/objects/items/devices/multitool.dm:121  (gaps DV2)
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] puts the [] to [] chest. It looks like [] trying to pulse [] heart off!", user, this, user.p_their(), user.p_theyre(), user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.puts_the_to_chest_it_looks_like, user, this, user.p_their(), user.p_theyre(), user.p_their())));
         return OXYLOSS;//there's a reason it wasn't recommended by doctors
     }
 
@@ -176,17 +177,17 @@ public partial class obj_item_multitool_ai_detect : obj_item_multitool
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!Dm.truthy(hud_on))
             return dot;
-        Dm.append(dot, span_notice(I18n.T("You can right-click to scan for nearby unseen spots. They will be shown for exactly 8 seconds due to battery limitations.")));
+        Dm.append(dot, span_notice(I18n.T(Tx.you_can_right_click_to_scan_for)));
         switch (detect_state)
         {
             case PROXIMITY_NONE:
-                Dm.append(dot, span_green(I18n.T("No AI should be currently looking at you. Keep on your clandestine activities.")));
+                Dm.append(dot, span_green(I18n.T(Tx.no_ai_should_be_currently_looking_at)));
                 break;
             case PROXIMITY_NEAR:
-                Dm.append(dot, span_warning(I18n.T("An AI is getting uncomfortably close. Maybe time to drop what youre doing.")));
+                Dm.append(dot, span_warning(I18n.T(Tx.an_ai_is_getting_uncomfortably_close_may)));
                 break;
             case PROXIMITY_ON_SCREEN:
-                Dm.append(dot, span_danger(I18n.T("An AI is (probably) looking at you. You should probably hide this.")));
+                Dm.append(dot, span_danger(I18n.T(Tx.an_ai_is_probably_looking_at_you)));
                 break;
         }
         return dot;
@@ -262,7 +263,7 @@ public partial class obj_item_multitool_ai_detect : obj_item_multitool
     {
         hud_on = Dm.truthy(hud_on) ? FALSE : TRUE;
         if (user != null)
-            to_chat(user, span_notice(I18n.T("You toggle the ai detection feature on [] [].", this, Dm.truthy(hud_on) ? "on" : "off")));
+            to_chat(user, span_notice(I18n.T(Tx.you_toggle_the_ai_detection_feature_on, this, Dm.truthy(hud_on) ? "on" : "off")));
         if (Dm.truthy(hud_on))
         {
             START_PROCESSING(SSfastprocess, this);

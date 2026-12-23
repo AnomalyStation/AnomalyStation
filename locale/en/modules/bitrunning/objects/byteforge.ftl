@@ -1,0 +1,10 @@
+close-panel = Close Panel
+open-panel = Open Panel
+deconstruct = Deconstruct
+must-be-within-4-tiles-of-the = Must be within 4 tiles of the quantum server.
+its-maintenance-panel-can-be = Its maintenance panel can be { $a1 } { $a2 }.
+screwed = screwed
+close = close
+open = open
+it-can-be-apart = It can be { $a1 } apart.
+pried = pried

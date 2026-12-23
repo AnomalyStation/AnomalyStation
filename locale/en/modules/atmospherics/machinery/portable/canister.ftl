@@ -1,0 +1,17 @@
+error-unauthorized-user = Error - Unauthorized User.
+hatch = { $a1 } hatch
+integrity-compromised-repair-hull-with-a = Integrity compromised, repair hull with a welding tool.
+a-sticker-on-its-side-says-max = A sticker on its side says <b>MAX SAFE PRESSURE: { $a1 }; MAX SAFE TEMPERATURE: { $a2 }</b>.
+the-hull-is-welded-together-and-can = The hull is <b>welded</b> together and can be cut apart.
+the-internal-cell-has-of-its-total = The internal cell has { $a1 }% of its total charge.
+warning-no-cell-installed-use-a-screwdri = Warning, no cell installed, use a screwdriver to open the hatch and insert one.
+hatch-open-close-it-with-a-screwdriver = Hatch open, close it with a screwdriver.
+new-canister-label = New canister label
+canister = Canister
+open-hatch-first = open hatch first!
+you-replace-the-cell = you replace the cell
+you-install-the-cell = you install the cell
+cell-removed = cell removed
+the-pressure-gauge-on-indicates-a-high = The pressure gauge on { $a1 } indicates a high pressure inside... maybe you want to reconsider?
+you-begin-cutting-apart = You begin cutting { $a1 } apart...
+you-cut-apart = You cut { $a1 } apart.

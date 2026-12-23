@@ -1,0 +1,9 @@
+out-of-virus-charges = Out of virus charges.
+you-upload-the-virus-to = You upload the virus to { $a1 }!
+too-big = too big!
+inserted = inserted { $a1 }
+removed = removed { $a1 }
+swapped-pens = swapped pens
+your-explodes = Your { $a1 } explodes!
+you-hear-a-loud-pop = You hear a loud *pop*!
+explodes = { $a1 } explodes!

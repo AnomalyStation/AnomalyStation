@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_parrotpossession;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,8 +44,8 @@ public partial class datum_disease_parrot_possession : datum_disease
             UnregisterSignal(inside_parrot, Dm.list(COMSIG_PREQDELETED, COMSIG_MOVABLE_MOVED));
             await inside_parrot.forceMove(affected_mob.drop_location() as atom);
             affected_mob.visible_message(
-                span_danger(I18n.T("[] is violently driven out of []!", inside_parrot, affected_mob)),
-                span_userdanger(I18n.T("[] bursts out of your chest!", inside_parrot))
+                span_danger(I18n.T(Tx.is_violently_driven_out_of, inside_parrot, affected_mob)),
+                span_userdanger(I18n.T(Tx.bursts_out_of_your_chest, inside_parrot))
             );
         }
         parrot_controller = null;

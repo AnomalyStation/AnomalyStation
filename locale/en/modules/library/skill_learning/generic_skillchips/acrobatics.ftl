@@ -1,0 +1,10 @@
+s-head-suddenly-explodes-outwards = { $a1 }'s head suddenly explodes outwards!
+youre-splashed-with-something = You're splashed with something
+you-are-blinded-by-a-shower-of = You are blinded by a shower of blood!
+seems-to-short-circuit = { $a1 } seems to short circuit!
+your-brain-short-circuits = Your brain short circuits!
+s-head-lights-up = { $a1 }'s head lights up!
+your-head-hurts-so-much-it-feels = Your head hurts so much, it feels like it's on fire!
+s-head-starts-smoking = { $a1 }'s head starts smoking!
+your-brain-feels-like-its-on-fire = Your brain feels like it's on fire!
+s-head-sparks = { $a1 }'s head sparks.

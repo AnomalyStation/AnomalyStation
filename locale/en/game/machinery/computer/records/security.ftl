@@ -1,0 +1,11 @@
+you-must-enter-a-name-for-the = You must enter a name for the crime.
+the-maximum-fine-is = The maximum fine is { $a1 } { $a2 }.
+you-have-been-issued-a-citation-for = You have been issued a { $a1 }{ $a2 } citation for { $a3 }. Fines are payable at Security.
+printer-busy = printer busy
+printing = printing
+no-further-details = No further details.
+no-crimes = no crimes
+wanted-for = {"\u000A"}{"\u000A"}<b>WANTED FOR:</b>
+redacted = <b>--REDACTED--</b>
+text = {"\u000A"}<bCrime:</b> { $a1 }{"\u000A"}
+details = <b>Details:</b> { $a1 }{"\u000A"}

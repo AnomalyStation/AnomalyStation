@@ -1,0 +1,15 @@
+the-wheels-and-bottom-storage-of-this = The wheels and bottom storage of this medical cart have been stowed away, leaving a cumbersome tray in its place.
+you-can-click-and-drag-it-to = You can click and drag it to yourself to pick it up, then use it in your hand to make it a cart!
+you-can-click-and-drag-it-to-2 = You can click and drag it to yourself to turn it into a tray!
+the-top-is-screwed-on = The top is <b>screwed</b> on.
+s-wheels = { $a1 } { $a2 } { $a3 }'s wheels.
+retracts = retracts
+extends = extends
+you-s-wheels = You { $a1 } { $a2 }'s wheels.
+retract = retract
+extend = extend
+cant-deploy = can't deploy!
+tray-stuck = tray stuck!
+empty = empty!
+you-begin-taking-apart = You begin taking apart { $a1 }.
+has-been-taken-apart = { $a1 } has been taken apart.

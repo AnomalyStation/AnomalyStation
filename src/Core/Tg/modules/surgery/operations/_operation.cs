@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations__operation;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class mob_living : mob
         operating_zone ??= zone_selected;
         if (Dm.truthy(DOING_INTERACTION(this, HAS_TRAIT(this, TRAIT_HIPPOCRATIC_OATH) ? operating_on : DOAFTER_SOURCE_SURGERY)))
         {
-            operating_on.balloon_alert(this, I18n.T("already performing surgery!"));
+            operating_on.balloon_alert(this, I18n.T(Tx.already_performing_surgery));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -79,14 +80,14 @@ public partial class mob_living : mob
             {
                 mob_living patient = (mob_living)operating_on;
                 if (!Dm.truthy(patient.is_location_accessible(operating_zone, IGNORED_OPERATION_CLOTHING_SLOTS)))
-                    patient.balloon_alert(this, I18n.T("operation site is obstructed!"));
+                    patient.balloon_alert(this, I18n.T(Tx.operation_site_is_obstructed));
                 else if (!IS_LYING_OR_CANNOT_LIE(patient))
-                    patient.balloon_alert(this, I18n.T("not lying down!"));
+                    patient.balloon_alert(this, I18n.T(Tx.not_lying_down));
                 else
-                    patient.balloon_alert(this, I18n.T("nothing to do with []!", realtool.name));
+                    patient.balloon_alert(this, I18n.T(Tx.nothing_to_do_with, realtool.name));
             }
             else
-                operating__1.balloon_alert(this, I18n.T("nothing to do with []!", realtool.name));
+                operating__1.balloon_alert(this, I18n.T(Tx.nothing_to_do_with, realtool.name));
             //  ...then, block attacking. prevents the surgeon from viciously stabbing the patient on a mistake
             return ITEM_INTERACT_BLOCKING;
         }
@@ -197,9 +198,9 @@ public partial class mob_living : mob
             return ITEM_INTERACT_BLOCKING;
 
         visible_message(
-            span_notice(I18n.T("[] attempts to close [] own [] with []...", this, p_their(), limb.plaintext_zone, tool)),
-            span_notice(I18n.T("You attempt to close your own [] with []...", limb.plaintext_zone, tool)),
-            span_hear(I18n.T("You hear [] sounds.", Dm.truthy(tool?.get_temperature()) ? I18n.T("singeing") : I18n.T("stitching"))),
+            span_notice(I18n.T(Tx.attempts_to_close_own_with, this, p_their(), limb.plaintext_zone, tool)),
+            span_notice(I18n.T(Tx.you_attempt_to_close_your_own_with, limb.plaintext_zone, tool)),
+            span_hear(I18n.T(Tx.you_hear_sounds, Dm.truthy(tool?.get_temperature()) ? I18n.T(Tx.singeing) : I18n.T(Tx.stitching))),
             vision_distance: 5,
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         playsound(this, istype(tool, typeof(obj_item_stack_medical_suture)) ? SFX_SUTURE_BEGIN : Dm.resource("sound/items/handling/surgery/cautery1.ogg"), 50, TRUE);
@@ -211,9 +212,9 @@ public partial class mob_living : mob
             return ITEM_INTERACT_BLOCKING;
 
         visible_message(
-            span_notice(I18n.T("[] closes [] own [] with [].", this, p_their(), limb.plaintext_zone, tool)),
-            span_notice(I18n.T("You close your own [] with [].", limb.plaintext_zone, tool)),
-            span_hear(I18n.T("You hear [] sounds.", Dm.truthy(tool?.get_temperature()) ? I18n.T("singeing") : I18n.T("stitching"))),
+            span_notice(I18n.T(Tx.closes_own_with, this, p_their(), limb.plaintext_zone, tool)),
+            span_notice(I18n.T(Tx.you_close_your_own_with, limb.plaintext_zone, tool)),
+            span_hear(I18n.T(Tx.you_hear_sounds, Dm.truthy(tool?.get_temperature()) ? I18n.T(Tx.singeing) : I18n.T(Tx.stitching))),
             vision_distance: 5,
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         playsound(this, istype(tool, typeof(obj_item_stack_medical_suture)) ? SFX_SUTURE_END : Dm.resource("sound/items/handling/surgery/cautery2.ogg"), 50, TRUE);
@@ -276,7 +277,7 @@ public partial class mob_living : mob
         DmList operations = (DmList)await surgeon.get_available_operations(this, surgeon.get_active_held_item());
         if (!Dm.truthy(length(operations)))
         {
-            to_chat(surgeon, boxed_message(span_info(I18n.T("No available surgeries."))));
+            to_chat(surgeon, boxed_message(span_info(I18n.T(Tx.no_available_surgeries))));
             return;
         }
 
@@ -288,7 +289,7 @@ public partial class mob_living : mob
             Dm.append(ref operations_info, Dm.text("[]: [] on []", radial_slice, operation.name, operating_on));
         }
 
-        to_chat(surgeon, boxed_message(span_info(I18n.T("Available surgeries:<br><hr>[]", jointext(operations_info, "<br>")))));
+        to_chat(surgeon, boxed_message(span_info(I18n.T(Tx.available_surgeries, jointext(operations_info, "<br>")))));
     }
 
     /// Takes a target zone and returns a list of readable surgery states for that zone.
@@ -301,29 +302,29 @@ public partial class mob_living : mob
         {
             obj_item_bodypart part = get_bodypart((string)target_zone) as obj_item_bodypart;
             if (part == null)
-                return Dm.list(I18n.T("Bodypart missing"));
+                return Dm.list(I18n.T(Tx.bodypart_missing));
 
             if (HAS_TRAIT(part, TRAIT_READY_TO_OPERATE))
-                Dm.append(ref state, I18n.T("Ready for surgery"));
+                Dm.append(ref state, I18n.T(Tx.ready_for_surgery));
             if (!Dm.truthy(is_location_accessible(target_zone, IGNORED_OPERATION_CLOTHING_SLOTS)))
-                Dm.append(ref state, I18n.T("Bodypart is obstructed by clothing"));
+                Dm.append(ref state, I18n.T(Tx.bodypart_is_obstructed_by_clothing));
 
             float part_state = Dm.truthy(part?.surgery_state) ? part.surgery_state : NONE;
 
             if (!Dm.truthy(LIMB_HAS_BONES(part)))
             {
                 part_state = Dm.bitand(part_state, Dm.bitnot(BONELESS_SURGERY_STATES));
-                Dm.append(ref state, I18n.T("Bodypart lacks bones (counts as [])", jointext(bitfield_to_list(BONELESS_SURGERY_STATES, SURGERY_STATE_READABLE()), ", ")));
+                Dm.append(ref state, I18n.T(Tx.bodypart_lacks_bones_counts_as, jointext(bitfield_to_list(BONELESS_SURGERY_STATES, SURGERY_STATE_READABLE()), ", ")));
             }
             if (!Dm.truthy(LIMB_HAS_VESSELS(part)))
             {
                 part_state = Dm.bitand(part_state, Dm.bitnot(VESSELLESS_SURGERY_STATES));
-                Dm.append(ref state, I18n.T("Bodypart lacks blood vessels (counts as [])", jointext(bitfield_to_list(VESSELLESS_SURGERY_STATES, SURGERY_STATE_READABLE()), ", ")));
+                Dm.append(ref state, I18n.T(Tx.bodypart_lacks_blood_vessels_counts_as, jointext(bitfield_to_list(VESSELLESS_SURGERY_STATES, SURGERY_STATE_READABLE()), ", ")));
             }
             if (!Dm.truthy(LIMB_HAS_SKIN(part)))
             {
                 part_state = Dm.bitand(part_state, Dm.bitnot(SKINLESS_SURGERY_STATES));
-                Dm.append(ref state, I18n.T("Bodypart lacks skin (counts as [])", jointext(bitfield_to_list(SKINLESS_SURGERY_STATES, SURGERY_STATE_READABLE()), ", ")));
+                Dm.append(ref state, I18n.T(Tx.bodypart_lacks_skin_counts_as, jointext(bitfield_to_list(SKINLESS_SURGERY_STATES, SURGERY_STATE_READABLE()), ", ")));
             }
 
             Dm.append(ref state, bitfield_to_list(part_state, SURGERY_STATE_READABLE()));
@@ -331,7 +332,7 @@ public partial class mob_living : mob
         else
         {
             if (HAS_TRAIT(this, TRAIT_READY_TO_OPERATE))
-                Dm.append(ref state, I18n.T("Ready for surgery"));
+                Dm.append(ref state, I18n.T(Tx.ready_for_surgery));
 
             datum_status_effect_basic_surgery_state state_holder = has_status_effect(typeof(datum_status_effect_basic_surgery_state)) as datum_status_effect_basic_surgery_state;
             Dm.append(ref state, bitfield_to_list(state_holder?.surgery_state, SURGERY_STATE_READABLE()));
@@ -676,7 +677,7 @@ public partial class datum_surgery_operation : datum
     // tg: code/modules/surgery/operations/_operation.dm:612
     public virtual object get_any_tool()
     {
-        return I18n.T("Any item");
+        return I18n.T(Tx.any_item);
     }
 
     /**
@@ -699,9 +700,9 @@ public partial class datum_surgery_operation : datum
     public virtual object all_required_strings()
     {
         // SHOULD_CALL_PARENT(TRUE)
-        object dot = bitfield_to_list(all_surgery_states_required, SURGERY_STATE_GUIDES(I18n.T("must")));
+        object dot = bitfield_to_list(all_surgery_states_required, SURGERY_STATE_GUIDES(I18n.T(Tx.must)));
         if (!Dm.truthy(Dm.bitand(operation_flags, OPERATION_STANDING_ALLOWED)))
-            Dm.append(ref dot, I18n.T("the patient must be lying down"));
+            Dm.append(ref dot, I18n.T(Tx.the_patient_must_be_lying_down));
         return dot;
     }
 
@@ -717,20 +718,20 @@ public partial class datum_surgery_operation : datum
         if (Dm.bitand(parsed_any_flags, ALL_SURGERY_BONE_STATES) == ALL_SURGERY_BONE_STATES)
         {
             parsed_any_flags = Dm.bitand(parsed_any_flags, Dm.bitnot(ALL_SURGERY_BONE_STATES));
-            Dm.append(ref dot, I18n.T("the bone must be sawed or drilled"));
+            Dm.append(ref dot, I18n.T(Tx.the_bone_must_be_sawed_or_drilled));
         }
         if (Dm.bitand(parsed_any_flags, ALL_SURGERY_SKIN_STATES) == ALL_SURGERY_SKIN_STATES)
         {
             parsed_any_flags = Dm.bitand(parsed_any_flags, Dm.bitnot(ALL_SURGERY_SKIN_STATES));
-            Dm.append(ref dot, I18n.T("the skin must be cut or opened"));
+            Dm.append(ref dot, I18n.T(Tx.the_skin_must_be_cut_or_opened));
         }
         if (Dm.bitand(parsed_any_flags, ALL_SURGERY_VESSEL_STATES) == ALL_SURGERY_VESSEL_STATES)
         {
             parsed_any_flags = Dm.bitand(parsed_any_flags, Dm.bitnot(ALL_SURGERY_VESSEL_STATES));
-            Dm.append(ref dot, I18n.T("the blood vessels must be clamped or unclamped")); // weird phrasing but whatever
+            Dm.append(ref dot, I18n.T(Tx.the_blood_vessels_must_be_clamped_or)); // weird phrasing but whatever
         }
 
-        Dm.append(ref dot, bitfield_to_list(parsed_any_flags, SURGERY_STATE_GUIDES(I18n.T("must"))));
+        Dm.append(ref dot, bitfield_to_list(parsed_any_flags, SURGERY_STATE_GUIDES(I18n.T(Tx.must))));
         return dot;
     }
 
@@ -742,7 +743,7 @@ public partial class datum_surgery_operation : datum
         // SHOULD_CALL_PARENT(TRUE)
         object dot = Dm.list();
         if (Dm.truthy(Dm.bitand(operation_flags, OPERATION_SELF_OPERABLE)))
-            Dm.append(ref dot, I18n.T("a surgeon may perform this on themselves"));
+            Dm.append(ref dot, I18n.T(Tx.a_surgeon_may_perform_this_on_themselves));
         return dot;
     }
 
@@ -758,22 +759,22 @@ public partial class datum_surgery_operation : datum
         if (Dm.bitand(parsed_blocked_flags, ALL_SURGERY_BONE_STATES) == ALL_SURGERY_BONE_STATES)
         {
             parsed_blocked_flags = Dm.bitand(parsed_blocked_flags, Dm.bitnot(ALL_SURGERY_BONE_STATES));
-            Dm.append(ref dot, I18n.T("the bone must be intact"));
+            Dm.append(ref dot, I18n.T(Tx.the_bone_must_be_intact));
         }
         if (Dm.bitand(parsed_blocked_flags, ALL_SURGERY_SKIN_STATES) == ALL_SURGERY_SKIN_STATES)
         {
             parsed_blocked_flags = Dm.bitand(parsed_blocked_flags, Dm.bitnot(ALL_SURGERY_SKIN_STATES));
-            Dm.append(ref dot, I18n.T("the skin must be intact"));
+            Dm.append(ref dot, I18n.T(Tx.the_skin_must_be_intact));
         }
         if (Dm.bitand(parsed_blocked_flags, ALL_SURGERY_VESSEL_STATES) == ALL_SURGERY_VESSEL_STATES)
         {
             parsed_blocked_flags = Dm.bitand(parsed_blocked_flags, Dm.bitnot(ALL_SURGERY_VESSEL_STATES));
-            Dm.append(ref dot, I18n.T("the blood vessels must be intact"));
+            Dm.append(ref dot, I18n.T(Tx.the_blood_vessels_must_be_intact));
         }
 
-        Dm.append(ref dot, bitfield_to_list(parsed_blocked_flags, SURGERY_STATE_GUIDES(I18n.T("must not"))));
+        Dm.append(ref dot, bitfield_to_list(parsed_blocked_flags, SURGERY_STATE_GUIDES(I18n.T(Tx.must_not))));
         if (!Dm.truthy(Dm.bitand(operation_flags, OPERATION_IGNORE_CLOTHES)))
-            Dm.append(ref dot, I18n.T("the operation site must not be obstructed by clothing"));
+            Dm.append(ref dot, I18n.T(Tx.the_operation_site_must_not_be_obstructe));
         return dot;
     }
 
@@ -1173,11 +1174,11 @@ public partial class datum_surgery_operation : datum
             throw Dm.CRASH(Dm.text("[] operation attempted to call display_results without a patient, despite requiring one!", type), "code/modules/surgery/operations/_operation.dm", 994);
         }
 
-        object you_feel = pick(I18n.T("a brief pain"), I18n.T("your body tense up"), I18n.T("an unnerving sensation"));
+        object you_feel = pick(I18n.T(Tx.a_brief_pain), I18n.T(Tx.your_body_tense_up), I18n.T(Tx.an_unnerving_sensation));
         target.show_message(
-            msg: vague_message is var or__1 && Dm.truthy(or__1) ? or__1 : (detailed_message is var or__2 && Dm.truthy(or__2) ? or__2 : span_notice(I18n.T("You feel [] as you are operated on.", you_feel))),
+            msg: vague_message is var or__1 && Dm.truthy(or__1) ? or__1 : (detailed_message is var or__2 && Dm.truthy(or__2) ? or__2 : span_notice(I18n.T(Tx.you_feel_as_you_are_operated_on, you_feel))),
             type: MSG_VISUAL,
-            alt_msg: span_notice(I18n.T("You feel [] as you are operated on.", you_feel)));
+            alt_msg: span_notice(I18n.T(Tx.you_feel_as_you_are_operated_on, you_feel)));
     }
 
     /// Display pain message to the target based on their traits and condition
@@ -1206,7 +1207,7 @@ public partial class datum_surgery_operation : datum
             return;
         if (HAS_TRAIT(target, TRAIT_ANALGESIA) || (Dm.truthy(drunken_patient) && prob(drunken_ignorance_probability)))
         {
-            to_chat(target, span_notice(I18n.T("You feel a dull, numb sensation as your body is surgically operated on.")));
+            to_chat(target, span_notice(I18n.T(Tx.you_feel_a_dull_numb_sensation_as)));
             return;
         }
         to_chat(target, span_userdanger((string)pain_message));
@@ -1346,9 +1347,9 @@ public partial class datum_surgery_operation : datum
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You begin to operate on []...", display_target)),
-            span_notice(I18n.T("[] begins to operate on [].", surgeon, display_target)),
-            span_notice(I18n.T("[] begins to operate on [].", surgeon, display_target)));
+            span_notice(I18n.T(Tx.you_begin_to_operate_on, display_target)),
+            span_notice(I18n.T(Tx.begins_to_operate_on, surgeon, display_target)),
+            span_notice(I18n.T(Tx.begins_to_operate_on, surgeon, display_target)));
     }
 
     /**
@@ -1385,9 +1386,9 @@ public partial class datum_surgery_operation : datum
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You succeed.")),
-            span_notice(I18n.T("[] succeeds!", surgeon)),
-            span_notice(I18n.T("[] finishes.", surgeon)));
+            span_notice(I18n.T(Tx.you_succeed)),
+            span_notice(I18n.T(Tx.succeeds, surgeon)),
+            span_notice(I18n.T(Tx.finishes, surgeon)));
         return null;
     }
 
@@ -1427,22 +1428,22 @@ public partial class datum_surgery_operation : datum
         string screwedmessage = "";
         float sw__1 = Dm.num(operation_args[OPERATION_SPEED]);
         if (sw__1 >= 2.5f && sw__1 <= 3)
-            screwedmessage = I18n.T(" You almost had it, though.");
+            screwedmessage = I18n.T(Tx.you_almost_had_it_though);
         else if (sw__1 >= 3 && sw__1 <= 4)
             pass();
         else if (sw__1 >= 4 && sw__1 <= 5)
-            screwedmessage = I18n.T(" This is hard to get right in these conditions...");
+            screwedmessage = I18n.T(Tx.this_is_hard_to_get_right_in);
         else if (sw__1 >= 5)
-            screwedmessage = I18n.T(" This is practically impossible in these conditions...");
+            screwedmessage = I18n.T(Tx.this_is_practically_impossible_in_these);
         if (Dm.truthy(operation_args[OPERATION_FORCE_FAIL]))
-            screwedmessage = I18n.T(" Intentionally.");
+            screwedmessage = I18n.T(Tx.intentionally);
 
         display_results(
             surgeon,
             patient,
-            span_warning(I18n.T("You screw up![]", screwedmessage)),
-            span_warning(I18n.T("[] screws up!", surgeon)),
-            span_notice(I18n.T("[] finishes.", surgeon)),
+            span_warning(I18n.T(Tx.you_screw_up, screwedmessage)),
+            span_warning(I18n.T(Tx.screws_up, surgeon)),
+            span_notice(I18n.T(Tx.finishes, surgeon)),
             TRUE); //By default the patient will notice if the wrong thing has been cut
     }
 }
@@ -1466,9 +1467,9 @@ public partial class datum_surgery_operation_basic : datum_surgery_operation
     {
         object dot = Dm.list();
         if (Dm.truthy(required_biotype))
-            Dm.append(ref dot, Dm.truthy(target_zone) ? I18n.T("operate on [] (target [])", parse_zone(target_zone), parse_zone(target_zone)) : I18n.T("operate on patient"));
+            Dm.append(ref dot, Dm.truthy(target_zone) ? I18n.T(Tx.operate_on_target, parse_zone(target_zone), parse_zone(target_zone)) : I18n.T(Tx.operate_on_patient));
         else if (Dm.truthy(target_zone))
-            Dm.append(ref dot, I18n.T("operate on [] (target [])", parse_zone(target_zone), parse_zone(target_zone)));
+            Dm.append(ref dot, I18n.T(Tx.operate_on_target, parse_zone(target_zone), parse_zone(target_zone)));
         Dm.append(ref dot, base.all_required_strings());
         return dot;
     }
@@ -1478,9 +1479,9 @@ public partial class datum_surgery_operation_basic : datum_surgery_operation
     {
         object dot = base.all_blocked_strings();
         if (Dm.truthy(Dm.bitand(required_biotype, MOB_ROBOTIC)))
-            Dm.append(ref dot, I18n.T("the patient must not be organic"));
+            Dm.append(ref dot, I18n.T(Tx.the_patient_must_not_be_organic));
         else if (Dm.truthy(required_biotype))
-            Dm.append(ref dot, I18n.T("the patient must not be robotic"));
+            Dm.append(ref dot, I18n.T(Tx.the_patient_must_not_be_robotic));
         return dot;
     }
 
@@ -1554,9 +1555,9 @@ public partial class datum_surgery_operation_limb : datum_surgery_operation
     {
         object dot = base.all_blocked_strings();
         if (Dm.truthy(Dm.bitand(Dm.num(required_bodytype), BODYTYPE_ROBOTIC)))
-            Dm.append(ref dot, I18n.T("the limb must not be organic"));
+            Dm.append(ref dot, I18n.T(Tx.the_limb_must_not_be_organic));
         else if (Dm.truthy(Dm.bitand(Dm.num(required_bodytype), BODYTYPE_ORGANIC)))
-            Dm.append(ref dot, I18n.T("the limb must not be cybernetic"));
+            Dm.append(ref dot, I18n.T(Tx.the_limb_must_not_be_cybernetic));
         return dot;
     }
 
@@ -1622,7 +1623,7 @@ public partial class datum_surgery_operation_organ : datum_surgery_operation
     // tg: code/modules/surgery/operations/_operation.dm:1360
     public override object all_required_strings()
     {
-        object dot = Dm.list(I18n.T("operate on [] (target [])", Dm.initial(target_type, (obj_item_organ o) => o.name), Dm.initial(target_type, (obj_item_organ o) => o.zone)));
+        object dot = Dm.list(I18n.T(Tx.operate_on_target, Dm.initial(target_type, (obj_item_organ o) => o.name), Dm.initial(target_type, (obj_item_organ o) => o.zone)));
         Dm.append(ref dot, base.all_required_strings());
         return dot;
     }
@@ -1632,9 +1633,9 @@ public partial class datum_surgery_operation_organ : datum_surgery_operation
     {
         object dot = base.all_blocked_strings();
         if (Dm.truthy(Dm.bitand(required_organ_flag, BODYTYPE_ROBOTIC)))
-            Dm.append(ref dot, I18n.T("the organ must not be organic"));
+            Dm.append(ref dot, I18n.T(Tx.the_organ_must_not_be_organic));
         else if (Dm.truthy(Dm.bitand(required_organ_flag, ORGAN_TYPE_FLAGS)))
-            Dm.append(ref dot, I18n.T("the organ must not be cybernetic"));
+            Dm.append(ref dot, I18n.T(Tx.the_organ_must_not_be_cybernetic));
         return dot;
     }
 

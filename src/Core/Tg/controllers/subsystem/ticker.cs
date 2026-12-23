@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_ticker;
 
 namespace Anomaly.Core.Tg;
 
@@ -329,7 +330,7 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
 
         if (Dm.length(GLOB.holidays) > 0) // gaps R3
         {
-            to_chat(world, span_notice(I18n.T("and...")));
+            to_chat(world, span_notice(I18n.T(Tx.and)));
             foreach (object holidayname in Dm.each(GLOB.holidays))
             {
                 var holiday = (datum_holiday)GLOB.holidays[holidayname];
@@ -411,9 +412,9 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
             if (!Dm.truthy(iter_human.hardcore_survival_score))
                 continue;
             if (Dm.truthy(iter_human.is_antag()))
-                to_chat(iter_human, span_notice(I18n.T("You will gain [] hardcore random points if you greentext this round!", round(iter_human.hardcore_survival_score) * 2)));
+                to_chat(iter_human, span_notice(I18n.T(Tx.you_will_gain_hardcore_random_points_if, round(iter_human.hardcore_survival_score) * 2)));
             else
-                to_chat(iter_human, span_notice(I18n.T("You will gain [] hardcore random points if you survive this round!", round(iter_human.hardcore_survival_score))));
+                to_chat(iter_human, span_notice(I18n.T(Tx.you_will_gain_hardcore_random_points_if_2, round(iter_human.hardcore_survival_score))));
         }
     }
 
@@ -823,11 +824,11 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         object skip_delay = check_rights();
         if (Dm.truthy(delay_end) && !Dm.truthy(skip_delay))
         {
-            to_chat(Dm.world, span_boldannounce(I18n.T("An admin has delayed the round end.")));
+            to_chat(Dm.world, span_boldannounce(I18n.T(Tx.an_admin_has_delayed_the_round_end)));
             return;
         }
 
-        to_chat(Dm.world, span_boldannounce(I18n.T("Rebooting World in []. []", DisplayTimeText(Dm.num(delay)), reason)));
+        to_chat(Dm.world, span_boldannounce(I18n.T(Tx.rebooting_world_in, DisplayTimeText(Dm.num(delay)), reason)));
         // tg: :690-695  the round's statistics and logs pages (CONFIG roundstatsurl and gamelogurl links: the logs are not published)
 
         float start_wait = Dm.num(Dm.world.time);
@@ -861,10 +862,10 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
     {
         if (reboot_timer == null)
         {
-            to_chat(user, span_warning(I18n.T("There is no pending reboot!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_pending_reboot)));
             return FALSE;
         }
-        to_chat(Dm.world, span_boldannounce(I18n.T("An admin has delayed the round end.")));
+        to_chat(Dm.world, span_boldannounce(I18n.T(Tx.an_admin_has_delayed_the_round_end)));
         deltimer(reboot_timer);
         reboot_timer = null;
         return TRUE;
@@ -887,7 +888,7 @@ public partial class datum_controller_subsystem_ticker
     // tg: code/controllers/subsystem/ticker.dm:355
     public virtual void display_roundstart_logout_report()
     {
-        DmList msg = Dm.list(Dm.text("[]\n\n", span_boldnotice(I18n.T("Roundstart logout report"))));
+        DmList msg = Dm.list(Dm.text("[]\n\n", span_boldnotice(I18n.T(Tx.roundstart_logout_report))));
 
         foreach (object i in Dm.each(GLOB.mob_living_list))
         {
@@ -899,7 +900,7 @@ public partial class datum_controller_subsystem_ticker
                 continue;  // never had a client
 
             if (Dm.truthy(L.ckey) && !Dm.truthy(GLOB.directory[L.ckey]))
-                Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] (<font color='#ffcc00'><b>Disconnected</b></font>)\n", L.name, L.key, L.job));
+                Dm.append(ref msg, I18n.T(Tx.the_disconnected, L.name, L.key, L.job));
 
 
             if (Dm.truthy(L.ckey) && L.client != null)
@@ -907,24 +908,24 @@ public partial class datum_controller_subsystem_ticker
                 bool failed = false;
                 if (L.client.inactivity >= Dm.num(GLOB.logout_timer_set)) //Connected, but inactive (alt+tabbed or something)
                 {
-                    Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] (<font color='#ffcc00'><b>Connected, Inactive</b></font>)\n", L.name, L.key, L.job));
+                    Dm.append(ref msg, I18n.T(Tx.the_connected_inactive, L.name, L.key, L.job));
                     failed = true; //AFK client
                 }
                 if (!failed && IS_UNCONSCIOUS_OR_CRIT(L))
                 {
                     if (HAS_TRAIT(L, TRAIT_SUICIDED)) //Suicider
                     {
-                        Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] ([])\n", L.name, L.key, L.job, span_bolddanger(I18n.T("Suicide"))));
+                        Dm.append(ref msg, I18n.T(Tx.the, L.name, L.key, L.job, span_bolddanger(I18n.T(Tx.suicide))));
                         failed = true; //Disconnected client
                     }
                     if (!failed && Dm.eq(L.stat, HARD_CRIT))
                     {
-                        Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] (Dying)\n", L.name, L.key, L.job));
+                        Dm.append(ref msg, I18n.T(Tx.the_dying, L.name, L.key, L.job));
                         failed = true; //Unconscious
                     }
                     if (!failed && Dm.eq(L.stat, DEAD))
                     {
-                        Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] (Dead)\n", L.name, L.key, L.job));
+                        Dm.append(ref msg, I18n.T(Tx.the_dead, L.name, L.key, L.job));
                         failed = true; //Dead
                     }
                 }
@@ -941,12 +942,12 @@ public partial class datum_controller_subsystem_ticker
                     {
                         if (HAS_TRAIT(L, TRAIT_SUICIDED)) //Suicider
                         {
-                            Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] ([])\n", L.name, ckey(D.mind.key), L.job, span_bolddanger(I18n.T("Suicide"))));
+                            Dm.append(ref msg, I18n.T(Tx.the, L.name, ckey(D.mind.key), L.job, span_bolddanger(I18n.T(Tx.suicide))));
                             continue; //Disconnected client
                         }
                         else
                         {
-                            Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] (Dead)\n", L.name, ckey(D.mind.key), L.job));
+                            Dm.append(ref msg, I18n.T(Tx.the_dead, L.name, ckey(D.mind.key), L.job));
                             continue; //Dead mob, ghost abandoned
                         }
                     }
@@ -956,7 +957,7 @@ public partial class datum_controller_subsystem_ticker
                             continue; //Adminghost, or cult/wizard ghost
                         else
                         {
-                            Dm.append(ref msg, I18n.T("<b>[]</b> ([]), the [] ([])\n", L.name, ckey(D.mind.key), L.job, span_bolddanger(I18n.T("Ghosted"))));
+                            Dm.append(ref msg, I18n.T(Tx.the, L.name, ckey(D.mind.key), L.job, span_bolddanger(I18n.T(Tx.ghosted))));
                             continue; //Ghosted while alive
                         }
                     }
@@ -964,7 +965,7 @@ public partial class datum_controller_subsystem_ticker
             }
         }
 
-        Dm.append(ref msg, Dm.text("[]\n", span_boldnotice(I18n.T("Roundstart logout reported at: []", DisplayTimeText(GLOB.logout_timer_set)))));
+        Dm.append(ref msg, Dm.text("[]\n", span_boldnotice(I18n.T(Tx.roundstart_logout_reported_at, DisplayTimeText(GLOB.logout_timer_set)))));
 
         string concatenated_message = msg.Join("");
         log_admin(concatenated_message);
@@ -998,23 +999,9 @@ public partial class datum_controller_subsystem_ticker
                 foreach (object dead_dudes_job in Dm.each(reopened_jobs))
                     reopened_job_report_positions = Dm.text("[][]", reopened_job_report_positions != null ? Dm.text("[]\n", reopened_job_report_positions) : "", dead_dudes_job);
 
-                string suicide_command_report = I18n.T(@"
-				<font size = 3><b>[] Human Resources Board</b><br>
-				Notice of Personnel Change</font><hr>
-				To personnel management staff aboard []:<br><br>
-				Our medical staff have detected a series of anomalies in the vital sensors
-				of some of the staff aboard your station.<br><br>
-				Further investigation into the situation on our end resulted in us discovering
-				a series of rather... unforturnate decisions that were made on the part of said staff.<br><br>
-				As such, we have taken the liberty to automatically reopen employment opportunities for the positions of the crew members
-				who have decided not to partake in our research. We will be forwarding their cases to our employment review board
-				to determine their eligibility for continued service with the company (and of course the
-				continued storage of cloning records within the central medical backup server.)<br><br>
-				<i>The following positions have been reopened on our behalf:<br><br>
-				[]</i>
-			", command_name(), station_name(), reopened_job_report_positions);
+                string suicide_command_report = I18n.T(Tx.human_resources_board_notice_of_personne, command_name(), station_name(), reopened_job_report_positions);
 
-                print_command_report(suicide_command_report, I18n.T("Central Command Personnel Update"));
+                print_command_report(suicide_command_report, I18n.T(Tx.central_command_personnel_update));
             }
         }
     }

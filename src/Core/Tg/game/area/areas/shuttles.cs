@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_area_areas_shuttles;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,12 +63,12 @@ public partial class obj_effect_forcefield_arena_shuttle : obj_effect_forcefield
         var L = (mob_living)AM;
         if (L.pulling != null && istype(L.pulling, typeof(obj_item_bodypart_head)))
         {
-            to_chat(L, span_notice(I18n.T("Your offering is accepted. You may pass.")), confidential: TRUE);
+            to_chat(L, span_notice(I18n.T(Tx.your_offering_is_accepted_you_may_pass)), confidential: TRUE);
             qdel(L.pulling);
             var LA = get_turf(pick(warp_points) as atom);
             await L.forceMove(LA);
             L.remove_status_effect(typeof(datum_status_effect_hallucination));
-            to_chat(L, Dm.text("<span class='reallybig redtext'>[]</span>", I18n.T("The battle is won. Your bloodlust subsides.")), confidential: TRUE);
+            to_chat(L, Dm.text("<span class='reallybig redtext'>[]</span>", I18n.T(Tx.the_battle_is_won_your_bloodlust_subside)), confidential: TRUE);
             foreach (obj_item_chainsaw_doomslayer chainsaw in Dm.each<obj_item_chainsaw_doomslayer>(L.contents))
                 qdel(chainsaw);
             var key = Dm.@new<obj_item_skeleton_key>(L);
@@ -75,7 +76,7 @@ public partial class obj_effect_forcefield_arena_shuttle : obj_effect_forcefield
         }
         else
         {
-            to_chat(L, span_warning(I18n.T("You are not yet worthy of passing. Drag a severed head to the barrier to be allowed entry to the hall of champions.")), confidential: TRUE);
+            to_chat(L, span_warning(I18n.T(Tx.you_are_not_yet_worthy_of_passing)), confidential: TRUE);
         }
         return null;
     }
@@ -104,7 +105,7 @@ public partial class obj_effect_forcefield_arena_shuttle_entrance : obj_effect_f
         var LA = (obj_effect_landmark)pick(warp_points);
         var M = (mob_living)AM;
         await M.forceMove(get_turf(LA));
-        to_chat(M, Dm.text("<span class='reallybig redtext'>[]</span>", I18n.T("You're trapped in a deadly arena! To escape, you'll need to drag a severed head to the escape portals.")), confidential: TRUE);
+        to_chat(M, Dm.text("<span class='reallybig redtext'>[]</span>", I18n.T(Tx.youre_trapped_in_a_deadly_arena_to)), confidential: TRUE);
         await M.apply_status_effect(typeof(datum_status_effect_mayhem));
         return null;
     }

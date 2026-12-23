@@ -1,0 +1,9 @@
+the-implants-are-registered-to-the-group = {" "}The implants are registered to the "{ $a1 }" group.
+youre-already-a-nuclear-operative-dumbas = You're already a nuclear operative, dumbass! The implant disintegrates within you! You feel sick...
+you-finish-implanting-but-you-dont-reall = You finish implanting { $a1 }, but you don't really notice a difference. Huh.
+nothing-seems-to-really-happen-but-you = Nothing seems to really happen, but you start to feel a little ill..
+huh-nothing-happened-but-youre-starting = Huh? Nothing happened? But you're starting to feel a little ill...
+you-are-now-a-nuclear-operative-your = You are now a nuclear operative. Your main objective, if you were an antagonist and willing, is presumably to assist the nuclear operative team and secure the disk.
+this-implant-does-not-in-any-way = This implant does NOT, in any way, brainwash you. If you were a normal crew member beforehand, forcibly implanted or otherwise, you are still one and cannot assist the nuclear operatives.
+you-feel-a-little-less-nuclear = You feel a little less nuclear.
+youre-no-longer-identified-as-a-nuclear = You're no longer identified as a nuclear operative! You are free to follow any valid goals you wish, even continuing to secure the disk. Just make sure neither any turrets nor operatives kill you on sight.

@@ -1,0 +1,9 @@
+the-railing-is-bolted-to-the-floor = The railing is <b>bolted</b> to the floor.
+the-railing-is-unbolted-from-the-floor = The railing is <i>unbolted</i> from the floor and can be deconstructed with <b>wirecutters</b>.
+is-already-in-good-condition = { $a1 } is already in good condition!
+you-begin-repairing = You begin repairing { $a1 }...
+you-repair = You repair { $a1 }.
+you-try-to-cut-apart-the-railing = You try to cut apart the railing, but it's too hard!
+you-cut-apart-the-railing = You cut apart the railing.
+you-begin-to-the-floor = You begin to { $a1 } the floor...
+you-the-floor = You { $a1 } the floor.

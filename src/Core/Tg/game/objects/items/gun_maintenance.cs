@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_gun_maintenance;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_gun_maintenance_supplies : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("This kit has [] uses out of [] left.", uses, max_uses)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.this_kit_has_uses_out_of_left, uses, max_uses)));
         return dot;
     }
 
@@ -33,7 +34,7 @@ public partial class obj_item_gun_maintenance_supplies : obj_item
 
         if (!isgun(interacting_with))
         {
-            balloon_alert(user, I18n.T("not a gun!"));
+            balloon_alert(user, I18n.T(Tx.not_a_gun));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -70,11 +71,11 @@ public partial class obj_item_gun_maintenance_supplies : obj_item
 
         if (!Dm.truthy(use_charge))
         {
-            balloon_alert(user, I18n.T("no need for repair!"));
+            balloon_alert(user, I18n.T(Tx.no_need_for_repair));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("maintenance complete"));
+        balloon_alert(user, I18n.T(Tx.maintenance_complete));
         use_the_kit();
         return ITEM_INTERACT_SUCCESS;
     }

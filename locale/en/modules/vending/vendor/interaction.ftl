@@ -1,0 +1,16 @@
+you-begin-righting = You begin righting { $a1 }.
+you-must-first-secure = You must first secure { $a1 }.
+does-not-accept = { $a1 } does not accept { $a2 }!
+cant-accept-any-more = { $a1 } can't accept any more { $a2 }{ $a3 }!
+is-stuck-in-your-hand = { $a1 } is stuck in your hand!
+you-insert-into-s-input-compartment = You insert { $a1 } into { $a2 }'s input compartment.
+does-not-respond = { $a1 } does not respond.
+is-empty = { $a1 } is empty!
+refuses-some-items = { $a1 } refuses some items!
+you-insert-dishes-into-s-compartment = You insert { $a1 } dishes into { $a2 }'s compartment.
+you-loaded-items-in = You loaded { $a1 } items in { $a2 }{ $a3 }
+and-are-rewarded = , and are rewarded { $a1 } { $a2 }.
+vending-restock = Vending: Restock
+yields = { $a1 } yields { $a2 }{ $a3 }!
+and-some = {" "}and some { $a1 }
+seems-to-resist-your-mental-grasp = { $a1 } seems to resist your mental grasp!

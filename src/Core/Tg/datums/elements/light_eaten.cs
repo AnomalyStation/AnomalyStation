@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_light_eaten;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,11 +96,11 @@ public partial class datum_element_light_eaten : datum_element
     [SignalHandler]
     public virtual object on_examine(atom eaten_light = null, mob examiner = null, DmList examine_text = null)
     {
-        Dm.append(ref examine_text, span_warning(I18n.T("It's dark and empty...")));
+        Dm.append(ref examine_text, span_warning(I18n.T(Tx.its_dark_and_empty)));
         if (isliving(examiner) && prob(20))
         {
             mob_living target = (mob_living)examiner;
-            Dm.append(ref examine_text, span_danger(I18n.T("You can feel something in [] gnash at your eyes!", eaten_light.p_them())));
+            Dm.append(ref examine_text, span_danger(I18n.T(Tx.you_can_feel_something_in_gnash_at, eaten_light.p_them())));
             Waiting.NoSleep(target.adjust_temp_blindness(10 * SECONDS));
             Waiting.NoSleep(target.set_eye_blur_if_lower(20 * SECONDS));
         }

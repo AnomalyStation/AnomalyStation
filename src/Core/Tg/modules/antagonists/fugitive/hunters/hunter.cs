@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_fugitive_hunters_hunter;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_antagonist_fugitive_hunter : datum_antagonist
     {
         datum_objective capture = await Dm.new_async<datum_objective>();
         capture.owner = owner;
-        capture.explanation_text = I18n.T("Capture the fugitives in the station and put them into the bluespace capture machine on your ship.");
+        capture.explanation_text = I18n.T(Tx.capture_the_fugitives_in_the_station_and);
         Dm.append(ref objectives, capture);
     }
 
@@ -40,34 +41,34 @@ public partial class datum_antagonist_fugitive_hunter : datum_antagonist
         switch (backstory)
         {
             case HUNTER_PACK_COPS:
-                to_chat(owner, span_bolddanger(I18n.T("Justice has arrived. I am a member of the Spacepol!")));
-                to_chat(owner, "<B>" + I18n.T("The criminals should be on the station, we have special huds implanted to recognize them.") + "</B>");
-                to_chat(owner, "<B>" + I18n.T("As we have lost pretty much all power over these damned lawless megacorporations, it's a mystery if their security will cooperate with us.") + "</B>");
+                to_chat(owner, span_bolddanger(I18n.T(Tx.justice_has_arrived_i_am_a_member)));
+                to_chat(owner, "<B>" + I18n.T(Tx.the_criminals_should_be_on_the_station) + "</B>");
+                to_chat(owner, "<B>" + I18n.T(Tx.as_we_have_lost_pretty_much_all) + "</B>");
                 break;
             case HUNTER_PACK_RUSSIAN:
-                to_chat(owner, span_danger(I18n.T("Ay blyat. I am a space-russian smuggler! We were mid-flight when our cargo was beamed off our ship!")));
-                to_chat(owner, span_danger(I18n.T("We were hailed by a man in a green uniform, promising the safe return of our goods in exchange for a favor:")));
-                to_chat(owner, span_danger(I18n.T("There is a local station housing fugitives that the man is after, he wants them returned; dead or alive.")));
-                to_chat(owner, span_danger(I18n.T("We will not be able to make ends meet without our cargo, so we must do as he says and capture them.")));
+                to_chat(owner, span_danger(I18n.T(Tx.ay_blyat_i_am_a_space_russian)));
+                to_chat(owner, span_danger(I18n.T(Tx.we_were_hailed_by_a_man_in)));
+                to_chat(owner, span_danger(I18n.T(Tx.there_is_a_local_station_housing_fugitiv)));
+                to_chat(owner, span_danger(I18n.T(Tx.we_will_not_be_able_to_make)));
                 break;
             case HUNTER_PACK_BOUNTY:
-                to_chat(owner, span_danger(I18n.T("Time to clock in. I am a bounty hunter! We should be arriving at our mark's hideout shortly.")));
-                to_chat(owner, span_danger(I18n.T("The briefing mentioned our destination was a research station. An unusual place for a target to try and lay low.")));
-                to_chat(owner, span_danger(I18n.T("Our client promised us big bucks, and we intend to make good on our delivery. Let's hope this is an easy paycheck...")));
+                to_chat(owner, span_danger(I18n.T(Tx.time_to_clock_in_i_am_a)));
+                to_chat(owner, span_danger(I18n.T(Tx.the_briefing_mentioned_our_destination_w)));
+                to_chat(owner, span_danger(I18n.T(Tx.our_client_promised_us_big_bucks_and)));
                 break;
             case HUNTER_PACK_PSYKER:
-                to_chat(owner, span_danger(I18n.T("GOOD EVENING, WE ARE PSYKER HUNTE- NO, PSYKER SHIKARIS!")));
-                to_chat(owner, span_danger(I18n.T("A brainling hit us up on the holopad with an offer we could NOT pass up. We kidnap some fools for them, and in exchange we get a LIFETIME SUPPLY OF GORE.")));
-                to_chat(owner, span_danger(I18n.T("Our gore supply has been running thin as of late -- How could we say no? The binge MUST go on!")));
+                to_chat(owner, span_danger(I18n.T(Tx.good_evening_we_are_psyker_hunte_no)));
+                to_chat(owner, span_danger(I18n.T(Tx.a_brainling_hit_us_up_on_the)));
+                to_chat(owner, span_danger(I18n.T(Tx.our_gore_supply_has_been_running_thin)));
                 break;
             case HUNTER_PACK_MI13:
-                to_chat(owner, span_danger(I18n.T("Agents, we have detected a wanted fugitive in Nanotrasen controlled space.")));
-                to_chat(owner, span_danger(I18n.T("Your mission is simple. Infiltrate the facility and extract the target, dead or alive.")));
-                to_chat(owner, span_danger(I18n.T("This is a stealth infiltration mission in hostile enemy territory. Be wary, and avoid being caught if possible.")));
+                to_chat(owner, span_danger(I18n.T(Tx.agents_we_have_detected_a_wanted_fugitiv)));
+                to_chat(owner, span_danger(I18n.T(Tx.your_mission_is_simple_infiltrate_the_fa)));
+                to_chat(owner, span_danger(I18n.T(Tx.this_is_a_stealth_infiltration_mission_i)));
                 break;
         }
 
-        to_chat(owner, span_bolddanger(I18n.T("You are not an antagonist in that you may kill whomever you please, but you can do anything to ensure the capture of the fugitives, even if that means going through the station.")));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.you_are_not_an_antagonist_in_that)));
         await owner.announce_objectives();
     }
 
@@ -227,7 +228,7 @@ public partial class datum_team_fugitive_hunters : datum_team
 
         DmList result = Dm.list();
 
-        Dm.append(result, Dm.text("<div class='panel redborder'>[]", I18n.T("...And <B>[]</B> []s tried to hunt them down!", Dm.length(members), backstory)));
+        Dm.append(result, Dm.text("<div class='panel redborder'>[]", I18n.T(Tx.and_s_tried_to_hunt_them_down, Dm.length(members), backstory)));
 
         foreach (datum_mind M in Dm.each_cast<datum_mind>(members))
             Dm.append(result, Dm.text("<b>[]</b>", printplayer(M)));
@@ -236,44 +237,44 @@ public partial class datum_team_fugitive_hunters : datum_team
         switch (get_result())
         {
             case FUGITIVE_RESULT_BADASS_HUNTER://use defines
-                Dm.append(result, "<span class='greentext big'>" + I18n.T("Badass [] Victory!", cap) + "</span>");
-                Dm.append(result, "<B>" + I18n.T("The []s managed to capture every fugitive, alive!", backstory) + "</B>");
+                Dm.append(result, "<span class='greentext big'>" + I18n.T(Tx.badass_victory, cap) + "</span>");
+                Dm.append(result, "<B>" + I18n.T(Tx.the_s_managed_to_capture_every_fugitive, backstory) + "</B>");
                 break;
             case FUGITIVE_RESULT_POSTMORTEM_HUNTER:
-                Dm.append(result, "<span class='greentext big'>" + I18n.T("Postmortem [] Victory!", cap) + "</span>");
-                Dm.append(result, "<B>" + I18n.T("The []s managed to capture every fugitive, but all of them died! Spooky!", backstory) + "</B>");
+                Dm.append(result, "<span class='greentext big'>" + I18n.T(Tx.postmortem_victory, cap) + "</span>");
+                Dm.append(result, "<B>" + I18n.T(Tx.the_s_managed_to_capture_every_fugitive_2, backstory) + "</B>");
                 break;
             case FUGITIVE_RESULT_MAJOR_HUNTER:
-                Dm.append(result, "<span class='greentext big'>" + I18n.T("Major [] Victory", cap) + "</span>");
-                Dm.append(result, "<B>" + I18n.T("The []s managed to capture every fugitive, dead or alive.", backstory) + "</B>");
+                Dm.append(result, "<span class='greentext big'>" + I18n.T(Tx.major_victory, cap) + "</span>");
+                Dm.append(result, "<B>" + I18n.T(Tx.the_s_managed_to_capture_every_fugitive_3, backstory) + "</B>");
                 break;
             case FUGITIVE_RESULT_HUNTER_VICTORY:
-                Dm.append(result, "<span class='greentext big'>" + I18n.T("[] Victory", cap) + "</span>");
-                Dm.append(result, "<B>" + I18n.T("The []s managed to capture a fugitive, dead or alive.", backstory) + "</B>");
+                Dm.append(result, "<span class='greentext big'>" + I18n.T(Tx.victory, cap) + "</span>");
+                Dm.append(result, "<B>" + I18n.T(Tx.the_s_managed_to_capture_a_fugitive, backstory) + "</B>");
                 break;
             case FUGITIVE_RESULT_MINOR_HUNTER:
-                Dm.append(result, "<span class='greentext big'>" + I18n.T("Minor [] Victory", cap) + "</span>");
-                Dm.append(result, "<B>" + I18n.T("All the []s died, but managed to capture a fugitive, dead or alive.", backstory) + "</B>");
+                Dm.append(result, "<span class='greentext big'>" + I18n.T(Tx.minor_victory, cap) + "</span>");
+                Dm.append(result, "<B>" + I18n.T(Tx.all_the_s_died_but_managed_to, backstory) + "</B>");
                 break;
             case FUGITIVE_RESULT_STALEMATE:
-                Dm.append(result, "<span class='neutraltext big'>" + I18n.T("Bloody Stalemate") + "</span>");
-                Dm.append(result, "<B>" + I18n.T("Everyone died, and no fugitives were recovered!") + "</B>");
+                Dm.append(result, "<span class='neutraltext big'>" + I18n.T(Tx.bloody_stalemate) + "</span>");
+                Dm.append(result, "<B>" + I18n.T(Tx.everyone_died_and_no_fugitives_were_reco) + "</B>");
                 break;
             case FUGITIVE_RESULT_MINOR_FUGITIVE:
-                Dm.append(result, "<span class='redtext big'>" + I18n.T("Minor Fugitive Victory") + "</span>");
-                Dm.append(result, "<B>" + I18n.T("All the fugitives died, but none were recovered!") + "</B>");
+                Dm.append(result, "<span class='redtext big'>" + I18n.T(Tx.minor_fugitive_victory) + "</span>");
+                Dm.append(result, "<B>" + I18n.T(Tx.all_the_fugitives_died_but_none_were) + "</B>");
                 break;
             case FUGITIVE_RESULT_FUGITIVE_VICTORY:
-                Dm.append(result, "<span class='redtext big'>" + I18n.T("Fugitive Victory") + "</span>");
-                Dm.append(result, "<B>" + I18n.T("A fugitive survived, and no bodies were recovered by the []s.", backstory) + "</B>");
+                Dm.append(result, "<span class='redtext big'>" + I18n.T(Tx.fugitive_victory) + "</span>");
+                Dm.append(result, "<B>" + I18n.T(Tx.a_fugitive_survived_and_no_bodies_were, backstory) + "</B>");
                 break;
             case FUGITIVE_RESULT_MAJOR_FUGITIVE:
-                Dm.append(result, "<span class='redtext big'>" + I18n.T("Major Fugitive Victory") + "</span>");
-                Dm.append(result, "<B>" + I18n.T("All of the fugitives survived and avoided capture!") + "</B>");
+                Dm.append(result, "<span class='redtext big'>" + I18n.T(Tx.major_fugitive_victory) + "</span>");
+                Dm.append(result, "<B>" + I18n.T(Tx.all_of_the_fugitives_survived_and_avoide) + "</B>");
                 break;
             default: //get_result returned null- either bugged or no fugitives showed
-                Dm.append(result, "<span class='neutraltext big'>" + I18n.T("Prank Call!") + "</span>");
-                Dm.append(result, "<B>" + I18n.T("[]s were called, yet there were no fugitives...?", cap) + "</B>");
+                Dm.append(result, "<span class='neutraltext big'>" + I18n.T(Tx.prank_call) + "</span>");
+                Dm.append(result, "<B>" + I18n.T(Tx.s_were_called_yet_there_were_no, cap) + "</B>");
                 break;
         }
 

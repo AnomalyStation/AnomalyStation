@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_gloves_boxing;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_item_clothing_gloves_boxing : obj_item_clothing_gloves
     [SignalHandler]
     public virtual object on_mail_unwrap(atom source = null, mob user = null, obj letter = null)
     {
-        to_chat(user, span_danger(I18n.T("As you open [], boxing gloves spring out and deliver you a swift uppercut!", letter)));
+        to_chat(user, span_danger(I18n.T(Tx.as_you_open_boxing_gloves_spring_out, letter)));
         var userasliving = user as mob_living;
         playsound(user, SFX_PUNCH, 25, TRUE);
         Waiting.NoSleep(userasliving.Knockdown((Dm.truthy(extrapower) ? 2 : 4) * SECONDS, (Dm.truthy(extrapower) ? 4 : 6) * SECONDS));

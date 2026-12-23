@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_grille;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,9 +132,9 @@ public partial class obj_structure_grille : obj_structure
         if (Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
             return dot;
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It's secured in place with []. The rods look like they could be [] through.", EXAMINE_HINT(I18n.T("screws")), EXAMINE_HINT(I18n.T("cut")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_secured_in_place_with_the_rods, EXAMINE_HINT(I18n.T(Tx.screws)), EXAMINE_HINT(I18n.T(Tx.cut)))));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The anchoring screws are []. The rods look like they could be [] through.", EXAMINE_HINT(I18n.T("unscrewed")), EXAMINE_HINT(I18n.T("cut")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_anchoring_screws_are_the_rods_look, EXAMINE_HINT(I18n.T(Tx.unscrewed)), EXAMINE_HINT(I18n.T(Tx.cut)))));
         return dot;
     }
 
@@ -160,11 +161,11 @@ public partial class obj_structure_grille : obj_structure
         if (!Dm.truthy(unanchored_items_on_tile))
             return TRUE;
 
-        to_chat(user, span_notice(I18n.T("You move [] out of the way.", unanchored_items_on_tile == 1 ? (object)Dm.text("[]", last_item_moved) : "some things")));
+        to_chat(user, span_notice(I18n.T(Tx.you_move_out_of_the_way, unanchored_items_on_tile == 1 ? (object)Dm.text("[]", last_item_moved) : "some things")));
 
         if (unanchored_items_on_tile - CLEAR_TILE_MOVE_LIMIT > 0)
         {
-            to_chat(user, span_warning(I18n.T("There's still too much stuff in the way!")));
+            to_chat(user, span_warning(I18n.T(Tx.theres_still_too_much_stuff_in_the)));
             return FALSE;
         }
 
@@ -207,7 +208,7 @@ public partial class obj_structure_grille : obj_structure
             return dot;
         user.changeNext_move(CLICK_CD_MELEE);
         await user.do_attack_animation(this, ATTACK_EFFECT_KICK);
-        user.visible_message(span_warning(I18n.T("[] hits [].", user, this)), null, null, COMBAT_MESSAGE_RANGE);
+        user.visible_message(span_warning(I18n.T(Tx.hits, user, this)), null, null, COMBAT_MESSAGE_RANGE);
         log_combat(user, this, "hit");
         if (!Dm.truthy(await shock__proc(user as mob_living, 70)))
             await take_damage(rand(5, 10), BRUTE, MELEE, 1);
@@ -219,7 +220,7 @@ public partial class obj_structure_grille : obj_structure
     {
         await user.do_attack_animation(this);
         user.changeNext_move(CLICK_CD_MELEE);
-        user.visible_message(span_warning(I18n.T("[] mangles [].", user, this)), null, null, COMBAT_MESSAGE_RANGE);
+        user.visible_message(span_warning(I18n.T(Tx.mangles, user, this)), null, null, COMBAT_MESSAGE_RANGE);
         if (!Dm.truthy(await shock__proc(user, 70)))
             await take_damage(20, BRUTE, MELEE, 1);
         return null;
@@ -259,8 +260,8 @@ public partial class obj_structure_grille : obj_structure
         if (!Dm.truthy(await tool.use_tool(this, user, 0, volume: 100)))
             return FALSE;
         await set_anchored(Dm.not(anchored));
-        user.visible_message(span_notice(I18n.T("[] [] [].", user, Dm.truthy(anchored) ? "fastens" : "unfastens", this)),
-            span_notice(Dm.truthy(anchored) ? I18n.T("You fasten [] to the floor.", this) : I18n.T("You unfasten [] from the floor.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.text, user, Dm.truthy(anchored) ? "fastens" : "unfastens", this)),
+            span_notice(Dm.truthy(anchored) ? I18n.T(Tx.you_fasten_to_the_floor, this) : I18n.T(Tx.you_unfasten_from_the_floor, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -274,8 +275,8 @@ public partial class obj_structure_grille : obj_structure
             if (Dm.truthy(await shock__proc(user, 90)))
                 return ITEM_INTERACT_BLOCKING;
             obj_item_stack_rods grille_to_be = (obj_item_stack_rods)tool;
-            user.visible_message(span_notice(I18n.T("[] rebuilds the broken grille.", user)),
-                span_notice(I18n.T("You rebuild the broken grille.")));
+            user.visible_message(span_notice(I18n.T(Tx.rebuilds_the_broken_grille, user)),
+                span_notice(I18n.T(Tx.you_rebuild_the_broken_grille)));
             repair_grille();
             await grille_to_be.use(1);
             return ITEM_INTERACT_SUCCESS;
@@ -287,27 +288,27 @@ public partial class obj_structure_grille : obj_structure
             obj_item_stack to_spend = (obj_item_stack)tool;
             if (Dm.lt(to_spend.get_amount(), 2))
             {
-                to_chat(user, span_warning(I18n.T("You need at least two sheets of glass for that!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_two_sheets_of)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             float dir_to_set = SOUTHWEST;
             if (!Dm.truthy(anchored))
             {
-                to_chat(user, span_warning(I18n.T("[] needs to be fastened to the floor first!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.needs_to_be_fastened_to_the_floor, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             foreach (obj_structure_window competitor in Dm.each<obj_structure_window>(loc))
             {
-                to_chat(user, span_warning(I18n.T("There is already a window there!")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_window_there)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await clear_tile(user)))
                 return ITEM_INTERACT_BLOCKING;
 
-            to_chat(user, span_notice(I18n.T("You start placing the window...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_placing_the_window)));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -348,7 +349,7 @@ public partial class obj_structure_grille : obj_structure
                 await to_spend.use(1);
             else
                 await to_spend.use(2);
-            to_chat(user, span_notice(I18n.T("You place [] on [].", to_spend, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_place_on, to_spend, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         //window placing end
@@ -570,7 +571,7 @@ public partial class obj_structure_grille : obj_structure
             turf T = loc as turf;
 
             if (Dm.truthy(repair_grille()))
-                balloon_alert(user, I18n.T("grille rebuilt"));
+                balloon_alert(user, I18n.T(Tx.grille_rebuilt));
             if (!Dm.truthy(await clear_tile(user)))
                 return FALSE;
 
@@ -583,7 +584,7 @@ public partial class obj_structure_grille : obj_structure
             {
                 if (!Dm.truthy(valid_build_direction(loc as turf, user.dir, is_fulltile: FALSE)))
                 {
-                    balloon_alert(user, I18n.T("window already here!"));
+                    balloon_alert(user, I18n.T(Tx.window_already_here));
                     return FALSE;
                 }
             }

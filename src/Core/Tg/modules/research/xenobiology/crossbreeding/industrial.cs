@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_industrial;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_item_slimecross_industrial : obj_item_slimecross
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, I18n.T("It currently has [] units of plasma floating inside the outer shell, out of [] units.", plasmaabsorbed, plasmarequired));
+        Dm.append(ref dot, I18n.T(Tx.it_currently_has_units_of_plasma_floatin, plasmaabsorbed, plasmarequired));
         return dot;
     }
 

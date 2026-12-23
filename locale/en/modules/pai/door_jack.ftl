@@ -1,0 +1,9 @@
+the-cable-retracts-into-the-pai = The cable retracts into the pAI.
+a-port-on-opens-to-reveal-a = A port on { $a1 } opens to reveal a cable, which { $a2 } quickly grabs.
+a-port-on-opens-to-reveal-a-2 = A port on { $a1 } opens to reveal a cable, which you quickly grab.
+you-hear-the-soft-click-of-a = You hear the soft click of a plastic component and manage to catch the falling cable.
+a-port-on-opens-to-reveal-a-3 = A port on { $a1 } opens to reveal a cable, which promptly falls to the floor.
+you-hear-the-soft-click-of-a-2 = You hear the soft click of a plastic component fall to the ground.
+image-taken-by = Image { $a1 } (taken by { $a2 })
+a-picture-appears-on-top-of-the = A picture appears on top of the chassis of { $a1 }!
+you-print-a-photograph = You print a photograph.

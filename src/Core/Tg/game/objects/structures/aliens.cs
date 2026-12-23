@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_aliens;
 
 namespace Anomaly.Core.Tg;
 
@@ -431,25 +432,25 @@ public partial class obj_structure_alien_egg : obj_structure_alien
             switch (status)
             {
                 case BURSTING:
-                    to_chat(user, span_notice(I18n.T("The child is hatching out.")));
+                    to_chat(user, span_notice(I18n.T(Tx.the_child_is_hatching_out)));
                     return dot;
                 case BURST:
-                    to_chat(user, span_notice(I18n.T("You clear the hatched egg.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_clear_the_hatched_egg)));
                     playsound(loc, Dm.resource("sound/effects/blob/attackblob.ogg"), 100, TRUE);
                     qdel(this);
                     return dot;
                 case GROWING:
-                    to_chat(user, span_notice(I18n.T("The child is not developed yet.")));
+                    to_chat(user, span_notice(I18n.T(Tx.the_child_is_not_developed_yet)));
                     return dot;
                 case GROWN:
-                    to_chat(user, span_notice(I18n.T("You retrieve the child.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_retrieve_the_child)));
                     await Burst(kill: FALSE);
                     return dot;
             }
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("It feels slimy.")));
+            to_chat(user, span_notice(I18n.T(Tx.it_feels_slimy)));
             user.changeNext_move(CLICK_CD_MELEE);
         }
         return dot;

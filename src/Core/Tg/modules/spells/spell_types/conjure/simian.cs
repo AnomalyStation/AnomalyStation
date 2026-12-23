@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_conjure_simian;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_action_cooldown_spell_conjure_simian : datum_action_c
             gorilla_transformation = Dm.@new<datum_action_cooldown_spell_shapeshift_gorilla>(owner);
             await gorilla_transformation.Grant(owner);
             spell_requirements = SPELL_REQUIRES_NO_ANTIMAGIC;
-            to_chat(owner, span_notice(I18n.T("Your simian power has reached maximum capacity! You can now cast this spell naked, and have additionally been granted a gorilla transformation spell!")));
+            to_chat(owner, span_notice(I18n.T(Tx.your_simian_power_has_reached_maximum_ca)));
         }
         return result;
     }

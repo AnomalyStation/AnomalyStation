@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_civilian_bounty_bounty_cube;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,9 +33,9 @@ public partial class obj_item_bounty_cube : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(speed_bonus))
-            Dm.append(ref dot, span_notice(I18n.T("<b>[]</b> remains until <b>[]</b> [] speedy delivery bonus lost.", time2text(Dm.num(next_nag_time) - world.time, "mm:ss", NO_TIMEZONE), bounty_value * speed_bonus, MONEY_NAME_SINGULAR)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.remains_until_speedy_delivery_bonus_lost, time2text(Dm.num(next_nag_time) - world.time, "mm:ss", NO_TIMEZONE), bounty_value * speed_bonus, MONEY_NAME_SINGULAR)));
         if (Dm.truthy(handler_tip) && bounty_handler_account == null)
-            Dm.append(ref dot, span_notice(I18n.T("Scan this in the cargo shuttle with an export scanner to register your bank account for the <b>[]</b> [] handling tip.", bounty_value * handler_tip, MONEY_NAME_SINGULAR)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.scan_this_in_the_cargo_shuttle_with, bounty_value * handler_tip, MONEY_NAME_SINGULAR)));
         return dot;
     }
 
@@ -45,7 +46,7 @@ public partial class obj_item_bounty_cube : obj_item
         if (world.time >= Dm.num(next_nag_time) && !Dm.truthy(is_centcom_level(z)) && !Dm.truthy(is_reserved_level(z))) // COOLDOWN_FINISHED
         {
             //set up our fallback message, in case of AAS being broken it will be sent to card holders
-            object nag_message = I18n.T("[] is unsent in [].", this, get_area(this));
+            object nag_message = I18n.T(Tx.is_unsent_in, this, get_area(this));
 
             //nag on Supply channel and reduce the speed bonus multiplier to nothing
             obj_machinery_announcement_system aas = get_announcement_system(typeof(datum_aas_config_entry_bounty_cube_unsent), this, Dm.list(RADIO_CHANNEL_SUPPLY));
@@ -86,8 +87,8 @@ public partial class obj_item_bounty_cube : obj_item
         bounty_holder_job = holder_id.assignment;
         bounty_holder_accounts = my_bounty.contribution;
 
-        name = I18n.T("\\improper [] [] []", bounty_value, MONEY_SYMBOL, name);
-        desc = Dm.text("[][]", desc, I18n.T(" The sales tag indicates it was <i>[] ([])</i>'s reward for completing the <i>[]</i> bounty.", bounty_holder, bounty_holder_job, bounty_name));
+        name = I18n.T(Tx.text, bounty_value, MONEY_SYMBOL, name);
+        desc = Dm.text("[][]", desc, I18n.T(Tx.the_sales_tag_indicates_it_was_s, bounty_holder, bounty_holder_job, bounty_name));
         await AddComponent(typeof(datum_component_pricetag), bounty_holder_accounts.Copy(), holder_cut, FALSE);
         await AddComponent(typeof(datum_component_gps), Dm.text("[]", this));
 
@@ -111,7 +112,7 @@ public partial class obj_item_bounty_cube_debug_cube : obj_item_bounty_cube
     {
         if (!isliving(user))
         {
-            to_chat(user, span_warning(I18n.T("You aren't eligible to use this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_arent_eligible_to_use_this)));
             return await base.attack_self(user, modifiers, __extra);
         }
 
@@ -124,7 +125,7 @@ public partial class obj_item_bounty_cube_debug_cube : obj_item_bounty_cube
                 set_up = TRUE;
                 return await base.attack_self(user, modifiers, __extra);
             }
-            to_chat(user, span_notice(I18n.T("It can't detect your bank account.")));
+            to_chat(user, span_notice(I18n.T(Tx.it_cant_detect_your_bank_account)));
         }
 
         return await base.attack_self(user, modifiers, __extra);

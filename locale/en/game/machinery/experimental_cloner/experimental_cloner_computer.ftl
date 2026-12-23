@@ -1,0 +1,10 @@
+scanner-linked = scanner linked
+you-link-with = You link \the { $a1 } with \the { $a2 }.
+pod-linked = pod linked
+no-linked-scanner = no linked scanner!
+scanner-empty = scanner empty!
+invalid-subject = invalid subject!
+scanner-busy = scanner busy!
+no-linked-pod = no linked pod!
+pod-busy = pod busy!
+no-stored-dna = no stored DNA!

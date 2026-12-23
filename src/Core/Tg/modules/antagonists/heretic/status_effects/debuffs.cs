@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_status_effects_debuffs;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,7 +74,7 @@ public partial class datum_status_effect_corrosion_curse : datum_status_effect
     // tg: code/modules/antagonists/heretic/status_effects/debuffs.dm:82
     public override DmTask<object> on_apply(params object[] __extra)
     {
-        to_chat(owner, span_userdanger(I18n.T("Your body starts to break apart!")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.your_body_starts_to_break_apart)));
         return DmTask<object>.FromResult(TRUE);
     }
 
@@ -198,11 +199,11 @@ public partial class datum_status_effect_eldritch_painting_desire : datum_status
         await owner.adjust_nutrition(-Dm.num(hunger_rate) * HUNGER_FACTOR);
         if (SPT_PROB(10, seconds_between_ticks))
             to_chat(owner, span_notice(Dm.str(pick(Dm.list(
-                I18n.T("You can't stop thinking about raw meat..."),
-                I18n.T("You <b>NEED</b> to eat someone."),
-                I18n.T("The hunger pangs are back..."),
-                I18n.T("You hunger for flesh."),
-                I18n.T("You are starving!"))))));
+                I18n.T(Tx.you_cant_stop_thinking_about_raw_meat),
+                I18n.T(Tx.you_need_to_eat_someone),
+                I18n.T(Tx.the_hunger_pangs_are_back),
+                I18n.T(Tx.you_hunger_for_flesh),
+                I18n.T(Tx.you_are_starving))))));
         owner.overeatduration = max(owner.overeatduration - 200 * SECONDS, 0);
     }
 
@@ -235,7 +236,7 @@ public partial class datum_status_effect_eldritch_painting_beauty : datum_status
             return;
 
         await owner.apply_damage(scratch_damage, BRUTE, bodypart);
-        to_chat(owner, span_notice(I18n.T("You scratch furiously at your clothed []!", bodypart.plaintext_zone)));
+        to_chat(owner, span_notice(I18n.T(Tx.you_scratch_furiously_at_your_clothed, bodypart.plaintext_zone)));
     }
 }
 
@@ -250,7 +251,7 @@ public partial class datum_status_effect_eldritch_painting_rusting : datum_statu
         if (tile == null)
             return;
 
-        to_chat(owner, span_notice(I18n.T("You feel the decay...")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_feel_the_decay)));
         await tile.rust_heretic_act();
     }
 }
@@ -339,8 +340,8 @@ public partial class datum_status_effect_moon_converted : datum_status_effect
         await owner.adjust_brute_loss(-150 + sanity);
         await owner.adjust_fire_loss(-150 + sanity);
 
-        to_chat(owner, span_hypnophrase(I18n.T("THE MOON SHOWS YOU THE TRUTH AND THE LIARS WISH TO COVER IT, SLAY THEM ALL!!!")));
-        owner.balloon_alert(owner, I18n.T("they lie..THEY ALL LIE!!!"));
+        to_chat(owner, span_hypnophrase(I18n.T(Tx.the_moon_shows_you_the_truth_and)));
+        owner.balloon_alert(owner, I18n.T(Tx.they_lie_they_all_lie));
         await owner.SetUnconscious(60 * SECONDS, ignore_canstun: FALSE);
         ADD_TRAIT(owner, TRAIT_MUTE, TRAIT_STATUS_EFFECT(id));
         RegisterSignal(owner, COMSIG_ATOM_UPDATE_OVERLAYS, nameof(update_owner_overlay));
@@ -377,7 +378,7 @@ public partial class datum_status_effect_moon_converted : datum_status_effect
     public override async DmTask<object> on_remove()
     {
         // Span warning and unconscious so they realize they aren't evil anymore
-        to_chat(owner, span_warning(I18n.T("Your mind is cleared from the effect of the mansus, your alligiences are as they were before")));
+        to_chat(owner, span_warning(I18n.T(Tx.your_mind_is_cleared_from_the_effect)));
         REMOVE_TRAIT(owner, TRAIT_MUTE, TRAIT_STATUS_EFFECT(id));
         await owner.AdjustUnconscious(5 * SECONDS, ignore_canstun: FALSE);
         owner.log_message(Dm.text("[] is no longer insane.", owner), LOG_GAME);
@@ -397,9 +398,9 @@ public partial class datum_status_effect_moon_slept : datum_status_effect
     {
         object dot = await owner.SetUnconscious(Dm.num(duration) * 0.5f, ignore_canstun: FALSE);
         if (!Dm.truthy(dot))
-            owner.balloon_alert(owner, I18n.T("sleep resisted!"));
-        to_chat(owner, span_hypnophrase(I18n.T("THE MOON SHOWS YOU THE TRUTH AND THE LIARS WISH TO COVER IT, w-wait no that's not right")));
-        owner.balloon_alert(owner, I18n.T("they lie..wait-what are they lying about?"));
+            owner.balloon_alert(owner, I18n.T(Tx.sleep_resisted));
+        to_chat(owner, span_hypnophrase(I18n.T(Tx.the_moon_shows_you_the_truth_and_2)));
+        owner.balloon_alert(owner, I18n.T(Tx.they_lie_wait_what_are_they_lying));
         return dot;
     }
 }
@@ -419,7 +420,7 @@ public partial class datum_status_effect_moon_parade : datum_status_effect
     {
         if (leashed_to == null)
             return FALSE;
-        owner.balloon_alert(owner, I18n.T("you feel unable to move away from the []!", leashed_to));
+        owner.balloon_alert(owner, I18n.T(Tx.you_feel_unable_to_move_away_from, leashed_to));
         leash_component = await owner.AddComponent(typeof(datum_component_leash), leashed_to, Dm.named("distance", 1)) as datum_component_leash;
         RegisterSignal(leashed_to, COMSIG_QDELETING, nameof(delete_self));
         RegisterSignal(owner, COMSIG_MOB_CLIENT_PRE_LIVING_MOVE, nameof(block_move));
@@ -455,7 +456,7 @@ public partial class datum_status_effect_moon_parade : datum_status_effect
         damage_received += Dm.num(damage_amount);
         if (damage_received >= damage_release_threshold)
         {
-            owner.balloon_alert(owner, I18n.T("you are free!"));
+            owner.balloon_alert(owner, I18n.T(Tx.you_are_free));
             qdel(this);
         }
     }

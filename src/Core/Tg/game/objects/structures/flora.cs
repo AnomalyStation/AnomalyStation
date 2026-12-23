@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_flora;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,31 +29,31 @@ public partial class obj_structure_flora : obj_structure
 
         if (Dm.truthy(Dm.bitand(flags_1, HOLOGRAM_1)))
         {
-            balloon_alert(user, I18n.T("it goes right through!"));
+            balloon_alert(user, I18n.T(Tx.it_goes_right_through));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(can_uproot) && Dm.eq(tool.tool_behaviour, TOOL_SHOVEL))
         {
             if (Dm.truthy(uprooted))
-                user.visible_message(span_notice(I18n.T("[] starts to replant []...", user, this)),
-                                    span_notice(I18n.T("You start to replant []...", this)));
+                user.visible_message(span_notice(I18n.T(Tx.starts_to_replant, user, this)),
+                                    span_notice(I18n.T(Tx.you_start_to_replant, this)));
             else
-                user.visible_message(span_notice(I18n.T("[] starts to uproot []...", user, this)),
-                                    span_notice(I18n.T("You start to uproot []...", this)));
+                user.visible_message(span_notice(I18n.T(Tx.starts_to_uproot, user, this)),
+                                    span_notice(I18n.T(Tx.you_start_to_uproot, this)));
             tool.play_tool_sound(this, 50);
             if (!Dm.truthy(await do_after(user, harvest_time, this)))
                 return ITEM_INTERACT_BLOCKING;
             if (Dm.truthy(uprooted))
             {
-                user.visible_message(span_notice(I18n.T("[] replants [].", user, this)),
-                                    span_notice(I18n.T("You replant [].", this)));
+                user.visible_message(span_notice(I18n.T(Tx.replants, user, this)),
+                                    span_notice(I18n.T(Tx.you_replant, this)));
                 replant(user);
             }
             else
             {
-                user.visible_message(span_notice(I18n.T("[] uproots [].", user, this)),
-                                    span_notice(I18n.T("You uproot [].", this)));
+                user.visible_message(span_notice(I18n.T(Tx.uproots, user, this)),
+                                    span_notice(I18n.T(Tx.you_uproot, this)));
                 uproot(user);
             }
             tool.play_tool_sound(this, 50);
@@ -62,14 +63,14 @@ public partial class obj_structure_flora : obj_structure
         if (!Dm.truthy(can_harvest(user, tool)))
             return NONE;
 
-        user.visible_message(span_notice(I18n.T("[] starts to [] []...", user, harvest_verb, this)),
-                            span_notice(I18n.T("You start to [] [] with []...", harvest_verb, this, tool)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to, user, harvest_verb, this)),
+                            span_notice(I18n.T(Tx.you_start_to_with, harvest_verb, this, tool)));
         play_attack_sound(tool.force);
         if (!Dm.truthy(await do_after(user, harvest_time * tool.toolspeed, this)))
             return ITEM_INTERACT_BLOCKING;
 
-        visible_message(span_notice(I18n.T("[] [][] [].", user, harvest_verb, harvest_verb_suffix, this)),
-                        span_notice(I18n.T("You [] [].", harvest_verb, this)));
+        visible_message(span_notice(I18n.T(Tx.text, user, harvest_verb, harvest_verb_suffix, this)),
+                        span_notice(I18n.T(Tx.you, harvest_verb, this)));
         play_attack_sound(tool.force);
         if (Dm.truthy(await harvest(user)))
             await after_harvest(user);
@@ -85,12 +86,12 @@ public partial class obj_structure_flora : obj_structure
         if (!Dm.truthy(can_harvest(user)))
             return dot;
 
-        user.visible_message(span_notice(I18n.T("[] starts to [] []...", user, harvest_verb, this)),
-            span_notice(I18n.T("You start to [] []...", harvest_verb, this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to, user, harvest_verb, this)),
+            span_notice(I18n.T(Tx.you_start_to, harvest_verb, this)));
         play_attack_sound();
         if (!Dm.truthy(await do_after(user, harvest_time, this)))
             return dot;
-        visible_message(span_notice(I18n.T("[] [][] [].", user, harvest_verb, harvest_verb_suffix, this)),
+        visible_message(span_notice(I18n.T(Tx.text, user, harvest_verb, harvest_verb_suffix, this)),
             ignored_mobs: Dm.list(user));
         play_attack_sound();
 
@@ -386,7 +387,7 @@ public partial class obj_structure_flora_tree : obj_structure_flora
         if (Dm.truthy(has_gravity(my_turf))) // If a tree falls in the forest, it makes a sound unless it doesn't have gravity.
             playsound(my_turf, Dm.resource("sound/effects/meteorimpact.ogg"), 100, FALSE, extrarange: TREE_FALL_EXTRARANGE);
         obj_structure_flora_tree_stump new_stump = Dm.@new<obj_structure_flora_tree_stump>(my_turf);
-        new_stump.name = I18n.T("[] stump", name);
+        new_stump.name = I18n.T(Tx.stump, name);
         return dot;
     }
 
@@ -405,7 +406,7 @@ public partial class obj_structure_flora_tree_stump : obj_structure_flora_tree
     // tg: code/game/objects/structures/flora.dm:348
     public override async DmTask<object> harvest(object user = null, float? product_amount_multiplier = null)
     {
-        to_chat(user, span_notice(I18n.T("You manage to remove [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_manage_to_remove, this)));
         qdel(this);
         await DmTask.CompletedTask;
         return null;
@@ -415,7 +416,7 @@ public partial class obj_structure_flora_tree_stump : obj_structure_flora_tree
     public override void uproot(mob_living user = null)
     {
         base.uproot(user);
-        to_chat(user, span_notice(I18n.T("You manage to remove [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_manage_to_remove, this)));
         qdel(this);
     }
 
@@ -538,10 +539,10 @@ public partial class obj_structure_flora_tree_pine_xmas_presents : obj_structure
 
         if (Dm.truthy(took_presents[user.ckey]) && !Dm.truthy(unlimited))
         {
-            to_chat(user, span_warning(I18n.T("There are no presents with your name on.")));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_no_presents_with_your_name)));
             return dot;
         }
-        to_chat(user, span_warning(I18n.T("After a bit of rummaging, you locate a gift with your name on it!")));
+        to_chat(user, span_warning(I18n.T(Tx.after_a_bit_of_rummaging_you_locate)));
 
         if (!Dm.truthy(unlimited))
             took_presents[user.ckey] = TRUE;

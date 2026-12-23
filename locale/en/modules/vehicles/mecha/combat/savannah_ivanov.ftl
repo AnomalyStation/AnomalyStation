@@ -1,0 +1,15 @@
+not-while-airborne = not while airborne!
+youre-already-airborne = You're already airborne!
+you-need-to-wait-before-attempting-to = You need to wait { $a1 } before attempting to Skyfall.
+charging-skyfall = charging skyfall...
+clicks-and-whirrs-for-a-moment-with = { $a1 } clicks and whirrs for a moment, with a low hum emerging from the legs.
+begins-to-shake-the-sounds-of-electricit = { $a1 } begins to shake, the sounds of electricity growing louder.
+assumes-a-pose-as-it-rattles-violently = { $a1 } assumes a pose as it rattles violently.
+sparks-and-shutters-as-it-finalizes-prep = { $a1 } sparks and shutters as it finalizes preparation.
+leaps-into-the-air = { $a1 } leaps into the air!
+lands-from-above = { $a1 } lands from above!
+the-tremors-from-landing-sends-you-flyin = The tremors from { $a1 } landing sends you flying!
+crashes-down-on-you-from-above = { $a1 } crashes down on you from above!
+skyfall-aborted = skyfall aborted
+you-need-to-wait-before-firing-another = You need to wait { $a1 } before firing another Ivanov Strike.
+missile-mode-on-click-to-target = missile mode on (click to target)

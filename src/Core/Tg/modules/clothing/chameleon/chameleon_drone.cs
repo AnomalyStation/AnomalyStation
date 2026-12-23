@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_chameleon_chameleon_drone;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class datum_action_item_action_chameleon_drone_togglehatmask : da
             new_headgear = Dm.@new<obj_item_clothing_head_chameleon_drone>(droney);
         else
         {
-            to_chat(owner, span_warning(I18n.T("You shouldn't be able to toggle a camogear helmetmask if you're not wearing it.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_shouldnt_be_able_to_toggle_a)));
             return FALSE;
         }
         await droney.dropItemToGround(target as obj_item, force: TRUE);

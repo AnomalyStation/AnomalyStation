@@ -1,0 +1,14 @@
+this-is-embarrassing-i-cant-remember-the = This is embarrassing... I can't remember the words... um... maybe if I just wave my hand like this... no, that's not wor- Ah! There it goes!
+by-the-grace-of-the-holy-one = By the grace of the holy one, I summon the light of salvation. Let my allies rejoice. O, Heaven! Bless them!
+by-the-secret-of-the-hidden-one = By the secret of the hidden one, I reveal the truth of creation. Let my mind expand. O, Mystery! Enlighten me!
+o-silence-embrace-my-soul-and-amplify = O, Silence! Embrace my soul and amplify my gesture. Let me create the illusion and manipulate the perception!
+i-invoke-the-name-of-the-goddess = I invoke the name of the goddess of mercy, hear my plea and grant your blessing to this soul! Divine Grace!
+behold-the-ultimate-power-of-the-dark = Behold, the ultimate power of the Dark Flame Master! I call upon the ancient forces of chaos and destruction to unleash their wrath upon my enemies!
+i-invoke-the-law-of-equivalent-exchange = I invoke the law of equivalent exchange, the balance of the cosmos. As I offer this sacrifice, I demand a new creation. Reveal, the mystery of transmutation!
+by-the-power-of-the-spatial-rifts = By the power of the spatial rifts, I bend the fabric of reality and move across the dimensions! Let nothing stand in my way as I travel to my destination!
+with-the-eye-of-fate-i-see = With the eye of fate, I see through the threads of destiny. Nothing can hide from me. Witness me, witness the miracle of manifestation!
+i-am-the-lord-of-the-dead = I am the Lord of the Dead, the Master of Bones, the Ruler of Shadows. I command the legions of the damned to rise from their graves and serve me!
+i-renounce-the-laws-of-this-world = I renounce the laws of this world and embrace the chaos of the old gods! Let the forbidden power flow through me and destroy everything in its path!
+i-cover-my-eye-with-an-eyepatch = I cover my eye with an eyepatch to seal my true power, but now I will unleash it upon you. I feast on the life force of my prey and grow stronger with every drop!
+your-chuuni-powers-are-on-cooldown-you = Your chuuni powers are on cooldown! You fail to heal!
+you-feel-slightly-healed-by-your-chuuni = You feel slightly healed by your chuuni powers.

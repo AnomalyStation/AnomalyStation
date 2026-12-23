@@ -1,0 +1,9 @@
+begins-to-sword-swallow-it-looks-like = { $a1 } begins to sword-swallow \the { $a2 }! It looks like { $a3 } trying to commit suicide!
+you-attach-to-s-tip = You attach { $a1 } to { $a2 }'s tip.
+a-makeshift-spear-with-attached-to-it = A makeshift spear with { $a1 } attached to it
+alt-click-to-set-your-war-cry = Alt-click to set your war cry.
+what-do-you-want-your-war-cry = What do you want your war cry to be? You will shout it when you hit someone in melee.
+war-cry = War Cry
+not-dual-wielded = not dual-wielded!
+s-cooldown = { $a1 }s cooldown!
+charging-up = charging up...

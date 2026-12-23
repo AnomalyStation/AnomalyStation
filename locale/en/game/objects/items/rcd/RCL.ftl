@@ -1,0 +1,9 @@
+you-attempt-to-loosen-the-securing-screw = You attempt to loosen the securing screws on the side, but it falls apart!
+you-loosen-the-securing-screws-on-the = You loosen the securing screws on the side, allowing you to lower the guiding edge and retrieve the wires.
+is-stuck-to-your-hand = { $a1 } is stuck to your hand!
+you-add-the-pipe-cleaners-to-it = You add the pipe cleaners to { $a1 }. It now contains { $a2 }.
+it-contains-pipe-cleaners = It contains { $a1 }/{ $a2 } pipe cleaners.
+the-last-of-the-pipe-cleaners-unreel = The last of the pipe cleaners unreel from { $a1 }.
+its-empty = its empty!
+wires-jam = wires jam!
+is-empty = \The { $a1 } is empty!

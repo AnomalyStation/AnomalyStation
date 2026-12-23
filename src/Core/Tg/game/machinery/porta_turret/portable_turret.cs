@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_porta_turret_portable_turret;
 
 namespace Anomaly.Core.Tg;
 
@@ -266,7 +267,7 @@ public partial class obj_machinery_porta_turret : obj_machinery
                     return TRUE;
                 }
                 else
-                    to_chat(usr, span_warning(I18n.T("It has to be secured first!")));
+                    to_chat(usr, span_warning(I18n.T(Tx.it_has_to_be_secured_first)));
                 break;
             case "authweapon":
                 Dm.bitxor_assign(ref turret_flags, TURRET_FLAG_AUTH_WEAPONS);
@@ -329,7 +330,7 @@ public partial class obj_machinery_porta_turret : obj_machinery
             return dot;
 
         ((obj_item_multitool)tool).set_buffer(this);
-        balloon_alert(user, I18n.T("saved to multitool buffer"));
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -341,7 +342,7 @@ public partial class obj_machinery_porta_turret : obj_machinery
 
         //If the turret is destroyed, you can remove it with a crowbar to
         //try and salvage its components
-        to_chat(user, span_notice(I18n.T("You begin prying the metal coverings off...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_prying_the_metal_coverings_off)));
         if (!Dm.truthy(await tool.use_tool(this, user, 20)))
             return ITEM_INTERACT_BLOCKING;
         if (prob(70))
@@ -351,14 +352,14 @@ public partial class obj_machinery_porta_turret : obj_machinery
                 await stored_gun.forceMove(loc);
                 stored_gun = null;
             }
-            to_chat(user, span_notice(I18n.T("You remove the turret and salvage some components.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_turret_and_salvage_some)));
             if (prob(50))
                 Dm.@new<obj_item_stack_sheet_iron>(loc, rand(1, 4));
             if (prob(50))
                 Dm.@new<obj_item_assembly_prox_sensor>(loc);
         }
         else
-            to_chat(user, span_notice(I18n.T("You remove the turret but did not manage to salvage anything.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_turret_but_did_not)));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -375,7 +376,7 @@ public partial class obj_machinery_porta_turret : obj_machinery
             await set_anchored(TRUE);
             RemoveInvisibility(id: type);
             update_appearance();
-            to_chat(user, span_notice(I18n.T("You secure the exterior bolts on the turret.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_secure_the_exterior_bolts_on_the)));
             if (Dm.truthy(has_cover))
             {
                 cover = Dm.@new<obj_machinery_porta_turret_cover>(loc); //create a new turret. While this is handled in process(), this is to workaround a bug where the turret becomes invisible for a split second
@@ -385,7 +386,7 @@ public partial class obj_machinery_porta_turret : obj_machinery
         else if (Dm.truthy(anchored))
         {
             await set_anchored(FALSE);
-            to_chat(user, span_notice(I18n.T("You unsecure the exterior bolts on the turret.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_unsecure_the_exterior_bolts_on_the)));
             power_change();
             SetInvisibility(INVISIBILITY_NONE, id: type);
             qdel(cover); //deletes the cover, and the turret instance itself becomes its own cover.
@@ -402,11 +403,11 @@ public partial class obj_machinery_porta_turret : obj_machinery
         //Behavior lock/unlock mangement
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            to_chat(user, span_alert(I18n.T("Access denied.")));
+            to_chat(user, span_alert(I18n.T(Tx.access_denied)));
             return ITEM_INTERACT_BLOCKING;
         }
         locked = Dm.truthy(locked) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("Controls are now [].", Dm.truthy(locked) ? "locked" : "unlocked")));
+        to_chat(user, span_notice(I18n.T(Tx.controls_are_now, Dm.truthy(locked) ? "locked" : "unlocked")));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -415,8 +416,8 @@ public partial class obj_machinery_porta_turret : obj_machinery
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
-        balloon_alert(user, I18n.T("threat assessment circuits shorted"));
-        audible_message(span_hear(I18n.T("[] hums oddly...", this)));
+        balloon_alert(user, I18n.T(Tx.threat_assessment_circuits_shorted));
+        audible_message(span_hear(I18n.T(Tx.hums_oddly, this)));
         Dm.combine(ref obj_flags, EMAGGED);
         controllock = TRUE;
         set_disabled(6 * SECONDS);
@@ -868,7 +869,7 @@ public partial class obj_machinery_porta_turret : obj_machinery
         if (Dm.truthy(remote_controller))
         {
             if (Dm.truthy(warning_message))
-                to_chat(remote_controller, span_warning(I18n.T("Your uplink to [] has been severed!", this)));
+                to_chat(remote_controller, span_warning(I18n.T(Tx.your_uplink_to_has_been_severed, this)));
             await quit_action.Remove(remote_controller);
             await toggle_action.Remove(remote_controller);
             remote_controller.click_intercept = null;

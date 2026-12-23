@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_voidwalker_voidwalker_kidnap;
 
 namespace Anomaly.Core.Tg;
 
@@ -116,7 +117,7 @@ public partial class obj_effect_wisp_mobile : obj_effect
         object dot = await base.Exited(gone, direction);
 
         gone.remove_traits(wisp_driver_traits, REF(this));
-        to_chat(gone, span_boldwarning(I18n.T("You feel watched.")));
+        to_chat(gone, span_boldwarning(I18n.T(Tx.you_feel_watched)));
         qdel(this);
         return dot;
     }

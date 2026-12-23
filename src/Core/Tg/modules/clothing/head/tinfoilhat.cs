@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_tinfoilhat;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class obj_item_clothing_head_costume_foilhat : obj_item_clothing_
         RegisterSignal(user, COMSIG_LIVING_SUICIDE_ACT, nameof(call_suicide));
 
         await ((mob_living_carbon)user).gain_trauma(paranoia, TRAUMA_RESILIENCE_MAGIC);
-        to_chat(user, span_warning(I18n.T("As you don the foiled hat, an entire world of conspiracy theories and seemingly insane ideas suddenly rush into your mind. What you once thought unbelievable suddenly seems.. undeniable. Everything is connected and nothing happens just by accident. You know too much and now they're out to get you. ")));
+        to_chat(user, span_warning(I18n.T(Tx.as_you_don_the_foiled_hat_an)));
     }
 
     // tg: code/modules/clothing/head/tinfoilhat.dm:49
@@ -60,7 +61,7 @@ public partial class obj_item_clothing_head_costume_foilhat : obj_item_clothing_
         //God Im sorry
         if (!Dm.truthy(warped) && user.get_item_by_slot(ITEM_SLOT_HEAD) == this)
         {
-            to_chat(user, span_userdanger(I18n.T("Why would you want to take this off? Do you want them to get into your mind?!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.why_would_you_want_to_take_this)));
             return null;
         }
         return await base.mouse_drop_dragged(over, user, src_location, over_location, @params);
@@ -80,14 +81,14 @@ public partial class obj_item_clothing_head_costume_foilhat : obj_item_clothing_
     // tg: code/modules/clothing/head/tinfoilhat.dm:63
     public virtual void drain_antimagic(mob user = null)
     {
-        to_chat(user, span_warning(I18n.T("[] crumples slightly. Something is trying to get inside your mind!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.crumples_slightly_something_is_trying_to, this)));
     }
 
     // tg: code/modules/clothing/head/tinfoilhat.dm:66
     public virtual void warp_up()
     {
-        name = I18n.T("scorched tinfoil hat");
-        desc = I18n.T("A badly warped up hat. Quite unlikely this will still work against any of the fictional or real dangers it used to.");
+        name = I18n.T(Tx.scorched_tinfoil_hat);
+        desc = I18n.T(Tx.a_badly_warped_up_hat_quite_unlikely);
         warped = TRUE;
         if (!isliving(loc) || paranoia == null)
             return;
@@ -97,7 +98,7 @@ public partial class obj_item_clothing_head_costume_foilhat : obj_item_clothing_
             return;
         QDEL_NULL(ref paranoia);
         if (!IS_UNCONSCIOUS(target))
-            to_chat(target, span_warning(I18n.T("Your zealous conspirationism rapidly dissipates as the donned hat warps up into a ruined mess. All those theories starting to sound like nothing but a ridicolous fanfare.")));
+            to_chat(target, span_warning(I18n.T(Tx.your_zealous_conspirationism_rapidly_dis)));
     }
 
     // tg: code/modules/clothing/head/tinfoilhat.dm:80
@@ -111,7 +112,7 @@ public partial class obj_item_clothing_head_costume_foilhat : obj_item_clothing_
     {
         if (!Dm.truthy(warped) && user.get_item_by_slot(ITEM_SLOT_HEAD) == this)
         {
-            to_chat(user, span_userdanger(I18n.T("Why would you want to take this off? Do you want them to get into your mind?!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.why_would_you_want_to_take_this)));
             return null;
         }
         return await base.attack_hand(user, modifiers, __extra);
@@ -139,16 +140,16 @@ public partial class obj_item_clothing_head_costume_foilhat : obj_item_clothing_
     // tg: code/modules/clothing/head/tinfoilhat.dm:102
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] gets a crazed look in [] eyes! [] [] witnessed the truth, and try to commit suicide!", user, user.p_their(), capitalize(user.p_they()), user.p_have())));
+        user.visible_message(span_suicide(I18n.T(Tx.gets_a_crazed_look_in_eyes_witnessed, user, user.p_their(), capitalize(user.p_they()), user.p_have())));
         // tg: code/modules/clothing/head/tinfoilhat.dm:104  var/static/list/conspiracy_line (a proc-level static, rules 10.6)
         ref DmList conspiracy_line = ref TgState.Current.obj_item_clothing_head_costume_foilhat__suicide_act__conspiracy_line;
         conspiracy_line ??= Dm.list(
-            I18n.T(";THEY'RE HIDING CAMERAS IN THE CEILINGS! THEY WITNESS EVERYTHING WE DO!!"),
-            I18n.T(";HOW CAN I LIVE IN A WORLD WHERE MY FATE AND EXISTENCE IS DECIDED BY A GROUP OF INDIVIDUALS?!!"),
-            I18n.T(";THEY'RE TOYING WITH ALL OF YOUR MINDS AND TREATING YOU AS EXPERIMENTS!!"),
-            I18n.T(";THEY HIRE ASSISTANTS WITHOUT DOING BACKGROUND CHECKS!!"),
-            I18n.T(";WE LIVE IN A ZOO AND WE ARE THE ONES BEING OBSERVED!!"),
-            I18n.T(";WE REPEAT OUR LIVES DAILY WITHOUT FURTHER QUESTIONS!!")
+            I18n.T(Tx.theyre_hiding_cameras_in_the_ceilings_th),
+            I18n.T(Tx.how_can_i_live_in_a_world),
+            I18n.T(Tx.theyre_toying_with_all_of_your_minds),
+            I18n.T(Tx.they_hire_assistants_without_doing_backg),
+            I18n.T(Tx.we_live_in_a_zoo_and_we),
+            I18n.T(Tx.we_repeat_our_lives_daily_without_furthe)
         );
         await user.say(pick(conspiracy_line), forced: type);
         obj_item_organ_brain brain = user.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;

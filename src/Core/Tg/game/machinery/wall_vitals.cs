@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_wall_vitals;
 
 namespace Anomaly.Core.Tg;
 
@@ -151,7 +152,7 @@ public partial class obj_machinery_vitals_reader : obj_machinery
     // tg: code/game/machinery/wall_vitals.dm:155
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
-        balloon_alert(user, I18n.T("detaching..."));
+        balloon_alert(user, I18n.T(Tx.detaching));
         if (Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS, volume: 50)))
         {
             playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
@@ -169,17 +170,17 @@ public partial class obj_machinery_vitals_reader : obj_machinery
         if (connected == null)
         {
             if (find_machine() != null)
-                balloon_alert(user, I18n.T("connected to []", connected.name));
+                balloon_alert(user, I18n.T(Tx.connected_to, connected.name));
             else
-                balloon_alert(user, I18n.T("no connectable machines nearby!"));
+                balloon_alert(user, I18n.T(Tx.no_connectable_machines_nearby));
             return ITEM_INTERACT_SUCCESS;
         }
 
-        balloon_alert(user, I18n.T("disconnecting..."));
+        balloon_alert(user, I18n.T(Tx.disconnecting));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("disconnected from []", connected.name));
+        balloon_alert(user, I18n.T(Tx.disconnected_from, connected.name));
         set_connection(null);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -231,7 +232,7 @@ public partial class obj_machinery_vitals_reader : obj_machinery
 
         if (connected == null)
         {
-            Dm.append(ref dot, span_notice(I18n.T("The display is currently not connected to anything. Use a [] to connect it to a neighboring machine.", EXAMINE_HINT(I18n.T("multitool")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_display_is_currently_not_connected_t, EXAMINE_HINT(I18n.T(Tx.multitool)))));
             return dot;
         }
 
@@ -240,14 +241,14 @@ public partial class obj_machinery_vitals_reader : obj_machinery
 
         if (Dm.truthy(Dm.bitand(machine_stat, EMPED)))
         {
-            Dm.append(ref dot, span_warning(I18n.T("The display is flickering erratically!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_display_is_flickering_erratically)));
             return dot;
         }
 
         if (!issilicon(user) && !isobserver(user) && Dm.num(get_dist(this, user)) > 2)
-            Dm.append(ref dot, span_notice(I18n.T("<i>You are too far away to read the display.</i>")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_are_too_far_away_to_read)));
         else if (HAS_TRAIT(user, TRAIT_DUMB) || !Dm.truthy(user.can_read(this, reading_check_flags: READING_CHECK_LITERACY, silent: TRUE)))
-            Dm.append(ref dot, span_warning(I18n.T("You try to comprehend the display, but it's too complex for you to understand.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.you_try_to_comprehend_the_display_but)));
         else
         {
             Dm.append(ref dot, healthscan(user, patient, mode: SCANNER_CONDENSED, scanpower: scanpower, tochat: FALSE));
@@ -504,7 +505,7 @@ public partial class obj_machinery_vitals_reader : obj_machinery
                 beep_cd = world.time + 11 * SECONDS; // COOLDOWN_START
                 if (!Dm.eq(last_reported_stat, DEAD))
                 {
-                    beep_message(I18n.T("lets out a droning beep."));
+                    beep_message(I18n.T(Tx.lets_out_a_droning_beep));
                     last_reported_stat = DEAD;
                 }
                 break;
@@ -512,7 +513,7 @@ public partial class obj_machinery_vitals_reader : obj_machinery
                 beep_cd = world.time + 5 * SECONDS;
                 if (!Dm.eq(last_reported_stat, HARD_CRIT))
                 {
-                    beep_message(I18n.T("lets out an alternating beep."));
+                    beep_message(I18n.T(Tx.lets_out_an_alternating_beep));
                     last_reported_stat = HARD_CRIT;
                 }
                 break;
@@ -520,7 +521,7 @@ public partial class obj_machinery_vitals_reader : obj_machinery
                 beep_cd = world.time + 7 * SECONDS;
                 if (!Dm.eq(last_reported_stat, SOFT_CRIT))
                 {
-                    beep_message(I18n.T("lets out a high pitch beep."));
+                    beep_message(I18n.T(Tx.lets_out_a_high_pitch_beep));
                     last_reported_stat = SOFT_CRIT;
                 }
                 break;
@@ -528,7 +529,7 @@ public partial class obj_machinery_vitals_reader : obj_machinery
                 beep_cd = world.time + 7 * SECONDS;
                 if (!Dm.eq(last_reported_stat, STABLE))
                 {
-                    beep_message(I18n.T("lets out a beep."));
+                    beep_message(I18n.T(Tx.lets_out_a_beep));
                     last_reported_stat = STABLE;
                 }
                 break;

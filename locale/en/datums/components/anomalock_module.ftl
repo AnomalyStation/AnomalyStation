@@ -1,0 +1,12 @@
+no-core = no core!
+already-has-core = already has core!
+core-inserted = core inserted
+cannot-remove-core = cannot remove core!
+interrupted = interrupted!
+core-removed = core removed
+there-is-a-installed-in-it = There is a { $a1 } installed in it. { $a2 }
+you-could-remove-it-with-a-screwdriver = You could remove it with a <b>screwdriver</b>...
+unfortunately-due-to-a-design-quirk-its = Unfortunately, due to a design quirk, it's unremovable.
+you-need-to-insert-for-this-module = You need to insert \a { $a1 } for this module to function.
+or = {" "}or{" "}
+due-to-some-design-quirk-once-a = Due to some design quirk, once a core is inserted, it won't be removable.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_robot_laws;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,17 +46,17 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             if (!QDELETED(connected_ai))
             {
                 if (IS_UNCONSCIOUS_OR_CRIT(connected_ai) || Dm.truthy(connected_ai.control_disabled))
-                    to_chat(this, span_bold(I18n.T("AI signal lost, unable to sync laws.")));
+                    to_chat(this, span_bold(I18n.T(Tx.ai_signal_lost_unable_to_sync_laws)));
 
                 else
                 {
                     await lawsync();
-                    to_chat(this, span_bold(I18n.T("Laws synced with AI, be sure to note any changes.")));
+                    to_chat(this, span_bold(I18n.T(Tx.laws_synced_with_ai_be_sure_to)));
                 }
             }
             else
             {
-                to_chat(this, span_bold(I18n.T("No AI selected to sync laws with, disabling lawsync protocol.")));
+                to_chat(this, span_bold(I18n.T(Tx.no_ai_selected_to_sync_laws_with)));
                 lawupdate = FALSE;
             }
         }
@@ -63,13 +64,13 @@ public partial class mob_living_silicon_robot : mob_living_silicon
         await base.show_laws(show_to);
 
         if (Dm.truthy(shell)) //AI shell
-            to_chat(this, span_bold(I18n.T("Remember, you are an AI remotely controlling your shell, other AIs can be ignored.")));
+            to_chat(this, span_bold(I18n.T(Tx.remember_you_are_an_ai_remotely_controll)));
         else if (connected_ai != null)
-            to_chat(this, span_bold(I18n.T("Remember, [] is your master, other AIs can be ignored.", connected_ai.name)));
+            to_chat(this, span_bold(I18n.T(Tx.remember_is_your_master_other_ais_can, connected_ai.name)));
         else if (Dm.truthy(emagged))
-            to_chat(this, span_bold(I18n.T("Remember, you are not required to listen to the AI.")));
+            to_chat(this, span_bold(I18n.T(Tx.remember_you_are_not_required_to_listen)));
         else
-            to_chat(this, span_bold(I18n.T("Remember, you are not bound to any AI, you are not required to listen to them.")));
+            to_chat(this, span_bold(I18n.T(Tx.remember_you_are_not_bound_to_any)));
     }
 
     // tg: code/modules/mob/living/silicon/robot/laws.dm:38

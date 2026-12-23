@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_action;
 
 namespace Anomaly.Core.Tg;
 
@@ -190,30 +191,30 @@ public partial class datum_action : datum
             if (Dm.truthy(feedback))
             {
                 if (owner.stat == DEAD)
-                    owner.balloon_alert(owner, I18n.T("dead!"));
+                    owner.balloon_alert(owner, I18n.T(Tx.dead));
                 else if (IS_UNCONSCIOUS(owner))
-                    owner.balloon_alert(owner, I18n.T("unconscious!"));
+                    owner.balloon_alert(owner, I18n.T(Tx.unconscious));
                 else
-                    owner.balloon_alert(owner, I18n.T("in critical!"));
+                    owner.balloon_alert(owner, I18n.T(Tx.in_critical));
             }
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(check_flags, AB_CHECK_HANDS_BLOCKED)) && HAS_TRAIT(owner, TRAIT_HANDS_BLOCKED))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("hands blocked!"));
+                owner.balloon_alert(owner, I18n.T(Tx.hands_blocked));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(check_flags, AB_CHECK_IMMOBILE)) && HAS_TRAIT(owner, TRAIT_IMMOBILIZED))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("can't move!"));
+                owner.balloon_alert(owner, I18n.T(Tx.cant_move));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(check_flags, AB_CHECK_INCAPACITATED)) && HAS_TRAIT(owner, TRAIT_INCAPACITATED))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("incapacitated!"));
+                owner.balloon_alert(owner, I18n.T(Tx.incapacitated));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(check_flags, AB_CHECK_LYING)) && isliving(owner))
@@ -222,20 +223,20 @@ public partial class datum_action : datum
             if (action_owner.body_position == LYING_DOWN)
             {
                 if (Dm.truthy(feedback))
-                    owner.balloon_alert(owner, I18n.T("must stand up!"));
+                    owner.balloon_alert(owner, I18n.T(Tx.must_stand_up));
                 return FALSE;
             }
         }
         if (Dm.truthy(Dm.bitand(check_flags, AB_CHECK_PHASED)) && HAS_TRAIT(owner, TRAIT_MAGICALLY_PHASED))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("incorporeal!"));
+                owner.balloon_alert(owner, I18n.T(Tx.incorporeal));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(check_flags, AB_CHECK_OPEN_TURF)) && !isopenturf(owner.loc))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("not enough space!"));
+                owner.balloon_alert(owner, I18n.T(Tx.not_enough_space));
             return FALSE;
         }
         return TRUE;
@@ -540,7 +541,7 @@ public partial class datum_action : datum
             await update_button_status(current_button);
             return;
         }
-        full_key = await tgui_input_keycombo(user, I18n.T("Please bind a key for this action."));
+        full_key = await tgui_input_keycombo(user, I18n.T(Tx.please_bind_a_key_for_this_action));
         await update_button_status(current_button);
     }
 
@@ -578,7 +579,7 @@ public partial class datum_action : datum
         Dm.Deferred("inert guard: " + path + " Trigger", "not ported yet: the action type's own tg procs are not translated (D132, DV27)");
         mob shown = clicker ?? owner;
         if (shown != null)
-            shown.balloon_alert(shown, I18n.T("not ported yet"));
+            shown.balloon_alert(shown, I18n.T(Tx.not_ported_yet));
         return true;
     }
 }

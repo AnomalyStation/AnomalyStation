@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_larva_larva;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class mob_living_carbon_alien_larva : mob_living_carbon_alien
         object dot = await base.Login();
         if (!Dm.truthy(dot) || client == null)
             return FALSE;
-        to_chat(this, I18n.T("<b>You are an alien larva. Hide from danger until you can evolve.<br>Use say :a to communicate with the hivemind.</b>"));
+        to_chat(this, I18n.T(Tx.you_are_an_alien_larva_hide_from));
         return dot;
     }
 

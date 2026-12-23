@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_shuttle_events__shuttle_events;
 
 namespace Anomaly.Core.Tg;
 
@@ -265,7 +266,7 @@ public partial class datum_shuttle_event_simple_spawner_black_hole_no_escape : d
     public virtual void announcement()
     {
         priority_announce(
-            text: I18n.T("Sensors indicate that a black hole's gravitational field is affecting the region of space we are heading through."),
+            text: I18n.T(Tx.sensors_indicate_that_a_black_holes_grav),
             title: "The Orion Trail",
             sound: Dm.resource("sound/announcer/notice/notice1.ogg"),
             has_important_message: TRUE,

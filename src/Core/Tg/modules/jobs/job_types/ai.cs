@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -117,7 +118,7 @@ public partial class datum_job_ai : datum_job
     // tg: code/modules/jobs/job_types/ai.dm:93
     public override object get_radio_information()
     {
-        return I18n.T("<b>Prefix your message with :b to speak with cyborgs and other AIs.</b>");
+        return I18n.T(Tx.prefix_your_message_with_b_to_speak);
     }
 
     // tg: code/modules/jobs/job_types/ai.dm:96

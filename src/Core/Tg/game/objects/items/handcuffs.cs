@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_handcuffs;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_restraints : obj_item
     // tg: code/game/objects/items/handcuffs.dm:17
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is strangling []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_strangling_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -61,7 +62,7 @@ public partial class obj_item_restraints_handcuffs : obj_item_restraints
     {
         if (Dm.truthy(Dm.bitand(!Dm.truthy(victim._listen_lookup?[COMSIG_CARBON_CUFF_ATTEMPTED]) ? (object)NONE : victim._SendSignal(COMSIG_CARBON_CUFF_ATTEMPTED, Dm.list(victim, user)), COMSIG_CARBON_CUFF_PREVENT)))
         {
-            victim.balloon_alert(user, I18n.T("can't be handcuffed!"));
+            victim.balloon_alert(user, I18n.T(Tx.cant_be_handcuffed));
             return;
         }
 
@@ -70,31 +71,31 @@ public partial class obj_item_restraints_handcuffs : obj_item_restraints
 
         if (victim.handcuffed != null)
         {
-            victim.balloon_alert(user, I18n.T("already handcuffed!"));
+            victim.balloon_alert(user, I18n.T(Tx.already_handcuffed));
             return;
         }
 
         if (!Dm.truthy(victim.canBeHandcuffed()))
         {
-            victim.balloon_alert(user, I18n.T("can't be handcuffed!"));
+            victim.balloon_alert(user, I18n.T(Tx.cant_be_handcuffed));
             return;
         }
 
         victim.visible_message(
-            span_danger(I18n.T("[] is trying to put [] on []!", user, this, victim)),
-            span_userdanger(I18n.T("[] is trying to put [] on you!", user, this))
+            span_danger(I18n.T(Tx.is_trying_to_put_on, user, this, victim)),
+            span_userdanger(I18n.T(Tx.is_trying_to_put_on_you, user, this))
         );
 
         if (Dm.truthy(victim.is_blind()))
-            to_chat(victim, span_userdanger(I18n.T("As you feel someone grab your wrists, [] start digging into your skin!", this)));
+            to_chat(victim, span_userdanger(I18n.T(Tx.as_you_feel_someone_grab_your_wrists, this)));
 
         playsound(loc, cuffsound, 30, TRUE, -2);
         log_combat(user, victim, "attempted to handcuff");
 
         if (!Dm.truthy(await do_after(user, get_handcuff_time(user), victim, timed_action_flags: IGNORE_SLOWDOWNS)) || !Dm.truthy(victim.canBeHandcuffed()))
         {
-            victim.balloon_alert(user, I18n.T("failed to handcuff!"));
-            to_chat(user, span_warning(I18n.T("You fail to handcuff []!", victim)));
+            victim.balloon_alert(user, I18n.T(Tx.failed_to_handcuff));
+            to_chat(user, span_warning(I18n.T(Tx.you_fail_to_handcuff, victim)));
             log_combat(user, victim, "failed to handcuff");
             return;
         }
@@ -103,8 +104,8 @@ public partial class obj_item_restraints_handcuffs : obj_item_restraints
         playsound(loc, cuffsuccesssound, 30, TRUE, -2);
 
         victim.visible_message(
-            span_notice(I18n.T("[] handcuffs [].", user, victim)),
-            span_userdanger(I18n.T("[] handcuffs you.", user))
+            span_notice(I18n.T(Tx.handcuffs, user, victim)),
+            span_userdanger(I18n.T(Tx.handcuffs_you, user))
         );
 
         log_combat(user, victim, "successfully handcuffed");
@@ -123,7 +124,7 @@ public partial class obj_item_restraints_handcuffs : obj_item_restraints
     {
         if (!iscarbon(user) || !HAS_TRAIT(user, TRAIT_CLUMSY) || prob(50)) //Clumsy people have a 50% chance to handcuff themselves instead of their target.
             return FALSE;
-        to_chat(user, span_warning(I18n.T("Uh... how do those things work?!")));
+        to_chat(user, span_warning(I18n.T(Tx.uh_how_do_those_things_work)));
         await apply_cuffs(user as mob_living_carbon, user);
         return TRUE;
     }
@@ -248,7 +249,7 @@ public partial class obj_item_restraints_handcuffs_cult : obj_item_restraints_ha
     public override void on_uncuffed(datum source = null, mob_living wearer = null)
     {
         base.on_uncuffed(source, wearer);
-        wearer.visible_message(span_danger(I18n.T("[]'s shackles shatter in a discharge of dark magic!", wearer)), span_userdanger(I18n.T("Your [] shatters in a discharge of dark magic!", this)));
+        wearer.visible_message(span_danger(I18n.T(Tx.s_shackles_shatter_in_a_discharge_of, wearer)), span_userdanger(I18n.T(Tx.your_shatters_in_a_discharge_of_dark, this)));
         qdel(this);
     }
 }
@@ -283,7 +284,7 @@ public partial class obj_item_restraints_legcuffs_beartrap : obj_item_restraints
     // tg: code/game/objects/items/handcuffs.dm:459
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is sticking [] head in \\the []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_sticking_head_in_it_looks_like, user, user.p_their(), this, user.p_theyre())));
         playsound(loc, "sound/items/weapons/bladeslice.ogg", 50, TRUE, -1);
         return BRUTELOSS;
     }
@@ -302,13 +303,13 @@ public partial class obj_item_restraints_legcuffs_beartrap : obj_item_restraints
 
         if (Dm.truthy(armed) && (HAS_TRAIT(user, TRAIT_DUMB) || HAS_TRAIT(user, TRAIT_CLUMSY)) && prob(25))
         {
-            to_chat(user, span_warning(I18n.T("Your hand slips, setting off the trigger!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_hand_slips_setting_off_the_trigger)));
             string hand_zone = Dm.eq(user.held_index_to_dir(user.active_hand_index), "r") ? BODY_ZONE_PRECISE_R_HAND : BODY_ZONE_PRECISE_L_HAND;
             await spring_trap(user, def_zone: hand_zone);
             return dot;
         }
 
-        to_chat(user, span_notice(I18n.T("[] is now []", this, Dm.truthy(armed) ? "armed" : "disarmed")));
+        to_chat(user, span_notice(I18n.T(Tx.is_now, this, Dm.truthy(armed) ? "armed" : "disarmed")));
         return dot;
     }
 
@@ -321,7 +322,7 @@ public partial class obj_item_restraints_legcuffs_beartrap : obj_item_restraints
 
         if ((HAS_TRAIT(user, TRAIT_DUMB) || HAS_TRAIT(user, TRAIT_CLUMSY)) && prob(25))
         {
-            to_chat(user, span_warning(I18n.T("Your hand slips, setting off the trigger!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_hand_slips_setting_off_the_trigger)));
             string hand_zone = Dm.eq(user.held_index_to_dir(user.active_hand_index), "r") ? BODY_ZONE_PRECISE_R_HAND : BODY_ZONE_PRECISE_L_HAND;
             await spring_trap(user, def_zone: hand_zone);
             return TRUE;
@@ -392,7 +393,7 @@ public partial class obj_item_restraints_legcuffs_beartrap : obj_item_restraints
             if (!Dm.truthy(ridden_vehicle.are_legs_exposed)) //close the trap without injuring/trapping the rider if their legs are inside the vehicle at all times.
             {
                 close_trap();
-                ridden_vehicle.visible_message(span_danger(I18n.T("[] triggers \\the [].", ridden_vehicle, this)));
+                ridden_vehicle.visible_message(span_danger(I18n.T(Tx.triggers, ridden_vehicle, this)));
                 return;
             }
         }
@@ -405,11 +406,11 @@ public partial class obj_item_restraints_legcuffs_beartrap : obj_item_restraints
 
         close_trap();
         if (Dm.truthy(ignore_movetypes))
-            victim.visible_message(span_danger(I18n.T("\\The [] ensnares []!", this, victim)),
-                    span_userdanger(I18n.T("\\The [] ensnares you!", this)));
+            victim.visible_message(span_danger(I18n.T(Tx.ensnares, this, victim)),
+                    span_userdanger(I18n.T(Tx.ensnares_you, this)));
         else
-            victim.visible_message(span_danger(I18n.T("[] triggers \\the [].", victim, this)),
-                    span_userdanger(I18n.T("You trigger \\the []!", this)));
+            victim.visible_message(span_danger(I18n.T(Tx.triggers, victim, this)),
+                    span_userdanger(I18n.T(Tx.you_trigger, this)));
 
         if (iscarbon(victim) && (victim.body_position == STANDING_UP || Dm.truthy(hit_prone)) && !(Dm.eq(def_zone, BODY_ZONE_PRECISE_R_HAND) || Dm.eq(def_zone, BODY_ZONE_PRECISE_L_HAND)))
         {
@@ -511,7 +512,7 @@ public partial class obj_item_restraints_legcuffs_bola : obj_item_restraints_leg
         mob_living_carbon snared = snared_mob as mob_living_carbon;
         if (Dm.truthy(snared.legcuffed) || snared.num_legs < 2)
             return;
-        visible_message(span_danger(I18n.T("\\The [] ensnares []!", this, snared)), span_userdanger(I18n.T("\\The [] ensnares you!", this)));
+        visible_message(span_danger(I18n.T(Tx.ensnares, this, snared)), span_userdanger(I18n.T(Tx.ensnares_you, this)));
         await snared.equip_to_slot(this, ITEM_SLOT_LEGCUFFED);
         SSblackbox.record_feedback("tally", "handcuffs", 1, GetType());
         await snared.Knockdown(knockdown);
@@ -582,7 +583,7 @@ public sealed partial class TgState
     // tg: code/game/objects/items/handcuffs.dm:221  var/static/list/hovering_item_typechecks = list(/obj/item/stack/sheet/iron = list(LMB = "Craft bola"))
     internal DmList obj_item_restraints_handcuffs_cable__Initialize__hovering_item_typechecks = Dm.list(
         Dm.kv(typeof(obj_item_stack_sheet_iron), Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Craft bola")))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.craft_bola)))));
 
     // tg: code/game/objects/items/handcuffs.dm:233  var/static/list/slapcraft_recipe_list = list(/datum/crafting_recipe/bola, /datum/crafting_recipe/gonbola)
     internal DmList obj_item_restraints_handcuffs_cable__Initialize__slapcraft_recipe_list = Dm.list(typeof(datum_crafting_recipe_bola), typeof(datum_crafting_recipe_gonbola));

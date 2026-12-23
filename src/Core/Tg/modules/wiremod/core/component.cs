@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_core_component;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,7 +96,7 @@ public partial class obj_item_circuit_component : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(Dm.bitand(circuit_flags, CIRCUIT_FLAG_REFUSE_MODULE)))
-            Dm.append(ref dot, span_notice(I18n.T("It's incompatible with module components.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_incompatible_with_module_components)));
         return dot;
     }
 

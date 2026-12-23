@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_recycling_disposal_bin;
 
 namespace Anomaly.Core.Tg;
 
@@ -172,7 +173,7 @@ public partial class obj_machinery_disposal : obj_machinery
             return NONE;
         toggle_panel_open();
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You [] the screws around the power connection.", Dm.truthy(panel_open) ? "remove" : "attach")));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_screws_around_the_power_connecti, Dm.truthy(panel_open) ? "remove" : "attach")));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -183,10 +184,10 @@ public partial class obj_machinery_disposal : obj_machinery
             return NONE;
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You start slicing the floorweld off \\the []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_slicing_the_floorweld_off, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 20, volume: SMALL_MATERIAL_AMOUNT)) || !Dm.truthy(panel_open))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You slice the floorweld off \\the [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_slice_the_floorweld_off, this)));
         await deconstruct();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -195,7 +196,7 @@ public partial class obj_machinery_disposal : obj_machinery
     // tg: code/modules/recycling/disposal/bin.dm:153
     public virtual async DmTask rat_rummage(mob_living_basic_regal_rat king = null)
     {
-        king.visible_message(span_warning(I18n.T("[] starts rummaging through [].", king, this)), span_notice(I18n.T("You rummage through []...", this)));
+        king.visible_message(span_warning(I18n.T(Tx.starts_rummaging_through, king, this)), span_notice(I18n.T(Tx.you_rummage_through, this)));
         if (!Dm.truthy(await do_after(king, 2 * SECONDS, this, interaction_key: "regalrat")))
             return;
 
@@ -203,7 +204,7 @@ public partial class obj_machinery_disposal : obj_machinery
         float loot = rand(1, 100);
         if (loot >= 1 && loot <= 5)
         {
-            to_chat(king, span_notice(I18n.T("You find some leftover coins. More for the royal treasury!")));
+            to_chat(king, span_notice(I18n.T(Tx.you_find_some_leftover_coins_more_for)));
             object pickedcoin = pick(GLOB.ratking_coins);
             float coins = rand(1, 3);
             for (int i = 1; i <= coins; i++)
@@ -213,13 +214,13 @@ public partial class obj_machinery_disposal : obj_machinery
         {
             cheese = true;
             await king.say(pick("Treasure!", "Our precious!", "Cheese!"), ignore_spam: TRUE, forced: "regal rat rummaging");
-            to_chat(king, span_notice(I18n.T("Score! You find some cheese!")));
+            to_chat(king, span_notice(I18n.T(Tx.score_you_find_some_cheese)));
             Dm.@new<obj_item_food_cheese_wedge>(king.drop_location());
         }
         else
         {
             object pickedtrash = pick(GLOB.ratking_trash);
-            to_chat(king, span_notice(I18n.T("You just find more garbage and dirt. Lovely, but beneath you now.")));
+            to_chat(king, span_notice(I18n.T(Tx.you_just_find_more_garbage_and_dirt)));
             Dm.@new((Type)pickedtrash, king.drop_location());
         }
 
@@ -231,7 +232,7 @@ public partial class obj_machinery_disposal : obj_machinery
             mob_living_basic_mouse new_subject = Dm.@new<mob_living_basic_mouse>(king.drop_location());
             ADD_TRAIT(new_subject, TRAIT_SPAWNED_MOB, INNATE_TRAIT);
             playsound(new_subject, Dm.resource("sound/mobs/non-humanoids/mouse/mousesqueek.ogg"), 100);
-            visible_message(span_warning(I18n.T("[] climbs out of []!", new_subject, this)));
+            visible_message(span_warning(I18n.T(Tx.climbs_out_of, new_subject, this)));
         }
     }
 
@@ -242,8 +243,8 @@ public partial class obj_machinery_disposal : obj_machinery
         if (!Dm.truthy(await user.transferItemToLoc(disposing_item, newloc: this)))
             return FALSE;
         user.visible_message(
-            span_notice(I18n.T("[] places \\the [] into \\the [].", user.name, disposing_item, this)),
-            span_notice(I18n.T("You place \\the [] into \\the [].", disposing_item, this)));
+            span_notice(I18n.T(Tx.places_into, user.name, disposing_item, this)),
+            span_notice(I18n.T(Tx.you_place_into, disposing_item, this)));
         return TRUE;
     }
 
@@ -284,22 +285,22 @@ public partial class obj_machinery_disposal : obj_machinery
             return FALSE;
         if (Dm.num(target.mob_size) > MOB_SIZE_HUMAN)
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't fit inside []!", target, this)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_fit_inside, target, this)));
             return FALSE;
         }
         add_fingerprint(user);
         if (user == target)
-            user.visible_message(span_warning(I18n.T("[] starts climbing into [].", user, this)), span_notice(I18n.T("You start climbing into []...", this)));
+            user.visible_message(span_warning(I18n.T(Tx.starts_climbing_into, user, this)), span_notice(I18n.T(Tx.you_start_climbing_into, this)));
         else
-            target.visible_message(span_danger(I18n.T("[] starts putting [] into [].", user, target, this)), span_userdanger(I18n.T("[] starts putting you into []!", user, this)));
+            target.visible_message(span_danger(I18n.T(Tx.starts_putting_into, user, target, this)), span_userdanger(I18n.T(Tx.starts_putting_you_into, user, this)));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target)) || QDELETED(this))
             return FALSE;
         await target.forceMove(this);
         if (user == target)
-            user.visible_message(span_warning(I18n.T("[] climbs into [].", user, this)), span_notice(I18n.T("You climb into [].", this)));
+            user.visible_message(span_warning(I18n.T(Tx.climbs_into, user, this)), span_notice(I18n.T(Tx.you_climb_into, this)));
         else
         {
-            target.visible_message(span_danger(I18n.T("[] places [] in [].", user, target, this)), span_userdanger(I18n.T("[] places you in [].", user, this)));
+            target.visible_message(span_danger(I18n.T(Tx.places_in, user, target, this)), span_userdanger(I18n.T(Tx.places_you_in, user, this)));
             log_combat(user, target, "stuffed", addition: Dm.text("into []", this));
         }
         update_appearance();
@@ -314,21 +315,21 @@ public partial class obj_machinery_disposal : obj_machinery
             await bag.undeploy_bodybag(this);
             qdel(bag);
             user.visible_message(
-                span_warning(I18n.T("[] stuffs the empty [] into [].", user, bag.name, this)),
-                span_notice(I18n.T("You stuff the empty [] into [].", bag.name, this)));
+                span_warning(I18n.T(Tx.stuffs_the_empty_into, user, bag.name, this)),
+                span_notice(I18n.T(Tx.you_stuff_the_empty_into, bag.name, this)));
             return TRUE;
         }
 
         user.visible_message(
-            span_warning(I18n.T("[] starts putting [] into [].", user, bag, this)),
-            span_notice(I18n.T("You start putting [] into []...", bag, this)));
+            span_warning(I18n.T(Tx.starts_putting_into, user, bag, this)),
+            span_notice(I18n.T(Tx.you_start_putting_into, bag, this)));
 
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, bag)) || QDELETED(this))
             return FALSE;
 
         user.visible_message(
-            span_warning(I18n.T("[] places [] in [].", user, bag, this)),
-            span_notice(I18n.T("You place [] in [].", bag, this)));
+            span_warning(I18n.T(Tx.places_in, user, bag, this)),
+            span_notice(I18n.T(Tx.you_place_in, bag, this)));
 
         if (!Dm.truthy(length(bag.contents)))
         {
@@ -481,7 +482,7 @@ public partial class obj_machinery_disposal : obj_machinery
     {
         object dot = STORAGE_DUMP_HANDLED;
 
-        to_chat(user, span_notice(I18n.T("You dump out [] into [].", storage.parent, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_dump_out_into, storage.parent, this)));
 
         foreach (obj_item to_dump in Dm.each<obj_item>((storage.real_location as atom)?.contents?.Copy()))
         {
@@ -502,7 +503,7 @@ public partial class obj_machinery_disposal : obj_machinery
     {
         force ??= MOVE_FORCE_DEFAULT;
         object dot = await base.force_pushed(pusher, force, direction);
-        visible_message(span_warning(I18n.T("[] is ripped free from the floor!", this)));
+        visible_message(span_warning(I18n.T(Tx.is_ripped_free_from_the_floor, this)));
         await deconstruct();
         return dot;
     }
@@ -512,7 +513,7 @@ public partial class obj_machinery_disposal : obj_machinery
     {
         force ??= MOVE_FORCE_DEFAULT;
         object dot = await base.move_crushed(pusher, force, direction);
-        visible_message(span_warning(I18n.T("[] is ripped free from the floor!", this)));
+        visible_message(span_warning(I18n.T(Tx.is_ripped_free_from_the_floor, this)));
         await deconstruct();
         return dot;
     }
@@ -544,9 +545,9 @@ public partial class obj_machinery_disposal : obj_machinery
         density = Dm.num(cur_density);
         Waiting.NoSleep(target.Knockdown(SHOVE_KNOCKDOWN_SOLID));
         Waiting.NoSleep(target.forceMove(this));
-        target.visible_message(span_danger(I18n.T("[] shoves [] into \\the []!", shover.name, target.name, this)),
-            span_userdanger(I18n.T("You're shoved into \\the [] by []!", this, target.name)), span_hear(I18n.T("You hear aggressive shuffling followed by a loud thud!")), COMBAT_MESSAGE_RANGE, shover);
-        to_chat(this, span_danger(I18n.T("You shove [] into \\the []!", target.name, this)));
+        target.visible_message(span_danger(I18n.T(Tx.shoves_into, shover.name, target.name, this)),
+            span_userdanger(I18n.T(Tx.youre_shoved_into_by, this, target.name)), span_hear(I18n.T(Tx.you_hear_aggressive_shuffling_followed_b)), COMBAT_MESSAGE_RANGE, shover);
+        to_chat(this, span_danger(I18n.T(Tx.you_shove_into, target.name, this)));
         log_combat(shover, target, "shoved", Dm.text("into [] (disposal bin)[]", this, weapon != null ? Dm.text(" with []", weapon) : ""));
         return COMSIG_LIVING_SHOVE_HANDLED;
     }
@@ -563,7 +564,7 @@ public partial class obj_machinery_disposal : obj_machinery
         items_to_sweep.Cut();
 
         update_appearance();
-        to_chat(user, span_notice(I18n.T("You sweep the pile of garbage into [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_sweep_the_pile_of_garbage_into, this)));
         playsound(broom.loc, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 30, TRUE, -1);
     }
 
@@ -597,7 +598,7 @@ public partial class obj_machinery_disposal_bin : obj_machinery_disposal
         if (!istype(tool, typeof(obj_item_storage_bag_trash)))
             return await base.item_interaction(user, tool, modifiers, __extra);
         obj_item_storage_bag_trash bag = tool as obj_item_storage_bag_trash;
-        to_chat(user, span_warning(I18n.T("You empty the bag.")));
+        to_chat(user, span_warning(I18n.T(Tx.you_empty_the_bag)));
         await bag.atom_storage.remove_all(this);
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -610,17 +611,17 @@ public partial class obj_machinery_disposal_bin : obj_machinery_disposal
             return await base.item_interaction_secondary(user, tool, modifiers);
         if (mounted_tagger != null)
         {
-            balloon_alert(user, I18n.T("already has a tagger!"));
+            balloon_alert(user, I18n.T(Tx.already_has_a_tagger));
             return ITEM_INTERACT_BLOCKING;
         }
         if (HAS_TRAIT(tool, TRAIT_NODROP) || !Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            balloon_alert(user, I18n.T("stuck to your hand!"));
+            balloon_alert(user, I18n.T(Tx.stuck_to_your_hand));
             return ITEM_INTERACT_BLOCKING;
         }
         await tool.moveToNullspace();
-        user.visible_message(span_notice(I18n.T("[] snaps \\the [] onto []!", user, tool, this)));
-        balloon_alert(user, I18n.T("tagger returned"));
+        user.visible_message(span_notice(I18n.T(Tx.snaps_onto, user, tool, this)));
+        balloon_alert(user, I18n.T(Tx.tagger_returned));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         mounted_tagger = tool as obj_item_dest_tagger;
         update_appearance();
@@ -633,17 +634,17 @@ public partial class obj_machinery_disposal_bin : obj_machinery_disposal
         await base.attack_hand_secondary(user, modifiers);
         if (mounted_tagger == null)
         {
-            balloon_alert(user, I18n.T("no destination tagger!"));
+            balloon_alert(user, I18n.T(Tx.no_destination_tagger));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (!Dm.truthy(await user.put_in_hands(mounted_tagger)))
         {
-            balloon_alert(user, I18n.T("destination tagger falls!"));
+            balloon_alert(user, I18n.T(Tx.destination_tagger_falls));
             mounted_tagger = null;
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
-        user.visible_message(span_notice(I18n.T("[] unhooks the [] from [].", user, mounted_tagger, this)));
-        balloon_alert(user, I18n.T("tagger pulled"));
+        user.visible_message(span_notice(I18n.T(Tx.unhooks_the_from, user, mounted_tagger, this)));
+        balloon_alert(user, I18n.T(Tx.tagger_pulled));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 60, TRUE);
         mounted_tagger = null;
         update_appearance(UPDATE_OVERLAYS);
@@ -655,9 +656,9 @@ public partial class obj_machinery_disposal_bin : obj_machinery_disposal
     {
         object dot = await base.examine(user, __extra);
         if ((mounted_tagger == null))
-            Dm.append(ref dot, span_notice(I18n.T("The destination tagger mount is empty.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_destination_tagger_mount_is_empty)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] is hanging on the side. Right Click to remove.", mounted_tagger)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_hanging_on_the_side_right_click, mounted_tagger)));
         return dot;
     }
 
@@ -770,12 +771,12 @@ public partial class obj_machinery_disposal_bin : obj_machinery_disposal
             if ((istype(thrower, typeof(mob)) && HAS_TRAIT(thrower, TRAIT_THROWINGARM)) || prob(75))
             {
                 await AM.forceMove(this);
-                visible_message(span_notice(I18n.T("[] lands in [].", AM, this)));
+                visible_message(span_notice(I18n.T(Tx.lands_in, AM, this)));
                 update_appearance();
             }
             else
             {
-                visible_message(span_notice(I18n.T("[] bounces off of []'s rim!", AM, this)));
+                visible_message(span_notice(I18n.T(Tx.bounces_off_of_s_rim, AM, this)));
                 return await base.hitby(AM, skipcatch, hitpush, blocked, throwingdatum);
             }
         }
@@ -862,7 +863,7 @@ public partial class obj_machinery_disposal_bin : obj_machinery_disposal
         turf final_turf = Dm.truthy(length(open_turfs)) ? pick(open_turfs) as turf : drop_location() as turf;
         mob_living startled_animal = Dm.@new((Type)contained_animal, drop_location()) as mob_living;
         await startled_animal.Move(final_turf);
-        visible_message(span_notice(I18n.T("A startled [] jumps out of [].", startled_animal, this)));
+        visible_message(span_notice(I18n.T(Tx.a_startled_jumps_out_of, startled_animal, this)));
         contained_animal = null;
     }
 
@@ -1004,7 +1005,7 @@ public partial class obj_machinery_disposal_delivery_chute : obj_machinery_dispo
             mob M = AM as mob;
             if (prob(2)) // to prevent mobs being stuck in infinite loops
             {
-                to_chat(M, span_warning(I18n.T("You hit the edge of the chute.")));
+                to_chat(M, span_warning(I18n.T(Tx.you_hit_the_edge_of_the_chute)));
                 return null;
             }
             Waiting.NoSleep(M.forceMove(this));

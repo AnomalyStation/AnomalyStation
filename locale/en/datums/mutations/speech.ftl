@@ -1,0 +1,9 @@
+busts-out-some-moves = <b>{ $a1 }</b> busts out some { $a2 } moves!
+text = <b>{ $a1 }</b> { $a2 }!
+jiggles-their-hips = jiggles their hips
+rotates-their-hips = rotates their hips
+gyrates-their-hips = gyrates their hips
+taps-their-foot = taps their foot
+dances-to-an-imaginary-song = dances to an imaginary song
+jiggles-their-legs = jiggles their legs
+snaps-their-fingers = snaps their fingers

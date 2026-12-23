@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_liver__liver;
 
 namespace Anomaly.Core.Tg;
 
@@ -126,31 +127,31 @@ public partial class obj_item_organ_liver : obj_item_organ
         if (HAS_MIND_TRAIT(user, TRAIT_ENTRAILS_READER) || isobserver(user))
         {
             if (HAS_TRAIT(this, TRAIT_LAW_ENFORCEMENT_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("Fatty deposits and sprinkle residue, imply that this is the liver of someone in <em>security</em>.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.fatty_deposits_and_sprinkle_residue_impl)));
             if (HAS_TRAIT(this, TRAIT_CULINARY_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("The high iron content and slight smell of garlic, implies that this is the liver of a <em>cook</em>.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.the_high_iron_content_and_slight_smell)));
             if (HAS_TRAIT(this, TRAIT_BARTENDER_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("The decidedly well-used look from periods of prolonged exposure to a wide variety of alcohols, implies that this is the liver of a <em>bartender</em>.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.the_decidedly_well_used_look_from_period)));
             if (HAS_TRAIT(this, TRAIT_COMEDY_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("A smell of bananas, a slippery sheen and [] when depressed, implies that this is the liver of a <em>clown</em>.", span_clown(I18n.T("honking")))));
+                Dm.append(ref dot, span_info(I18n.T(Tx.a_smell_of_bananas_a_slippery_sheen, span_clown(I18n.T(Tx.honking)))));
             if (HAS_TRAIT(this, TRAIT_MEDICAL_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("Marks of stress and a faint whiff of medicinal alcohol, imply that this is the liver of a <em>medical worker</em>.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.marks_of_stress_and_a_faint_whiff)));
             if (HAS_TRAIT(this, TRAIT_ENGINEER_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("Signs of radiation exposure and space adaption, implies that this is the liver of an <em>engineer</em>.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.signs_of_radiation_exposure_and_space_ad)));
             if (HAS_TRAIT(this, TRAIT_SCIENTIST_LIVER))
-                Dm.append(ref dot, span_info(I18n.T("Strange glowing residues, sprinklings of congealed solid plasma, and what seem to be tumors indicate this is the radiated liver of a <em>scientist</em>.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.strange_glowing_residues_sprinklings_of)));
             if (HAS_TRAIT(this, TRAIT_MAINTENANCE_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("A half-digested rat's tail (somehow), disgusting sludge, and the faint smell of Grey Bull imply this is what remains of an <em>assistant</em>'s liver.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.a_half_digested_rats_tail_somehow_disgus)));
             if (HAS_TRAIT(this, TRAIT_CORONER_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("An aroma of pickles and sea water, along with being remarkably well-preserved, imply this is what remains of a <em>coroner</em>'s liver.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.an_aroma_of_pickles_and_sea_water)));
             if (HAS_TRAIT(this, TRAIT_HUMAN_AI_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("The liver appears barely human and entirely self-sufficient, implying this is what remains of a <em>human AI</em>'s liver.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.the_liver_appears_barely_human_and_entir)));
 
             // royal trumps pretender royal
             if (HAS_TRAIT(this, TRAIT_ROYAL_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("A rich diet of luxury food, suppleness from soft beds, implies that this is the liver of a <em>head of staff</em>.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.a_rich_diet_of_luxury_food_suppleness)));
             else if (HAS_TRAIT(this, TRAIT_PRETENDER_ROYAL_METABOLISM))
-                Dm.append(ref dot, span_info(I18n.T("A diet of imitation caviar, and signs of insomnia, implies that this is the liver of <em>someone who wants to be a head of staff</em>.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.a_diet_of_imitation_caviar_and_signs)));
         }
         return dot;
     }
@@ -185,11 +186,11 @@ public partial class obj_item_organ_liver : obj_item_organ
         if (humie_owner.get_organ_slot(ORGAN_SLOT_EYES) == null || Dm.truthy(humie_owner.is_eyes_covered()))
             return;
         if (failure_time >= 0 && failure_time <= 3 * LIVER_FAILURE_STAGE_SECONDS - 1)
-            examine_list.Add(span_notice(I18n.T("[]'s eyes are slightly yellow.", owner)));
+            examine_list.Add(span_notice(I18n.T(Tx.s_eyes_are_slightly_yellow, owner)));
         else if (failure_time >= 3 * LIVER_FAILURE_STAGE_SECONDS && failure_time <= 4 * LIVER_FAILURE_STAGE_SECONDS - 1)
-            examine_list.Add(span_notice(I18n.T("[]'s eyes are completely yellow, and [] [] visibly suffering.", owner, owner.p_they(), owner.p_are())));
+            examine_list.Add(span_notice(I18n.T(Tx.s_eyes_are_completely_yellow_and_visibly, owner, owner.p_they(), owner.p_are())));
         else if (failure_time >= 4 * LIVER_FAILURE_STAGE_SECONDS)
-            examine_list.Add(span_danger(I18n.T("[]'s eyes are completely yellow and swelling with pus. [] []n't look like [] will be alive for much longer.", owner, owner.p_They(), owner.p_do(), owner.p_they())));
+            examine_list.Add(span_danger(I18n.T(Tx.s_eyes_are_completely_yellow_and_swellin, owner, owner.p_They(), owner.p_do(), owner.p_they())));
     }
 }
 
@@ -242,27 +243,27 @@ public partial class obj_item_organ_liver : obj_item_organ
     {
         object sw__1 = Dm.div(failure_time, LIVER_FAILURE_STAGE_SECONDS);
         if (Dm.eq(sw__1, 1))
-            to_chat(owner, span_userdanger(I18n.T("You feel stabbing pain in your abdomen!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_stabbing_pain_in_your_abdomen)));
         else if (Dm.eq(sw__1, 2))
         {
-            to_chat(owner, span_userdanger(I18n.T("You feel a burning sensation in your gut!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_a_burning_sensation_in_your)));
             await owner.vomit(VOMIT_CATEGORY_DEFAULT);
         }
         else if (Dm.eq(sw__1, 3))
         {
-            to_chat(owner, span_userdanger(I18n.T("You feel painful acid in your throat!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_painful_acid_in_your_throat)));
             await owner.vomit(VOMIT_CATEGORY_BLOOD);
         }
         else if (Dm.eq(sw__1, 4))
         {
-            to_chat(owner, span_userdanger(I18n.T("Overwhelming pain knocks you out!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.overwhelming_pain_knocks_you_out)));
             await owner.vomit(VOMIT_CATEGORY_BLOOD, distance: rand(1, 2));
             await owner.emote("Scream");
             await owner.AdjustUnconscious(2.5f * SECONDS);
         }
         else if (Dm.eq(sw__1, 5))
         {
-            to_chat(owner, span_userdanger(I18n.T("You feel as if your guts are about to melt!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_as_if_your_guts_are)));
             await owner.vomit(VOMIT_CATEGORY_BLOOD, distance: rand(1, 3));
             await owner.emote("Scream");
             await owner.AdjustUnconscious(5 * SECONDS);
@@ -318,8 +319,8 @@ public partial class obj_item_organ_liver : obj_item_organ
         if (Dm.num(damage) < low_threshold)
             return null;
         if (Dm.num(damage) < high_threshold)
-            return span_warning(I18n.T("Your [] feels sore.", Dm.truthy(self_aware) ? I18n.T("liver") : I18n.T("lower abdomen")));
-        return span_boldwarning(I18n.T("Your [] feels like it's on fire!", Dm.truthy(self_aware) ? I18n.T("liver") : I18n.T("lower abdomen")));
+            return span_warning(I18n.T(Tx.your_feels_sore, Dm.truthy(self_aware) ? I18n.T(Tx.liver) : I18n.T(Tx.lower_abdomen)));
+        return span_boldwarning(I18n.T(Tx.your_feels_like_its_on_fire, Dm.truthy(self_aware) ? I18n.T(Tx.liver) : I18n.T(Tx.lower_abdomen)));
     }
 }
 

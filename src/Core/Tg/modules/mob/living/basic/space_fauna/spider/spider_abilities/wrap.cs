@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_spider_spider_abilities_wrap;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cool
         if (Dm.truthy(DOING_INTERACTION(owner, DOAFTER_SOURCE_SPIDER)))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("busy!"));
+                owner.balloon_alert(owner, I18n.T(Tx.busy));
             return FALSE;
         }
         return TRUE;
@@ -52,7 +53,7 @@ public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cool
         if (!Dm.truthy(dot))
             return dot;
 
-        on_who.balloon_alert(on_who, I18n.T("prepared to wrap"));
+        on_who.balloon_alert(on_who, I18n.T(Tx.prepared_to_wrap));
         button_icon_state = "wrap_1";
         await build_all_button_icons();
         return dot;
@@ -67,7 +68,7 @@ public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cool
             return dot;
 
         if (Dm.truthy(refund_cooldown))
-            on_who.balloon_alert(on_who, I18n.T("wrap cancelled"));
+            on_who.balloon_alert(on_who, I18n.T(Tx.wrap_cancelled));
         button_icon_state = "wrap_0";
         await build_all_button_icons();
         return dot;
@@ -78,7 +79,7 @@ public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cool
     {
         if (!Dm.truthy(await owner.Adjacent(to_wrap)))
         {
-            owner.balloon_alert(owner, I18n.T("must be closer!"));
+            owner.balloon_alert(owner, I18n.T(Tx.must_be_closer));
             return FALSE;
         }
 
@@ -89,17 +90,17 @@ public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cool
             mob_living living_target = (mob_living)to_wrap;
             if (Dm.truthy(Dm.bitand(living_target.mob_biotypes, MOB_SPECIAL)))
             {
-                owner.balloon_alert(owner, I18n.T("can't wrap, too strong!"));
+                owner.balloon_alert(owner, I18n.T(Tx.cant_wrap_too_strong));
                 return FALSE;
             }
             if (Dm.truthy(Dm.bitand(living_target.mob_biotypes, MOB_SPIRIT)))
             {
-                owner.balloon_alert(owner, I18n.T("can't wrap ghosts!"));
+                owner.balloon_alert(owner, I18n.T(Tx.cant_wrap_ghosts));
                 return FALSE;
             }
             if (isspider(living_target))
             {
-                owner.balloon_alert(owner, I18n.T("can't wrap spiders!"));
+                owner.balloon_alert(owner, I18n.T(Tx.cant_wrap_spiders));
                 return FALSE;
             }
         }
@@ -116,14 +117,14 @@ public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cool
     public virtual async DmTask cocoon(atom_movable to_wrap = null)
     {
         if (isliving(to_wrap))
-            to_chat(to_wrap, span_userdanger(I18n.T("[] begins to secrete a sticky substance around you.", owner)));
+            to_chat(to_wrap, span_userdanger(I18n.T(Tx.begins_to_secrete_a_sticky_substance_aro, owner)));
         owner.visible_message(
-            span_notice(I18n.T("[] begins to secrete a sticky substance around [].", owner, to_wrap)),
-            span_notice(I18n.T("You begin wrapping [] into a cocoon.", to_wrap)));
+            span_notice(I18n.T(Tx.begins_to_secrete_a_sticky_substance_aro_2, owner, to_wrap)),
+            span_notice(I18n.T(Tx.you_begin_wrapping_into_a_cocoon, to_wrap)));
         if (Dm.truthy(await do_after(owner, wrap_time, target: to_wrap, interaction_key: DOAFTER_SOURCE_SPIDER)))
             await wrap_target(to_wrap);
         else
-            owner.balloon_alert(owner, I18n.T("interrupted!"));
+            owner.balloon_alert(owner, I18n.T(Tx.interrupted));
     }
 
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/wrap.dm:94
@@ -143,8 +144,8 @@ public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cool
                     egg_power.charges++;
                     await egg_power.build_all_button_icons();
                     owner.visible_message(
-                        span_danger(I18n.T("[] sticks a proboscis into [] and sucks a viscous substance out.", owner, living_wrapped)),
-                        span_notice(I18n.T("You suck the nutriment out of [], feeding you enough to lay a cluster of enriched eggs.", living_wrapped)));
+                        span_danger(I18n.T(Tx.sticks_a_proboscis_into_and_sucks_a, owner, living_wrapped)),
+                        span_notice(I18n.T(Tx.you_suck_the_nutriment_out_of_feeding, living_wrapped)));
                 }
                 ADD_TRAIT(living_wrapped, TRAIT_SPIDER_CONSUMED, TRAIT_GENERIC);
                 living_wrapped.investigate_log("has been killed by being wrapped in a cocoon.", INVESTIGATE_DEATHS);
@@ -152,7 +153,7 @@ public partial class datum_action_cooldown_mob_cooldown_wrap : datum_action_cool
                 log_combat(owner, living_wrapped, "spider cocooned");
             }
             else
-                to_chat(owner, span_warning(I18n.T("[] is not edible!", living_wrapped)));
+                to_chat(owner, span_warning(I18n.T(Tx.is_not_edible, living_wrapped)));
         }
 
         await to_wrap.forceMove(casing);

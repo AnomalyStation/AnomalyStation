@@ -1,0 +1,13 @@
+overloads-and-blinds-you = { $a1 } overloads and blinds you!
+is-stabbing-into-eyes-it-looks-like = { $a1 } is stabbing \the { $a2 } into { $a3 } eyes! It looks like { $a4 } trying to commit suicide!
+is-putting-to-eyes-and-overloading-the = { $a1 } is putting \the { $a2 } to { $a3 } eyes and overloading the brightness! It looks like { $a4 } trying to commit suicide!
+is-tightening-s-straps-around-neck-it = { $a1 } is tightening \the { $a2 }'s straps around { $a3 } neck! It looks like { $a4 } trying to commit suicide!
+this-eyepatch-is-a-seal-that-contains = This eyepatch is a seal that contains the power of the demon king. If I remove it, I will unleash a cataclysmic destruction upon the world.
+this-eyepatch-is-a-gift-from-the = This eyepatch is a gift from the angel of light. It allows me to see the true nature of things and protect the innocent from harm.
+this-eyepatch-is-a-mark-of-my = This eyepatch is a mark of my contract with the dragon god. It grants me access to his ancient wisdom and fiery breath.
+this-eyepatch-is-a-symbol-of-my = This eyepatch is a symbol of my sacrifice for the sake of love. It hides the scar that I received from saving my beloved from a fatal attack.
+a-pair-of-glasses-the-lenses-are = A pair of glasses, the lenses are full of TV static. They've certainly seen better days...
+you-have-no-eyes-to-apply-the = You have no eyes to apply the contacts to!
+you-begin-applying-the-contact-lenses-to = You begin applying the contact lenses to your eyes...
+the-contacts-seamlessly-merge-with-your = The contacts seamlessly merge with your iris.
+disintegrates-into-nothing = \The { $a1 } disintegrates into nothing.

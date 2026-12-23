@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hallucination_station_message;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,8 +45,8 @@ public partial class datum_hallucination_station_message_blob_alert : datum_hall
     // tg: code/modules/hallucination/station_message.dm:25
     public override async DmTask<object> do_fake_alert()
     {
-        priority_announce(I18n.T("Confirmed outbreak of level 5 biohazard aboard []. All personnel must contain the outbreak.", station_name()),
-            I18n.T("Biohazard Alert"), ANNOUNCER_OUTBREAK5, players: Dm.list(hallucinator));
+        priority_announce(I18n.T(Tx.confirmed_outbreak_of_level_5_biohazard, station_name()),
+            I18n.T(Tx.biohazard_alert), ANNOUNCER_OUTBREAK5, players: Dm.list(hallucinator));
         return null;
     }
 }
@@ -83,8 +84,8 @@ public partial class datum_hallucination_station_message_malf_ai : datum_halluci
         if (!found_ai)
             return CANCEL_FAKE_ALERT;
 
-        priority_announce(I18n.T("Hostile runtimes detected in all station systems, please deactivate your AI to prevent possible damage to its morality core."),
-            I18n.T("Anomaly Alert"), ANNOUNCER_AIMALF, players: Dm.list(hallucinator));
+        priority_announce(I18n.T(Tx.hostile_runtimes_detected_in_all_station),
+            I18n.T(Tx.anomaly_alert), ANNOUNCER_AIMALF, players: Dm.list(hallucinator));
         return null;
     }
 }
@@ -135,8 +136,8 @@ public partial class datum_hallucination_station_message_cult_summon : datum_hal
         area fake_summon_area = GLOB.areas_by_type[fake_summon_area_type] as area;
 
         priority_announce(
-            text: I18n.T("Figments from an eldritch god are being summoned by [] into [] from an unknown dimension. Disrupt the ritual at all costs!", totally_real_cult_leader.real_name, fake_summon_area),
-            title: I18n.T("[] Higher Dimensional Affairs", command_name()),
+            text: I18n.T(Tx.figments_from_an_eldritch_god_are_being, totally_real_cult_leader.real_name, fake_summon_area),
+            title: I18n.T(Tx.higher_dimensional_affairs, command_name()),
             sound: Dm.resource("sound/music/antag/bloodcult/bloodcult_scribe.ogg"),
             has_important_message: TRUE,
             players: Dm.list(hallucinator)
@@ -151,7 +152,7 @@ public partial class datum_hallucination_station_message_meteors : datum_halluci
     // tg: code/modules/hallucination/station_message.dm:120
     public override async DmTask<object> do_fake_alert()
     {
-        priority_announce(I18n.T("Meteors have been detected on collision course with the station."), I18n.T("Meteor Alert"), ANNOUNCER_METEORS, players: Dm.list(hallucinator));
+        priority_announce(I18n.T(Tx.meteors_have_been_detected_on_collision), I18n.T(Tx.meteor_alert), ANNOUNCER_METEORS, players: Dm.list(hallucinator));
         return null;
     }
 }

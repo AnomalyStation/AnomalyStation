@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_biodegrade;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class datum_action_changeling_biodegrade : datum_action_changelin
 
         if (handcuffs == null && legcuffs == null && straitjacket == null && prisoner_shoes == null && knotted_shoes == null && some_manner_of_cage == null && !Dm.truthy(space_invader))
         {
-            user.balloon_alert(user, I18n.T("already free!"));
+            user.balloon_alert(user, I18n.T(Tx.already_free));
             return dot;
         }
         await base.sting_action(user, target);
@@ -69,13 +70,13 @@ public partial class datum_action_changeling_biodegrade : datum_action_changelin
         {
             if (Dm.truthy(Dm.bitand(restraint.obj_flags, Dm.bitor(Dm.bitor(INDESTRUCTIBLE, ACID_PROOF), UNACIDABLE))))
             {
-                to_chat(user, span_changeling(I18n.T("We cannot use bio-acid to destroy []!", restraint)));
+                to_chat(user, span_changeling(I18n.T(Tx.we_cannot_use_bio_acid_to_destroy, restraint)));
                 continue;
             }
 
             if (restraint == user.loc)
             {
-                restraint.visible_message(span_warning(I18n.T("Bubbling acid start spewing out of []...", restraint)));
+                restraint.visible_message(span_warning(I18n.T(Tx.bubbling_acid_start_spewing_out_of, restraint)));
                 _addtimer(Dm.@new<datum_callback>(restraint, nameof(atom.atom_destruction), ACID), 4 * SECONDS, file: "code/modules/antagonists/changeling/powers/biodegrade.dm", line: 58);
                 for (float beat = 1, beat__end = 3; beat <= beat__end; beat++)
                 {
@@ -89,9 +90,9 @@ public partial class datum_action_changeling_biodegrade : datum_action_changelin
             _addtimer(Dm.@new<datum_callback>(restraint, nameof(atom.atom_destruction), ACID), 1.5f * SECONDS, file: "code/modules/antagonists/changeling/powers/biodegrade.dm", line: 65);
             log_combat(user: user, target: restraint, what_done: "melted restraining item", addition: "(biodegrade)");
             user.visible_message(
-                span_warning(I18n.T("[] spews torrents of acid onto [], melting them with horrifying ease.", user, restraint)),
-                user.balloon_alert(user, I18n.T("melting restraints...")),
-                span_danger(I18n.T("You hear retching, then the sizzling of powerful acid, closer to the sound of hissing steam.")));
+                span_warning(I18n.T(Tx.spews_torrents_of_acid_onto_melting_them, user, restraint)),
+                user.balloon_alert(user, I18n.T(Tx.melting_restraints)),
+                span_danger(I18n.T(Tx.you_hear_retching_then_the_sizzling_of)));
             playsound(user, Dm.resource("sound/items/tools/welder.ogg"), 50, TRUE);
             dot = TRUE;
         }
@@ -132,16 +133,16 @@ public partial class datum_action_changeling_biodegrade : datum_action_changelin
         if (Dm.truthy(IS_CHANGELING(hapless_manhandler)))
         {
             user.visible_message(
-                span_danger(I18n.T("[] spews a mist of sizzling acid onto []... but nothing happens!", user, hapless_manhandler)),
-                span_changeling(I18n.T("We prepare our escape, spraying bio-acid on our captor... []", span_danger(I18n.T("But nothing happened?!")))),
-                span_danger(I18n.T("You hear retching, then a sizzling that terminates quite abruptly.")));
-            to_chat(hapless_manhandler, span_changeling(I18n.T("Our prey attempts to dissuade us with one of our biology's simplest adaptions. Quaint.")));
+                span_danger(I18n.T(Tx.spews_a_mist_of_sizzling_acid_onto, user, hapless_manhandler)),
+                span_changeling(I18n.T(Tx.we_prepare_our_escape_spraying_bio_acid, span_danger(I18n.T(Tx.but_nothing_happened)))),
+                span_danger(I18n.T(Tx.you_hear_retching_then_a_sizzling_that)));
+            to_chat(hapless_manhandler, span_changeling(I18n.T(Tx.our_prey_attempts_to_dissuade_us_with)));
             return;
         }
         user.visible_message(
-            span_danger(I18n.T("[] spews a mist of sizzling acid onto [], using the opportunity to wrestle away.", user, hapless_manhandler)),
-            user.balloon_alert(user, I18n.T("dissuading captor...")),
-            span_danger(I18n.T("You hear retching, then sizzling, quickly muffled by a loud keening of pain.")));
+            span_danger(I18n.T(Tx.spews_a_mist_of_sizzling_acid_onto_2, user, hapless_manhandler)),
+            user.balloon_alert(user, I18n.T(Tx.dissuading_captor)),
+            span_danger(I18n.T(Tx.you_hear_retching_then_sizzling_quickly)));
         await hapless_manhandler.Stun(2 * SECONDS);
         await hapless_manhandler.emote("scream");
         await hapless_manhandler.stop_pulling();

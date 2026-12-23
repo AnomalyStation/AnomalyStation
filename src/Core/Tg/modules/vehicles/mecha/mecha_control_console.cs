@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mecha_control_console;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,7 +76,7 @@ public partial class obj_machinery_computer_mecha : obj_machinery_computer
             if (Dm.truthy(trim(message)) && our_mecha != null)
             {
                 to_chat(our_mecha.occupants, message);
-                to_chat(usr, span_notice(I18n.T("Message sent.")));
+                to_chat(usr, span_notice(I18n.T(Tx.message_sent)));
                 dot = TRUE;
             }
         }
@@ -112,17 +113,17 @@ public partial class obj_item_mecha_parts_mecha_tracking : obj_item_mecha_parts
         DmList output = Dm.list();
 
         object cell_charge = chassis.get_charge();
-        output.Add(Dm.text("[] []", span_bold(I18n.T("Name:")), chassis.name));
-        output.Add(Dm.text("[] []%", span_bold(I18n.T("Integrity:")), round(Dm.num(chassis.get_integrity()) / Dm.num(chassis.max_integrity) * 100, 0.01f)));
-        output.Add(Dm.text("[] []", span_bold(I18n.T("Cell Charge:")), cell_charge == null ? I18n.T("Not Found") : Dm.text("[]%", chassis.cell.percent())));
-        output.Add(Dm.text("[] []", span_bold(I18n.T("Cabin Pressure:")), Dm.truthy(Dm.bitand(chassis.mecha_flags, IS_ENCLOSED)) ? Dm.text("[] kPa", round(Dm.num(await chassis.return_pressure()), 0.01f)) : I18n.T("Not Sealed")));
-        output.Add(Dm.text("[] []", span_bold(I18n.T("Pilot:")), english_list(chassis.return_drivers() as DmList, nothing_text: I18n.T("None"))));
-        output.Add(Dm.text("[] []", span_bold(I18n.T("Current Location:")), get_area_name(chassis, TRUE) ?? I18n.T("Unknown")));
+        output.Add(Dm.text("[] []", span_bold(I18n.T(Tx.name)), chassis.name));
+        output.Add(Dm.text("[] []%", span_bold(I18n.T(Tx.integrity)), round(Dm.num(chassis.get_integrity()) / Dm.num(chassis.max_integrity) * 100, 0.01f)));
+        output.Add(Dm.text("[] []", span_bold(I18n.T(Tx.cell_charge)), cell_charge == null ? I18n.T(Tx.not_found) : Dm.text("[]%", chassis.cell.percent())));
+        output.Add(Dm.text("[] []", span_bold(I18n.T(Tx.cabin_pressure)), Dm.truthy(Dm.bitand(chassis.mecha_flags, IS_ENCLOSED)) ? Dm.text("[] kPa", round(Dm.num(await chassis.return_pressure()), 0.01f)) : I18n.T(Tx.not_sealed)));
+        output.Add(Dm.text("[] []", span_bold(I18n.T(Tx.pilot)), english_list(chassis.return_drivers() as DmList, nothing_text: I18n.T(Tx.none))));
+        output.Add(Dm.text("[] []", span_bold(I18n.T(Tx.current_location)), get_area_name(chassis, TRUE) ?? I18n.T(Tx.unknown)));
 
         if (chassis is obj_vehicle_sealed_mecha_ripley)
         {
             obj_item_mecha_parts_mecha_equipment_ejector cargo_holder = Dm.locate<obj_item_mecha_parts_mecha_equipment_ejector>(chassis.equip_by_category[MECHA_UTILITY]);
-            output.Add(Dm.text("[] []%", span_bold(I18n.T("Used Cargo Space:")), round(Dm.num(cargo_holder.contents.Count) / Dm.num(cargo_holder.cargo_capacity) * 100, 0.01f)));
+            output.Add(Dm.text("[] []%", span_bold(I18n.T(Tx.used_cargo_space)), round(Dm.num(cargo_holder.contents.Count) / Dm.num(cargo_holder.cargo_capacity) * 100, 0.01f)));
         }
 
         return jointext(output, "\n");
@@ -142,7 +143,7 @@ public partial class obj_item_mecha_parts_mecha_tracking : obj_item_mecha_parts
     {
         if (!Dm.truthy(Dm.bitand(mecha_to_attach.mecha_flags, flag_to_check)))
         {
-            to_chat(user, span_notice(I18n.T("[] is incompatible with [].", this, mecha_to_attach)));
+            to_chat(user, span_notice(I18n.T(Tx.is_incompatible_with, this, mecha_to_attach)));
             return null;
         }
 
@@ -150,7 +151,7 @@ public partial class obj_item_mecha_parts_mecha_tracking : obj_item_mecha_parts
         {
             if (Dm.eq(tracker.flag_to_check, flag_to_check))
             {
-                to_chat(user, span_notice(I18n.T("There already exists a version of [] attached to [].", this, mecha_to_attach)));
+                to_chat(user, span_notice(I18n.T(Tx.there_already_exists_a_version_of_attach, this, mecha_to_attach)));
                 return null;
             }
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_core_duplicator;
 
 namespace Anomaly.Core.Tg;
 
@@ -362,7 +363,7 @@ public partial class client : datum
 
         if (Dm.truthy(length(errors)))
         {
-            to_chat(this, span_warning(I18n.T("The following errors were found whilst compiling the circuit data:")));
+            to_chat(this, span_warning(I18n.T(Tx.the_following_errors_were_found_whilst_c)));
             foreach (object error in Dm.each(errors))
                 to_chat(this, span_warning(Dm.str(error)));
         }

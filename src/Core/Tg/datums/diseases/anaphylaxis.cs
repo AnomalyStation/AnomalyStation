@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_anaphylaxis;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,18 +38,18 @@ public partial class datum_disease_anaphylaxis : datum_disease
         {
             if (affected_mob.num_hands >= 1 && SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(affected_mob, span_warning(I18n.T("You feel your hand[] start to shake.", affected_mob.num_hands == 1 ? "" : "s")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_your_hand_start_to_shake, affected_mob.num_hands == 1 ? "" : "s")));
                 await affected_mob.adjust_jitter_up_to(4 * SECONDS * spt, 1 * MINUTES);
             }
             if (affected_mob.num_legs >= 1 && SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(affected_mob, span_warning(I18n.T("You feel your leg[] start to shake.", affected_mob.num_hands == 1 ? "" : "s")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_your_leg_start_to_shake, affected_mob.num_hands == 1 ? "" : "s")));
                 await affected_mob.adjust_jitter_up_to(4 * SECONDS * spt, 1 * MINUTES);
             }
             if (SPT_PROB(2, seconds_per_tick))
                 await affected_mob.adjust_dizzy_up_to(5 * SECONDS * spt, 1 * MINUTES);
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your throat itches.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_throat_itches)));
         }
 
         // warning symptoms: violent shakes, dizziness, blurred vision, difficulty breathing
@@ -58,14 +59,14 @@ public partial class datum_disease_anaphylaxis : datum_disease
 
             if (affected_mob.num_hands >= 1 && SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(affected_mob, span_warning(I18n.T("You feel your hand[] shake violently.", affected_mob.num_hands == 1 ? "" : "s")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_your_hand_shake_violently, affected_mob.num_hands == 1 ? "" : "s")));
                 await affected_mob.adjust_jitter_up_to(8 * SECONDS * spt, 1 * MINUTES);
                 if (prob(20))
                     await affected_mob.drop_all_held_items();
             }
             if (affected_mob.num_legs >= 1 && SPT_PROB(5, seconds_per_tick))
             {
-                to_chat(affected_mob, span_warning(I18n.T("You feel your leg[] shake violently.", affected_mob.num_hands == 1 ? "" : "s")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_your_leg_shake_violently, affected_mob.num_hands == 1 ? "" : "s")));
                 await affected_mob.adjust_jitter_up_to(8 * SECONDS * spt, 1 * MINUTES);
                 if (prob(40) && Dm.num(affected_mob.get_stamina_loss()) < 75)
                     await affected_mob.adjust_stamina_loss(15);
@@ -73,13 +74,13 @@ public partial class datum_disease_anaphylaxis : datum_disease
             if (Dm.truthy(affected_mob.get_organ_slot(ORGAN_SLOT_EYES)) && SPT_PROB(4, seconds_per_tick))
             {
                 await affected_mob.adjust_eye_blur(4 * SECONDS * spt);
-                to_chat(affected_mob, span_warning(I18n.T("It's getting harder to see clearly.")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.its_getting_harder_to_see_clearly)));
             }
             if (!HAS_TRAIT(affected_mob, TRAIT_NOBREATH) && SPT_PROB(4, seconds_per_tick))
             {
                 await affected_mob.apply_damage(2 * spt, OXY);
                 affected_mob.losebreath += (2 * spt);
-                to_chat(affected_mob, span_warning(I18n.T("It's getting harder to breathe.")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.its_getting_harder_to_breathe)));
             }
             if (SPT_PROB(2, seconds_per_tick))
                 await affected_mob.adjust_drowsiness_up_to(3 * SECONDS * spt, 30 * SECONDS);
@@ -96,7 +97,7 @@ public partial class datum_disease_anaphylaxis : datum_disease
             if (SPT_PROB(1, seconds_per_tick))
                 await affected_mob.emote("cough");
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your throat feels sore.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_throat_feels_sore)));
         }
 
         // "you are too late" symptoms: death.

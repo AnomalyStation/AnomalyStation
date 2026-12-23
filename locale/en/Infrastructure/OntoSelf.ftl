@@ -1,0 +1,9 @@
+open = Open
+pick-up = Pick up
+use-in-hand = Use in hand
+strip = Strip
+fold-up = Fold up
+take-a-page = Take a page
+devour = Devour
+load = Load
+give-a-ride = Give a ride

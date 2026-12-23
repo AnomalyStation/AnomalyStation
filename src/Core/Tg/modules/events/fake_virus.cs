@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_fake_virus;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class datum_round_event_fake_virus : datum_round_event
         {
             var onecoughman = (mob_living_carbon_human)pick_n_take(fake_virus_victims);
             if (prob(25))//1/4 odds to get a spooky message instead of coughing out loud
-                _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), onecoughman, span_warning((string)pick(I18n.T("Your head hurts."), I18n.T("Your head pounds.")))),
+                _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), onecoughman, span_warning((string)pick(I18n.T(Tx.your_head_hurts), I18n.T(Tx.your_head_pounds)))),
                     rand(3 * SECONDS, 15 * SECONDS), file: "code/modules/events/fake_virus.dm", line: 32);
             else
                 _addtimer(Dm.@new<datum_callback>(onecoughman, nameof(mob.emote), pick("cough", "sniff")), rand(3 * SECONDS, 15 * SECONDS),

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_flu;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,19 +40,19 @@ public partial class datum_disease_flu : datum_disease
                 await affected_mob.emote("cough");
             if (SPT_PROB(0.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("Your muscles ache.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_muscles_ache)));
                 if (prob(20))
                     await affected_mob.take_bodypart_damage(1, updating_health: FALSE);
             }
             if (SPT_PROB(0.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("Your stomach hurts.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_stomach_hurts)));
                 if (prob(20))
                     await affected_mob.adjust_tox_loss(1, FALSE);
             }
             if (affected_mob.body_position == LYING_DOWN && SPT_PROB(10, seconds_per_tick))
             {
-                to_chat(affected_mob, span_notice(I18n.T("You feel better.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_better)));
                 stage--;
                 return dot;
             }
@@ -64,19 +65,19 @@ public partial class datum_disease_flu : datum_disease
                 await affected_mob.emote("cough");
             if (SPT_PROB(0.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("Your muscles ache.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_muscles_ache)));
                 if (prob(20))
                     await affected_mob.take_bodypart_damage(1, updating_health: FALSE);
             }
             if (SPT_PROB(0.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("Your stomach hurts.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_stomach_hurts)));
                 if (prob(20))
                     await affected_mob.adjust_tox_loss(1, FALSE);
             }
             if (affected_mob.body_position == LYING_DOWN && SPT_PROB(7.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_notice(I18n.T("You feel better.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_better)));
                 stage--;
                 return dot;
             }

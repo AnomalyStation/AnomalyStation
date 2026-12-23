@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_singularity_dark_matter_singularity;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,12 +34,12 @@ public partial class obj_singularity_dark_matter : obj_singularity
     {
         object dot = await base.examine(user, __extra);
         if (!(initial_explosion_immunity <= Dm.num(world.time))) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
-            Dm.append(ref dot, span_warning(I18n.T("Protected by dark matter, [] seems to be immune to explosions for [].", this, DisplayTimeText(initial_explosion_immunity - Dm.num(world.time)))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.protected_by_dark_matter_seems_to_be, this, DisplayTimeText(initial_explosion_immunity - Dm.num(world.time)))));
         if (Dm.truthy(consumed_supermatter))
-            Dm.append(ref dot, span_userdanger(I18n.T("IT HUNGERS")));
+            Dm.append(ref dot, span_userdanger(I18n.T(Tx.it_hungers)));
         else
         {
-            Dm.append(ref dot, span_warning(I18n.T("<i>\"The most disturbing aspect of the singularity is its apparent attraction to living organisms. It seems to sense their presence and move towards them at a surprisingly fast speed. We have observed it consume several specimens of flora and fauna that we have collected from this sector. The singularity does not seem to care for other inanimate objects or machines, but will consume them all the same. We have tried to communicate with it using various methods, but received no response.\"</i><br>- Research Director Huey Knorr")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_most_disturbing_aspect_of_the_singul)));
         }
         return dot;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_minimap_minimap_action;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_action_minimap : datum_action
         if (has_minimap_huds(hud))
         {
             await remove_huds(hud);
-            to_chat(clicker, span_notice(I18n.T("Minimap hidden.")));
+            to_chat(clicker, span_notice(I18n.T(Tx.minimap_hidden)));
             return dot;
         }
 
@@ -33,8 +34,8 @@ public partial class datum_action_minimap : datum_action
         object anchor_z = get_anchor_z_level(clicker?.z);
         if (is_forbidden_minimap_z(anchor_z))
         {
-            to_chat(clicker, span_warning(I18n.T("The minimap cannot be used on this z-level.")));
-            clicker.balloon_alert(clicker, I18n.T("invalid z-level!"));
+            to_chat(clicker, span_warning(I18n.T(Tx.the_minimap_cannot_be_used_on_this)));
+            clicker.balloon_alert(clicker, I18n.T(Tx.invalid_z_level));
             return dot;
         }
         object display_z = get_opening_display_z_level(anchor_z, clicker?.z);
@@ -42,11 +43,11 @@ public partial class datum_action_minimap : datum_action
         datum_minimap minimap = await get_minimap_for_z(display_z);
         if (minimap == null)
         {
-            clicker.balloon_alert(clicker, I18n.T("no minimap generated"));
+            clicker.balloon_alert(clicker, I18n.T(Tx.no_minimap_generated));
             return dot;
         }
         await add_huds(hud, minimap, fixed_z_level == null ? null : display_z);
-        to_chat(clicker, span_notice(I18n.T("Minimap shown.")));
+        to_chat(clicker, span_notice(I18n.T(Tx.minimap_shown)));
         return dot;
     }
 
@@ -148,7 +149,7 @@ public partial class datum_action_minimap : datum_action
         if (is_forbidden_minimap_z(anchor_z))
         {
             await remove_huds(owner_hud);
-            to_chat(owner_mob, span_warning(I18n.T("The minimap closes on this z-level.")));
+            to_chat(owner_mob, span_warning(I18n.T(Tx.the_minimap_closes_on_this_z_level)));
             return;
         }
         if (fixed_z_level == null)

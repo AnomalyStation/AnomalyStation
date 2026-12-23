@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_grenades_chem_grenade;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,30 +60,30 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
                 return dot;
             if (length(beakers) == 2 && Dm.eq(((obj_item)beakers[1]).name, ((obj_item)beakers[2]).name))
             {
-                Dm.append(dot, span_notice(I18n.T("You see two []s inside the grenade.", ((obj_item)beakers[1]).name)));
+                Dm.append(dot, span_notice(I18n.T(Tx.you_see_two_s_inside_the_grenade, ((obj_item)beakers[1]).name)));
                 return dot;
             }
 
             foreach (obj_item beaker in Dm.each_cast<obj_item>(beakers))
-                Dm.append(dot, span_notice(I18n.T("You see a [] inside the grenade.", beaker.name)));
+                Dm.append(dot, span_notice(I18n.T(Tx.you_see_a_inside_the_grenade, beaker.name)));
         }
 
         if (!Dm.truthy(length(beakers)))
         {
-            Dm.append(dot, span_notice(I18n.T("You scan the grenade, but detect nothing.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.you_scan_the_grenade_but_detect_nothing)));
             return dot;
         }
 
-        Dm.append(dot, span_notice(I18n.T("You scan the grenade and detect the following reagents:")));
+        Dm.append(dot, span_notice(I18n.T(Tx.you_scan_the_grenade_and_detect_the)));
 
         foreach (obj_item beaker in Dm.each_cast<obj_item>(beakers))
         {
             foreach (datum_reagent reagent in Dm.each<datum_reagent>((beaker.reagents as datum_reagents)?.reagent_list))
-                Dm.append(dot, span_notice(I18n.T("[] units of [] in \\the [].", reagent.volume, reagent.name, beaker)));
+                Dm.append(dot, span_notice(I18n.T(Tx.units_of_in, reagent.volume, reagent.name, beaker)));
         }
 
         if (length(beakers) == 1)
-            Dm.append(dot, span_notice(I18n.T("You detect no second beaker in the grenade.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.you_detect_no_second_beaker_in_the)));
         return dot;
     }
 
@@ -146,11 +147,11 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
     {
         if (Dm.truthy(Dm.bitand(dud_flags, GRENADE_USED)))
         {
-            balloon_alert(user, I18n.T("resetting trigger..."));
+            balloon_alert(user, I18n.T(Tx.resetting_trigger));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            balloon_alert(user, I18n.T("trigger reset"));
+            balloon_alert(user, I18n.T(Tx.trigger_reset));
             dud_flags = Dm.bitand(dud_flags, ~GRENADE_USED);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -161,27 +162,27 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
             if (Dm.truthy(length(beakers)))
             {
                 stage_change(GRENADE_READY);
-                to_chat(user, span_notice(I18n.T("You lock the [] assembly.", initial_name)));
+                to_chat(user, span_notice(I18n.T(Tx.you_lock_the_assembly, initial_name)));
                 tool.play_tool_sound(this, 25);
                 return ITEM_INTERACT_SUCCESS;
             }
 
             if (landminemode == null || !(Dm.truthy(landminemode.scanning) || Dm.truthy(landminemode.timing)))
             {
-                to_chat(user, span_warning(I18n.T("You need to add at least one beaker before locking the [] assembly!", initial_name)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_add_at_least_one, initial_name)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             landminemode.timing = FALSE;
             await landminemode.toggle_scan(FALSE);
-            to_chat(user, span_notice(I18n.T("You disarm \\the [].", landminemode)));
+            to_chat(user, span_notice(I18n.T(Tx.you_disarm, landminemode)));
             tool.play_tool_sound(this, 25);
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (stage != GRENADE_READY)
         {
-            to_chat(user, span_warning(I18n.T("You need to add a wire!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_add_a_wire)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -190,7 +191,7 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
             landminemode.time = det_time * 0.1f; //overwrites the proxy sensor activation timer
 
         tool.play_tool_sound(this, 25);
-        to_chat(user, span_notice(I18n.T("You modify the time delay. It's set for [].", DisplayTimeText(det_time))));
+        to_chat(user, span_notice(I18n.T(Tx.you_modify_the_time_delay_its_set, DisplayTimeText(det_time))));
         return TRUE;
     }
 
@@ -202,7 +203,7 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
 
         tool.play_tool_sound(this);
         stage_change(GRENADE_WIRED);
-        to_chat(user, span_notice(I18n.T("You unlock the [] assembly.", Dm.initial(GetType(), (obj_item_grenade_chem_grenade g) => g.name))));
+        to_chat(user, span_notice(I18n.T(Tx.you_unlock_the_assembly, Dm.initial(GetType(), (obj_item_grenade_chem_grenade g) => g.name))));
         return TRUE;
     }
 
@@ -219,11 +220,11 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
             await (wires as datum_wires_explosive_chem_grenade).detach_assembly(wires.get_wire(1));
             Dm.@new<obj_item_stack_cable_coil>(get_turf(this), 1);
             stage_change(GRENADE_EMPTY);
-            to_chat(user, span_notice(I18n.T("You remove the activation mechanism from the [] assembly.", initial_name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_activation_mechanism_from, initial_name)));
             return ITEM_INTERACT_SUCCESS;
         }
 
-        to_chat(user, span_notice(I18n.T("You open the [] assembly and remove the payload.", initial_name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_open_the_assembly_and_remove_the, initial_name)));
         foreach (obj_item beaker in Dm.each_cast<obj_item>(beakers?.Copy()))
         {
             await beaker.forceMove(drop_location() as atom);
@@ -251,13 +252,13 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
             obj_item_stack_cable_coil coil = item as obj_item_stack_cable_coil;
             if (!Dm.truthy(await coil.use(1)))
             {
-                to_chat(user, span_warning(I18n.T("You need one length of coil to wire the assembly!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_one_length_of_coil_to)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             det_time = 5 * SECONDS; // In case the cable_coil was removed and readded.
             stage_change(GRENADE_WIRED);
-            to_chat(user, span_notice(I18n.T("You rig the [] assembly.", initial_name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_rig_the_assembly, initial_name)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -269,20 +270,20 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
 
         if (Dm.truthy(is_type_in_list(item, banned_containers)))
         {
-            to_chat(user, span_warning(I18n.T("[] is too small to fit []!", this, item))); // this one hits home huh anon?
+            to_chat(user, span_warning(I18n.T(Tx.is_too_small_to_fit, this, item))); // this one hits home huh anon?
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (length(beakers) == 2)
         {
-            to_chat(user, span_warning(I18n.T("[] can not hold more containers!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.can_not_hold_more_containers, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(item, this)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You add [] to the [] assembly.", item, initial_name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_to_the_assembly, item, initial_name)));
         Dm.append(ref beakers, item);
         object reagent_list = pretty_string_from_reagent_list((item.reagents as datum_reagents).reagent_list);
         user.log_message(Dm.text("inserted [] ([]) into []", item, reagent_list, this), LOG_GAME);
@@ -342,9 +343,9 @@ public partial class obj_item_grenade_chem_grenade : obj_item_grenade
             if (Dm.truthy(msg))
             {
                 if (landminemode != null)
-                    to_chat(user, span_warning(I18n.T("You prime [], activating its proximity sensor.", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_prime_activating_its_proximity_senso, this)));
                 else
-                    to_chat(user, span_warning(I18n.T("You prime []! []!", this, DisplayTimeText(det_time))));
+                    to_chat(user, span_warning(I18n.T(Tx.you_prime, this, DisplayTimeText(det_time))));
             }
         }
 
@@ -469,7 +470,7 @@ public partial class obj_item_grenade_chem_grenade_adv_release : obj_item_grenad
             return ITEM_INTERACT_BLOCKING;
 
         unit_spread = Dm.num(newspread);
-        to_chat(user, span_notice(I18n.T("You set the time release to [] units per detonation.", unit_spread)));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_the_time_release_to_units, unit_spread)));
         return await base.multitool_act(user, tool);
     }
 

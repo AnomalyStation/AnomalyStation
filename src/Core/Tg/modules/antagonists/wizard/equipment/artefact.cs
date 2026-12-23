@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_artefact;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,14 +34,14 @@ public partial class obj_item_scrying : obj_item
         var holder = get(loc, typeof(mob)) as mob;
         if (current_owner != null && current_owner != holder)
         {
-            to_chat(current_owner, span_notice(I18n.T("Your otherworldly vision fades...")));
+            to_chat(current_owner, span_notice(I18n.T(Tx.your_otherworldly_vision_fades)));
             current_owner.remove_traits(Dm.list(TRAIT_SIXTHSENSE, TRAIT_XRAY_VISION), SCRYING_ORB);
             current_owner = null;
         }
         if (current_owner == null && holder != null)
         {
             current_owner = holder;
-            to_chat(current_owner, span_notice(I18n.T("You can see...everything!")));
+            to_chat(current_owner, span_notice(I18n.T(Tx.you_can_see_everything)));
             current_owner.add_traits(Dm.list(TRAIT_SIXTHSENSE, TRAIT_XRAY_VISION), SCRYING_ORB);
         }
         return null;
@@ -49,7 +50,7 @@ public partial class obj_item_scrying : obj_item
     // tg: code/modules/antagonists/wizard/equipment/artefact.dm:204
     public override DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        visible_message(span_danger(I18n.T("[] stares into [], their eyes glazing over.", user, this)));
+        visible_message(span_danger(I18n.T(Tx.stares_into_their_eyes_glazing_over, user, this)));
         user.ghostize(1);
         return DmTask<object>.FromResult(null);
     }

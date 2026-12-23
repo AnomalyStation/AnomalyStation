@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_necropolis_chests;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_structure_closet_crate_necropolis_tendril : obj_structu
 
         spawned_loot = TRUE;
         qdel(tool);
-        to_chat(user, span_notice(I18n.T("You disable the magic lock, revealing the loot.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_disable_the_magic_lock_revealing_the)));
         return ITEM_INTERACT_SUCCESS;
     }
 

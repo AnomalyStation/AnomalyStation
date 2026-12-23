@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_structures_carving_knife;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,11 +39,11 @@ public partial class obj_item_melee_rune_carver : obj_item_melee
         if (!IS_HERETIC_OR_MONSTER(user) && !isobserver(user))
             return dot;
 
-        Dm.append(ref dot, span_notice(I18n.T("<b>[] / []</b> total carvings have been drawn.", current_runes.len, max_rune_amt)));
-        Dm.append(ref dot, span_info(I18n.T("The following runes can be carved:")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.total_carvings_have_been_drawn, current_runes.len, max_rune_amt)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_following_runes_can_be_carved)));
         foreach (Type trap in Dm.each<Type>(subtypesof(typeof(obj_structure_trap_eldritch))))
         {
-            string potion_string = span_info(I18n.T("\tThe [] - []",
+            string potion_string = span_info(I18n.T(Tx.the,
                 Dm.initial(trap, (obj_structure_trap_eldritch t) => t.name),
                 Dm.initial(trap, (obj_structure_trap_eldritch t) => t.carver_tip)));
             Dm.append(ref dot, potion_string);
@@ -70,13 +71,13 @@ public partial class obj_item_melee_rune_carver : obj_item_melee
     {
         if (Dm.truthy(drawing))
         {
-            target_turf.balloon_alert(user, I18n.T("already carving!"));
+            target_turf.balloon_alert(user, I18n.T(Tx.already_carving));
             return;
         }
 
         if (Dm.locate_type(typeof(obj_structure_trap_eldritch), range(1, target_turf)) != null)
         {
-            target_turf.balloon_alert(user, I18n.T("to close to another carving!"));
+            target_turf.balloon_alert(user, I18n.T(Tx.to_close_to_another_carving));
             return;
         }
 
@@ -88,7 +89,7 @@ public partial class obj_item_melee_rune_carver : obj_item_melee
 
         if (current_runes.len >= max_rune_amt)
         {
-            target_turf.balloon_alert(user, I18n.T("too many carvings!"));
+            target_turf.balloon_alert(user, I18n.T(Tx.too_many_carvings));
             return;
         }
 
@@ -124,15 +125,15 @@ public partial class obj_item_melee_rune_carver : obj_item_melee
         if (!ispath(to_make, typeof(obj_structure_trap_eldritch)))
             CRASH(Dm.text("[] attempted to create a rune of incorrect type! (got: [])", type, to_make));
 
-        target_turf.balloon_alert(user, I18n.T("carving []...", picked_choice));
+        target_turf.balloon_alert(user, I18n.T(Tx.carving, picked_choice));
         user.playsound_local(target_turf, Dm.resource("sound/items/sheath.ogg"), 50, TRUE);
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: target_turf)))
         {
-            target_turf.balloon_alert(user, I18n.T("interrupted!"));
+            target_turf.balloon_alert(user, I18n.T(Tx.interrupted));
             return;
         }
 
-        target_turf.balloon_alert(user, I18n.T("[] carved", picked_choice));
+        target_turf.balloon_alert(user, I18n.T(Tx.carved, picked_choice));
         var new_rune = Dm.@new(to_make, target_turf, user) as obj_structure_trap_eldritch;
         Dm.append(ref current_runes, WEAKREF(new_rune));
     }
@@ -221,7 +222,7 @@ public partial class obj_structure_trap_eldritch : obj_structure_trap
     {
         if (istype(tool, typeof(obj_item_melee_rune_carver)) || HAS_TRAIT(tool, TRAIT_NULLROD_ITEM))
         {
-            (loc as atom)?.balloon_alert(user, I18n.T("carving dispelled"));
+            (loc as atom)?.balloon_alert(user, I18n.T(Tx.carving_dispelled));
             playsound(this, Dm.resource("sound/items/sheath.ogg"), 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, ignore_walls: FALSE);
             qdel(this);
             return DmTask<object>.FromResult(ITEM_INTERACT_SUCCESS);
@@ -240,7 +241,7 @@ public partial class obj_structure_trap_eldritch_alert : obj_structure_trap_eldr
         var real_owner = owner?.resolve() as mob_living;
         if (real_owner != null)
         {
-            to_chat(real_owner, span_userdanger(I18n.T("[] has stepped foot on the alert rune in []!", victim.real_name, get_area(this))));
+            to_chat(real_owner, span_userdanger(I18n.T(Tx.has_stepped_foot_on_the_alert_rune, victim.real_name, get_area(this))));
             real_owner.playsound_local(get_turf(real_owner), Dm.resource("sound/effects/magic/curse.ogg"), 50, TRUE);
         }
         await DmTask.CompletedTask;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_extinguisher;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public partial class obj_structure_extinguisher_cabinet : obj_structure
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             stored_extinguisher = (obj_item_extinguisher)tool;
-            balloon_alert(user, I18n.T("extinguisher stored"));
+            balloon_alert(user, I18n.T(Tx.extinguisher_stored));
             update_appearance(UPDATE_ICON);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -140,7 +141,7 @@ public partial class obj_structure_extinguisher_cabinet : obj_structure
         if (stored_extinguisher != null)
         {
             await user.put_in_hands(stored_extinguisher);
-            user.balloon_alert(user, I18n.T("extinguisher removed"));
+            user.balloon_alert(user, I18n.T(Tx.extinguisher_removed));
             if (!Dm.truthy(opened))
             {
                 opened = 1;
@@ -169,7 +170,7 @@ public partial class obj_structure_extinguisher_cabinet : obj_structure
         if (stored_extinguisher != null)
         {
             await stored_extinguisher.forceMove(loc);
-            to_chat(user, span_notice(I18n.T("You telekinetically remove [] from [].", stored_extinguisher, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_telekinetically_remove_from, stored_extinguisher, this)));
             stored_extinguisher = null;
             opened = TRUE;
             playsound(loc, Dm.resource("sound/machines/click.ogg"), 15, TRUE, -3);
@@ -190,7 +191,7 @@ public partial class obj_structure_extinguisher_cabinet : obj_structure
     public virtual void toggle_cabinet(mob user = null)
     {
         if (Dm.truthy(opened) && Dm.truthy(broken))
-            user.balloon_alert(user, I18n.T("it's broken!"));
+            user.balloon_alert(user, I18n.T(Tx.its_broken));
         else
         {
             playsound(loc, Dm.resource("sound/machines/click.ogg"), 15, TRUE, -3);
@@ -231,15 +232,15 @@ public partial class obj_structure_extinguisher_cabinet : obj_structure
     {
         if (stored_extinguisher != null)
         {
-            balloon_alert(user, I18n.T("must be empty!"));
+            balloon_alert(user, I18n.T(Tx.must_be_empty));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("deconstructing cabinet..."));
+        balloon_alert(user, I18n.T(Tx.deconstructing_cabinet));
         tool.play_tool_sound(this);
         if (!Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS)))
             return ITEM_INTERACT_BLOCKING;
         playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/objects/structures/extinguisher.dm:76
-        user.balloon_alert(user, I18n.T("cabinet deconstructed"));
+        user.balloon_alert(user, I18n.T(Tx.cabinet_deconstructed));
         await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;
     }

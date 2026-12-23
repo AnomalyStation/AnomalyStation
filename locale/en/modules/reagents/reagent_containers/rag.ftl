@@ -1,0 +1,15 @@
+adding-or-to-it-would-make-it = Adding { $a1 } or { $a2 } to it would make it a fair bit better at scrubbing.
+the-is-a-bit-dirty-but-it = The { $a1 } is a bit dirty, but it should still be good for cleaning.
+this-is-dirty-but-it-still-probably = This { $a1 } is dirty! But it still probably has a few wipes left in it.
+this-is-filthy-i-couldnt-clean-a = This { $a1 } is filthy! I couldn't clean a thing with it!
+wringing-out = wringing out...
+spray-is-empty = spray is empty!
+is-full = { $a1 } is full!
+spritzed = { $a1 } spritzed
+is-smothering-self-with-it-looks-like = { $a1 } is smothering { $a2 }self with { $a3 }! It looks like { $a4 } trying to commit suicide!
+smothers-with = { $a1 } smothers \the { $a2 } with \the { $a3 }!
+smothers-you-with = { $a1 } smothers you with \the { $a2 }!
+you-hear-some-struggling-and-muffled-cri = You hear some struggling and muffled cries of surprise.
+touches-with = { $a1 } touches \the { $a2 } with \the { $a3 }.
+is-too-dirty = { $a1 } is too dirty!
+is-too-dirty-to-clean-anything-else = { $a1 } is too dirty to clean anything else! Wash it first!

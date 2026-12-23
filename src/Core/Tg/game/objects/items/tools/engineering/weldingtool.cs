@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_engineering_weldingtool;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public partial class obj_item_weldingtool : obj_item
     // tg: code/game/objects/items/tools/engineering/weldingtool.dm:117
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] welds [] every orifice closed! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.welds_every_orifice_closed_it_looks_like, user, user.p_their(), user.p_theyre())));
         return FIRELOSS;
     }
     // tg: code/game/objects/items/tools/engineering/weldingtool.dm:119
@@ -179,7 +180,7 @@ public partial class obj_item_weldingtool : obj_item
         if (!Dm.truthy(status) && Dm.truthy(interacting_with.is_refillable()))
         {
             await (reagents as datum_reagents).trans_to(interacting_with, Dm.num((reagents as datum_reagents).total_volume), transferred_by: user);
-            to_chat(user, span_notice(I18n.T("You empty []'s fuel tank into [].", this, interacting_with)));
+            to_chat(user, span_notice(I18n.T(Tx.you_empty_s_fuel_tank_into, this, interacting_with)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -202,12 +203,12 @@ public partial class obj_item_weldingtool : obj_item
 
         if (!Dm.truthy(affecting.brute_dam))
         {
-            balloon_alert(user, I18n.T("limb not damaged"));
+            balloon_alert(user, I18n.T(Tx.limb_not_damaged));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] starts to fix some of the dents on [] [].", user, attacked_humanoid == user ? user.p_their() : Dm.text("[]'s", attacked_humanoid), affecting.name)),
-            span_notice(I18n.T("You start fixing some of the dents on [] [].", attacked_humanoid == user ? "your" : Dm.text("[]'s", attacked_humanoid), affecting.name)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to_fix_some_of_the_dents, user, attacked_humanoid == user ? user.p_their() : Dm.text("[]'s", attacked_humanoid), affecting.name)),
+            span_notice(I18n.T(Tx.you_start_fixing_some_of_the_dents, attacked_humanoid == user ? "your" : Dm.text("[]'s", attacked_humanoid), affecting.name)));
         float use_delay = Dm.truthy(repeating) ? 1 * SECONDS : 0;
         if (user == attacked_humanoid)
             use_delay = 5 * SECONDS;
@@ -320,7 +321,7 @@ public partial class obj_item_weldingtool : obj_item
     {
         if (!Dm.truthy(status))
         {
-            balloon_alert(user, I18n.T("unsecured!"));
+            balloon_alert(user, I18n.T(Tx.unsecured));
             return;
         }
         set_welding(Dm.not(welding));
@@ -337,7 +338,7 @@ public partial class obj_item_weldingtool : obj_item
             }
             else
             {
-                balloon_alert(user, I18n.T("no fuel!"));
+                balloon_alert(user, I18n.T(Tx.no_fuel));
                 switched_off();
             }
         }
@@ -366,7 +367,7 @@ public partial class obj_item_weldingtool : obj_item
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("It contains [] unit\\s of fuel out of [].", get_fuel(), max_fuel));
+        Dm.append(ref dot, I18n.T(Tx.it_contains_unit_of_fuel_out_of, get_fuel(), max_fuel));
         return dot;
     }
 
@@ -389,17 +390,17 @@ public partial class obj_item_weldingtool : obj_item
     {
         if (!Dm.truthy(isOn()) || !Dm.truthy(check_fuel()))
         {
-            to_chat(user, span_warning(I18n.T("[] has to be on to complete this task!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_to_be_on_to_complete_this, this)));
             return FALSE;
         }
         if (Dm.lt(get_fuel(), amount))
         {
-            to_chat(user, span_warning(I18n.T("You need more welding fuel to complete this task!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_more_welding_fuel_to_complete)));
             return FALSE;
         }
         if (Dm.lt(heat, heat_required))
         {
-            to_chat(user, span_warning(I18n.T("[] is not hot enough to complete this task!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_hot_enough_to_complete_this, this)));
             return FALSE;
         }
         return TRUE;
@@ -411,18 +412,18 @@ public partial class obj_item_weldingtool : obj_item
     {
         if (Dm.truthy(welding))
         {
-            to_chat(user, span_warning(I18n.T("Turn it off first!")));
+            to_chat(user, span_warning(I18n.T(Tx.turn_it_off_first)));
             return;
         }
         status = Dm.truthy(status) ? FALSE : TRUE;
         if (Dm.truthy(status))
         {
-            to_chat(user, span_notice(I18n.T("You resecure [] and close the fuel tank.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_resecure_and_close_the_fuel_tank, this)));
             ((datum_reagents)reagents).flags = Dm.bitand(((datum_reagents)reagents).flags, Dm.bitnot(OPENCONTAINER));
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("[] can now be attached, modified, and refuelled.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.can_now_be_attached_modified_and_refuell, this)));
             ((datum_reagents)reagents).flags = Dm.bitor(((datum_reagents)reagents).flags, OPENCONTAINER);
         }
         // tg: code/game/objects/items/tools/engineering/weldingtool.dm:315
@@ -444,11 +445,11 @@ public partial class obj_item_weldingtool : obj_item
                 flamethrower_frame.weldtool = this;
                 // tg: code/game/objects/items/tools/engineering/weldingtool.dm:326
                 add_fingerprint(user);
-                to_chat(user, span_notice(I18n.T("You add a rod to a welder, starting to build a flamethrower.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_add_a_rod_to_a_welder)));
                 await user.put_in_hands(flamethrower_frame);
             }
             else
-                to_chat(user, span_warning(I18n.T("You need one rod to start building a flamethrower!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_one_rod_to_start_building)));
         }
     }
 
@@ -456,7 +457,7 @@ public partial class obj_item_weldingtool : obj_item
     public override async DmTask<object> ignition_effect(atom ignitable_atom = null, mob user = null)
     {
         if (Dm.truthy(await use_tool(ignitable_atom, user as mob_living, 0)))
-            return span_rose(I18n.T("[] casually lights [] with [], what a badass.", user, ignitable_atom, this));
+            return span_rose(I18n.T(Tx.casually_lights_with_what_a_badass, user, ignitable_atom, this));
         return "";
     }
 }

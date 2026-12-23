@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_lavaland_vent_mining_gulag_vent;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,12 +27,12 @@ public partial class obj_structure_gulag_vent : obj_structure
             return dot;
         if (Dm.truthy(occupied))
         {
-            balloon_alert(user, I18n.T("occupied!"));
+            balloon_alert(user, I18n.T(Tx.occupied));
             return dot;
         }
         mob_living living_user = (mob_living)user;
         occupied = TRUE;
-        living_user.balloon_alert_to_viewers(I18n.T("hauling..."));
+        living_user.balloon_alert_to_viewers(I18n.T(Tx.hauling));
 
         float boulder_lift_speed = 8 * SECONDS;
 
@@ -50,7 +51,7 @@ public partial class obj_structure_gulag_vent : obj_structure
         obj_item_boulder gulag_boulder = Dm.@new(spawned_boulder, get_turf(living_user)) as obj_item_boulder;
         gulag_boulder.platform_lifespan = PLATFORM_LIFE_GULAG;
 
-        living_user.visible_message(span_notice(I18n.T("[] hauls a boulder out of [].", living_user, this)));
+        living_user.visible_message(span_notice(I18n.T(Tx.hauls_a_boulder_out_of, living_user, this)));
         await living_user.apply_damage(stamina_damage_to_inflict, STAMINA);
         playsound(this, Dm.resource("sound/items/weapons/genhit.ogg"), vol: 50, vary: TRUE);
         return dot;

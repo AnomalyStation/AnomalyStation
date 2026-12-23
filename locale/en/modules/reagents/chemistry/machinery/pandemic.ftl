@@ -1,0 +1,10 @@
+open-interface = Open interface
+remove-beaker = Remove beaker
+it-contains = It contains \a { $a1 }.
+it-has-a-beaker-inside-it = It has a beaker inside it.
+alt-click-to-eject = Alt-click to eject { $a1 }.
+the-beaker = the beaker
+error-cannot-replicate-virus-strain = ERROR: Cannot replicate virus strain.
+culture-tube = { $a1 } culture tube
+a-small-test-tube-containing-culture-in = A small test tube containing { $a1 } culture in synthblood medium.
+vaccine-tube = { $a1 } vaccine tube

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_flash;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,15 +35,15 @@ public partial class obj_item_assembly_flash : obj_item_assembly
     {
         if (Dm.truthy(burnt_out))
         {
-            user.visible_message(span_suicide(I18n.T("[] raises \\the [] up to [] eyes and activates it ... but it's burnt out!", user, this, user.p_their())));
+            user.visible_message(span_suicide(I18n.T(Tx.raises_up_to_eyes_and_activates_it, user, this, user.p_their())));
             return SHAME;
         }
         else if (Dm.truthy(user.is_blind()))
         {
-            user.visible_message(span_suicide(I18n.T("[] raises \\the [] up to [] eyes and activates it ... but [] blind!", user, this, user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.raises_up_to_eyes_and_activates_it_2, user, this, user.p_their(), user.p_theyre())));
             return SHAME;
         }
-        user.visible_message(span_suicide(I18n.T("[] raises \\the [] up to [] eyes and activates it! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.raises_up_to_eyes_and_activates_it_3, user, this, user.p_their(), user.p_theyre())));
         await attack__proc(user, user);
         return FIRELOSS;
     }
@@ -106,7 +107,7 @@ public partial class obj_item_assembly_flash : obj_item_assembly
         if (!Dm.truthy(burnt_out))
         {
             burnt_out = TRUE;
-            loc?.visible_message(span_danger(I18n.T("[] burns out!", this)), span_userdanger(I18n.T("[] burns out!", this)));
+            loc?.visible_message(span_danger(I18n.T(Tx.burns_out, this)), span_userdanger(I18n.T(Tx.burns_out, this)));
             update_appearance();
         }
     }
@@ -141,7 +142,7 @@ public partial class obj_item_assembly_flash : obj_item_assembly
         if (user != null)
         {
             Dm.remove(ref targets, user);
-            to_chat(user, span_danger(I18n.T("[] emits a blinding light!", this)));
+            to_chat(user, span_danger(I18n.T(Tx.emits_a_blinding_light, this)));
         }
         foreach (mob_living nearby_living in Dm.each_cast<mob_living>(targets))
             await flash_mob(nearby_living, user, confusion_duration, targeted: FALSE, generic_message: TRUE);
@@ -213,7 +214,7 @@ public partial class obj_item_assembly_flash : obj_item_assembly
             log_combat(user, flashed, Dm.text("[] []", Dm.truthy(targeted) ? "flashed(targeted)" : "flashed(AOE)", extra_log), this);
 
         if (Dm.truthy(generic_message) && flashed != user)
-            to_chat(flashed, span_danger(I18n.T("[] emits a blinding light!", this)));
+            to_chat(flashed, span_danger(I18n.T(Tx.emits_a_blinding_light, this)));
 
         float deviation = calculate_deviation(flashed, (atom)user ?? this);
 
@@ -241,9 +242,9 @@ public partial class obj_item_assembly_flash : obj_item_assembly
             if (Dm.truthy(targeted))
             {
                 if (user != null)
-                    visible_message(span_warning(I18n.T("[] fails to blind [] with the flash!", user, flashed)), span_danger(I18n.T("[] fails to blind you with the flash!", user)));
+                    visible_message(span_warning(I18n.T(Tx.fails_to_blind_with_the_flash, user, flashed)), span_danger(I18n.T(Tx.fails_to_blind_you_with_the_flash, user)));
                 else
-                    to_chat(flashed, span_danger(I18n.T("[] fails to blind you!", this)));
+                    to_chat(flashed, span_danger(I18n.T(Tx.fails_to_blind_you, this)));
             }
             return FALSE;
         }
@@ -263,17 +264,17 @@ public partial class obj_item_assembly_flash : obj_item_assembly
                     await flashed.Paralyze(flash_duration);
                     await flashed.set_temp_blindness_if_lower(flash_duration);
                     if (user != null)
-                        user.visible_message(span_warning(I18n.T("[] overloads []'s sensors and computing with the flash!", user, flashed)), span_danger(I18n.T("You overload []'s sensors and computing with the flash!", flashed)));
+                        user.visible_message(span_warning(I18n.T(Tx.overloads_s_sensors_and_computing_with_t, user, flashed)), span_danger(I18n.T(Tx.you_overload_s_sensors_and_computing_wit, flashed)));
                     else
-                        to_chat(flashed, I18n.T("[] overloads your sensors and computing!", this));
+                        to_chat(flashed, I18n.T(Tx.overloads_your_sensors_and_computing, this));
                 }
                 else
                 {
                     await flashed.set_temp_blindness_if_lower(rand(5, 15) * SECONDS);
                     if (user != null)
-                        user.visible_message(span_warning(I18n.T("[] blinds [] with the flash!", user, flashed)), span_danger(I18n.T("You blind [] with the flash!", flashed)));
+                        user.visible_message(span_warning(I18n.T(Tx.blinds_with_the_flash, user, flashed)), span_danger(I18n.T(Tx.you_blind_with_the_flash, flashed)));
                     else
-                        to_chat(flashed, I18n.T("You're blinded by []!", this));
+                        to_chat(flashed, I18n.T(Tx.youre_blinded_by, this));
                 }
             }
             else
@@ -282,9 +283,9 @@ public partial class obj_item_assembly_flash : obj_item_assembly
                 await flashed.adjust_stamina_loss(rand(80, 120) * (1 - (deviation * 0.5f)));
                 await flashed.Knockdown(rand(25, 50) * (1 - (deviation * 0.5f)));
                 if (user != null)
-                    visible_message(span_danger(I18n.T("[] blinds [] with the flash!", user, flashed)), span_userdanger(I18n.T("[] blinds you with the flash!", user)));
+                    visible_message(span_danger(I18n.T(Tx.blinds_with_the_flash, user, flashed)), span_userdanger(I18n.T(Tx.blinds_you_with_the_flash, user)));
                 else
-                    to_chat(flashed, I18n.T("You're blinded by []!", this));
+                    to_chat(flashed, I18n.T(Tx.youre_blinded_by, this));
             }
         }
 
@@ -360,7 +361,7 @@ public partial class obj_item_assembly_flash : obj_item_assembly
     {
         if (!Dm.truthy(Waiting.NoSleep(try_use_flash())))
             return NONE;
-        to_chat(user, span_danger(I18n.T("As you open [], a very bright light shoots out from inside!", letter)));
+        to_chat(user, span_danger(I18n.T(Tx.as_you_open_a_very_bright_light, letter)));
         Waiting.NoSleep(flash_mob(user as mob_living));
         Waiting.NoSleep(forceMove(user.loc as atom));
         return COMPONENT_TRAITOR_MAIL_HANDLED;
@@ -454,7 +455,7 @@ public partial class obj_item_assembly_flash_armimplant : obj_item_assembly_flas
         obj_item_organ_cyberimp_arm_toolkit_flash real_arm = arm?.resolve() as obj_item_organ_cyberimp_arm_toolkit_flash;
         if (real_arm?.owner != null)
         {
-            to_chat(real_arm.owner, span_warning(I18n.T("Your photon projector implant overheats and deactivates!")));
+            to_chat(real_arm.owner, span_warning(I18n.T(Tx.your_photon_projector_implant_overheats)));
             Waiting.NoSleep(real_arm.Retract());
         }
         overheat = TRUE;
@@ -468,7 +469,7 @@ public partial class obj_item_assembly_flash_armimplant : obj_item_assembly_flas
         {
             obj_item_organ_cyberimp_arm_toolkit_flash real_arm = arm?.resolve() as obj_item_organ_cyberimp_arm_toolkit_flash;
             if (real_arm?.owner != null)
-                to_chat(real_arm.owner, span_warning(I18n.T("Your photon projector is running too hot to be used again so quickly!")));
+                to_chat(real_arm.owner, span_warning(I18n.T(Tx.your_photon_projector_is_running_too_hot)));
             return FALSE;
         }
         overheat = TRUE;
@@ -487,7 +488,7 @@ public partial class obj_item_assembly_flash_armimplant : obj_item_assembly_flas
     // tg: code/modules/assembly/flash.dm:370
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item I = null)
     {
-        to_chat(user, span_notice(I18n.T("\\The [] is an implant! It cannot be unsecured!", this)));
+        to_chat(user, span_notice(I18n.T(Tx.is_an_implant_it_cannot_be_unsecured, this)));
         add_fingerprint(user);
         return null;
     }
@@ -518,23 +519,23 @@ public partial class obj_item_assembly_flash_hypnotic : obj_item_assembly_flash
             log_combat(user, flashed, Dm.text("[] []", Dm.truthy(targeted) ? "hypno-flashed(targeted)" : "hypno-flashed(AOE)", extra_log), this);
 
         if (Dm.truthy(generic_message) && flashed != user)
-            to_chat(flashed, span_notice(I18n.T("[] emits a soothing light...", this)));
+            to_chat(flashed, span_notice(I18n.T(Tx.emits_a_soothing_light, this)));
 
         if (!Dm.truthy(await flashed.flash_act(1, override_blindness_check: targeted, affect_silicon: TRUE)))
         {
             if (Dm.truthy(targeted))
             {
                 if (user != null)
-                    user.visible_message(span_warning(I18n.T("[] fails to blind [] with the flash!", user, flashed)), span_warning(I18n.T("You fail to hypno-flash []!", flashed)));
+                    user.visible_message(span_warning(I18n.T(Tx.fails_to_blind_with_the_flash, user, flashed)), span_warning(I18n.T(Tx.you_fail_to_hypno_flash, flashed)));
                 else
-                    to_chat(flashed, span_danger(I18n.T("[] fails to blind you!", this)));
+                    to_chat(flashed, span_danger(I18n.T(Tx.fails_to_blind_you, this)));
             }
             return FALSE;
         }
 
         if (!Dm.truthy(targeted))
         {
-            to_chat(flashed, span_notice(I18n.T("Such a pretty light...")));
+            to_chat(flashed, span_notice(I18n.T(Tx.such_a_pretty_light)));
             await flashed.adjust_confusion_up_to(confusion_duration, confusion_duration.Value * 2 * CONFUSION_STACK_MAX_MULTIPLIER);
             await flashed.adjust_dizzy_up_to(8 * SECONDS, 40 * SECONDS);
             await flashed.adjust_drowsiness_up_to(8 * SECONDS, 40 * SECONDS);
@@ -543,13 +544,13 @@ public partial class obj_item_assembly_flash_hypnotic : obj_item_assembly_flash
         }
 
         if (user != null)
-            user.visible_message(span_danger(I18n.T("[] blinds [] with the flash!", user, flashed)), span_danger(I18n.T("You hypno-flash []!", flashed)));
+            user.visible_message(span_danger(I18n.T(Tx.blinds_with_the_flash, user, flashed)), span_danger(I18n.T(Tx.you_hypno_flash, flashed)));
         else
-            to_chat(flashed, I18n.T("You're blinded by []!", this));
+            to_chat(flashed, I18n.T(Tx.youre_blinded_by, this));
 
         if (!Dm.truthy(flashed.hypnosis_vulnerable()))
         {
-            to_chat(flashed, span_hypnophrase(I18n.T("The light makes you feel oddly relaxed...")));
+            to_chat(flashed, span_hypnophrase(I18n.T(Tx.the_light_makes_you_feel_oddly_relaxed)));
             await flashed.adjust_confusion_up_to(confusion_duration.Value * 2, confusion_duration.Value * 2 * CONFUSION_STACK_MAX_MULTIPLIER);
             await flashed.adjust_dizzy_up_to(20 * SECONDS, 40 * SECONDS);
             await flashed.adjust_drowsiness_up_to(20 * SECONDS, 40 * SECONDS);

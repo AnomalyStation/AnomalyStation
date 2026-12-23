@@ -4,6 +4,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_AiLens;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_ai_lens))]
 
@@ -83,7 +84,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             StopLens();
             return;
         }
-        to_chat(this, span_notice(I18n.T("Camera-only view. Use movement keys to switch cameras. Open Cameras to return to free eye.")));
+        to_chat(this, span_notice(I18n.T(Tx.camera_only_view_use_movement_keys_to)));
     }
 
     private bool SelectLens(obj_machinery_camera next)
@@ -189,10 +190,10 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             {
                 if (NextLens(camera, LensYaw + angle) is { } next && SelectLens(next))
                 {
-                    to_chat(this, span_notice(I18n.T("Camera view: [].", html_encode(Dm.str(next.c_tag)))));
+                    to_chat(this, span_notice(I18n.T(Tx.camera_view, html_encode(Dm.str(next.c_tag)))));
                     return true;
                 }
-                to_chat(this, span_notice(I18n.T("No available camera in that direction.")));
+                to_chat(this, span_notice(I18n.T(Tx.no_available_camera_in_that_direction)));
             }
         }
         LensLightChanged?.Invoke(camera);

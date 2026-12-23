@@ -1,0 +1,11 @@
+extends-the-handle-towards-for-their-cle = { $a1 } extends the handle towards { $a2 } for their cleaning suite.
+the-handle-to-your-extends-towards-s = The handle to your { $a1 } extends towards { $a2 }'s hand.
+takes-the-from = { $a1 } takes the { $a2 } from { $a3 }.
+you-take-the-from = You take the { $a1 } from { $a2 }
+alt-click-to-unlock-the = <b>Alt-Click</b> to <b>unlock</b> the { $a1 }.
+alt-click-to-lock-the = <b>Alt-Click</b> to <b>lock</b> the { $a1 }.
+cleaning = cleaning
+vacuuming = vacuuming
+snap = snap
+interact-to-switch-to-vacuum-mode = <b>Interact</b> to switch to <b>vacuum</b> mode.
+interact-to-switch-to-cleaning-mode = <b>Interact</b> to switch to <b>cleaning</b> mode.

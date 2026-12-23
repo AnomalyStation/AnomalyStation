@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_pipecleaners;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,7 +132,7 @@ public partial class obj_structure_pipe_cleaner : obj_structure
         obj_item_stack_pipe_cleaner_coil coil = tool as obj_item_stack_pipe_cleaner_coil;
         if (Dm.num(coil.get_amount()) < 1)
         {
-            to_chat(user, span_warning(I18n.T("Not enough pipe cleaner!")));
+            to_chat(user, span_warning(I18n.T(Tx.not_enough_pipe_cleaner)));
             return ITEM_INTERACT_BLOCKING;
         }
         await coil.pipe_cleaner_join(this, user);
@@ -141,7 +142,7 @@ public partial class obj_structure_pipe_cleaner : obj_structure
     // tg: code/modules/power/pipecleaners.dm:145
     public virtual async DmTask cut_pipe_cleaner(mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] pulls up the pipe cleaner.", user)), span_notice(I18n.T("You pull up the pipe cleaner.")));
+        user.visible_message(span_notice(I18n.T(Tx.pulls_up_the_pipe_cleaner, user)), span_notice(I18n.T(Tx.you_pull_up_the_pipe_cleaner)));
         stored.add_fingerprint(user);
         investigate_log(Dm.text("was pulled up by [] in []", key_name(usr), AREACOORD(this)), INVESTIGATE_WIRES);
         await deconstruct();
@@ -218,9 +219,9 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         if (Dm.truthy(locate_type(typeof(obj_structure_chair_stool), get_turf(user))))
-            user.visible_message(span_suicide(I18n.T("[] is making a noose with []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_making_a_noose_with_it_looks, user, this, user.p_theyre())));
         else
-            user.visible_message(span_suicide(I18n.T("[] is strangling []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_strangling_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         return OXYLOSS;
     }
 
@@ -261,7 +262,7 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = I18n.T("pipe cleaner []", (Dm.num(amount) < 3) ? I18n.T("piece") : I18n.T("coil"));
+        name = I18n.T(Tx.pipe_cleaner, (Dm.num(amount) < 3) ? I18n.T(Tx.piece) : I18n.T(Tx.coil));
         return dot;
     }
 
@@ -324,19 +325,19 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
 
         if (!isturf(T) || !Dm.truthy(T.can_have_cabling()))
         {
-            to_chat(user, span_warning(I18n.T("You can only lay pipe cleaners on a solid floor!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_can_only_lay_pipe_cleaners_on)));
             return null;
         }
 
         if (Dm.num(get_amount()) < 1) // Out of pipe_cleaner
         {
-            to_chat(user, span_warning(I18n.T("There is no pipe cleaner left!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_pipe_cleaner_left)));
             return null;
         }
 
         if (get_dist(T, user) > 1) // Too far
         {
-            to_chat(user, span_warning(I18n.T("You can't lay pipe cleaner at a place that far away!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_lay_pipe_cleaner_at_a)));
             return null;
         }
 
@@ -355,7 +356,7 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
         {
             if (Dm.eq(LC.d2, dirn) && LC.d1 == 0)
             {
-                to_chat(user, span_warning(I18n.T("There's already a pipe cleaner at that position!")));
+                to_chat(user, span_warning(I18n.T(Tx.theres_already_a_pipe_cleaner_at_that)));
                 return null;
             }
         }
@@ -390,7 +391,7 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
 
         if (get_dist(C, user) > 1) // make sure it's close enough
         {
-            to_chat(user, span_warning(I18n.T("You can't lay pipe cleaner at a place that far away!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_lay_pipe_cleaner_at_a)));
             return null;
         }
 
@@ -411,7 +412,7 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
             if (!Dm.truthy(U.can_have_cabling())) //checking if it's a plating or catwalk
             {
                 if (Dm.truthy(showerror))
-                    to_chat(user, span_warning(I18n.T("You can only lay pipe cleaners on catwalks and plating!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_can_only_lay_pipe_cleaners_on_2)));
                 return null;
             }
             else
@@ -426,7 +427,7 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
                     if (LC.d1 == fdirn || LC.d2 == fdirn)
                     {
                         if (Dm.truthy(showerror))
-                            to_chat(user, span_warning(I18n.T("There's already a pipe cleaner at that position!")));
+                            to_chat(user, span_warning(I18n.T(Tx.theres_already_a_pipe_cleaner_at_that)));
                         return null;
                     }
                 }
@@ -466,7 +467,7 @@ public partial class obj_item_stack_pipe_cleaner_coil : obj_item_stack
                 if ((LC.d1 == nd1 && LC.d2 == nd2) || (LC.d1 == nd2 && LC.d2 == nd1)) // make sure no pipe_cleaner matches either direction
                 {
                     if (Dm.truthy(showerror))
-                        to_chat(user, span_warning(I18n.T("There's already a pipe cleaner at that position!")));
+                        to_chat(user, span_warning(I18n.T(Tx.theres_already_a_pipe_cleaner_at_that)));
 
                     return null;
                 }

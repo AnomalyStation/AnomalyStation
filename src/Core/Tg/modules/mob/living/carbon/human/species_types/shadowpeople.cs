@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_shadowpeople;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,9 +93,9 @@ public partial class datum_species_shadow : datum_species
         }
 
         Waiting.Detach(flashed.emote("scream"));
-        flashed.visible_message(span_danger(I18n.T("[] wails in pain as a burst of light singes their flesh!", flashed)),
-            span_danger(I18n.T("You wail in pain as the sudden burst of light singes your flesh!")),
-            span_danger(I18n.T("Something wails in pain! It sounds like a terrifying monster! Good thing you can't see it, or you'd probably be freaking out right now.")));
+        flashed.visible_message(span_danger(I18n.T(Tx.wails_in_pain_as_a_burst_of, flashed)),
+            span_danger(I18n.T(Tx.you_wail_in_pain_as_the_sudden)),
+            span_danger(I18n.T(Tx.something_wails_in_pain_it_sounds_like)));
 
         return FLASH_OVERRIDDEN;
     }

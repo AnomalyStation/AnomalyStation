@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_scanning_people;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,13 +44,13 @@ public partial class datum_experiment_scanning_people : datum_experiment_scannin
         if (!Dm.truthy(mind_required) || check.mind != null)
             return TRUE;
         if (isliving(usr))
-            await experiment_handler.announce_message(I18n.T("Subject is mindless!"));
+            await experiment_handler.announce_message(I18n.T(Tx.subject_is_mindless));
         return FALSE;
     }
 
     // tg: code/modules/experisci/experiment/types/scanning_people.dm:32
     public override async DmTask<object> serialize_progress_stage(Type target = null, DmList seen_instances = null)
     {
-        return EXPERIMENT_PROG_INT(I18n.T("Scan unique individuals with [].", required_traits_desc), seen_instances.len, required_atoms[target]);
+        return EXPERIMENT_PROG_INT(I18n.T(Tx.scan_unique_individuals_with, required_traits_desc), seen_instances.len, required_atoms[target]);
     }
 }

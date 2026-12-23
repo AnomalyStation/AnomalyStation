@@ -1,0 +1,15 @@
+it-is-currently-empty = It is currently empty.
+it-contains = It contains \a { $a1 }.
+there-seems-to-be-something-inside-it = There seems to be something inside it, but you can't quite tell what from here...
+alt-click-to-remove = Alt-click to remove { $a1 }.
+case-inserted = case inserted
+no-case-inside = no case inside!
+case-removed = case removed
+incompatible-implant = incompatible implant!
+no-active-group = no active group!
+saved-group = saved group { $a1 }
+no-saved-deathrattle-group = no saved deathrattle group!
+incompatible-deathrattle-group = incompatible deathrattle group!
+registered-to-group = registered to group { $a1 }
+group-already-set = group already set!
+registered-to-new-group = registered to new group { $a1 }

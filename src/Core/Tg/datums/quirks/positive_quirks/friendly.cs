@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_positive_quirks_friendly;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,6 +29,6 @@ public partial class datum_quirk_friendly : datum_quirk
         // Like, physically bigger.
         await heart_reagents.add_reagent(typeof(datum_reagent_consumable_nutriment_organ_tissue), 5);
         holder_heart.transform = (holder_heart.transform as matrix).Scale(1.5f);
-        holder_heart.beat_noise += I18n.T(". It radiates loving warmth"); // wuv is a detectable diagnostic quality
+        holder_heart.beat_noise += I18n.T(Tx.it_radiates_loving_warmth); // wuv is a detectable diagnostic quality
     }
 }

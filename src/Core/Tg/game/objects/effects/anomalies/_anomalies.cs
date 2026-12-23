@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_anomalies__anomalies;
 
 namespace Anomaly.Core.Tg;
 
@@ -152,7 +153,7 @@ public partial class obj_effect_anomaly : obj_effect
             }
             else // You exceeded the cap sorry
             {
-                visible_message(span_warning(I18n.T("[] loses its lustre as it falls to the ground, there is too little ambient energy to support another core of this type.", anomaly_core_value)));
+                visible_message(span_warning(I18n.T(Tx.loses_its_lustre_as_it_falls_to, anomaly_core_value)));
                 Dm.@new<obj_item_inert_anomaly>(drop_location());
             }
         }
@@ -167,10 +168,10 @@ public partial class obj_effect_anomaly : obj_effect
     {
         if (anomaly_core_value != null)
         {
-            to_chat(user, span_notice(I18n.T("Analyzing... []'s unstable field is fluctuating along frequency [], code [].", this, format_frequency(anomaly_core_value.frequency), anomaly_core_value.code)));
+            to_chat(user, span_notice(I18n.T(Tx.analyzing_s_unstable_field_is_fluctuatin, this, format_frequency(anomaly_core_value.frequency), anomaly_core_value.code)));
             return ITEM_INTERACT_SUCCESS;
         }
-        to_chat(user, span_notice(I18n.T("Analyzing... []'s unstable field is not fluctuating along a stable frequency.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.analyzing_s_unstable_field_is_not_fluctu, this)));
         return ITEM_INTERACT_BLOCKING;
     }
 

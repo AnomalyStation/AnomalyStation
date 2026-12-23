@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_empprotection;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,20 +60,20 @@ public partial class datum_element_empprotection : datum_element
 
         if (Dm.eq(Dm.bitand(flags, EMP_PROTECT_ALL), EMP_PROTECT_ALL))
         {
-            examine_list["EMP proof"] = I18n.T("[] [] unaffected by electromagnetic pulses, and shields [] contents and wiring from them.", source.p_They(), source.p_are(), source.p_their());
+            examine_list["EMP proof"] = I18n.T(Tx.unaffected_by_electromagnetic_pulses_and, source.p_They(), source.p_are(), source.p_their());
             return;
         }
 
         if (Dm.truthy(Dm.bitand(flags, EMP_PROTECT_SELF)))
-            examine_list["EMP resilient"] = I18n.T("[] [] unaffected by electromagnetic pulses.", source.p_They(), source.p_are());
+            examine_list["EMP resilient"] = I18n.T(Tx.unaffected_by_electromagnetic_pulses, source.p_They(), source.p_are());
 
         if (Dm.eq(Dm.bitand(flags, Dm.bitor(EMP_PROTECT_CONTENTS, EMP_PROTECT_WIRES)), Dm.bitor(EMP_PROTECT_CONTENTS, EMP_PROTECT_WIRES)))
-            examine_list["partially EMP blocking"] = I18n.T("[] protects [] wiring and contents from electromagnetic pulses.", source.p_They(), source.p_their());
+            examine_list["partially EMP blocking"] = I18n.T(Tx.protects_wiring_and_contents_from_electr, source.p_They(), source.p_their());
 
         else if (Dm.truthy(Dm.bitand(flags, EMP_PROTECT_CONTENTS)))
-            examine_list["partially EMP blocking"] = I18n.T("[] protects [] contents from electromagnetic pulses.", source.p_They(), source.p_their());
+            examine_list["partially EMP blocking"] = I18n.T(Tx.protects_contents_from_electromagnetic_p, source.p_They(), source.p_their());
 
         else if (Dm.truthy(Dm.bitand(flags, EMP_PROTECT_WIRES)))
-            examine_list["partially EMP blocking"] = I18n.T("[] protects [] wiring from electromagnetic pulses.", source.p_They(), source.p_their());
+            examine_list["partially EMP blocking"] = I18n.T(Tx.protects_wiring_from_electromagnetic_pul, source.p_They(), source.p_their());
     }
 }

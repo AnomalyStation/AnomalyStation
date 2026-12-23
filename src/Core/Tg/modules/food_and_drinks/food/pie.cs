@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_pie;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_food_pie_cream : obj_item_food_pie
             await victim.Paralyze(2 * SECONDS); //splat!
         if (Dm.truthy(can_splat_on))
             await victim.adjust_eye_blur(2 * SECONDS);
-        victim.visible_message(span_warning(I18n.T("[] is creamed by []!", victim, this)), span_userdanger(I18n.T("You've been creamed by []!", this)));
+        victim.visible_message(span_warning(I18n.T(Tx.is_creamed_by, victim, this)), span_userdanger(I18n.T(Tx.youve_been_creamed_by, this)));
         playsound(victim, SFX_DESECRATION, 50, TRUE);
     }
 }

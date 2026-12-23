@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_station_goals_dna_vault;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,15 +50,15 @@ public partial class datum_station_goal_dna_vault : datum_station_goal
     public override object get_report()
     {
         return Dm.list(
-            I18n.T("Our long term prediction systems indicate a 99% chance of system-wide cataclysm in the near future."),
-            I18n.T("We need you to construct a DNA Vault aboard your station."),
+            I18n.T(Tx.our_long_term_prediction_systems_indicat),
+            I18n.T(Tx.we_need_you_to_construct_a_dna),
             "",
-            I18n.T("The DNA Vault needs to contain samples of:"),
-            I18n.T("* [] unique animal data", animal_count),
-            I18n.T("* [] unique non-standard plant data", plant_count),
-            I18n.T("* [] unique sapient humanoid DNA data", human_count),
+            I18n.T(Tx.the_dna_vault_needs_to_contain_samples),
+            I18n.T(Tx.unique_animal_data, animal_count),
+            I18n.T(Tx.unique_non_standard_plant_data, plant_count),
+            I18n.T(Tx.unique_sapient_humanoid_dna_data, human_count),
             "",
-            I18n.T("Base vault parts are available for shipping via cargo.")
+            I18n.T(Tx.base_vault_parts_are_available_for_shipp)
         ).Join("\n");
     }
 

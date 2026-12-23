@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_vampire;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,14 +71,14 @@ public partial class datum_species_human_vampire : datum_species_human
         vampire.adjust_blood_volume(-0.125f * spt);
         if (Dm.num(vampire.get_blood_volume(apply_modifiers: TRUE)) <= BLOOD_VOLUME_SURVIVE)
         {
-            to_chat(vampire, span_danger(I18n.T("You ran out of blood!")));
+            to_chat(vampire, span_danger(I18n.T(Tx.you_ran_out_of_blood)));
             vampire.investigate_log("has been dusted by a lack of blood (vampire).", INVESTIGATE_DEATHS);
             Waiting.NoSleep(vampire.dust());
         }
         area A = get_area(vampire) as area;
         if (istype(A, typeof(area_station_service_chapel)))
         {
-            to_chat(vampire, span_warning(I18n.T("You don't belong here!")));
+            to_chat(vampire, span_warning(I18n.T(Tx.you_dont_belong_here)));
             Waiting.NoSleep(vampire.adjust_fire_loss(10 * spt));
             Waiting.NoSleep(vampire.adjust_fire_stacks(3 * spt));
             vampire.ignite_mob();
@@ -95,20 +96,20 @@ public partial class datum_species_human_vampire : datum_species_human
     // tg: code/modules/mob/living/carbon/human/species_types/vampire.dm:77
     public override object get_physical_attributes()
     {
-        return I18n.T("Vampires are afflicted with the Thirst, needing to sate it by draining the blood out of another living creature. However, they do not need to breathe or eat normally. They will instantly turn into dust if they run out of blood or enter a holy area. However, coffins stabilize and heal them, and they can transform into bats!");
+        return I18n.T(Tx.vampires_are_afflicted_with_the_thirst_n);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/vampire.dm:81
     public override object get_species_description()
     {
-        return I18n.T("A classy Vampire! They descend upon Space Station Thirteen Every year to spook the crew! \"Bleeg!!\"");
+        return I18n.T(Tx.a_classy_vampire_they_descend_upon_space);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/vampire.dm:84
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("Vampires are unholy beings blessed and cursed with The Thirst. The Thirst requires them to feast on blood to stay alive, and in return it gives them many bonuses. Because of this, Vampires have split into two clans, one that embraces their powers as a blessing and one that rejects it."));
+            I18n.T(Tx.vampires_are_unholy_beings_blessed_and_c));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/vampire.dm:91
@@ -120,18 +121,18 @@ public partial class datum_species_human_vampire : datum_species_human
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "bed"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Coffin Brooding")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Vampires can delay The Thirst and heal by resting in a coffin. So THAT'S why they do that!"))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.coffin_brooding)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.vampires_can_delay_the_thirst_and_heal))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "book-dead"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Vampire Clans")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Vampires belong to one of two clans - the Inoculated, and the Outcast. The Outcast don't follow many vampiric traditions, while the Inoculated are given unique names and flavor."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.vampire_clans)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.vampires_belong_to_one_of_two_clans))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "cross"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Against God and Nature")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Almost all higher powers are disgusted by the existence of Vampires, and entering the Chapel is essentially suicide. Do not do it!")))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.against_god_and_nature)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.almost_all_higher_powers_are_disgusted_b)))));
 
         return to_add;
     }
@@ -145,8 +146,8 @@ public partial class datum_species_human_vampire : datum_species_human
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "tint"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("The Thirst")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("In place of eating, Vampires suffer from The Thirst. Thirst of what? Blood! Their fangs allows them to grab people and drink their blood, and they will die if they run out. As a note, it doesn't matter whose blood you drink, it will all be converted into your blood type when consumed.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.the_thirst)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.in_place_of_eating_vampires_suffer_from)))));
 
         return to_add;
     }
@@ -160,8 +161,8 @@ public partial class datum_species_human_vampire : datum_species_human
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "skull"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Minor Undead")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are minor undead. Minor undead enjoy some of the perks of being dead, like not needing to breathe or eat, but do not get many of the environmental immunities involved with being fully undead.", name)))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.minor_undead)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_minor_undead_minor_undead_enjoy_some, name)))));
 
         return to_add;
     }
@@ -195,14 +196,14 @@ public partial class obj_item_organ_fangs_vampire : obj_item_organ_fangs
             return NONE;
         if (Dm.num((used_item.reagents as datum_reagents)?.total_volume) <= 0)
         {
-            to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         user.visible_message(
-            span_notice(I18n.T("[] stabs [] with [] sharp teeth and drains its contents!", user, used_item, user.p_their())),
-            span_notice(I18n.T("You stab [] with your sharp teeth and drain its contents!", used_item)),
-            span_hear(I18n.T("You hear a stabbing sound! ... Followed by slurping?")),
+            span_notice(I18n.T(Tx.stabs_with_sharp_teeth_and_drains_its, user, used_item, user.p_their())),
+            span_notice(I18n.T(Tx.you_stab_with_your_sharp_teeth_and, used_item)),
+            span_hear(I18n.T(Tx.you_hear_a_stabbing_sound_followed_by)),
             COMBAT_MESSAGE_RANGE);
         Waiting.Detach(async_stab_bloodbag(user as mob_living_carbon, used_item as obj_item_reagent_containers_blood)); // INVOKE_ASYNC
         return ITEM_INTERACT_BLOCKING;
@@ -215,7 +216,7 @@ public partial class obj_item_organ_fangs_vampire : obj_item_organ_fangs
         if (!Dm.truthy(await do_after(user, time, bloodbag)))
             return;
 
-        to_chat(user, span_notice(I18n.T("You swallow a gulp of [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_swallow_a_gulp_of, this)));
         playsound(bloodbag, Dm.resource("sound/items/drink.ogg"), 50, TRUE); //slurp
         await ((datum_reagents)bloodbag.reagents).trans_to(user, Dm.num(((datum_reagents)bloodbag.reagents).maximum_volume) * 0.05f, transferred_by: user, methods: INGEST);
         if (Dm.num(((datum_reagents)bloodbag.reagents).total_volume) > 0)
@@ -236,7 +237,7 @@ public partial class datum_action_item_action_organ_action_vampire : datum_actio
         obj_item_organ_fangs_vampire fang_drinker = (obj_item_organ_fangs_vampire)target;
         if (!(fang_drinker.drain_cooldown <= world.time)) // COOLDOWN_FINISHED
         {
-            to_chat(user, span_warning(I18n.T("You just drained blood, wait a few seconds!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_just_drained_blood_wait_a_few)));
             return FALSE;
         }
 
@@ -246,41 +247,41 @@ public partial class datum_action_item_action_organ_action_vampire : datum_actio
         mob_living_carbon victim = (mob_living_carbon)user.pulling;
         if (Dm.num(user.get_blood_volume()) >= BLOOD_VOLUME_MAXIMUM)
         {
-            to_chat(user, span_warning(I18n.T("You're already full!")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_already_full)));
             return FALSE;
         }
         if (Dm.eq(victim.stat, DEAD))
         {
-            to_chat(user, span_warning(I18n.T("You need a living victim!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_a_living_victim)));
             return FALSE;
         }
         object blood_name = LOWER_TEXT((user.get_bloodtype() as datum_blood_type)?.get_blood_name());
         if (!Dm.truthy(victim.get_blood_volume()) || !Dm.eq(victim.get_blood_reagent(), user.get_blood_reagent()))
         {
             if (Dm.truthy(blood_name))
-                to_chat(user, span_warning(I18n.T("[] doesn't have []!", victim, blood_name)));
+                to_chat(user, span_warning(I18n.T(Tx.doesnt_have, victim, blood_name)));
             else
-                to_chat(user, span_warning(I18n.T("[] doesn't have anything inside of them you could stomach!", victim)));
+                to_chat(user, span_warning(I18n.T(Tx.doesnt_have_anything_inside_of_them_you, victim)));
             return FALSE;
         }
         fang_drinker.drain_cooldown = world.time + 3 * SECONDS; // COOLDOWN_START
         if (Dm.truthy(victim.can_block_magic(MAGIC_RESISTANCE_HOLY, charge_cost: 0)))
         {
-            victim.show_message(span_warning(I18n.T("[] tries to bite you, but stops before touching you!", user)));
-            to_chat(user, span_warning(I18n.T("[] is blessed! You stop just in time to avoid catching fire.", victim)));
+            victim.show_message(span_warning(I18n.T(Tx.tries_to_bite_you_but_stops_before, user)));
+            to_chat(user, span_warning(I18n.T(Tx.is_blessed_you_stop_just_in_time, victim)));
             return FALSE;
         }
         if (Dm.truthy(victim.has_reagent(typeof(datum_reagent_consumable_garlic))))
         {
-            victim.show_message(span_warning(I18n.T("[] tries to bite you, but recoils in disgust!", user)));
-            to_chat(user, span_warning(I18n.T("[] reeks of garlic! you can't bring yourself to drain such tainted blood.", victim)));
+            victim.show_message(span_warning(I18n.T(Tx.tries_to_bite_you_but_recoils_in, user)));
+            to_chat(user, span_warning(I18n.T(Tx.reeks_of_garlic_you_cant_bring_yourself, victim)));
             return FALSE;
         }
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: victim, cog_icon: null)))
             return FALSE;
 
-        victim.show_message(span_danger(I18n.T("[] is draining your blood!", user)));
-        to_chat(user, span_notice(I18n.T("You drain some blood!")));
+        victim.show_message(span_danger(I18n.T(Tx.is_draining_your_blood, user)));
+        to_chat(user, span_notice(I18n.T(Tx.you_drain_some_blood)));
         playsound(user, Dm.resource("sound/items/drink.ogg"), 30, TRUE, -2);
 
         // Since we adjust the user first, we need to take the victim's blood volume into account.
@@ -292,7 +293,7 @@ public partial class datum_action_item_action_organ_action_vampire : datum_actio
         victim.adjust_blood_volume(-Dm.num(amount_drained));
 
         if (!Dm.truthy(victim.get_blood_volume()))
-            to_chat(user, span_notice(I18n.T("You finish off []'s [] supply.", victim, blood_name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_finish_off_s_supply, victim, blood_name)));
         return TRUE;
     }
 }

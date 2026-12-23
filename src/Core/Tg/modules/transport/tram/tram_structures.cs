@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_tram_tram_structures;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,11 +70,11 @@ public partial class obj_structure_tram : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (Dm.eq(state, TRAM_SCREWED_TO_FRAME))
-            Dm.append(ref dot, span_notice(I18n.T("The panel is [] to the frame. To dismantle use a []", EXAMINE_HINT("screwed"), EXAMINE_HINT("screwdriver."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_panel_is_to_the_frame_to, EXAMINE_HINT("screwed"), EXAMINE_HINT("screwdriver."))));
         else if (Dm.eq(state, TRAM_IN_FRAME))
-            Dm.append(ref dot, span_notice(I18n.T("The panel is [] but [] into the frame. To dismantle use a []", EXAMINE_HINT("unscrewed,"), EXAMINE_HINT("pried"), EXAMINE_HINT("crowbar."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_panel_is_but_into_the_frame, EXAMINE_HINT("unscrewed,"), EXAMINE_HINT("pried"), EXAMINE_HINT("crowbar."))));
         else if (Dm.eq(state, TRAM_OUT_OF_FRAME))
-            Dm.append(ref dot, span_notice(I18n.T("The panel is [] out of the frame, but still[] To dismantle use []", EXAMINE_HINT("pried"), EXAMINE_HINT("wired."), EXAMINE_HINT("wirecutters."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_panel_is_out_of_the_frame, EXAMINE_HINT("pried"), EXAMINE_HINT("wired."), EXAMINE_HINT("wirecutters."))));
         return dot;
     }
 
@@ -99,12 +100,12 @@ public partial class obj_structure_tram : obj_structure
 
         if (!Dm.truthy((user as mob_living)?.combat_mode))
         {
-            user.visible_message(span_notice(I18n.T("[] knocks on [].", user, this)), span_notice(I18n.T("You knock on [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.knocks_on, user, this)), span_notice(I18n.T(Tx.you_knock_on, this)));
             playsound(this, knock_sound, 50, TRUE);
         }
         else
         {
-            user.visible_message(span_warning(I18n.T("[] bashes []!", user, this)), span_warning(I18n.T("You bash []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.bashes, user, this)), span_warning(I18n.T(Tx.you_bash, this)));
             playsound(this, bash_sound, 100, TRUE);
         }
         return dot;
@@ -160,16 +161,16 @@ public partial class obj_structure_tram : obj_structure
     {
         if (Dm.num(atom_integrity) >= Dm.num(max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("[] is already in good condition!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_in_good_condition, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 0, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return FALSE;
-        to_chat(user, span_notice(I18n.T("You begin repairing []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_repairing, this)));
         if (Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
         {
             atom_integrity = max_integrity;
-            to_chat(user, span_notice(I18n.T("You repair [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_repair, this)));
             update_appearance();
         }
         return ITEM_INTERACT_SUCCESS;
@@ -182,12 +183,12 @@ public partial class obj_structure_tram : obj_structure
         {
             if (Dm.eq(state, TRAM_SCREWED_TO_FRAME))
             {
-                to_chat(user, span_warning(I18n.T("The security screws need to be removed first!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_security_screws_need_to_be_removed)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.eq(state, TRAM_OUT_OF_FRAME))
             {
-                to_chat(user, span_warning(I18n.T("The cabling need to be cut first!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_cabling_need_to_be_cut_first)));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -199,16 +200,16 @@ public partial class obj_structure_tram : obj_structure
     {
         if (Dm.eq(state, TRAM_IN_FRAME))
         {
-            user.visible_message(span_notice(I18n.T("[] wedges [] into the tram panel's gap in the frame and starts prying...", user, tool)), span_notice(I18n.T("You wedge [] into the tram panel's gap in the frame and start prying...", tool)));
+            user.visible_message(span_notice(I18n.T(Tx.wedges_into_the_tram_panels_gap_in, user, tool)), span_notice(I18n.T(Tx.you_wedge_into_the_tram_panels_gap, tool)));
             if (!Dm.truthy(await tool.use_tool(this, user, 1 * SECONDS, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
             state = TRAM_OUT_OF_FRAME;
-            to_chat(user, span_notice(I18n.T("The panel pops out of the frame, exposing some cabling that look like they can be cut.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_panel_pops_out_of_the_frame)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (Dm.eq(state, TRAM_OUT_OF_FRAME))
         {
-            user.visible_message(span_notice(I18n.T("[] snaps the tram panel into place.", user)), span_notice(I18n.T("You snap the tram panel into place.")));
+            user.visible_message(span_notice(I18n.T(Tx.snaps_the_tram_panel_into_place, user)), span_notice(I18n.T(Tx.you_snap_the_tram_panel_into_place)));
             state = TRAM_IN_FRAME;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -221,16 +222,16 @@ public partial class obj_structure_tram : obj_structure
     {
         if (Dm.eq(state, TRAM_SCREWED_TO_FRAME))
         {
-            user.visible_message(span_notice(I18n.T("[] begins to unscrew the tram panel from the frame...", user)), span_notice(I18n.T("You begin to unscrew the tram panel from the frame...")));
+            user.visible_message(span_notice(I18n.T(Tx.begins_to_unscrew_the_tram_panel_from, user)), span_notice(I18n.T(Tx.you_begin_to_unscrew_the_tram_panel)));
             if (!Dm.truthy(await tool.use_tool(this, user, 1 * SECONDS, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
             state = TRAM_IN_FRAME;
-            to_chat(user, span_notice(I18n.T("The screws come out, and a gap forms around the edge of the pane.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_screws_come_out_and_a_gap)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (Dm.eq(state, TRAM_IN_FRAME))
         {
-            user.visible_message(span_notice(I18n.T("[] resecures the tram panel to the frame...", user)), span_notice(I18n.T("You resecure the tram panel to the frame.")));
+            user.visible_message(span_notice(I18n.T(Tx.resecures_the_tram_panel_to_the_frame, user)), span_notice(I18n.T(Tx.you_resecure_the_tram_panel_to_the)));
             state = TRAM_SCREWED_TO_FRAME;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -243,10 +244,10 @@ public partial class obj_structure_tram : obj_structure
     {
         if (!Dm.eq(state, TRAM_OUT_OF_FRAME))
             return NONE;
-        user.visible_message(span_notice(I18n.T("[] starts cutting the connective cabling on []...", user, this)), span_notice(I18n.T("You start cutting the connective cabling on []", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_cutting_the_connective_cabling_on, user, this)), span_notice(I18n.T(Tx.you_start_cutting_the_connective_cabling, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 1 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("The panels falls out of the way exposing the frame backing.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_panels_falls_out_of_the_way)));
         await deconstruct(disassembled: TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -319,7 +320,7 @@ public partial class obj_structure_tram_alt_wood : obj_structure_tram_alt
         float duration = ((4.8f * SECONDS) / Dm.num(tool.force)) * 2; //In seconds, for now.
         if (tool is obj_item_hatchet || tool is obj_item_fireaxe)
             duration /= 4; //Much better with hatchets and axes.
-        to_chat(user, span_notice(I18n.T("You begin breaking down [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_breaking_down, this)));
         if (!Dm.truthy(await do_after(user, duration * (1 * SECONDS), target: this))) //Into deciseconds.
             return ITEM_INTERACT_BLOCKING;
         await deconstruct(disassembled: FALSE);
@@ -361,12 +362,12 @@ public partial class obj_structure_tram_spoiler : obj_structure_tram
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            Dm.append(ref dot, span_warning(I18n.T("The electronics panel is sparking occasionally. It can be reset with a []", EXAMINE_HINT("multitool."))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_electronics_panel_is_sparking_occasi, EXAMINE_HINT("multitool."))));
 
         if (Dm.truthy(locked))
-            Dm.append(ref dot, span_warning(I18n.T("The spoiler is [] in place!", EXAMINE_HINT("welded"))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_spoiler_is_in_place, EXAMINE_HINT("welded"))));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The spoiler can be locked in place with a []", EXAMINE_HINT("welder."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_spoiler_can_be_locked_in_place, EXAMINE_HINT("welder."))));
         return dot;
     }
 
@@ -380,7 +381,7 @@ public partial class obj_structure_tram_spoiler : obj_structure_tram
             {
                 // Bring out the blades
                 if (Dm.truthy(locked))
-                    visible_message(span_danger(I18n.T("[] locks up due to its servo overheating!", this)));
+                    visible_message(span_danger(I18n.T(Tx.locks_up_due_to_its_servo_overheating, this)));
                 do_sparks(3, cardinal_only: FALSE, source: this);
                 deploy_spoiler();
             }
@@ -434,7 +435,7 @@ public partial class obj_structure_tram_spoiler : obj_structure_tram
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return null;
-        to_chat(user, span_warning(I18n.T("You short-circuit the []'s servo to overheat!", this)), type: MESSAGE_TYPE_INFO);
+        to_chat(user, span_warning(I18n.T(Tx.you_short_circuit_the_s_servo_to, this)), type: MESSAGE_TYPE_INFO);
         playsound(this, SFX_SPARKS, 100, vary: TRUE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
         do_sparks(5, cardinal_only: FALSE, source: this);
         obj_flags = Dm.num(Dm.bitor(obj_flags, EMAGGED));
@@ -449,7 +450,7 @@ public partial class obj_structure_tram_spoiler : obj_structure_tram
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, I18n.T("electronics reset!"));
+            balloon_alert(user, I18n.T(Tx.electronics_reset));
             obj_flags = Dm.num(Dm.bitand(obj_flags, ~EMAGGED));
             return TRUE;
         }
@@ -465,12 +466,12 @@ public partial class obj_structure_tram_spoiler : obj_structure_tram
 
         if (Dm.num(atom_integrity) >= Dm.num(max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("You begin to weld [], [].", this, Dm.truthy(locked) ? I18n.T("repairing damage") : I18n.T("preventing retraction"))));
+            to_chat(user, span_warning(I18n.T(Tx.you_begin_to_weld, this, Dm.truthy(locked) ? I18n.T(Tx.repairing_damage) : I18n.T(Tx.preventing_retraction))));
             if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
                 return null;
             locked = Dm.num(!Dm.truthy(locked));
-            user.visible_message(span_warning(Dm.truthy(locked) ? I18n.T("[] welds [] in place with [].", user, this, tool) : I18n.T("[] repairs [] with [].", user, this, tool)),
-                span_warning(Dm.truthy(locked) ? I18n.T("You finish welding [], locking it in place.", this) : I18n.T("You finish welding [], it can move freely again!", this)), null, COMBAT_MESSAGE_RANGE);
+            user.visible_message(span_warning(Dm.truthy(locked) ? I18n.T(Tx.welds_in_place_with, user, this, tool) : I18n.T(Tx.repairs_with, user, this, tool)),
+                span_warning(Dm.truthy(locked) ? I18n.T(Tx.you_finish_welding_locking_it_in_place, this) : I18n.T(Tx.you_finish_welding_it_can_move_freely, this)), null, COMBAT_MESSAGE_RANGE);
 
             if (Dm.truthy(locked))
                 deploy_spoiler();
@@ -479,11 +480,11 @@ public partial class obj_structure_tram_spoiler : obj_structure_tram
             return ITEM_INTERACT_SUCCESS;
         }
 
-        to_chat(user, span_notice(I18n.T("You begin repairing []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_repairing, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
             return null;
         atom_integrity = max_integrity;
-        to_chat(user, span_notice(I18n.T("You repair [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_repair, this)));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }

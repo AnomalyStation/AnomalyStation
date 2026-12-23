@@ -1,0 +1,10 @@
+unusable-material = unusable material!
+needs-a-different-girder = needs a different girder!
+start-building-a-wall-on = \The { $a1 } start{ $a2 } building a wall on \the { $a3 }.
+you-start-building-a-wall-on = You start building a wall on \the { $a1 }.
+you-hear-a-series-of-clangs = You hear a series of clangs.
+finish-building-on = \The { $a1 } finish{ $a2 } building \a { $a3 } on \the { $a4 }.
+you-finish-building-on = You finish building \a { $a1 } on \the { $a2 }.
+wall-already-present = wall already present!
+need-floor = need floor!
+need-tram-floor = need tram floor!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_records_record;
 
 namespace Anomaly.Core.Tg;
 
@@ -195,7 +196,7 @@ public partial class datum_record_crew : datum_record
 
         datum_picture picture = Dm.@new<datum_picture>();
         picture.picture_name = name;
-        picture.picture_desc = I18n.T("This is [].", name);
+        picture.picture_desc = I18n.T(Tx.this_is, name);
         picture.picture_image = picture_image;
 
         obj_item_photo new_photo = Dm.@new<obj_item_photo>(null, picture);
@@ -261,7 +262,7 @@ public partial class datum_record_crew : datum_record
         if (Dm.truthy(description))
             final_paper_text += Dm.text("- []<br>", description);
 
-        printed_paper.name = I18n.T("SR-[] '[]'", print_count, name);
+        printed_paper.name = I18n.T(Tx.sr, print_count, name);
         printed_paper.add_raw_text(final_paper_text);
         printed_paper.update_appearance();
 

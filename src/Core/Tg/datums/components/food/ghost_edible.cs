@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_food_ghost_edible;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,9 +45,9 @@ public partial class datum_component_ghost_edible : datum_component
             parent_name = Dm.text("[]", mob_parent.real_name);
         }
         notify_ghosts(
-            I18n.T("[] is edible by ghosts!", parent_name),
+            I18n.T(Tx.is_edible_by_ghosts, parent_name),
             source: atom_parent,
-            header: I18n.T("Something Tasty!"),
+            header: I18n.T(Tx.something_tasty),
             notify_flags: NOTIFY_CATEGORY_NOFLASH);
         return dot;
     }
@@ -89,7 +90,7 @@ public partial class datum_component_ghost_edible : datum_component
         Waiting.NoSleep(parent_reagents.remove_all(bite_consumption));
         if (Dm.num(parent_reagents.total_volume) <= 0)
         {
-            atom_parent.visible_message(span_notice(I18n.T("[] disappears completely!", atom_parent)));
+            atom_parent.visible_message(span_notice(I18n.T(Tx.disappears_completely, atom_parent)));
             Dm.@new<obj_item_ectoplasm>(atom_parent.loc);
             qdel(parent);
             return null;

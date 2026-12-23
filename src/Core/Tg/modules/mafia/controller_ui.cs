@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_controller_ui;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_mafia_controller : datum
 
         data["phase"] = phase;
         if (Dm.truthy(turn))
-            data["turn"] = I18n.T(" - Day []", turn);
+            data["turn"] = I18n.T(Tx.day, turn);
 
         if (phase == MAFIA_PHASE_JUDGEMENT)
             data["person_voted_up_ref"] = REF(on_trial);
@@ -176,7 +177,7 @@ public partial class datum_mafia_controller : datum
                     }
                     if (Dm.truthy(length(failed)))
                     {
-                        to_chat(usr, I18n.T("List of players who no longer had a body (if you see this, the game is runtiming anyway so just hit \"New Game\" to end it)"));
+                        to_chat(usr, I18n.T(Tx.list_of_players_who_no_longer_had));
                         foreach (datum_mafia_role fail in Dm.each_cast<datum_mafia_role>(failed))
                             to_chat(usr, Dm.truthy(fail.player_key) ? fail.player_key : fail.player_pda);
                     }
@@ -190,8 +191,8 @@ public partial class datum_mafia_controller : datum
 
                     while (!done)
                     {
-                        to_chat(usr, I18n.T("You have a total player count of [] in this setup.", counterlist_sum(debug_setup)));
-                        object chosen_role_name = await tgui_input_list(usr, I18n.T("Select a role!"), I18n.T("Custom Setup Creation"), rolelist_dict);
+                        to_chat(usr, I18n.T(Tx.you_have_a_total_player_count_of, counterlist_sum(debug_setup)));
+                        object chosen_role_name = await tgui_input_list(usr, I18n.T(Tx.select_a_role), I18n.T(Tx.custom_setup_creation), rolelist_dict);
                         if (!Dm.truthy(chosen_role_name))
                             return dot;
                         switch (Dm.str(chosen_role_name))
@@ -205,7 +206,7 @@ public partial class datum_mafia_controller : datum
                             default:
                             {
                                 object found_path = rolelist_dict[chosen_role_name];
-                                object role_count = await tgui_input_number(usr, I18n.T("How many? Zero to cancel."), I18n.T("Custom Setup Creation"), 0, 12);
+                                object role_count = await tgui_input_number(usr, I18n.T(Tx.how_many_zero_to_cancel), I18n.T(Tx.custom_setup_creation), 0, 12);
                                 if (Dm.num(role_count) > 0)
                                     debug_setup[found_path] = role_count;
                                 break;
@@ -238,25 +239,25 @@ public partial class datum_mafia_controller : datum
                     client ghost_client = ui.user.client;
                     if (phase != MAFIA_PHASE_SETUP)
                     {
-                        to_chat(usr, span_notice(I18n.T("You cannot vote to start while a game is underway!")));
+                        to_chat(usr, span_notice(I18n.T(Tx.you_cannot_vote_to_start_while_a)));
                         return dot;
                     }
                     if (modpc == null)
                     {
                         if (!Dm.truthy(GLOB.mafia_signup[ghost_client.ckey]))
                         {
-                            to_chat(usr, span_notice(I18n.T("You must be signed up for this game to vote!")));
+                            to_chat(usr, span_notice(I18n.T(Tx.you_must_be_signed_up_for_this)));
                             return dot;
                         }
                         if (Dm.truthy(GLOB.mafia_early_votes[ghost_client.ckey]))
                         {
                             Dm.remove(ref GLOB.mafia_early_votes, ghost_client.ckey);
-                            to_chat(usr, span_notice(I18n.T("You are no longer voting to start the game early.")));
+                            to_chat(usr, span_notice(I18n.T(Tx.you_are_no_longer_voting_to_start)));
                         }
                         else
                         {
                             GLOB.mafia_early_votes[ghost_client.ckey] = ghost_client;
-                            to_chat(usr, span_notice(I18n.T("You vote to start the game early ([] out of []).", length(GLOB.mafia_early_votes), Dm.max(round(length(Dm.add(GLOB.mafia_signup, GLOB.pda_mafia_signup)) / 2f), round(MAFIA_MIN_PLAYER_COUNT / 2f)))));
+                            to_chat(usr, span_notice(I18n.T(Tx.you_vote_to_start_the_game_early, length(GLOB.mafia_early_votes), Dm.max(round(length(Dm.add(GLOB.mafia_signup, GLOB.pda_mafia_signup)) / 2f), round(MAFIA_MIN_PLAYER_COUNT / 2f)))));
                             if (Dm.truthy(check_start_votes())) //See if we have enough votes to start
                                 await forced_setup();
                         }
@@ -265,18 +266,18 @@ public partial class datum_mafia_controller : datum
                     {
                         if (!Dm.truthy(GLOB.pda_mafia_signup[modpc]))
                         {
-                            to_chat(usr, span_notice(I18n.T("You must be signed up for this game to vote!")));
+                            to_chat(usr, span_notice(I18n.T(Tx.you_must_be_signed_up_for_this)));
                             return dot;
                         }
                         if (Dm.truthy(GLOB.mafia_early_votes[modpc]))
                         {
                             Dm.remove(ref GLOB.mafia_early_votes, modpc);
-                            to_chat(usr, span_notice(I18n.T("You are no longer voting to start the game early.")));
+                            to_chat(usr, span_notice(I18n.T(Tx.you_are_no_longer_voting_to_start)));
                         }
                         else
                         {
                             GLOB.mafia_early_votes[modpc] = modpc;
-                            to_chat(usr, span_notice(I18n.T("You vote to start the game early ([] out of []).", length(GLOB.mafia_early_votes), Dm.max(round(length(Dm.add(GLOB.mafia_signup, GLOB.pda_mafia_signup)) / 2f), round(MAFIA_MIN_PLAYER_COUNT / 2f)))));
+                            to_chat(usr, span_notice(I18n.T(Tx.you_vote_to_start_the_game_early, length(GLOB.mafia_early_votes), Dm.max(round(length(Dm.add(GLOB.mafia_signup, GLOB.pda_mafia_signup)) / 2f), round(MAFIA_MIN_PLAYER_COUNT / 2f)))));
                             if (Dm.truthy(check_start_votes())) //See if we have enough votes to start
                                 await forced_setup();
                         }
@@ -306,7 +307,7 @@ public partial class datum_mafia_controller : datum
             }
             case "change_notes":
                 user_role.written_notes = sanitize_text(@params["new_notes"]);
-                user_role.send_message_to_player(I18n.T("notes saved"), balloon_alert: TRUE);
+                user_role.send_message_to_player(I18n.T(Tx.notes_saved), balloon_alert: TRUE);
                 return TRUE;
             case "send_notes_to_chat":
             {
@@ -367,7 +368,7 @@ public partial class datum_mafia_controller : datum
                 case "vote_abstain":
                     if (phase != MAFIA_PHASE_JUDGEMENT || Dm.@in(user_role, judgement_abstain_votes))
                         return dot;
-                    user_role.send_message_to_player(I18n.T("You have decided to abstain."));
+                    user_role.send_message_to_player(I18n.T(Tx.you_have_decided_to_abstain));
                     Dm.remove(ref judgement_innocent_votes, user_role);
                     Dm.remove(ref judgement_guilty_votes, user_role);
                     Dm.append(ref judgement_abstain_votes, user_role);
@@ -375,7 +376,7 @@ public partial class datum_mafia_controller : datum
                 case "vote_innocent":
                     if (phase != MAFIA_PHASE_JUDGEMENT || Dm.@in(user_role, judgement_innocent_votes))
                         return dot;
-                    user_role.send_message_to_player(I18n.T("Your vote on [] submitted as INNOCENT!", on_trial.body.real_name));
+                    user_role.send_message_to_player(I18n.T(Tx.your_vote_on_submitted_as_innocent, on_trial.body.real_name));
                     Dm.remove(ref judgement_abstain_votes, user_role); //no fakers, and...
                     Dm.remove(ref judgement_guilty_votes, user_role); //no radical centrism
                     Dm.append(ref judgement_innocent_votes, user_role);
@@ -383,7 +384,7 @@ public partial class datum_mafia_controller : datum
                 case "vote_guilty":
                     if (phase != MAFIA_PHASE_JUDGEMENT || Dm.@in(user_role, judgement_guilty_votes))
                         return dot;
-                    user_role.send_message_to_player(I18n.T("Your vote on [] submitted as GUILTY!", on_trial.body.real_name));
+                    user_role.send_message_to_player(I18n.T(Tx.your_vote_on_submitted_as_guilty, on_trial.body.real_name));
                     Dm.remove(ref judgement_abstain_votes, user_role); //no fakers, and...
                     Dm.remove(ref judgement_innocent_votes, user_role); //no radical centrism
                     Dm.append(ref judgement_guilty_votes, user_role);

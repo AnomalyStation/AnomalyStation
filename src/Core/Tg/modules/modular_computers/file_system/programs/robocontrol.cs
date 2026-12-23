@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_robocontrol;
 
 namespace Anomaly.Core.Tg;
 
@@ -141,17 +142,17 @@ public partial class datum_computer_file_program_robocontrol : datum_computer_fi
             case "changedroneaccess":
                 if (computer == null || computer.stored_id == null || id_card == null)
                 {
-                    to_chat(current_user, span_notice(I18n.T("No ID found, authorization failed.")));
+                    to_chat(current_user, span_notice(I18n.T(Tx.no_id_found_authorization_failed)));
                     return dot;
                 }
                 if (Dm.truthy(isdrone(current_user)))
                 {
-                    to_chat(current_user, span_notice(I18n.T("You can't free yourself.")));
+                    to_chat(current_user, span_notice(I18n.T(Tx.you_cant_free_yourself)));
                     return dot;
                 }
                 if (!Dm.@in(ACCESS_CE, id_card.access))
                 {
-                    to_chat(current_user, span_notice(I18n.T("Required access not found on ID.")));
+                    to_chat(current_user, span_notice(I18n.T(Tx.required_access_not_found_on_id)));
                     return dot;
                 }
                 GLOB.drone_machine_blacklist_enabled = !Dm.truthy(GLOB.drone_machine_blacklist_enabled) ? TRUE : FALSE;
@@ -163,7 +164,7 @@ public partial class datum_computer_file_program_robocontrol : datum_computer_fi
                 area current_area = get_area(current_user) as area;
                 if (current_area == null || QDELETED(current_user))
                     return dot;
-                object msg = span_boldnotice(I18n.T("NON-DRONE PING: []: [] priority alert in []!", current_user.name, @params["ping_type"], current_area.name));
+                object msg = span_boldnotice(I18n.T(Tx.non_drone_ping_priority_alert_in, current_user.name, @params["ping_type"], current_area.name));
                 _alert_drones(msg, TRUE, current_user);
                 to_chat(current_user, msg);
                 playsound(computer, Dm.resource("sound/machines/terminal/terminal_success.ogg"), 15, TRUE); // tg plays it at src, the program (a datum): its computer

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_deep_fryer;
 
 namespace Anomaly.Core.Tg;
 
@@ -107,9 +108,9 @@ public partial class obj_machinery_deepfryer : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (frying != null)
-            Dm.append(ref dot, I18n.T("You can make out \\a [] in the oil.", frying));
+            Dm.append(ref dot, I18n.T(Tx.you_can_make_out_in_the_oil, frying));
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Frying at <b>[]%</b> speed.<br>Using <b>[]</b> units of oil per second.", fry_speed * 100, oil_use)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_frying_at_speed, fry_speed * 100, oil_use)));
         return dot;
     }
 
@@ -142,10 +143,10 @@ public partial class obj_machinery_deepfryer : obj_machinery
         {
             if (!Dm.truthy(((datum_reagents)reagents).total_volume))
             {
-                to_chat(user, span_warning(I18n.T("There's nothing to dissolve [] in!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.theres_nothing_to_dissolve_in, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            user.visible_message(span_notice(I18n.T("[] drops [] into [].", user, tool, this)), span_notice(I18n.T("You dissolve [] in [].", tool, this)));
+            user.visible_message(span_notice(I18n.T(Tx.drops_into, user, tool, this)), span_notice(I18n.T(Tx.you_dissolve_in, tool, this)));
             await ((datum_reagents)tool.reagents).trans_to(this, ((datum_reagents)tool.reagents).total_volume, transferred_by: user);
             qdel(tool);
             return ITEM_INTERACT_SUCCESS;
@@ -159,13 +160,13 @@ public partial class obj_machinery_deepfryer : obj_machinery
 
         if (!Dm.truthy(((datum_reagents)reagents).has_reagent(typeof(datum_reagent_consumable_nutriment_fat), check_subtypes: TRUE)))
         {
-            to_chat(user, span_warning(I18n.T("[] has no fat or oil to fry with!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_no_fat_or_oil_to_fry, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(Dm.bitand(tool.resistance_flags, INDESTRUCTIBLE)))
         {
-            to_chat(user, span_warning(I18n.T("You don't feel it would be wise to fry []...", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_feel_it_would_be_wise, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -204,7 +205,7 @@ public partial class obj_machinery_deepfryer : obj_machinery
         {
             frying_fried = TRUE; //frying... frying... fried
             playsound(this.loc, Dm.resource("sound/machines/ding.ogg"), 50, TRUE);
-            audible_message(span_notice(I18n.T("[] dings!", this)));
+            audible_message(span_notice(I18n.T(Tx.dings, this)));
         }
         else if (cook_time >= FRYING_TIME_WARNING && !Dm.truthy(frying_burnt))
         {
@@ -215,7 +216,7 @@ public partial class obj_machinery_deepfryer : obj_machinery
                 if (HAS_TRAIT(smeller, TRAIT_ANOSMIA))
                     Dm.append(ref anosmia_havers, smeller);
             }
-            visible_message(span_warning(I18n.T("[] emits an acrid smell!", this)), ignored_mobs: anosmia_havers);
+            visible_message(span_warning(I18n.T(Tx.emits_an_acrid_smell, this)), ignored_mobs: anosmia_havers);
         }
 
         Waiting.NoSleep(use_energy(active_power_usage));
@@ -249,11 +250,11 @@ public partial class obj_machinery_deepfryer : obj_machinery
     // tg: code/modules/food_and_drinks/machinery/deep_fryer.dm:188
     public virtual void start_fry(obj_item frying_item = null, mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("You put [] into [].", frying_item, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_put_into, frying_item, this)));
         if (frying_item is obj_item_freeze_cube)
         {
             log_bomber(user, "put a freeze cube in a", this);
-            visible_message(span_userdanger(I18n.T("[] starts glowing... Oh no...", this)));
+            visible_message(span_userdanger(I18n.T(Tx.starts_glowing_oh_no, this)));
             playsound(this, Dm.resource("sound/effects/pray_chaplain.ogg"), 100);
             add_filter("entropic_ray", 10, Dm.list(Dm.kv("type", "rays"), Dm.kv("size", 35), Dm.kv("color", COLOR_VIVID_YELLOW)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(blow_up)), 5 * SECONDS, file: "code/modules/food_and_drinks/machinery/deep_fryer.dm", line: 195);
@@ -276,7 +277,7 @@ public partial class obj_machinery_deepfryer : obj_machinery
     // tg: code/modules/food_and_drinks/machinery/deep_fryer.dm:209
     public virtual async DmTask blow_up()
     {
-        visible_message(span_userdanger(I18n.T("[] blows up from the entropic reaction!", this)));
+        visible_message(span_userdanger(I18n.T(Tx.blows_up_from_the_entropic_reaction, this)));
         await explosion(this, devastation_range: 1, heavy_impact_range: 3, light_impact_range: 5, flame_range: 7);
         await deconstruct(FALSE);
     }
@@ -293,7 +294,7 @@ public partial class obj_machinery_deepfryer : obj_machinery
         datum_reagents reagents = (datum_reagents)this.reagents;
         if (frying != null)
         {
-            to_chat(user, span_notice(I18n.T("You eject [] from [].", frying, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_eject_from, frying, this)));
             await frying.forceMove(drop_location() as atom);
             if (Dm.truthy(await Adjacent(user)) && !issilicon(user))
                 await user.put_in_hands(frying);
@@ -303,19 +304,19 @@ public partial class obj_machinery_deepfryer : obj_machinery
         {
             if (user.grab_state < GRAB_AGGRESSIVE)
             {
-                to_chat(user, span_warning(I18n.T("You need a better grip to do that!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_a_better_grip_to_do)));
                 return null;
             }
             mob_living_carbon dunking_target = (mob_living_carbon)user.pulling;
             log_combat(user, dunking_target, "dunked", null, Dm.text("into []", this));
-            user.visible_message(span_danger(I18n.T("[] dunks []'s face in []!", user, dunking_target, this)));
+            user.visible_message(span_danger(I18n.T(Tx.dunks_s_face_in, user, dunking_target, this)));
             await reagents.expose(dunking_target, TOUCH);
             float bio_multiplier = Dm.num(dunking_target.getarmor(BODY_ZONE_HEAD, BIO)) * 0.01f;
             float target_temp = dunking_target.bodytemperature;
             float cold_multiplier = 1;
             if (target_temp < TCMB + 10) // a tiny bit of leeway
             {
-                dunking_target.visible_message(span_userdanger(I18n.T("[] explodes from the entropic difference! Holy fuck!", dunking_target)));
+                dunking_target.visible_message(span_userdanger(I18n.T(Tx.explodes_from_the_entropic_difference_ho, dunking_target)));
                 dunking_target.investigate_log(Dm.text("has been gibbed by entropic difference (being dunked into []).", this), INVESTIGATE_DEATHS);
                 await dunking_target.gib(DROP_ALL_REMAINS);
                 log_combat(user, dunking_target, "blew up", null, Dm.text("by dunking them into []", this));

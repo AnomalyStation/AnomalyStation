@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_client_preferences_preferred_map;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,9 +50,9 @@ public partial class datum_preference_choiced_preferred_map : datum_preference_c
         DmList display_names = Dm.list();
 
         if (config.defaultmap != null)
-            display_names[""] = I18n.T("Default ([])", config.defaultmap.map_name);
+            display_names[""] = I18n.T(Tx.@default, config.defaultmap.map_name);
         else
-            display_names[""] = I18n.T("Default");
+            display_names[""] = I18n.T(Tx.default_2);
 
         foreach (object choice in Dm.each(get_choices()))
         {
@@ -62,7 +63,7 @@ public partial class datum_preference_choiced_preferred_map : datum_preference_c
 
             string map_name = map_config.map_name;
             if (map_config.voteweight <= 0)
-                map_name += I18n.T(" (disabled)");
+                map_name += I18n.T(Tx.disabled);
             display_names[choice] = map_name;
         }
 

@@ -1,0 +1,14 @@
+as-you-pull-the-starting-cord-dangling = As you pull the starting cord dangling from { $a1 }, { $a2 }.
+it-begins-to-whirr = it begins to whirr
+the-chain-stops-moving = the chain stops moving
+smashes-into-neck-destroying-esophagus-i = { $a1 } smashes { $a2 } into { $a3 } neck, destroying { $a4 } esophagus! It looks like { $a5 } trying to commit suicide!
+begins-to-shred-with-it-looks-like = { $a1 } begins to shred { $a2 } with { $a3 }! It looks like { $a4 } trying to commit suicide!
+begins-to-tear-head-off-with-it = { $a1 } begins to tear { $a2 } head off with { $a3 }! It looks like { $a4 } trying to commit suicide!
+realises-that-cannot-cut-off-head-becaus = { $a1 } realises that { $a2 } cannot cut off { $a3 } head because { $a4 } { $a5 }n't have one!
+tries-in-vain-to-cut-off-head = { $a1 } tries in vain to cut off { $a2 } head but perishes in the attempt!
+cutting-off-head = cutting off head...
+s-head-is-attached-too-firmly-to = { $a1 }'s head is attached too firmly to cut off!
+ranged-attacks-just-make-angrier = Ranged attacks just make { $a1 } angrier!
+you-grip-the-weapon-too-hard-and = You grip the weapon too hard and accidentally drop it!
+you-horrifically-tear-yourself-with = You horrifically tear yourself with { $a1 }!
+weapon-broken = weapon broken!

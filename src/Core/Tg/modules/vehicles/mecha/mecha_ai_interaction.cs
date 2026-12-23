@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mecha_ai_interaction;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,30 +38,30 @@ public partial class obj_vehicle_sealed_mecha
 
         if (data_tracker == null && !Dm.truthy(ai.can_dominate_mechs))
         {
-            to_chat(user, span_warning(I18n.T("You cannot interface this exosuit without tracking beacons installed.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_interface_this_exosuit_withou)));
             return null;
         }
 
         if (data_tracker != null || Dm.truthy(ai.can_dominate_mechs))
         {
-            output.Add(span_notice(Dm.text("[] []", icon2html(this, user), I18n.T("[] Exosuit Status Report\n", name))));
+            output.Add(span_notice(Dm.text("[] []", icon2html(this, user), I18n.T(Tx.exosuit_status_report, name))));
             output.Add(data_tracker != null ? await data_tracker.get_mecha_info() : null);
         }
 
         if (Dm.truthy(ai.can_dominate_mechs))
         {
             if (data_tracker != null)
-                output.Add(span_danger(I18n.T("\nWarning: Tracking detected. Enter at your own risk.")));
+                output.Add(span_danger(I18n.T(Tx.warning_tracking_detected_enter_at_your)));
         }
 
         if (Dm.truthy(ai.can_dominate_mechs))
-            output.Add(Dm.text("\n<a href='byond://?src=[];ai_take_control=[]'>[]</a>", REF(user), REF(this), span_warning(I18n.T("\\[INITIALIZE CONTROL OVERRIDE\\]"))));
+            output.Add(Dm.text("\n<a href='byond://?src=[];ai_take_control=[]'>[]</a>", REF(user), REF(this), span_warning(I18n.T(Tx.initialize_control_override))));
         else if (control_tracker == null)
-            output.Add(span_warning(I18n.T("\n\\[UNABLE TO CONTROL - NO AI TRACKING BEACONS INSTALLED\\]")));
+            output.Add(span_warning(I18n.T(Tx.unable_to_control_no_ai_tracking_beacons)));
         else if (length(return_occupants()) >= max_occupants)
-            output.Add(span_warning(I18n.T("\n\\[UNABLE TO CONTROL - OCCUPIED\\]")));
+            output.Add(span_warning(I18n.T(Tx.unable_to_control_occupied)));
         else
-            output.Add(Dm.text("\n<a href='byond://?src=[];ai_take_control=[]'>[]</a>", REF(user), REF(this), span_boldnotice(I18n.T("\\[TAKE DIRECT CONTROL\\]"))));
+            output.Add(Dm.text("\n<a href='byond://?src=[];ai_take_control=[]'>[]</a>", REF(user), REF(this), span_boldnotice(I18n.T(Tx.take_direct_control))));
 
         to_chat(user, boxed_message(jointext(output, "\n")));
         return null;
@@ -78,7 +79,7 @@ public partial class obj_vehicle_sealed_mecha
         {
             if (!Dm.truthy(Dm.bitand(mecha_flags, PANEL_OPEN))) //Mech must be in maint mode to allow carding.
             {
-                to_chat(user, span_warning(I18n.T("[] must have maintenance protocols active in order to allow a transfer.", name)));
+                to_chat(user, span_warning(I18n.T(Tx.must_have_maintenance_protocols_active_i, name)));
                 return dot;
             }
             DmList ai_pilots = Dm.list();
@@ -86,11 +87,11 @@ public partial class obj_vehicle_sealed_mecha
                 ai_pilots.Add(aipilot);
             if (length(ai_pilots) == 0) //Mech does not have an AI for a pilot
             {
-                to_chat(user, span_warning(I18n.T("No AI detected in \\the []'s onboard computer.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.no_ai_detected_in_s_onboard_computer, this)));
                 return dot;
             }
             if (length(ai_pilots) > 1) //Input box for multiple AIs, but if there's only one we'll default to them.
-                AI = await tgui_input_list(user, I18n.T("Which AI do you wish to card?"), I18n.T("AI Selection"), sort_list(ai_pilots) as DmList) as mob_living_silicon_ai;
+                AI = await tgui_input_list(user, I18n.T(Tx.which_ai_do_you_wish_to_card), I18n.T(Tx.ai_selection), sort_list(ai_pilots) as DmList) as mob_living_silicon_ai;
             else
                 AI = ai_pilots[1] as mob_living_silicon_ai;
             if (AI == null)
@@ -108,8 +109,8 @@ public partial class obj_vehicle_sealed_mecha
             card.AI = AI;
             AI.controlled_equipment = null;
             AI.remote_control = null;
-            to_chat(AI, span_notice(I18n.T("You have been downloaded to a mobile storage device. Wireless connection offline.")));
-            to_chat(user, Dm.text("[]: [] ([].exe) removed from [] and stored within local memory.", span_boldnotice(I18n.T("Transfer successful")), AI.name, rand(1000, 9999), name));
+            to_chat(AI, span_notice(I18n.T(Tx.you_have_been_downloaded_to_a_mobile)));
+            to_chat(user, Dm.text("[]: [] ([].exe) removed from [] and stored within local memory.", span_boldnotice(I18n.T(Tx.transfer_successful)), AI.name, rand(1000, 9999), name));
             return dot;
         }
         else if (Dm.eq(interaction, AI_MECH_HACK)) //Called by AIs on the mech
@@ -117,8 +118,8 @@ public partial class obj_vehicle_sealed_mecha
             AI.create_core_link(Dm.@new<obj_structure_ai_core>(AI.loc, CORE_STATE_FINISHED, AI.make_mmi()));
             if (Dm.truthy(AI.can_dominate_mechs) && Dm.truthy(LAZYLEN(occupants))) //Oh, I am sorry, were you using that?
             {
-                to_chat(AI, span_warning(I18n.T("Occupants detected! Forced ejection initiated!")));
-                to_chat(occupants, span_danger(I18n.T("You have been forcibly ejected!")));
+                to_chat(AI, span_warning(I18n.T(Tx.occupants_detected_forced_ejection_initi)));
+                to_chat(occupants, span_danger(I18n.T(Tx.you_have_been_forcibly_ejected)));
                 foreach (mob ejectee in Dm.each<mob>(occupants))
                     await mob_exit(ejectee, silent: TRUE, randomstep: TRUE, forced: TRUE); //IT IS MINE, NOW. SUCK IT, RD!
             }
@@ -128,31 +129,31 @@ public partial class obj_vehicle_sealed_mecha
             AI = card.AI;
             if (AI == null)
             {
-                to_chat(user, span_warning(I18n.T("There is no AI currently installed on this device.")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_no_ai_currently_installed_on)));
                 return dot;
             }
             if (!Dm.truthy(Dm.bitand(mecha_flags, AI_COMPATIBLE))) //If the mech isn't compatible with an AI transfer, early return.
             {
-                to_chat(user, span_warning(I18n.T("An AI cannot be installed into [].", this)));
+                to_chat(user, span_warning(I18n.T(Tx.an_ai_cannot_be_installed_into, this)));
                 return dot;
             }
             if (AI.deployed_shell != null) //Recall AI if shelled so it can be checked for a client
                 AI.disconnect_shell();
             if (IS_UNCONSCIOUS_OR_CRIT(AI) || AI.client == null)
             {
-                to_chat(user, span_warning(I18n.T("[] is currently unresponsive, and cannot be uploaded.", AI.name)));
+                to_chat(user, span_warning(I18n.T(Tx.is_currently_unresponsive_and_cannot_be, AI.name)));
                 return dot;
             }
             if ((Dm.num(LAZYLEN(occupants)) >= max_occupants) || Dm.truthy(dna_lock)) //Normal AIs cannot steal mechs!
             {
                 to_chat(user, span_warning(Dm.num(LAZYLEN(occupants)) >= max_occupants
-                    ? I18n.T("Access denied. [] is currently fully occupied.", name)
-                    : I18n.T("Access denied. [] is secured with a DNA lock.", name)));
+                    ? I18n.T(Tx.access_denied_is_currently_fully_occupie, name)
+                    : I18n.T(Tx.access_denied_is_secured_with_a_dna, name)));
                 return dot;
             }
             AI.set_control_disabled(FALSE);
             AI.radio_enabled = TRUE;
-            to_chat(user, Dm.text("[]: [] ([].exe) installed and executed successfully. Local copy has been removed.", span_boldnotice(I18n.T("Transfer successful")), AI.name, rand(1000, 9999)));
+            to_chat(user, Dm.text("[]: [] ([].exe) installed and executed successfully. Local copy has been removed.", span_boldnotice(I18n.T(Tx.transfer_successful)), AI.name, rand(1000, 9999)));
             card.AI = null;
         }
         await ai_enter_mech(AI);
@@ -176,12 +177,12 @@ public partial class obj_vehicle_sealed_mecha
         await add_occupant(AI);
 
         DmList output = Dm.list();
-        output.Add(span_bold(I18n.T("You have been uploaded to the exosuits onboard computer.\n")));
-        output.Add(I18n.T("• Press the middle mouse button or the action button on your HUD panel to toggle equipment safety."));
-        output.Add(I18n.T("• Clicks with safety enabled will pass AI commands as usual."));
+        output.Add(span_bold(I18n.T(Tx.you_have_been_uploaded_to_the_exosuits)));
+        output.Add(I18n.T(Tx.press_the_middle_mouse_button_or_the));
+        output.Add(I18n.T(Tx.clicks_with_safety_enabled_will_pass_ai));
 
         if (Dm.truthy(AI.can_dominate_mechs))
-            output.Add(Dm.text("• []", span_warning(I18n.T("Do not attempt to leave the station sector."))));
+            output.Add(Dm.text("• []", span_warning(I18n.T(Tx.do_not_attempt_to_leave_the_station))));
 
         to_chat(AI, boxed_message(jointext(output, "\n")));
     }

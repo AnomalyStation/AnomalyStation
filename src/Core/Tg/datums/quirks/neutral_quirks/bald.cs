@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_neutral_quirks_bald;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_quirk_item_quirk_bald : datum_quirk_item_quirk
     // tg: code/datums/quirks/neutral_quirks/bald.dm:33
     public override async DmTask give_item_to_holder(object quirk_item = null, DmList valid_slots = null, object flavour_text = null, string default_location = null, float? notify_player = null)
     {
-        default_location ??= I18n.T("at your feet");
+        default_location ??= I18n.T(Tx.at_your_feet);
         notify_player ??= TRUE;
         bool any_head = false;
         // tg indexes the plain list of LOCATION_ strings by each of its own entries, which reads null, so this never finds the

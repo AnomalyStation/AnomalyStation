@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_launchpad_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_machinery_computer_launchpad : obj_machinery_computer
     public override async DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
     {
         await DmTask.CompletedTask;
-        to_chat(user, span_warning(I18n.T("You are too primitive to use this computer!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_are_too_primitive_to_use_this)));
         return null;
     }
 
@@ -47,7 +48,7 @@ public partial class obj_machinery_computer_launchpad : obj_machinery_computer
         {
             Dm.combine(ref launchpads, multitool.buffer);
             multitool.set_buffer(null);
-            to_chat(user, span_notice(I18n.T("You upload the data from the [] buffer.", multitool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_upload_the_data_from_the_buffer, multitool)));
             return ITEM_INTERACT_SUCCESS;
         }
         return dot;

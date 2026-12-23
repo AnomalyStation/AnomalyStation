@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_burglar_finesse;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,8 +29,8 @@ public partial class datum_action_cooldown_spell_pointed_burglar_finesse : datum
         var victim = (mob_living_carbon_human)cast_on;
         if (Dm.truthy(victim.can_block_magic(antimagic_flags)))
         {
-            to_chat(victim, span_danger(I18n.T("You feel a light tug, but are otherwise fine, you were protected by holiness!")));
-            to_chat(owner, span_danger(I18n.T("[] is protected by holy forces!", victim)));
+            to_chat(victim, span_danger(I18n.T(Tx.you_feel_a_light_tug_but_are)));
+            to_chat(owner, span_danger(I18n.T(Tx.is_protected_by_holy_forces, victim)));
             return FALSE;
         }
 
@@ -41,8 +42,8 @@ public partial class datum_action_cooldown_spell_pointed_burglar_finesse : datum
         if (item == null)
             return FALSE;
 
-        to_chat(victim, span_warning(I18n.T("Your [] feels lighter...", storage_item)));
-        to_chat(owner, span_notice(I18n.T("With a blink, you pull [] out of []'[] []...", item, victim, victim.p_s(), storage_item)));
+        to_chat(victim, span_warning(I18n.T(Tx.your_feels_lighter, storage_item)));
+        to_chat(owner, span_notice(I18n.T(Tx.with_a_blink_you_pull_out_of, item, victim, victim.p_s(), storage_item)));
         await (owner as mob).put_in_active_hand(item);
         return dot;
     }

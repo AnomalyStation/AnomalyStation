@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_berserker;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class obj_item_clothing_head_hooded_berserker : obj_item_clothing
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Berserk mode is []% charged.", berserk_charge)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.berserk_mode_is_charged, berserk_charge)));
         return dot;
     }
 
@@ -92,7 +93,7 @@ public partial class obj_item_clothing_head_hooded_berserker : obj_item_clothing
         if (berserk_charge >= MAX_BERSERK_CHARGE)
         {
             datum_action_item_action_berserk_mode ragemode = Dm.locate<datum_action_item_action_berserk_mode>(actions);
-            to_chat(owner, span_cult_large(I18n.T("Berserk mode is fully charged.")));
+            to_chat(owner, span_cult_large(I18n.T(Tx.berserk_mode_is_fully_charged)));
             balloon_alert(owner, "berserk charged");
             if (ragemode != null)
                 await ragemode.build_all_button_icons(UPDATE_BUTTON_STATUS);
@@ -112,7 +113,7 @@ public partial class obj_item_clothing_head_hooded_berserker : obj_item_clothing
     public virtual void berserk_mode(mob_living_carbon_human user = null)
     {
         datum_action_item_action_berserk_mode ragemode = Dm.locate<datum_action_item_action_berserk_mode>(actions);
-        to_chat(user, span_cult(I18n.T("You enter berserk mode.")));
+        to_chat(user, span_cult(I18n.T(Tx.you_enter_berserk_mode)));
         playsound(user, Dm.resource("sound/effects/magic/staff_healing.ogg"), 50);
         Waiting.NoSleep(user.add_movespeed_modifier(typeof(datum_movespeed_modifier_berserk)));
         MODIFY_PHYSIOLOGY(user, BRUTE, 0.5f);
@@ -138,7 +139,7 @@ public partial class obj_item_clothing_head_hooded_berserker : obj_item_clothing
         datum_action_item_action_berserk_mode ragemode = Dm.locate<datum_action_item_action_berserk_mode>(actions);
         if (ragemode != null)
             Waiting.NoSleep(ragemode.build_all_button_icons(UPDATE_BUTTON_STATUS));
-        to_chat(user, span_cult(I18n.T("You exit berserk mode.")));
+        to_chat(user, span_cult(I18n.T(Tx.you_exit_berserk_mode)));
         playsound(user, Dm.resource("sound/effects/magic/summonitems_generic.ogg"), 50);
         user.remove_movespeed_modifier(typeof(datum_movespeed_modifier_berserk));
         MODIFY_PHYSIOLOGY(user, BRUTE, 2);

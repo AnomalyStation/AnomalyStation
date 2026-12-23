@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_megafauna_demonic_frost_miner;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,11 +22,11 @@ public partial class obj_item_resurrection_crystal : obj_item
     {
         if (!iscarbon(user))
         {
-            to_chat(user, span_notice(I18n.T("A dark presence stops you from absorbing the crystal.")));
+            to_chat(user, span_notice(I18n.T(Tx.a_dark_presence_stops_you_from_absorbing)));
             return null;
         }
         await forceMove(user);
-        to_chat(user, span_notice(I18n.T("You feel a bit safer... but a demonic presence lurks in the back of your head...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_feel_a_bit_safer_but_a)));
         RegisterSignal(user, COMSIG_LIVING_DEATH, nameof(resurrect));
         return null;
     }
@@ -37,10 +38,10 @@ public partial class obj_item_resurrection_crystal : obj_item
     {
         if (Dm.truthy(gibbed))
         {
-            to_chat(user, span_notice(I18n.T("This power cannot be used if your entire mortal body is disintegrated...")));
+            to_chat(user, span_notice(I18n.T(Tx.this_power_cannot_be_used_if_your)));
             return;
         }
-        user.visible_message(span_notice(I18n.T("You see []'s soul dragged out of their body!", user)), span_notice(I18n.T("You feel your soul dragged away to a fresh body!")));
+        user.visible_message(span_notice(I18n.T(Tx.you_see_s_soul_dragged_out_of, user)), span_notice(I18n.T(Tx.you_feel_your_soul_dragged_away_to)));
         System.Type typepath = user.type;
         mob_living_carbon clone = Dm.@new(typepath, user.loc) as mob_living_carbon;
         clone.real_name = user.real_name;
@@ -50,7 +51,7 @@ public partial class obj_item_resurrection_crystal : obj_item
         Waiting.NoSleep(user.forceMove(T));
         Waiting.NoSleep(user.revive(ADMIN_HEAL_ALL));
         user.set_species(typeof(datum_species_shadow)); // INVOKE_ASYNC; set_species never sleeps here
-        to_chat(user, span_notice(I18n.T("You blink and find yourself in []... feeling a bit darker.", get_area_name(T))));
+        to_chat(user, span_notice(I18n.T(Tx.you_blink_and_find_yourself_in_feeling, get_area_name(T))));
         Waiting.NoSleep(clone.dust());
         qdel(this);
     }
@@ -91,7 +92,7 @@ public partial class obj_item_clothing_shoes_winterboots_ice_boots_ice_trail : o
     {
         await DmTask.CompletedTask;
         on = Dm.truthy(on) ? FALSE : TRUE;
-        to_chat(user, span_notice(Dm.truthy(on) ? I18n.T("You activate [].", this) : I18n.T("You deactivate [].", this)));
+        to_chat(user, span_notice(Dm.truthy(on) ? I18n.T(Tx.you_activate, this) : I18n.T(Tx.you_deactivate, this)));
         return null;
     }
 
@@ -99,7 +100,7 @@ public partial class obj_item_clothing_shoes_winterboots_ice_boots_ice_trail : o
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(Dm.truthy(on) ? I18n.T("The shoes are enabled.") : I18n.T("The shoes are disabled.")));
+        Dm.append(ref dot, span_notice(Dm.truthy(on) ? I18n.T(Tx.the_shoes_are_enabled) : I18n.T(Tx.the_shoes_are_disabled)));
         return dot;
     }
 

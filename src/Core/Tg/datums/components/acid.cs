@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_acid;
 
 namespace Anomaly.Core.Tg;
 
@@ -273,27 +274,27 @@ public partial class datum_component_acid : datum_component
         parent_integrity -= Dm.num(seconds_per_tick);
         if (parent_integrity <= 0)
         {
-            target_turf.visible_message(span_warning(I18n.T("[] collapses under its own weight into a puddle of goop and undigested debris!", target_turf)));
+            target_turf.visible_message(span_warning(I18n.T(Tx.collapses_under_its_own_weight_into_a, target_turf)));
             await target_turf.acid_melt();
         }
         else if (parent_integrity <= 4 && stage <= 3)
         {
-            target_turf.visible_message(span_warning(I18n.T("[] begins to crumble under the acid!", target_turf)));
+            target_turf.visible_message(span_warning(I18n.T(Tx.begins_to_crumble_under_the_acid, target_turf)));
             stage = 4;
         }
         else if (parent_integrity <= 8 && stage <= 2)
         {
-            target_turf.visible_message(span_warning(I18n.T("[] is struggling to withstand the acid!", target_turf)));
+            target_turf.visible_message(span_warning(I18n.T(Tx.is_struggling_to_withstand_the_acid, target_turf)));
             stage = 3;
         }
         else if (parent_integrity <= 16 && stage <= 1)
         {
-            target_turf.visible_message(span_warning(I18n.T("[] is being melted by the acid!", target_turf)));
+            target_turf.visible_message(span_warning(I18n.T(Tx.is_being_melted_by_the_acid, target_turf)));
             stage = 2;
         }
         else if (parent_integrity <= 24 && stage == 0)
         {
-            target_turf.visible_message(span_warning(I18n.T("[] is holding up against the acid!", target_turf)));
+            target_turf.visible_message(span_warning(I18n.T(Tx.is_holding_up_against_the_acid, target_turf)));
             stage = 1;
         }
     }
@@ -310,7 +311,7 @@ public partial class datum_component_acid : datum_component
     // tg: code/datums/components/acid.dm:220
     public virtual void on_examine(atom source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_danger(I18n.T("[] covered in a corrosive liquid!", source.p_Theyre())));
+        Dm.append(examine_list, span_danger(I18n.T(Tx.covered_in_a_corrosive_liquid, source.p_Theyre())));
     }
 
     /// Makes it possible to clean acid off of objects.
@@ -346,7 +347,7 @@ public partial class datum_component_acid : datum_component
             return NONE;
 
         Waiting.NoSleep(user.apply_damage(5, BURN, user.get_active_hand()));
-        to_chat(user, span_userdanger(I18n.T("The acid on \\the [] burns your hand!", source)));
+        to_chat(user, span_userdanger(I18n.T(Tx.the_acid_on_burns_your_hand, source)));
         Waiting.Detach(user.emote("scream"));
         playsound(source, SFX_SEAR, 50, TRUE);
         return COMPONENT_CANCEL_ATTACK_CHAIN;
@@ -372,7 +373,7 @@ public partial class datum_component_acid : datum_component
         if (!Dm.truthy(await crosser.acid_act(acid_power, acid_used, FEET)))
             return;
         playsound(crosser, SFX_SEAR, 50, TRUE);
-        to_chat(crosser, span_userdanger(I18n.T("The acid on \\the [] burns you!", parent)));
+        to_chat(crosser, span_userdanger(I18n.T(Tx.the_acid_on_burns_you, parent)));
         set_volume(max(Dm.num(acid_volume) - acid_used, 10));
     }
 }

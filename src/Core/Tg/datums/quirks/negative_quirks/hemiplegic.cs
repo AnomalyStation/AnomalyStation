@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_hemiplegic;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_quirk_hemiplegic : datum_quirk
 
         var human_holder = quirk_holder as mob_living_carbon_human;
 
-        medical_record_text = I18n.T("Patient has an untreatable impairment in motor function on the [] half of their body.",
+        medical_record_text = I18n.T(Tx.patient_has_an_untreatable_impairment_in,
             Dm.initial(side_choice, (datum_brain_trauma_severe_paralysis p) => p.paralysis_type));
         await human_holder.gain_trauma(side_choice, TRAUMA_RESILIENCE_ABSOLUTE);
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cards_deck_wizoff;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,15 +33,15 @@ public partial class obj_item_toy_singlecard_wizoff_ruleset : obj_item_toy_singl
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("Remember the rules of Wiz-Off!")));
-        dot.Add(span_info(I18n.T("Each player draws 5 cards.")));
-        dot.Add(span_info(I18n.T("There are five rounds. Each round, a player selects a card to play, and the winner is selected based on the following rules:")));
-        dot.Add(span_info(I18n.T("Defensive beats Offensive!")));
-        dot.Add(span_info(I18n.T("Offensive beats Utility!")));
-        dot.Add(span_info(I18n.T("Utility beats Defensive!")));
-        dot.Add(span_info(I18n.T("If both players play the same type of spell, the higher number wins!")));
-        dot.Add(span_info(I18n.T("The player who wins the most of the 5 rounds wins the game!")));
-        dot.Add(span_notice(I18n.T("Now get ready to battle for the fate of the universe: Wiz-Off!")));
+        dot.Add(span_notice(I18n.T(Tx.remember_the_rules_of_wiz_off)));
+        dot.Add(span_info(I18n.T(Tx.each_player_draws_5_cards)));
+        dot.Add(span_info(I18n.T(Tx.there_are_five_rounds_each_round_a)));
+        dot.Add(span_info(I18n.T(Tx.defensive_beats_offensive)));
+        dot.Add(span_info(I18n.T(Tx.offensive_beats_utility)));
+        dot.Add(span_info(I18n.T(Tx.utility_beats_defensive)));
+        dot.Add(span_info(I18n.T(Tx.if_both_players_play_the_same_type)));
+        dot.Add(span_info(I18n.T(Tx.the_player_who_wins_the_most_of)));
+        dot.Add(span_notice(I18n.T(Tx.now_get_ready_to_battle_for_the)));
         return dot;
     }
 }

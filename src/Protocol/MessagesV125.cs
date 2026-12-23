@@ -1,0 +1,57 @@
+namespace Anomaly.Protocol;
+
+// Version 125 (docs/ai/specs/protocol.md section 129): game text in the client's language.
+// - ActionKind.Language (client to server, Control): whether the client shows a language other than English
+//   (ActionMessage.Localized). The server then sends that client its chat lines and balloon alerts as KeyedText.
+// - MessageId.KeyedText (server to client, Control): a ServerText with, for the parts of the line the server
+//   knows the making of, the text's key and the arguments behind the English text (docs/ai/specs/localization.md 3.4).
+//   The client renders its language's text of that key with them; a part it has no translation for stays English.
+
+/// <summary>What an argument of a <see cref="TextRecord"/> is, which decides how a client may translate it.</summary>
+public enum TextArgKind : byte
+{
+    /// <summary>Text that is never translated: what a player wrote, or anything of unknown origin.</summary>
+    Raw = 0,
+    /// <summary>The bare name of an atom, with its gender: a language may put it in a grammatical form.</summary>
+    Name = 1,
+    /// <summary>A number: <see cref="TextArg.Text"/> is how English shows it, <see cref="TextArg.Number"/> chooses number forms.</summary>
+    Number = 2,
+    /// <summary>A text of the game with its own record (<see cref="TextArg.Nested"/>); <see cref="TextArg.Text"/> is its English.</summary>
+    Nested = 3,
+}
+
+/// <summary>One argument of a <see cref="TextRecord"/>.</summary>
+/// <param name="Gender">tg's gender of the atom named (<c>male</c>, <c>female</c>, <c>neuter</c>, <c>plural</c>), for a name; else null.</param>
+public readonly record struct TextArg(TextArgKind Kind, string Text, float Number = 0, string Gender = null, TextRecord Nested = null);
+
+/// <summary>
+/// The key and the arguments behind one English text. The key is sent as the 64-bit hash of its id (the core's
+/// <c>TextKey.Hash</c>), not as text: the client has every text of its language by the same id.
+/// </summary>
+public sealed record TextRecord(ulong Key, TextArg[] Args);
+
+/// <summary>
+/// A part of a line's HTML with the record behind it. <paramref name="Part"/> is the part's place in the walk over
+/// the line (<c>LocaleHtml.Translate</c> with a lookup that answers nothing visits the parts in a fixed order, the
+/// same on both sides), so the part's text is not sent again.
+/// </summary>
+public readonly record struct TextRun(int Part, TextRecord Record);
+
+/// <summary>
+/// A <see cref="ServerText"/> with the keys and parameters of its parts, for a client that shows another language. The
+/// server translates nothing and knows no language: the HTML is the English line, and each run names the key and
+/// the arguments that made a part of it, which the client renders in its own language.
+/// </summary>
+public readonly record struct KeyedText(string Type, string Html, TextRun[] Runs);
+
+/// <summary>The bounds of <see cref="KeyedText"/>.</summary>
+public static class TextRecords
+{
+    public const int MaxRuns = 32;
+    public const int MaxArgs = 32;
+    /// <summary>How deep a record may hold records; a deeper one is sent as plain text.</summary>
+    public const int MaxDepth = 3;
+    /// <summary>How many parts a line's walk may have for a run to name one.</summary>
+    public const int MaxParts = 4096;
+    public const int MaxGenderBytes = 16;
+}

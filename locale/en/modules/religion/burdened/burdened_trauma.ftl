@@ -1,0 +1,14 @@
+you-feel-no-weight-on-your-shoulders = You feel no weight on your shoulders. You are not feeling { $a1 }'s suffering.
+you-begin-to-feel-the-scars-on = You begin to feel the scars on { $a1 }. You must continue to burden yourself.
+the-weight-on-your-shoulders-feels-light = The weight on your shoulders feels lighter. You are barely feeling { $a1 }'s suffering.
+you-have-done-well-to-understand-you = You have done well to understand { $a1 }. You are almost at a breakthrough.
+the-weight-on-your-shoulders-feels-light-2 = The weight on your shoulders feels lighter. You have lost some universal truths.
+your-suffering-is-only-a-fraction-of = Your suffering is only a fraction of { $a1 }'s, and yet the universal truths are coming to you.
+the-weight-on-your-shoulders-feels-light-3 = The weight on your shoulders feels lighter. You feel like you're about to forget.
+it-hurts-each-ounce-of-pain-a = It hurts, each ounce of pain a lesson told. How does { $a1 } bear this weight?
+the-weight-on-your-shoulders-feels-light-4 = The weight on your shoulders feels lighter. You're growing further from your goal.
+your-body-is-a-canvas-of-loss = Your body is a canvas of loss. You are almost at a breakthrough.
+your-suffering-is-respectful-your-scars = Your suffering is respectful, your scars immaculate. More universal truths are clear, but you do not fully understand yet.
+the-weight-on-your-shoulders-is-immense = The weight on your shoulders is immense. { $a1 } is shattered across the cosmos.
+youre-on-the-cusp-of-another-breakthroug = You're on the cusp of another breakthrough. { $a1 } lost everything.
+you-have-finally-broken-yourself-enough = You have finally broken yourself enough to understand { $a1 }. It's all so clear to you.

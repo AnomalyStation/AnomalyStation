@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_food_processable;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class datum_element_processable : datum_element
             obj_item_storage_bag_tray found_tray = Dm.locate<obj_item_storage_bag_tray>(found_location is var or__1 && Dm.truthy(or__1) ? or__1 : (object)Dm.locate<obj_item_plate_oven_tray>(found_location));
             if (!found_turf && found_location is not obj_item_storage_bag_tray || found_turf && !(found_table != null || found_tray != null))
             {
-                to_chat(user, span_notice(I18n.T("You cannot make [] here! You need a table or at least a tray.", Dm.initial(result_atom_type, (atom a) => a.name))));
+                to_chat(user, span_notice(I18n.T(Tx.you_cannot_make_here_you_need_a, Dm.initial(result_atom_type, (atom a) => a.name))));
                 return;
             }
         }
@@ -122,16 +123,16 @@ public partial class datum_element_processable : datum_element
         if (Dm.num(amount_created) > 1)
         {
             if (Dm.eq(result_gender, PLURAL))
-                Dm.append(ref examine_list, span_notice(I18n.T("It can be turned into [] [] with []!", amount_created, result_name, span_bold(tool_desc))));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_can_be_turned_into_with, amount_created, result_name, span_bold(tool_desc))));
             else
-                Dm.append(ref examine_list, span_notice(I18n.T("It can be turned into [] [][] with []!", amount_created, result_name, plural_s(result_name), span_bold(tool_desc))));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_can_be_turned_into_with_2, amount_created, result_name, plural_s(result_name), span_bold(tool_desc))));
         }
         else
         {
             if (Dm.eq(result_gender, PLURAL))
-                Dm.append(ref examine_list, span_notice(I18n.T("It can be turned into some [] with []!", result_name, span_bold(tool_desc))));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_can_be_turned_into_some_with, result_name, span_bold(tool_desc))));
             else
-                Dm.append(ref examine_list, span_notice(I18n.T("It can be turned into \\a [] with []!", result_name, span_bold(tool_desc))));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_can_be_turned_into_with_3, result_name, span_bold(tool_desc))));
         }
     }
 

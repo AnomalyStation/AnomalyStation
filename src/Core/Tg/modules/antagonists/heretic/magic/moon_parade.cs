@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_moon_parade;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class obj_projectile_moon_parade : obj_projectile
         // Anti-magic destroys the projectile for consistency and counterplay
         if (Dm.truthy(victim.can_block_magic(MAGIC_RESISTANCE_MOON)))
         {
-            visible_message(span_warning(I18n.T("The parade hits [] and a sudden wave of clarity comes over you!", victim)));
+            visible_message(span_warning(I18n.T(Tx.the_parade_hits_and_a_sudden_wave, victim)));
             return PROJECTILE_DELETE_WITHOUT_HITTING;
         }
 

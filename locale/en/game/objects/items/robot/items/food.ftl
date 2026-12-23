@@ -1,0 +1,16 @@
+no-treats-left-in-storage = No treats left in storage!
+eat-the-ice-cream = Eat the ice cream.
+dispenses-a-treat-into-the-hands-of = { $a1 } dispenses a treat into the hands of { $a2 }.
+you-dispense-a-treat-into-the-hands = You dispense a treat into the hands of { $a1 }.
+you-hear-a-click = You hear a click.
+dispenses-a-treat = { $a1 } dispenses a treat.
+you-dispense-a-treat = You dispense a treat.
+not-enough-lollipops-left = Not enough lollipops left!
+blasts-a-flying-lollipop-at = { $a1 } blasts a flying lollipop at { $a2 }!
+not-enough-gumballs-left = Not enough gumballs left!
+shoots-a-high-velocity-gumball-at = { $a1 } shoots a high-velocity gumball at { $a2 }!
+not-enough-power = Not enough power.
+module-is-now-throwing-lollipops = Module is now throwing lollipops.
+module-is-now-blasting-gumballs = Module is now blasting gumballs.
+module-is-now-dispensing-ice-cream = Module is now dispensing ice cream.
+module-is-now-dispensing-lollipops = Module is now dispensing lollipops.

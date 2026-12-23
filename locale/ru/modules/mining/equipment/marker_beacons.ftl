@@ -1,0 +1,18 @@
+# machine draft
+you-need-more-space-to-place-a = Вам нужно больше места, чтобы поставить здесь { CASE($a1, "acc") }.
+# machine draft
+there-is-already-a-here = Здесь уже есть { $a1 }.
+# machine draft
+you-activate-and-anchor-in-place = Вы активируете и закрепляете { CASE($a1, "acc") } { CASE($a2, "acc") } на месте.
+# machine draft
+choose-a-color = Выберите цвет
+# machine draft
+beacon-color = Цвет маяка
+# machine draft
+alt-click-to-select-a-color-current = Alt-клик, чтобы выбрать цвет. Текущий цвет: { $a1 }.
+# machine draft
+you-start-picking-up = Вы начинаете поднимать { CASE($a1, "acc") }...
+# machine draft
+looks-like-this-used-to-be-some = {"\u000A"}Похоже, когда-то это был { $a1 }.
+# machine draft
+is-disintegrated-by = { CAPITALIZE(CASE($a1, "nom")) } дезинтегрируется { CASE($a2, "ins") }!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_pai_shell;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
     {
         if (!Dm.truthy(possible_chassis[chassis]))
         {
-            to_chat(user, span_warning(I18n.T("[]'s current form isn't able to be carried!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_current_form_isnt_able_to_be, this)));
             return FALSE;
         }
         return await base.mob_try_pickup(user, instant);
@@ -37,7 +38,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         base.update_resting();
         update_appearance(UPDATE_ICON_STATE);
         if (loc != card)
-            visible_message(span_notice(I18n.T("[] []", this, Dm.truthy(resting) ? "lays down for a moment..." : "perks up from the ground.")));
+            visible_message(span_notice(I18n.T(Tx.text, this, Dm.truthy(resting) ? "lays down for a moment..." : "perks up from the ground.")));
     }
 
     // tg: code/modules/pai/shell.dm:16
@@ -125,7 +126,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
             await fold_out(force);
             return FALSE;
         }
-        visible_message(span_notice(I18n.T("[] dematerialises!", this)));
+        visible_message(span_notice(I18n.T(Tx.dematerialises, this)));
         await stop_pulling();
         if (ispickedupmob(loc))
         {
@@ -189,7 +190,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         }
         await set_light_on(FALSE);
         update_appearance(UPDATE_ICON_STATE);
-        visible_message(span_boldnotice(I18n.T("[] appears in a flash of light!", this)));
+        visible_message(span_boldnotice(I18n.T(Tx.appears_in_a_flash_of_light, this)));
         holoform = TRUE;
         return TRUE;
     }

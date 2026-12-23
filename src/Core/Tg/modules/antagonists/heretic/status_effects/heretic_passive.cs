@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_status_effects_heretic_passive;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,7 +80,7 @@ public partial class datum_status_effect_heretic_passive : datum_status_effect
     // tg: code/modules/antagonists/heretic/status_effects/heretic_passive.dm:70
     public virtual void recharge_spells()
     {
-        owner.balloon_alert(owner, I18n.T("spells recharged"));
+        owner.balloon_alert(owner, I18n.T(Tx.spells_recharged));
         DmList main_path_knowledge = Dm.list();
         DmList side_path_knowledge = Dm.list();
         foreach (object k in Dm.each<object>(heretic_datum.get_researched_knowledge_by_category(HERETIC_KNOWLEDGE_TREE)))
@@ -557,7 +558,7 @@ public partial class datum_status_effect_heretic_passive_blade : datum_status_ef
     public virtual object z_impact_react(datum source = null, object levels = null, turf fell_on = null)
     {
         Dm.@new<obj_effect_temp_visual_mook_dust>(fell_on);
-        owner.visible_message(span_notice(I18n.T("[] lands on [] safely, and quite stylishly on their feet!", owner, fell_on)));
+        owner.visible_message(span_notice(I18n.T(Tx.lands_on_safely_and_quite_stylishly_on, owner, fell_on)));
         owner.SpinAnimation(0.5f * SECONDS, 0);
         Waiting.Detach(owner.emote("flip"));
         return Dm.bitor(Dm.bitor(ZIMPACT_CANCEL_DAMAGE, ZIMPACT_NO_MESSAGE), ZIMPACT_NO_SPIN);
@@ -630,11 +631,11 @@ public partial class datum_status_effect_heretic_passive_blade : datum_status_ef
     public virtual async DmTask counter_attack(mob_living_carbon_human source = null, mob_living target = null, obj_item_melee_sickly_blade weapon = null, object attack_text = null)
     {
         playsound(get_turf(source), "sound/items/weapons/parry.ogg", 100, TRUE);
-        source.balloon_alert(source, I18n.T("riposte used"));
+        source.balloon_alert(source, I18n.T(Tx.riposte_used));
         source.visible_message(
-            span_warning(I18n.T("[] leans into [] and delivers a sudden riposte back at []!", source, attack_text, target)),
-            span_warning(I18n.T("You lean into [] and deliver a sudden riposte back at []!", attack_text, target)),
-            span_hear(I18n.T("You hear a clink, followed by a stab.")));
+            span_warning(I18n.T(Tx.leans_into_and_delivers_a_sudden_riposte, source, attack_text, target)),
+            span_warning(I18n.T(Tx.you_lean_into_and_deliver_a_sudden, attack_text, target)),
+            span_hear(I18n.T(Tx.you_hear_a_clink_followed_by_a)));
         await weapon.melee_attack_chain(source, target);
     }
 
@@ -643,7 +644,7 @@ public partial class datum_status_effect_heretic_passive_blade : datum_status_ef
     public virtual void reset_riposte(mob_living_carbon_human source = null)
     {
         riposte_ready = TRUE;
-        source.balloon_alert(source, I18n.T("riposte ready"));
+        source.balloon_alert(source, I18n.T(Tx.riposte_ready));
     }
 }
 

@@ -1,0 +1,17 @@
+its-set-to-scan-for = It's set to scan for { $a1 }.
+the-control-panel-is-id-locked-swipe = The control panel is ID-locked. Swipe a valid ID to unlock it.
+the-control-panel-is-unlocked-swipe-an = The control panel is unlocked. Swipe an ID to lock it.
+unlocked = unlocked
+nothing-happens = nothing happens!
+locked = locked
+id-checker-disabled = id checker disabled
+warrant = Warrant
+mindshield = Mindshield
+infection = { $a1 } infection
+romerol-infection = Romerol infection
+weapons = Weapons
+starvation = Starvation
+obesity = Obesity
+detection-bypassed = { $a1 } detection bypassed.
+not-detected = { $a1 } not detected!!
+detected = { $a1 } detected!!

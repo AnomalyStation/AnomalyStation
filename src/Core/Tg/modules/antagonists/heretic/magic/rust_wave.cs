@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_rust_wave;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class datum_action_cooldown_spell_cone_staggered_entropic_plume :
         await victim.apply_status_effect(typeof(datum_status_effect_forced_combat_amok));
         await victim.apply_status_effect(typeof(datum_status_effect_cloudstruck), 5 * SECONDS);
         victim.adjust_disgust(100);
-        to_chat(victim, span_boldwarning(I18n.T("You feel filled with a rage that is not your own!")));
+        to_chat(victim, span_boldwarning(I18n.T(Tx.you_feel_filled_with_a_rage_that)));
     }
 
     // tg: code/modules/antagonists/heretic/magic/rust_wave.dm:43

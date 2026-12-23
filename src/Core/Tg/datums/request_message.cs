@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_request_message;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,11 +47,11 @@ public partial class datum_request_message : datum
     {
         string authenticated = "";
         if (Dm.truthy(message_verified_by))
-            authenticated = I18n.T(", Verified by [] (Authenticated)", message_verified_by);
+            authenticated = I18n.T(Tx.verified_by_authenticated, message_verified_by);
         else if (Dm.truthy(message_stamped_by))
-            authenticated = I18n.T(", Stamped by [] (Authenticated)", message_stamped_by);
+            authenticated = I18n.T(Tx.stamped_by_authenticated, message_stamped_by);
 
-        return I18n.T("Message from [][]", sender_department, authenticated);
+        return I18n.T(Tx.message_from, sender_department, authenticated);
     }
 
     /// Converts the message into a format for the tgui ui_data json

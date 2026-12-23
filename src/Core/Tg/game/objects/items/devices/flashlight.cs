@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_flashlight;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,7 +106,7 @@ public partial class obj_item_flashlight : obj_item
         if (!(disabled_time <= world.time))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("disrupted!"));
+                balloon_alert(user, I18n.T(Tx.disrupted));
             await set_light_on(FALSE);
             update_brightness();
             await update_item_action_buttons();
@@ -136,10 +137,10 @@ public partial class obj_item_flashlight : obj_item
     {
         if (Dm.truthy(user.is_blind()))
         {
-            user.visible_message(span_suicide(I18n.T("[] is putting [] close to [] eyes and turning it on... but [] blind!", user, this, user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_putting_close_to_eyes_and_turning, user, this, user.p_their(), user.p_theyre())));
             return SHAME;
         }
-        user.visible_message(span_suicide(I18n.T("[] is putting [] close to [] eyes and turning it on! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_putting_close_to_eyes_and_turning_2, user, this, user.p_their(), user.p_theyre())));
         return FIRELOSS;
     }
 
@@ -152,7 +153,7 @@ public partial class obj_item_flashlight : obj_item
         bool glasses = patient.glasses is obj_item worn_glasses && Dm.truthy(Dm.bitand(worn_glasses.flags_cover, GLASSESCOVERSEYES));
         if (helmet || mask || glasses)
         {
-            to_chat(user, span_warning(I18n.T("You're going to need to remove that [] first!", helmet ? I18n.T("helmet") : mask ? I18n.T("mask") : I18n.T("glasses"))));
+            to_chat(user, span_warning(I18n.T(Tx.youre_going_to_need_to_remove_that, helmet ? I18n.T(Tx.helmet) : mask ? I18n.T(Tx.mask) : I18n.T(Tx.glasses))));
             return null;
         }
 
@@ -162,7 +163,7 @@ public partial class obj_item_flashlight : obj_item
         object braaaainz = tumor?.causes_damage; //prevents steath tumors (admin bullshittery or romerol) from showing up to preserve stealthiness
         if (eyes == null)
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't have any eyes!", patient)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_have_any_eyes, patient)));
             return null;
         }
 
@@ -170,36 +171,36 @@ public partial class obj_item_flashlight : obj_item
 
         if (patient == user) //they're using it on themselves
         {
-            user.visible_message(span_warning(I18n.T("[] shines [] into [] eyes.", user, this, patient.p_their())), ignored_mobs: user);
-            Dm.append(ref dot, span_info(I18n.T("You direct [] to into your eyes:\n", this)));
+            user.visible_message(span_warning(I18n.T(Tx.shines_into_eyes, user, this, patient.p_their())), ignored_mobs: user);
+            Dm.append(ref dot, span_info(I18n.T(Tx.you_direct_to_into_your_eyes, this)));
 
             if (Dm.truthy(patient.is_blind()))
-                Dm.append(ref dot, span_notice_ml(I18n.T("You're not entirely certain what you were expecting...\n")));
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.youre_not_entirely_certain_what_you_were)));
             else
-                Dm.append(ref dot, span_notice_ml(I18n.T("Trippy!\n")));
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.trippy)));
         }
         else
         {
-            user.visible_message(span_warning(I18n.T("[] directs [] to []'s eyes.", user, this, patient)), ignored_mobs: user);
-            Dm.append(ref dot, span_info(I18n.T("You direct [] to []'s eyes:\n", this, patient)));
+            user.visible_message(span_warning(I18n.T(Tx.directs_to_s_eyes, user, this, patient)), ignored_mobs: user);
+            Dm.append(ref dot, span_info(I18n.T(Tx.you_direct_to_s_eyes, this, patient)));
 
             if (patient.stat == DEAD || Dm.truthy(patient.is_blind()) || Dm.num(patient.get_eye_protection()) >= FLASH_PROTECTION_WELDER) //this used to be just > but literally nothing accessable in the game gave greater than welder without also covering eyes
-                Dm.append(ref dot, span_danger_ml(I18n.T("[] [] don't react to the light!\n", patient.p_Their(), eyes.pupils_name))); //mob is dead
+                Dm.append(ref dot, span_danger_ml(I18n.T(Tx.dont_react_to_the_light, patient.p_Their(), eyes.pupils_name))); //mob is dead
             else if (Dm.num(brain.damage) > 20)
-                Dm.append(ref dot, span_danger_ml(I18n.T("[] [] contract unevenly!\n", patient.p_Their(), eyes.pupils_name))); //mob has sustained damage to their brain
+                Dm.append(ref dot, span_danger_ml(I18n.T(Tx.contract_unevenly, patient.p_Their(), eyes.pupils_name))); //mob has sustained damage to their brain
             else
-                Dm.append(ref dot, span_notice_ml(I18n.T("[] [] narrow.\n", patient.p_Their(), eyes.pupils_name))); //they're okay :D
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.narrow, patient.p_Their(), eyes.pupils_name))); //they're okay :D
 
             if (HAS_TRAIT(patient, TRAIT_XRAY_VISION))
-                Dm.append(ref dot, span_danger_ml(I18n.T("[] [] give an eerie glow!\n", patient.p_Their(), eyes.pupils_name))); //mob has X-ray vision
+                Dm.append(ref dot, span_danger_ml(I18n.T(Tx.give_an_eerie_glow, patient.p_Their(), eyes.pupils_name))); //mob has X-ray vision
             if (!Dm.eq(eyes.penlight_message, Dm.initial(typeof(obj_item_organ_eyes), (obj_item_organ_eyes e) => e.penlight_message))) //prevent default eyes from cluttering text, if this still happens somehow it displays "default message please report"
                 Dm.append(ref dot, span_notice_ml(Dm.text("[]\n", await eyes.penlight_examine(user, this))));
             if (Dm.truthy(braaaainz))
-                Dm.append(ref dot, span_danger_ml(I18n.T("<b>[] eyes are webbed by fibrous black tendrils!</b>\n", patient.p_Their())));
+                Dm.append(ref dot, span_danger_ml(I18n.T(Tx.eyes_are_webbed_by_fibrous_black_tendril, patient.p_Their())));
             if (Dm.truthy(patient.has_status_effect(typeof(datum_status_effect_drugginess))) || Dm.truthy(patient.has_status_effect(typeof(datum_status_effect_trance))))
-                Dm.append(ref dot, span_danger_ml(I18n.T("[] [] are responsive, but entirely unfocused.", patient.p_Their(), eyes.pupils_name)));
+                Dm.append(ref dot, span_danger_ml(I18n.T(Tx.are_responsive_but_entirely_unfocused, patient.p_Their(), eyes.pupils_name)));
             if (Dm.truthy(patient.has_status_effect(typeof(datum_status_effect_stoned))))
-                Dm.append(ref dot, span_danger_ml(I18n.T("[] eyes are wide, lazy, and bloodshot.", patient.p_Their()))); //this shit is GAS, batman. *wheezing chuckle*
+                Dm.append(ref dot, span_danger_ml(I18n.T(Tx.eyes_are_wide_lazy_and_bloodshot, patient.p_Their()))); //this shit is GAS, batman. *wheezing chuckle*
         }
         return dot;
     }
@@ -210,7 +211,7 @@ public partial class obj_item_flashlight : obj_item
         DmList dot = Dm.list();
         if (Dm.truthy(patient.is_mouth_covered()))
         {
-            to_chat(user, span_warning(I18n.T("You're going to need to remove that [] first!", patient.head is obj_item head && Dm.truthy(Dm.bitand(head.flags_cover, HEADCOVERSMOUTH)) ? I18n.T("helmet") : I18n.T("mask"))));
+            to_chat(user, span_warning(I18n.T(Tx.youre_going_to_need_to_remove_that, patient.head is obj_item head && Dm.truthy(Dm.bitand(head.flags_cover, HEADCOVERSMOUTH)) ? I18n.T(Tx.helmet) : I18n.T(Tx.mask))));
             return null;
         }
 
@@ -229,12 +230,12 @@ public partial class obj_item_flashlight : obj_item
                 if (I > 1)
                 {
                     if (I == Dm.length(mouth_organs))
-                        organ_list += I18n.T(", and ");
+                        organ_list += I18n.T(Tx.and);
                     else
                         organ_list += ", ";
                 }
                 obj_item_organ organ_to_display = (obj_item_organ)mouth_organs[I];
-                organ_list += Dm.eq(organ_to_display.gender, "plural") ? Dm.str(organ_to_display.name) : I18n.T("\\an []", organ_to_display.name);
+                organ_list += Dm.eq(organ_to_display.gender, "plural") ? Dm.str(organ_to_display.name) : I18n.T(Tx.text, organ_to_display.name);
             }
         }
 
@@ -264,30 +265,30 @@ public partial class obj_item_flashlight : obj_item
                 }
             }
 
-            patient.visible_message(span_notice(I18n.T("[] directs [] to [] mouth.", patient, this, patient.p_their())), ignored_mobs: user);
-            Dm.append(ref dot, span_info_ml(I18n.T("You point [] into your mouth:\n", this)));
+            patient.visible_message(span_notice(I18n.T(Tx.directs_to_mouth, patient, this, patient.p_their())), ignored_mobs: user);
+            Dm.append(ref dot, span_info_ml(I18n.T(Tx.you_point_into_your_mouth, this)));
             if (!can_use_mirror)
             {
-                to_chat(user, span_notice(I18n.T("You can't see anything without a mirror.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_cant_see_anything_without_a_mirror)));
                 return null;
             }
             if (organ_count > 0)
-                Dm.append(ref dot, span_notice_ml(I18n.T("Inside your mouth [] [].\n", organ_count > 1 ? I18n.T("are") : I18n.T("is"), organ_list)));
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.inside_your_mouth, organ_count > 1 ? I18n.T(Tx.are) : I18n.T(Tx.@is), organ_list)));
             else
-                Dm.append(ref dot, span_notice_ml(I18n.T("There's nothing inside your mouth.\n")));
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.theres_nothing_inside_your_mouth)));
             if (pill_count > 0)
-                Dm.append(ref dot, span_notice_ml(I18n.T("You have [] implanted pill[].\n", pill_count, pill_count > 1 ? "s" : "")));
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.you_have_implanted_pill, pill_count, pill_count > 1 ? "s" : "")));
         }
         else //if we're looking in someone elses mouth
         {
-            user.visible_message(span_notice(I18n.T("[] directs [] to []'s mouth.", user, this, patient)), ignored_mobs: user);
-            Dm.append(ref dot, span_info_ml(I18n.T("You point [] into []'s mouth:\n", this, patient)));
+            user.visible_message(span_notice(I18n.T(Tx.directs_to_s_mouth, user, this, patient)), ignored_mobs: user);
+            Dm.append(ref dot, span_info_ml(I18n.T(Tx.you_point_into_s_mouth, this, patient)));
             if (organ_count > 0)
-                Dm.append(ref dot, span_notice_ml(I18n.T("Inside [] mouth [] [].\n", patient.p_their(), organ_count > 1 ? I18n.T("are") : I18n.T("is"), organ_list)));
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.inside_mouth, patient.p_their(), organ_count > 1 ? I18n.T(Tx.are) : I18n.T(Tx.@is), organ_list)));
             else
-                Dm.append(ref dot, span_notice_ml(I18n.T("[] doesn't have any organs in [] mouth.\n", patient, patient.p_their())));
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.doesnt_have_any_organs_in_mouth, patient, patient.p_their())));
             if (pill_count > 0)
-                Dm.append(ref dot, span_notice_ml(I18n.T("[] has [] pill[] implanted in [] teeth.\n", patient, pill_count, pill_count > 1 ? "s" : "", patient.p_their())));
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.has_pill_implanted_in_teeth, patient, pill_count, pill_count > 1 ? "s" : "", patient.p_their())));
         }
 
         //assess any suffocation damage
@@ -296,32 +297,32 @@ public partial class obj_item_flashlight : obj_item
         if (patient == user)
         {
             if (hypoxia_status)
-                Dm.append(ref dot, span_danger_ml(I18n.T("Your lips appear blue!\n"))); //you have suffocation damage
+                Dm.append(ref dot, span_danger_ml(I18n.T(Tx.your_lips_appear_blue))); //you have suffocation damage
             else
-                Dm.append(ref dot, span_notice_ml(I18n.T("Your lips appear healthy.\n"))); //you're okay!
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.your_lips_appear_healthy))); //you're okay!
         }
         else
         {
             if (hypoxia_status)
-                Dm.append(ref dot, span_danger_ml(I18n.T("[] lips appear blue!\n", patient.p_Their()))); //they have suffocation damage
+                Dm.append(ref dot, span_danger_ml(I18n.T(Tx.lips_appear_blue, patient.p_Their()))); //they have suffocation damage
             else
-                Dm.append(ref dot, span_notice_ml(I18n.T("[] lips appear healthy.\n", patient.p_Their()))); //they're okay!
+                Dm.append(ref dot, span_notice_ml(I18n.T(Tx.lips_appear_healthy, patient.p_Their()))); //they're okay!
         }
 
         //assess blood level
         if (patient == user)
-            Dm.append(ref dot, span_info_ml(I18n.T("You press a finger to your gums:\n")));
+            Dm.append(ref dot, span_info_ml(I18n.T(Tx.you_press_a_finger_to_your_gums)));
         else
-            Dm.append(ref dot, span_info_ml(I18n.T("You press a finger to [] gums:\n", patient.p_their())));
+            Dm.append(ref dot, span_info_ml(I18n.T(Tx.you_press_a_finger_to_gums, patient.p_their())));
 
         float cached_blood_volume = Dm.num(patient.get_blood_volume(apply_modifiers: TRUE));
 
         if (cached_blood_volume <= BLOOD_VOLUME_SAFE && cached_blood_volume > BLOOD_VOLUME_OKAY)
-            Dm.append(ref dot, span_danger_ml(I18n.T("Color returns slowly!\n"))); //low blood
+            Dm.append(ref dot, span_danger_ml(I18n.T(Tx.color_returns_slowly))); //low blood
         else if (cached_blood_volume <= BLOOD_VOLUME_OKAY)
-            Dm.append(ref dot, span_danger_ml(I18n.T("Color does not return!\n"))); //critical blood
+            Dm.append(ref dot, span_danger_ml(I18n.T(Tx.color_does_not_return))); //critical blood
         else
-            Dm.append(ref dot, span_notice_ml(I18n.T("Color returns quickly.\n"))); //they're okay :D
+            Dm.append(ref dot, span_notice_ml(I18n.T(Tx.color_returns_quickly))); //they're okay :D
         return dot;
     }
 
@@ -341,18 +342,18 @@ public partial class obj_item_flashlight : obj_item
         object dot = ITEM_INTERACT_BLOCKING;
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return dot;
         }
         mob_living_carbon_human scanning = interacting_with as mob_living_carbon_human;
         if (scanning.get_bodypart(BODY_ZONE_HEAD) == null)
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't have a head!", scanning)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_have_a_head, scanning)));
             return dot;
         }
         if (light_power < 0.5f)
         {
-            to_chat(user, span_warning(I18n.T("[] isn't bright enough to see anything!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.isnt_bright_enough_to_see_anything, this)));
             return dot;
         }
 
@@ -428,7 +429,7 @@ public partial class obj_item_flashlight_pen : obj_item_flashlight
     {
         if (!(holosign_cooldown <= world.time)) // !COOLDOWN_FINISHED(src, holosign_cooldown), inline (rules 11.1 (a))
         {
-            balloon_alert(user, I18n.T("not ready!"));
+            balloon_alert(user, I18n.T(Tx.not_ready));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -438,7 +439,7 @@ public partial class obj_item_flashlight_pen : obj_item_flashlight
         if (!Dm.truthy(living_target) || (living_target == user))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(living_target, span_boldnotice(I18n.T("[] is offering medical assistance; please halt your actions.", user)));
+        to_chat(living_target, span_boldnotice(I18n.T(Tx.is_offering_medical_assistance_please_ha, user)));
         Dm.@new<obj_effect_temp_visual_medical_holosign>(target_turf, user); //produce a holographic glow
         holosign_cooldown = world.time + 10 * SECONDS; // COOLDOWN_START(src, holosign_cooldown, 10 SECONDS), inline
         return ITEM_INTERACT_SUCCESS;
@@ -456,7 +457,7 @@ public partial class obj_effect_temp_visual_medical_holosign : obj_effect_temp_v
         object dot = base.Initialize(mapload, Dm.forward(__extra, creator));
         playsound(loc, Dm.resource("sound/machines/ping.ogg"), 50, FALSE); //make some noise!
         if (Dm.truthy(creator))
-            visible_message(span_danger(I18n.T("[] created a medical hologram!", creator)));
+            visible_message(span_danger(I18n.T(Tx.created_a_medical_hologram, creator)));
         return dot;
     }
 }
@@ -599,13 +600,13 @@ public partial class obj_item_flashlight_flare : obj_item_flashlight
         if (!Dm.truthy(fuel))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("out of fuel!"));
+                balloon_alert(user, I18n.T(Tx.out_of_fuel));
             return NO_FUEL;
         }
         if (Dm.truthy(light_on))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("already lit!"));
+                balloon_alert(user, I18n.T(Tx.already_lit));
             return ALREADY_LIT;
         }
         if (!Dm.truthy(await toggle_light()))
@@ -628,7 +629,7 @@ public partial class obj_item_flashlight_flare : obj_item_flashlight
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         if (Dm.eq(await ignition(user), SUCCESS))
-            user.visible_message(span_notice(I18n.T("[] lights \\the [].", user, this)), span_notice(I18n.T("You light \\the []!", Dm.initial(this, (obj_item_flashlight_flare p) => p.name))));
+            user.visible_message(span_notice(I18n.T(Tx.lights, user, this)), span_notice(I18n.T(Tx.you_light, Dm.initial(this, (obj_item_flashlight_flare p) => p.name))));
         return null;
     }
 
@@ -715,12 +716,12 @@ public partial class obj_item_flashlight_flare_candle : obj_item_flashlight_flar
         }
         else if (Dm.eq(sw__1, ALREADY_LIT))
         {
-            balloon_alert(user, I18n.T("already lit!"));
+            balloon_alert(user, I18n.T(Tx.already_lit));
             return ALREADY_LIT;
         }
         else if (Dm.eq(sw__1, NO_FUEL))
         {
-            balloon_alert(user, I18n.T("out of fuel!"));
+            balloon_alert(user, I18n.T(Tx.out_of_fuel));
             return NO_FUEL;
         }
         return null;
@@ -739,15 +740,15 @@ public partial class obj_item_flashlight_flare_candle : obj_item_flashlight_flar
                 if (cig.loc == user)
                 {
                     user.visible_message(
-                        span_rose(I18n.T("[] holds [] [] to [] and lights it, like a true romantic.", user, user.p_their(), cig.name, this)),
-                        span_rose(I18n.T("You hold your [] to [] and light it, like a true romantic.", cig.name, this)),
+                        span_rose(I18n.T(Tx.holds_to_and_lights_it_like_a, user, user.p_their(), cig.name, this)),
+                        span_rose(I18n.T(Tx.you_hold_your_to_and_light_it, cig.name, this)),
                         visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
                 }
                 else
                 {
                     user.visible_message(
-                        span_rose(I18n.T("[] lights [] with [], like a true romantic.", user, cig, this)),
-                        span_rose(I18n.T("You light [] with [], like a true romantic.", cig, this)),
+                        span_rose(I18n.T(Tx.lights_with_like_a_true_romantic, user, cig, this)),
+                        span_rose(I18n.T(Tx.you_light_with_like_a_true_romantic, cig, this)),
                         visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
                 }
                 return ITEM_INTERACT_SUCCESS;
@@ -775,8 +776,8 @@ public partial class obj_item_flashlight_flare_candle : obj_item_flashlight_flar
         if (!Dm.truthy(get_temperature()))
             return "";
         if (isitem(A) && ReferenceEquals(A.loc, user))
-            return span_rose(I18n.T("[] holds [] in the flame of [], letting it catch fire.", user, A, this));
-        return span_rose(I18n.T("[] lights [] ablaze with [], like a true romantic.", user, A, this));
+            return span_rose(I18n.T(Tx.holds_in_the_flame_of_letting_it, user, A, this));
+        return span_rose(I18n.T(Tx.lights_ablaze_with_like_a_true_romantic, user, A, this));
     }
 
     // tg: code/game/objects/items/devices/flashlight.dm:711
@@ -785,7 +786,7 @@ public partial class obj_item_flashlight_flare_candle : obj_item_flashlight_flar
         if (Dm.truthy(light_on) && (fuel != INFINITY || !Dm.truthy(can_be_extinguished))) // can't extinguish eternal candles
         {
             turn_off();
-            user.visible_message(span_notice(I18n.T("[] snuffs [].", user, this)));
+            user.visible_message(span_notice(I18n.T(Tx.snuffs, user, this)));
         }
         return null;
     }
@@ -851,16 +852,16 @@ public partial class obj_item_flashlight_emp : obj_item_flashlight
             if (interacting_with is mob empd)
             {
                 log_combat(user, empd, "attacked", "EMP-light");
-                empd.visible_message(span_danger(I18n.T("[] blinks \\the [] at \\the [].", user, this, empd)),
-                    span_userdanger(I18n.T("[] blinks \\the [] at you.", user, this)));
+                empd.visible_message(span_danger(I18n.T(Tx.blinks_at, user, this, empd)),
+                    span_userdanger(I18n.T(Tx.blinks_at_you, user, this)));
             }
             else
-                interacting_with.visible_message(span_danger(I18n.T("[] blinks \\the [] at \\the [].", user, this, interacting_with)));
-            to_chat(user, span_notice(I18n.T("\\The [] now has [] charge[].", this, emp_cur_charges, emp_cur_charges == 1 ? "" : "s")));
+                interacting_with.visible_message(span_danger(I18n.T(Tx.blinks_at, user, this, interacting_with)));
+            to_chat(user, span_notice(I18n.T(Tx.now_has_charge, this, emp_cur_charges, emp_cur_charges == 1 ? "" : "s")));
             await interacting_with.emp_act(EMP_HEAVY);
         }
         else
-            to_chat(user, span_warning(I18n.T("\\The [] needs time to recharge!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_time_to_recharge, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -1068,19 +1069,19 @@ public partial class obj_item_flashlight_glowstick : obj_item_flashlight
     {
         if (Dm.num(get_fuel()) <= 0)
         {
-            balloon_alert(user, I18n.T("glowstick is spent!"));
+            balloon_alert(user, I18n.T(Tx.glowstick_is_spent));
             return null;
         }
         if (Dm.truthy(light_on))
         {
-            balloon_alert(user, I18n.T("already lit!"));
+            balloon_alert(user, I18n.T(Tx.already_lit));
             return null;
         }
 
         object dot = await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(dot))
         {
-            user.visible_message(span_notice(I18n.T("[] cracks and shakes [].", user, this)), span_notice(I18n.T("You crack and shake [], turning it on!", this)));
+            user.visible_message(span_notice(I18n.T(Tx.cracks_and_shakes, user, this)), span_notice(I18n.T(Tx.you_crack_and_shake_turning_it_on, this)));
             await turn_on();
         }
         return dot;
@@ -1091,16 +1092,16 @@ public partial class obj_item_flashlight_glowstick : obj_item_flashlight
     {
         if (!Dm.truthy(get_fuel()))
         {
-            user.visible_message(span_suicide(I18n.T("[] is trying to squirt []'s fluids into [] eyes... but it's empty!", user, this, user.p_their())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_trying_to_squirt_s_fluids_into, user, this, user.p_their())));
             return SHAME;
         }
         obj_item_organ_eyes eyes = user.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
         if (!Dm.truthy(eyes))
         {
-            user.visible_message(span_suicide(I18n.T("[] is trying to squirt []'s fluids into [] eyes... but [] []n't have any!", user, this, user.p_their(), user.p_they(), user.p_do())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_trying_to_squirt_s_fluids_into_2, user, this, user.p_their(), user.p_they(), user.p_do())));
             return SHAME;
         }
-        user.visible_message(span_suicide(I18n.T("[] is squirting []'s fluids into [] eyes! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_squirting_s_fluids_into_eyes_it, user, this, user.p_their(), user.p_theyre())));
         await burn_loop(get_fuel());
         return FIRELOSS;
     }
@@ -1200,7 +1201,7 @@ public partial class obj_item_flashlight_lamp_space_bubble : obj_item_flashlight
             desc = Dm.initial(this, (obj_item_flashlight_lamp_space_bubble p) => p.desc);
             return dot;
         }
-        desc = Dm.initial(this, (obj_item_flashlight_lamp_space_bubble p) => p.desc) + I18n.T(" Requires a pyroclastic anomaly core to function.");
+        desc = Dm.initial(this, (obj_item_flashlight_lamp_space_bubble p) => p.desc) + I18n.T(Tx.requires_a_pyroclastic_anomaly_core_to_f);
         return dot;
     }
 
@@ -1216,13 +1217,13 @@ public partial class obj_item_flashlight_lamp_space_bubble : obj_item_flashlight
         object dot = await base.item_interaction(user, tool, modifiers, __extra);
         if (Dm.truthy(light_on) && tool is obj_item_cigarette cigarette)
         {
-            if (!Dm.truthy(await cigarette.attempt_light(user, this, I18n.T("[] lights up \\the [] using the burning coming out of the []. Damn.", user, tool, this))))
+            if (!Dm.truthy(await cigarette.attempt_light(user, this, I18n.T(Tx.lights_up_using_the_burning_coming_out, user, tool, this))))
                 return NONE;
             return ITEM_INTERACT_SUCCESS;
         }
         if (tool is not obj_item_assembly_signaler_anomaly_pyro || Dm.truthy(installed_pyro_core))
             return NONE;
-        user.balloon_alert(user, I18n.T("core inserted"));
+        user.balloon_alert(user, I18n.T(Tx.core_inserted));
         qdel(tool);
         installed_pyro_core = TRUE;
         playsound(this, Dm.resource("sound/machines/crate/crate_open.ogg"), 50, FALSE);
@@ -1235,14 +1236,14 @@ public partial class obj_item_flashlight_lamp_space_bubble : obj_item_flashlight
     {
         if (!Dm.truthy(installed_pyro_core))
         {
-            user.balloon_alert(user, I18n.T("core missing!"));
+            user.balloon_alert(user, I18n.T(Tx.core_missing));
             return FALSE;
         }
         datum_gas_mixture environment = loc != null ? await loc.return_air() as datum_gas_mixture : null;
         float affected_pressure = Dm.num(environment.return_pressure());
         if (!Dm.truthy(light_on) && (affected_pressure < ONE_ATMOSPHERE - 1))
         {
-            user.balloon_alert(user, I18n.T("[] pressure!", affected_pressure < HAZARD_LOW_PRESSURE ? I18n.T("no") : I18n.T("low")));
+            user.balloon_alert(user, I18n.T(Tx.pressure, affected_pressure < HAZARD_LOW_PRESSURE ? I18n.T(Tx.no) : I18n.T(Tx.low)));
             return FALSE;
         }
         object dot = await base.toggle_light(user);
@@ -1250,7 +1251,7 @@ public partial class obj_item_flashlight_lamp_space_bubble : obj_item_flashlight
         {
             if (space_bubble is datum_proximity_monitor_advanced_bubble_space_protection)
                 QDEL_NULL(ref space_bubble);
-            bubble_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(start_bubble_close), I18n.T("dies down...")), bubble_duration, Dm.bitor(Dm.bitor(Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), TIMER_STOPPABLE), TIMER_DELETE_ME), file: "code/game/objects/items/devices/flashlight.dm", line: 1220);
+            bubble_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(start_bubble_close), I18n.T(Tx.dies_down)), bubble_duration, Dm.bitor(Dm.bitor(Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), TIMER_STOPPABLE), TIMER_DELETE_ME), file: "code/game/objects/items/devices/flashlight.dm", line: 1220);
             space_bubble = Dm.@new<datum_proximity_monitor_advanced_bubble_space_protection>(this, 4, FALSE, this);
             slowdown = SLOWDOWN_ON;
             drag_slowdown = SLOWDOWN_ON;

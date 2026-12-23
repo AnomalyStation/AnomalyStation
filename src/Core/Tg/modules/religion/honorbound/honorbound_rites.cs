@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_honorbound_honorbound_rites;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,10 +27,10 @@ public partial class datum_religion_rites_forgive : datum_religion_rites
             return FALSE;
         if (!Dm.truthy(length(honor.guilty)))
         {
-            to_chat(user, span_warning(I18n.T("[] is holding no grudges to forgive.", GLOB.deity)));
+            to_chat(user, span_warning(I18n.T(Tx.is_holding_no_grudges_to_forgive, GLOB.deity)));
             return FALSE;
         }
-        object forgiven_choice = await tgui_input_list(user, I18n.T("Choose one of []'s guilty to forgive", GLOB.deity), I18n.T("Forgive"), honor.guilty);
+        object forgiven_choice = await tgui_input_list(user, I18n.T(Tx.choose_one_of_s_guilty_to_forgive, GLOB.deity), I18n.T(Tx.forgive), honor.guilty);
         if (forgiven_choice == null)
             return FALSE;
         who = forgiven_choice as mob_living;
@@ -67,7 +68,7 @@ public partial class datum_religion_rites_summon_rules : datum_religion_rites
             writ_target = could_writ; //PLEASE SIGN MY AUTOGRAPH
             return await base.perform_rite(user, religious_tool);
         }
-        to_chat(user, span_warning(I18n.T("You need to place blank paper on [] to do this!", religious_tool)));
+        to_chat(user, span_warning(I18n.T(Tx.you_need_to_place_blank_paper_on, religious_tool)));
         return FALSE;
     }
 
@@ -80,10 +81,10 @@ public partial class datum_religion_rites_summon_rules : datum_religion_rites
         writ_target = null;
         if (QDELETED(autograph) || !(tool_turf == autograph.loc)) //check if the paper is still there
         {
-            to_chat(user, span_warning(I18n.T("Your target left the altar!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_target_left_the_altar)));
             return FALSE;
         }
-        autograph.visible_message(span_notice(I18n.T("Words magically form on []!", autograph)));
+        autograph.visible_message(span_notice(I18n.T(Tx.words_magically_form_on, autograph)));
         playsound(tool_turf, Dm.resource("sound/effects/pray.ogg"), 50, TRUE);
         Dm.@new<obj_item_paper_holy_writ>(tool_turf);
         qdel(autograph);
@@ -99,8 +100,8 @@ public partial class obj_item_paper_holy_writ : obj_item_paper
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         add_filter("holy_outline", 9, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", "#fdff6c")));
-        name = I18n.T("[]'s honorbound rules", GLOB.deity);
-        default_raw_text = I18n.T("[]'s honorbound rules:\n\t<br>\n\t1.) Thou shalt not attack the unready!<br>\n\tThose who are not ready for battle should not be wrought low. The evil of this world must lose\n\tin a fair battle if you are to conquer them completely. Lesser creatures are given the benefit of\n\tbeing unready, keep that in mind.\n\t<br>\n\t<br>\n\t2.) Thou shalt not attack the just!<br>\n\tThose who fight for justice and good must not be harmed. Security is uncorruptable and must\n\tbe respected. Healers are mostly uncorruptable, and if you are truly sure medical has fallen\n\tto the scourge of evil, use a declaration of evil.\n\t<br>\n\t<br>\n\t3.) Thou shalt not attack the innocent!<br>\n\tThere is no honor on a pre-emptive strike, unless they are truly evil vermin.\n\tThose who are guilty will either lay a hand on you first, or you may declare their evil. Mindless, lesser\n\tcreatures cannot be considered innocent, nor evil. They are beings of passion and function, and\n\tmay be dispatched as such if their passions misalign with the pursuits of a better world.\n\t<br>\n\t<br>\n\t4.) Thou shalt not use profane magicks!<br>\n\tYou are not a warlock, you are an honorable warrior. There is nothing more corruptive than\n\tthe vile magicks used by witches, warlocks, and necromancers. There are exceptions to this rule.<br>\n\tYou may use holy magic, and (if you recruit one) a mime may use holy mimery. Restoration has also\n\tbeen allowed as it is a school focused on the light and mending of this world.\n\t", GLOB.deity);
+        name = I18n.T(Tx.s_honorbound_rules, GLOB.deity);
+        default_raw_text = I18n.T(Tx.s_honorbound_rules_1_thou_shalt_not, GLOB.deity);
         return base.Initialize(mapload, __extra);
     }
 }
@@ -133,7 +134,7 @@ public partial class datum_religion_rites_deaconize_crusader : datum_religion_ri
     {
         if (Dm.@in(TRAIT_GENELESS, ((datum_species)possible_deacon.dna.species).inherent_traits))
         {
-            to_chat(user, span_warning(I18n.T("This species disgusts []! They would never be allowed to join the crusade!", GLOB.deity)));
+            to_chat(user, span_warning(I18n.T(Tx.this_species_disgusts_they_would_never_b, GLOB.deity)));
             return FALSE;
         }
         return base.is_valid_for_deacon(possible_deacon, user);
@@ -142,8 +143,8 @@ public partial class datum_religion_rites_deaconize_crusader : datum_religion_ri
     // tg: code/modules/religion/honorbound/honorbound_rites.dm:143
     public override async DmTask invite_deacon(mob_living_carbon_human invited = null)
     {
-        object ask = await tgui_alert(invited, I18n.T("Join []? You will be bound to a code of honor.", GLOB.deity), I18n.T("Invitation"), Dm.list(I18n.T("Yes"), I18n.T("No")), 60 * SECONDS);
-        if (!Dm.eq(ask, I18n.T("Yes")))
+        object ask = await tgui_alert(invited, I18n.T(Tx.join_you_will_be_bound_to_a, GLOB.deity), I18n.T(Tx.invitation), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)), 60 * SECONDS);
+        if (!Dm.eq(ask, I18n.T(Tx.yes)))
             return;
         potential_deacon = invited;
     }

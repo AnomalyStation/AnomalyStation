@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_food_fried_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,26 +47,26 @@ public partial class datum_element_fried_item : datum_element
         if (Dm.in_to(sw__1, 0, FRYING_TIME_FRIED))
         {
             await this_food.add_atom_colour(fried_colors[1], FIXED_COLOUR_PRIORITY);
-            this_food.name = I18n.T("lightly-fried []", this_food.name);
-            this_food.desc += I18n.T(" It's been lightly fried in a deep fryer.");
+            this_food.name = I18n.T(Tx.lightly_fried, this_food.name);
+            this_food.desc += I18n.T(Tx.its_been_lightly_fried_in_a_deep);
         }
         else if (Dm.in_to(sw__1, FRYING_TIME_FRIED, FRYING_TIME_PERFECT))
         {
             await this_food.add_atom_colour(fried_colors[2], FIXED_COLOUR_PRIORITY);
-            this_food.name = I18n.T("fried []", this_food.name);
-            this_food.desc += I18n.T(" It's been fried, increasing its tastiness value by []%.", rand(1, 75));
+            this_food.name = I18n.T(Tx.fried, this_food.name);
+            this_food.desc += I18n.T(Tx.its_been_fried_increasing_its_tastiness, rand(1, 75));
         }
         else if (Dm.in_to(sw__1, FRYING_TIME_PERFECT, FRYING_TIME_BURNT))
         {
             await this_food.add_atom_colour(fried_colors[3], FIXED_COLOUR_PRIORITY);
-            this_food.name = I18n.T("deep-fried []", this_food.name);
-            this_food.desc += I18n.T(" Deep-fried to perfection.");
+            this_food.name = I18n.T(Tx.deep_fried, this_food.name);
+            this_food.desc += I18n.T(Tx.deep_fried_to_perfection);
         }
         else if (Dm.in_to(sw__1, FRYING_TIME_BURNT, INFINITY))
         {
             await this_food.add_atom_colour(fried_colors[4], FIXED_COLOUR_PRIORITY);
-            this_food.name = I18n.T("\\proper the physical manifestation of the very concept of fried foods");
-            this_food.desc = I18n.T("A heavily-fried... something. Who can tell anymore?");
+            this_food.name = I18n.T(Tx.the_physical_manifestation_of_the_very_c);
+            this_food.desc = I18n.T(Tx.a_heavily_fried_something_who_can_tell);
         }
 
         ADD_TRAIT(this_food, TRAIT_FOOD_FRIED, ELEMENT_TRAIT(type));

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_ears__ears;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class obj_item_organ_ears : obj_item_organ
     {
         // only inform when things got worse, needs to happen before we heal
         if ((Dm.num(damage) > low_threshold && prev_damage < low_threshold) || (Dm.num(damage) > high_threshold && prev_damage < high_threshold))
-            to_chat(owner, span_warning(I18n.T("The ringing in your ears grows louder, blocking out any external noises for a moment.")));
+            to_chat(owner, span_warning(I18n.T(Tx.the_ringing_in_your_ears_grows_louder)));
 
         await base.on_life(seconds_per_tick);
         // if we have non-damage related deafness like mutations, quirks or clothing (earmuffs), don't bother processing here.
@@ -212,13 +213,13 @@ public partial class obj_item_organ_ears : obj_item_organ
         if (Dm.num(scanpower) >= SCANPOWER_ADVANCED)
         {
             if (HAS_TRAIT_FROM(owner, TRAIT_DEAF, QUIRK_TRAIT))
-                return conditional_tooltip(I18n.T("Subject is permanently deaf."), I18n.T("Irreparable under normal circumstances."), add_tooltips);
+                return conditional_tooltip(I18n.T(Tx.subject_is_permanently_deaf), I18n.T(Tx.irreparable_under_normal_circumstances), add_tooltips);
             if (HAS_TRAIT_FROM(owner, TRAIT_DEAF, GENETIC_MUTATION))
-                return conditional_tooltip(I18n.T("Subject is genetically deaf."), I18n.T("Use medication such as [].", Dm.initial(typeof(datum_reagent_medicine_mutadone), (datum_reagent_medicine_mutadone r) => r.name)), add_tooltips);
+                return conditional_tooltip(I18n.T(Tx.subject_is_genetically_deaf), I18n.T(Tx.use_medication_such_as, Dm.initial(typeof(datum_reagent_medicine_mutadone), (datum_reagent_medicine_mutadone r) => r.name)), add_tooltips);
             if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)) || HAS_TRAIT_FROM(owner, TRAIT_DEAF, EAR_DAMAGE))
-                return conditional_tooltip(I18n.T("Subject is [] deaf from ear damage.", Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)) ? I18n.T("permanently") : I18n.T("temporarily")), I18n.T("Repair surgically, use medication such as [], or protect ears with earmuffs.", Dm.initial(typeof(datum_reagent_medicine_inacusiate), (datum_reagent_medicine_inacusiate r) => r.name)), add_tooltips);
+                return conditional_tooltip(I18n.T(Tx.subject_is_deaf_from_ear_damage, Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)) ? I18n.T(Tx.permanently) : I18n.T(Tx.temporarily)), I18n.T(Tx.repair_surgically_use_medication_such_as, Dm.initial(typeof(datum_reagent_medicine_inacusiate), (datum_reagent_medicine_inacusiate r) => r.name)), add_tooltips);
         }
-        return I18n.T("Subject is deaf.");
+        return I18n.T(Tx.subject_is_deaf);
     }
 
     // tg: code/modules/surgery/organs/internal/ears/_ears.dm:75
@@ -303,7 +304,7 @@ public partial class obj_item_organ_ears_penguin : obj_item_organ_ears
     {
         mob_living_carbon_human ear_owner = organ_owner as mob_living_carbon_human;
         object dot = await base.on_mob_insert(organ_owner, special, movement_flags);
-        to_chat(ear_owner, span_notice(I18n.T("You suddenly feel like you've lost your balance.")));
+        to_chat(ear_owner, span_notice(I18n.T(Tx.you_suddenly_feel_like_youve_lost_your)));
         await ear_owner.AddElementTrait(TRAIT_WADDLING, ORGAN_TRAIT, typeof(datum_element_waddling));
         return dot;
     }
@@ -313,7 +314,7 @@ public partial class obj_item_organ_ears_penguin : obj_item_organ_ears
     {
         mob_living_carbon_human ear_owner = organ_owner as mob_living_carbon_human;
         await base.on_mob_remove(organ_owner, special, movement_flags);
-        to_chat(ear_owner, span_notice(I18n.T("Your sense of balance comes back to you.")));
+        to_chat(ear_owner, span_notice(I18n.T(Tx.your_sense_of_balance_comes_back_to)));
         REMOVE_TRAIT(ear_owner, TRAIT_WADDLING, ORGAN_TRAIT);
     }
 }

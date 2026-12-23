@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_wearable_client_colour;
 
 namespace Anomaly.Core.Tg;
 
@@ -175,12 +176,12 @@ public partial class datum_element_wearable_client_colour : datum_element
         if (HAS_TRAIT(clicker, TRAIT_SEE_WORN_COLOURS))
         {
             REMOVE_TRAIT(clicker, TRAIT_SEE_WORN_COLOURS, CLOTHING_TRAIT);
-            clicker.balloon_alert(clicker, I18n.T("glasses colors disabled"));
+            clicker.balloon_alert(clicker, I18n.T(Tx.glasses_colors_disabled));
         }
         else
         {
             ADD_TRAIT(clicker, TRAIT_SEE_WORN_COLOURS, CLOTHING_TRAIT);
-            clicker.balloon_alert(clicker, I18n.T("glasses colors enabled"));
+            clicker.balloon_alert(clicker, I18n.T(Tx.glasses_colors_enabled));
         }
         return CLICK_ACTION_SUCCESS;
     }
@@ -189,6 +190,6 @@ public partial class datum_element_wearable_client_colour : datum_element
     [SignalHandler]
     public virtual void on_examine(obj_item source = null, mob user = null, DmList examine_texts = null)
     {
-        Dm.append(ref examine_texts, span_info(I18n.T("While holding or wearing it, [] to toggle on/off the screen color from glasses and such.", key_info)));
+        Dm.append(ref examine_texts, span_info(I18n.T(Tx.while_holding_or_wearing_it_to_toggle, key_info)));
     }
 }

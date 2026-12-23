@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_envenomable_casing;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class datum_element_envenomable_casing : datum_element
             return NONE;
         if (casing.loaded_projectile == null)
         {
-            user.balloon_alert(user, I18n.T("casing is already spent!"));
+            user.balloon_alert(user, I18n.T(Tx.casing_is_already_spent));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -61,7 +62,7 @@ public partial class datum_element_envenomable_casing : datum_element
         object amount_applied = min(venom_applied.volume, amount_allowed);
 
         Waiting.NoSleep(casing.loaded_projectile.AddElement(typeof(datum_element_venomous), venom_applied.type, amount_applied));
-        to_chat(user, span_notice(I18n.T("You coat [] in [].", casing, venom_applied)));
+        to_chat(user, span_notice(I18n.T(Tx.you_coat_in, casing, venom_applied)));
         Waiting.NoSleep(((datum_reagents)target.reagents).remove_reagent(venom_applied.type, amount_applied));
         ///stops further poison application
         UnregisterSignal(casing, COMSIG_ITEM_INTERACTING_WITH_ATOM);
@@ -74,7 +75,7 @@ public partial class datum_element_envenomable_casing : datum_element
     [SignalHandler]
     public virtual void on_examine_before_dip(obj_item_ammo_casing casing = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("You can dip it in a chemical to deliver a poisonous kick.")));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_can_dip_it_in_a_chemical)));
     }
 
     ///ditto, but after it's been coated
@@ -82,6 +83,6 @@ public partial class datum_element_envenomable_casing : datum_element
     [SignalHandler]
     public virtual void on_examine_after_dip(obj_item_ammo_casing casing = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_warning(I18n.T("It's coated in some kind of chemical...")));
+        Dm.append(ref examine_list, span_warning(I18n.T(Tx.its_coated_in_some_kind_of_chemical)));
     }
 }

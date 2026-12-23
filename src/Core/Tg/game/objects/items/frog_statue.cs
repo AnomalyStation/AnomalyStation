@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_frog_statue;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,12 +20,12 @@ public partial class obj_item_frog_statue : obj_item
             return TRUE;
         if (summon_cooldown > Dm.world.time)
         {
-            user.balloon_alert(user, I18n.T("recharging!"));
+            user.balloon_alert(user, I18n.T(Tx.recharging));
             return TRUE;
         }
         summon_cooldown = Dm.world.time + 300;
         if (contained_frog == null)
-            user.balloon_alert(user, I18n.T("no frog linked!"));
+            user.balloon_alert(user, I18n.T(Tx.no_frog_linked));
         else if (contained_frog.loc == this)
             await release_frog(user);
         else
@@ -39,9 +40,9 @@ public partial class obj_item_frog_statue : obj_item
         if (!Dm.truthy(IS_WIZARD(user)))
             return dot;
         if (contained_frog == null)
-            Dm.append(ref dot, span_notice(I18n.T("There are currently no frogs linked to this statue!")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_are_currently_no_frogs_linked_to)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("Using it will [] the beast!", Dm.@in(contained_frog, contents) ? I18n.T("release") : I18n.T("recall"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.using_it_will_the_beast, Dm.@in(contained_frog, contents) ? I18n.T(Tx.release) : I18n.T(Tx.recall))));
         return dot;
     }
 
@@ -180,10 +181,10 @@ public partial class obj_item_frog_contract : obj_item
         // DEVIATION(DV1025): with no client the prompt answers at once, so stop instead of asking again.
         if (user.client == null)
             return;
-        var frog_name = await sanitize_name(await tgui_input_text(user, I18n.T("Choose your frog's name!"), I18n.T("Name pet toad"), "leaper", MAX_NAME_LEN), allow_numbers: TRUE);
+        var frog_name = await sanitize_name(await tgui_input_text(user, I18n.T(Tx.choose_your_frogs_name), I18n.T(Tx.name_pet_toad), "leaper", MAX_NAME_LEN), allow_numbers: TRUE);
         if (!Dm.truthy(frog_name))
         {
-            to_chat(user, span_warning(I18n.T("Please enter a valid name.")));
+            to_chat(user, span_warning(I18n.T(Tx.please_enter_a_valid_name)));
             await select_frog_name(user, new_frog);
             return;
         }
@@ -196,17 +197,17 @@ public partial class obj_item_frog_contract : obj_item
         // DEVIATION(DV1025): with no client the prompt answers at once, so stop instead of asking again.
         if (user.client == null)
             return;
-        var frog_color = await tgui_color_picker(user, I18n.T("Select your frog's color!"), I18n.T("Pet toad color"), COLOR_GREEN);
+        var frog_color = await tgui_color_picker(user, I18n.T(Tx.select_your_frogs_color), I18n.T(Tx.pet_toad_color), COLOR_GREEN);
         if (frog_color == null)
         {
-            to_chat(user, span_warning(I18n.T("Please choose a valid color.")));
+            to_chat(user, span_warning(I18n.T(Tx.please_choose_a_valid_color)));
             await select_frog_color(user, new_frog);
             return;
         }
         var hsv_frog = rgb2hsv(frog_color);
         if (Dm.num(hsv_frog[3]) < MINIMUM_COLOR_VALUE)
         {
-            to_chat(user, span_danger(I18n.T("This color is too dark!")));
+            to_chat(user, span_danger(I18n.T(Tx.this_color_is_too_dark)));
             await select_frog_color(user, new_frog);
             return;
         }

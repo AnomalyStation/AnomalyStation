@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_objects_gimmick_disks__gimmick_disk;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_item_disk_bitrunning_gimmick : obj_item_disk_bitrunning
         foreach (Type loadout in Dm.each<Type>(selectable_loadouts))
             Dm.append(ref names, Dm.initial(loadout, (datum_bitrunning_gimmick p) => p.name));
 
-        object choice = await tgui_input_list(user, message: I18n.T("Select a gimmick loadout"), title: I18n.T("Bitrunning Program"), items: names);
+        object choice = await tgui_input_list(user, message: I18n.T(Tx.select_a_gimmick_loadout), title: I18n.T(Tx.bitrunning_program), items: names);
         if (choice == null || !Dm.truthy(user.is_holding(this)))
             return dot;
 
@@ -55,7 +56,7 @@ public partial class obj_item_disk_bitrunning_gimmick : obj_item_disk_bitrunning
                 granted_loadout = await Dm.new_async(loadout) as datum_bitrunning_gimmick;
         }
 
-        balloon_alert(user, I18n.T("selected"));
+        balloon_alert(user, I18n.T(Tx.selected));
         playsound(user, Dm.resource("sound/items/click.ogg"), 50, TRUE);
         choice_made = choice;
         return dot;

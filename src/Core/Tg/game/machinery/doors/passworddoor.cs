@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_doors_passworddoor;
 
 namespace Anomaly.Core.Tg;
 
@@ -125,7 +126,7 @@ public partial class obj_machinery_door_password : obj_machinery_door
     // tg: code/game/machinery/doors/passworddoor.dm:105
     public virtual async DmTask<object> ask_for_pass(mob user = null)
     {
-        object guess = await tgui_input_text(user, I18n.T("Enter the password"), I18n.T("Password"), max_length: MAX_MESSAGE_LEN);
+        object guess = await tgui_input_text(user, I18n.T(Tx.enter_the_password), I18n.T(Tx.password), max_length: MAX_MESSAGE_LEN);
         if (Dm.eq(guess, password))
             return TRUE;
         return FALSE;

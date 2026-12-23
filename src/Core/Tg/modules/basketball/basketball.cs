@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_basketball_basketball;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,7 +93,7 @@ public partial class obj_item_toy_basketball : obj_item_toy
         if (Dm.@in(user.ckey, pickup_restriction_ckeys) && !(pickup_cooldown <= world.time)) // COOLDOWN_FINISHED, inline (rules 11.1 (a))
         {
             // COOLDOWN_TIMELEFT(src, pickup_cooldown): max(0, pickup_cooldown - world.time), inline
-            user.balloon_alert(user, I18n.T("cant pickup for [] seconds!", max(0, pickup_cooldown - world.time) * 0.1f));
+            user.balloon_alert(user, I18n.T(Tx.cant_pickup_for_seconds, max(0, pickup_cooldown - world.time) * 0.1f));
             return null;
         }
 
@@ -146,7 +147,7 @@ public partial class obj_item_toy_basketball : obj_item_toy
 
         if (Dm.eq(blocking_dir_bonus, FACING_EACHOTHER))
         {
-            stealer.balloon_alert_to_viewers(I18n.T("steals the ball"));
+            stealer.balloon_alert_to_viewers(I18n.T(Tx.steals_the_ball));
             Waiting.Detach(stealer.put_in_hands(this)); // INVOKE_ASYNC(stealer, TYPE_PROC_REF(/mob, put_in_hands), src)
         }
         else if (Dm.eq(blocking_dir_bonus, FACING_INIT_FACING_TARGET_TARGET_FACING_PERPENDICULAR))
@@ -155,11 +156,11 @@ public partial class obj_item_toy_basketball : obj_item_toy
             {
                 if (!Dm.truthy(Waiting.NoSleep(baller.dropItemToGround(this))))
                     return;
-                stealer.balloon_alert_to_viewers(I18n.T("bats the ball"));
+                stealer.balloon_alert_to_viewers(I18n.T(Tx.bats_the_ball));
             }
             else
             {
-                stealer.balloon_alert_to_viewers(I18n.T("steals the ball"));
+                stealer.balloon_alert_to_viewers(I18n.T(Tx.steals_the_ball));
                 Waiting.Detach(stealer.put_in_hands(this));
             }
         }
@@ -167,7 +168,7 @@ public partial class obj_item_toy_basketball : obj_item_toy
         {
             if (!Dm.truthy(Waiting.NoSleep(baller.dropItemToGround(this))))
                 return;
-            stealer.balloon_alert_to_viewers(I18n.T("bats the ball"));
+            stealer.balloon_alert_to_viewers(I18n.T(Tx.bats_the_ball));
         }
     }
 
@@ -185,7 +186,7 @@ public partial class obj_item_toy_basketball : obj_item_toy
         if (!Dm.truthy(Waiting.NoSleep(user.dropItemToGround(this))))
             return;
 
-        user.balloon_alert_to_viewers(I18n.T("fumbles the ball"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.fumbles_the_ball));
     }
 
     // tg: code/modules/basketball/basketball.dm:152

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_sensory;
 
 namespace Anomaly.Core.Tg;
 
@@ -117,12 +118,12 @@ public partial class datum_symptom_sensory_restoration : datum_symptom
             {
                 if (Dm.truthy(infected_mob.is_blind_from(EYE_DAMAGE)))
                 {
-                    to_chat(infected_mob, span_warning(I18n.T("Your vision slowly returns...")));
+                    to_chat(infected_mob, span_warning(I18n.T(Tx.your_vision_slowly_returns)));
                     await infected_mob.adjust_eye_blur(20 * SECONDS);
                 }
                 else if (Dm.truthy(infected_mob.is_nearsighted_from(EYE_DAMAGE)))
                 {
-                    to_chat(infected_mob, span_warning(I18n.T("The blackness in your peripheral vision begins to fade.")));
+                    to_chat(infected_mob, span_warning(I18n.T(Tx.the_blackness_in_your_peripheral_vision)));
                     await infected_mob.adjust_eye_blur(5 * SECONDS);
                 }
             }
@@ -130,7 +131,7 @@ public partial class datum_symptom_sensory_restoration : datum_symptom
         else
         {
             if (prob(base_message_chance))
-                to_chat(infected_mob, span_notice(I18n.T(Dm.str(pick(Dm.list("Your eyes feel great.", "You feel like your eyes can focus more clearly.", "You don't feel the need to blink.", "Your ears feel great.", "Your hearing feels more acute."))))));
+                to_chat(infected_mob, span_notice(Dm.str(pick(Dm.list(I18n.T(Tx.your_eyes_feel_great), I18n.T(Tx.you_feel_like_your_eyes_can_focus), I18n.T(Tx.you_dont_feel_the_need_to_blink), I18n.T(Tx.your_ears_feel_great), I18n.T(Tx.your_hearing_feels_more_acute))))));
         }
         return dot;
     }

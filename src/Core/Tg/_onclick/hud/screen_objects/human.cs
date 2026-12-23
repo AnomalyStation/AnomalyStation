@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_hud_screen_objects_human;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class atom_movable_screen_ling_chems : atom_movable_screen_ling
     {
         object dot = null;
         dot = await base.Click(location, control, @params);
-        to_chat(usr, span_notice(I18n.T("Shows you how many chemicals you have. While hovering over this, it will show the max amount of chemicals you can hold.")));
+        to_chat(usr, span_notice(I18n.T(Tx.shows_you_how_many_chemicals_you_have)));
         return dot;
     }
 

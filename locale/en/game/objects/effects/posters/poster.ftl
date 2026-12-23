@@ -1,0 +1,15 @@
+you-can-booby-trap-the-poster-by = You can booby-trap the poster by using a glass shard on it before you put it up.
+already-trapped = already trapped!
+you-conceal-inside-the-rolled-up-poster = You conceal \the { $a1 } inside the rolled up poster.
+stand-in-line-with-wall = stand in line with wall!
+cannot-place-on-diagonal-wall = Cannot place on diagonal wall!
+no-room = no room!
+hanging-poster = hanging poster...
+you-remove-the-remnants-of-the-poster = You remove the remnants of the poster.
+you-carefully-remove-the-poster-from-the = You carefully remove the poster from the wall.
+already-ruined = already ruined!
+theres-something-sharp-behind-this-what = There's something sharp behind this! What the hell?
+a-falls-from-behind-the-poster = A { $a1 } falls from behind the poster.
+you-place-the-poster = You place the poster!
+rips-in-a-single-decisive-motion = { $a1 } rips { $a2 } in a single, decisive motion!
+booby-trap-poster = Booby trap poster

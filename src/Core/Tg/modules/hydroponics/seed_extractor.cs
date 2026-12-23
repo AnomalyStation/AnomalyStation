@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_seed_extractor;
 
 namespace Anomaly.Core.Tg;
 
@@ -112,7 +113,7 @@ public partial class obj_machinery_seed_extractor : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Extracting <b>[] to []</b> seed(s) per piece of produce.<br>Machine can store up to <b>[]</b> seeds.", seed_multiplier, seed_multiplier * 4, max_seeds)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_extracting_to_s, seed_multiplier, seed_multiplier * 4, max_seeds)));
         return dot;
     }
 
@@ -154,7 +155,7 @@ public partial class obj_machinery_seed_extractor : obj_machinery
             {
                 if (contents.len >= max_seeds)
                 {
-                    to_chat(user, span_warning(I18n.T("[] is full.", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.is_full, this)));
                     break;
                 }
                 if (!Dm.truthy(await add_seed(to_store, tool)))
@@ -164,10 +165,10 @@ public partial class obj_machinery_seed_extractor : obj_machinery
 
             if (Dm.truthy(loaded))
             {
-                to_chat(user, span_notice(I18n.T("You put as many seeds from [] into [] as you can.", tool, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_put_as_many_seeds_from_into, tool, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
-            to_chat(user, span_warning(I18n.T("There are no seeds in [].", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_no_seeds_in, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -182,14 +183,14 @@ public partial class obj_machinery_seed_extractor : obj_machinery
                     //machine is full
                     if (contents.len >= max_seeds)
                     {
-                        to_chat(user, span_warning(I18n.T("[] is full.", this)));
+                        to_chat(user, span_warning(I18n.T(Tx.is_full, this)));
                         break;
                     }
                     //add seed to machine. second argument is null which means just force move into the machine
                     await add_seed(seed);
                 }
             }
-            to_chat(user, span_notice(I18n.T("You extract some seeds.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_extract_some_seeds)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -197,23 +198,23 @@ public partial class obj_machinery_seed_extractor : obj_machinery
         {
             if (contents.len >= max_seeds)
             {
-                to_chat(user, span_warning(I18n.T("[] is full.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_full, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.truthy(await add_seed(tool as obj_item_seeds, user)))
             {
-                to_chat(user, span_notice(I18n.T("You add [] to [].", tool, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_add_to, tool, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
 
-            to_chat(user, span_warning(I18n.T("You can't seem to add [] to [].", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_seem_to_add_to, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(tool.tool_behaviour) || !Dm.truthy(user.combat_mode)) // Using the wrong tool shouldn't assume you want to turn it into seeds.
         {
-            to_chat(user, span_warning(I18n.T("You can't extract any seeds from []!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_extract_any_seeds_from, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -385,14 +386,14 @@ public partial class obj_machinery_seed_extractor : obj_machinery
                     {
                         mob user = usr;
                         if (Dm.truthy(await user.put_in_hands(found_seed)))
-                            to_chat(user, span_notice(I18n.T("You take [] out of the slot.", found_seed)));
+                            to_chat(user, span_notice(I18n.T(Tx.you_take_out_of_the_slot, found_seed)));
                         else
-                            to_chat(user, span_notice(I18n.T("[] falls onto the floor.", found_seed)));
+                            to_chat(user, span_notice(I18n.T(Tx.falls_onto_the_floor, found_seed)));
                     }
                     else
                     {
                         await found_seed.forceMove(drop_location() as atom);
-                        visible_message(span_notice(I18n.T("[] falls onto the floor.", found_seed)), null, span_hear(I18n.T("You hear a soft clatter.")), COMBAT_MESSAGE_RANGE);
+                        visible_message(span_notice(I18n.T(Tx.falls_onto_the_floor, found_seed)), null, span_hear(I18n.T(Tx.you_hear_a_soft_clatter)), COMBAT_MESSAGE_RANGE);
                     }
                     dot = TRUE;
                 }

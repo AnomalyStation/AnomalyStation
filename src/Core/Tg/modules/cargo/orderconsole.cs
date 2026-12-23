@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_orderconsole;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,8 +32,8 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
         if (user != null)
         {
             if (emag_card != null)
-                user.visible_message(span_warning(I18n.T("[] swipes [] through []!", user, emag_card, this)));
-            to_chat(user, span_notice(I18n.T("You adjust []'s routing and receiver spectrum, unlocking special supplies and contraband.", this)));
+                user.visible_message(span_warning(I18n.T(Tx.swipes_through, user, emag_card, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_adjust_s_routing_and_receiver_spectr, this)));
         }
 
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
@@ -87,7 +88,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
         data["can_send"] = can_send;
         data["can_approve_requests"] = can_approve_requests;
         data["requestonly"] = requestonly;
-        object message = I18n.T("Remember to stamp and send back the supply manifests.");
+        object message = I18n.T(Tx.remember_to_stamp_and_send_back_the);
         if (Dm.truthy(SSshuttle.centcom_message))
             message = SSshuttle.centcom_message;
         if (Dm.truthy(SSshuttle.supply_blocked))
@@ -135,7 +136,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
                 Dm.kv("orderer", order.orderer),
                 Dm.kv("reason", order.reason),
                 Dm.kv("id", order.id),
-                Dm.kv("account", order.paying_account != null ? order.paying_account.account_holder : I18n.T("Cargo Department")))));
+                Dm.kv("account", order.paying_account != null ? order.paying_account.account_holder : I18n.T(Tx.cargo_department)))));
         }
         data["requests"] = requests;
         return data;
@@ -265,23 +266,23 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
             {
                 if (id_card == null)
                 {
-                    await say(I18n.T("No ID card detected."));
+                    await say(I18n.T(Tx.no_id_card_detected));
                     return null;
                 }
                 if (Dm.@in(id_card, SSeconomy.dep_cards)) // IS_DEPARTMENTAL_CARD
                 {
-                    await say(I18n.T("The [] rejects [].", this, id_card));
+                    await say(I18n.T(Tx.the_rejects, this, id_card));
                     return null;
                 }
                 if (account == null)
                 {
-                    await say(I18n.T("Invalid bank account."));
+                    await say(I18n.T(Tx.invalid_bank_account));
                     return null;
                 }
                 var access = id_card.GetAccess() as DmList;
                 if ((Dm.truthy(pack.access_view) && !Dm.@in(pack.access_view, access)) && !bypass)
                 {
-                    await say(I18n.T("[] lacks the requisite access for this purchase.", id_card));
+                    await say(I18n.T(Tx.lacks_the_requisite_access_for_this_purc, id_card));
                     return null;
                 }
             }
@@ -294,7 +295,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
         if (Dm.truthy(requestonly) && !Dm.truthy(self_paid) && !Dm.truthy(Dm.bitand(pack.order_flags, ORDER_GOODY)))
         {
             to_requests = true;
-            reason = await tgui_input_text(user, I18n.T("Reason"), name, max_length: MAX_MESSAGE_LEN);
+            reason = await tgui_input_text(user, I18n.T(Tx.reason), name, max_length: MAX_MESSAGE_LEN);
             if (reason == null)
                 return null;
 
@@ -304,7 +305,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
                 personal_department = SSeconomy.get_dep_account(account.account_job.paycheck_department);
                 if (!Dm.eq(personal_department.account_holder, "Cargo Budget"))
                 {
-                    object dept_choice = await tgui_alert(user, I18n.T("Which department are you requesting this for?"), I18n.T("Choose department to request from"), Dm.list("Cargo Budget", Dm.text("[]", personal_department.account_holder)));
+                    object dept_choice = await tgui_alert(user, I18n.T(Tx.which_department_are_you_requesting_this), I18n.T(Tx.choose_department_to_request_from), Dm.list("Cargo Budget", Dm.text("[]", personal_department.account_holder)));
                     if (!Dm.truthy(dept_choice))
                         return null;
                     if (Dm.eq(dept_choice, "Cargo Budget"))
@@ -321,7 +322,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
                     // We want to block cargo requests when a player is requesting a restricted pack that they don't have access to.
                     // BUT only when it's requested with non-cargo funds, as cargo had direct oversight over their own purchases with their own budget.
                     // HOWEVER, this shouldn't prevent someone from buying something using their own personal funds.
-                    await say(I18n.T("ERROR: User lacks the requisite access for this purchase request."));
+                    await say(I18n.T(Tx.error_user_lacks_the_requisite_access_fo));
                     return null;
                 }
             }
@@ -330,7 +331,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
         if (Dm.truthy(Dm.bitand(pack.order_flags, ORDER_GOODY)) && !Dm.truthy(self_paid))
         {
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-            await say(I18n.T("ERROR: Small crates may only be purchased by private accounts."));
+            await say(I18n.T(Tx.error_small_crates_may_only_be_purchased));
             return null;
         }
 
@@ -338,7 +339,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
         if (Dm.eq(similar_count, OVER_ORDER_LIMIT))
         {
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-            await say(I18n.T("ERROR: No more then [] of any pack may be ordered at once", CARGO_MAX_ORDER));
+            await say(I18n.T(Tx.error_no_more_then_of_any_pack, CARGO_MAX_ORDER));
             return null;
         }
 
@@ -353,7 +354,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
             {
                 if (pack.GetType() == coupon_check.discounted_pack as Type)
                 {
-                    await say(I18n.T("Coupon found! []% off applied!", round(Dm.num(coupon_check.discount_pct_off) * 100)));
+                    await say(I18n.T(Tx.coupon_found_off_applied, round(Dm.num(coupon_check.discount_pct_off) * 100)));
                     await coupon_check.moveToNullspace();
                     applied_coupon = coupon_check;
                     break;
@@ -368,7 +369,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
         }
 
         if (Dm.truthy(self_paid))
-            await say(I18n.T("Order processed. The price will be charged to []'s bank account on delivery.", account.account_holder));
+            await say(I18n.T(Tx.order_processed_the_price_will_be_charge, account.account_holder));
         if (Dm.truthy(requestonly) && Dm.num(message_cooldown) < Dm.world.time)
         {
             await aas_config_announce(typeof(datum_aas_config_entry_cargo_orders_announcement), Dm.list(Dm.kv("AMOUNT", amount)), this, Dm.list(RADIO_CHANNEL_SUPPLY), amount == 1 ? "Single Order" : "Multiple Orders");
@@ -390,12 +391,12 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
                 continue;
             if (Dm.truthy(order.department_destination))
             {
-                await say(I18n.T("Only the department that ordered this item may cancel it."));
+                await say(I18n.T(Tx.only_the_department_that_ordered_this_it));
                 return false;
             }
             if (order.applied_coupon != null)
             {
-                await say(I18n.T("Coupon refunded."));
+                await say(I18n.T(Tx.coupon_refunded));
                 await order.applied_coupon.forceMove(get_turf(this));
                 order.applied_coupon = null; // DEVIATION(DV408): tg's qdel(order) below deletes the refunded coupon (supply_order/Destroy)
             }
@@ -446,7 +447,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
                 if (Dm.eq(SSshuttle.supply.getDockedId(), docking_home))
                 {
                     await SSshuttle.moveShuttle(cargo_shuttle, docking_away, TRUE);
-                    await say(I18n.T("The supply shuttle is departing."));
+                    await say(I18n.T(Tx.the_supply_shuttle_is_departing));
                     ui.user.investigate_log("sent the supply shuttle away.", INVESTIGATE_CARGO);
                 }
                 else
@@ -455,24 +456,24 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
                     if (Dm.truthy(length(SSshuttle.shopping_list)))
                     {
                         var requisition_paper = Dm.@new<obj_item_paper_requisition>(get_turf(this));
-                        requisition_paper.name = I18n.T("requisition form - [] (PT: [])", server_timestamp(ic_time: TRUE), round_timestamp());
-                        string requisition_text = I18n.T("<h2>[] Supply Requisition</h2>", station_name());
+                        requisition_paper.name = I18n.T(Tx.requisition_form_pt, server_timestamp(ic_time: TRUE), round_timestamp());
+                        string requisition_text = I18n.T(Tx.supply_requisition, station_name());
                         requisition_text += "<hr/>";
-                        requisition_text += I18n.T("Time of Order: []<br/><br/>", UNDERLINED_HTML_TEXT(Dm.text("[]", server_timestamp(ic_time: TRUE)), I18n.T("Shift Time: []", round_timestamp())));
+                        requisition_text += I18n.T(Tx.time_of_order, UNDERLINED_HTML_TEXT(Dm.text("[]", server_timestamp(ic_time: TRUE)), I18n.T(Tx.shift_time, round_timestamp())));
                         foreach (datum_supply_order order in Dm.each_cast<datum_supply_order>(SSshuttle.shopping_list))
                         {
                             requisition_text += Dm.text("<b>[]</b></br>", order.pack.name);
-                            requisition_text += I18n.T("- Order ID: []</br>", order.id);
+                            requisition_text += I18n.T(Tx.order_id, order.id);
                             object restrictions = SSid_access.get_access_desc(order.pack.access);
                             if (Dm.truthy(restrictions))
-                                requisition_text += I18n.T("- Access Restrictions: []</br>", restrictions);
-                            requisition_text += I18n.T("- Ordered by: [] ([])</br>", order.orderer, order.orderer_rank);
+                                requisition_text += I18n.T(Tx.access_restrictions, restrictions);
+                            requisition_text += I18n.T(Tx.ordered_by, order.orderer, order.orderer_rank);
                             var paying_account = order.paying_account;
                             if (paying_account != null)
-                                requisition_text += I18n.T("- Paid Privately by: []<br/>", order.paying_account.account_holder);
+                                requisition_text += I18n.T(Tx.paid_privately_by, order.paying_account.account_holder);
                             object reason = order.reason;
                             if (Dm.truthy(reason))
-                                requisition_text += I18n.T("- Reason Given: []</br>", reason);
+                                requisition_text += I18n.T(Tx.reason_given, reason);
                             requisition_text += "</br></br>";
                         }
                         requisition_paper.add_raw_text(requisition_text, advanced_html: TRUE);
@@ -481,7 +482,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
                     }
 
                     ui.user.investigate_log("called the supply shuttle.", INVESTIGATE_CARGO);
-                    await say(I18n.T("The supply shuttle has been called and will arrive in [] minute\\s.", SSshuttle.supply.timeLeft(600)));
+                    await say(I18n.T(Tx.the_supply_shuttle_has_been_called_and, SSshuttle.supply.timeLeft(600)));
                     await SSshuttle.moveShuttle(cargo_shuttle, docking_home, TRUE);
                 }
 
@@ -504,7 +505,7 @@ public partial class obj_machinery_computer_cargo : obj_machinery_computer
                 else
                 {
                     await SSshuttle.shuttle_loan.loan_shuttle();
-                    await say(I18n.T("The supply shuttle has been loaned to CentCom."));
+                    await say(I18n.T(Tx.the_supply_shuttle_has_been_loaned_to));
                     ui.user.investigate_log("accepted a shuttle loan event.", INVESTIGATE_CARGO);
                     ui.user.log_message("accepted a shuttle loan event.", LOG_GAME);
                     dot = TRUE;

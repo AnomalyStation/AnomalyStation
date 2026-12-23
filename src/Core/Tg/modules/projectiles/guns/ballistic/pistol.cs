@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_ballistic_pistol;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class obj_item_gun_ballistic_automatic_pistol_clandestine : obj_i
     public override async DmTask add_deep_lore()
     {
         await AddElement(typeof(datum_element_examine_lore),
-            Dm.named("lore", I18n.T("Manufactured by Scarborough Arms, the Ansem is regarded as one of the best sidearms on the market. Minimal recoil combined with high stopping power makes it a favourite amongst soldiers of fortune across known space.<br> <br>The ease of concealment due to the weapon's sleek profile has given it a well-earned reputation as the 'smuggler's gun of course'. While space pirate bands tend to favour the HDS-1 created by Nanotrasen due to their low maintenance cost, the Ansem has seen plenty of use by mercernaries, hitmen and espionage agents. Dozens of seized Ansem pistols line evidence lockups across the Spinward. Many with extremely long and bloodied histories from years of service amongst underground criminal elements.")));
+            Dm.named("lore", I18n.T(Tx.manufactured_by_scarborough_arms_the_ans)));
     }
 }
 
@@ -74,7 +75,7 @@ public partial class obj_item_gun_ballistic_automatic_pistol_clandestine_fisher 
     public override async DmTask add_deep_lore()
     {
         await AddElement(typeof(datum_element_examine_lore),
-            Dm.named("lore", I18n.T("The Ansem/SC is a Scarborough Arms overhaul suite for their own Ansem handgun, designed for special operators who operate operationally, especially against people who like using lightbulbs.<br><br>The slide is chopped down, with the front half of the handgun featuring a monolithic integral suppressor built around the barrel, and a compact kinetic light disruptor mounted underneath the barrel assembly. The integral suppressor is engineered to not affect ballistic performance nor affect the concealability of the handgun, leading to a surprisingly robust firearm.<br><br>Scarborough Arms has never actually addressed allegations of their involvement with the modification and/or manufacture of the SC/FISHER or similar disruptor weapons. Prospective operators are reminded that kinetic light disruptors do not actually physically harm targets.<br><br>Caveat emptor.")));
+            Dm.named("lore", I18n.T(Tx.the_ansem_sc_is_a_scarborough_arms)));
     }
 
     // tg: code/modules/projectiles/guns/ballistic/pistol.dm:104
@@ -145,7 +146,7 @@ public partial class obj_item_gun_ballistic_automatic_pistol_m1911 : obj_item_gu
     public override async DmTask add_deep_lore()
     {
         await AddElement(typeof(datum_element_examine_lore),
-            Dm.named("lore", I18n.T("The Colt M1911, created by John Moses Browning centuries ago, is the primordial ancestor of modern automatic firearms. Somehow, to this day, there are still officers who refuse to utilize anything that isn't chambered in 'God's Caliber'.<br><br>Few want to tell any of these people that .45 ACP has struggled to puncture modern ballistic plating for almost five centuries.<br><br>You are VERY confident that this particular example was lathed this decade. Most M1911's seen in the wild today are recreations of the weapon made with modern alloyed metals and manufactoring techniques, mass produced for the consumer market. This does not stop fraudsters from claiming that their weapon is a 'family heirloom' that has saved them from various conflicts that they insist they participated in.")));
+            Dm.named("lore", I18n.T(Tx.the_colt_m1911_created_by_john_moses)));
     }
 }
 
@@ -170,7 +171,7 @@ public partial class obj_item_gun_ballistic_automatic_pistol_deagle_regal : obj_
     public override async DmTask add_deep_lore()
     {
         await AddElement(typeof(datum_element_examine_lore),
-            Dm.named("lore", I18n.T("One of the Culling Arms of the Tiger Cooperative, a collection of relic weapons said to have come to Martinson in a frenzied vision from God to enact holy retribution upon the enemies of the faith. Almost all examples of these guns are replicas of the original pattern. This one is no different. However, it carries some of the gravitus of the original firearm. And, some say, the holy might that it wielded against the enemies of the cult.<br><br>The fact that you are looking at this relic weapon means one of two things.<br><br>A) A Tiger Cooperative evangelist has died during or before they could commit a bloody massacre in the name of God. Or <br><br>B) You are that evangelist, and will soon be adding another chapter to this gun's dark history.")));
+            Dm.named("lore", I18n.T(Tx.one_of_the_culling_arms_of_the)));
     }
 }
 
@@ -181,16 +182,16 @@ public partial class obj_item_gun_ballistic_automatic_pistol_stickman : obj_item
     public override async DmTask equipped__proc(mob user = null, object slot = null, float? initial = null)
     {
         await base.equipped__proc(user, slot, initial);
-        to_chat(user, span_notice(I18n.T("As you try to manipulate [], it slips out of your possession..", this)));
+        to_chat(user, span_notice(I18n.T(Tx.as_you_try_to_manipulate_it_slips, this)));
         if (prob(50))
         {
-            to_chat(user, span_notice(I18n.T("..and vanishes from your vision! Where the hell did it go?")));
+            to_chat(user, span_notice(I18n.T(Tx.and_vanishes_from_your_vision_where_the)));
             qdel(this);
             await user.update_icons();
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("..and falls into view. Whew, that was a close one.")));
+            to_chat(user, span_notice(I18n.T(Tx.and_falls_into_view_whew_that_was)));
             await user.dropItemToGround(this);
         }
     }
@@ -214,11 +215,11 @@ public partial class obj_item_gun_ballistic_automatic_pistol_doohickey : obj_ite
             return;
         }
 
-        balloon_alert(user, I18n.T("unscrewing the barrel..."));
+        balloon_alert(user, I18n.T(Tx.unscrewing_the_barrel));
         playsound(user, Dm.resource("sound/items/tools/screwdriver_operating.ogg"), 75, FALSE, MEDIUM_RANGE_SOUND_EXTRARANGE);
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return;
         }
         await base.unload_ammo(user, forced);
@@ -231,12 +232,12 @@ public partial class obj_item_gun_ballistic_automatic_pistol_doohickey : obj_ite
         if (!Dm.truthy(dot))
             return dot;
 
-        balloon_alert(user, I18n.T("screwing the barrel on..."));
+        balloon_alert(user, I18n.T(Tx.screwing_the_barrel_on));
         playsound(user, Dm.resource("sound/items/tools/screwdriver_operating.ogg"), 75, FALSE, MEDIUM_RANGE_SOUND_EXTRARANGE);
         if (Dm.truthy(await do_after(user, 2 * SECONDS, this)))
             return TRUE;
 
-        balloon_alert(user, I18n.T("interrupted!"));
+        balloon_alert(user, I18n.T(Tx.interrupted));
         await unload_ammo(user, forced: TRUE);
         return FALSE;
     }
@@ -300,9 +301,9 @@ public partial class obj_item_gun_ballistic_automatic_pistol_doohickey : obj_ite
         if (prob(damage_to_take - Dm.num(atom_integrity)) && poor_sod != null)
             shrapnel_bomb = TRUE;
 
-        user.visible_message(span_danger(I18n.T("[] explodes into small pieces[]!", this, Dm.truthy(shrapnel_bomb) ? I18n.T(", chunk of it embedding in []'s []", user, user.parse_zone_with_bodypart(poor_sod.body_zone)) : "")),
-            span_userdanger(I18n.T("[] explodes into small pieces[]!", this, Dm.truthy(shrapnel_bomb) ? I18n.T(", chunk of it embedding in your []!", poor_sod) : "")),
-            span_hear(I18n.T("You can hear sound of plastic shattering.")));
+        user.visible_message(span_danger(I18n.T(Tx.explodes_into_small_pieces, this, Dm.truthy(shrapnel_bomb) ? I18n.T(Tx.chunk_of_it_embedding_in_s, user, user.parse_zone_with_bodypart(poor_sod.body_zone)) : "")),
+            span_userdanger(I18n.T(Tx.explodes_into_small_pieces, this, Dm.truthy(shrapnel_bomb) ? I18n.T(Tx.chunk_of_it_embedding_in_your, poor_sod) : "")),
+            span_hear(I18n.T(Tx.you_can_hear_sound_of_plastic_shattering)));
 
         if (poor_sod != null)
             await poor_sod.receive_damage((damage_to_take - Dm.num(atom_integrity)) * 0.5f, wound_bonus: -10, exposed_wound_bonus: 20, sharpness: SHARP_EDGED, damage_source: this);
@@ -327,6 +328,6 @@ public partial class obj_item_gun_ballistic_automatic_pistol_doohickey : obj_ite
     public override async DmTask add_deep_lore()
     {
         await AddElement(typeof(datum_element_examine_lore),
-            Dm.named("lore", I18n.T("The Liberator pattern, according to digital historians, was first posted to a fringe imageboard on the NTNet. The post included a now dead link to a defuncting hosting service through which board members were encouraged to download and 'admire' the design. The thread's author began their post by describing their extreme vitriolic hatred of so-called 'moon men' amongst the Nanotrasen 'elites'. And that, through 'the sauce', they had been shown a means to 'end the oppression of Luna's Tormentors'. They called it the 'Liberator' as a result.<br><br>Response to this thread began as skeptism amongst posters regarding the 3D pattern. Many highlighted the dubious functionality, let alone safe operation of a gun created using cheap plastic and minimal machined parts firing a high pressure round through an unrifled barrel. But the thread suddenly began to gain traction immediately following a particular news article published by the Spinward Dove, a respected editorial in the Spinward Sector. The author of this article recounts that, during a particularly brisk day in New Moscow, they observed three off-duty Nanotrasen assistants attempting to use what the author described as a 'bizarre plastic doohickey' to shoot a mouse at point blank. The horrific aftermath, and images of the rattled but otherwise unscathed mouse, lead many to try and find from where these now crippled assistants had come across such an absurd device. Word spread of the post, and its author's continuously nonsensical rants regarding their hated foe in other areas of the imageboard.<br><br>The author of the thread returned immediately following the news, claiming that those who frequented the imageboard had 'stolen' their 'dreams of freedom', and that clearly the moon men were attempting to discredit their invention through this publicity stunt. A slur-laiden rant from the thread author followed this declaration, leading to the the moderators of the imageboard to step in and close the thread for good.")));
+            Dm.named("lore", I18n.T(Tx.the_liberator_pattern_according_to_digit)));
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_artefact_necromantic;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_necromantic_stone : obj_item
             return null;
         if (!Dm.eq(target.stat, DEAD))
         {
-            to_chat(user, span_warning(I18n.T("This artifact can only affect the dead!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_artifact_can_only_affect_the_dead)));
             return null;
         }
         foreach (var ghost in Dm.each<mob_dead_observer>(GLOB.dead_mob_list))
@@ -33,21 +34,21 @@ public partial class obj_item_necromantic_stone : obj_item
             }
         if (target.mind == null || target.client == null)
         {
-            to_chat(user, span_warning(I18n.T("There is no soul connected to this body...")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_soul_connected_to_this)));
             return null;
         }
         await check_spooky();
         if (spooky_scaries.len >= max_thralls && !Dm.truthy(unlimited))
         {
-            to_chat(user, span_warning(I18n.T("This artifact can only affect [] thralls at a time!", convert_integer_to_words(max_thralls))));
+            to_chat(user, span_warning(I18n.T(Tx.this_artifact_can_only_affect_thralls_at, convert_integer_to_words(max_thralls))));
             return null;
         }
         if (applied_species != null)
             target.set_species(applied_species, icon_update: 0);
         await target.revive(ADMIN_HEAL_ALL);
         Dm.combine(ref spooky_scaries, target);
-        to_chat(target, span_userdanger(I18n.T("You have been revived by <B>[]</B>!", user.real_name)));
-        to_chat(target, span_userdanger(I18n.T("[] your master now, assist [] even if it costs you your new life!", user.p_Theyre(), user.p_them())));
+        to_chat(target, span_userdanger(I18n.T(Tx.you_have_been_revived_by, user.real_name)));
+        to_chat(target, span_userdanger(I18n.T(Tx.your_master_now_assist_even_if_it, user.p_Theyre(), user.p_them())));
         if (user.mind?.has_antag_datum(typeof(datum_antagonist_wizard)) is datum_antagonist_wizard role)
         {
             if (role.wiz_team == null)
@@ -63,7 +64,7 @@ public partial class obj_item_necromantic_stone : obj_item
     {
         var result = await base.examine(user, __extra);
         if (!Dm.truthy(unlimited))
-            Dm.append(ref result, span_notice(I18n.T("[]/[] active thralls.", spooky_scaries.len, max_thralls)));
+            Dm.append(ref result, span_notice(I18n.T(Tx.active_thralls, spooky_scaries.len, max_thralls)));
         return result;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_gloves_insulated;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,12 +63,12 @@ public partial class obj_item_toy_sprayoncan : obj_item_toy
         if (Dm.truthy(success))
         {
             if (C == user)
-                C.visible_message(span_notice(I18n.T("[] sprays their hands with glittery rubber!", U)));
+                C.visible_message(span_notice(I18n.T(Tx.sprays_their_hands_with_glittery_rubber, U)));
             else
-                C.visible_message(span_warning(I18n.T("[] sprays glittery rubber on the hands of []!", U, C)));
+                C.visible_message(span_warning(I18n.T(Tx.sprays_glittery_rubber_on_the_hands_of, U, C)));
         }
         else
-            C.visible_message(span_warning(I18n.T("The rubber fails to stick to []'s hands!", C)));
+            C.visible_message(span_warning(I18n.T(Tx.the_rubber_fails_to_stick_to_s, C)));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -102,7 +103,7 @@ public partial class obj_item_clothing_gloves_color_yellow_sprayon : obj_item_cl
         if (charges_remaining <= 0)
         {
             turf location = get_turf(this) as turf;
-            location.visible_message(span_warning(I18n.T("[] crumble[] away into nothing.", this, p_s()))); // just like my dreams after working with .dm
+            location.visible_message(span_warning(I18n.T(Tx.crumble_away_into_nothing, this, p_s()))); // just like my dreams after working with .dm
             qdel(this);
         }
 

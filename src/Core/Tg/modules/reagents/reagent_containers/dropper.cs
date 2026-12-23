@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_dropper;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,13 +28,13 @@ public partial class obj_item_reagent_containers_dropper : obj_item_reagent_cont
         {
             if (Dm.truthy(target_holder.holder_full()))
             {
-                to_chat(user, span_notice(I18n.T("[] is full.", target)));
+                to_chat(user, span_notice(I18n.T(Tx.is_full, target)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(target.is_injectable(user)))
             {
-                to_chat(user, span_warning(I18n.T("You cannot transfer reagents to []!", target)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_transfer_reagents_to, target)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -56,24 +57,24 @@ public partial class obj_item_reagent_containers_dropper : obj_item_reagent_cont
 
                         trans = round(Dm.num(await holder.trans_to(safe_thing, amount_per_transfer_from_this, transferred_by: user, methods: TOUCH)), CHEMICAL_VOLUME_ROUNDING);
 
-                        target.visible_message(span_danger(I18n.T("[] tries to squirt something into []'s eyes, but fails!", user, target)),
-                                                span_userdanger(I18n.T("[] tries to squirt something into your eyes, but fails!", user)));
+                        target.visible_message(span_danger(I18n.T(Tx.tries_to_squirt_something_into_s_eyes, user, target)),
+                                                span_userdanger(I18n.T(Tx.tries_to_squirt_something_into_your_eyes, user)));
 
                         if (Dm.truthy(trans))
-                            to_chat(user, span_notice(I18n.T("You transfer [] unit\\s of the solution.", trans)));
+                            to_chat(user, span_notice(I18n.T(Tx.you_transfer_unit_of_the_solution, trans)));
                         update_appearance();
                         return ITEM_INTERACT_BLOCKING;
                     }
                 }
                 else if (isalien(target)) //hiss-hiss has no eyes!
                 {
-                    to_chat(target, span_danger(I18n.T("[] does not seem to have any eyes!", target)));
+                    to_chat(target, span_danger(I18n.T(Tx.does_not_seem_to_have_any_eyes, target)));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
                 target.visible_message(
-                    span_danger(I18n.T("[] squirts something into []'s eyes!", user, target)),
-                    span_userdanger(I18n.T("[] squirts something into your eyes!", user))
+                    span_danger(I18n.T(Tx.squirts_something_into_s_eyes, user, target)),
+                    span_userdanger(I18n.T(Tx.squirts_something_into_your_eyes, user))
                 );
 
                 if (Dm.truthy(target._listen_lookup?[COMSIG_MOB_REAGENTS_DROPPED_INTO_EYES]))
@@ -85,7 +86,7 @@ public partial class obj_item_reagent_containers_dropper : obj_item_reagent_cont
 
             trans = round(Dm.num(await holder.trans_to(target, amount_per_transfer_from_this, transferred_by: user)), CHEMICAL_VOLUME_ROUNDING);
             if (Dm.truthy(trans))
-                to_chat(user, span_notice(I18n.T("You transfer [] unit\\s of the solution.", trans)));
+                to_chat(user, span_notice(I18n.T(Tx.you_transfer_unit_of_the_solution, trans)));
             playsound(this, Dm.resource("sound/effects/droplet.ogg"), 70, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
             update_appearance();
             target.update_appearance();
@@ -94,20 +95,20 @@ public partial class obj_item_reagent_containers_dropper : obj_item_reagent_cont
 
         if (!Dm.truthy(target.is_drawable(user, FALSE))) //No drawing from mobs here
         {
-            to_chat(user, span_warning(I18n.T("You cannot directly remove reagents from []!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_directly_remove_reagents_from, target)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(target_holder.total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, target)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         float trans__1 = round(Dm.num(await target_holder.trans_to(this, amount_per_transfer_from_this, transferred_by: user)), CHEMICAL_VOLUME_ROUNDING);
 
         if (Dm.truthy(trans__1))
-            to_chat(user, span_notice(I18n.T("You fill [] with [] unit\\s of the solution.", this, trans__1)));
+            to_chat(user, span_notice(I18n.T(Tx.you_fill_with_unit_of_the_solution, this, trans__1)));
 
         update_appearance();
         target.update_appearance();

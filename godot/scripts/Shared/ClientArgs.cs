@@ -83,6 +83,12 @@ public sealed class ClientArgs
     /// <summary>The M0 <c>--screenshot=PATH</c>; null when absent.</summary>
     public string LegacyScreenshot { get; private set; }
 
+    /// <summary>
+    /// <c>--locale-misses=PATH</c>: the texts this run looked up in the interface language and did not find are
+    /// written to PATH as a PO template when the game closes; null when absent.
+    /// </summary>
+    public string LocaleMisses { get; private set; }
+
     public bool FakeServer { get; private set; }
 
     public CameraMode? Camera { get; private set; }
@@ -367,6 +373,12 @@ public sealed class ClientArgs
             case "--screenshot":
                 if (IsAcceptablePath(value))
                     LegacyScreenshot = value;
+                else
+                    Errors.Add($"{original}: the path must be absolute (or res:// or user://)");
+                break;
+            case "--locale-misses":
+                if (IsAcceptablePath(value))
+                    LocaleMisses = value;
                 else
                     Errors.Add($"{original}: the path must be absolute (or res:// or user://)");
                 break;

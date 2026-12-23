@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_records_security;
 
 namespace Anomaly.Core.Tg;
 
@@ -248,7 +249,7 @@ public partial class obj_machinery_computer_records_security : obj_machinery_com
         object input_name = strip_html_full(@params["name"], MAX_CRIME_NAME_LEN);
         if (!Dm.truthy(input_name))
         {
-            to_chat(usr, span_warning(I18n.T("You must enter a name for the crime.")));
+            to_chat(usr, span_warning(I18n.T(Tx.you_must_enter_a_name_for_the)));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 75, TRUE);
             return FALSE;
         }
@@ -256,7 +257,7 @@ public partial class obj_machinery_computer_records_security : obj_machinery_com
         object max = config.Get(typeof(datum_config_entry_number_maxfine)); // CONFIG_GET(number/maxfine)
         if (Dm.gt(@params["fine"], max))
         {
-            to_chat(usr, span_warning(I18n.T("The maximum fine is [] [].", max, MONEY_NAME)));
+            to_chat(usr, span_warning(I18n.T(Tx.the_maximum_fine_is, max, MONEY_NAME)));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 75, TRUE);
             return FALSE;
         }
@@ -281,7 +282,7 @@ public partial class obj_machinery_computer_records_security : obj_machinery_com
         datum_crime_citation new_citation = Dm.@new<datum_crime_citation>(Dm.named("name", input_name), Dm.named("details", input_details), Dm.named("author", usr), Dm.named("fine", @params["fine"]));
 
         Dm.append(ref target.citations, new_citation);
-        new_citation.alert_owner(user, this, target.name, I18n.T("You have been issued a [][] citation for []. Fines are payable at Security.", @params["fine"], MONEY_SYMBOL, input_name));
+        new_citation.alert_owner(user, this, target.name, I18n.T(Tx.you_have_been_issued_a_citation_for, @params["fine"], MONEY_SYMBOL, input_name));
         investigate_log(Dm.text("New Citation: <strong>[]</strong> Fine: [] | Added to [] by []", input_name, @params["fine"], target.name, key_name(user)), INVESTIGATE_RECORDS);
         SSblackbox.ReportCitation(REF(new_citation), user.ckey, user.real_name, target.name, input_name, input_details, @params["fine"]);
 
@@ -413,18 +414,18 @@ public partial class obj_machinery_computer_records_security : obj_machinery_com
     {
         if (Dm.truthy(printing))
         {
-            balloon_alert(user, I18n.T("printer busy"));
+            balloon_alert(user, I18n.T(Tx.printer_busy));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_error.ogg"), 100, TRUE);
             return FALSE;
         }
 
         printing = TRUE;
-        balloon_alert(user, I18n.T("printing"));
+        balloon_alert(user, I18n.T(Tx.printing));
         playsound(this, Dm.resource("sound/machines/printer.ogg"), 100, TRUE);
 
         obj_item printable = null;
         object input_alias = (strip_html_full(@params["alias"], MAX_NAME_LEN) is var or__1 && Dm.truthy(or__1) ? or__1 : target.name);
-        object input_description = (strip_html_full(@params["desc"], MAX_BROADCAST_LEN) is var or__2 && Dm.truthy(or__2) ? or__2 : I18n.T("No further details."));
+        object input_description = (strip_html_full(@params["desc"], MAX_BROADCAST_LEN) is var or__2 && Dm.truthy(or__2) ? or__2 : I18n.T(Tx.no_further_details));
         object input_header = (strip_html_full(@params["head"], 8) is var or__3 && Dm.truthy(or__3) ? or__3 : capitalize(@params["type"]));
 
         object sw__1 = @params["type"];
@@ -440,20 +441,20 @@ public partial class obj_machinery_computer_records_security : obj_machinery_com
             DmList crimes = target.crimes;
             if (!Dm.truthy(length(crimes)))
             {
-                balloon_alert(user, I18n.T("no crimes"));
+                balloon_alert(user, I18n.T(Tx.no_crimes));
                 return FALSE;
             }
 
-            Dm.append(ref input_description, I18n.T("\n\n<b>WANTED FOR:</b>"));
+            Dm.append(ref input_description, I18n.T(Tx.wanted_for));
             foreach (datum_crime incident in Dm.each<datum_crime>(crimes))
             {
                 if (!Dm.truthy(incident.valid))
                 {
-                    Dm.append(ref input_description, I18n.T("<b>--REDACTED--</b>"));
+                    Dm.append(ref input_description, I18n.T(Tx.redacted));
                     continue;
                 }
-                Dm.append(ref input_description, I18n.T("\n<bCrime:</b> []\n", incident.name));
-                Dm.append(ref input_description, I18n.T("<b>Details:</b> []\n", incident.details));
+                Dm.append(ref input_description, I18n.T(Tx.text, incident.name));
+                Dm.append(ref input_description, I18n.T(Tx.details, incident.details));
             }
 
             obj_item_photo mugshot = target.get_front_photo() as obj_item_photo;
@@ -466,7 +467,7 @@ public partial class obj_machinery_computer_records_security : obj_machinery_com
             DmList crimes = target.crimes;
             if (!Dm.truthy(length(crimes)))
             {
-                balloon_alert(user, I18n.T("no crimes"));
+                balloon_alert(user, I18n.T(Tx.no_crimes));
                 return FALSE;
             }
 

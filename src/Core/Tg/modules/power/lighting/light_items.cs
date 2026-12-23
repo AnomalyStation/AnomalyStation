@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_lighting_light_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,10 +62,10 @@ public partial class obj_item_light : obj_item
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         if (Dm.eq(status, LIGHT_BROKEN))
-            user.visible_message(span_suicide(I18n.T("[] begins to stab []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.begins_to_stab_self_with_it_looks, user, user.p_them(), this, user.p_theyre())));
         else
         {
-            user.visible_message(span_suicide(I18n.T("[] begins to eat \\the []! It looks like [] not very bright!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.begins_to_eat_it_looks_like_not, user, this, user.p_theyre())));
             await shatter();
         }
         return BRUTELOSS;
@@ -146,7 +147,7 @@ public partial class obj_item_light : obj_item
     {
         if (Dm.eq(status, LIGHT_OK) || Dm.eq(status, LIGHT_BURNED))
         {
-            visible_message(span_danger(I18n.T("[] shatters.", this)), span_hear(I18n.T("You hear a small glass object shatter.")));
+            visible_message(span_danger(I18n.T(Tx.shatters, this)), span_hear(I18n.T(Tx.you_hear_a_small_glass_object_shatter)));
             status = LIGHT_BROKEN;
             force = 5;
             sharpness = SHARP_POINTY;
@@ -154,7 +155,7 @@ public partial class obj_item_light : obj_item
             datum_reagents holder = reagents as datum_reagents;
             if (Dm.truthy(Dm.length(holder.reagent_list)))
             {
-                visible_message(span_danger(I18n.T("The contents of [] splash onto you as you step on it!", this)), span_hear(I18n.T("You feel the contents of [] splash onto you as you step on it!.", this)));
+                visible_message(span_danger(I18n.T(Tx.the_contents_of_splash_onto_you_as, this)), span_hear(I18n.T(Tx.you_feel_the_contents_of_splash_onto, this)));
                 await holder.expose(target as atom, TOUCH);
             }
             update_appearance(Dm.bitor(UPDATE_DESC, UPDATE_ICON));

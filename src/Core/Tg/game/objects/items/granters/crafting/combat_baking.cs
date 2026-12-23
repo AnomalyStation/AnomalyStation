@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_crafting_combat_baking;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class obj_item_book_granter_crafting_recipe_combat_baking : obj_i
     // tg: code/game/objects/items/granters/crafting/combat_baking.dm:16
     public override async DmTask recoil(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("The book dissolves into burnt flour!")));
+        to_chat(user, span_warning(I18n.T(Tx.the_book_dissolves_into_burnt_flour)));
         Dm.@new<obj_effect_decal_cleanable_ash>(get_turf(this));
         qdel(this);
     }

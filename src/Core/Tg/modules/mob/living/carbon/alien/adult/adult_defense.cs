@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_adult_adult_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,9 +29,9 @@ public partial class mob_living_carbon_alien_adult : mob_living_carbon_alien
             hitverb = "slam";
         }
         playsound(loc, SFX_PUNCH, 25, TRUE, -1);
-        visible_message(span_danger(I18n.T("[] []s []!", user, hitverb, this)),
-                        span_userdanger(I18n.T("[] []s you!", user, hitverb)), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), COMBAT_MESSAGE_RANGE, user);
-        to_chat(user, span_danger(I18n.T("You [] []!", hitverb, this)));
+        visible_message(span_danger(I18n.T(Tx.s, user, hitverb, this)),
+                        span_userdanger(I18n.T(Tx.s_you, user, hitverb)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), COMBAT_MESSAGE_RANGE, user);
+        to_chat(user, span_danger(I18n.T(Tx.you, hitverb, this)));
         return dot;
     }
 
@@ -44,15 +45,15 @@ public partial class mob_living_carbon_alien_adult : mob_living_carbon_alien
         if (prob(90))
         {
             playsound(loc, SFX_PUNCH, 25, TRUE, -1);
-            visible_message(span_danger(I18n.T("[] punches []!", user, this)),
-                            span_userdanger(I18n.T("[] punches you!", user)), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_danger(I18n.T("You punch []!", this)));
+            visible_message(span_danger(I18n.T(Tx.punches, user, this)),
+                            span_userdanger(I18n.T(Tx.punches_you, user)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_danger(I18n.T(Tx.you_punch, this)));
             if ((stat != DEAD) && (damage > 9 || prob(5)))//Regular humans have a very small chance of knocking an alien down.
             {
                 await Unconscious(40);
-                visible_message(span_danger(I18n.T("[] knocks [] down!", user, this)),
-                                span_userdanger(I18n.T("[] knocks you down!", user)), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), null, user);
-                to_chat(user, span_danger(I18n.T("You knock [] down!", this)));
+                visible_message(span_danger(I18n.T(Tx.knocks_down, user, this)),
+                                span_userdanger(I18n.T(Tx.knocks_you_down, user)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), null, user);
+                to_chat(user, span_danger(I18n.T(Tx.you_knock_down, this)));
             }
             // DEVIATION(DV591): an aimed melee hit lands on the selected zone; tg's 80% zone roll is not made
             obj_item_bodypart affecting = get_bodypart(get_random_valid_zone(user.zone_selected, 100) as string) as obj_item_bodypart;
@@ -62,9 +63,9 @@ public partial class mob_living_carbon_alien_adult : mob_living_carbon_alien
         else
         {
             playsound(loc, Dm.resource("sound/items/weapons/punchmiss.ogg"), 25, TRUE, -1);
-            visible_message(span_danger(I18n.T("[]'s punch misses []!", user, this)),
-                            span_danger(I18n.T("You avoid []'s punch!", user)), span_hear(I18n.T("You hear a swoosh!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_warning(I18n.T("Your punch misses []!", this)));
+            visible_message(span_danger(I18n.T(Tx.s_punch_misses, user, this)),
+                            span_danger(I18n.T(Tx.you_avoid_s_punch, user)), span_hear(I18n.T(Tx.you_hear_a_swoosh)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_warning(I18n.T(Tx.your_punch_misses, this)));
         }
         return dot;
     }

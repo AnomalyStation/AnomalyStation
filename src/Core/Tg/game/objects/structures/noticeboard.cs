@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_noticeboard;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,13 +49,13 @@ public partial class obj_structure_noticeboard : obj_structure
 
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            to_chat(user, span_warning(I18n.T("You are not authorized to add notices!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_not_authorized_to_add_notices)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (notices >= MAX_NOTICES)
         {
-            to_chat(user, span_warning(I18n.T("The notice board is full!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_notice_board_is_full)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -63,7 +64,7 @@ public partial class obj_structure_noticeboard : obj_structure
 
         notices++;
         update_appearance(UPDATE_ICON);
-        to_chat(user, span_notice(I18n.T("You pin the [] to the noticeboard.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_pin_the_to_the_noticeboard, tool)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -154,7 +155,7 @@ public partial class obj_structure_noticeboard : obj_structure
         if (user != null)
         {
             await user.put_in_hands(item);
-            balloon_alert(user, I18n.T("removed from board"));
+            balloon_alert(user, I18n.T(Tx.removed_from_board));
         }
         notices--;
         update_appearance(UPDATE_ICON);

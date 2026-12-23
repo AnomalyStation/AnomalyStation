@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_cavity_implant;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_surgery_operation_limb_prepare_cavity : datum_surgery
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:17
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("operate on chest (target chest)")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.operate_on_chest_target_chest)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:20
@@ -40,10 +41,10 @@ public partial class datum_surgery_operation_limb_prepare_cavity : datum_surgery
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to open [] cavity wide...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to open [] cavity wide.", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to open [] cavity wide.", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You can feel pressure as your [] is being opened wide!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_open_cavity_wide, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_open_cavity_wide, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_open_cavity_wide, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_can_feel_pressure_as_your_is, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:33
@@ -68,7 +69,7 @@ public partial class datum_surgery_operation_limb_undo_prepare_cavity : datum_su
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:52
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("operate on chest (target chest)")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.operate_on_chest_target_chest)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:55
@@ -85,10 +86,10 @@ public partial class datum_surgery_operation_limb_undo_prepare_cavity : datum_su
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to close [] cavity...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to close [] cavity.", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to close [] cavity.", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You can feel pressure as your [] is being closed!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_close_cavity, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_close_cavity, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_close_cavity, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_can_feel_pressure_as_your_is_2, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:68
@@ -115,7 +116,7 @@ public partial class datum_surgery_operation_limb_cavity_implant : datum_surgery
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:92
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("operate on chest (target chest)")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.operate_on_chest_target_chest)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:95
@@ -171,10 +172,10 @@ public partial class datum_surgery_operation_limb_cavity_implant : datum_surgery
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to insert [] into []...", realtool, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to insert [] into [].", surgeon, realtool, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to insert [] into [].", surgeon, realtool.w_class > WEIGHT_CLASS_SMALL ? realtool : I18n.T("something"), FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You can feel something being inserted into your [], it hurts like hell!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_insert_into, realtool, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_insert_into, surgeon, realtool, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_insert_into, surgeon, realtool.w_class > WEIGHT_CLASS_SMALL ? realtool : I18n.T(Tx.something), FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_can_feel_something_being_inserted_in, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:135
@@ -187,9 +188,9 @@ public partial class datum_surgery_operation_limb_cavity_implant : datum_surgery
             display_results(
                 surgeon,
                 limb.owner,
-                span_warning(I18n.T("You can't seem to fit [] in []'s []!", realtool, limb.owner, limb.plaintext_zone)),
-                span_warning(I18n.T("[] can't seem to fit [] in []'s []!", surgeon, realtool, limb.owner, limb.plaintext_zone)),
-                span_warning(I18n.T("[] can't seem to fit [] in []'s []!", surgeon, realtool.w_class > WEIGHT_CLASS_SMALL ? realtool : I18n.T("something"), limb.owner, limb.plaintext_zone)));
+                span_warning(I18n.T(Tx.you_cant_seem_to_fit_in_s, realtool, limb.owner, limb.plaintext_zone)),
+                span_warning(I18n.T(Tx.cant_seem_to_fit_in_s, surgeon, realtool, limb.owner, limb.plaintext_zone)),
+                span_warning(I18n.T(Tx.cant_seem_to_fit_in_s, surgeon, realtool.w_class > WEIGHT_CLASS_SMALL ? realtool : I18n.T(Tx.something), limb.owner, limb.plaintext_zone)));
             return null;
         }
 
@@ -198,9 +199,9 @@ public partial class datum_surgery_operation_limb_cavity_implant : datum_surgery
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You stuff [] into [].", realtool, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] stuffs [] into []!", surgeon, realtool, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] stuffs [] into [].", surgeon, realtool.w_class > WEIGHT_CLASS_SMALL ? realtool : I18n.T("something"), FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_stuff_into, realtool, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.stuffs_into, surgeon, realtool, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.stuffs_into_2, surgeon, realtool.w_class > WEIGHT_CLASS_SMALL ? realtool : I18n.T(Tx.something), FORMAT_LIMB_OWNER(limb))));
         return null;
     }
 }
@@ -211,7 +212,7 @@ public partial class datum_surgery_operation_limb_undo_cavity_implant : datum_su
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:172
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("operate on chest (target chest)")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.operate_on_chest_target_chest)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:175
@@ -226,8 +227,8 @@ public partial class datum_surgery_operation_limb_undo_cavity_implant : datum_su
         obj_item_bodypart_chest limb = (obj_item_bodypart_chest)operating_on;
         // Not bothering to cache this as the chance of hitting the same cavity item in the same round is rather low
         datum_radial_menu_choice option = Dm.@new<datum_radial_menu_choice>();
-        option.name = I18n.T("remove []", limb.cavity_item);
-        option.info = I18n.T("Replace the [] embededd in the patient's chest cavity.", limb.cavity_item);
+        option.name = I18n.T(Tx.remove, limb.cavity_item);
+        option.info = I18n.T(Tx.replace_the_embededd_in_the_patients_che, limb.cavity_item);
         option.image = await get_generic_limb_radial_image(BODY_ZONE_CHEST);
         Dm.append(((image)option.image).overlays, add_radial_overlays(limb.cavity_item));
         return option;
@@ -254,10 +255,10 @@ public partial class datum_surgery_operation_limb_undo_cavity_implant : datum_su
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to extract [] from []...", limb.cavity_item, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to extract [] from [].", surgeon, limb.cavity_item, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to extract something from [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a serious pain in your []!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_extract_from, limb.cavity_item, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_extract_from, surgeon, limb.cavity_item, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_extract_something_from, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_serious_pain_in_your, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_cavity_implant.dm:208
@@ -269,9 +270,9 @@ public partial class datum_surgery_operation_limb_undo_cavity_implant : datum_su
             display_results(
                 surgeon,
                 limb.owner,
-                span_warning(I18n.T("You find nothing to remove from [].", FORMAT_LIMB_OWNER(limb))),
-                span_warning(I18n.T("[] finds nothing to remove from [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-                span_warning(I18n.T("[] finds nothing to remove from [].", surgeon, FORMAT_LIMB_OWNER(limb))));
+                span_warning(I18n.T(Tx.you_find_nothing_to_remove_from, FORMAT_LIMB_OWNER(limb))),
+                span_warning(I18n.T(Tx.finds_nothing_to_remove_from, surgeon, FORMAT_LIMB_OWNER(limb))),
+                span_warning(I18n.T(Tx.finds_nothing_to_remove_from, surgeon, FORMAT_LIMB_OWNER(limb))));
             return null;
         }
 
@@ -281,10 +282,10 @@ public partial class datum_surgery_operation_limb_undo_cavity_implant : datum_su
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You pull [] out of [].", implant, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] pulls [] out of []!", surgeon, implant, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] pulls something out of []!", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You can feel [] being pulled out of you!", implant.name));
+            span_notice(I18n.T(Tx.you_pull_out_of, implant, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.pulls_out_of, surgeon, implant, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.pulls_something_out_of, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_can_feel_being_pulled_out_of, implant.name));
         await surgeon.put_in_hands(implant);
         return null;
     }

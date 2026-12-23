@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_quadruple_amputee;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class datum_quirk_quadruple_amputee : datum_quirk
     // tg: code/datums/quirks/negative_quirks/quadruple_amputee.dm:18
     public override DmTask post_add()
     {
-        to_chat(quirk_holder, span_bolddanger(I18n.T("All your limbs have been replaced with surplus prosthetics. They are fragile and will easily come apart under duress. Additionally, you need to use a welding tool and cables to repair them, instead of sutures and regenerative mesh.")));
+        to_chat(quirk_holder, span_bolddanger(I18n.T(Tx.all_your_limbs_have_been_replaced_with)));
         return DmTask.CompletedTask;
     }
 

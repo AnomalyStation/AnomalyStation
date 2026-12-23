@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_safe;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class obj_structure_safe : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The locking mechanism gears are <b>wrenched</b> in place.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_locking_mechanism_gears_are_wrenched)));
         return dot;
     }
 
@@ -86,25 +87,25 @@ public partial class obj_structure_safe : obj_structure
     {
         if (!Dm.truthy(open))
         {
-            balloon_alert(user, I18n.T("must be open!"));
+            balloon_alert(user, I18n.T(Tx.must_be_open));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("resetting lock..."));
-        to_chat(user, span_notice(I18n.T("You begin resetting the lock for []. You'll need to set [] numbers.", this, number_of_tumblers)));
+        balloon_alert(user, I18n.T(Tx.resetting_lock));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_resetting_the_lock_for_youll, this, number_of_tumblers)));
 
         DmList new_tumblers = Dm.list();
         for (float tumbler_index = 1; tumbler_index <= number_of_tumblers; tumbler_index++)
         {
-            object input_value = await tgui_input_number(user, I18n.T("Set tumbler #[] (0-99):", tumbler_index), I18n.T("Set Lock"), 0, 99, 0);
+            object input_value = await tgui_input_number(user, I18n.T(Tx.set_tumbler_0_99, tumbler_index), I18n.T(Tx.set_lock), 0, 99, 0);
             if (input_value == null)
             {
-                balloon_alert(user, I18n.T("reset cancelled!"));
+                balloon_alert(user, I18n.T(Tx.reset_cancelled));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.can_perform_action(this)))
             {
-                balloon_alert(user, I18n.T("reset interrupted!"));
+                balloon_alert(user, I18n.T(Tx.reset_interrupted));
                 return ITEM_INTERACT_BLOCKING;
             }
             Dm.append(new_tumblers, Dm.list(input_value));
@@ -118,8 +119,8 @@ public partial class obj_structure_safe : obj_structure
         current_tumbler_index = 1;
         dial = 0;
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You successfully reset the lock for []. The new combination is: [].", this, tumblers.Join("-"))));
-        balloon_alert(user, I18n.T("lock set!"));
+        to_chat(user, span_notice(I18n.T(Tx.you_successfully_reset_the_lock_for_the, this, tumblers.Join("-"))));
+        balloon_alert(user, I18n.T(Tx.lock_set));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -133,7 +134,7 @@ public partial class obj_structure_safe : obj_structure
         {
             if (!istype(tool, typeof(obj_item_clothing_neck_stethoscope)))
             {
-                to_chat(user, span_warning(I18n.T("You can't put [] into the safe while it is closed!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_put_into_the_safe_while, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -143,18 +144,18 @@ public partial class obj_structure_safe : obj_structure
 
         if (tool.w_class + space > maxspace)
         {
-            to_chat(user, span_warning(I18n.T("[] won't fit in [].", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.wont_fit_in, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is stuck to your hand, you cannot put it in the safe!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         space += tool.w_class;
-        to_chat(user, span_notice(I18n.T("You put [] in [].", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_put_in, tool, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -173,13 +174,13 @@ public partial class obj_structure_safe : obj_structure
             switch (explosion_count)
             {
                 case 1:
-                    desc = Dm.initial(this, (obj_structure_safe p) => p.desc) + I18n.T("\nIt looks a little banged up.");
+                    desc = Dm.initial(this, (obj_structure_safe p) => p.desc) + I18n.T(Tx.it_looks_a_little_banged_up);
                     break;
                 case 2:
-                    desc = Dm.initial(this, (obj_structure_safe p) => p.desc) + I18n.T("\nIt's pretty heavily damaged.");
+                    desc = Dm.initial(this, (obj_structure_safe p) => p.desc) + I18n.T(Tx.its_pretty_heavily_damaged);
                     break;
                 case 3:
-                    desc = Dm.initial(this, (obj_structure_safe p) => p.desc) + I18n.T("\nThe lock seems to be broken.");
+                    desc = Dm.initial(this, (obj_structure_safe p) => p.desc) + I18n.T(Tx.the_lock_seems_to_be_broken);
                     break;
             }
 
@@ -260,10 +261,10 @@ public partial class obj_structure_safe : obj_structure
         {
             if (!Dm.truthy(check_unlocked()) && !Dm.truthy(open) && !Dm.truthy(broken))
             {
-                to_chat(user, span_warning(I18n.T("You cannot open [], as its lock is engaged!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_open_as_its_lock_is, this)));
                 return null;
             }
-            to_chat(user, span_notice(I18n.T("You [] [].", Dm.truthy(open) ? I18n.T("close") : I18n.T("open"), this)));
+            to_chat(user, span_notice(I18n.T(Tx.you, Dm.truthy(open) ? I18n.T(Tx.close) : I18n.T(Tx.open), this)));
             open = Dm.truthy(open) ? FALSE : TRUE;
             update_appearance();
             return TRUE;
@@ -274,7 +275,7 @@ public partial class obj_structure_safe : obj_structure
                 return null;
             if (Dm.truthy(broken))
             {
-                to_chat(user, span_warning(I18n.T("The dial will not turn, as the mechanism is destroyed!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_dial_will_not_turn_as_the)));
                 return null;
             }
             // the client sends num: tg loops it unbounded (BYOND's tick limit stops a huge one); the port caps it at ten full turns
@@ -304,7 +305,7 @@ public partial class obj_structure_safe : obj_structure
                 return null;
             if (Dm.truthy(broken))
             {
-                to_chat(user, span_warning(I18n.T("The dial will not turn, as the mechanism is destroyed!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_dial_will_not_turn_as_the)));
                 return null;
             }
             // the client sends num: tg loops it unbounded (BYOND's tick limit stops a huge one); the port caps it at ten full turns
@@ -365,7 +366,7 @@ public partial class obj_structure_safe : obj_structure
         if (current_tumbler_index > number_of_tumblers)
         {
             locked = FALSE;
-            visible_message(span_boldnotice(I18n.T("[]!", pick("Spring", "Sprang", "Sproing", "Clunk", "Krunk"))));
+            visible_message(span_boldnotice(I18n.T(Tx.text, pick("Spring", "Sprang", "Sproing", "Clunk", "Krunk"))));
             return TRUE;
         }
         locked = TRUE;
@@ -381,7 +382,7 @@ public partial class obj_structure_safe : obj_structure
         if (!Dm.truthy(canhear))
             return;
         if (Dm.eq(current_tick, 2))
-            to_chat(user, span_italics(I18n.T("The sounds from [] are too fast and blend together.", this)));
+            to_chat(user, span_italics(I18n.T(Tx.the_sounds_from_are_too_fast_and, this)));
         if (Dm.eq(total_ticks, 1) || prob(SOUND_CHANCE))
             (user as atom)?.balloon_alert(user as mob, pick(sounds));
     }

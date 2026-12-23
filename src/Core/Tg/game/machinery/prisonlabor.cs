@@ -11,6 +11,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_prisonlabor;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,12 +68,12 @@ public partial class obj_machinery_plate_press : obj_machinery
             return NONE;
         if (!Dm.truthy(is_operational))
         {
-            to_chat(user, span_warning(I18n.T("[] has to be on to be loaded!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_to_be_on_to_be_loaded, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (current_plate != null)
         {
-            to_chat(user, span_warning(I18n.T("[] already has a plate in it!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_a_plate_in_it, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -98,7 +99,7 @@ public partial class obj_machinery_plate_press : obj_machinery
     {
         pressing = TRUE;
         update_appearance();
-        to_chat(user, span_notice(I18n.T("You start pressing a new license plate!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_pressing_a_new_license_plate)));
         playsound(this, Dm.resource("sound/machines/kerchunk.ogg"), 80);
 
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)))
@@ -109,7 +110,7 @@ public partial class obj_machinery_plate_press : obj_machinery
         }
 
         await use_energy(active_power_usage);
-        to_chat(user, span_notice(I18n.T("You finish pressing a new license plate!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_finish_pressing_a_new_license_plate)));
 
         pressing = FALSE;
         QDEL_NULL(ref current_plate);
@@ -128,7 +129,7 @@ public partial class obj_machinery_plate_press : obj_machinery
         if (user.get_idcard(TRUE) is not obj_item_card_id_advanced_prisoner prison_id)
             return; // No bonus effects if we're not a prisoner or there's no ID.
         prison_id.points += PRISON_LABOR_PLATE;
-        to_chat(user, span_notice(I18n.T("[] points added!", PRISON_LABOR_PLATE)));
+        to_chat(user, span_notice(I18n.T(Tx.points_added, PRISON_LABOR_PLATE)));
     }
 }
 
@@ -171,13 +172,13 @@ public partial class obj_machinery_produceporter : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (current_produce >= max_produce)
-            Dm.append(ref dot, span_notice(I18n.T("\\The []'s bin is full, and can be sent back to the station for labor points.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.s_bin_is_full_and_can_be, this)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] has room for more produce to be inserted.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.has_room_for_more_produce_to_be, this)));
         if (!Dm.truthy(length(GLOB.produce_locations)))
-            Dm.append(ref dot, span_notice(I18n.T("A dirty screen shows a warning, saying there are no [] to teleport crops to.", span_boldnotice(I18n.T("produce pads")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_dirty_screen_shows_a_warning_saying, span_boldnotice(I18n.T(Tx.produce_pads)))));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The lever can be pulled with [] to send produce back to the station.", span_boldnotice(I18n.T("Right Click")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_lever_can_be_pulled_with_to, span_boldnotice(I18n.T(Tx.right_click)))));
         return dot;
     }
 
@@ -188,13 +189,13 @@ public partial class obj_machinery_produceporter : obj_machinery
             return NONE;
         if (current_produce >= max_produce)
         {
-            balloon_alert(user, I18n.T("bin's full!"));
+            balloon_alert(user, I18n.T(Tx.bins_full));
             return ITEM_INTERACT_FAILURE;
         }
         await tool.forceMove(this);
         playsound(this, Dm.resource("sound/items/handling/component_drop.ogg"), 30);
         update_produce();
-        balloon_alert(user, I18n.T("holding [] / []", current_produce, max_produce));
+        balloon_alert(user, I18n.T(Tx.holding, current_produce, max_produce));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -204,17 +205,17 @@ public partial class obj_machinery_produceporter : obj_machinery
         await base.attack_hand_secondary(user, modifiers);
         if (!Dm.truthy(is_operational))
         {
-            balloon_alert(user, I18n.T("nothing happens"));
+            balloon_alert(user, I18n.T(Tx.nothing_happens));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (!Dm.truthy(current_produce))
         {
-            balloon_alert(user, I18n.T("bin's empty!"));
+            balloon_alert(user, I18n.T(Tx.bins_empty));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (!Dm.truthy(length(GLOB.produce_locations)))
         {
-            balloon_alert(user, I18n.T("no dropoffs!"));
+            balloon_alert(user, I18n.T(Tx.no_dropoffs));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         flick("produceporter_active", this);
@@ -229,7 +230,7 @@ public partial class obj_machinery_produceporter : obj_machinery
             points += (produce.seed as obj_item_seeds)?.potency > 50 ? (PRISON_LABOR_CROPS * 2) : PRISON_LABOR_CROPS;
             produce_count++;
         }
-        balloon_alert_to_viewers(I18n.T("kachunk!"));
+        balloon_alert_to_viewers(I18n.T(Tx.kachunk));
         await post_delivery(user as mob_living, points, produce_count);
         update_produce();
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
@@ -241,7 +242,7 @@ public partial class obj_machinery_produceporter : obj_machinery
         await base.ShiftClick(user);
         foreach (obj_item_food_grown crops in Dm.each<obj_item_food_grown>((contents as DmList)?.Copy()))
             await crops.forceMove(drop_location() as atom);
-        visible_message(I18n.T("\\The []'s bin empties out onto the floor.", this));
+        visible_message(I18n.T(Tx.s_bin_empties_out_onto_the_floor, this));
     }
 
     // tg: code/game/machinery/prisonlabor.dm:175
@@ -249,9 +250,9 @@ public partial class obj_machinery_produceporter : obj_machinery
     {
         base.add_context(source, context, held_item, user);
         if (Dm.truthy(is_operational) && current_produce > 0)
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Send Produce");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.send_produce);
         if (held_item is obj_item_food_grown)
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Deposit Produce");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deposit_produce);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -289,7 +290,7 @@ public partial class obj_machinery_produceporter : obj_machinery
         if (id_card is not obj_item_card_id_advanced_prisoner prison_id)
             return; // No bonus effects if we're not a prisoner or there's no ID.
         prison_id.points += labor_points;
-        to_chat(user, span_notice(I18n.T("[] labor points added!", labor_points)));
+        to_chat(user, span_notice(I18n.T(Tx.labor_points_added, labor_points)));
 
         await aas_config_announce(typeof(datum_aas_config_entry_gulag_produce), Dm.list(
             Dm.kv("LOCATION", get_area_name(this)),

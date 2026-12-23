@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_id_access_checker;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,7 +90,7 @@ public partial class obj_item_circuit_component_compare_access : obj_item_circui
     {
         if (Dm.truthy(LAZYLEN(required_accesses.connected_ports)))
         {
-            balloon_alert(user, I18n.T("disconnect port before manually configuring!"));
+            balloon_alert(user, I18n.T(Tx.disconnect_port_before_manually_configur));
             return;
         }
         await interact(user);

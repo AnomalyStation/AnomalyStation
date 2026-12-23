@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_tesla_energy_ball;
 
 namespace Anomaly.Core.Tg;
 
@@ -107,7 +108,7 @@ public partial class obj_energy_ball : obj
         object dot = null;
         dot = await base.examine(user, __extra);
         if (Dm.truthy(orbiting_balls.len))
-            Dm.append(ref dot, I18n.T("There are [] mini-balls orbiting it.", orbiting_balls.len));
+            Dm.append(ref dot, I18n.T(Tx.there_are_mini_balls_orbiting_it, orbiting_balls.len));
         return dot;
     }
 
@@ -217,7 +218,7 @@ public partial class obj_energy_ball : obj
         if (!iscarbon(user))
             return null;
         mob_living_carbon jedi = (mob_living_carbon)user;
-        to_chat(jedi, span_userdanger(I18n.T("That was a shockingly dumb idea.")));
+        to_chat(jedi, span_userdanger(I18n.T(Tx.that_was_a_shockingly_dumb_idea)));
         obj_item_organ_brain rip_u = Dm.locate<obj_item_organ_brain>(jedi.organs);
         jedi.ghostize(TRUE); // tg passes jedi itself as can_reenter_corpse, a true value
         if (Dm.truthy(rip_u))

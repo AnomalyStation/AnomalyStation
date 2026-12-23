@@ -1,0 +1,12 @@
+you-cant-give-ghosts-control-of-a = You can't give ghosts control of a ghost. They're already ghosts.
+control-of-your-mob-has-been-offered = Control of your mob has been offered to dead players.
+job = Job: { $a1 }.
+status = Status: { $a1 }.
+do-you-want-to-play-as = Do you want to play as { $a1 }?
+your-mob-has-been-taken-over-by = Your mob has been taken over by a ghost!
+there-were-no-ghosts-willing-to-take = There were no ghosts willing to take control.
+no = no { $a1 }!
+play = Play
+view = View
+click-to-play = Click to play.
+click-to-view = Click to view.

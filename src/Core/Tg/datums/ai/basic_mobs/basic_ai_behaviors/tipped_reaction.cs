@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_basic_mobs_basic_ai_behaviors_tipped_reaction;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,13 +38,13 @@ public partial class datum_bt_node_ai_behavior_tipped_reaction : datum_bt_node_a
         if (prob(75) && savior != null)
         {
             object text = pick("imploringly", "pleadingly", "with a resigned expression");
-            seen_message = I18n.T("[] looks at [] [].", controller.pawn, savior, text);
-            self_message = I18n.T("You look at [] [].", savior, text);
+            seen_message = I18n.T(Tx.looks_at, controller.pawn, savior, text);
+            self_message = I18n.T(Tx.you_look_at, savior, text);
         }
         else
         {
-            seen_message = I18n.T("[] seems resigned to its fate.", controller.pawn);
-            self_message = I18n.T("You resign yourself to your fate.");
+            seen_message = I18n.T(Tx.seems_resigned_to_its_fate, controller.pawn);
+            self_message = I18n.T(Tx.you_resign_yourself_to_your_fate);
         }
         controller.pawn.visible_message(span_notice(seen_message), span_notice(self_message));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;

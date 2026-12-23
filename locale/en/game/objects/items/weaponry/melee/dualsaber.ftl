@@ -1,0 +1,11 @@
+you-lack-the-grace-to-wield-this = You lack the grace to wield this!
+you-cant-seem-to-hold-properly = You can't seem to hold { $a1 } properly!
+begins-spinning-way-too-fast-it-looks = { $a1 } begins spinning way too fast! It looks like { $a2 } trying to commit suicide!
+panics-and-starts-choking-to-death = { $a1 } panics and starts choking to death!
+begins-beating-self-to-death-with-s = { $a1 } begins beating { $a2 }self to death with \the { $a3 }'s handle! It probably would've been cooler if { $a4 } turned it on first!
+you-grip-the-blade-too-hard-and = You grip the blade too hard and accidentally drop it!
+you-twirl-around-a-bit-before-losing = You twirl around a bit before losing your balance and impaling yourself on { $a1 }.
+barely-missing-nose = , barely missing { $a1 } nose
+swings-light-in-the-process = { $a1 } swings { $a2 } { $a3 }{ $a4 }. { $a5 } light{ $a6 } { $a7 } in the process.
+its-starting-to-look-like-a-triple = It's starting to look like a triple rainbow - no, nevermind.
+n2xrnbw-engage = 2XRNBW_ENGAGE

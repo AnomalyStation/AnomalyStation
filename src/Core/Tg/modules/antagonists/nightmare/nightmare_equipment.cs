@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nightmare_nightmare_equipment;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,16 +64,16 @@ public partial class obj_item_light_eater : obj_item
         playsound(target, Dm.resource("sound/effects/wounds/crackandbleed.ogg"), 100, TRUE);
         if (Dm.eq(target.stat, DEAD))
         {
-            user.visible_message(span_warning(I18n.T("[] gores [] with []!", user, target, this)), span_warning(I18n.T("You gore [] with [], which doesn't accomplish much, but it does make you feel a little better.", target, this)));
+            user.visible_message(span_warning(I18n.T(Tx.gores_with, user, target, this)), span_warning(I18n.T(Tx.you_gore_with_which_doesnt_accomplish_mu, target, this)));
         }
         else if (!HAS_TRAIT(target, TRAIT_HULK) && (iscarbon(target) || issilicon(target)))
         {
-            user.visible_message(span_boldwarning(I18n.T("[] gores [] with [], bringing them to a halt!", user, target, this)), span_userdanger(I18n.T("You gore [] with [], bringing them to a halt!", target, this)));
+            user.visible_message(span_boldwarning(I18n.T(Tx.gores_with_bringing_them_to_a_halt, user, target, this)), span_userdanger(I18n.T(Tx.you_gore_with_bringing_them_to_a, target, this)));
             await target.Paralyze(issilicon(target) ? 2 * SECONDS : 1 * SECONDS);
         }
         else
         {
-            user.visible_message(span_boldwarning(I18n.T("[] gores [] with [], ripping into them!", user, target, this)), span_userdanger(I18n.T("You gore [] with [], ripping into them!", target, this)));
+            user.visible_message(span_boldwarning(I18n.T(Tx.gores_with_ripping_into_them, user, target, this)), span_userdanger(I18n.T(Tx.you_gore_with_ripping_into_them, target, this)));
             await target.apply_damage(damage: force);
         }
         remove_crit();
@@ -101,7 +102,7 @@ public partial class obj_item_light_eater : obj_item
         has_crit = TRUE;
         add_filter("crit_glow", 3, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_CARP_RIFT_RED), Dm.kv("size", 5)));
         if (ismob(loc))
-            ((atom)loc).balloon_alert((mob)loc, I18n.T("critical strike ready"));
+            ((atom)loc).balloon_alert((mob)loc, I18n.T(Tx.critical_strike_ready));
     }
 
     // tg: code/modules/antagonists/nightmare/nightmare_equipment.dm:81

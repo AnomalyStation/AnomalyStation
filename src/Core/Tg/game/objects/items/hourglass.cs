@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_hourglass;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,13 +42,13 @@ public partial class obj_item_hourglass : obj_item
     {
         if (!Dm.truthy(timing_id))
         {
-            to_chat(user, span_notice(I18n.T("You flip the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_flip_the, this)));
             start();
             flick("hourglass_flip", this);
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You stop the [].", this))); //Sand magically flows back because that's more convinient to use.
+            to_chat(user, span_notice(I18n.T(Tx.you_stop_the, this))); //Sand magically flows back because that's more convinient to use.
             stop();
         }
     }
@@ -94,7 +95,7 @@ public partial class obj_item_hourglass : obj_item
     // tg: code/game/objects/items/hourglass.dm:57
     public virtual void finish()
     {
-        visible_message(span_notice(I18n.T("[] stops.", this)));
+        visible_message(span_notice(I18n.T(Tx.stops, this)));
         stop();
     }
 

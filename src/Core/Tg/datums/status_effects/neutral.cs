@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_neutral;
 
 namespace Anomaly.Core.Tg;
 
@@ -178,7 +179,7 @@ public partial class datum_status_effect_offering : datum_status_effect
         if (Dm.truthy(Waiting.NoSleep(taker.IsReachableBy(owner))) || ((owner.pulling == taker) || (taker.pulling == owner)) && !Dm.truthy(taker.incapacitated))
             return;
 
-        to_chat(taker, span_warning(I18n.T("You moved out of range of []!", owner)));
+        to_chat(taker, span_warning(I18n.T(Tx.you_moved_out_of_range_of, owner)));
         remove_candidate(taker);
     }
 
@@ -364,7 +365,7 @@ public partial class datum_status_effect_in_love : datum_status_effect
         if (!Dm.truthy(dot))
             return dot;
 
-        linked_alert.desc = I18n.T("You're in love with []! How lovely.", date.real_name);
+        linked_alert.desc = I18n.T(Tx.youre_in_love_with_how_lovely, date.real_name);
         hearts = WEAKREF(date.add_alt_appearance(
             typeof(datum_atom_hud_alternate_appearance_basic_one_person),
             "in_love",
@@ -716,7 +717,7 @@ public partial class datum_status_effect_eigenstasium : datum_status_effect
         if (!QDELETED(alt_clone)) //catch any stragglers
         {
             do_sparks(5, FALSE, alt_clone);
-            owner.visible_message(I18n.T("[] is snapped across to a different alternative reality!", owner));
+            owner.visible_message(I18n.T(Tx.is_snapped_across_to_a_different_alterna, owner));
             qdel(alt_clone);
             alt_clone = null;
         }
@@ -725,7 +726,7 @@ public partial class datum_status_effect_eigenstasium : datum_status_effect
         {
             if (!Dm.truthy(stable_message))
             {
-                owner.visible_message(I18n.T("You feel stable...for now."));
+                owner.visible_message(I18n.T(Tx.you_feel_stable_for_now));
                 stable_message = TRUE;
             }
             return dot;
@@ -737,7 +738,7 @@ public partial class datum_status_effect_eigenstasium : datum_status_effect
 
         //These run on specific cycles
         if (current_cycle == 0)
-            to_chat(owner, span_userdanger(I18n.T("You feel like you're being pulled across to somewhere else. You feel empty inside.")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_like_youre_being_pulled_across)));
         //phase 1
         else if (current_cycle >= 1 && current_cycle <= EIGENSTASIUM_PHASE_1_END)
         {
@@ -749,7 +750,7 @@ public partial class datum_status_effect_eigenstasium : datum_status_effect
         {
             if (current_cycle == 51)
             {
-                to_chat(owner, span_userdanger(I18n.T("You start to convlse violently as you feel your consciousness merges across realities, your possessions flying wildy off your body!")));
+                to_chat(owner, span_userdanger(I18n.T(Tx.you_start_to_convlse_violently_as_you)));
                 await owner.set_jitter_if_lower(400 * SECONDS);
                 await owner.Knockdown(10);
             }
@@ -783,7 +784,7 @@ public partial class datum_status_effect_eigenstasium : datum_status_effect
             if (phase_3_cycle == 0) //Loops 0 -> 1 -> 2 -> 1 -> 2 -> 1 ...ect.
             {
                 await owner.set_jitter_if_lower(200 * SECONDS);
-                to_chat(owner, span_userdanger(I18n.T("Your eigenstate starts to rip apart, drawing in alternative reality versions of yourself!")));
+                to_chat(owner, span_userdanger(I18n.T(Tx.your_eigenstate_starts_to_rip_apart_draw)));
             }
             else if (phase_3_cycle == 1)
             {
@@ -792,7 +793,7 @@ public partial class datum_status_effect_eigenstasium : datum_status_effect
                 alt_clone.appearance = owner.appearance;
                 alt_clone.real_name = owner.real_name;
                 RegisterSignal(alt_clone, COMSIG_QDELETING, nameof(remove_clone_from_var));
-                owner.visible_message(I18n.T("[] splits into seemingly two versions of themselves!", owner));
+                owner.visible_message(I18n.T(Tx.splits_into_seemingly_two_versions_of_th, owner));
                 await do_teleport(alt_clone, get_turf(alt_clone), 2, no_effects: TRUE); //teleports clone so it's hard to find the real one!
                 do_sparks(5, FALSE, alt_clone);
                 await alt_clone.emote("spin");
@@ -816,8 +817,8 @@ public partial class datum_status_effect_eigenstasium : datum_status_effect
             do_sparks(5, FALSE, owner);
             await owner.Sleeping(100);
             await owner.set_jitter_if_lower(100 * SECONDS);
-            to_chat(owner, span_userdanger(I18n.T("You feel your eigenstate settle, as \"you\" become an alternative version of yourself!")));
-            await owner.emote("me", 1, I18n.T("flashes into reality suddenly, gasping as they gaze around in a bewildered and highly confused fashion!"), TRUE);
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_your_eigenstate_settle_as_you)));
+            await owner.emote("me", 1, I18n.T(Tx.flashes_into_reality_suddenly_gasping_as), TRUE);
             owner.log_message("has become an alternative universe version of themselves via EIGENSTASIUM.", LOG_GAME);
             //new you new stuff
             await SSquirks.randomise_quirks(owner);
@@ -857,7 +858,7 @@ public partial class datum_status_effect_eigenstasium : datum_status_effect
         if (!QDELETED(alt_clone)) //catch any stragilers
         {
             do_sparks(5, FALSE, alt_clone);
-            owner.visible_message(I18n.T("One of the []s suddenly phases out of reality in front of you!", owner));
+            owner.visible_message(I18n.T(Tx.one_of_the_s_suddenly_phases_out, owner));
             qdel(alt_clone);
             alt_clone = null;
         }
@@ -1088,7 +1089,7 @@ public partial class datum_status_effect_bounty : datum_status_effect
     // tg: code/datums/status_effects/neutral.dm:136
     public override async DmTask<object> on_apply(params object[] __extra)
     {
-        to_chat(owner, span_boldnotice(I18n.T("You hear something behind you talking... \"You have been marked for death by []. If you die, they will be rewarded.\"", rewarded)));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.you_hear_something_behind_you_talking_yo, rewarded)));
         playsound(owner, Dm.resource("sound/items/weapons/gun/shotgun/rack.ogg"), 75, FALSE);
         return await base.on_apply(__extra);
     }
@@ -1109,9 +1110,9 @@ public partial class datum_status_effect_bounty : datum_status_effect
     {
         if (rewarded == null || rewarded.mind == null || rewarded.stat == DEAD)
             return;
-        to_chat(owner, span_boldnotice(I18n.T("You hear something behind you talking... \"Bounty claimed.\"")));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.you_hear_something_behind_you_talking_bo)));
         playsound(owner, Dm.resource("sound/items/weapons/gun/shotgun/shot.ogg"), 75, FALSE);
-        to_chat(rewarded, span_greentext(I18n.T("You feel a surge of mana flow into you!")));
+        to_chat(rewarded, span_greentext(I18n.T(Tx.you_feel_a_surge_of_mana_flow)));
         foreach (datum_action_cooldown_spell spell in Dm.each<datum_action_cooldown_spell>(rewarded.actions))
             await spell.reset_spell_cooldown();
 

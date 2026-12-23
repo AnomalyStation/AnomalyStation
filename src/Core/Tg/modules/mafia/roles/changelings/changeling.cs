@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_roles_changelings_changeling;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,6 +29,6 @@ public partial class datum_mafia_role_mafia : datum_mafia_role
     [SignalHandler]
     public virtual void mafia_text(datum_mafia_controller source = null)
     {
-        to_chat(body, I18n.T("<b>Vote for who to kill tonight. The killer will be chosen randomly from voters.</b>"));
+        to_chat(body, I18n.T(Tx.vote_for_who_to_kill_tonight_the));
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_objects_vending_machines_vending_machine_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,10 +51,10 @@ public partial class datum_ai_controller_vending_machine : datum_ai_controller
         if (!Dm.truthy(block_usage))
             return NONE;
         Waiting.NoSleep(vending_machine.speak(pick(
-            I18n.T("Once in a life time offer, and you []!", pick(I18n.T("blew it"), I18n.T("missed it"), I18n.T("screwed it up"))),
-            I18n.T("The deals are off!"),
-            I18n.T("We don't accept card, only accept flesh and blood!"),
-            I18n.T("You had your chance!"))));
+            I18n.T(Tx.once_in_a_life_time_offer_and, pick(I18n.T(Tx.blew_it), I18n.T(Tx.missed_it), I18n.T(Tx.screwed_it_up))),
+            I18n.T(Tx.the_deals_are_off),
+            I18n.T(Tx.we_dont_accept_card_only_accept_flesh),
+            I18n.T(Tx.you_had_your_chance))));
         return VENDING_DENIED;
     }
 }

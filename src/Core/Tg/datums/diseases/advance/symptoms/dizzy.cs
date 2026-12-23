@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_dizzy;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,11 +50,11 @@ public partial class datum_symptom_dizzy : datum_symptom // Not the egg
         if (A.stage == 1 || A.stage == 2 || A.stage == 3 || A.stage == 4)
         {
             if (prob(base_message_chance) && !Dm.truthy(suppress_warning))
-                to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("You feel dizzy.", "Your head spins."))))));
+                to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_dizzy), I18n.T(Tx.your_head_spins))))));
         }
         else
         {
-            to_chat(M, span_userdanger(I18n.T("A wave of dizziness washes over you!")));
+            to_chat(M, span_userdanger(I18n.T(Tx.a_wave_of_dizziness_washes_over_you)));
             await M.adjust_dizzy_up_to(40 * SECONDS, 80 * SECONDS);
             if (Dm.num(power) >= 2)
                 await M.set_drugginess(60 * SECONDS);

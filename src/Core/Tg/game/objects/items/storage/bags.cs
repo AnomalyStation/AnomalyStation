@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_bags;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class obj_item_storage_bag_ore : obj_item_storage_bag
     {
         if (istype(tool, typeof(obj_item_boulder)))
         {
-            to_chat(user, span_warning(I18n.T("You can't fit [] into []. Perhaps you should break it down first, or find an ore box.", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_fit_into_perhaps_you_should, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         return NONE;
@@ -124,13 +125,13 @@ public partial class obj_item_storage_bag_ore : obj_item_storage_bag
 
         if (box != null)
         {
-            balloon_alert(user, I18n.T("scoops ore into box"));
-            user.visible_message(span_notice(I18n.T("[] offloads the ores beneath [] into [].", user, user.p_them(), box)), ignored_mobs: user);
+            balloon_alert(user, I18n.T(Tx.scoops_ore_into_box));
+            user.visible_message(span_notice(I18n.T(Tx.offloads_the_ores_beneath_into, user, user.p_them(), box)), ignored_mobs: user);
             return;
         }
 
-        balloon_alert(user, I18n.T("scoops ore into bag"));
-        user.visible_message(span_notice(I18n.T("[] scoops up the ores beneath [].", user, user.p_them())), ignored_mobs: user);
+        balloon_alert(user, I18n.T(Tx.scoops_ore_into_bag));
+        user.visible_message(span_notice(I18n.T(Tx.scoops_up_the_ores_beneath, user, user.p_them())), ignored_mobs: user);
     }
 
     // tg: code/game/objects/items/storage/bags.dm:205
@@ -163,7 +164,7 @@ public partial class obj_item_storage_bag_ore : obj_item_storage_bag
 
         if (!Dm.truthy(spam_protection))
         {
-            balloon_alert(user, I18n.T("bag full!"));
+            balloon_alert(user, I18n.T(Tx.bag_full));
             spam_protection = TRUE;
         }
         return FALSE;
@@ -230,7 +231,7 @@ public partial class obj_item_storage_bag_plants_portaseeder : obj_item_storage_
     // tg: code/game/objects/items/storage/bags.dm:268
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Make seeds");
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.make_seeds);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -238,7 +239,7 @@ public partial class obj_item_storage_bag_plants_portaseeder : obj_item_storage_
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Ctrl-click to activate seed extraction.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.ctrl_click_to_activate_seed_extraction)));
         return dot;
     }
 
@@ -308,18 +309,18 @@ public partial class obj_item_storage_bag_rebar_quiver : obj_item_storage_bag
     {
         if (!Dm.truthy(contents.len))
         {
-            user.balloon_alert(user, I18n.T("no bolts left!"));
+            user.balloon_alert(user, I18n.T(Tx.no_bolts_left));
             return;
         }
         obj held_item = user.get_active_held_item() as obj;
         if (held_item == null || held_item is not obj_item_gun_ballistic_rifle_rebarxbow held_crossbow)
         {
-            user.balloon_alert(user, I18n.T("no held crossbow!"));
+            user.balloon_alert(user, I18n.T(Tx.no_held_crossbow));
             return;
         }
         if (held_crossbow.magazine.contents.len >= held_crossbow.magazine.max_ammo)
         {
-            user.balloon_alert(user, I18n.T("no more room!"));
+            user.balloon_alert(user, I18n.T(Tx.no_more_room));
             return;
         }
         if (!Dm.truthy(await do_after(user, held_crossbow.reload_time, user, timed_action_flags: held_crossbow.doafter_flags)))
@@ -413,15 +414,15 @@ public partial class obj_item_storage_bag_trash : obj_item_storage_bag
         // Otherwise, we're gonna dump into the dest object
         turf dump_onto = get_turf(dest_object);
         user.visible_message(
-            span_notice(I18n.T("[] dumps the contents of [] all out on \\the []", user, this, dump_onto)),
-            span_notice(I18n.T("The remaining trash in \\the [] falls out onto \\the []", this, dump_onto)));
+            span_notice(I18n.T(Tx.dumps_the_contents_of_all_out_on, user, this, dump_onto)),
+            span_notice(I18n.T(Tx.the_remaining_trash_in_falls_out_onto, this, dump_onto)));
         Waiting.NoSleep(source.remove_all(dump_onto));
     }
 
     // tg: code/game/objects/items/storage/bags.dm:61
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] puts [] over [] head and starts chomping at the insides! Disgusting!", user, this, user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.puts_over_head_and_starts_chomping_at, user, this, user.p_their())));
         playsound(loc, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE, -1);
         return TOXLOSS;
     }
@@ -545,8 +546,8 @@ public partial class datum_storage_bag_trash : datum_storage_bag
     public override async DmTask<object> remove_single(mob removing = null, obj_item thing = null, atom remove_to_loc = null, float? silent = null)
     {
         real_location.visible_message(
-            span_notice(I18n.T("[] starts fishing around inside [].", removing, parent)),
-            span_notice(I18n.T("You start digging around in [] to try and pull something out.", parent)));
+            span_notice(I18n.T(Tx.starts_fishing_around_inside, removing, parent)),
+            span_notice(I18n.T(Tx.you_start_digging_around_in_to_try, parent)));
         if (!Dm.truthy(await do_after(removing, 1.5f * SECONDS, parent)))
             return FALSE;
 

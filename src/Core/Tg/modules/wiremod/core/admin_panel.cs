@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_core_admin_panel;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,7 +84,7 @@ public partial class datum_circuit_admin_panel : datum
         obj_item_integrated_circuit circuit = Dm.locate_ref(@params["circuit"]) as obj_item_integrated_circuit;
         if (!istype(circuit, typeof(obj_item_integrated_circuit)))
         {
-            to_chat(usr, span_warning(I18n.T("That circuit no longer exists.")));
+            to_chat(usr, span_warning(I18n.T(Tx.that_circuit_no_longer_exists)));
             return FALSE;
         }
 
@@ -102,7 +103,7 @@ public partial class datum_circuit_admin_panel : datum
 
                 if (Dm.truthy(length(errors)))
                 {
-                    to_chat(usr, span_warning(I18n.T("Somehow, duplicating the circuit failed:")));
+                    to_chat(usr, span_warning(I18n.T(Tx.somehow_duplicating_the_circuit_failed)));
                     foreach (object error in Dm.each(errors))
                         to_chat(usr, span_warning(Dm.str(error)));
                 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_awaymissions_gateway;
 
 namespace Anomaly.Core.Tg;
 
@@ -219,7 +220,7 @@ public partial class datum_gateway_destination_gateway_home : datum_gateway_dest
     {
         foreach (obj_item_implant_exile E in Dm.each<obj_item_implant_exile>(L.implants)) //Checking that there is an exile implant
         {
-            to_chat(L, span_userdanger(I18n.T("The station gate has detected your exile implant and is blocking your entry.")));
+            to_chat(L, span_userdanger(I18n.T(Tx.the_station_gate_has_detected_your_exile)));
             return TRUE;
         }
         return FALSE;
@@ -459,12 +460,12 @@ public partial class obj_machinery_gateway : obj_machinery
         turf tar_turf = target?.get_target_turf() as turf;
         if (tar_turf == null)
         {
-            to_chat(user, span_warning(I18n.T("There's no active destination for the gateway... or it's broken. Maybe try again later?")));
+            to_chat(user, span_warning(I18n.T(Tx.theres_no_active_destination_for_the_gat)));
             return dot;
         }
         if (Dm.truthy(is_secret_level(tar_turf.z)) && !Dm.truthy(user.client?.holder))
         {
-            to_chat(user, span_warning(I18n.T("The gateway destination is secret.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_gateway_destination_is_secret)));
             return dot;
         }
         await Transfer(user);
@@ -475,11 +476,11 @@ public partial class obj_machinery_gateway : obj_machinery
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
         if (Dm.truthy(calibrated))
-            to_chat(user, span_alert(I18n.T("The gate is already calibrated, there is no work for you to do here.")));
+            to_chat(user, span_alert(I18n.T(Tx.the_gate_is_already_calibrated_there_is)));
         else
         {
             playsound(this, Dm.resource("sound/machines/gateway/gateway_calibrated.ogg"), 80, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-            to_chat(user, Dm.text("[]: \\black This gate's systems have been fine tuned. Travel to this gate will now be on target.", span_boldnotice(I18n.T("Recalibration successful!"))));
+            to_chat(user, Dm.text("[]: \\black This gate's systems have been fine tuned. Travel to this gate will now be on target.", span_boldnotice(I18n.T(Tx.recalibration_successful))));
             calibrated = TRUE;
         }
         return TRUE;
@@ -519,7 +520,7 @@ public partial class obj_machinery_gateway_away : obj_machinery_gateway
         if (target == null)
         {
             if (GLOB.the_gateway == null)
-                to_chat(user, span_warning(I18n.T("Home gateway is not responding!")));
+                to_chat(user, span_warning(I18n.T(Tx.home_gateway_is_not_responding)));
             if (GLOB.the_gateway.target != null)
                 GLOB.the_gateway.deactivate(); //this will turn the home gateway off so that it's free for us to connect to
             activate(GLOB.the_gateway.destination);

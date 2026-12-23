@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_robot_customer;
 
 namespace Anomaly.Core.Tg;
 
@@ -144,7 +145,7 @@ public partial class mob_living_basic_robot_customer : mob_living_basic
         else
             order = attending_venue.order_food_line(wanted_item);
 
-        Dm.append(ref dot, span_notice(I18n.T("Their order was: \"[].\"", order)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.their_order_was, order)));
         return dot;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_coupon;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,14 +119,14 @@ public partial class obj_item_coupon : obj_item
             return null;
         }
 
-        name = I18n.T("coupon - fuck you");
-        desc = I18n.T("The small text reads, 'You will be slaughtered'... That doesn't sound right, does it?");
+        name = I18n.T(Tx.coupon_fuck_you);
+        desc = I18n.T(Tx.the_small_text_reads_you_will_be);
 
         object cursed = (object)user ?? loc;
         if (cursed is not mob cursed_mob)
             return FALSE;
 
-        to_chat(cursed_mob, span_warning(I18n.T("The coupon reads '<b>fuck you</b>' in large, bold text... is- is that a prize, or?")));
+        to_chat(cursed_mob, span_warning(I18n.T(Tx.the_coupon_reads_fuck_you_in_large)));
 
         if (cursed_mob.GetComponent(typeof(datum_component_omen)) == null)
         {
@@ -133,7 +134,7 @@ public partial class obj_item_coupon : obj_item
             return TRUE;
         }
         if (HAS_TRAIT(cursed_mob, TRAIT_CURSED))
-            to_chat(cursed_mob, span_warning(I18n.T("What a horrible night... To have a curse!")));
+            to_chat(cursed_mob, span_warning(I18n.T(Tx.what_a_horrible_night_to_have_a)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(curse_heart), cursed_mob), 5 * SECONDS, TIMER_UNIQUE | TIMER_STOPPABLE, file: "code/modules/cargo/coupon.dm", line: 88);
         return null;
     }
@@ -141,7 +142,7 @@ public partial class obj_item_coupon : obj_item
     // tg: code/modules/cargo/coupon.dm:91
     public override object update_name(float? updates = null)
     {
-        name = I18n.T("coupon - []% off []", round(Dm.num(discount_pct_off) * 100), Dm.initial(discounted_pack, (datum_supply_pack p) => p.name));
+        name = I18n.T(Tx.coupon_off, round(Dm.num(discount_pct_off) * 100), Dm.initial(discounted_pack, (datum_supply_pack p) => p.name));
         return base.update_name(updates);
     }
 
@@ -158,8 +159,8 @@ public partial class obj_item_coupon : obj_item
 
         var player = (mob_living_carbon)cursed;
         Waiting.Detach(player.emote("scream")); // INVOKE_ASYNC
-        to_chat(player, span_mind_control(I18n.T("What could that coupon mean?")));
-        to_chat(player, span_userdanger(I18n.T("...The suspense is killing you!")));
+        to_chat(player, span_mind_control(I18n.T(Tx.what_could_that_coupon_mean)));
+        to_chat(player, span_userdanger(I18n.T(Tx.the_suspense_is_killing_you)));
         player.set_heartattack(status: TRUE);
         await burn_evilly();
         return null;
@@ -168,7 +169,7 @@ public partial class obj_item_coupon : obj_item
     // tg: code/modules/cargo/coupon.dm:110
     public virtual async DmTask burn_evilly()
     {
-        visible_message(span_warning(I18n.T("[] burns up in a sinister flash, taking an evil energy with it...", this)));
+        visible_message(span_warning(I18n.T(Tx.burns_up_in_a_sinister_flash_taking, this)));
         await burn__proc();
     }
 
@@ -179,14 +180,14 @@ public partial class obj_item_coupon : obj_item
             return await base.attack_atom(attacked_atom, user, modifiers, attack_modifiers);
         if (Dm.eq(discount_pct_off, COUPON_OMEN))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] validates the coupon as authentic, but refuses to accept it...", attacked_atom)));
-            await console.say(I18n.T("Coupon fulfillment already in progress..."));
+            to_chat(user, span_warning(I18n.T(Tx.validates_the_coupon_as_authentic_but_re, attacked_atom)));
+            await console.say(I18n.T(Tx.coupon_fulfillment_already_in_progress));
             return null;
         }
 
         inserted_console = console;
         LAZYADD(ref inserted_console.loaded_coupons, this);
-        await inserted_console.say(I18n.T("Coupon for [] applied!", Dm.initial(discounted_pack, (datum_supply_pack p) => p.name)));
+        await inserted_console.say(I18n.T(Tx.coupon_for_applied, Dm.initial(discounted_pack, (datum_supply_pack p) => p.name)));
         await forceMove(inserted_console);
         return null;
     }

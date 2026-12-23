@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_glasses_engine_goggles;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,9 +50,9 @@ public partial class obj_item_clothing_glasses_meson_engine : obj_item_clothing_
     {
         mode_index = WRAP_UP(mode_index, modes.len);
         mode = (string)modes[mode_index];
-        to_chat(user, I18n.T("<span class='[]'>[] []</span>", Dm.truthy(voluntary) ? "notice" : "warning",
-            Dm.truthy(voluntary) ? I18n.T("You turn the goggles") : I18n.T("The goggles turn"),
-            (Dm.truthy(mode) ? I18n.T("to [] mode", mode) : I18n.T("off")) + (Dm.truthy(voluntary) ? "." : "!")));
+        to_chat(user, I18n.T(Tx.text, Dm.truthy(voluntary) ? "notice" : "warning",
+            Dm.truthy(voluntary) ? I18n.T(Tx.you_turn_the_goggles) : I18n.T(Tx.the_goggles_turn),
+            (Dm.truthy(mode) ? I18n.T(Tx.to_mode, mode) : I18n.T(Tx.off)) + (Dm.truthy(voluntary) ? "." : "!")));
         if (Dm.truthy(connection_images.len))
             connection_images.Cut();
         switch (mode)

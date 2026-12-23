@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_tiny_prick;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_action_changeling_sting : datum_action_changeling
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:21
     public virtual async DmTask set_sting(mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("We prepare our sting. Alt+click or click the middle mouse button on a target to sting them.")));
+        to_chat(user, span_notice(I18n.T(Tx.we_prepare_our_sting_alt_click_or)));
         datum_antagonist_changeling changeling = IS_CHANGELING(user) as datum_antagonist_changeling;
         changeling.chosen_sting = this;
 
@@ -51,7 +52,7 @@ public partial class datum_action_changeling_sting : datum_action_changeling
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:31
     public virtual void unset_sting(mob user = null)
     {
-        to_chat(user, span_warning(I18n.T("We retract our sting, we can't sting anyone for now.")));
+        to_chat(user, span_warning(I18n.T(Tx.we_retract_our_sting_we_cant_sting)));
         datum_antagonist_changeling changeling = IS_CHANGELING(user) as datum_antagonist_changeling;
         changeling.chosen_sting = null;
 
@@ -70,7 +71,7 @@ public partial class datum_action_changeling_sting : datum_action_changeling
             return null;
         datum_antagonist_changeling changeling = IS_CHANGELING(user) as datum_antagonist_changeling;
         if (changeling.chosen_sting == null)
-            to_chat(user, I18n.T("We haven't prepared our sting yet!"));
+            to_chat(user, I18n.T(Tx.we_havent_prepared_our_sting_yet));
         if (!iscarbon(target))
             return null;
         if (!isturf(user.loc))
@@ -90,9 +91,9 @@ public partial class datum_action_changeling_sting : datum_action_changeling
     {
         if (target == null)
             return null;
-        to_chat(user, span_notice(I18n.T("We stealthily sting [].", target.name)));
+        to_chat(user, span_notice(I18n.T(Tx.we_stealthily_sting, target.name)));
         if (Dm.truthy(IS_CHANGELING(target)))
-            to_chat(target, span_warning(I18n.T("You feel a tiny prick.")));
+            to_chat(target, span_warning(I18n.T(Tx.you_feel_a_tiny_prick)));
         return 1;
     }
 }
@@ -129,8 +130,8 @@ public partial class datum_action_changeling_sting_transformation : datum_action
     public override void update_button_name(atom_movable_screen_movable_action_button button = null, float? force = null, params object[] __extra)
     {
         base.update_button_name(button, force, __extra);
-        button.desc += I18n.T(" Lasts [] for humans, but duration is paused while dead or in stasis.", DisplayTimeText(sting_duration));
-        button.desc += I18n.T(" Costs [] chemicals.", chemical_cost);
+        button.desc += I18n.T(Tx.lasts_for_humans_but_duration_is_paused, DisplayTimeText(sting_duration));
+        button.desc += I18n.T(Tx.costs_chemicals, chemical_cost);
     }
 
     // tg: code/modules/antagonists/changeling/powers/tiny_prick.dm:99
@@ -152,7 +153,7 @@ public partial class datum_action_changeling_sting_transformation : datum_action
             return;
         if (Dm.truthy(verify_valid_species) && Dm.@in(TRAIT_NO_DNA_COPY, ((datum_species)new_selected_dna.dna.species).inherent_traits))
         {
-            user.balloon_alert(user, I18n.T("dna incompatible!"));
+            user.balloon_alert(user, I18n.T(Tx.dna_incompatible));
             return;
         }
         selected_dna = new_selected_dna;
@@ -174,12 +175,12 @@ public partial class datum_action_changeling_sting_transformation : datum_action
             || HAS_TRAIT(target, TRAIT_BADDNA)
             || (HAS_TRAIT(target, TRAIT_NO_DNA_COPY) && !HAS_TRAIT(target, TRAIT_LESSER_HUMANOID))) // sure, go ahead, make a monk-clone
         {
-            user.balloon_alert(user, I18n.T("incompatible DNA!"));
+            user.balloon_alert(user, I18n.T(Tx.incompatible_dna));
             return FALSE;
         }
         if (Dm.truthy(target.has_status_effect(typeof(datum_status_effect_temporary_transformation_trans_sting))))
         {
-            user.balloon_alert(user, I18n.T("already transformed!"));
+            user.balloon_alert(user, I18n.T(Tx.already_transformed));
             return FALSE;
         }
         return TRUE;
@@ -189,11 +190,11 @@ public partial class datum_action_changeling_sting_transformation : datum_action
     public override async DmTask<object> sting_action(mob_living user = null, mob_living target = null)
     {
         float final_duration = sting_duration;
-        string final_message = span_notice(I18n.T("We transform [] into [].", target, selected_dna.dna.real_name));
+        string final_message = span_notice(I18n.T(Tx.we_transform_into, target, selected_dna.dna.real_name));
         if (HAS_TRAIT(target, TRAIT_LESSER_HUMANOID))
         {
             final_duration = INFINITY;
-            final_message = span_warning(I18n.T("Our genes cry out as we transform the lesser form of [] into [] permanently!", target, selected_dna.dna.real_name));
+            final_message = span_warning(I18n.T(Tx.our_genes_cry_out_as_we_transform, target, selected_dna.dna.real_name));
         }
 
         if (Dm.truthy(await target.apply_status_effect(typeof(datum_status_effect_temporary_transformation_trans_sting), final_duration, selected_dna.dna)))
@@ -220,7 +221,7 @@ public partial class datum_action_changeling_sting_false_armblade : datum_action
             mob_living L = target;
             if ((HAS_TRAIT(L, TRAIT_HUSK)) || !Dm.truthy(L.has_dna()))
             {
-                user.balloon_alert(user, I18n.T("incompatible DNA!"));
+                user.balloon_alert(user, I18n.T(Tx.incompatible_dna));
                 return FALSE;
             }
         }
@@ -234,18 +235,18 @@ public partial class datum_action_changeling_sting_false_armblade : datum_action
         obj_item held = target.get_active_held_item() as obj_item;
         if (held != null && !Dm.truthy(await target.dropItemToGround(held)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to [] hand, we cannot grow a false armblade over it!", held, target.p_their())));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_hand_we_cannot_grow, held, target.p_their())));
             return null;
         }
 
         await base.sting_action(user, target);
         log_combat(user, target, "stung", @object: "false armblade sting");
         if (HAS_TRAIT(target, TRAIT_LESSER_HUMANOID))
-            to_chat(user, span_notice(I18n.T("Our genes cry out as we sting []!", target.name)));
+            to_chat(user, span_notice(I18n.T(Tx.our_genes_cry_out_as_we_sting, target.name)));
 
         obj_item_melee_arm_blade_false blade = Dm.@new<obj_item_melee_arm_blade_false>(target, 1);
         await target.put_in_hands(blade);
-        target.visible_message(span_warning(I18n.T("A grotesque blade forms around []'s arm!", target.name)), span_userdanger(I18n.T("Your arm twists and mutates, transforming into a horrific monstrosity!")), span_hear(I18n.T("You hear organic matter ripping and tearing!")));
+        target.visible_message(span_warning(I18n.T(Tx.a_grotesque_blade_forms_around_s_arm, target.name)), span_userdanger(I18n.T(Tx.your_arm_twists_and_mutates_transforming)), span_hear(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
         playsound(target, Dm.resource("sound/effects/blob/blobattack.ogg"), 30, TRUE);
 
         _addtimer(Dm.@new<datum_callback>(this, nameof(remove_fake), target, blade), 1 * MINUTES, file: "code/modules/antagonists/changeling/powers/tiny_prick.dm", line: 189);
@@ -256,8 +257,8 @@ public partial class datum_action_changeling_sting_false_armblade : datum_action
     public virtual async DmTask remove_fake(mob target = null, obj_item_melee_arm_blade_false blade = null)
     {
         playsound(target, Dm.resource("sound/effects/blob/blobattack.ogg"), 30, TRUE);
-        target.visible_message(span_warning(I18n.T("With a sickening crunch, [] reforms [] [] into an arm!", target, target.p_their(), blade.name)),
-            span_warning(I18n.T("[] reforms back to normal.", blade)), span_italics(I18n.T("You hear organic matter ripping and tearing!")));
+        target.visible_message(span_warning(I18n.T(Tx.with_a_sickening_crunch_reforms_into_an, target, target.p_their(), blade.name)),
+            span_warning(I18n.T(Tx.reforms_back_to_normal, blade)), span_italics(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
 
         qdel(blade);
         await target.update_held_items();
@@ -312,19 +313,19 @@ public partial class datum_action_changeling_sting_blind : datum_action_changeli
         obj_item_organ_eyes eyes = target.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
         if (eyes == null)
         {
-            user.balloon_alert(user, I18n.T("no eyes!"));
+            user.balloon_alert(user, I18n.T(Tx.no_eyes));
             return FALSE;
         }
 
         if (Dm.truthy(IS_ROBOTIC_ORGAN(eyes)))
         {
-            user.balloon_alert(user, I18n.T("robotic eyes!"));
+            user.balloon_alert(user, I18n.T(Tx.robotic_eyes));
             return FALSE;
         }
 
         await base.sting_action(user, target);
         log_combat(user, target, "stung", "blind sting");
-        to_chat(target, span_danger(I18n.T("Your eyes burn horrifically!")));
+        to_chat(target, span_danger(I18n.T(Tx.your_eyes_burn_horrifically)));
         await eyes.apply_organ_damage(eyes.maxHealth * 0.8f);
         await target.adjust_temp_blindness(40 * SECONDS);
         await target.set_eye_blur_if_lower(80 * SECONDS);

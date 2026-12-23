@@ -1,0 +1,9 @@
+fingers-are-too-big = fingers are too big!
+you-cant-bring-yourself-to-use-a = You can't bring yourself to use a ranged weapon!
+is-already-in-good-condition = { $a1 } is already in good condition!
+and-on = { $a1 } and { $a2 } on
+on = { $a1 } on
+fixes-some-of-the-s = { $a1 } fixes some of the { $a2 } { $a3 }'s { $a4 }.
+you-fix-some-of-the = You fix some of the { $a1 } { $a2 } { $a3 }.
+your = your
+s = { $a1 }'s

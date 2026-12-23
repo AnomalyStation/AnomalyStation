@@ -1,0 +1,10 @@
+panel = { $a1 } panel
+nchor = { $a1 }nchor
+reagent-capacity = Reagent capacity <b>{ $a1 }/{ $a2 }</b>.
+operating-at-efficiency = Operating at <b>{ $a1 }%</b> efficiency.
+its-maintenance-panel-can-be = Its maintenance panel can be { $a1 } { $a2 }.
+it-can-be-apart = It can be { $a1 } apart.
+it-can-be-loose = It can be { $a1 } loose.
+it-needs-to-be-in-place-to = It needs to be { $a1 } in place to work.
+you-transfer-units-of-the-solution-to = You transfer { $a1 } units of the solution to { $a2 }.
+turn-off-first = turn off first!

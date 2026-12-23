@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_energy_stun;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,8 +59,8 @@ public partial class obj_projectile_energy_electrode : obj_projectile_energy
         if (fired_from == null)
         {
             target.visible_message(
-                span_warning(I18n.T("[]\\s collide with [] harmlessly[].", this, target, isfloorturf(target.loc) ? Dm.text(", before falling to []", target.loc) : "")),
-                span_notice(I18n.T("[] collide with you harmlessly[].", this, isfloorturf(target.loc) ? Dm.text(", before falling to []", target.loc) : ""))
+                span_warning(I18n.T(Tx.collide_with_harmlessly, this, target, isfloorturf(target.loc) ? Dm.text(", before falling to []", target.loc) : "")),
+                span_notice(I18n.T(Tx.collide_with_you_harmlessly, this, isfloorturf(target.loc) ? Dm.text(", before falling to []", target.loc) : ""))
             );
             return dot;
         }

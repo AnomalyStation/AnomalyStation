@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_masks__masks;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,7 +95,7 @@ public partial class obj_item_clothing_mask : obj_item_clothing
         {
             clothing_flags = Dm.bitxor(clothing_flags, VOICEBOX_DISABLED);
             bool status = !Dm.truthy(Dm.bitand(clothing_flags, VOICEBOX_DISABLED));
-            to_chat(user, span_notice(I18n.T("You turn the voice box in [] [].", this, status ? I18n.T("on") : I18n.T("off"))));
+            to_chat(user, span_notice(I18n.T(Tx.you_turn_the_voice_box_in, this, status ? I18n.T(Tx.on) : I18n.T(Tx.off))));
         }
         return null;
     }

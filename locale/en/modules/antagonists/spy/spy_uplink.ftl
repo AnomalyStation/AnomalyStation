@@ -1,0 +1,14 @@
+you-recognize-this-as-your-spy-uplink = You recognize this as your <i>spy uplink</i>.
+to-view-your-bounty-list = - { $a1 } to view your bounty list.
+use-it-in-hand = Use it in hand
+with-it-on-a-bounty-target-to = - { $a1 } with it on a bounty target to claim it.
+right-click = Right click
+bounty-already-claimed = bounty already claimed!
+already-scanning = already scanning!
+your-uplink-blinks-red-cannot-be-extract = Your uplink blinks red: { $a1 } cannot be extracted from there.
+starts-scanning-with-a-strange-device = { $a1 } starts scanning { $a2 } with a strange device...
+you-start-scanning-preparing-it-for-extr = You start scanning { $a1 }, preparing it for extraction.
+your-uplink-blinks-red-the-bounty-for = Your uplink blinks red: The bounty for { $a1 } has been claimed by another spy!
+your-uplink-blinks-red-seems-stuck-to = Your uplink blinks red: { $a1 } seems stuck to your hand!
+bounty-complete-you-have-been-rewarded-w = Bounty complete! You have been rewarded with \a { $a1 }.{ $a2 }
+find-it-at-your-feet = {" "}<i>Find it at your feet.</i>

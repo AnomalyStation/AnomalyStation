@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_porta_turret_portable_turret_construct;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,28 +34,28 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
         switch (build_step)
         {
             case PTURRET_UNSECURED:
-                Dm.append(dot, span_notice(I18n.T("The external bolts are <b>unwrenched</b>, and the frame could be <i>pried</i> apart.")));
+                Dm.append(dot, span_notice(I18n.T(Tx.the_external_bolts_are_unwrenched_and_th)));
                 break;
             case PTURRET_BOLTED:
-                Dm.append(dot, span_notice(I18n.T("The frame requires <b>metal</b> for its internal armor, the external bolts are <i>wrenched</i> in place.")));
+                Dm.append(dot, span_notice(I18n.T(Tx.the_frame_requires_metal_for_its_interna)));
                 break;
             case PTURRET_START_INTERNAL_ARMOUR:
-                Dm.append(dot, span_notice(I18n.T("The turret's armor needs to be <b>bolted</b> in place, the armor looked like it could be <i>welded</i> out.")));
+                Dm.append(dot, span_notice(I18n.T(Tx.the_turrets_armor_needs_to_be_bolted)));
                 break;
             case PTURRET_INTERNAL_ARMOUR_ON:
-                Dm.append(dot, span_notice(I18n.T("The turret requires an <b>energy based gun</b> to function, the armor is secured by <i>bolts</i>.")));
+                Dm.append(dot, span_notice(I18n.T(Tx.the_turret_requires_an_energy_based_gun)));
                 break;
             case PTURRET_GUN_EQUIPPED:
-                Dm.append(dot, span_notice(I18n.T("The turret requires an <b>proximity sensor</b> to function. The energy gun could <i>be removed</i>.")));
+                Dm.append(dot, span_notice(I18n.T(Tx.the_turret_requires_an_proximity_sensor)));
                 break;
             case PTURRET_SENSORS_ON:
-                Dm.append(dot, span_notice(I18n.T("The turret's access hatch is <b>unscrewed</b>. The proximity sensor could <i>be removed</i>.")));
+                Dm.append(dot, span_notice(I18n.T(Tx.the_turrets_access_hatch_is_unscrewed_th)));
                 break;
             case PTURRET_CLOSED:
-                Dm.append(dot, span_notice(I18n.T("The turret requires <b>metal</b> for its external armor, the access hatch could be <i>unscrewed</i>.")));
+                Dm.append(dot, span_notice(I18n.T(Tx.the_turret_requires_metal_for_its_extern)));
                 break;
             case PTURRET_START_EXTERNAL_ARMOUR:
-                Dm.append(dot, span_notice(I18n.T("The turret's armor needs to be <b>welded</b> in place, the armor looks like it could be <i>pried</i> off.")));
+                Dm.append(dot, span_notice(I18n.T(Tx.the_turrets_armor_needs_to_be_welded)));
                 break;
         }
         return dot;
@@ -73,10 +74,10 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
                 obj_item_stack_sheet_iron sheet = tool as obj_item_stack_sheet_iron;
                 if (!Dm.truthy(await sheet.use(2)))
                 {
-                    to_chat(user, span_warning(I18n.T("You need two sheets of iron to continue construction!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_need_two_sheets_of_iron_to)));
                     return ITEM_INTERACT_BLOCKING;
                 }
-                to_chat(user, span_notice(I18n.T("You add some metal armor to the interior frame.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_add_some_metal_armor_to_the)));
                 build_step = PTURRET_START_INTERNAL_ARMOUR;
                 icon_state = "turret_frame2";
                 return ITEM_INTERACT_SUCCESS;
@@ -89,13 +90,13 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
                 obj_item_gun_energy egun = tool as obj_item_gun_energy;
                 if (Dm.truthy(Dm.bitand(egun.gun_flags, TURRET_INCOMPATIBLE)))
                 {
-                    to_chat(user, span_notice(I18n.T("You don't think it would be right to add [] to the turret", tool)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_dont_think_it_would_be_right, tool)));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 if (!Dm.truthy(await user.transferItemToLoc(egun, this)))
                     return ITEM_INTERACT_BLOCKING;
                 installed_gun = egun;
-                to_chat(user, span_notice(I18n.T("You add [] to the turret.", tool)));
+                to_chat(user, span_notice(I18n.T(Tx.you_add_to_the_turret, tool)));
                 build_step = PTURRET_GUN_EQUIPPED;
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -107,7 +108,7 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
                 build_step = PTURRET_SENSORS_ON;
                 if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
                     return ITEM_INTERACT_BLOCKING;
-                to_chat(user, span_notice(I18n.T("You add the proximity sensor to the turret.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_add_the_proximity_sensor_to_the)));
                 qdel(tool);
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -119,10 +120,10 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
                 obj_item_stack_sheet_iron sheet = tool as obj_item_stack_sheet_iron;
                 if (!Dm.truthy(await sheet.use(2)))
                 {
-                    to_chat(user, span_warning(I18n.T("You need two sheets of iron to continue construction!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_need_two_sheets_of_iron_to)));
                     return ITEM_INTERACT_BLOCKING;
                 }
-                to_chat(user, span_notice(I18n.T("You add some metal armor to the exterior frame.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_add_some_metal_armor_to_the_2)));
                 build_step = PTURRET_START_EXTERNAL_ARMOUR;
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -138,27 +139,27 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
         {
             case PTURRET_UNSECURED:
                 tool.play_tool_sound(this, 100);
-                to_chat(user, span_notice(I18n.T("You secure the external bolts.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_secure_the_external_bolts)));
                 await set_anchored(TRUE);
                 build_step = PTURRET_BOLTED;
                 return ITEM_INTERACT_SUCCESS;
 
             case PTURRET_BOLTED:
                 tool.play_tool_sound(this, 75);
-                to_chat(user, span_notice(I18n.T("You unfasten the external bolts.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_unfasten_the_external_bolts)));
                 await set_anchored(FALSE);
                 build_step = PTURRET_UNSECURED;
                 return ITEM_INTERACT_SUCCESS;
 
             case PTURRET_START_INTERNAL_ARMOUR:
                 tool.play_tool_sound(this, 100);
-                to_chat(user, span_notice(I18n.T("You bolt the metal armor into place.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_bolt_the_metal_armor_into_place)));
                 build_step = PTURRET_INTERNAL_ARMOUR_ON;
                 return ITEM_INTERACT_SUCCESS;
 
             case PTURRET_INTERNAL_ARMOUR_ON:
                 tool.play_tool_sound(this, 100);
-                to_chat(user, span_notice(I18n.T("You remove the turret's metal armor bolts.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_turrets_metal_armor_bolts)));
                 build_step = PTURRET_START_INTERNAL_ARMOUR;
                 return ITEM_INTERACT_SUCCESS;
         }
@@ -173,14 +174,14 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
         {
             case PTURRET_UNSECURED:
                 tool.play_tool_sound(this, 75);
-                to_chat(user, span_notice(I18n.T("You dismantle the turret construction.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_dismantle_the_turret_construction)));
                 Dm.@new<obj_item_stack_sheet_iron>(loc, 5);
                 qdel(this);
                 return ITEM_INTERACT_SUCCESS;
 
             case PTURRET_START_EXTERNAL_ARMOUR:
                 tool.play_tool_sound(this, 75);
-                to_chat(user, span_notice(I18n.T("You pry off the turret's exterior armor.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_pry_off_the_turrets_exterior_armor)));
                 Dm.@new<obj_item_stack_sheet_iron>(loc, 2);
                 build_step = PTURRET_CLOSED;
                 return ITEM_INTERACT_SUCCESS;
@@ -198,11 +199,11 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
                 if (!Dm.truthy(tool.tool_start_check(user, amount: 5))) //uses up 5 fuel
                     return ITEM_INTERACT_BLOCKING;
 
-                to_chat(user, span_notice(I18n.T("You start to remove the turret's interior metal armor...")));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_to_remove_the_turrets_interior)));
                 if (!Dm.truthy(await tool.use_tool(this, user, 20, volume: 50, amount: 5))) //uses up 5 fuel
                     return ITEM_INTERACT_BLOCKING;
                 build_step = PTURRET_BOLTED;
-                to_chat(user, span_notice(I18n.T("You remove the turret's interior metal armor.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_turrets_interior_metal_ar)));
                 Dm.@new<obj_item_stack_sheet_iron>(drop_location(), 2);
                 return ITEM_INTERACT_SUCCESS;
 
@@ -211,11 +212,11 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
                 if (!Dm.truthy(tool.tool_start_check(user, amount: 5)))
                     return ITEM_INTERACT_BLOCKING;
 
-                to_chat(user, span_notice(I18n.T("You begin to weld the turret's armor down...")));
+                to_chat(user, span_notice(I18n.T(Tx.you_begin_to_weld_the_turrets_armor)));
                 if (!Dm.truthy(await tool.use_tool(this, user, 30, volume: 50, amount: 5)))
                     return ITEM_INTERACT_BLOCKING;
                 build_step = PTURRET_EXTERNAL_ARMOUR_ON;
-                to_chat(user, span_notice(I18n.T("You weld the turret's armor down.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_weld_the_turrets_armor_down)));
 
                 //The final step: create a full turret
 
@@ -245,13 +246,13 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
             case PTURRET_SENSORS_ON:
                 tool.play_tool_sound(this, 100);
                 build_step = PTURRET_CLOSED;
-                to_chat(user, span_notice(I18n.T("You close the internal access hatch.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_close_the_internal_access_hatch)));
                 return ITEM_INTERACT_SUCCESS;
 
             case PTURRET_CLOSED:
                 tool.play_tool_sound(this, 100);
                 build_step = PTURRET_SENSORS_ON;
-                to_chat(user, span_notice(I18n.T("You open the internal access hatch.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_open_the_internal_access_hatch)));
                 return ITEM_INTERACT_SUCCESS;
         }
 
@@ -283,12 +284,12 @@ public partial class obj_machinery_porta_turret_construct : obj_machinery
                 build_step = PTURRET_INTERNAL_ARMOUR_ON;
 
                 await installed_gun.forceMove(loc);
-                to_chat(user, span_notice(I18n.T("You remove [] from the turret frame.", installed_gun)));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_from_the_turret_frame, installed_gun)));
                 installed_gun = null;
                 break;
 
             case PTURRET_SENSORS_ON:
-                to_chat(user, span_notice(I18n.T("You remove the prox sensor from the turret frame.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_prox_sensor_from_the)));
                 Dm.@new<obj_item_assembly_prox_sensor>(loc);
                 build_step = PTURRET_GUN_EQUIPPED;
                 break;

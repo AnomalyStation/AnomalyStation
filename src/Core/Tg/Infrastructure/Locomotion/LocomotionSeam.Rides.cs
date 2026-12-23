@@ -5,6 +5,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_Locomotion_LocomotionSeam_Rides;
 
 namespace Anomaly.Core.Tg;
 
@@ -177,7 +178,7 @@ public static partial class LocomotionSeam
             return false;
         if (!Dm.truthy(riding.turf_check(to, get_turf(vehicle) as turf)))
         {
-            to_chat(driver, span_warning(I18n.T("\\The [] can not go onto []!", vehicle, to)));
+            to_chat(driver, span_warning(I18n.T(Tx.can_not_go_onto, vehicle, to)));
             return false;
         }
         vehicle.set_glide_size(DELAY_TO_GLIDE_SIZE(riding.vehicle_move_delay / speedScale));

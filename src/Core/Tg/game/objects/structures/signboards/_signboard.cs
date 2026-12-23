@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_signboards__signboard;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,18 +76,18 @@ public partial class obj_structure_signboard : obj_structure
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         if (!Dm.truthy(edit_by_hand))
-            Dm.append(ref dot, span_notice(I18n.T("You can write on the sign with a <b>pen.</b>")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_write_on_the_sign_with)));
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It's secured to the floor, you could use a <b>wrench</b> to unsecure and move it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_secured_to_the_floor_you_could)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It's unsecured, you could use a <b>wrench</b> to secure it in place.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_unsecured_you_could_use_a_wrench)));
         if (Dm.truthy(sign_text))
         {
-            Dm.append(ref dot, span_boldnotice(I18n.T("\nIt currently displays the following:")));
+            Dm.append(ref dot, span_boldnotice(I18n.T(Tx.it_currently_displays_the_following)));
             Dm.append(ref dot, span_info(html_encode(sign_text)));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("\nIt's blank.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_blank)));
         return dot;
     }
 
@@ -128,7 +129,7 @@ public partial class obj_structure_signboard : obj_structure
             return dot;
         if (!Dm.truthy(edit_by_hand) && !Dm.truthy(user.is_holding_item_of_type(typeof(obj_item_pen))))
         {
-            balloon_alert(user, I18n.T("need a pen!"));
+            balloon_alert(user, I18n.T(Tx.need_a_pen));
             return TRUE;
         }
         if (Dm.truthy(await try_set_text(user as mob_living)))
@@ -146,7 +147,7 @@ public partial class obj_structure_signboard : obj_structure
             return FALSE;
         object new_text = await tgui_input_text(
             user,
-            message: I18n.T("What would you like to set this sign's text to?"),
+            message: I18n.T(Tx.what_would_you_like_to_set_this),
             title: full_capitalize(name),
             @default: sign_text,
             max_length: max_length,
@@ -159,20 +160,20 @@ public partial class obj_structure_signboard : obj_structure
         if (filter_result != null)
         {
             // REPORT_CHAT_FILTER_TO_USER(user, filter_result) (__DEFINES/chat_filter.dm:8)
-            to_chat(user, span_warning(I18n.T("The word <b>[]</b> is prohibited: []", html_encode(filter_result[CHAT_FILTER_INDEX_WORD]), html_encode(filter_result[CHAT_FILTER_INDEX_REASON]))));
+            to_chat(user, span_warning(I18n.T(Tx.the_word_is_prohibited, html_encode(filter_result[CHAT_FILTER_INDEX_WORD]), html_encode(filter_result[CHAT_FILTER_INDEX_REASON]))));
             return FALSE;
         }
         DmList soft_filter_result = can_bypass ? null : is_soft_ic_filtered(new_text);
         if (soft_filter_result != null)
         {
-            if (!Dm.eq(await tgui_alert(user, I18n.T("Your message contains \"[]\". \"[]\", Are you sure you want to say it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.your_message_contains_are_you_sure_you, soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T(Tx.soft_blocked_word), Dm.list("Yes", "No")), "Yes"))
                 return FALSE;
             message_admins(Dm.text("[] has passed the soft filter for \"[]\" when writing to the sign at [], they may be using a disallowed term. Sign text: \"[]\"", ADMIN_LOOKUPFLW(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], ADMIN_VERBOSEJMP(this), html_encode(new_text)));
             log_admin_private(Dm.text("[] has passed the soft filter for \"[]\" when writing to the sign at [], they may be using a disallowed term. Sign text: \"[]\"", key_name(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], loc_name(this), new_text));
         }
         if (Dm.truthy(await set_text(new_text)))
         {
-            balloon_alert(user, I18n.T("set text"));
+            balloon_alert(user, I18n.T(Tx.set_text));
             investigate_log(Dm.text("([]) set text to \"[]\"", key_name(user), Dm.truthy(sign_text) ? sign_text : "(none)"), INVESTIGATE_SIGNBOARD);
             return TRUE;
         }
@@ -187,14 +188,14 @@ public partial class obj_structure_signboard : obj_structure
             return dot;
         if (!Dm.truthy(edit_by_hand) && !Dm.truthy(user.is_holding_item_of_type(typeof(obj_item_pen))))
         {
-            balloon_alert(user, I18n.T("need a pen!"));
+            balloon_alert(user, I18n.T(Tx.need_a_pen));
             return dot;
         }
         if (Dm.truthy(check_locked(user)))
             return dot;
         if (Dm.truthy(await set_text(null)))
         {
-            balloon_alert(user, I18n.T("cleared text"));
+            balloon_alert(user, I18n.T(Tx.cleared_text));
             investigate_log(Dm.text("([]) cleared the text", key_name(user)), INVESTIGATE_SIGNBOARD);
         }
         return dot;
@@ -239,7 +240,7 @@ public partial class obj_structure_signboard : obj_structure
         silent ??= FALSE;
         object dot = is_locked(user);
         if (Dm.truthy(dot) && !Dm.truthy(silent))
-            balloon_alert(user, I18n.T("locked!"));
+            balloon_alert(user, I18n.T(Tx.locked));
         return dot;
     }
 

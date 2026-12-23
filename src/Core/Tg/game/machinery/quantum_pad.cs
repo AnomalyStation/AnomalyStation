@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_quantum_pad;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,11 +46,11 @@ public partial class obj_machinery_quantumpad : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It is [] linked to another pad.", linked_pad != null ? "currently" : "not")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_linked_to_another_pad, linked_pad != null ? "currently" : "not")));
         if (!Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("The panel is <i>screwed</i> in, obstructing the linking device.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_panel_is_screwed_in_obstructing_the)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The <i>linking</i> device is now able to be <i>scanned<i> with a multitool.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_linking_device_is_now_able_to)));
         return dot;
     }
 
@@ -79,8 +80,8 @@ public partial class obj_machinery_quantumpad : obj_machinery
         if (Dm.truthy(panel_open))
         {
             multi_tool.set_buffer(this);
-            balloon_alert(user, I18n.T("saved to multitool buffer"));
-            to_chat(user, span_notice(I18n.T("You save the data in [] buffer. It can now be saved to pads with closed panels.", multi_tool)));
+            balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
+            to_chat(user, span_notice(I18n.T(Tx.you_save_the_data_in_buffer_it, multi_tool)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -88,15 +89,15 @@ public partial class obj_machinery_quantumpad : obj_machinery
         {
             if (multi_tool.buffer == (object)this)
             {
-                balloon_alert(user, I18n.T("cannot link to self!"));
+                balloon_alert(user, I18n.T(Tx.cannot_link_to_self));
                 return ITEM_INTERACT_BLOCKING;
             }
             linked_pad = multi_tool.buffer as obj_machinery_quantumpad;
-            balloon_alert(user, I18n.T("data uploaded from buffer"));
+            balloon_alert(user, I18n.T(Tx.data_uploaded_from_buffer));
             return ITEM_INTERACT_SUCCESS;
         }
 
-        balloon_alert(user, I18n.T("no quantum pad data found!"));
+        balloon_alert(user, I18n.T(Tx.no_quantum_pad_data_found));
         return NONE;
     }
 
@@ -121,14 +122,14 @@ public partial class obj_machinery_quantumpad : obj_machinery
             obj_item_quantum_keycard card = tool as obj_item_quantum_keycard;
             if (Dm.truthy(card.qpad))
             {
-                to_chat(user, span_notice(I18n.T("You insert [] into []'s card slot, activating it.", card, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_insert_into_s_card_slot_activating, card, this)));
                 await interact(user, card.qpad);
                 return ITEM_INTERACT_SUCCESS;
             }
-            to_chat(user, span_notice(I18n.T("You insert [] into []'s card slot, initiating the link procedure.", card, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into_s_card_slot_initiating, card, this)));
             if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You complete the link between [] and [].", card, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_complete_the_link_between_and, card, this)));
             await card.set_pad(this);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -158,32 +159,32 @@ public partial class obj_machinery_quantumpad : obj_machinery
                 target_pad = linked_pad;
             else
             {
-                to_chat(user, span_warning(I18n.T("Target pad not found!")));
+                to_chat(user, span_warning(I18n.T(Tx.target_pad_not_found)));
                 return null;
             }
         }
 
         if (world.time < Dm.num(last_teleport) + teleport_cooldown)
         {
-            to_chat(user, span_warning(I18n.T("[] is recharging power. Please wait [].", this, DisplayTimeText(Dm.num(last_teleport) + teleport_cooldown - world.time))));
+            to_chat(user, span_warning(I18n.T(Tx.is_recharging_power_please_wait, this, DisplayTimeText(Dm.num(last_teleport) + teleport_cooldown - world.time))));
             return null;
         }
 
         if (Dm.truthy(teleporting))
         {
-            to_chat(user, span_warning(I18n.T("[] is charging up. Please wait.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_charging_up_please_wait, this)));
             return null;
         }
 
         if (Dm.truthy(target_pad.teleporting))
         {
-            to_chat(user, span_warning(I18n.T("Target pad is busy. Please wait.")));
+            to_chat(user, span_warning(I18n.T(Tx.target_pad_is_busy_please_wait)));
             return null;
         }
 
         if (Dm.truthy(Dm.bitand(target_pad.machine_stat, NOPOWER)))
         {
-            to_chat(user, span_warning(I18n.T("Target pad is not responding to ping.")));
+            to_chat(user, span_warning(I18n.T(Tx.target_pad_is_not_responding_to_ping)));
             return null;
         }
         add_fingerprint(user);
@@ -230,13 +231,13 @@ public partial class obj_machinery_quantumpad : obj_machinery
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("[] is unpowered!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_unpowered, this)));
             return;
         }
         if (QDELETED(target_pad) || Dm.truthy(Dm.bitand(target_pad.machine_stat, NOPOWER)))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("Linked pad is not responding to ping. Teleport aborted.")));
+                to_chat(user, span_warning(I18n.T(Tx.linked_pad_is_not_responding_to_ping)));
             return;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_markets_market_items_hostages;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,12 +35,12 @@ public partial class datum_market_item_hostage : datum_market_item
             specimen = ((datum_species)humie.dna.species).name;
         }
         desc = pick(Dm.list(
-            I18n.T("If you're looking for a recently stolen [], you've come to the right place.", specimen),
-            I18n.T("We've recently acquired a fine [] from a station around here, eheh...", specimen),
-            I18n.T("For a limited time, we're offering this [] for you to buy (back).", specimen)));
-        desc = Dm.str(desc) + I18n.T(" DISCLAIMER: The offer will expire once the creature is returned to the station.");
+            I18n.T(Tx.if_youre_looking_for_a_recently_stolen, specimen),
+            I18n.T(Tx.weve_recently_acquired_a_fine_from_a, specimen),
+            I18n.T(Tx.for_a_limited_time_were_offering_this, specimen)));
+        desc = Dm.str(desc) + I18n.T(Tx.disclaimer_the_offer_will_expire_once_th);
         if (humie_mob)
-            desc = Dm.str(desc) + I18n.T("[] may be delivered handcuffed, for safety of course.", mob.p_They());
+            desc = Dm.str(desc) + I18n.T(Tx.may_be_delivered_handcuffed_for_safety_o, mob.p_They());
 
         price = new_price;
         RegisterSignal(mob, COMSIG_LIVING_RETURN_FROM_CAPTURE, nameof(on_return_from_capture));
@@ -70,7 +71,7 @@ public partial class datum_market_item_hostage : datum_market_item
         signaler.set_frequency(sanitize_frequency(rand(MIN_FREE_FREQ, MAX_FREE_FREQ)));
         signaler.code = rand(1, 100);
         await buyer.put_in_hands(signaler);
-        to_chat(buyer, span_notice(I18n.T("A [] appears []!", signaler, Dm.truthy(buyer.is_holding(signaler)) ? I18n.T("in your hands") : I18n.T("at your feet"))));
+        to_chat(buyer, span_notice(I18n.T(Tx.a_appears, signaler, Dm.truthy(buyer.is_holding(signaler)) ? I18n.T(Tx.in_your_hands) : I18n.T(Tx.at_your_feet))));
         return dot;
     }
 
@@ -87,7 +88,7 @@ public partial class datum_market_item_hostage : datum_market_item
         var mob = (mob_living)item;
         UnregisterSignal(mob, COMSIG_LIVING_RETURN_FROM_CAPTURE);
         if (!IS_UNCONSCIOUS(mob))
-            to_chat(mob, span_boldnicegreen(I18n.T("You have been <u>bought</u> back to the station. Be grateful to whoever got you out of the holding facility early.")));
+            to_chat(mob, span_boldnicegreen(I18n.T(Tx.you_have_been_bought_back_to_the)));
         if (item is not mob_living_carbon_human humie)
             return await base.spawn_item(loc, purchase);
         if (signaler != null) //57% chance that the mob is equipped with electropack and cuffs

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_payment;
 
 namespace Anomaly.Core.Tg;
 
@@ -133,7 +134,7 @@ public partial class datum_component_payment : datum_component
             {
                 if (user.pulling == null || !iscash(user.pulling) && user.pulling is not obj_item_card_id)
                 {
-                    to_chat(user, span_notice(I18n.T("Try pulling a valid ID, space cash, holochip or coin while using \\the []!", parent)));
+                    to_chat(user, span_notice(I18n.T(Tx.try_pulling_a_valid_id_space_cash, parent)));
                     return FALSE;
                 }
             }
@@ -142,7 +143,7 @@ public partial class datum_component_payment : datum_component
 
         if (physical_cash_total < total_cost)
         {
-            to_chat(user, span_warning(I18n.T("Insufficient funds. Aborting.")));
+            to_chat(user, span_warning(I18n.T(Tx.insufficient_funds_aborting)));
             return FALSE;
         }
         foreach (obj cash_object in Dm.each<obj>(counted_money))
@@ -152,7 +153,7 @@ public partial class datum_component_payment : datum_component
         if (physical_cash_total > 0)
         {
             var holochange = Dm.@new<obj_item_holochip>(user.loc, physical_cash_total); //Change is made in holocredits exclusively.
-            holochange.name = I18n.T("[] [] holochip", holochange.credits, MONEY_NAME_SINGULAR);
+            holochange.name = I18n.T(Tx.holochip, holochange.credits, MONEY_NAME_SINGULAR);
             if (ishuman(user))
             {
                 var paying_customer = (mob_living_carbon_human)user;
@@ -166,7 +167,7 @@ public partial class datum_component_payment : datum_component
                 user.pulling = holochange;
         }
         log_econ(Dm.text("[] [] were spent on [] by [].", total_cost, MONEY_NAME, parent, user));
-        to_chat(user, span_notice(I18n.T("Purchase completed with held [].", MONEY_NAME)));
+        to_chat(user, span_notice(I18n.T(Tx.purchase_completed_with_held, MONEY_NAME)));
         playsound(user, "sound/effects/cashregister.ogg", 20, TRUE);
         return TRUE;
     }
@@ -189,7 +190,7 @@ public partial class datum_component_payment : datum_component
         if (idcard == null)
         {
             if (Dm.eq(transaction_style, PAYMENT_VENDING))
-                to_chat(user, span_warning(I18n.T("No card found.")));
+                to_chat(user, span_warning(I18n.T(Tx.no_card_found)));
             return FALSE;
         }
         if (idcard?.registered_account == null)
@@ -197,16 +198,16 @@ public partial class datum_component_payment : datum_component
             switch (transaction_style)
             {
                 case PAYMENT_FRIENDLY:
-                    to_chat(user, span_warning(I18n.T("There's no account detected on your ID, how mysterious!")));
+                    to_chat(user, span_warning(I18n.T(Tx.theres_no_account_detected_on_your_id)));
                     break;
                 case PAYMENT_ANGRY:
-                    to_chat(user, span_warning(I18n.T("ARE YOU JOKING. YOU DON'T HAVE A BANK ACCOUNT ON YOUR ID YOU IDIOT.")));
+                    to_chat(user, span_warning(I18n.T(Tx.are_you_joking_you_dont_have_a)));
                     break;
                 case PAYMENT_CLINICAL:
-                    to_chat(user, span_warning(I18n.T("ID Card lacks a bank account. Advancing.")));
+                    to_chat(user, span_warning(I18n.T(Tx.id_card_lacks_a_bank_account_advancing)));
                     break;
                 case PAYMENT_VENDING:
-                    to_chat(user, span_warning(I18n.T("No account found.")));
+                    to_chat(user, span_warning(I18n.T(Tx.no_account_found)));
                     break;
             }
 
@@ -215,7 +216,7 @@ public partial class datum_component_payment : datum_component
 
         if (!Dm.truthy(idcard.can_be_used_in_payment(user)))
         {
-            Waiting.Detach(atom_parent.say(I18n.T("Departmental accounts have been blacklisted from personal expenses due to embezzlement.")));
+            Waiting.Detach(atom_parent.say(I18n.T(Tx.departmental_accounts_have_been_blacklis)));
             return FALSE;
         }
 
@@ -224,25 +225,25 @@ public partial class datum_component_payment : datum_component
             switch (transaction_style)
             {
                 case PAYMENT_FRIENDLY:
-                    to_chat(user, span_warning(I18n.T("I'm so sorry... You don't seem to have enough money.")));
+                    to_chat(user, span_warning(I18n.T(Tx.im_so_sorry_you_dont_seem_to)));
                     break;
                 case PAYMENT_ANGRY:
-                    to_chat(user, span_warning(I18n.T("YOU MORON. YOU ABSOLUTE BAFOON. YOU INSUFFERABLE TOOL. YOU ARE POOR.")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_moron_you_absolute_bafoon_you_insuff)));
                     break;
                 case PAYMENT_CLINICAL:
-                    to_chat(user, span_warning(I18n.T("ID Card lacks funds. Aborting.")));
+                    to_chat(user, span_warning(I18n.T(Tx.id_card_lacks_funds_aborting)));
                     break;
                 case PAYMENT_VENDING:
-                    to_chat(user, span_warning(I18n.T("You do not possess the funds to purchase that.")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_do_not_possess_the_funds_to)));
                     break;
             }
             // MONEY_NAME_AUTOPURAL(total_cost) (__DEFINES/economy.dm:99), inline (rules 11.1)
-            atom_parent.balloon_alert(user, I18n.T("needs [] []!", total_cost, Dm.text("credit[]", total_cost == 1 ? "" : "s")));
+            atom_parent.balloon_alert(user, I18n.T(Tx.needs, total_cost, Dm.text("credit[]", total_cost == 1 ? "" : "s")));
             return FALSE;
         }
-        target_acc.transfer_money(idcard.registered_account, total_cost, I18n.T("Nanotrasen: Usage of Corporate Machinery"));
+        target_acc.transfer_money(idcard.registered_account, total_cost, I18n.T(Tx.nanotrasen_usage_of_corporate_machinery));
         log_econ(Dm.text("[] [] were spent on [] by [] via []'s card.", total_cost, MONEY_NAME, parent, user, idcard.registered_account.account_holder));
-        Waiting.Detach(idcard.registered_account.bank_card_talk(I18n.T("[] [] deducted from your account.", total_cost, MONEY_NAME)));
+        Waiting.Detach(idcard.registered_account.bank_card_talk(I18n.T(Tx.deducted_from_your_account, total_cost, MONEY_NAME)));
         // tg plays it at src, the component, whose get_turf is null, so tg plays nothing; the register rings at the machine here
         playsound(atom_parent, "sound/effects/cashregister.ogg", 20, TRUE);
         SSeconomy.add_audit_entry(idcard.registered_account, total_cost, parent);

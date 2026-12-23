@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_shoes_magboots;
 
 namespace Anomaly.Core.Tg;
 
@@ -109,7 +110,7 @@ public partial class obj_item_clothing_shoes_magboots : obj_item_clothing_shoes
         }
 
         update_appearance();
-        balloon_alert(user, I18n.T("mag-pulse []", Dm.truthy(magpulse) ? I18n.T("enabled") : I18n.T("disabled")));
+        balloon_alert(user, I18n.T(Tx.mag_pulse, Dm.truthy(magpulse) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled)));
         //we want to update our speed so we arent running at max speed in regular magboots
         await user.update_equipment_speed_mods();
         return null;
@@ -120,7 +121,7 @@ public partial class obj_item_clothing_shoes_magboots : obj_item_clothing_shoes
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("Its mag-pulse traction system appears to be [].", Dm.truthy(magpulse) ? I18n.T("enabled") : I18n.T("disabled")));
+        Dm.append(ref dot, I18n.T(Tx.its_mag_pulse_traction_system_appears_to, Dm.truthy(magpulse) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled)));
         return dot;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_ecto_sniffer;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_machinery_ecto_sniffer : obj_machinery
             return;
         flick("ecto_sniffer_flick", this);
         playsound(loc, "sound/machines/ectoscope_beep.ogg", 75);
-        await say(I18n.T("Reporting [] levels of paranormal activity!", pick(world.file2list("strings/spook_levels.txt") as DmList)));
+        await say(I18n.T(Tx.reporting_levels_of_paranormal_activity, pick(world.file2list("strings/spook_levels.txt") as DmList)));
         if (Dm.truthy(activator?.ckey))
         {
             Dm.append(ref ectoplasmic_residues, activator.ckey);
@@ -62,7 +63,7 @@ public partial class obj_machinery_ecto_sniffer : obj_machinery
         object dot = await base.attack_hand(user, modifiers, __extra);
         add_fingerprint(user);
         on = Dm.not(on);
-        balloon_alert(user, I18n.T("sniffer turned []", Dm.truthy(on) ? "on" : "off"));
+        balloon_alert(user, I18n.T(Tx.sniffer_turned, Dm.truthy(on) ? "on" : "off"));
         update_appearance();
         return dot;
     }
@@ -92,7 +93,7 @@ public partial class obj_machinery_ecto_sniffer : obj_machinery
     {
         tool.play_tool_sound(this, 15);
         await set_anchored(Dm.not(anchored));
-        balloon_alert(user, I18n.T("sniffer []", Dm.truthy(anchored) ? "anchored" : "unanchored"));
+        balloon_alert(user, I18n.T(Tx.sniffer, Dm.truthy(anchored) ? "anchored" : "unanchored"));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -120,7 +121,7 @@ public partial class obj_machinery_ecto_sniffer : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Any active ghost can leave a layer of ectoplasm on the ectoscopic sniffer, causing a small, audible blip, indicating they wish to enter the world as a positronic personality.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.any_active_ghost_can_leave_a_layer)));
         return dot;
     }
 
@@ -132,6 +133,6 @@ public partial class obj_machinery_ecto_sniffer : obj_machinery
         mob ghost = get_mob_by_ckey(ghost_ckey) as mob;
         if (ghost == null || isliving(ghost))
             return;
-        to_chat(ghost, Dm.text("[] <span class='nicegreen'>[]</span>", FOLLOW_LINK(ghost, this), I18n.T("The coating of ectoplasmic residue you left on []'s sensors has decayed.", this)));
+        to_chat(ghost, Dm.text("[] <span class='nicegreen'>[]</span>", FOLLOW_LINK(ghost, this), I18n.T(Tx.the_coating_of_ectoplasmic_residue_you_l, this)));
     }
 }

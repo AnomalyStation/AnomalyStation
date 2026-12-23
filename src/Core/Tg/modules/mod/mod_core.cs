@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_mod_core;
 
 namespace Anomaly.Core.Tg;
 
@@ -111,7 +112,7 @@ public partial class obj_item_mod_core : obj_item_mod
     {
         object charge_amount = this.charge_amount();
         object max_charge_amount = this.max_charge_amount();
-        return I18n.T("[] of [] ([]%)", display_energy(charge_amount), display_energy(this.max_charge_amount()), round(Dm.num(Dm.div(Dm.mul(100, charge_amount), max_charge_amount)), 1));
+        return I18n.T(Tx.of, display_energy(charge_amount), display_energy(this.max_charge_amount()), round(Dm.num(Dm.div(Dm.mul(100, charge_amount), max_charge_amount)), 1));
     }
 }
 
@@ -170,7 +171,7 @@ public partial class obj_item_mod_core_infinite : obj_item_mod_core
     // tg: code/modules/mod/mod_core.dm:98
     public override object get_chargebar_string()
     {
-        return I18n.T("Infinite");
+        return I18n.T(Tx.infinite);
     }
 }
 
@@ -307,7 +308,7 @@ public partial class obj_item_mod_core_standard : obj_item_mod_core
     public override object get_chargebar_string()
     {
         if (charge_source() == null)
-            return I18n.T("Power Cell Missing");
+            return I18n.T(Tx.power_cell_missing);
         return base.get_chargebar_string();
     }
 
@@ -343,7 +344,7 @@ public partial class obj_item_mod_core_standard : obj_item_mod_core
     {
         if (!Dm.truthy(mod.open))
             return;
-        Dm.append(ref examine_text, cell != null ? I18n.T("You could remove the cell with an empty hand.") : I18n.T("You could use a cell on it to install one."));
+        Dm.append(ref examine_text, cell != null ? I18n.T(Tx.you_could_remove_the_cell_with_an) : I18n.T(Tx.you_could_use_a_cell_on_it));
     }
 
     // tg: code/modules/mod/mod_core.dm:227
@@ -365,16 +366,16 @@ public partial class obj_item_mod_core_standard : obj_item_mod_core
     {
         if (cell == null)
         {
-            mod.balloon_alert(user, I18n.T("no cell!"));
+            mod.balloon_alert(user, I18n.T(Tx.no_cell));
             return;
         }
-        mod.balloon_alert(user, I18n.T("removing cell..."));
+        mod.balloon_alert(user, I18n.T(Tx.removing_cell));
         if (!Dm.truthy(await do_after(user, 1.5f * SECONDS, target: mod)))
         {
-            mod.balloon_alert(user, I18n.T("interrupted!"));
+            mod.balloon_alert(user, I18n.T(Tx.interrupted));
             return;
         }
-        mod.balloon_alert(user, I18n.T("cell removed"));
+        mod.balloon_alert(user, I18n.T(Tx.cell_removed));
         playsound(mod, Dm.resource("sound/machines/click.ogg"), 50, TRUE, SILENCED_SOUND_EXTRARANGE);
         obj_item cell_to_move = cell;
         await cell_to_move.forceMove(drop_location() as atom);
@@ -401,18 +402,18 @@ public partial class obj_item_mod_core_standard : obj_item_mod_core
             return FALSE;
         if (!Dm.truthy(mod.open))
         {
-            mod.balloon_alert(user, I18n.T("cover closed!"));
+            mod.balloon_alert(user, I18n.T(Tx.cover_closed));
             playsound(mod, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return FALSE;
         }
         if (cell != null)
         {
-            mod.balloon_alert(user, I18n.T("already has cell!"));
+            mod.balloon_alert(user, I18n.T(Tx.already_has_cell));
             playsound(mod, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return FALSE;
         }
         await install_cell(attacking_item);
-        mod.balloon_alert(user, I18n.T("cell installed"));
+        mod.balloon_alert(user, I18n.T(Tx.cell_installed));
         playsound(mod, Dm.resource("sound/machines/click.ogg"), 50, TRUE, SILENCED_SOUND_EXTRARANGE);
         return TRUE;
     }
@@ -525,7 +526,7 @@ public partial class obj_item_mod_core_ethereal : obj_item_mod_core
     {
         obj_item_organ_stomach_ethereal charge_source = this.charge_source() as obj_item_organ_stomach_ethereal;
         if (this.charge_source() == null || charge_source.cell == null)
-            return I18n.T("Biological Battery Missing");
+            return I18n.T(Tx.biological_battery_missing);
         return base.get_chargebar_string();
     }
 }
@@ -643,7 +644,7 @@ public partial class obj_item_mod_core_plasma : obj_item_mod_core
         if (uses_needed <= 0 || !Dm.truthy(await plasma.use(uses_needed)))
             return FALSE;
         await add_charge(uses_needed * Dm.num(charge_given));
-        balloon_alert(user, I18n.T("core refueled"));
+        balloon_alert(user, I18n.T(Tx.core_refueled));
         return TRUE;
     }
 }
@@ -732,19 +733,19 @@ public partial class obj_item_mod_core_soul : obj_item_mod_core
         switch (theme)
         {
             case THEME_CULT:
-                desc += I18n.T(" You can feel unholy energies trying to tear something away from you.");
+                desc += I18n.T(Tx.you_can_feel_unholy_energies_trying_to);
                 break;
             case THEME_HOLY:
-                desc += I18n.T(" It emanates a divine aura that defies souls tainted by darker forces.");
+                desc += I18n.T(Tx.it_emanates_a_divine_aura_that_defies);
                 break;
             case THEME_WIZARD:
-                desc += I18n.T(" Yet another foray by the Wizard Federation into the dangerous field of soul magic.");
+                desc += I18n.T(Tx.yet_another_foray_by_the_wizard_federati);
                 break;
             case THEME_HERETIC:
-                desc += I18n.T(" The surface of the shard shines with glimpses of things which never were, yet have always been.");
+                desc += I18n.T(Tx.the_surface_of_the_shard_shines_with);
                 break;
             default:
-                desc += I18n.T(" Or at least, that's what it should be. <i>Somebody</i> must have set a variable incorrectly.");
+                desc += I18n.T(Tx.or_at_least_thats_what_it_should);
                 break;
         }
         return dot;
@@ -779,7 +780,7 @@ public partial class obj_item_mod_core_soul : obj_item_mod_core
         foreach (mob_living_basic_shade shade in Dm.each<mob_living_basic_shade>(stone.contents))
         {
             await shade.forceMove(get_turf(this));
-            shade.visible_message(span_warning(I18n.T("[] is ejected from [] as it is inserted into []!", shade, stone, this)), span_warning(I18n.T("You are ejected from [] as it is inserted into []!", stone, this)));
+            shade.visible_message(span_warning(I18n.T(Tx.is_ejected_from_as_it_is_inserted, shade, stone, this)), span_warning(I18n.T(Tx.you_are_ejected_from_as_it_is, stone, this)));
         }
         await base.on_craft_completion(components, current_recipe, crafter);
     }
@@ -842,7 +843,7 @@ public partial class obj_item_mod_core_soul : obj_item_mod_core
     {
         mob_living wearer = mod.wearer;
         if (wearer == null || HAS_TRAIT(wearer, TRAIT_NO_SOUL))
-            return I18n.T("No power source detected.");
+            return I18n.T(Tx.no_power_source_detected);
         return Dm.text("[]%", round(Dm.num(Dm.div(charge_amount(), max_charge_amount())) * 100, 0.1f));
     }
 

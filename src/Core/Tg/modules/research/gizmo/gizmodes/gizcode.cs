@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_gizmo_gizmodes_gizcode;
 
 namespace Anomaly.Core.Tg;
 
@@ -306,17 +307,17 @@ public partial class datum_gizmodes_code_crack_tutorial : datum_gizmodes_code_cr
             if (Dm.lt(code_input[i], solution[i]))
             {
                 playsound(holder, "sound/machines/defib/defib_saftyOff.ogg", 100);
-                holder.visible_message(span_notice(I18n.T("[] pings low.", holder)));
+                holder.visible_message(span_notice(I18n.T(Tx.pings_low, holder)));
             }
             else if (Dm.gt(code_input[i], solution[i]))
             {
                 playsound(holder, "sound/machines/defib/defib_saftyOn.ogg", 100);
-                holder.visible_message(span_notice(I18n.T("[] pings high.", holder)));
+                holder.visible_message(span_notice(I18n.T(Tx.pings_high, holder)));
             }
             else
             {
                 playsound(holder, "sound/machines/defib/defib_ready.ogg", 100);
-                holder.visible_message(span_notice(I18n.T("[] pings affirmatively.", holder)));
+                holder.visible_message(span_notice(I18n.T(Tx.pings_affirmatively, holder)));
             }
             await sleep(0.5f * SECONDS);
         }
@@ -394,7 +395,7 @@ public partial class datum_gizmodes_code_crack_moo : datum_gizmodes_code_crack
             await sleep(0.25f * SECONDS);
         }
 
-        holder.visible_message(span_notice(I18n.T("[] emits [] high-pitched beeps and [] low-pitched ones.", holder, bulls, cows)));
+        holder.visible_message(span_notice(I18n.T(Tx.emits_high_pitched_beeps_and_low_pitched, holder, bulls, cows)));
 
         await base.feedback(holder);
     }

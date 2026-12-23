@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_floor_reinforced_floor;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class turf_open_floor_engine : turf_open_floor
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The reinforcement rods are <b>wrenched</b> firmly in place.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_reinforcement_rods_are_wrenched_firm)));
         return dot;
     }
 
@@ -61,7 +62,7 @@ public partial class turf_open_floor_engine : turf_open_floor
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
         await base.wrench_act(user, tool);
-        to_chat(user, span_notice(I18n.T("You begin removing rods...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_removing_rods)));
         // TURF-IDENTITY: tg's src is whatever turf is at this cell after the wait
         float cell_x = x, cell_y = y, cell_z = z;
         if (Dm.truthy(await tool.use_tool(this, user, 30, volume: 80)))

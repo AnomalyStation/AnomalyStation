@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_explorer_drone_control_console;
 
 namespace Anomaly.Core.Tg;
 
@@ -200,7 +201,7 @@ public partial class obj_machinery_computer_exodrone_control_console : obj_machi
                             return TRUE;
                         if (!Dm.truthy(controlled_drone.check_blacklist()))
                         {
-                            await say(I18n.T("Error - An unauthorized object was found inside the cargo!"));
+                            await say(I18n.T(Tx.error_an_unauthorized_object_was_found_i));
                             return TRUE;
                         }
                     }
@@ -245,7 +246,7 @@ public partial class obj_machinery_computer_exodrone_control_console : obj_machi
                     obj thing_to_jettison = Dm.locate_ref(@params["target_ref"]) is obj found && Dm.@in(found, controlled_drone.contents) ? found : null; // locate(params["target_ref"]) in controlled_drone.contents
                     if (Dm.truthy(thing_to_jettison))
                     {
-                        controlled_drone.drone_log__proc(I18n.T("Jettisoned []", thing_to_jettison));
+                        controlled_drone.drone_log__proc(I18n.T(Tx.jettisoned, thing_to_jettison));
                         if (controlled_drone.drone_status == EXODRONE_IDLE)
                             await thing_to_jettison.forceMove(controlled_drone.drop_location() as atom);
                         else

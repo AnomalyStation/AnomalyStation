@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_aux_base;
 
 namespace Anomaly.Core.Tg;
 
@@ -174,7 +175,7 @@ public partial class obj_machinery_computer_auxiliary_base : obj_machinery_compu
     {
         if (!Dm.truthy(is_station_level(z)) && Dm.eq(shuttleId, "colony_drop"))
         {
-            to_chat(user, span_warning(I18n.T("You can't move the base again!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_move_the_base_again)));
             return FALSE;
         }
         return TRUE;
@@ -188,7 +189,7 @@ public partial class obj_machinery_computer_auxiliary_base : obj_machinery_compu
             return dot;
         if (!Dm.truthy(await allowed__proc(usr)))
         {
-            to_chat(usr, span_danger(I18n.T("Access denied.")));
+            to_chat(usr, span_danger(I18n.T(Tx.access_denied)));
             return null;
         }
 
@@ -201,7 +202,7 @@ public partial class obj_machinery_computer_auxiliary_base : obj_machinery_compu
                 object shuttle_error = await SSshuttle.moveShuttle(shuttleId, @params["shuttle_id"], 1);
                 if (Dm.truthy(launch_warning))
                 {
-                    await say(I18n.T("Launch sequence activated! Prepare for drop!!"), spans: Dm.list(SPAN_DANGER));
+                    await say(I18n.T(Tx.launch_sequence_activated_prepare_for_dr), spans: Dm.list(SPAN_DANGER));
                     playsound(loc, Dm.resource("sound/machines/warning-buzzer.ogg"), 70, FALSE);
                     launch_warning = FALSE;
                     blind_drop_ready = FALSE;
@@ -210,11 +211,11 @@ public partial class obj_machinery_computer_auxiliary_base : obj_machinery_compu
                 }
                 else if (!Dm.truthy(shuttle_error))
                 {
-                    await say(I18n.T("Shuttle request uploaded. Please stand away from the doors."));
+                    await say(I18n.T(Tx.shuttle_request_uploaded_please_stand_aw));
                 }
                 else
                 {
-                    await say(I18n.T("Shuttle interface failed."));
+                    await say(I18n.T(Tx.shuttle_interface_failed));
                 }
                 break;
             }
@@ -230,12 +231,12 @@ public partial class obj_machinery_computer_auxiliary_base : obj_machinery_compu
                 if (!ismineralturf(LZ) && !isasteroidturf(LZ))
                 {
                     //Find a suitable mining turf. Reduces chance of landing in a bad area
-                    to_chat(usr, span_warning(I18n.T("Landing zone scan failed. Please try again.")));
+                    to_chat(usr, span_warning(I18n.T(Tx.landing_zone_scan_failed_please_try_agai)));
                     return null;
                 }
                 if (!Dm.eq(await set_landing_zone(LZ, usr), ZONE_SET))
                 {
-                    to_chat(usr, span_warning(I18n.T("Landing zone unsuitable. Please recalculate.")));
+                    to_chat(usr, span_warning(I18n.T(Tx.landing_zone_unsuitable_please_recalcula)));
                     return null;
                 }
                 blind_drop_ready = FALSE;
@@ -301,7 +302,7 @@ public partial class obj_machinery_computer_auxiliary_base : obj_machinery_compu
         var base_dock = Dm.locate<obj_docking_port_mobile_auxiliary_base>(SSshuttle.mobile_docking_ports);
         if (base_dock == null) //Not all maps have an Aux base. This object is useless in that case.
         {
-            to_chat(user, span_warning(I18n.T("This station is not equipped with an auxiliary base. Please contact your Nanotrasen contractor.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_station_is_not_equipped_with_an)));
             return null;
         }
         if (!Dm.truthy(no_restrictions))
@@ -345,8 +346,8 @@ public partial class obj_machinery_computer_auxiliary_base : obj_machinery_compu
         possible_destinations = Dm.text("[][];", possible_destinations, landing_zone.shuttle_id);
 
         //Serves as a nice mechanic to people get ready for the launch.
-        minor_announce(I18n.T("Auxiliary base landing zone coordinates locked in for []. Launch command now available!", A));
-        to_chat(user, span_notice(I18n.T("Landing zone set.")));
+        minor_announce(I18n.T(Tx.auxiliary_base_landing_zone_coordinates, A));
+        to_chat(user, span_notice(I18n.T(Tx.landing_zone_set)));
         return ZONE_SET;
     }
 }
@@ -360,7 +361,7 @@ public partial class obj_item_assault_pod_mining : obj_item_assault_pod
         if (Dm.truthy(setting))
             return null;
 
-        to_chat(user, span_notice(I18n.T("You begin setting the landing zone parameters...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_setting_the_landing_zone_param)));
         setting = TRUE;
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: user))) //You get a few seconds to cancel if you do not want to drop there.
         {
@@ -382,7 +383,7 @@ public partial class obj_item_assault_pod_mining : obj_item_assault_pod
         }
         if (AB == null)
         {
-            to_chat(user, span_warning(I18n.T("No auxiliary base console detected.")));
+            to_chat(user, span_warning(I18n.T(Tx.no_auxiliary_base_console_detected)));
             return null;
         }
 
@@ -395,19 +396,19 @@ public partial class obj_item_assault_pod_mining : obj_item_assault_pod
                 qdel(this);
                 break;
             case obj_machinery_computer_auxiliary_base.BAD_ZLEVEL:
-                to_chat(user, span_warning(I18n.T("This uplink can only be used in a designed mining zone.")));
+                to_chat(user, span_warning(I18n.T(Tx.this_uplink_can_only_be_used_in)));
                 break;
             case obj_machinery_computer_auxiliary_base.BAD_AREA:
-                to_chat(user, span_warning(I18n.T("Unable to acquire a targeting lock. Find an area clear of structures or entirely within one.")));
+                to_chat(user, span_warning(I18n.T(Tx.unable_to_acquire_a_targeting_lock_find)));
                 break;
             case obj_machinery_computer_auxiliary_base.BAD_COORDS:
-                to_chat(user, span_warning(I18n.T("Location is too close to the edge of the station's scanning range. Move several paces away and try again.")));
+                to_chat(user, span_warning(I18n.T(Tx.location_is_too_close_to_the_edge)));
                 break;
             case obj_machinery_computer_auxiliary_base.BAD_TURF:
-                to_chat(user, span_warning(I18n.T("The landing zone contains turfs unsuitable for a base. Make sure you've removed all walls and dangerous terrain from the landing zone.")));
+                to_chat(user, span_warning(I18n.T(Tx.the_landing_zone_contains_turfs_unsuitab)));
                 break;
             case obj_machinery_computer_auxiliary_base.BAD_LAYER:
-                to_chat(user, span_warning(I18n.T("This area is not hazardous enough to justify an auxiliary base. Try again on a deeper layer.")));
+                to_chat(user, span_warning(I18n.T(Tx.this_area_is_not_hazardous_enough_to)));
                 break;
         }
         return null;
@@ -441,13 +442,13 @@ public partial class obj_structure_mining_shuttle_beacon : obj_structure
             return dot;
         if (Dm.truthy(anchored))
         {
-            to_chat(user, span_warning(I18n.T("Landing zone already set.")));
+            to_chat(user, span_warning(I18n.T(Tx.landing_zone_already_set)));
             return dot;
         }
 
         if (Dm.truthy(anti_spam_cd))
         {
-            to_chat(user, span_warning(I18n.T("[] is currently recalibrating. Please wait.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_currently_recalibrating_please_wait, this)));
             return dot;
         }
 
@@ -458,7 +459,7 @@ public partial class obj_structure_mining_shuttle_beacon : obj_structure
 
         if (!Dm.truthy(is_mining_level(landing_spot.z)))
         {
-            to_chat(user, span_warning(I18n.T("This device is only to be used in a mining zone.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_device_is_only_to_be_used)));
             return dot;
         }
         obj_machinery_computer_auxiliary_base aux_base_console = null;
@@ -472,7 +473,7 @@ public partial class obj_structure_mining_shuttle_beacon : obj_structure
         }
         if (aux_base_console == null) //Needs to be near the base to serve as its dock and configure it to control the mining shuttle.
         {
-            to_chat(user, span_warning(I18n.T("The auxiliary base's console must be within [] meters in order to interface.", console_range)));
+            to_chat(user, span_warning(I18n.T(Tx.the_auxiliary_bases_console_must_be_with, console_range)));
             return dot;
         }
 
@@ -500,7 +501,7 @@ public partial class obj_structure_mining_shuttle_beacon : obj_structure
         }
         if (Mport == null)
         {
-            to_chat(user, span_warning(I18n.T("This station is not equipped with an appropriate mining shuttle. Please contact Nanotrasen Support.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_station_is_not_equipped_with_an_2)));
             return dot;
         }
 
@@ -517,7 +518,7 @@ public partial class obj_structure_mining_shuttle_beacon : obj_structure
 
         if (mining_shuttle == null) //Not having a mining shuttle is a map issue
         {
-            to_chat(user, span_warning(I18n.T("No mining shuttle signal detected. Please contact Nanotrasen Support.")));
+            to_chat(user, span_warning(I18n.T(Tx.no_mining_shuttle_signal_detected_please)));
             SSshuttle.stationary_docking_ports.Remove(Mport);
             qdel(Mport);
             return dot;
@@ -528,14 +529,14 @@ public partial class obj_structure_mining_shuttle_beacon : obj_structure
             var L = landing_turfs[i] as turf;
             if (L == null) //This happens at map edges
             {
-                to_chat(user, span_warning(I18n.T("Unable to secure a valid docking zone. Please try again in an open area near, but not within the auxiliary mining base.")));
+                to_chat(user, span_warning(I18n.T(Tx.unable_to_secure_a_valid_docking_zone)));
                 SSshuttle.stationary_docking_ports.Remove(Mport);
                 qdel(Mport);
                 return dot;
             }
             if (get_area(L) is area_shuttle_auxiliary_base)
             {
-                to_chat(user, span_warning(I18n.T("The mining shuttle must not land within the mining base itself.")));
+                to_chat(user, span_warning(I18n.T(Tx.the_mining_shuttle_must_not_land_within)));
                 SSshuttle.stationary_docking_ports.Remove(Mport);
                 qdel(Mport);
                 return dot;
@@ -544,14 +545,14 @@ public partial class obj_structure_mining_shuttle_beacon : obj_structure
 
         if (!Dm.eq(mining_shuttle.canDock(Mport), SHUTTLE_CAN_DOCK))
         {
-            to_chat(user, span_warning(I18n.T("Unable to secure a valid docking zone. Please try again in an open area near, but not within the auxiliary mining base.")));
+            to_chat(user, span_warning(I18n.T(Tx.unable_to_secure_a_valid_docking_zone)));
             SSshuttle.stationary_docking_ports.Remove(Mport);
             qdel(Mport);
             return dot;
         }
 
         aux_base_console.set_mining_mode(); //Lets the colony park the shuttle there, now that it has a dock.
-        to_chat(user, span_notice(I18n.T("Mining shuttle calibration successful! Shuttle interface available at base console.")));
+        to_chat(user, span_notice(I18n.T(Tx.mining_shuttle_calibration_successful_sh)));
         await set_anchored(TRUE); //Locks in place to mark the landing zone.
         playsound(loc, Dm.resource("sound/machines/ping.ogg"), 50, FALSE);
         log_shuttle(Dm.text("[] has registered the mining shuttle beacon at [].", key_name(usr), COORD(landing_spot)));

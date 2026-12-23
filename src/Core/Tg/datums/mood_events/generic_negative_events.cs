@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mood_events_generic_negative_events;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_mood_event_on_fire : datum_mood_event
         if (Dm.truthy(owner.has_quirk(typeof(datum_quirk_pyromania))))
         {
             mood_change *= 0.25f;
-            description = I18n.T("This might be a bit too much fire.");
+            description = I18n.T(Tx.this_might_be_a_bit_too_much);
         }
         else if (Dm.truthy(owner.has_quirk(typeof(datum_quirk_pyrophobia))))
             mood_change *= 1.5f;
@@ -43,7 +44,7 @@ public partial class datum_mood_event_dismembered : datum_mood_event
     {
         obj_item_bodypart limb = Dm.arg<obj_item_bodypart>(__extra, 0);
         if (Dm.truthy(limb))
-            description = I18n.T("AHH! MY []! I WAS USING THAT!", uppertext(limb.plaintext_zone));
+            description = I18n.T(Tx.ahh_my_i_was_using_that, uppertext(limb.plaintext_zone));
     }
 }
 
@@ -56,7 +57,7 @@ public partial class datum_mood_event_reattachment : datum_mood_event
     {
         obj_item_bodypart limb = Dm.arg<obj_item_bodypart>(__extra, 0);
         if (Dm.truthy(limb))
-            description = I18n.T("Ouch! My [] feels like I fell asleep on it.", limb.plaintext_zone);
+            description = I18n.T(Tx.ouch_my_feels_like_i_fell_asleep, limb.plaintext_zone);
     }
 }
 
@@ -71,7 +72,7 @@ public partial class datum_mood_event_table : datum_mood_event
         {
             mob_living_carbon_human feline = (mob_living_carbon_human)owner;
             await feline.wag_tail(3 * SECONDS);
-            description = I18n.T("They want to play on the table!");
+            description = I18n.T(Tx.they_want_to_play_on_the_table);
             mood_change = 2;
         }
     }
@@ -86,7 +87,7 @@ public partial class datum_mood_event_table_limbsmash : datum_mood_event
     {
         obj_item_bodypart banged_limb = Dm.arg<obj_item_bodypart>(__extra, 0);
         if (Dm.truthy(banged_limb))
-            description = I18n.T("My fucking [], man that hurts...", banged_limb.plaintext_zone);
+            description = I18n.T(Tx.my_fucking_man_that_hurts, banged_limb.plaintext_zone);
     }
 }
 
@@ -98,7 +99,7 @@ public partial class datum_mood_event_brain_damage : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         object damage_message = pick_list_replacements(BRAIN_DAMAGE_FILE, "brain_damage");
-        description = I18n.T("Hurr durr... []", damage_message);
+        description = I18n.T(Tx.hurr_durr, damage_message);
     }
 }
 
@@ -137,7 +138,7 @@ public partial class datum_mood_event_notcreepingsevere : datum_mood_event
         for (float i = 1, i__end = rand(3, 5); i <= i__end; i++)
             Dm.append(ref unstable, copytext_char(name, -1));
         string unhinged = uppertext(unstable.Join("")); //example Tinea Luxor > TINEA LUXORRRR (with randomness in how long that slur is)
-        description = I18n.T("THEY NEEEEEEED []!!", unhinged);
+        description = I18n.T(Tx.they_neeeeeeed, unhinged);
     }
 }
 
@@ -151,7 +152,7 @@ public partial class datum_mood_event_artbad : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_creative))))
         {
             mood_change = 0;
-            description = I18n.T("Everyone has to start their art journey somewhere!");
+            description = I18n.T(Tx.everyone_has_to_start_their_art_journey);
         }
     }
 }
@@ -189,7 +190,7 @@ public partial class datum_mood_event_russian_roulette_lose : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_gambler))))
         {
             mood_change *= 0.5f;
-            description = I18n.T("I gambled my life and lost! Truth is, the game was rigged from the start...");
+            description = I18n.T(Tx.i_gambled_my_life_and_lost_truth);
             return;
         }
     }
@@ -241,12 +242,12 @@ public partial class datum_mood_event_smoke_in_face : datum_mood_event
     {
         if (HAS_TRAIT(owner, TRAIT_ANOSMIA))
         {
-            description = I18n.T("Cigarette smoke is unpleasant.");
+            description = I18n.T(Tx.cigarette_smoke_is_unpleasant);
             mood_change = -1;
         }
         if (HAS_TRAIT(owner, TRAIT_SMOKER))
         {
-            description = I18n.T("Blowing smoke in my face, really?");
+            description = I18n.T(Tx.blowing_smoke_in_my_face_really);
             mood_change = 0;
         }
     }
@@ -262,7 +263,7 @@ public partial class datum_mood_event_slots_loss : datum_mood_event_slots
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_gambler))))
         {
             mood_change = 0;
-            description = I18n.T("Aww dang it.");
+            description = I18n.T(Tx.aww_dang_it);
         }
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_industrious))) || Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_slacking_diligent))))
             mood_change *= 1.5f;
@@ -278,13 +279,13 @@ public partial class datum_mood_event_splattered_with_blood : datum_mood_event
         if (HAS_TRAIT(owner, TRAIT_CULT_HALO))
         {
             mood_change = 2;
-            description = I18n.T("Blood, blood! The Geometer will be pleased.");
+            description = I18n.T(Tx.blood_blood_the_geometer_will_be_pleased);
             return;
         }
         if (HAS_TRAIT(owner, TRAIT_MORBID) || HAS_TRAIT(owner, TRAIT_EVIL) || HAS_TRAIT(owner, TRAIT_DRINKS_BLOOD))
         {
             mood_change = 0;
-            description = I18n.T("I just got coated in blood. Fascinating!");
+            description = I18n.T(Tx.i_just_got_coated_in_blood_fascinating);
             return;
         }
         if (IS_DESENSITIZED(owner))

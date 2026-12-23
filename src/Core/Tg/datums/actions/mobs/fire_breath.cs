@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_mobs_fire_breath;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,10 +93,10 @@ public partial class datum_action_cooldown_mob_cooldown_fire_breath : datum_acti
         if (fire_temperature <= TCMB)
         {
             Waiting.NoSleep(barbecued.apply_status_effect(typeof(datum_status_effect_ice_block_talisman), 2 * SECONDS));
-            to_chat(barbecued, span_userdanger(I18n.T("You're frozen solid by []'s icy breath!", source)));
+            to_chat(barbecued, span_userdanger(I18n.T(Tx.youre_frozen_solid_by_s_icy_breath, source)));
         }
         else
-            to_chat(barbecued, span_userdanger(I18n.T("You are burned by []'s fire breath!", source)));
+            to_chat(barbecued, span_userdanger(I18n.T(Tx.you_are_burned_by_s_fire_breath, source)));
         Waiting.NoSleep(barbecued.adjust_fire_loss(fire_damage));
     }
 }

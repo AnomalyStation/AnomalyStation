@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding__clothing;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,7 +80,7 @@ public partial class obj_structure_light_prism : obj_structure
     public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
     {
         await DmTask.CompletedTask;
-        to_chat(user, span_notice(I18n.T("You dispel [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_dispel, this)));
         qdel(this);
         return null;
     }
@@ -92,7 +93,7 @@ public partial class datum_action_item_action_change_prism_colour : datum_action
     public override async DmTask<object> do_effect(object trigger_flags = null)
     {
         obj_item_clothing_glasses_prism_glasses glasses = target as obj_item_clothing_glasses_prism_glasses;
-        object new_color = await tgui_color_picker(owner, I18n.T("Choose the lens color:"), I18n.T("Color change"), glasses.glasses_color);
+        object new_color = await tgui_color_picker(owner, I18n.T(Tx.choose_the_lens_color), I18n.T(Tx.color_change), glasses.glasses_color);
         if (!Dm.truthy(new_color))
             return null;
         // DV648: on the glasses, where tg calls them on the action
@@ -113,17 +114,17 @@ public partial class datum_action_item_action_place_light_prism : datum_action_i
         obj_item_clothing_glasses_prism_glasses glasses = target as obj_item_clothing_glasses_prism_glasses;
         if (Dm.locate<obj_structure_light_prism>(get_turf(owner)) != null)
         {
-            to_chat(owner, span_warning(I18n.T("There isn't enough ambient energy to fabricate another light prism here.")));
+            to_chat(owner, span_warning(I18n.T(Tx.there_isnt_enough_ambient_energy_to_fabr)));
             return null;
         }
         if (glasses is obj_item_clothing_glasses_prism_glasses)
         {
             if (!Dm.truthy(glasses.glasses_color))
             {
-                to_chat(owner, span_warning(I18n.T("The lens is oddly opaque...")));
+                to_chat(owner, span_warning(I18n.T(Tx.the_lens_is_oddly_opaque)));
                 return null;
             }
-            to_chat(owner, span_notice(I18n.T("You channel nearby light into a glowing, ethereal prism.")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_channel_nearby_light_into_a_glowing)));
             Dm.@new<obj_structure_light_prism>(get_turf(owner), glasses.glasses_color);
         }
         return null;
@@ -138,7 +139,7 @@ public partial class obj_item_clothing_head_peaceflower : obj_item_clothing_head
     {
         if (user.get_item_by_slot(slot_flags) == this)
         {
-            to_chat(user, span_warning(I18n.T("You feel at peace. <b style='color:pink'>Why would you want anything else?</b>")));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_at_peace_why_would_you)));
             return FALSE;
         }
         return base.can_mob_unequip(user);

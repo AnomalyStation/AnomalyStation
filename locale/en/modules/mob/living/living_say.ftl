@@ -1,0 +1,12 @@
+message-not-sent-due-to-slowmode-please = Message not sent due to slowmode. Please wait { $a1 } seconds between messages.{"\u000A"}"{ $a2 }"
+something-but-the-motions-are-too-subtle = { $a1 } { $a2 } something, but the motions are too subtle to make out from afar.
+something-but-you-are-too-far-away = { $a1 } { $a2 } something, but you are too far away to hear { $a3 }.
+something-but-you-cannot-hear = { $a1 } { $a2 } something but you cannot hear { $a3 }.
+you-cant-hear-yourself = You can't hear yourself!
+in-last-breath = { $a1 } in { $a2 } last breath
+loosely-signs = loosely signs
+slurs = slurs
+shakily-signs = shakily signs
+stammers = stammers
+incoherently-signs = incoherently signs
+gibbers = gibbers

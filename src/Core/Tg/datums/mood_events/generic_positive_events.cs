@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mood_events_generic_positive_events;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,13 +22,13 @@ public partial class datum_mood_event_hug : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_aloof))))
         {
             mood_change = -1;
-            description = I18n.T("I would prefer not to be touched.");
+            description = I18n.T(Tx.i_would_prefer_not_to_be_touched);
             return;
         }
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_callous))))
         {
             mood_change = 0;
-            description = I18n.T("I hate hugs.");
+            description = I18n.T(Tx.i_hate_hugs);
             return;
         }
     }
@@ -45,7 +46,7 @@ public partial class datum_mood_event_bear_hug : datum_mood_event
         )
         {
             mood_change = -2;
-            description = I18n.T("They're squeezing me too tightly!");
+            description = I18n.T(Tx.theyre_squeezing_me_too_tightly);
             return;
         }
     }
@@ -62,17 +63,17 @@ public partial class datum_mood_event_betterhug : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_aloof))))
         {
             mood_change = 1;
-            description = I18n.T("[] is nice, but I wish they'd stop touching me.", friend.name);
+            description = I18n.T(Tx.is_nice_but_i_wish_theyd_stop, friend.name);
             return;
         }
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_callous))))
         {
             mood_change = 0;
-            description = I18n.T("[] is way too nice for this station.", friend.name);
+            description = I18n.T(Tx.is_way_too_nice_for_this_station, friend.name);
             return;
         }
 
-        description = I18n.T("[] was very nice to me.", friend.name);
+        description = I18n.T(Tx.was_very_nice_to_me, friend.name);
     }
 }
 
@@ -87,17 +88,17 @@ public partial class datum_mood_event_besthug : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_aloof))))
         {
             mood_change = 2;
-            description = I18n.T("[] is great to be around, but I wish they'd stop touching me.", friend.name);
+            description = I18n.T(Tx.is_great_to_be_around_but_i, friend.name);
             return;
         }
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_callous))))
         {
             mood_change = 0;
-            description = I18n.T("[] is way too nice for this station.", friend.name);
+            description = I18n.T(Tx.is_way_too_nice_for_this_station, friend.name);
             return;
         }
 
-        description = I18n.T("[] is great to be around, [] make[] me feel so happy!", friend.name, friend.p_they(), friend.p_s());
+        description = I18n.T(Tx.is_great_to_be_around_make_me, friend.name, friend.p_they(), friend.p_s());
     }
 }
 
@@ -111,13 +112,13 @@ public partial class datum_mood_event_warmhug : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_aloof))))
         {
             mood_change = 0;
-            description = I18n.T("I would prefer not to be touched, but the warmth is nice....");
+            description = I18n.T(Tx.i_would_prefer_not_to_be_touched_2);
             return;
         }
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_callous))))
         {
             mood_change = 0;
-            description = I18n.T("I hate hugs. I can warm myself up.");
+            description = I18n.T(Tx.i_hate_hugs_i_can_warm_myself);
             return;
         }
     }
@@ -135,7 +136,7 @@ public partial class datum_mood_event_tailpulled : datum_mood_event
         )
         {
             mood_change = -2;
-            description = I18n.T("Who the hell is touching my tail?");
+            description = I18n.T(Tx.who_the_hell_is_touching_my_tail);
         }
     }
 }
@@ -150,7 +151,7 @@ public partial class datum_mood_event_arcade : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_industrious))) || Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_slacking_diligent))))
         {
             mood_change = -1;
-            description = I18n.T("Wow, I beat the game. I could've been doing anything productive instead.");
+            description = I18n.T(Tx.wow_i_beat_the_game_i_couldve);
         }
     }
 }
@@ -162,7 +163,7 @@ public partial class datum_mood_event_maintenance_adaptation : datum_mood_event
     [DmParams()]
     public override async DmTask add_effects(params object[] __extra)
     {
-        description = I18n.T("[] has helped me adapt to the maintenance shafts!", GLOB.deity);
+        description = I18n.T(Tx.has_helped_me_adapt_to_the_maintenance, GLOB.deity);
     }
 }
 
@@ -176,12 +177,12 @@ public partial class datum_mood_event_book_nerd : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_erudite))))
         {
             mood_change = 2;
-            description = I18n.T("I love reading books!");
+            description = I18n.T(Tx.i_love_reading_books);
         }
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_uneducated))))
         {
             mood_change = -1;
-            description = I18n.T("Who cares about books?");
+            description = I18n.T(Tx.who_cares_about_books);
         }
     }
 }
@@ -198,12 +199,12 @@ public partial class datum_mood_event_exercise : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_slacking_lazy))))
         {
             mood_change *= -0.5f;
-            description = I18n.T("Working out, what a chore!");
+            description = I18n.T(Tx.working_out_what_a_chore);
         }
         else if (!Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_athletic))))
         {
             mood_change *= 0.5f;
-            description = I18n.T("Working out is a bit of a chore, but it is pretty fulfilling.");
+            description = I18n.T(Tx.working_out_is_a_bit_of_a);
         }
     }
 }
@@ -221,7 +222,7 @@ public partial class datum_mood_event_pet_animal : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_animal_disliker))))
         {
             mood_change = -1;
-            description = I18n.T("Ewww, [] is so dirty! I don't want to touch it!", animal);
+            description = I18n.T(Tx.ewww_is_so_dirty_i_dont_want, animal);
             return;
         }
 
@@ -232,24 +233,24 @@ public partial class datum_mood_event_pet_animal : datum_mood_event
         if ((Dm.truthy(dog_fan) && isdog) || (Dm.truthy(cat_fan) && iscat) || Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_animal_friend))))
         {
             mood_change = 3;
-            description = I18n.T("I love [] so much, [] so adorable! I can't stop petting []!", animal, animal.p_theyre(), animal.p_them());
+            description = I18n.T(Tx.i_love_so_much_so_adorable_i, animal, animal.p_theyre(), animal.p_them());
             return;
         }
         if (Dm.truthy(dog_fan) && iscat)
         {
             mood_change = -1;
-            description = I18n.T("I don't like []! I prefer dogs!", animal);
+            description = I18n.T(Tx.i_dont_like_i_prefer_dogs, animal);
             return;
         }
         if (Dm.truthy(cat_fan) && isdog)
         {
             mood_change = -1;
-            description = I18n.T("I don't like []! I prefer cats!", animal);
+            description = I18n.T(Tx.i_dont_like_i_prefer_cats, animal);
             return;
         }
 
         mood_change = 1;
-        description = I18n.T("[] is adorable!", animal);
+        description = I18n.T(Tx.is_adorable, animal);
     }
 
     // Change the moodlet if we get refreshed (we may have pet another type of animal)
@@ -278,12 +279,12 @@ public partial class datum_mood_event_saved_life : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_callous))))
         {
             mood_change = 0;
-            description = I18n.T("I don't care much for saving lives.");
+            description = I18n.T(Tx.i_dont_care_much_for_saving_lives);
         }
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_misanthropic))))
         {
             mood_change = -1;
-            description = I18n.T("Saving lives is a waste of time.");
+            description = I18n.T(Tx.saving_lives_is_a_waste_of_time);
         }
     }
 }
@@ -295,7 +296,7 @@ public partial class datum_mood_event_sacrifice_good : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         if (Dm.truthy(owner.mind?.holy_role) && Dm.truthy(GLOB.deity))
-            description = I18n.T("[] is pleased with this offering!", GLOB.deity);
+            description = I18n.T(Tx.is_pleased_with_this_offering, GLOB.deity);
     }
 }
 
@@ -308,7 +309,7 @@ public partial class datum_mood_event_hope_lavaland : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_pessimistic))))
         {
             mood_change = 0;
-            description = I18n.T("This emblem is a lie. There is no hope for me.");
+            description = I18n.T(Tx.this_emblem_is_a_lie_there_is);
             return;
         }
     }
@@ -345,18 +346,18 @@ public partial class datum_mood_event_helped_up : datum_mood_event
         {
             mood_change = -2;
             if (Dm.truthy(helper))
-                description = I18n.T("They should have helped themselves.");
+                description = I18n.T(Tx.they_should_have_helped_themselves);
             else
-                description = I18n.T("I could've gotten up myself.");
+                description = I18n.T(Tx.i_couldve_gotten_up_myself);
         }
 
         else if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_compassionate))))
         {
             mood_change = 2;
             if (Dm.truthy(helper))
-                description = I18n.T("Helping [] up felt good!", other_person);
+                description = I18n.T(Tx.helping_up_felt_good, other_person);
             else
-                description = I18n.T("[] helped me up, how nice of []!", other_person, other_person.p_them());
+                description = I18n.T(Tx.helped_me_up_how_nice_of, other_person, other_person.p_them());
         }
     }
 }
@@ -373,9 +374,9 @@ public partial class datum_mood_event_kiss : datum_mood_event
         if (!Dm.truthy(beau))
             return;
         if (Dm.truthy(direct))
-            description = I18n.T("[] gave me a kiss, ahh!!", beau.name);
+            description = I18n.T(Tx.gave_me_a_kiss_ahh, beau.name);
         else
-            description = I18n.T("[] blew a kiss at me, I must be a real catch!", beau.name);
+            description = I18n.T(Tx.blew_a_kiss_at_me_i_must, beau.name);
     }
 }
 
@@ -391,7 +392,7 @@ public partial class datum_mood_event_observed_soda_spill : datum_mood_event
         if (!Dm.truthy(spilled_mob))
             return;
 
-        description = I18n.T("Ahaha! [] spilled [] [] all over []self! Classic.", spilled_mob, spilled_mob.p_their(), Dm.truthy(soda_can) ? soda_can.name : I18n.T("soda"), spilled_mob.p_them());
+        description = I18n.T(Tx.ahaha_spilled_all_over_self_classic, spilled_mob, spilled_mob.p_their(), Dm.truthy(soda_can) ? soda_can.name : I18n.T(Tx.soda), spilled_mob.p_them());
     }
 }
 
@@ -405,7 +406,7 @@ public partial class datum_mood_event_gaming : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_industrious))) || Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_slacking_diligent))))
         {
             mood_change = -1;
-            description = I18n.T("Is now really the time to be playing games? I should be working.");
+            description = I18n.T(Tx.is_now_really_the_time_to_be);
         }
     }
 }
@@ -421,7 +422,7 @@ public partial class datum_mood_event_love_reagent : datum_mood_event
         if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_pessimistic))))
         {
             mood_change = 0;
-            description = I18n.T("This food is okay, I guess.");
+            description = I18n.T(Tx.this_food_is_okay_i_guess);
             return;
         }
 
@@ -481,13 +482,13 @@ public partial class datum_mood_event_fish_released : datum_mood_event
         obj_item_fish fish = Dm.arg<obj_item_fish>(__extra, 1);
         if (!Dm.truthy(morbid))
         {
-            description = I18n.T("Go, [], swim and be free!", fish.name);
+            description = I18n.T(Tx.go_swim_and_be_free, fish.name);
             return;
         }
         if (fish.status == FISH_DEAD)
-            description = I18n.T("Some scavenger will surely find a use for the remains of []. How pragmatic.", fish.name);
+            description = I18n.T(Tx.some_scavenger_will_surely_find_a_use, fish.name);
         else
-            description = I18n.T("Returned to the burden of the deep. But is this truly a mercy, []? There will always be bigger fish...", fish.name);
+            description = I18n.T(Tx.returned_to_the_burden_of_the_deep, fish.name);
     }
 }
 
@@ -501,9 +502,9 @@ public partial class datum_mood_event_fish_petting : datum_mood_event
         obj_item_fish fish = Dm.arg<obj_item_fish>(__extra, 0);
         object morbid = Dm.arg(__extra, 1);
         if (!Dm.truthy(morbid))
-            description = I18n.T("It felt nice to pet \\the [].", fish);
+            description = I18n.T(Tx.it_felt_nice_to_pet, fish);
         else
-            description = I18n.T("I caress \\the [] as [] squirm[] under my touch, blissfully unaware of how cruel this world is.", fish, fish.p_they(), fish.p_s());
+            description = I18n.T(Tx.i_caress_as_squirm_under_my_touch, fish, fish.p_they(), fish.p_s());
     }
 }
 
@@ -519,7 +520,7 @@ public partial class datum_mood_event_slots : datum_mood_event
         else if (Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_industrious))) || Dm.truthy(HAS_PERSONALITY(owner, typeof(datum_personality_slacking_diligent))))
         {
             mood_change *= -1;
-            description = I18n.T("Why am I gambling my time and money away?");
+            description = I18n.T(Tx.why_am_i_gambling_my_time_and);
         }
     }
 }
@@ -546,7 +547,7 @@ public partial class datum_mood_event_slots_all_gone : datum_mood_event_slots
     {
         if (istype(new_event, typeof(datum_mood_event_slots_win_jackpot)))
             return ALLOW_NEW_MOOD;
-        description = I18n.T("I'll never get it back...");
+        description = I18n.T(Tx.ill_never_get_it_back);
         return BLOCK_NEW_MOOD;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_robot_items_hypo;
 
 namespace Anomaly.Core.Tg;
 
@@ -91,33 +92,33 @@ public partial class obj_item_reagent_containers_borghypo : obj_item_reagent_con
         mob_living_carbon injectee = interacting_with as mob_living_carbon;
         if (selected_reagent == null)
         {
-            balloon_alert(user, I18n.T("no reagent selected!"));
+            balloon_alert(user, I18n.T(Tx.no_reagent_selected));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(stored_reagents.has_reagent(selected_reagent.GetType(), Dm.num(amount_per_transfer_from_this))))
         {
-            balloon_alert(user, I18n.T("not enough []!", selected_reagent.name));
+            balloon_alert(user, I18n.T(Tx.not_enough, selected_reagent.name));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(injectee.try_inject(user, user.zone_selected, injection_flags: Dm.bitor(INJECT_TRY_SHOW_ERROR_MESSAGE, Dm.truthy(bypass_protection) ? INJECT_CHECK_PENETRATE_THICK : 0))))
         {
-            balloon_alert(user, I18n.T("[] is blocked!", injectee.parse_zone_with_bodypart(user.zone_selected)));
+            balloon_alert(user, I18n.T(Tx.is_blocked, injectee.parse_zone_with_bodypart(user.zone_selected)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (injectee.reagents == null)
         {
-            balloon_alert(user, I18n.T("unable to inject!"));
+            balloon_alert(user, I18n.T(Tx.unable_to_inject));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(injectee, span_warning(I18n.T("You feel a tiny prick!")));
-        to_chat(user, span_notice(I18n.T("You inject [] with the injector ([]).", injectee, selected_reagent.name)));
+        to_chat(injectee, span_warning(I18n.T(Tx.you_feel_a_tiny_prick)));
+        to_chat(user, span_notice(I18n.T(Tx.you_inject_with_the_injector, injectee, selected_reagent.name)));
         user.changeNext_move(CLICK_CD_MELEE);
         await stored_reagents.trans_to(injectee, Dm.num(amount_per_transfer_from_this), target_id: selected_reagent.GetType(), transferred_by: user, methods: INJECT);
-        balloon_alert(user, I18n.T("[] unit\\s injected", amount_per_transfer_from_this));
+        balloon_alert(user, I18n.T(Tx.unit_injected, amount_per_transfer_from_this));
         log_combat(user, injectee, "injected", this, Dm.text("(CHEMICALS: [])", selected_reagent));
         return ITEM_INTERACT_SUCCESS;
     }
@@ -179,7 +180,7 @@ public partial class obj_item_reagent_containers_borghypo : obj_item_reagent_con
                 if (loc is obj_item_robot_model container_model)
                     cyborg = container_model.robot;
                 playsound(cyborg, Dm.resource("sound/effects/pop.ogg"), 50, FALSE);
-                balloon_alert(cyborg, I18n.T("dispensing []", selected_reagent.name));
+                balloon_alert(cyborg, I18n.T(Tx.dispensing, selected_reagent.name));
                 break;
             }
         }
@@ -190,8 +191,8 @@ public partial class obj_item_reagent_containers_borghypo : obj_item_reagent_con
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, selected_reagent != null ? I18n.T("Currently loaded: []. []", selected_reagent, selected_reagent.description) : I18n.T("Currently loaded: nothing."));
-        Dm.append(ref dot, span_notice(I18n.T("<i>Alt+Click</i> to change transfer amount. Currently set to []u.", amount_per_transfer_from_this)));
+        Dm.append(ref dot, selected_reagent != null ? I18n.T(Tx.currently_loaded, selected_reagent, selected_reagent.description) : I18n.T(Tx.currently_loaded_nothing));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_change_transfer_amount_curr, amount_per_transfer_from_this)));
         return dot;
     }
 
@@ -317,7 +318,7 @@ public partial class obj_item_reagent_containers_borghypo_borgshaker : obj_item_
 
             if (beverage_apparatus == null)
             {
-                to_chat(user, span_warning(I18n.T("This unit has no beverage apparatus. This shouldn't be possible. Delete yourself, NOW!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_unit_has_no_beverage_apparatus_this)));
                 data["apparatusHasItem"] = FALSE;
             }
             else
@@ -339,18 +340,18 @@ public partial class obj_item_reagent_containers_borghypo_borgshaker : obj_item_
             return NONE;
         if (hypo.selected_reagent == null)
         {
-            hypo.balloon_alert(user, I18n.T("no reagent selected!"));
+            hypo.balloon_alert(user, I18n.T(Tx.no_reagent_selected));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(hypo.stored_reagents.has_reagent(hypo.selected_reagent.GetType(), Dm.num(hypo.amount_per_transfer_from_this))))
         {
-            hypo.balloon_alert(user, I18n.T("not enough []!", hypo.selected_reagent.name));
+            hypo.balloon_alert(user, I18n.T(Tx.not_enough, hypo.selected_reagent.name));
             return ITEM_INTERACT_BLOCKING;
         }
         datum_reagents target_reagents = interacting_with.reagents as datum_reagents;
         if (Dm.num(target_reagents.total_volume) >= Dm.num(target_reagents.maximum_volume))
         {
-            hypo.balloon_alert(user, I18n.T("it's full!"));
+            hypo.balloon_alert(user, I18n.T(Tx.its_full));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -361,7 +362,7 @@ public partial class obj_item_reagent_containers_borghypo_borgshaker : obj_item_
         await shaker.add_reagent(hypo.selected_reagent.GetType(), hypo.amount_per_transfer_from_this, reagtemp: hypo.dispensed_temperature, no_react: TRUE);
 
         await shaker.trans_to(interacting_with, Dm.num(hypo.amount_per_transfer_from_this), transferred_by: user);
-        hypo.balloon_alert(user, I18n.T("[] unit\\s poured", hypo.amount_per_transfer_from_this));
+        hypo.balloon_alert(user, I18n.T(Tx.unit_poured, hypo.amount_per_transfer_from_this));
         return ITEM_INTERACT_SUCCESS;
     }
 }

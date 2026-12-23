@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_incident_display;
 
 namespace Anomaly.Core.Tg;
 
@@ -146,15 +147,15 @@ public partial class obj_machinery_incident_display : obj_machinery
 
         if (Dm.num(atom_integrity) >= max_integrity && !Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            balloon_alert(user, I18n.T("it doesn't need repairs!"));
+            balloon_alert(user, I18n.T(Tx.it_doesnt_need_repairs));
             return TRUE;
         }
 
-        balloon_alert(user, I18n.T("repairing display..."));
+        balloon_alert(user, I18n.T(Tx.repairing_display));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, amount: 0, volume: 50)))
             return TRUE;
 
-        balloon_alert(user, I18n.T("repaired"));
+        balloon_alert(user, I18n.T(Tx.repaired));
         atom_integrity = max_integrity;
         await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(BROKEN)));
         update_appearance();
@@ -171,7 +172,7 @@ public partial class obj_machinery_incident_display : obj_machinery
         if (sign_features == DISPLAY_TRAM)
         {
             tool.play_tool_sound(this);
-            balloon_alert(user, I18n.T("set to delam"));
+            balloon_alert(user, I18n.T(Tx.set_to_delam));
             name = NAME_DELAM;
             desc = DESC_DELAM;
             sign_features = DISPLAY_DELAM;
@@ -182,7 +183,7 @@ public partial class obj_machinery_incident_display : obj_machinery
         else
         {
             tool.play_tool_sound(this);
-            balloon_alert(user, I18n.T("set to tram"));
+            balloon_alert(user, I18n.T(Tx.set_to_tram));
             name = NAME_TRAM;
             desc = DESC_TRAM;
             sign_features = DISPLAY_TRAM;
@@ -438,45 +439,45 @@ public partial class obj_machinery_incident_display : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.num(atom_integrity) < max_integrity)
-            Dm.append(ref dot, span_notice(I18n.T("It can be repaired with a [].", EXAMINE_HINT("welder"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_repaired_with_a, EXAMINE_HINT("welder"))));
 
         if (Dm.truthy(Dm.bitand(sign_features, DISPLAY_DELAM)))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It can be changed to display tram hits with a [].", EXAMINE_HINT("multitool"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_changed_to_display_tram, EXAMINE_HINT("multitool"))));
             if (last_delam >= 0)
             {
-                Dm.append(ref dot, span_info(I18n.T("It has been [] shift\\s since the last delamination event at this Nanotrasen facility.", last_delam)));
+                Dm.append(ref dot, span_info(I18n.T(Tx.it_has_been_shift_since_the_last, last_delam)));
                 if (last_delam == 0)
-                    Dm.append(ref dot, span_info(I18n.T("Let's do better today.<br/>")));
+                    Dm.append(ref dot, span_info(I18n.T(Tx.lets_do_better_today)));
                 else if (last_delam >= 1 && last_delam <= 5)
-                    Dm.append(ref dot, span_info(I18n.T("There's room for improvement.<br/>")));
+                    Dm.append(ref dot, span_info(I18n.T(Tx.theres_room_for_improvement)));
                 else if (last_delam >= 6 && last_delam <= 10)
-                    Dm.append(ref dot, span_info(I18n.T("Good work!<br/>")));
+                    Dm.append(ref dot, span_info(I18n.T(Tx.good_work)));
                 else if (last_delam == 69)
-                    Dm.append(ref dot, span_info(I18n.T("Nice.<br/>")));
+                    Dm.append(ref dot, span_info(I18n.T(Tx.nice)));
                 else
-                    Dm.append(ref dot, span_info(I18n.T("Incredible!<br/>")));
+                    Dm.append(ref dot, span_info(I18n.T(Tx.incredible)));
             }
             else
-                Dm.append(ref dot, span_info(I18n.T("The supermatter crystal has delaminated, in case you didn't notice.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.the_supermatter_crystal_has_delaminated)));
         }
 
         if (Dm.truthy(Dm.bitand(sign_features, DISPLAY_TRAM)))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It can be changed to display delam-free shifts with a [].", EXAMINE_HINT("multitool"))));
-            Dm.append(ref dot, span_info(I18n.T("The station has had [] tram incident\\s this shift.", hit_count)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_changed_to_display_delam, EXAMINE_HINT("multitool"))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.the_station_has_had_tram_incident_this, hit_count)));
             if (hit_count == 0)
-                Dm.append(ref dot, span_info(I18n.T("Fantastic! Champions of safety.<br/>")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.fantastic_champions_of_safety)));
             else if (hit_count == 1)
-                Dm.append(ref dot, span_info(I18n.T("Let's do better tomorrow.<br/>")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.lets_do_better_tomorrow)));
             else if (hit_count >= 2 && hit_count <= 5)
-                Dm.append(ref dot, span_info(I18n.T("There's room for improvement.<br/>")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.theres_room_for_improvement)));
             else if (hit_count >= 6 && hit_count <= 10)
-                Dm.append(ref dot, span_info(I18n.T("Good work! Nanotrasen's finest!<br/>")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.good_work_nanotrasens_finest)));
             else if (hit_count == 69)
-                Dm.append(ref dot, span_info(I18n.T("Nice.<br/>")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.nice)));
             else
-                Dm.append(ref dot, span_info(I18n.T("Incredible! You're probably reading this from medbay.<br/>")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.incredible_youre_probably_reading_this_f)));
         }
         return dot;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_singularity_reality_tear;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_reality_tear : obj
         if (!isliving(user))
             return null;
         mob_living jedi = user as mob_living;
-        to_chat(jedi, span_userdanger(I18n.T("You don't feel like you are real anymore.")));
+        to_chat(jedi, span_userdanger(I18n.T(Tx.you_dont_feel_like_you_are_real)));
         await jedi.dust(just_ash: TRUE);
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }

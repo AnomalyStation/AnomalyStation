@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_singularity_narsie;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class obj_narsie : obj
             Dm.named("roaming", FALSE), /* This is set once the animation finishes */
             Dm.named("singularity_size", NARSIE_SINGULARITY_SIZE))) as datum) as datum_weakref;
 
-        send_to_playing_players(span_narsie(I18n.T("NAR'SIE HAS RISEN")));
+        send_to_playing_players(span_narsie(I18n.T(Tx.narsie_has_risen)));
         sound_to_playing_players("sound/music/antag/bloodcult/narsie_rises.ogg");
 
         area area = get_area(this) as area;
@@ -77,9 +78,9 @@ public partial class obj_narsie : obj
         {
             var alert_overlay = (mutable_appearance)mutable_appearance("icons/effects/cult.dmi", "ghostalertsie");
             notify_ghosts(
-                I18n.T("Nar'Sie has risen in []. Reach out to the Geometer to be given a new shell for your soul.", area),
+                I18n.T(Tx.narsie_has_risen_in_reach_out_to, area),
                 source: this,
-                header: I18n.T("Nar'Sie has risen!"),
+                header: I18n.T(Tx.narsie_has_risen_2),
                 click_interact: TRUE,
                 alert_overlay: alert_overlay);
         }
@@ -226,7 +227,7 @@ public partial class obj_narsie : obj
             {
                 if (!Dm.truthy(IS_CULTIST(victim)))
                 {
-                    to_chat(victim, span_cult(I18n.T("You feel conscious thought crumble away in an instant as you gaze upon []...", this)));
+                    to_chat(victim, span_cult(I18n.T(Tx.you_feel_conscious_thought_crumble_away, this)));
                     await victim.apply_effect(NARSIE_MESMERIZE_EFFECT, EFFECT_STUN);
                 }
             }
@@ -292,12 +293,12 @@ public partial class obj_narsie : obj
         if (food == old_target)
             return;
 
-        to_chat(old_target, span_cult(I18n.T("NAR'SIE HAS LOST INTEREST IN YOU.")));
+        to_chat(old_target, span_cult(I18n.T(Tx.narsie_has_lost_interest_in_you)));
         singularity_component.target = food;
         if (ishuman(food))
-            to_chat(food, span_cult(I18n.T("NAR'SIE HUNGERS FOR YOUR SOUL.")));
+            to_chat(food, span_cult(I18n.T(Tx.narsie_hungers_for_your_soul)));
         else
-            to_chat(food, span_cult(I18n.T("NAR'SIE HAS CHOSEN YOU TO LEAD HER TO HER NEXT MEAL.")));
+            to_chat(food, span_cult(I18n.T(Tx.narsie_has_chosen_you_to_lead_her)));
     }
 
     /// Called to make Nar'Sie convert objects to cult stuff, or to eat

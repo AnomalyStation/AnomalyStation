@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_leanable;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class datum_component_leanable : datum_component
             leaner.stop_leaning();
             if (Dm.truthy(fall))
             {
-                to_chat(leaner, span_danger(I18n.T("You lose balance!")));
+                to_chat(leaner, span_danger(I18n.T(Tx.you_lose_balance)));
                 Waiting.NoSleep(leaner.Paralyze(0.5f * SECONDS));
             }
         }
@@ -158,8 +159,8 @@ public partial class mob_living
         add_offsets(LEANING_TRAIT, x_add: new_x, y_add: new_y);
         add_traits(Dm.list(TRAIT_UNDENSE, TRAIT_EXPANDED_FOV), LEANING_TRAIT);
         visible_message(
-            span_notice(I18n.T("[] leans against [].", this, lean_target)),
-            span_notice(I18n.T("You lean against [].", lean_target)));
+            span_notice(I18n.T(Tx.leans_against, this, lean_target)),
+            span_notice(I18n.T(Tx.you_lean_against, lean_target)));
         RegisterSignals(this, Dm.list(
             COMSIG_MOB_CLIENT_PRE_MOVE,
             COMSIG_LIVING_DISARM_HIT,
@@ -178,7 +179,7 @@ public partial class mob_living
         // Make sure we unregister signal handlers and reset animation
         stop_leaning();
         // -1000 aura
-        visible_message(span_notice(I18n.T("[] falls flat on [] face from losing [] balance!", this, p_their(), p_their())), span_warning(I18n.T("You fall suddenly as the object you were leaning on vanishes from contact with you!")));
+        visible_message(span_notice(I18n.T(Tx.falls_flat_on_face_from_losing_balance, this, p_their(), p_their())), span_warning(I18n.T(Tx.you_fall_suddenly_as_the_object_you)));
         Waiting.NoSleep(Knockdown(3 * SECONDS));
     }
 

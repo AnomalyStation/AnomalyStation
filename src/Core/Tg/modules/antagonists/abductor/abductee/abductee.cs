@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_abductee_abductee;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,8 +25,8 @@ public partial class datum_antagonist_abductee : datum_antagonist
     // tg: code/modules/antagonists/abductor/abductee/abductee.dm:19
     public override async DmTask greet()
     {
-        to_chat(owner, span_warning(I18n.T("<b>Your mind snaps!</b>")));
-        to_chat(owner, Dm.text("<big>[]</big>", span_warning(I18n.T("<b>You can't remember how you got here...</b>"))));
+        to_chat(owner, span_warning(I18n.T(Tx.your_mind_snaps)));
+        to_chat(owner, Dm.text("<big>[]</big>", span_warning(I18n.T(Tx.you_cant_remember_how_you_got_here))));
         await owner.announce_objectives();
         play_stinger();
     }

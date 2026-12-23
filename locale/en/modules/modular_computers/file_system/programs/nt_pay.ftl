@@ -1,0 +1,11 @@
+token = Token: { $a1 }
+account-not-found = Account "{ $a1 }" not found.
+you-cannot-send-virtual-money-to-real = You cannot send virtual money to real accounts.
+the-app-is-unable-to-withdraw-from = The app is unable to withdraw from that card.
+you-need-to-enter-your-transfer-targets = You need to enter your transfer target's pay token.
+you-need-to-specify-how-much-youre = You need to specify how much you're sending.
+you-cant-send-to-yourself = You can't send { $a1 } to yourself.
+the-app-cant-find-who-youre-trying = The app can't find who you're trying to pay. Did you enter the pay token right?
+you-cannot-afford-it = You cannot afford it.
+you-received-s-reason-transfer-from = You received { $a1 } { $a2 }(s). Reason: transfer from { $a3 }
+you-send-s-to-now-you-have = You send { $a1 } { $a2 }(s) to { $a3 }. Now you have { $a4 } { $a5 }(s)

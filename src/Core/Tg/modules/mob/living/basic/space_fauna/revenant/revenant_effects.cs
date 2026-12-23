@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_revenant_revenant_effects;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,7 +78,7 @@ public partial class datum_status_effect_revenant_inhibited : datum_status_effec
         ADD_TRAIT(owner, TRAIT_REVENANT_INHIBITED, TRAIT_STATUS_EFFECT(id));
         owner.update_appearance(UPDATE_ICON);
 
-        owner.balloon_alert(owner, I18n.T("inhibited!"));
+        owner.balloon_alert(owner, I18n.T(Tx.inhibited));
         return dot;
     }
 
@@ -87,7 +88,7 @@ public partial class datum_status_effect_revenant_inhibited : datum_status_effec
         REMOVE_TRAIT(owner, TRAIT_REVENANT_INHIBITED, TRAIT_STATUS_EFFECT(id));
         owner.update_appearance(UPDATE_ICON);
 
-        owner.balloon_alert(owner, I18n.T("uninhibited"));
+        owner.balloon_alert(owner, I18n.T(Tx.uninhibited));
         return await base.on_remove();
     }
 }
@@ -104,7 +105,7 @@ public partial class datum_status_effect_incapacitating_paralyzed_revenant : dat
         // owner.orbiting?.end_orbit(src): ends nothing (the header)
 
         ADD_TRAIT(owner, TRAIT_NO_TRANSFORM, TRAIT_STATUS_EFFECT(id));
-        owner.balloon_alert(owner, I18n.T("can't move!"));
+        owner.balloon_alert(owner, I18n.T(Tx.cant_move));
         await owner.update_mob_action_buttons();
         owner.update_appearance(UPDATE_ICON);
         return dot;
@@ -115,7 +116,7 @@ public partial class datum_status_effect_incapacitating_paralyzed_revenant : dat
     {
         REMOVE_TRAIT(owner, TRAIT_NO_TRANSFORM, TRAIT_STATUS_EFFECT(id));
         await owner.update_mob_action_buttons();
-        owner.balloon_alert(owner, I18n.T("can move again"));
+        owner.balloon_alert(owner, I18n.T(Tx.can_move_again));
 
         return await base.on_remove();
     }

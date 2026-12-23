@@ -1,0 +1,10 @@
+s-head-begins-to-collapse-in-on = { $a1 }'s head begins to collapse in on itself!
+your-head-feels-like-its-collapsing-in = Your head feels like it's collapsing in on itself! This was really not a good idea!
+you-hear-something-crack-and-explode-in = You hear something crack and explode in gore.
+as-consumes-it-begins-to-collapse-in = As { $a1 } consumes { $a2 }, it begins to collapse in on itself!
+you-hear-aggressive-crackling = You hear aggressive crackling!
+s-skin-bursts-into-flame = { $a1 }'s skin bursts into flame!
+you-feel-an-inner-fire-as-your = You feel an inner fire as your skin bursts into flames!
+you-look-directly-into-good-thing-your = You look directly into \the { $a1 }, good thing your vision is protected!
+stares-blankly-at = { $a1 } stares blankly at \the { $a2 }!
+you-look-directly-into-and-feel-weak = You look directly into \the { $a1 } and feel weak.

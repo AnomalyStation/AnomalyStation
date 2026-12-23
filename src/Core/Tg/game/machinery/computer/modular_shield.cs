@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_modular_shield;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_machinery_computer_modular_shield : obj_machinery_compu
     // tg: code/game/machinery/computer/modular_shield.dm:10
     public override async DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
     {
-        balloon_alert(user, I18n.T("mashing buttons"));
+        balloon_alert(user, I18n.T(Tx.mashing_buttons));
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this)))
             return null;
         foreach (obj_machinery_modular_shield_generator generator in Dm.each_cast<obj_machinery_modular_shield_generator>(generators))
@@ -42,7 +43,7 @@ public partial class obj_machinery_computer_modular_shield : obj_machinery_compu
         Dm.combine(ref generators, multitool.buffer);
         RegisterSignal(multitool.buffer, COMSIG_QDELETING, nameof(generator_deleted));
         multitool.set_buffer(null);
-        to_chat(user, span_notice(I18n.T("You upload the data from the [] buffer.", multitool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_upload_the_data_from_the_buffer, multitool)));
         return ITEM_INTERACT_SUCCESS;
     }
 

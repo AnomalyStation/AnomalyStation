@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_storage_subtypes_others_misc;
 
 namespace Anomaly.Core.Tg;
 
@@ -170,7 +171,7 @@ public partial class datum_storage_briefcase_gun : datum_storage_briefcase
             if (gun.weapon_weight > max_weapon_weight)
             {
                 if (Dm.truthy(messages) && user != null)
-                    user.balloon_alert(user, I18n.T("too heavy!"));
+                    user.balloon_alert(user, I18n.T(Tx.too_heavy));
                 return FALSE;
             }
         }

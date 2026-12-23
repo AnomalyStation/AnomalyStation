@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cards_deck_tarot;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,16 +90,16 @@ public partial class obj_item_toy_cards_deck_tarot_haunted : obj_item_toy_cards_
     public virtual void on_wield(obj_item source = null, mob_living_carbon user = null)
     {
         ADD_TRAIT(user, TRAIT_SIXTHSENSE, MAGIC_TRAIT);
-        to_chat(user, span_notice(I18n.T("The veil to the underworld is opened. You can sense the dead souls calling out...")));
+        to_chat(user, span_notice(I18n.T(Tx.the_veil_to_the_underworld_is_opened)));
 
         if (!(ghost_alert_cooldown <= Dm.num(world.time))) // COOLDOWN_FINISHED
             return;
 
         ghost_alert_cooldown = Dm.num(world.time) + TAROT_GHOST_TIMER; // COOLDOWN_START
         notify_ghosts(
-            I18n.T("Someone has begun playing with a [] in []!", name, get_area(this)),
+            I18n.T(Tx.someone_has_begun_playing_with_a_in, name, get_area(this)),
             source: this,
-            header: I18n.T("Haunted Tarot Deck"),
+            header: I18n.T(Tx.haunted_tarot_deck),
             ghost_sound: "sound/effects/ghost2.ogg",
             notify_volume: 75);
     }
@@ -107,6 +108,6 @@ public partial class obj_item_toy_cards_deck_tarot_haunted : obj_item_toy_cards_
     public virtual void on_unwield(obj_item source = null, mob_living_carbon user = null)
     {
         REMOVE_TRAIT(user, TRAIT_SIXTHSENSE, MAGIC_TRAIT);
-        to_chat(user, span_notice(I18n.T("The veil to the underworld closes shut. You feel your senses returning to normal.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_veil_to_the_underworld_closes_shut)));
     }
 }

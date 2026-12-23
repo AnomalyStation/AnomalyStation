@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rcd_RPD;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,8 +86,8 @@ public partial class obj_item_pipe_dispenser : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You can scroll your <b>mouse wheel</b> to change the piping layer.")));
-        Dm.append(ref dot, span_notice(I18n.T("You can <b>right click</b> a pipe to set the RPD to its color and layer.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_scroll_your_mouse_wheel_to)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_right_click_a_pipe_to)));
         return dot;
     }
 
@@ -134,7 +135,7 @@ public partial class obj_item_pipe_dispenser : obj_item
     // tg: code/game/objects/items/rcd/RPD.dm:128
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] points the end of the RPD down [] throat and presses a button! It looks like [] trying to commit suicide...", user, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.points_the_end_of_the_rpd_down, user, user.p_their(), user.p_theyre())));
         playsound(get_turf(user), SFX_TOOL_SWITCH, 20, TRUE);
         playsound(get_turf(user), Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
         return BRUTELOSS;
@@ -323,7 +324,7 @@ public partial class obj_item_pipe_dispenser : obj_item
                     p_init_dir = target_dir;
                 else
                 {
-                    to_chat(ui.user, span_warning(I18n.T("\\The []'s screen flashes a warning: Can't configure a pipe to only connect in one direction.", this)));
+                    to_chat(ui.user, span_warning(I18n.T(Tx.s_screen_flashes_a_warning_cant_configur, this)));
                     return FALSE;
                 }
                 break;
@@ -355,14 +356,14 @@ public partial class obj_item_pipe_dispenser : obj_item
             // Check if the upgrade's already present
             if (Dm.truthy(Dm.bitand(Dm.num(rpd_disk.upgrade_flags), Dm.num(upgrade_flags))))
             {
-                balloon_alert(user, I18n.T("already installed!"));
+                balloon_alert(user, I18n.T(Tx.already_installed));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             // Adds the upgrade from the disk and then deletes the disk
             upgrade_flags = Dm.bitor(Dm.num(upgrade_flags), Dm.num(rpd_disk.upgrade_flags));
             playsound(loc, Dm.resource("sound/machines/click.ogg"), 50, vary: TRUE);
-            balloon_alert(user, I18n.T("upgrade installed"));
+            balloon_alert(user, I18n.T(Tx.upgrade_installed));
             qdel(rpd_disk);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -408,20 +409,20 @@ public partial class obj_item_pipe_dispenser : obj_item
             {
                 if (Dm.eq(target_smart_pipe.dir, ALL_CARDINALS))
                 {
-                    balloon_alert(user, I18n.T("has no unconnected directions!"));
+                    balloon_alert(user, I18n.T(Tx.has_no_unconnected_directions));
                     return ITEM_INTERACT_FAILURE;
                 }
                 object old_init_dir = target_smart_pipe.get_init_directions();
                 if (Dm.eq(old_init_dir, p_init_dir))
                 {
-                    balloon_alert(user, I18n.T("already configured!"));
+                    balloon_alert(user, I18n.T(Tx.already_configured));
                     return ITEM_INTERACT_FAILURE;
                 }
                 // Check for differences in unconnected directions
                 float target_differences = Dm.bitand(Dm.bitxor(p_init_dir, Dm.num(old_init_dir)), Dm.bitnot(Dm.num(target_smart_pipe.connections)));
                 if (!Dm.truthy(target_differences))
                 {
-                    balloon_alert(user, I18n.T("already configured for its directions!"));
+                    balloon_alert(user, I18n.T(Tx.already_configured_for_its_directions));
                     return ITEM_INTERACT_FAILURE;
                 }
 
@@ -433,7 +434,7 @@ public partial class obj_item_pipe_dispenser : obj_item
                 // Double check to make sure that nothing has changed. If anything we were about to change was connected during do_after, abort
                 if (Dm.truthy(Dm.bitand(target_differences, Dm.num(target_smart_pipe.connections))))
                 {
-                    balloon_alert(user, I18n.T("can't configure for its direction!"));
+                    balloon_alert(user, I18n.T(Tx.cant_configure_for_its_direction));
                     return ITEM_INTERACT_FAILURE;
                 }
                 // Grab the current initializable directions, which may differ from old_init_dir if someone else was working on the same pipe at the same time
@@ -444,7 +445,7 @@ public partial class obj_item_pipe_dispenser : obj_item
                 // Don't make a smart pipe with only one connection
                 if (ISSTUB(new_init_dir))
                 {
-                    balloon_alert(user, I18n.T("no one directional pipes allowed!"));
+                    balloon_alert(user, I18n.T(Tx.no_one_directional_pipes_allowed));
                     return ITEM_INTERACT_FAILURE;
                 }
                 target_smart_pipe.set_init_directions(new_init_dir);
@@ -477,7 +478,7 @@ public partial class obj_item_pipe_dispenser : obj_item
                 }
                 // Finally, update our internal state - update_pipe_icon also updates dir and connections
                 target_smart_pipe.update_pipe_icon();
-                user.visible_message(span_notice(I18n.T("[] reprograms \\the [].", user, target_smart_pipe)), span_notice(I18n.T("You reprogram \\the [].", target_smart_pipe)));
+                user.visible_message(span_notice(I18n.T(Tx.reprograms, user, target_smart_pipe)), span_notice(I18n.T(Tx.you_reprogram, target_smart_pipe)));
                 return ITEM_INTERACT_SUCCESS;
             }
 
@@ -505,7 +506,7 @@ public partial class obj_item_pipe_dispenser : obj_item
                 attack_target = get_turf(attack_target);
                 if (isclosedturf(attack_target))
                 {
-                    balloon_alert(user, I18n.T("target is blocked!"));
+                    balloon_alert(user, I18n.T(Tx.target_is_blocked));
                     return ITEM_INTERACT_FAILURE;
                 }
                 playsound(get_turf(this), SFX_TOOL_SWITCH, 20, TRUE);
@@ -517,7 +518,7 @@ public partial class obj_item_pipe_dispenser : obj_item
 
                 if (!Dm.truthy(new_disposals_segment.can_place()))
                 {
-                    balloon_alert(user, I18n.T("not enough room!"));
+                    balloon_alert(user, I18n.T(Tx.not_enough_room));
                     qdel(new_disposals_segment);
                     return ITEM_INTERACT_FAILURE;
                 }
@@ -538,14 +539,14 @@ public partial class obj_item_pipe_dispenser : obj_item
                 attack_target = get_turf(attack_target);
                 if (isclosedturf(attack_target))
                 {
-                    balloon_alert(user, I18n.T("something in the way!"));
+                    balloon_alert(user, I18n.T(Tx.something_in_the_way));
                     return ITEM_INTERACT_FAILURE;
                 }
 
                 turf target_turf = get_turf(attack_target);
                 if (Dm.truthy(await target_turf.is_blocked_turf(exclude_mobs: TRUE)))
                 {
-                    balloon_alert(user, I18n.T("something in the way!"));
+                    balloon_alert(user, I18n.T(Tx.something_in_the_way));
                     return ITEM_INTERACT_FAILURE;
                 }
 
@@ -596,7 +597,7 @@ public partial class obj_item_pipe_dispenser : obj_item
         {
             paint_color = (string)GLOB.pipe_color_name[target.pipe_color];
             pipe_layers = PIPE_LAYER(target.piping_layer);
-            balloon_alert(user, I18n.T("color/layer copied"));
+            balloon_alert(user, I18n.T(Tx.color_layer_copied));
             return ITEM_INTERACT_SUCCESS;
         }
         return dot;
@@ -653,7 +654,7 @@ public partial class obj_item_pipe_dispenser : obj_item
                 return FALSE;
             if (!Dm.truthy(recipe.all_layers) && (Dm.eq(layer_to_build, 1) || Dm.eq(layer_to_build, MAX_PIPE_LAYERS)))
             {
-                balloon_alert(user, I18n.T("can't build on layer []!", layer_to_build));
+                balloon_alert(user, I18n.T(Tx.cant_build_on_layer, layer_to_build));
                 if (Dm.truthy(multi_layer))
                     continue;
                 return FALSE;
@@ -708,7 +709,7 @@ public partial class obj_item_pipe_dispenser : obj_item
         }
         if (Dm.truthy(multi_layer))
         {
-            balloon_alert(source_mob, I18n.T("turn off multi layer!"));
+            balloon_alert(source_mob, I18n.T(Tx.turn_off_multi_layer));
             return;
         }
         if (Dm.truthy(INCAPACITATED_IGNORING(source_mob, Dm.bitor(INCAPABLE_RESTRAINTS, INCAPABLE_STASIS))))
@@ -723,7 +724,7 @@ public partial class obj_item_pipe_dispenser : obj_item
         else //mice with side-scrolling wheels are apparently a thing and fuck this up
             return;
         SStgui.update_uis(this);
-        balloon_alert(source_mob, I18n.T("set pipe layer to []", ((DmList)get_active_pipe_layers())[1]));
+        balloon_alert(source_mob, I18n.T(Tx.set_pipe_layer_to, ((DmList)get_active_pipe_layers())[1]));
     }
 }
 

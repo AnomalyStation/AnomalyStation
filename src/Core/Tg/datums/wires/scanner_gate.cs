@@ -6,6 +6,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_scanner_gate;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,9 +34,9 @@ public partial class datum_wires_scanner_gate : datum_wires
     {
         var scanner = (obj_machinery_scanner_gate)holder;
         DmList dot = Dm.list();
-        Dm.append(ref dot, I18n.T("The Green light is [].", Dm.truthy(scanner.light_pass) ? I18n.T("on") : I18n.T("off")));
-        Dm.append(ref dot, I18n.T("The Red light is [].", Dm.truthy(scanner.light_fail) ? I18n.T("on") : I18n.T("off")));
-        Dm.append(ref dot, I18n.T("The Purple light is [].", Dm.truthy(scanner.ignore_signals) ? I18n.T("on") : I18n.T("off")));
+        Dm.append(ref dot, I18n.T(Tx.the_green_light_is, Dm.truthy(scanner.light_pass) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
+        Dm.append(ref dot, I18n.T(Tx.the_red_light_is, Dm.truthy(scanner.light_fail) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
+        Dm.append(ref dot, I18n.T(Tx.the_purple_light_is, Dm.truthy(scanner.ignore_signals) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
         return dot;
     }
 }

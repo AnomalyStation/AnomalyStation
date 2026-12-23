@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_radio_radio;
 
 namespace Anomaly.Core.Tg;
 
@@ -685,11 +686,11 @@ public partial class obj_item_radio : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(frequency) && in_range(this, user))
-            Dm.append(ref dot, span_notice(I18n.T("It is set to broadcast over the [] frequency.", span_radio(Dm.text("[]", Dm.num(frequency) / 10)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_set_to_broadcast_over_the, span_radio(Dm.text("[]", Dm.num(frequency) / 10)))));
         if (Dm.truthy(unscrewed))
-            Dm.append(ref dot, span_notice(I18n.T("It can be attached and modified.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_attached_and_modified)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It cannot be modified or attached.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_cannot_be_modified_or_attached)));
         return dot;
     }
 
@@ -723,9 +724,9 @@ public partial class obj_item_radio : obj_item
         unscrewed = Dm.num(!Dm.truthy(unscrewed));
         tool.play_tool_sound(this, 10);
         if (Dm.truthy(unscrewed))
-            to_chat(user, span_notice(I18n.T("[] can now be attached and modified!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.can_now_be_attached_and_modified, this)));
         else
-            to_chat(user, span_notice(I18n.T("[] can no longer be modified or attached!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.can_no_longer_be_modified_or_attached, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -735,22 +736,22 @@ public partial class obj_item_radio : obj_item
         object sw__1 = keylock;
         if (Dm.eq(sw__1, RADIO_KEYSLOT_LOCKED))
         {
-            to_chat(user, span_warning(I18n.T("The screws locking []'s keyslot are stripped, and can't be removed.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_screws_locking_s_keyslot_are_strippe, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         else if (Dm.eq(sw__1, RADIO_KEYSLOT_EMAGGABLE_LOCK))
         {
-            to_chat(user, span_warning(I18n.T("The screws locking []'s keyslot are fastened tight, and likely can't be removed without some kind of magnet...", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_screws_locking_s_keyslot_are_fastene, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         DmList removed_keys = await remove_keys(user);
         if (Dm.num(length(removed_keys)) > 1)
-            to_chat(user, span_notice(I18n.T("You remove the encryption keys from [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_encryption_keys_from, this)));
         else if (Dm.num(length(removed_keys)) == 1)
-            to_chat(user, span_notice(I18n.T("You remove [] from [].", removed_keys[1], this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_from, removed_keys[1], this)));
         else
-            to_chat(user, span_warning(I18n.T("[] doesn't have any unique encryption keys! How useless...", this)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_have_any_unique_encryption_keys_h, this)));
         tool.play_tool_sound(this, 10);
         return TRUE;
     }
@@ -788,25 +789,25 @@ public partial class obj_item_radio : obj_item
     {
         if (Dm.truthy(keyslot))
         {
-            loc.balloon_alert(user, I18n.T("cannot hold a second key!"));
+            loc.balloon_alert(user, I18n.T(Tx.cannot_hold_a_second_key));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(freqlock) || Dm.truthy(keylock))
         {
-            loc.balloon_alert(user, I18n.T("keyslot is locked!"));
+            loc.balloon_alert(user, I18n.T(Tx.keyslot_is_locked));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(key, this)))
         {
-            loc.balloon_alert(user, I18n.T("cannot install!"));
+            loc.balloon_alert(user, I18n.T(Tx.cannot_install));
             return ITEM_INTERACT_BLOCKING;
         }
 
         keyslot = key;
         recalculateChannels();
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
-        loc.balloon_alert(user, I18n.T("encryption key installed"));
+        loc.balloon_alert(user, I18n.T(Tx.encryption_key_installed));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -819,7 +820,7 @@ public partial class obj_item_radio : obj_item
         emped++; //There's been an EMP; better count it
         float curremp = emped; //Remember which EMP this was
         if (Dm.truthy(listening) && ismob(loc)) // if the radio is turned on and on someone's person they notice
-            to_chat(loc, span_warning(I18n.T("\\The [] overloads.", this)));
+            to_chat(loc, span_warning(I18n.T(Tx.overloads, this)));
         foreach (object ch_name in Dm.each(channels))
             channels[ch_name] = 0;
         set_on(FALSE);
@@ -830,7 +831,7 @@ public partial class obj_item_radio : obj_item
     // tg: code/game/objects/items/devices/radio/radio.dm:659
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] starts bouncing [] off [] head! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.starts_bouncing_off_head_it_looks_like, user, this, user.p_their(), user.p_theyre())));
         return BRUTELOSS;
     }
 

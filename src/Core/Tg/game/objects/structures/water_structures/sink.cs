@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_water_structures_sink;
 
 namespace Anomaly.Core.Tg;
 
@@ -125,9 +126,9 @@ public partial class obj_structure_sink : obj_structure
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(has_water_reclaimer))
-            Dm.append(ref dot, span_notice(I18n.T("A water recycler is installed. It looks like you could pry it out.")));
-        Dm.append(ref dot, span_notice(I18n.T("[]/[] liquids remaining.", ((datum_reagents)reagents).total_volume, ((datum_reagents)reagents).maximum_volume)));
-        Dm.append(ref dot, span_notice(I18n.T("You could [] it with a container to empty it down the drain.", EXAMINE_HINT("right-click"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_water_recycler_is_installed_it_looks)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.liquids_remaining, ((datum_reagents)reagents).total_volume, ((datum_reagents)reagents).maximum_volume)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_it_with_a_container_to, EXAMINE_HINT("right-click"))));
         return dot;
     }
 
@@ -145,12 +146,12 @@ public partial class obj_structure_sink : obj_structure
             return dot;
         if (((datum_reagents)reagents).total_volume < 5)
         {
-            to_chat(living, span_warning(I18n.T("The sink is dry!")));
+            to_chat(living, span_warning(I18n.T(Tx.the_sink_is_dry)));
             return dot;
         }
         if (Dm.truthy(busy))
         {
-            to_chat(living, span_warning(I18n.T("Someone's already washing here!")));
+            to_chat(living, span_warning(I18n.T(Tx.someones_already_washing_here)));
             return dot;
         }
 
@@ -158,9 +159,9 @@ public partial class obj_structure_sink : obj_structure
         bool washing_face = Dm.@in(selected_area, Dm.list(BODY_ZONE_HEAD, BODY_ZONE_PRECISE_MOUTH, BODY_ZONE_PRECISE_EYES));
 
         playsound(this, Dm.resource("sound/machines/sink-faucet.ogg"), 50);
-        string part = washing_face ? I18n.T("face") : I18n.T("hands");
-        living.visible_message(span_notice(I18n.T("[] starts washing [] []...", living, living.p_their(), part)),
-            span_notice(I18n.T("You start washing your []...", part)));
+        string part = washing_face ? I18n.T(Tx.face) : I18n.T(Tx.hands);
+        living.visible_message(span_notice(I18n.T(Tx.starts_washing, living, living.p_their(), part)),
+            span_notice(I18n.T(Tx.you_start_washing_your, part)));
         set_running_water(TRUE);
 
         if (!Dm.truthy(await do_after(living, 4 * SECONDS, target: this)))
@@ -179,15 +180,15 @@ public partial class obj_structure_sink : obj_structure
         {
             if (!Dm.truthy(await human_user.wash_hands(CLEAN_WASH)))
             {
-                to_chat(living, span_warning(I18n.T("Your hands are covered by something!")));
+                to_chat(living, span_warning(I18n.T(Tx.your_hands_are_covered_by_something)));
                 return dot;
             }
         }
         else
             await living.wash(CLEAN_WASH);
 
-        living.visible_message(span_notice(I18n.T("[] washes [] [] using [].", living, living.p_their(), part, this)),
-            span_notice(I18n.T("You wash your [] using [].", part, this)));
+        living.visible_message(span_notice(I18n.T(Tx.washes_using, living, living.p_their(), part, this)),
+            span_notice(I18n.T(Tx.you_wash_your_using, part, this)));
         return dot;
     }
 
@@ -212,7 +213,7 @@ public partial class obj_structure_sink : obj_structure
     {
         if (Dm.truthy(busy))
         {
-            to_chat(user, span_warning(I18n.T("Someone's already washing here!")));
+            to_chat(user, span_warning(I18n.T(Tx.someones_already_washing_here)));
             return ITEM_INTERACT_FAILURE;
         }
 
@@ -221,7 +222,7 @@ public partial class obj_structure_sink : obj_structure
             var RG = tool as obj_item_reagent_containers;
             if (!Dm.truthy(((datum_reagents)reagents).total_volume))
             {
-                to_chat(user, span_notice(I18n.T("\\The [] is dry.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.is_dry, this)));
                 return ITEM_INTERACT_FAILURE;
             }
             if (Dm.truthy(RG.is_refillable()))
@@ -230,10 +231,10 @@ public partial class obj_structure_sink : obj_structure
                 {
                     await ((datum_reagents)reagents).trans_to(RG, RG.amount_per_transfer_from_this, transferred_by: user);
                     START_PROCESSING(SSobj, this);
-                    to_chat(user, span_notice(I18n.T("You fill [] from [].", RG, this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_fill_from, RG, this)));
                     return ITEM_INTERACT_SUCCESS;
                 }
-                to_chat(user, span_notice(I18n.T("\\The [] is full.", RG)));
+                to_chat(user, span_notice(I18n.T(Tx.is_full, RG)));
             }
             return ITEM_INTERACT_FAILURE;
         }
@@ -242,12 +243,12 @@ public partial class obj_structure_sink : obj_structure
         {
             if (!Dm.truthy(((datum_reagents)reagents).total_volume))
             {
-                to_chat(user, span_notice(I18n.T("\\The [] is dry.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.is_dry, this)));
                 return ITEM_INTERACT_FAILURE;
             }
             await ((datum_reagents)reagents).trans_to(tool, 5, transferred_by: user);
             START_PROCESSING(SSobj, this);
-            to_chat(user, span_notice(I18n.T("You wet [] in [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_wet_in, tool, this)));
             playsound(loc, Dm.resource("sound/effects/slosh.ogg"), 25, TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -256,7 +257,7 @@ public partial class obj_structure_sink : obj_structure
         {
             if (Dm.truthy(has_water_reclaimer))
             {
-                to_chat(user, span_warning(I18n.T("There is already has a water recycler installed.")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_already_has_a_water_recycler)));
                 return ITEM_INTERACT_FAILURE;
             }
 
@@ -271,11 +272,11 @@ public partial class obj_structure_sink : obj_structure
         {
             if (Dm.truthy(tool.contents.len))
             {
-                to_chat(user, span_notice(I18n.T("Looks like there's something left in the jar")));
+                to_chat(user, span_notice(I18n.T(Tx.looks_like_theres_something_left_in_the)));
                 return ITEM_INTERACT_FAILURE;
             }
             qdel(tool);
-            to_chat(user, span_notice(I18n.T("You washed the jar, ridding it of the brine.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_washed_the_jar_ridding_it_of)));
             await user.put_in_active_hand(Dm.@new<obj_item_reagent_containers_cup_beaker_large>(loc));
             return ITEM_INTERACT_SUCCESS;
         }
@@ -284,11 +285,11 @@ public partial class obj_structure_sink : obj_structure
         {
             if (((datum_reagents)reagents).total_volume < 5)
             {
-                to_chat(user, span_warning(I18n.T("The sink is dry!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_sink_is_dry)));
                 return ITEM_INTERACT_FAILURE;
             }
 
-            to_chat(user, span_notice(I18n.T("You start washing []...", tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_washing, tool)));
             playsound(this, Dm.resource("sound/machines/sink-faucet.ogg"), 50);
 
             if (tool is obj_item_melee_baton_security baton && Dm.truthy(baton.active) && baton.cell != null
@@ -297,8 +298,8 @@ public partial class obj_structure_sink : obj_structure
                 flick("baton_active", this);
                 await user.Paralyze(baton.knockdown_time);
                 await user.set_stutter(baton.knockdown_time);
-                user.visible_message(span_warning(I18n.T("[] shocks []self while attempting to wash the active []!", user, user.p_them(), baton.name)),
-                    span_userdanger(I18n.T("You unwisely attempt to wash [] while it's still on.", baton)));
+                user.visible_message(span_warning(I18n.T(Tx.shocks_self_while_attempting_to_wash_the, user, user.p_them(), baton.name)),
+                    span_userdanger(I18n.T(Tx.you_unwisely_attempt_to_wash_while_its, baton)));
                 playsound(this, baton.on_stun_sound, 50, TRUE);
                 return ITEM_INTERACT_FAILURE;
             }
@@ -314,8 +315,8 @@ public partial class obj_structure_sink : obj_structure
             await ((datum_reagents)reagents).expose(tool, TOUCH, 5f / max(((datum_reagents)reagents).total_volume, 5f));
             await ((datum_reagents)reagents).remove_all(5);
             START_PROCESSING(SSobj, this);
-            user.visible_message(span_notice(I18n.T("[] washes [] using [].", user, tool, this)),
-                span_notice(I18n.T("You wash [] using [].", tool, this)));
+            user.visible_message(span_notice(I18n.T(Tx.washes_using_2, user, tool, this)),
+                span_notice(I18n.T(Tx.you_wash_using, tool, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         return NONE;
@@ -329,7 +330,7 @@ public partial class obj_structure_sink : obj_structure
 
         if (Dm.truthy(busy))
         {
-            to_chat(user, span_warning(I18n.T("Someone's already washing here!")));
+            to_chat(user, span_warning(I18n.T(Tx.someones_already_washing_here)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -343,8 +344,8 @@ public partial class obj_structure_sink : obj_structure
         playsound(this, Dm.resource("sound/effects/slosh.ogg"), 25, TRUE);
 
         user.visible_message(
-            span_notice(I18n.T("[] empties [] into [].", user, tool, this)),
-            span_notice(I18n.T("You empty [] into [], washing its contents down the drain.", tool, this)));
+            span_notice(I18n.T(Tx.empties_into, user, tool, this)),
+            span_notice(I18n.T(Tx.you_empty_into_washing_its_contents_down, tool, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -363,14 +364,14 @@ public partial class obj_structure_sink : obj_structure
 
         if (!Dm.truthy(has_water_reclaimer))
         {
-            to_chat(user, span_warning(I18n.T("There isn't a water recycler to remove.")));
+            to_chat(user, span_warning(I18n.T(Tx.there_isnt_a_water_recycler_to_remove)));
             return ITEM_INTERACT_FAILURE;
         }
 
         tool.play_tool_sound(this);
         has_water_reclaimer = FALSE;
         Dm.@new<obj_item_stock_parts_water_recycler>(get_turf(loc));
-        to_chat(user, span_notice(I18n.T("You remove the water reclaimer from [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_water_reclaimer_from, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -416,9 +417,9 @@ public partial class obj_item_wallframe_sinkframe : obj_item_wallframe
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (result_path == typeof(obj_structure_sink_greyscale_filled))
-            Dm.append(ref dot, span_notice(I18n.T("It has a [] installed.", EXAMINE_HINT("water recycler"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_a_installed, EXAMINE_HINT("water recycler"))));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It can be fitted with a [].", EXAMINE_HINT("water recycler"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_fitted_with_a, EXAMINE_HINT("water recycler"))));
         return dot;
     }
 

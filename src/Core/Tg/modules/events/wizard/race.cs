@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wizard_race;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class datum_round_event_wizard_race : datum_round_event_wizard
         {
             human.set_species(new_species);
             human.dna.unique_enzymes = human.dna.generate_unique_enzymes();
-            to_chat(human, span_notice(I18n.T("You feel somehow... different?")));
+            to_chat(human, span_notice(I18n.T(Tx.you_feel_somehow_different)));
             if (!Dm.truthy(all_the_same))
                 new_species = pick(all_species);
         }

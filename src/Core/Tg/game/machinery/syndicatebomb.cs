@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_syndicatebomb;
 
 namespace Anomaly.Core.Tg;
 
@@ -161,18 +162,18 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(I18n.T("The patented external shell design is resistant to \"probably all\" forms of external explosive compression, protecting the electronically-trigged bomb core from accidental early detonation."));
+        dot.Add(I18n.T(Tx.the_patented_external_shell_design_is_re));
         if (payload_core != null)
-            dot.Add(I18n.T("A small window reveals some information about the payload: [].", payload_core.desc));
+            dot.Add(I18n.T(Tx.a_small_window_reveals_some_information, payload_core.desc));
         if (Dm.truthy(examinable_countdown))
         {
-            dot.Add(span_notice(I18n.T("A digital display on it reads \"[]\".", seconds_remaining())));
+            dot.Add(span_notice(I18n.T(Tx.a_digital_display_on_it_reads, seconds_remaining())));
             if (Dm.truthy(active))
                 balloon_alert(user, Dm.text("[]", seconds_remaining()));
         }
         else
         {
-            dot.Add(span_notice(I18n.T("The digital display on it is inactive.")));
+            dot.Add(span_notice(I18n.T(Tx.the_digital_display_on_it_is_inactive)));
         }
         return dot;
     }
@@ -226,28 +227,28 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
         {
             if (!isturf(loc) || isspaceturf(loc))
             {
-                to_chat(user, span_notice(I18n.T("The bomb must be placed on solid ground to attach it.")));
+                to_chat(user, span_notice(I18n.T(Tx.the_bomb_must_be_placed_on_solid)));
             }
             else
             {
-                to_chat(user, span_notice(I18n.T("You firmly wrench the bomb to the floor.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_firmly_wrench_the_bomb_to_the)));
                 tool.play_tool_sound(this);
                 await set_anchored(TRUE);
                 if (Dm.truthy(active))
-                    to_chat(user, span_notice(I18n.T("The bolts lock in place.")));
+                    to_chat(user, span_notice(I18n.T(Tx.the_bolts_lock_in_place)));
             }
         }
         else
         {
             if (!Dm.truthy(active))
             {
-                to_chat(user, span_notice(I18n.T("You wrench the bomb from the floor.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_wrench_the_bomb_from_the_floor)));
                 tool.play_tool_sound(this);
                 await set_anchored(FALSE);
             }
             else
             {
-                to_chat(user, span_warning(I18n.T("The bolts are locked down!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_bolts_are_locked_down)));
             }
         }
 
@@ -260,7 +261,7 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
         tool.play_tool_sound(this, 50);
         open_panel = Dm.truthy(open_panel) ? FALSE : TRUE;
         update_appearance();
-        to_chat(user, span_notice(I18n.T("You [] the wire panel.", Dm.truthy(open_panel) ? I18n.T("open") : I18n.T("close"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_wire_panel, Dm.truthy(open_panel) ? I18n.T(Tx.open) : I18n.T(Tx.close))));
         return TRUE;
     }
 
@@ -273,22 +274,22 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
             if (payload != null)
             {
                 tool.play_tool_sound(this, 25); // sshhh
-                to_chat(user, span_notice(I18n.T("You carefully pry out [].", payload)));
+                to_chat(user, span_notice(I18n.T(Tx.you_carefully_pry_out, payload)));
                 await payload_core.forceMove(drop_location() as atom);
                 payload = null;
             }
             else
             {
-                to_chat(user, span_warning(I18n.T("There isn't anything in here to remove!")));
+                to_chat(user, span_warning(I18n.T(Tx.there_isnt_anything_in_here_to_remove)));
             }
         }
         else if (Dm.truthy(open_panel))
         {
-            to_chat(user, span_warning(I18n.T("The wires connecting the shell to the explosives are holding it down!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_wires_connecting_the_shell_to_the)));
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("The cover is screwed on, it won't pry off!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_cover_is_screwed_on_it_wont)));
         }
         return dot;
     }
@@ -302,10 +303,10 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return TRUE;
 
-        to_chat(user, span_notice(I18n.T("You start to cut [] apart...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_to_cut_apart, this)));
         if (Dm.truthy(await tool.use_tool(this, user, 20, volume: 50)))
         {
-            to_chat(user, span_notice(I18n.T("You cut [] apart.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cut_apart, this)));
             Dm.@new<obj_item_stack_sheet_plasteel>(loc, 5);
             qdel(this);
         }
@@ -325,13 +326,13 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
         {
             if (payload != null)
             {
-                to_chat(user, span_warning(I18n.T("[] is already loaded into []! You'll have to remove it first.", payload, this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_loaded_into_youll_have_to, payload, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             payload = tool;
-            to_chat(user, span_notice(I18n.T("You place [] into [].", payload, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_place_into, payload, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -344,7 +345,7 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
         float old_integ = Dm.num(atom_integrity);
         object dot = await base.attackby(attacking_item, user, modifiers, attack_modifiers);
         if (old_integ > Dm.num(atom_integrity) && Dm.truthy(active) && payload != null)
-            to_chat(user, span_warning(I18n.T("That seems like a really bad idea...")));
+            to_chat(user, span_warning(I18n.T(Tx.that_seems_like_a_really_bad_idea)));
         return dot;
     }
 
@@ -357,7 +358,7 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
             if (!Dm.truthy(active))
                 await settings(user);
             else if (Dm.truthy(anchored))
-                to_chat(user, span_warning(I18n.T("The bomb is bolted to the floor!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_bomb_is_bolted_to_the_floor)));
         }
         return null;
     }
@@ -415,20 +416,20 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
     {
         if (!Dm.truthy(await user.can_perform_action(this, ALLOW_SILICON_REACH)) || !Dm.truthy(await user.can_interact_with(this)))
             return;
-        object new_timer = await tgui_input_number(user, I18n.T("Set the timer[]", Dm.truthy(add_boom_wires) ? I18n.T(" (the longer the timer, the harder to defuse!)") : ""), I18n.T("Countdown"), timer_set, maximum_timer, minimum_timer);
+        object new_timer = await tgui_input_number(user, I18n.T(Tx.set_the_timer, Dm.truthy(add_boom_wires) ? I18n.T(Tx.the_longer_the_timer_the_harder_to) : ""), I18n.T(Tx.countdown), timer_set, maximum_timer, minimum_timer);
         if (!Dm.truthy(new_timer) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return;
         timer_set = Dm.num(new_timer);
-        visible_message(span_notice(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T("timer set for [] seconds.", timer_set))));
-        object choice = await tgui_alert(user, I18n.T("Would you like to start the countdown now?"), I18n.T("Bomb Timer"), Dm.list("Yes", "No"));
+        visible_message(span_notice(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T(Tx.timer_set_for_seconds, timer_set))));
+        object choice = await tgui_alert(user, I18n.T(Tx.would_you_like_to_start_the_countdown), I18n.T(Tx.bomb_timer), Dm.list("Yes", "No"));
         if (!Dm.eq(choice, "Yes") || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return;
         if (Dm.truthy(active))
         {
-            to_chat(user, span_warning(I18n.T("The bomb is already active!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_bomb_is_already_active)));
             return;
         }
-        visible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(loc)), I18n.T("[] seconds until detonation, please clear the area.", timer_set))));
+        visible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(loc)), I18n.T(Tx.seconds_until_detonation_please_clear_th, timer_set))));
         activate();
         add_fingerprint(user);
         // We don't really concern ourselves with duds or fakes after this
@@ -436,12 +437,12 @@ public partial class obj_machinery_syndicatebomb : obj_machinery
             return;
 
         notify_ghosts(
-            I18n.T("\\A [] has been activated at []!", this, get_area(this)),
+            I18n.T(Tx.has_been_activated_at, this, get_area(this)),
             source: this,
-            header: I18n.T("Bomb Planted"));
+            header: I18n.T(Tx.bomb_planted));
         user.add_mob_memory(typeof(datum_memory_bomb_planted_syndicate), Dm.named("antagonist", this));
         log_bomber(user, "has primed a", this, Dm.text("for detonation (Payload: [])", payload_core.name));
-        payload_core.adminlog = I18n.T("\\The [] that [] had primed detonated!", this, key_name(user));
+        payload_core.adminlog = I18n.T(Tx.that_had_primed_detonated, this, key_name(user));
         user.log_message(Dm.text("primed the []. (Payload: [])", this, payload_core.name), LOG_GAME, log_globally: FALSE);
     }
 }
@@ -550,7 +551,7 @@ public partial class obj_item_bombcore_training : obj_item_bombcore
         if (holder != null)
         {
             attempts++;
-            holder.loc.visible_message(span_danger(Dm.text("[] []", icon2html(holder, viewers(holder)), I18n.T("Alert: Bomb has detonated. Your score is now [] for []. Resetting wires...", defusals, attempts))));
+            holder.loc.visible_message(span_danger(Dm.text("[] []", icon2html(holder, viewers(holder)), I18n.T(Tx.alert_bomb_has_detonated_your_score_is, defusals, attempts))));
             await reset();
         }
         else
@@ -567,7 +568,7 @@ public partial class obj_item_bombcore_training : obj_item_bombcore
         {
             attempts++;
             defusals++;
-            holder.loc.visible_message(span_notice(Dm.text("[] []", icon2html(holder, viewers(holder)), I18n.T("Alert: Bomb has been defused. Your score is now [] for []! Resetting wires in 5 seconds...", defusals, attempts))));
+            holder.loc.visible_message(span_notice(Dm.text("[] []", icon2html(holder, viewers(holder)), I18n.T(Tx.alert_bomb_has_been_defused_your_score, defusals, attempts))));
             _addtimer(Dm.@new<datum_callback>(this, nameof(reset)), 5 * SECONDS, file: "code/game/machinery/syndicatebomb.dm", line: 468); //Just in case someone is trying to remove the bomb core this gives them a little window to crowbar it out
         }
     }
@@ -690,13 +691,13 @@ public partial class obj_item_bombcore_chemical : obj_item_bombcore
             return NONE;
         if (beakers.Count >= max_beakers)
         {
-            to_chat(user, span_warning(I18n.T("[] won't fit! \\The [] can only hold up to [] containers.", tool, this, max_beakers)));
+            to_chat(user, span_warning(I18n.T(Tx.wont_fit_can_only_hold_up_to, tool, this, max_beakers)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
         beakers.Add(tool);
-        to_chat(user, span_notice(I18n.T("You load [] with [].", this, tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_load_with, this, tool)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -840,7 +841,7 @@ public partial class obj_item_bombcore_dimensional : obj_item_bombcore
         DmList dot = await base.examine(user, __extra) as DmList;
         if (chosen_theme != null)
             return dot; // a runtime in tg: chosen_theme holds a typepath, and `chosen_theme?.name` reads a var of a type
-        dot.Add(span_notice(I18n.T("Use in hand to change the linked dimension. Current dimension: [].", I18n.T("None, output will be random"))));
+        dot.Add(span_notice(I18n.T(Tx.use_in_hand_to_change_the_linked, I18n.T(Tx.none_output_will_be_random))));
         return dot;
     }
 
@@ -869,7 +870,7 @@ public partial class obj_item_bombcore_dimensional : obj_item_bombcore
             chosen_theme = picked;
         if (chosen_theme != null)
             return dot; // a runtime in tg: `chosen_theme?.name` reads a var of a typepath
-        balloon_alert(user, I18n.T("set to []", DIMENSION_CHOICE_RANDOM));
+        balloon_alert(user, I18n.T(Tx.set_to, DIMENSION_CHOICE_RANDOM));
         return dot;
     }
 
@@ -930,7 +931,7 @@ public partial class obj_item_syndicatedetonator : obj_item
                 existent++;
             }
             playsound(user, Dm.resource("sound/machines/click.ogg"), 20, TRUE);
-            to_chat(user, span_notice(I18n.T("[] found, [] triggered.", existent, detonated)));
+            to_chat(user, span_notice(I18n.T(Tx.found_triggered, existent, detonated)));
             if (Dm.truthy(detonated))
             {
                 detonated--;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_megafauna__megafauna;
 
 namespace Anomaly.Core.Tg;
 
@@ -148,8 +149,8 @@ public partial class mob_living_simple_animal_hostile_megafauna : mob_living_sim
     public virtual void celebrate_kill(mob_living L = null)
     {
         visible_message(
-            span_danger(I18n.T("[] disembowels []!", this, L)),
-            span_userdanger(I18n.T("You feast on []'s organs, restoring your health!", L)));
+            span_danger(I18n.T(Tx.disembowels, this, L)),
+            span_userdanger(I18n.T(Tx.you_feast_on_s_organs_restoring_your, L)));
     }
 
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/_megafauna.dm:161

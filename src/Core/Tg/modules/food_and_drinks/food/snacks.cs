@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_snacks;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class obj_item_food_candy_bronx : obj_item_food_candy
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!Dm.truthy(revelation) && !isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Geeze, you need to get to get your eyes checked. You should look again...")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.geeze_you_need_to_get_to_get)));
 
             name = Dm.text("\\improper South Bronx Parasite bar");
             desc = "Lose weight, guaranteed! Caramel Mocha Flavor! WARNING: PRODUCT NOT FIT FOR HUMAN CONSUMPTION. CONTAINS LIVE DIAMPHIDIA SPECIMENS.";
@@ -130,7 +131,7 @@ public partial class obj_item_food_cnds : obj_item_food
     // tg: code/modules/food_and_drinks/food/snacks.dm:349
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is letting [] melt in [] hand! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_letting_melt_in_hand_it_looks, user, this, user.p_their(), user.p_theyre())));
         await DmTask.CompletedTask;
         return TOXLOSS;
     }

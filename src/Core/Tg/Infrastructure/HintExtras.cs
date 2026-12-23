@@ -4,6 +4,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_HintExtras;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,14 +65,14 @@ public static class HintExtras
         string use = Label(context, SCREENTIP_CONTEXT_LMB);
         // DV723: the use in hand eats held food and drinks from an open drink (tg's click on oneself), which no attack_self names
         if (use == null && ClientSeam.HeldUseOf(item) == HeldUse.OnSelf)
-            use = IS_EDIBLE(item) ? I18n.T("Eat") : I18n.T("Drink");
+            use = IS_EDIBLE(item) ? I18n.T(Tx.eat) : I18n.T(Tx.drink);
         if (use == null && (InertSeam.TgDefiningClass(item, "attack_self") is Type self && self != typeof(obj_item) || ActsOnAttackSelf(item)))
-            use = I18n.T("Use");
+            use = I18n.T(Tx.use);
         // DEVIATION(DV764): tg's line, else the click's written name; none where its tg proc does nothing now; else the generic "Alt use"
         string alt = Label(context, SCREENTIP_CONTEXT_ALT_LMB) ?? HintNames.Of(user, item, HintNames.AltClick);
         if (alt == null && !HintNames.DoesNothing(user, item, HintNames.AltClick)
             && (InertSeam.TgDefiningClass(item, "click_alt") is Type click && click != typeof(atom) || Dm.truthy(item._listen_lookup?[COMSIG_CLICK_ALT])))
-            alt = I18n.T("Alt use");
+            alt = I18n.T(Tx.alt_use);
         return (use, alt, user is mob_living_carbon_human && QuickEquips(user, item));
     }
 
@@ -89,8 +90,8 @@ public static class HintExtras
         return Dm.length(operations) switch
         {
             0 => null,
-            1 => (Dm.each<datum_radial_menu_choice>(operations).First().name as string) is { Length: > 0 } name ? name : I18n.T("Operate"),
-            _ => I18n.T("Operate"),
+            1 => (Dm.each<datum_radial_menu_choice>(operations).First().name as string) is { Length: > 0 } name ? name : I18n.T(Tx.operate),
+            _ => I18n.T(Tx.operate),
         };
     }
 
@@ -124,20 +125,20 @@ public static class HintExtras
         if (user == null || target == null || QDELETED(target))
             return clicks;
         obj_item held = user.get_active_held_item() as obj_item;
-        var left = new ScreentipHint(LEFT_CLICK, false, false, false, I18n.T("Left click"));
-        var right = new ScreentipHint(RIGHT_CLICK, false, false, false, I18n.T("Right click"));
+        var left = new ScreentipHint(LEFT_CLICK, false, false, false, I18n.T(Tx.left_click));
+        var right = new ScreentipHint(RIGHT_CLICK, false, false, false, I18n.T(Tx.right_click));
         if (held == null ? Handles(target, "attack_hand", "interact", "ui_interact") : held != target && HintNames.Of(user, target, left) != null)
             clicks.Add(left);
         if (held == target ? Handles(target, "attack_self_secondary") : held == null ? Handles(target, "attack_hand_secondary") : HintNames.Of(user, target, right) != null)
             clicks.Add(right);
         if (Handles(target, "click_ctrl", "item_ctrl_click"))
-            clicks.Add(new ScreentipHint(LEFT_CLICK, false, true, false, I18n.T("Ctrl-click")));
+            clicks.Add(new ScreentipHint(LEFT_CLICK, false, true, false, I18n.T(Tx.ctrl_click)));
         if (Handles(target, "click_alt"))
-            clicks.Add(new ScreentipHint(LEFT_CLICK, false, false, true, I18n.T("Alt-click")));
+            clicks.Add(new ScreentipHint(LEFT_CLICK, false, false, true, I18n.T(Tx.alt_click)));
         if (Handles(target, "click_alt_secondary"))
-            clicks.Add(new ScreentipHint(RIGHT_CLICK, false, false, true, I18n.T("Alt+right click")));
+            clicks.Add(new ScreentipHint(RIGHT_CLICK, false, false, true, I18n.T(Tx.alt_right_click)));
         if (Handles(target, "click_ctrl_shift"))
-            clicks.Add(new ScreentipHint(LEFT_CLICK, true, true, false, I18n.T("Ctrl+Shift-click")));
+            clicks.Add(new ScreentipHint(LEFT_CLICK, true, true, false, I18n.T(Tx.ctrl_shift_click)));
         return clicks;
     }
 

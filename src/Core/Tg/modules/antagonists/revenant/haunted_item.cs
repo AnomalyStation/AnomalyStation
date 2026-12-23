@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_revenant_haunted_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -142,7 +143,7 @@ public partial class datum_component_haunted_item : datum_component
                 return null;
         }
 
-        attacker.visible_message(span_warning(I18n.T("[] dispells the ghostly energy from []!", attacker, source)), span_warning(I18n.T("You dispel the ghostly energy from []!", source)));
+        attacker.visible_message(span_warning(I18n.T(Tx.dispells_the_ghostly_energy_from, attacker, source)), span_warning(I18n.T(Tx.you_dispel_the_ghostly_energy_from, source)));
         clear_haunting();
         return COMPONENT_NO_AFTERATTACK;
     }
@@ -173,8 +174,8 @@ public static partial class GlobalProcs
                 Dm.named("haunt_color", "#52336e"),
                 Dm.named("haunt_duration", duration),
                 Dm.named("aggro_radius", range),
-                Dm.named("spawn_message", span_revenwarning(I18n.T("[] slowly rises upward, hanging menacingly in the air...", object_to_possess))),
-                Dm.named("despawn_message", span_revenwarning(I18n.T("[] settles to the floor, lifeless and unmoving.", object_to_possess)))));
+                Dm.named("spawn_message", span_revenwarning(I18n.T(Tx.slowly_rises_upward_hanging_menacingly_i, object_to_possess))),
+                Dm.named("despawn_message", span_revenwarning(I18n.T(Tx.settles_to_the_floor_lifeless_and_unmovi, object_to_possess)))));
         }
     }
 }

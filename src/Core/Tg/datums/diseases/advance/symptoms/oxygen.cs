@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_oxygen;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,14 +41,14 @@ public partial class datum_symptom_oxygen : datum_symptom
             infected_mob.losebreath = max(0, infected_mob.losebreath - 4);
             await infected_mob.adjust_oxy_loss(-7);
             if (prob(base_message_chance))
-                to_chat(infected_mob, span_notice(I18n.T("You realize you haven't been breathing.")));
+                to_chat(infected_mob, span_notice(I18n.T(Tx.you_realize_you_havent_been_breathing)));
             if (Dm.truthy(regenerate_blood))
                 infected_mob.adjust_blood_volume(1, maximum: BLOOD_VOLUME_NORMAL);
         }
         else
         {
             if (prob(base_message_chance))
-                to_chat(infected_mob, span_notice(I18n.T("Your lungs feel great.")));
+                to_chat(infected_mob, span_notice(I18n.T(Tx.your_lungs_feel_great)));
         }
         return dot;
     }
@@ -65,13 +66,13 @@ public partial class datum_symptom_oxygen : datum_symptom
         {
             ADD_TRAIT(infected_mob, TRAIT_NOBREATH, DISEASE_TRAIT);
             if (advanced_disease.stage == 4)
-                to_chat(infected_mob, span_notice(I18n.T("You don't feel the need to breathe anymore.")));
+                to_chat(infected_mob, span_notice(I18n.T(Tx.you_dont_feel_the_need_to_breathe)));
         }
         else
         {
             REMOVE_TRAIT(infected_mob, TRAIT_NOBREATH, DISEASE_TRAIT);
             if (Dm.truthy(advanced_disease.stage_peaked) && advanced_disease.stage == 3)
-                to_chat(infected_mob, span_notice(I18n.T("You feel the need to breathe again.")));
+                to_chat(infected_mob, span_notice(I18n.T(Tx.you_feel_the_need_to_breathe_again)));
         }
         return TRUE;
     }

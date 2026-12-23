@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_alien_say;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class mob_living : mob
         string hivemind_spans = "alien";
         if (Dm.truthy(big_voice))
             hivemind_spans += " big";
-        string rendered = I18n.T("<i><span class='[]'>Hivemind, [] <span class='message'>[]</span></span></i>", hivemind_spans, span_name(Dm.text("[]", shown_name)), message_a);
+        string rendered = I18n.T(Tx.hivemind, hivemind_spans, span_name(Dm.text("[]", shown_name)), message_a);
         foreach (mob player in Dm.each<mob>(GLOB.player_list))
         {
             if (!IS_UNCONSCIOUS_OR_CRIT(player) && Dm.truthy(player.hivecheck()))

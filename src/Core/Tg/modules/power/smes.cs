@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_smes;
 
 namespace Anomaly.Core.Tg;
 
@@ -160,18 +161,18 @@ public partial class obj_machinery_power_smes : obj_machinery_power
         object dot = null;
         dot = await base.examine(user, __extra);
 
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT(I18n.T("screwed")), Dm.truthy(panel_open) ? I18n.T("closed") : I18n.T("opened"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT(I18n.T(Tx.screwed)), Dm.truthy(panel_open) ? I18n.T(Tx.closed) : I18n.T(Tx.opened))));
         if (Dm.truthy(panel_open))
         {
             if (terminal == null)
-                Dm.append(ref dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT(I18n.T("pried")))));
-            Dm.append(ref dot, span_notice(I18n.T("It can [] to rotate.", EXAMINE_HINT(I18n.T("wrenched")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT(I18n.T(Tx.pried)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_to_rotate, EXAMINE_HINT(I18n.T(Tx.wrenched)))));
         }
 
         if (terminal == null)
-            Dm.append(ref dot, span_warning(I18n.T("A terminal that requires [] needs to be installed!.", EXAMINE_HINT(I18n.T("10 cable pieces")))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.a_terminal_that_requires_needs_to_be, EXAMINE_HINT(I18n.T(Tx.n10_cable_pieces)))));
         else if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("The terminal can be [] apart.", EXAMINE_HINT(I18n.T("cut")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_terminal_can_be_apart, EXAMINE_HINT(I18n.T(Tx.cut)))));
         return dot;
     }
 
@@ -287,25 +288,25 @@ public partial class obj_machinery_power_smes : obj_machinery_power
         if (!Dm.truthy(panel_open))
         {
             if (!Dm.truthy(silent) && user != null)
-                balloon_alert(user, I18n.T("open the maintenance panel!"));
+                balloon_alert(user, I18n.T(Tx.open_the_maintenance_panel));
             return FALSE;
         }
         if (terminal_turf.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
         {
             if (!Dm.truthy(silent) && user != null)
-                balloon_alert(user, I18n.T("remove the floor plating!"));
+                balloon_alert(user, I18n.T(Tx.remove_the_floor_plating));
             return FALSE;
         }
         if (terminal != null)
         {
             if (!Dm.truthy(silent) && user != null)
-                balloon_alert(user, I18n.T("already wired!"));
+                balloon_alert(user, I18n.T(Tx.already_wired));
             return FALSE;
         }
         if (Dm.num(installing_cable.get_amount()) < 10)
         {
             if (!Dm.truthy(silent) && user != null)
-                balloon_alert(user, I18n.T("need ten lengths of cable!"));
+                balloon_alert(user, I18n.T(Tx.need_ten_lengths_of_cable));
             return FALSE;
         }
         return TRUE;
@@ -327,7 +328,7 @@ public partial class obj_machinery_power_smes : obj_machinery_power
             float terminal_cable_layer = installing_cable.target_layer;
             if (Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK)))
             {
-                object choice = await tgui_input_list(user, I18n.T("Select Power Input Cable Layer"), I18n.T("Select Cable Layer"), GLOB.cable_name_to_layer);
+                object choice = await tgui_input_list(user, I18n.T(Tx.select_power_input_cable_layer), I18n.T(Tx.select_cable_layer), GLOB.cable_name_to_layer);
                 if (choice == null
                     || !Dm.truthy(user.is_holding(installing_cable))
                     || !Dm.truthy(await user.Adjacent(this))
@@ -337,8 +338,8 @@ public partial class obj_machinery_power_smes : obj_machinery_power
                     return ITEM_INTERACT_BLOCKING;
                 terminal_cable_layer = Dm.num(GLOB.cable_name_to_layer[choice]);
             }
-            user.visible_message(span_notice(I18n.T("[] starts adding cables to [].", user.name, this)));
-            balloon_alert(user, I18n.T("adding cables..."));
+            user.visible_message(span_notice(I18n.T(Tx.starts_adding_cables_to, user.name, this)));
+            balloon_alert(user, I18n.T(Tx.adding_cables));
             playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
 
             //use cable
@@ -355,8 +356,8 @@ public partial class obj_machinery_power_smes : obj_machinery_power
                 return ITEM_INTERACT_BLOCKING;
             }
             await cable.use(10);
-            user.visible_message(span_notice(I18n.T("[] adds cables to [].", user.name, this)));
-            balloon_alert(user, I18n.T("cables added"));
+            user.visible_message(span_notice(I18n.T(Tx.adds_cables_to, user.name, this)));
+            balloon_alert(user, I18n.T(Tx.cables_added));
 
             //build the terminal and link it to the network
             terminal = Dm.@new<obj_machinery_power_terminal>(turf);
@@ -401,7 +402,7 @@ public partial class obj_machinery_power_smes : obj_machinery_power
     {
         if (terminal != null)
         {
-            balloon_alert(user, I18n.T("remove the power terminal!"));
+            balloon_alert(user, I18n.T(Tx.remove_the_power_terminal));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -431,13 +432,13 @@ public partial class obj_machinery_power_smes : obj_machinery_power
                 {
                     terminal = term;
                     terminal.master = this;
-                    to_chat(user, span_notice(I18n.T("Terminal found.")));
+                    to_chat(user, span_notice(I18n.T(Tx.terminal_found)));
                     await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(BROKEN)));
                     update_appearance(UPDATE_OVERLAYS);
                     return ITEM_INTERACT_SUCCESS;
                 }
             }
-            to_chat(user, span_alert(I18n.T("No power terminal found.")));
+            to_chat(user, span_alert(I18n.T(Tx.no_power_terminal_found)));
         }
         return dot;
     }
@@ -447,7 +448,7 @@ public partial class obj_machinery_power_smes : obj_machinery_power
     {
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open panel first!"));
+            balloon_alert(user, I18n.T(Tx.open_panel_first));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.cable_layer_act(user, tool);

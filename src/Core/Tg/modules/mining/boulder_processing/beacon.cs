@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_boulder_processing_beacon;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_boulder_beacon : obj_item
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         await DmTask.CompletedTask;
-        visible_message(span_warning(I18n.T("\\The [] begins to beep loudly!", this)));
+        visible_message(span_warning(I18n.T(Tx.begins_to_beep_loudly, this)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(launch_payload)), 1 * SECONDS, file: "code/modules/mining/boulder_processing/beacon.dm", line: 12);
         return null;
     }

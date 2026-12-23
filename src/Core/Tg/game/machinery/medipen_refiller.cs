@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_medipen_refiller;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,7 +93,7 @@ public partial class obj_machinery_medipen_refiller : obj_machinery
 
         if (Dm.truthy(DOING_INTERACTION(user, this)))
         {
-            balloon_alert(user, I18n.T("already interacting!"));
+            balloon_alert(user, I18n.T(Tx.already_interacting));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -101,17 +102,17 @@ public partial class obj_machinery_medipen_refiller : obj_machinery
             var reagent_container = (obj_item_reagent_containers)tool;
             if (!Dm.truthy(length(((datum_reagents)reagent_container.reagents).reagent_list)))
             {
-                balloon_alert(user, I18n.T("nothing to transfer!"));
+                balloon_alert(user, I18n.T(Tx.nothing_to_transfer));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             object units = await ((datum_reagents)reagent_container.reagents).trans_to(this, reagent_container.amount_per_transfer_from_this, transferred_by: user);
             if (Dm.truthy(units))
             {
-                balloon_alert(user, I18n.T("[] units transferred", units));
+                balloon_alert(user, I18n.T(Tx.units_transferred, units));
                 return ITEM_INTERACT_SUCCESS;
             }
-            balloon_alert(user, I18n.T("reagent storage full!"));
+            balloon_alert(user, I18n.T(Tx.reagent_storage_full));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -119,19 +120,19 @@ public partial class obj_machinery_medipen_refiller : obj_machinery
         {
             if (!Dm.truthy(LAZYFIND(allowed_pens, medipen.type)))
             {
-                balloon_alert(user, I18n.T("medipen incompatible!"));
+                balloon_alert(user, I18n.T(Tx.medipen_incompatible));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.truthy(length((medipen.reagents as datum_reagents)?.reagent_list)))
             {
-                balloon_alert(user, I18n.T("medipen full!"));
+                balloon_alert(user, I18n.T(Tx.medipen_full));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(((datum_reagents)reagents).has_reagent(allowed_pens[medipen.type], 10)))
             {
-                balloon_alert(user, I18n.T("not enough reagents!"));
+                balloon_alert(user, I18n.T(Tx.not_enough_reagents));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -141,7 +142,7 @@ public partial class obj_machinery_medipen_refiller : obj_machinery
                 medipen.used_up = FALSE;
                 await medipen.add_initial_reagents();
                 await ((datum_reagents)reagents).remove_reagent(allowed_pens[medipen.type], 10);
-                balloon_alert(user, I18n.T("refilled"));
+                balloon_alert(user, I18n.T(Tx.refilled));
                 await use_energy(active_power_usage);
             }
             cut_overlays();
@@ -153,10 +154,10 @@ public partial class obj_machinery_medipen_refiller : obj_machinery
     // tg: code/game/machinery/medipen_refiller.dm:113
     public override async DmTask<object> plunger_act(obj_item_plunger attacking_plunger = null, mob_living user = null, object reinforced = null)
     {
-        user.balloon_alert_to_viewers(I18n.T("furiously plunging..."), I18n.T("plunging medipen refiller..."));
+        user.balloon_alert_to_viewers(I18n.T(Tx.furiously_plunging), I18n.T(Tx.plunging_medipen_refiller));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
             return TRUE;
-        user.balloon_alert_to_viewers(I18n.T("finished plunging"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.finished_plunging));
         await ((datum_reagents)reagents).expose(get_turf(this), TOUCH);
         await ((datum_reagents)reagents).clear_reagents();
         return TRUE;

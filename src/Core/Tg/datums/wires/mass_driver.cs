@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_mass_driver;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,12 +32,12 @@ public partial class datum_wires_mass_driver : datum_wires
         if (Dm.eq(wire, WIRE_LAUNCH))
         {
             await the_mass_driver.drive();
-            holder.visible_message(span_notice(I18n.T("The drive mechanism activates.")));
+            holder.visible_message(span_notice(I18n.T(Tx.the_drive_mechanism_activates)));
         }
         else if (Dm.eq(wire, WIRE_SAFETIES))
         {
             the_mass_driver.power = 3;
-            holder.visible_message(span_notice(I18n.T("You hear a worrying whirring noise emitting from the mass driver.")));
+            holder.visible_message(span_notice(I18n.T(Tx.you_hear_a_worrying_whirring_noise_emitt)));
         }
     }
 
@@ -50,7 +51,7 @@ public partial class datum_wires_mass_driver : datum_wires
             if (Dm.num(the_mass_driver.power) > 1)
             {
                 the_mass_driver.power = 1;
-                holder.visible_message(span_notice(I18n.T("The whirring noise emitting from the mass driver stops.")));
+                holder.visible_message(span_notice(I18n.T(Tx.the_whirring_noise_emitting_from_the_mas)));
             }
         }
     }

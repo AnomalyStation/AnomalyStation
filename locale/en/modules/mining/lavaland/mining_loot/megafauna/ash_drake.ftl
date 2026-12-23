@@ -1,0 +1,11 @@
+you-just-recently-called-out-for-aid = You just recently called out for aid. You don't want to annoy the spirits!
+you-call-out-for-aid-attempting-to = You call out for aid, attempting to summon spirits to your side.
+is-raising = { $a1 } is raising { $a2 } { $a3 }!
+strikes-with-the-force-of-vengeful-spiri = { $a1 } strikes with the force of { $a2 } vengeful spirits!
+is-protected-by-a-ring-of-ghosts = { $a1 } is protected by a ring of { $a2 } ghosts!
+your-appearance-morphs-to-that-of-a = Your appearance morphs to that of a very small humanoid ash dragon! You get to look like a freak with just a fragment of their abilities.
+your-flesh-begins-to-melt-miraculously-y = Your flesh begins to melt! Miraculously, you seem fine otherwise.
+power-courses-through-you-you-can-now = Power courses through you! You can now shift your form at will.
+you-feel-like-you-could-walk-straight = You feel like you could walk straight through lava now.
+turns-the-into = { $a1 } turns the { $a2 } into { $a3 }!
+points-at = { $a1 } points { $a2 } at { $a3 }!

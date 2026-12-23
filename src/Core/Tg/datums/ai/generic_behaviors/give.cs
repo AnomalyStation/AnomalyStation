@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_generic_behaviors_give;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,8 +42,8 @@ public partial class datum_bt_node_ai_behavior_give : datum_bt_node_ai_behavior
         if (!Dm.truthy(Waiting.NoSleep(can_give_item(living_target, held_item))))
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
         living_target.visible_message(
-            span_info(I18n.T("[] starts trying to give [] to []!", pawn, held_item, living_target)),
-            span_warning(I18n.T("[] tries to give you []!", pawn, held_item))
+            span_info(I18n.T(Tx.starts_trying_to_give_to, pawn, held_item, living_target)),
+            span_warning(I18n.T(Tx.tries_to_give_you, pawn, held_item))
         );
         give_target = living_target;
         give_held_item = held_item;

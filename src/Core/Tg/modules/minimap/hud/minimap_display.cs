@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_minimap_hud_minimap_display;
 
 namespace Anomaly.Core.Tg;
 
@@ -606,7 +607,7 @@ public partial class atom_movable_screen_minimap_display : atom_movable_screen
             return;
         drawing.clear_canvas(minimap?.base_map);
         log_minimap_drawing(Dm.text("[] cleared the minimap canvas on z-level []", key_name(user), minimap?.z));
-        to_chat(user, span_warning(I18n.T("Cleared all minimap drawings.")));
+        to_chat(user, span_warning(I18n.T(Tx.cleared_all_minimap_drawings)));
     }
 
     // tg: code/modules/minimap/hud/minimap_display.dm:448
@@ -627,7 +628,7 @@ public partial class atom_movable_screen_minimap_display : atom_movable_screen
         refresh_visible_annotations();
         sync_visible_objects(current_z);
         object user_name = user != null ? key_name(user) : "System";
-        to_chat(user, span_warning(I18n.T("Cleared all [] annotations on z-level [].", annotation_type_name, current_z)));
+        to_chat(user, span_warning(I18n.T(Tx.cleared_all_annotations_on_z_level, annotation_type_name, current_z)));
         log_minimap_drawing(Dm.text("[] has cleared all [] annotations on z-level []", user_name, annotation_type_name, current_z));
     }
 
@@ -637,13 +638,13 @@ public partial class atom_movable_screen_minimap_display : atom_movable_screen
         float x = clamp(MINIMAP_ICON_TO_WORLD(Dm.num(icon_x), Dm.num(minimap.min_x)), 1, world.maxx);
         float y = clamp(MINIMAP_ICON_TO_WORLD(Dm.num(icon_y), Dm.num(minimap.min_y)), 1, world.maxy);
         string area_name = AreaNameAt(minimap, x, y);
-        object label_text = await tgui_input_text(user, I18n.T("What would you like the label at [] to say?", area_name), I18n.T("Add Label"), max_length: 25);
+        object label_text = await tgui_input_text(user, I18n.T(Tx.what_would_you_like_the_label_at, area_name), I18n.T(Tx.add_label), max_length: 25);
         if (!Dm.truthy(label_text) || QDELETED(this))
             return;
         DmList filter_result = is_ic_filtered(label_text);
         if (filter_result != null)
         {
-            to_chat(user, span_warning(I18n.T("That label contained a word prohibited in IC chat! Consider reviewing the server rules.\n<span replaceRegex='show_filtered_ic_chat'>\"[]\"</span>", label_text)));
+            to_chat(user, span_warning(I18n.T(Tx.that_label_contained_a_word_prohibited_i, label_text)));
             SSblackbox.record_feedback("tally", "ic_blocked_words", 1, LOWER_TEXT(datum_controller_configuration.ic_filter_regex.match));
             REPORT_CHAT_FILTER_TO_USER(this, filter_result); // tg reports to the display itself, which has no chat: kept
             log_filter("IC", label_text, filter_result);

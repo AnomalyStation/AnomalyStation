@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_earthquake;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class datum_round_event_earthquake : datum_round_event
     public override async DmTask<object> start()
     {
         notify_ghosts(
-            I18n.T("The earthquake's epicenter has been located: []!", get_area_name(epicenter)),
+            I18n.T(Tx.the_earthquakes_epicenter_has_been_locat, get_area_name(epicenter)),
             source: epicenter,
             header: "Rumble Rumble Rumble!"
         );
@@ -159,14 +160,14 @@ public partial class datum_round_event_earthquake : datum_round_event
                 {
                     await quake_victim.Knockdown(7 * SECONDS);
                     await quake_victim.Paralyze(5 * SECONDS);
-                    to_chat(quake_victim, span_warning(I18n.T("The ground quakes violently beneath you, throwing you off your feet!")));
+                    to_chat(quake_victim, span_warning(I18n.T(Tx.the_ground_quakes_violently_beneath_you)));
                 }
             }
             foreach (turf turf_to_quake in Dm.each<turf>(underbelly))
             {
                 turf_to_quake.Shake(pixelshiftx: 0.5f, pixelshifty: 0.5f, duration: 1 * SECONDS);
                 foreach (mob_living_carbon quake_victim in Dm.each<mob_living_carbon>(turf_to_quake.contents.Copy()))
-                    to_chat(quake_victim, span_warning(I18n.T("Damn, I wonder what that rumbling noise is?"))); ///You're about to find out
+                    to_chat(quake_victim, span_warning(I18n.T(Tx.damn_i_wonder_what_that_rumbling_noise))); ///You're about to find out
             }
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_verbs_adminhelp;
 
 namespace Anomaly.Core.Tg;
 
@@ -393,7 +394,7 @@ public partial class datum_admin_help : datum
         if (Dm.truthy(urgent))
         {
             object extra_message = config.Get(typeof(datum_config_entry_string_urgent_ahelp_message)); // CONFIG_GET(string/urgent_ahelp_message)
-            to_chat(initiator, span_boldwarning(I18n.T("Notified admins to prioritize your ticket")));
+            to_chat(initiator, span_boldwarning(I18n.T(Tx.notified_admins_to_prioritize_your_ticke)));
             datum_discord_embed embed = format_embed_discord(message);
             embed.content = extra_message;
             embed.footer = "This player requested an admin";
@@ -405,7 +406,7 @@ public partial class datum_admin_help : datum
         log_admin_private(Dm.text("Ticket #[]: []: [] - heard by [] non-AFK admins who have +BAN.", id, key_name(initiator), name, admin_number_present));
         if (admin_number_present <= 0)
         {
-            to_chat(initiator, span_notice(I18n.T("No active admins are online, your adminhelp was sent to admins who are available through IRC or Discord.")), confidential: TRUE);
+            to_chat(initiator, span_notice(I18n.T(Tx.no_active_admins_are_online_your_adminhe)), confidential: TRUE);
             heard_by_no_admins = TRUE;
             object regular_webhook_url = config.Get(typeof(datum_config_entry_string_regular_adminhelp_webhook_url)); // CONFIG_GET(string/regular_adminhelp_webhook_url)
             if (Dm.truthy(regular_webhook_url) && (!Dm.truthy(urgent) || !Dm.eq(regular_webhook_url, config.Get(typeof(datum_config_entry_string_urgent_adminhelp_webhook_url)))))
@@ -552,13 +553,13 @@ public partial class datum_admin_help : datum
     {
         if (Dm.eq(state, AHELP_ACTIVE))
         {
-            to_chat(usr, span_warning(I18n.T("This ticket is already open.")), confidential: TRUE);
+            to_chat(usr, span_warning(I18n.T(Tx.this_ticket_is_already_open)), confidential: TRUE);
             return;
         }
 
         if (GLOB.ahelp_tickets.CKey2ActiveTicket(initiator_ckey) != null)
         {
-            to_chat(usr, span_warning(I18n.T("This user already has an active ticket, cannot reopen this one.")), confidential: TRUE);
+            to_chat(usr, span_warning(I18n.T(Tx.this_user_already_has_an_active_ticket)), confidential: TRUE);
             return;
         }
 
@@ -636,7 +637,7 @@ public partial class datum_admin_help : datum
             _addtimer(Dm.@new<datum_callback>(initiator, nameof(client.giveadminhelpverb)), 5 * SECONDS, file: "code/modules/admin/verbs/adminhelp.dm", line: 508);
 
         AddInteraction(Dm.text("<font color='green'>Resolved by [].</font>", key_name), player_message: "<font color='green'>Ticket resolved!</font>");
-        to_chat(initiator, span_adminhelp(I18n.T("Your ticket has been resolved by an admin. The Adminhelp verb will be returned to you shortly.")), confidential: TRUE);
+        to_chat(initiator, span_adminhelp(I18n.T(Tx.your_ticket_has_been_resolved_by_an)), confidential: TRUE);
         if (!Dm.truthy(silent))
         {
             SSblackbox.record_feedback("tally", "ahelp_stats", 1, "resolved");
@@ -661,9 +662,9 @@ public partial class datum_admin_help : datum
 
             Dm.output_to(initiator, sound(Dm.resource("sound/effects/adminhelp.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
 
-            to_chat(initiator, I18n.T("<font color='red' size='4'><b>- AdminHelp Rejected! -</b></font>"), confidential: TRUE);
-            to_chat(initiator, I18n.T("<font color='red'><b>Your admin help was rejected.</b> The adminhelp verb has been returned to you so that you may try again.</font>"), confidential: TRUE);
-            to_chat(initiator, I18n.T("Please try to be calm, clear, and descriptive in admin helps, do not assume the admin has seen any related events, and clearly state the names of anybody you are reporting."), confidential: TRUE);
+            to_chat(initiator, I18n.T(Tx.adminhelp_rejected), confidential: TRUE);
+            to_chat(initiator, I18n.T(Tx.your_admin_help_was_rejected_the_adminhe), confidential: TRUE);
+            to_chat(initiator, I18n.T(Tx.please_try_to_be_calm_clear_and), confidential: TRUE);
         }
 
         SSblackbox.record_feedback("tally", "ahelp_stats", 1, "rejected");
@@ -683,8 +684,8 @@ public partial class datum_admin_help : datum
         if (!Dm.eq(state, AHELP_ACTIVE))
             return;
 
-        string msg = I18n.T("<font color='red' size='4'><b>- AdminHelp marked as IC issue! -</b></font><br>");
-        msg += I18n.T("<font color='red'>Your issue has been determined by an administrator to be an in character issue and does NOT require administrator intervention at this time. For further resolution you should pursue options that are in character.</font>");
+        string msg = I18n.T(Tx.adminhelp_marked_as_ic_issue);
+        msg += I18n.T(Tx.your_issue_has_been_determined_by_an);
 
         if (initiator != null)
             to_chat(initiator, msg, confidential: TRUE);
@@ -938,7 +939,7 @@ public partial class client : datum
     public virtual async DmTask __gvb_adminhelp(DmList structured_args = null)
     {
         await GLOB.admin_help_ui_handler.ui_interact(mob);
-        to_chat(this, span_boldnotice(Dm.text(I18n.T("Adminhelp failing to open or work? <a href='byond://?src=[];tguiless_adminhelp=1'>Click here</a>"), REF(this))));
+        to_chat(this, span_boldnotice(Dm.text(I18n.T(Tx.adminhelp_failing_to_open_or_work_click), REF(this))));
     }
 
     // tg: code/modules/admin/verbs/adminhelp.dm:804  the verb proc
@@ -976,7 +977,7 @@ public partial class client : datum
             }
 
             // client had no tickets this round
-            to_chat(this, span_warning(I18n.T("You have not had an ahelp ticket this round.")));
+            to_chat(this, span_warning(I18n.T(Tx.you_have_not_had_an_ahelp_ticket)));
             return;
         }
 
@@ -1060,7 +1061,7 @@ public partial class datum_admin_help_ui_handler : datum
     {
         if (Dm.truthy(GLOB.say_disabled)) //This is here to try to identify lag problems
         {
-            to_chat(usr, span_danger(I18n.T("Speech is currently admin-disabled.")), confidential: TRUE);
+            to_chat(usr, span_danger(I18n.T(Tx.speech_is_currently_admin_disabled)), confidential: TRUE);
             return;
         }
 
@@ -1070,7 +1071,7 @@ public partial class datum_admin_help_ui_handler : datum
         //handle muting and automuting
         if (Dm.truthy(Dm.bitand(user_client.prefs.muted, MUTE_ADMINHELP)))
         {
-            to_chat(user_client, span_danger(I18n.T("Error: Admin-PM: You cannot send adminhelps (Muted).")), confidential: TRUE);
+            to_chat(user_client, span_danger(I18n.T(Tx.error_admin_pm_you_cannot_send_adminhelp)), confidential: TRUE);
             return;
         }
         if (Dm.truthy(user_client.handle_spam_prevention(message, MUTE_ADMINHELP)))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_organ_sets_gondola_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_organ_heart_gondola : obj_item_organ_heart
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_gondola)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_They radiate%PRONOUN_s an aura of serenity.")));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_they_radiate_pronoun_s_an_aura)));
         Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_blocker)));
         return dot;
     }
@@ -58,7 +59,7 @@ public partial class obj_item_organ_tongue_gondola : obj_item_organ_tongue
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their mouth is permanently affixed into a relaxed smile."), BODY_ZONE_PRECISE_MOUTH));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_mouth_is_permanently_affix), BODY_ZONE_PRECISE_MOUTH));
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_gondola)));
         return dot;
     }
@@ -90,8 +91,8 @@ public partial class obj_item_organ_liver_gondola : obj_item_organ_liver
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_organ_set_bonus), typeof(datum_status_effect_organ_set_bonus_gondola)));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their left arm has small needles breaching the skin all over it."), BODY_ZONE_L_ARM));
-        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T("%PRONOUN_Their right arm has small needles breaching the skin all over it."), BODY_ZONE_R_ARM));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_left_arm_has_small_needles), BODY_ZONE_L_ARM));
+        Waiting.NoSleep(AddElement(typeof(datum_element_noticable_organ), I18n.T(Tx.pronoun_their_right_arm_has_small_needle), BODY_ZONE_R_ARM));
         return dot;
     }
 
@@ -103,12 +104,12 @@ public partial class obj_item_organ_liver_gondola : obj_item_organ_liver
         bool has_left = Dm.truthy(liver_owner.has_left_hand(check_disabled: FALSE));
         bool has_right = Dm.truthy(liver_owner.has_right_hand(check_disabled: FALSE));
         if (has_left && has_right)
-            to_chat(liver_owner, span_warning(I18n.T("Your arms grow terribly weak as small, needle-like pricks grow all over them!")));
+            to_chat(liver_owner, span_warning(I18n.T(Tx.your_arms_grow_terribly_weak_as_small)));
         else if (has_left || has_right)
-            to_chat(liver_owner, span_warning(I18n.T("Your arm grows terribly weak as small, needle-like pricks grow all over it!")));
+            to_chat(liver_owner, span_warning(I18n.T(Tx.your_arm_grows_terribly_weak_as_small)));
         else
-            to_chat(liver_owner, span_warning(I18n.T("You feel like something would be happening to your arms right now... if you still had them.")));
-        to_chat(liver_owner, span_notice(I18n.T("Hugging a target will pacify them, but you won't be able to carry much of anything anymore.")));
+            to_chat(liver_owner, span_warning(I18n.T(Tx.you_feel_like_something_would_be_happeni)));
+        to_chat(liver_owner, span_notice(I18n.T(Tx.hugging_a_target_will_pacify_them_but)));
         RegisterSignal(liver_owner, COMSIG_HUMAN_EQUIPPING_ITEM, nameof(on_owner_equipping_item));
         RegisterSignal(liver_owner, COMSIG_LIVING_TRY_PULL, nameof(on_owner_try_pull));
         RegisterSignal(liver_owner, COMSIG_CARBON_HELPED, nameof(on_hug));
@@ -130,7 +131,7 @@ public partial class obj_item_organ_liver_gondola : obj_item_organ_liver
     {
         if (Dm.num(equip_target.w_class) > WEIGHT_CLASS_TINY)
         {
-            equip_target.balloon_alert(owner, I18n.T("too weak to hold this!"));
+            equip_target.balloon_alert(owner, I18n.T(Tx.too_weak_to_hold_this));
             return COMPONENT_BLOCK_EQUIP;
         }
         return null;
@@ -146,7 +147,7 @@ public partial class obj_item_organ_liver_gondola : obj_item_organ_liver
             mob_living living_target = target as mob_living;
             if (living_target.mob_size > MOB_SIZE_TINY)
             {
-                living_target.balloon_alert(owner, I18n.T("too weak to pull this!"));
+                living_target.balloon_alert(owner, I18n.T(Tx.too_weak_to_pull_this));
                 return COMSIG_LIVING_CANCEL_PULL;
             }
         }
@@ -155,7 +156,7 @@ public partial class obj_item_organ_liver_gondola : obj_item_organ_liver
             obj_item item_target = target as obj_item;
             if (Dm.num(item_target.w_class) > WEIGHT_CLASS_TINY)
             {
-                item_target.balloon_alert(owner, I18n.T("too weak to pull this!"));
+                item_target.balloon_alert(owner, I18n.T(Tx.too_weak_to_pull_this));
                 return COMSIG_LIVING_CANCEL_PULL;
             }
         }
@@ -173,6 +174,6 @@ public partial class obj_item_organ_liver_gondola : obj_item_organ_liver
         if (Dm.@in(BODY_ZONE_R_ARM, covered_body_zones))
             pax_injected -= 2;
         if (pax_injected > 0 && hugged.reagents is datum_reagents reagents && Dm.truthy(Waiting.NoSleep(reagents.add_reagent(typeof(datum_reagent_pax), pax_injected))))
-            to_chat(hugged, span_warning(I18n.T("You feel a tiny prick!")));
+            to_chat(hugged, span_warning(I18n.T(Tx.you_feel_a_tiny_prick)));
     }
 }

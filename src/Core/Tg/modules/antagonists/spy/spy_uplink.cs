@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_spy_spy_uplink;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,9 +80,9 @@ public partial class datum_component_spy_uplink : datum_component
     {
         if (!Dm.truthy(is_our_spy(user)))
             return;
-        Dm.append(ref examine_list, span_notice(I18n.T("You recognize this as your <i>spy uplink</i>.")));
-        Dm.append(ref examine_list, span_notice(I18n.T("- [] to view your bounty list.", EXAMINE_HINT(I18n.T("Use it in hand")))));
-        Dm.append(ref examine_list, span_notice(I18n.T("- [] with it on a bounty target to claim it.", EXAMINE_HINT(I18n.T("Right click")))));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_recognize_this_as_your_spy_uplink)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.to_view_your_bounty_list, EXAMINE_HINT(I18n.T(Tx.use_it_in_hand)))));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.with_it_on_a_bounty_target_to, EXAMINE_HINT(I18n.T(Tx.right_click)))));
     }
 
     // tg: code/modules/antagonists/spy/spy_uplink.dm:51
@@ -128,12 +129,12 @@ public partial class datum_component_spy_uplink : datum_component
                 continue;
             if (Dm.truthy(bounty.claimed))
             {
-                stealing.balloon_alert(spy, I18n.T("bounty already claimed!"));
+                stealing.balloon_alert(spy, I18n.T(Tx.bounty_already_claimed));
                 return TRUE;
             }
             if (Dm.truthy(DOING_INTERACTION(spy, REF(this))))
             {
-                spy.balloon_alert(spy, I18n.T("already scanning!")); // Only shown if they're trying to scan two valid targets
+                spy.balloon_alert(spy, I18n.T(Tx.already_scanning)); // Only shown if they're trying to scan two valid targets
                 return TRUE;
             }
             stealing.SEND_SIGNAL(COMSIG_MOVABLE_SPY_STEALING, Dm.list(stealing, spy, bounty));
@@ -151,7 +152,7 @@ public partial class datum_component_spy_uplink : datum_component
         object dot = null;
         if (!isturf(stealing.loc) && stealing.loc != spy)
         {
-            to_chat(spy, span_warning(I18n.T("Your uplink blinks red: [] cannot be extracted from there.", stealing)));
+            to_chat(spy, span_warning(I18n.T(Tx.your_uplink_blinks_red_cannot_be_extract, stealing)));
             return FALSE;
         }
 
@@ -195,19 +196,19 @@ public partial class datum_component_spy_uplink : datum_component
     public virtual async DmTask<object> steal_process(atom_movable stealing = null, mob_living spy = null, datum_spy_bounty bounty = null)
     {
         spy.visible_message(
-            span_warning(I18n.T("[] starts scanning [] with a strange device...", spy, stealing)),
-            span_notice(I18n.T("You start scanning [], preparing it for extraction.", stealing)));
+            span_warning(I18n.T(Tx.starts_scanning_with_a_strange_device, spy, stealing)),
+            span_notice(I18n.T(Tx.you_start_scanning_preparing_it_for_extr, stealing)));
 
         if (!Dm.truthy(await do_after(spy, bounty.theft_time, stealing, interaction_key: REF(this), cog_icon: null)))
             return FALSE;
         if (Dm.truthy(bounty.claimed))
         {
-            to_chat(spy, span_warning(I18n.T("Your uplink blinks red: The bounty for [] has been claimed by another spy!", stealing)));
+            to_chat(spy, span_warning(I18n.T(Tx.your_uplink_blinks_red_the_bounty_for, stealing)));
             return FALSE;
         }
         if (Dm.truthy(spy.is_holding(stealing as obj_item)) && !Dm.truthy(await spy.dropItemToGround(stealing as obj_item)))
         {
-            to_chat(spy, span_warning(I18n.T("Your uplink blinks red: [] seems stuck to your hand!", stealing)));
+            to_chat(spy, span_warning(I18n.T(Tx.your_uplink_blinks_red_seems_stuck_to, stealing)));
             return FALSE;
         }
 
@@ -226,8 +227,8 @@ public partial class datum_component_spy_uplink : datum_component
         if (isitem(reward))
             await spy.put_in_hands(reward as obj_item);
 
-        to_chat(spy, span_notice(I18n.T("Bounty complete! You have been rewarded with \\a [].[]", reward,
-            reward.loc == spy ? "" : I18n.T(" <i>Find it at your feet.</i>"))));
+        to_chat(spy, span_notice(I18n.T(Tx.bounty_complete_you_have_been_rewarded_w, reward,
+            reward.loc == spy ? "" : I18n.T(Tx.find_it_at_your_feet))));
 
         playsound(parent as atom, Dm.resource("sound/machines/wewewew.ogg"), 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
 

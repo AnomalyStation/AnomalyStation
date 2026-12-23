@@ -12,6 +12,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_telescreen;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,14 +51,14 @@ public partial class obj_machinery_computer_security_telescreen_entertainment : 
     // tg: code/game/machinery/computer/telescreen.dm:57
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Toggle mute button");
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.toggle_mute_button);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/machinery/computer/telescreen.dm:61
     public override async DmTask<object> click_ctrl(mob user = null)
     {
-        balloon_alert(user, Dm.truthy(speakers.should_be_listening) ? I18n.T("muted") : I18n.T("unmuted"));
+        balloon_alert(user, Dm.truthy(speakers.should_be_listening) ? I18n.T(Tx.muted) : I18n.T(Tx.unmuted));
         speakers.toggle_mute();
         return CLICK_ACTION_SUCCESS;
     }
@@ -84,8 +85,8 @@ public partial class obj_machinery_computer_security_telescreen_entertainment : 
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, Dm.truthy(length(network)) ? span_notice(I18n.T("The TV is broadcasting something!")) : span_notice(I18n.T("<i>There's nothing on TV.</i>")));
-        Dm.append(ref dot, span_notice(I18n.T("The volume is currently [].", Dm.truthy(speakers.should_be_listening) ? I18n.T("on") : I18n.T("off"))));
+        Dm.append(ref dot, Dm.truthy(length(network)) ? span_notice(I18n.T(Tx.the_tv_is_broadcasting_something)) : span_notice(I18n.T(Tx.theres_nothing_on_tv)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_volume_is_currently, Dm.truthy(speakers.should_be_listening) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
         return dot;
     }
 
@@ -277,7 +278,7 @@ public partial class obj_item_assembly_control_showtime : obj_item_assembly_cont
     public override async DmTask<object> activate(mob activator = null)
     {
         is_show_active = Dm.num(!Dm.truthy(is_show_active));
-        await say(I18n.T("The [] show has []", tv_show_name, Dm.truthy(is_show_active) ? I18n.T("begun") : I18n.T("ended")));
+        await say(I18n.T(Tx.the_show_has, tv_show_name, Dm.truthy(is_show_active) ? I18n.T(Tx.begun) : I18n.T(Tx.ended)));
         object announcement = Dm.truthy(is_show_active) ? pick(tv_starters) : pick(tv_enders);
         set_network_broadcast_status(tv_network_id, is_show_active, announcement);
         return null;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_ranged_flamethrower;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,7 +93,7 @@ public partial class obj_item_flamethrower : obj_item
             return NONE;
         if (Dm.truthy(HAS_TRAIT(user, TRAIT_PACIFISM)))
         {
-            to_chat(user, span_warning(I18n.T("You can't bring yourself to fire \\the []! You don't want to risk harming anyone...", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_bring_yourself_to_fire_you, this)));
             log_combat(user, interacting_with, "attempted to flamethrower", this, Dm.text("with gas mixture: {[]}, flamethrower: \"[]\" ([]), igniter: \"[]\", tank: \"[]\" and tank distribution pressure: \"[]\"", print_gas_mixture(ptank.return_analyzable_air() as datum_gas_mixture), name, this, igniter.name, ptank.name, siunit(1000 * ptank.distribute_pressure, unit: "Pa", maxdecimals: 9)) + (Dm.truthy(lit) ? " while lit" : "" + " but failed due to pacifism."));
             return ITEM_INTERACT_BLOCKING;
         }
@@ -141,7 +142,7 @@ public partial class obj_item_flamethrower : obj_item
         {
             tool.play_tool_sound(this);
             status = Dm.truthy(status) ? FALSE : TRUE;
-            to_chat(user, span_notice(I18n.T("[] is now []!", igniter, Dm.truthy(status) ? "secured" : "unsecured")));
+            to_chat(user, span_notice(I18n.T(Tx.is_now, igniter, Dm.truthy(status) ? "secured" : "unsecured")));
             update_appearance();
             return TRUE;
         }
@@ -162,7 +163,7 @@ public partial class obj_item_flamethrower : obj_item
                 return ITEM_INTERACT_BLOCKING;
             igniter = inserting_igniter;
             update_appearance();
-            balloon_alert(user, I18n.T("attached"));
+            balloon_alert(user, I18n.T(Tx.attached));
             return ITEM_INTERACT_SUCCESS;
         }
         if (istype(tool, typeof(obj_item_tank_internals_plasma)))
@@ -173,7 +174,7 @@ public partial class obj_item_flamethrower : obj_item
                     return ITEM_INTERACT_BLOCKING;
                 await ptank.forceMove(get_turf(this));
                 ptank = (obj_item_tank_internals_plasma)tool;
-                to_chat(user, span_notice(I18n.T("You swap the plasma tank in []!", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_swap_the_plasma_tank_in, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -210,7 +211,7 @@ public partial class obj_item_flamethrower : obj_item
 
         await user.put_in_hands(ptank);
         ptank = null;
-        to_chat(user, span_notice(I18n.T("You remove the plasma tank from []!", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_plasma_tank_from, this)));
         update_appearance();
         return CLICK_ACTION_SUCCESS;
     }
@@ -220,7 +221,7 @@ public partial class obj_item_flamethrower : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (ptank != null)
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] has \\a [] attached. Alt-click to remove it.", this, ptank)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.has_attached_alt_click_to_remove_it, this, ptank)));
         return dot;
     }
 
@@ -229,15 +230,15 @@ public partial class obj_item_flamethrower : obj_item
     {
         if (!Dm.truthy(ptank))
         {
-            to_chat(user, span_notice(I18n.T("Attach a plasma tank first!")));
+            to_chat(user, span_notice(I18n.T(Tx.attach_a_plasma_tank_first)));
             return;
         }
         if (!Dm.truthy(status))
         {
-            to_chat(user, span_notice(I18n.T("Secure the igniter first!")));
+            to_chat(user, span_notice(I18n.T(Tx.secure_the_igniter_first)));
             return;
         }
-        to_chat(user, span_notice(I18n.T("You [] []!", Dm.truthy(lit) ? "extinguish" : "ignite", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you, Dm.truthy(lit) ? "extinguish" : "ignite", this)));
         lit = Dm.truthy(lit) ? FALSE : TRUE;
         if (Dm.truthy(lit))
         {
@@ -348,7 +349,7 @@ public partial class obj_item_flamethrower : obj_item
     // tg: code/game/objects/items/weaponry/ranged/flamethrower.dm:271
     public virtual async DmTask intercepted_bullet_reaction(mob_living holder = null, obj_projectile bullet = null)
     {
-        holder.visible_message(span_danger(I18n.T("\\The [] hits the fuel tank on []'s [], rupturing it! What a shot!", bullet, holder, name)));
+        holder.visible_message(span_danger(I18n.T(Tx.hits_the_fuel_tank_on_s_rupturing, bullet, holder, name)));
         turf target_turf = get_turf(holder);
         holder.log_message(Dm.text("held a flamethrower tank detonated by a projectile ([])", bullet), LOG_GAME);
         await igniter.ignite_turf(this, target_turf as turf_open, release_amount: 100);

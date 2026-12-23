@@ -1,0 +1,16 @@
+place-blob-core = Place Blob Core
+attempt-to-place-your-blob-core-at = Attempt to place your blob core at this location.
+produce-blobbernaut = Produce Blobbernaut ({ $a1 })
+produces-a-strong-smart-blobbernaut-from = Produces a strong, smart blobbernaut from a factory blob for { $a1 } resources.<br>The factory blob used will become fragile and unable to produce spores.
+produce-resource-blob = Produce Resource Blob ({ $a1 })
+produces-a-resource-blob-for-resources-r = Produces a resource blob for { $a1 } resources.<br>Resource blobs will give you resources every few seconds.
+produce-node-blob = Produce Node Blob ({ $a1 })
+produces-a-node-blob-for-resources-node = Produces a node blob for { $a1 } resources.<br>Node blobs will expand and activate nearby resource and factory blobs.
+produce-factory-blob = Produce Factory Blob ({ $a1 })
+produces-a-factory-blob-for-resources-fa = Produces a factory blob for { $a1 } resources.<br>Factory blobs will produce spores every few seconds.
+free = { $a1 } (FREE)
+randomly-rerolls-your-strain-for-free = Randomly rerolls your strain for free.
+text = { $a1 } ({ $a2 })
+allows-you-to-choose-a-new-strain = Allows you to choose a new strain from { $a1 } random choices for { $a2 } resources.
+relocate-core = Relocate Core ({ $a1 })
+swaps-a-node-and-your-core-for = Swaps a node and your core for { $a1 } resources.

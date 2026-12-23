@@ -1,0 +1,16 @@
+this-boulder-would-take-more-steps-to = This boulder would take { $a1 } more steps to refine or break.
+you-can-crush-this-boulder-with-your = You can crush this boulder with your bare hands.
+can-either-be-cracked-open-by-or = { $a1 } can either be cracked open by { $a2 }, or processed into sheets with { $a3 }. Undisturbed boulders can be collected by the { $a4 }.
+boulders = Boulders
+mining-tools = mining tools
+refineries-or-smelters = refineries or smelters
+brm = BRM
+there-is-already-a-boulder-platform-here = There is already a boulder platform here!
+floats-on-forming-a-temporary-platform = \The { $a1 } floats on \the { $a2 }, forming a temporary platform!
+you-swing-at = You swing at \the { $a1 }...
+you-scrape-away-at = You scrape away at \the { $a1 }...
+you-finish-working-on-and-it-crumbles = You finish working on \the { $a1 }, and it crumbles into ore.
+is-crumbling = is crumbling!
+looks-weaker = looks weaker!
+text = \The { $a1 } { $a2 }
+something-falls-out-of = { $a1 } Something falls out of \the { $a2 }!

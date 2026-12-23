@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_fish_evolution;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,12 +101,12 @@ public partial class datum_fish_evolution : datum
         {
             string temp_reqs = "";
             if (required_temperature_min == 0)
-                temp_reqs = I18n.T("below []", required_temperature_max);
+                temp_reqs = I18n.T(Tx.below, required_temperature_max);
             else if (required_temperature_max == INFINITY)
-                temp_reqs = I18n.T("above []", required_temperature_min);
+                temp_reqs = I18n.T(Tx.above, required_temperature_min);
             else
-                temp_reqs = I18n.T("of [] to []", required_temperature_min, required_temperature_max);
-            dot = I18n.T("An aquarium temperature []K is required.", temp_reqs);
+                temp_reqs = I18n.T(Tx.of_to, required_temperature_min, required_temperature_max);
+            dot = I18n.T(Tx.an_aquarium_temperature_k_is_required, temp_reqs);
         }
 
         if (Dm.truthy(conditions_note))

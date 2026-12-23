@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_basic_mobs_basic_ai_behaviors_stop_and_stare;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class datum_bt_node_ai_behavior_stop_and_stare : datum_bt_node_ai
 
         mob pawn_mob = controller.pawn as mob;
         pawn_mob.face_atom(target);
-        pawn_mob.balloon_alert_to_viewers(I18n.T("stops and stares..."));
+        pawn_mob.balloon_alert_to_viewers(I18n.T(Tx.stops_and_stares));
         // Returning a long cooldown keeps this leaf RUNNING (and thus the mob standing still) for the stare.
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }

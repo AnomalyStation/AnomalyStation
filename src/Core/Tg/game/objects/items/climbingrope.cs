@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_climbingrope;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,8 +22,8 @@ public partial class obj_item_climbing_hook : obj_item
         DmList dot = await base.examine(user, __extra) as DmList;
         // A runtime in tg: a mob with no client (a ghost role's body, a test's) reads user.client.prefs.
         DmList look_binds = ClientSeam.KeysOf(user.client, "look up");
-        Dm.append(ref dot, span_notice(I18n.T("Firstly, look upwards by holding <b>[]!</b>", english_list(look_binds, nothing_text: "(nothing bound)", and_text: " or ", comma_text: ", or "))));
-        Dm.append(ref dot, span_notice(I18n.T("Then, click solid ground (or lattice/catwalk) adjacent to the hole above you.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.firstly_look_upwards_by_holding, english_list(look_binds, nothing_text: "(nothing bound)", and_text: " or ", comma_text: ", or "))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.then_click_solid_ground_or_lattice_catwa)));
         return dot;
     }
 
@@ -48,18 +49,18 @@ public partial class obj_item_climbing_hook : obj_item
         // A runtime in tg: climbing with no level above the lower of the two has no hole to read.
         if (trans_vertical == null || Dm.truthy(target_blocked(target, trans_vertical)))
         {
-            balloon_alert(user, I18n.T("cant get there!"));
+            balloon_alert(user, I18n.T(Tx.cant_get_there));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.num(get_dist(target, trans_vertical)) > reach - 1) //is our rope long enough?
         {
-            balloon_alert(user, I18n.T("too far!"));
+            balloon_alert(user, I18n.T(Tx.too_far));
             return ITEM_INTERACT_BLOCKING;
         }
 
         object away_dir = get_dir(trans_vertical, target);
         string updown = target.z > user.z ? "up" : "down";
-        user.visible_message(span_notice(I18n.T("[] begins climbing [] with [].", user, updown, this)), span_notice(I18n.T("You get to work on properly hooking [] and going [].", this, updown)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_climbing_with, user, updown, this)), span_notice(I18n.T(Tx.you_get_to_work_on_properly_hooking, this, updown)));
         playsound(target, Dm.resource("sound/effects/pickaxe/picaxe1.ogg"), 50); //plays twice so people above and below can hear
         playsound(user_turf, Dm.resource("sound/effects/pickaxe/picaxe1.ogg"), 50);
         DmList effects = Dm.list(Dm.@new<obj_effect_temp_visual_climbing_hook>(target, away_dir), Dm.@new<obj_effect_temp_visual_climbing_hook>(user_turf, away_dir));

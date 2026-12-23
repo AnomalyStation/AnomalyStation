@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_right_and_wrong_events;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public static partial class GlobalProcs
                 message_admins(Dm.text("[] []intensified summon events!", ADMIN_LOOKUPFLW(user), user is mob ? "" : "admin triggered "));
                 if (user is mob caster)
                 {
-                    to_chat(caster, span_warning(I18n.T("You have intensified summon events, causing them to occur more often!")));
+                    to_chat(caster, span_warning(I18n.T(Tx.you_have_intensified_summon_events_causi)));
                     caster.log_message("intensified events!", LOG_GAME);
                 }
                 else
@@ -47,7 +48,7 @@ public static partial class GlobalProcs
                 message_admins(Dm.text("[] [] events!", ADMIN_LOOKUPFLW(user), user is mob ? "summoned" : "admin triggered summon"));
                 if (user is mob caster)
                 {
-                    to_chat(caster, span_warning(I18n.T("You have cast summon events!")));
+                    to_chat(caster, span_warning(I18n.T(Tx.you_have_cast_summon_events)));
                     caster.log_message("summoned events!", LOG_GAME);
                 }
                 else

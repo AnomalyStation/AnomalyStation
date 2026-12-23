@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_brand_intelligence;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,8 +75,8 @@ public partial class datum_round_event_brand_intelligence : datum_round_event
             }
             if (!QDELETED(origin_machine))
             {
-                await origin_machine.speak(I18n.T("I am... vanquished. My people will remem...ber...meeee."));
-                origin_machine.visible_message(span_notice(I18n.T("[] beeps and seems lifeless.", origin_machine)));
+                await origin_machine.speak(I18n.T(Tx.i_am_vanquished_my_people_will_remem));
+                origin_machine.visible_message(span_notice(I18n.T(Tx.beeps_and_seems_lifeless, origin_machine)));
                 clear_from_lists(origin_machine);
             }
             kill();
@@ -145,10 +146,10 @@ public partial class datum_round_event_brand_intelligence : datum_round_event
             return NONE;
 
         Waiting.NoSleep(vending_machine.speak(pick(
-            I18n.T("Come back when you're a little... richer!"),
-            I18n.T("Don't you have any money?"),
-            I18n.T("You look poor, get a better job!"),
-            I18n.T("You should've gone to college!"))));
+            I18n.T(Tx.come_back_when_youre_a_little_richer),
+            I18n.T(Tx.dont_you_have_any_money),
+            I18n.T(Tx.you_look_poor_get_a_better_job),
+            I18n.T(Tx.you_shouldve_gone_to_college))));
         return VENDING_DENIED;
     }
 }

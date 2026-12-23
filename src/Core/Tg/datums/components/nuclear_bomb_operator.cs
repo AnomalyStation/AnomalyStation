@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_nuclear_bomb_operator;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,7 +90,7 @@ public partial class datum_component_nuclear_bomb_operator : datum_component
             return;
         var mob_parent = (mob)parent;
         Waiting.NoSleep(held_disk.forceMove(mob_parent.drop_location() as atom));
-        mob_parent.visible_message(span_danger(I18n.T("[] drops [] onto the ground!", mob_parent, held_disk)));
+        mob_parent.visible_message(span_danger(I18n.T(Tx.drops_onto_the_ground, mob_parent, held_disk)));
         disky = null;
         mob_parent.update_appearance(updates: UPDATE_ICON);
     }
@@ -103,7 +104,7 @@ public partial class datum_component_nuclear_bomb_operator : datum_component
         if (held_disk == null)
             return;
         var mob_parent = (mob)parent;
-        Dm.append(ref examine_list, span_notice(I18n.T("Wait... [] [] holding []?", mob_parent.p_are(), mob_parent.p_they(), held_disk)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.wait_holding, mob_parent.p_are(), mob_parent.p_they(), held_disk)));
     }
 
     /// Drop the disk when we are killed
@@ -148,7 +149,7 @@ public partial class datum_component_nuclear_bomb_operator : datum_component
         Waiting.NoSleep(potential_disky.forceMove(mob_parent));
         disky = WEAKREF(potential_disky) as datum_weakref;
         mob_parent.update_appearance(updates: UPDATE_ICON);
-        mob_parent.balloon_alert(mob_parent, I18n.T("disk secured!"));
+        mob_parent.balloon_alert(mob_parent, I18n.T(Tx.disk_secured));
         on_disk_collected?.InvokeAsync(potential_disky);
         return null;
     }
@@ -167,7 +168,7 @@ public partial class datum_component_nuclear_bomb_operator : datum_component
 
         Waiting.NoSleep(held_disk.forceMove(attacked_target));
         disky = null;
-        mob_parent.balloon_alert(mob_parent, I18n.T("disk dropped!"));
+        mob_parent.balloon_alert(mob_parent, I18n.T(Tx.disk_dropped));
         mob_parent.update_appearance(updates: UPDATE_ICON);
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_shoes__shoes;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T("Toggle shoes under uniforms");
+        context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Tx.toggle_shoes_under_uniforms);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -52,7 +53,7 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
         alternate_worn_layer = Dm.eq(alternate_worn_layer, UNDER_UNIFORM_LAYER) ? NONE : UNDER_UNIFORM_LAYER;
 
         update_slot_icon();
-        balloon_alert(user, I18n.T("wearing [] uniforms", Dm.eq(alternate_worn_layer, UNDER_UNIFORM_LAYER) ? I18n.T("under") : I18n.T("over")));
+        balloon_alert(user, I18n.T(Tx.wearing_uniforms, Dm.eq(alternate_worn_layer, UNDER_UNIFORM_LAYER) ? I18n.T(Tx.under) : I18n.T(Tx.over)));
         await DmTask.CompletedTask;
         return CLICK_ACTION_SUCCESS;
     }
@@ -62,7 +63,7 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
     {
         if (prob(50))
         {
-            user.visible_message(span_suicide(I18n.T("[] begins fastening \\the [] up waaay too tightly! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.begins_fastening_up_waaay_too_tightly_it, user, this, user.p_theyre())));
             obj_item_bodypart_leg left = user.get_bodypart(BODY_ZONE_L_LEG) as obj_item_bodypart_leg;
             obj_item_bodypart_leg right = user.get_bodypart(BODY_ZONE_R_LEG) as obj_item_bodypart_leg;
             if (left != null)
@@ -74,7 +75,7 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
         }
         else //didnt realize this suicide act existed (was in miscellaneous.dm) and didnt want to remove it, so made it a 50/50 chance. Why not!
         {
-            user.visible_message(span_suicide(I18n.T("[] is bashing [] own head in with []! Ain't that a kick in the head?", user, user.p_their(), this)));
+            user.visible_message(span_suicide(I18n.T(Tx.is_bashing_own_head_in_with_aint, user, user.p_their(), this)));
             for (float i = 1; i <= 3; i++)
             {
                 await sleep(0.3f * SECONDS);
@@ -123,9 +124,9 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
             return dot;
 
         if (tied == SHOES_UNTIED)
-            Dm.append(ref dot, I18n.T("The [] are [].", fastening_type, untied_adjective()));
+            Dm.append(ref dot, I18n.T(Tx.the_are, fastening_type, untied_adjective()));
         else if (tied == SHOES_KNOTTED)
-            Dm.append(ref dot, I18n.T("The [] are all knotted together.", fastening_type));
+            Dm.append(ref dot, I18n.T(Tx.the_are_all_knotted_together, fastening_type));
         return dot;
     }
 
@@ -274,7 +275,7 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
 
         if (!in_range(user, our_guy))
         {
-            to_chat(user, span_warning(I18n.T("You aren't close enough to interact with []'s []!", this, fastening_type)));
+            to_chat(user, span_warning(I18n.T(Tx.you_arent_close_enough_to_interact_with, this, fastening_type)));
             return;
         }
 
@@ -282,14 +283,14 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
         {
             if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, our_guy)))
             {
-                to_chat(user, span_warning(I18n.T("You're already interacting with []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.youre_already_interacting_with, this)));
                 return;
             }
-            user.visible_message(span_notice(I18n.T("[] begins [] the [] of [] [].", user, tied != 0 ? I18n.T("unknotting") : fastening_verb(), fastening_type, user.p_their(), name)), span_notice(I18n.T("You begin [] the [] of your []...", tied != 0 ? I18n.T("unknotting") : fastening_verb(), fastening_type, name)));
+            user.visible_message(span_notice(I18n.T(Tx.begins_the_of, user, tied != 0 ? I18n.T(Tx.unknotting) : fastening_verb(), fastening_type, user.p_their(), name)), span_notice(I18n.T(Tx.you_begin_the_of_your, tied != 0 ? I18n.T(Tx.unknotting) : fastening_verb(), fastening_type, name)));
 
             if (Dm.truthy(await do_after(user, lace_time, target: our_guy, extra_checks: Dm.@new<datum_callback>(this, nameof(still_shoed), our_guy))))
             {
-                to_chat(user, span_notice(I18n.T("You [] the [] of your [].", tied != 0 ? I18n.T("unknot") : fasten_verb(), fastening_type, name)));
+                to_chat(user, span_notice(I18n.T(Tx.you_the_of_your, tied != 0 ? I18n.T(Tx.unknot) : fasten_verb(), fastening_type, name)));
                 if (tied == SHOES_UNTIED)
                     adjust_laces(SHOES_TIED, user);
                 else
@@ -300,28 +301,28 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
         {
             if (user.body_position == STANDING_UP)
             {
-                to_chat(user, span_warning(I18n.T("You must be on the floor to interact with []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_must_be_on_the_floor_to, this)));
                 return;
             }
             if (tied == SHOES_KNOTTED)
             {
-                to_chat(user, span_warning(I18n.T("The [] on []'s [] are already a hopelessly tangled mess!", fastening_type, loc, name)));
+                to_chat(user, span_warning(I18n.T(Tx.the_on_s_are_already_a_hopelessly, fastening_type, loc, name)));
                 return;
             }
             if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, our_guy)))
             {
-                to_chat(user, span_warning(I18n.T("You're already interacting with []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.youre_already_interacting_with, this)));
                 return;
             }
 
             float mod_time = lace_time;
-            to_chat(user, span_notice(I18n.T("You quietly set to work [] []'s []...", tied != 0 ? I18n.T("un[]", fastening_verb()) : I18n.T("knotting"), loc, name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_quietly_set_to_work_s, tied != 0 ? I18n.T(Tx.un, fastening_verb()) : I18n.T(Tx.knotting), loc, name)));
             if (HAS_TRAIT(user, TRAIT_CLUMSY)) // based clowns trained their whole lives for this
                 mod_time *= 0.75f;
 
             if (Dm.truthy(await do_after(user, mod_time, target: our_guy, extra_checks: Dm.@new<datum_callback>(this, nameof(still_shoed), our_guy), cog_icon: null)))
             {
-                to_chat(user, span_notice(I18n.T("You [] the [] on []'s [].", tied != 0 ? I18n.T("un[]", fasten_verb()) : I18n.T("knot"), fastening_type, loc, name)));
+                to_chat(user, span_notice(I18n.T(Tx.you_the_on_s, tied != 0 ? I18n.T(Tx.un, fasten_verb()) : I18n.T(Tx.knot), fastening_type, loc, name)));
                 if (tied == SHOES_UNTIED)
                     adjust_laces(SHOES_KNOTTED, user);
                 else
@@ -329,8 +330,8 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
             }
             else // if one of us moved
             {
-                user.visible_message(span_danger(I18n.T("[] stamps on []'s hand, mid-[]!", our_guy, user, tied != 0 ? I18n.T("knotting") : I18n.T("un[]", fastening_verb()))), span_userdanger(I18n.T("Ow! [] stamps on your hand!", our_guy)), ignored_mobs: Dm.list(our_guy));
-                to_chat(our_guy, span_userdanger(I18n.T("You stamp on []'s hand! What the- [] [] [] your []!", user, user.p_they(), user.p_were(), tied != 0 ? I18n.T("knotting") : I18n.T("un[]", fastening_verb()), fastening_type)));
+                user.visible_message(span_danger(I18n.T(Tx.stamps_on_s_hand_mid, our_guy, user, tied != 0 ? I18n.T(Tx.knotting) : I18n.T(Tx.un, fastening_verb()))), span_userdanger(I18n.T(Tx.ow_stamps_on_your_hand, our_guy)), ignored_mobs: Dm.list(our_guy));
+                to_chat(our_guy, span_userdanger(I18n.T(Tx.you_stamp_on_s_hand_what_the, user, user.p_they(), user.p_were(), tied != 0 ? I18n.T(Tx.knotting) : I18n.T(Tx.un, fastening_verb()), fastening_type)));
                 await user.emote("scream");
                 await user.apply_damage(10, BRUTE, user.get_active_hand(), wound_bonus: CANT_WOUND);
                 await user.apply_damage(40, STAMINA);
@@ -361,7 +362,7 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
         {
             Waiting.NoSleep(our_guy.Paralyze(5));
             Waiting.NoSleep(our_guy.Knockdown(10));
-            our_guy.visible_message(span_danger(I18n.T("[] trips on [] knotted [] and falls! What a klutz!", our_guy, our_guy.p_their(), fastening_type)), span_userdanger(I18n.T("You trip on your knotted [] and fall over!", fastening_type)));
+            our_guy.visible_message(span_danger(I18n.T(Tx.trips_on_knotted_and_falls_what_a, our_guy, our_guy.p_their(), fastening_type)), span_userdanger(I18n.T(Tx.you_trip_on_your_knotted_and_fall, fastening_type)));
             Waiting.NoSleep(our_guy.add_mood_event("trip", typeof(datum_mood_event_tripped))); // well we realized they're knotted now!
             our_alert_ref = WEAKREF(our_guy.throw_alert(ALERT_SHOES_KNOT, typeof(atom_movable_screen_alert_shoes_knotted)) as datum) as datum_weakref;
         }
@@ -374,12 +375,12 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
                 Waiting.NoSleep(our_guy.Paralyze(5));
                 Waiting.NoSleep(our_guy.Knockdown(10));
                 Waiting.NoSleep(our_guy.add_mood_event("trip", typeof(datum_mood_event_tripped))); // well we realized they're knotted now!
-                our_guy.visible_message(span_danger(I18n.T("[] trips on [] [] [] and falls! What a klutz!", our_guy, our_guy.p_their(), untied_adjective(), fastening_type)), span_userdanger(I18n.T("You trip on your [] [] and fall over!", untied_adjective(), fastening_type)));
+                our_guy.visible_message(span_danger(I18n.T(Tx.trips_on_and_falls_what_a_klutz, our_guy, our_guy.p_their(), untied_adjective(), fastening_type)), span_userdanger(I18n.T(Tx.you_trip_on_your_and_fall_over, untied_adjective(), fastening_type)));
             }
             else if (roll >= 2 && roll <= 5) // .4% chance to stumble and lurch forward
             {
                 Waiting.NoSleep(our_guy.throw_at(get_step(our_guy, our_guy.dir), 3, 2));
-                to_chat(our_guy, span_danger(I18n.T("You stumble on your [] [] and lurch forward!", untied_adjective(), fastening_type)));
+                to_chat(our_guy, span_danger(I18n.T(Tx.you_stumble_on_your_and_lurch_forward, untied_adjective(), fastening_type)));
             }
             else if (roll >= 6 && roll <= 13) // .7% chance to stumble and fling what we're holding
             {
@@ -389,11 +390,11 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
                     have_anything = true;
                     Waiting.NoSleep(our_guy.accident(I));
                 }
-                to_chat(our_guy, span_danger(I18n.T("You trip on your [] a bit[]!", fastening_type, have_anything ? I18n.T(", flinging what you were holding") : "")));
+                to_chat(our_guy, span_danger(I18n.T(Tx.you_trip_on_your_a_bit, fastening_type, have_anything ? I18n.T(Tx.flinging_what_you_were_holding) : "")));
             }
             else if (roll >= 14 && roll <= 25) // 1.3ish% chance to stumble and be a bit off balance (like being disarmed)
             {
-                to_chat(our_guy, span_danger(I18n.T("You stumble a bit on your [] []!", untied_adjective(), fastening_type)));
+                to_chat(our_guy, span_danger(I18n.T(Tx.you_stumble_a_bit_on_your, untied_adjective(), fastening_type)));
                 Waiting.NoSleep(our_guy.adjust_staggered_up_to(STAGGERED_SLOWDOWN_LENGTH, 10 * SECONDS));
             }
             else
@@ -416,15 +417,15 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
 
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, this)))
         {
-            to_chat(user, span_warning(I18n.T("You're already interacting with []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.youre_already_interacting_with, this)));
             return dot;
         }
 
-        to_chat(user, span_notice(I18n.T("You begin [][] the [] on []...", tied != 0 ? "un" : "", fastening_verb(), fastening_type, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_the_on, tied != 0 ? "un" : "", fastening_verb(), fastening_type, this)));
 
         if (Dm.truthy(await do_after(user, lace_time, target: this, extra_checks: Dm.@new<datum_callback>(this, nameof(still_shoed), user))))
         {
-            to_chat(user, span_notice(I18n.T("You [][] the [] on [].", tied != 0 ? "un" : "", fasten_verb(), fastening_type, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_the_on, tied != 0 ? "un" : "", fasten_verb(), fastening_type, this)));
             adjust_laces(tied != 0 ? SHOES_UNTIED : SHOES_TIED, user);
         }
         return dot;

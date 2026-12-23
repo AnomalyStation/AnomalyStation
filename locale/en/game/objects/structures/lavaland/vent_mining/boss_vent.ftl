@@ -1,0 +1,15 @@
+a-giant-fleshbound-beast = A giant fleshbound beast
+sharp-teeth-and-scales = Sharp teeth and scales
+a-giant-armored-behemoth = A giant, armored behemoth
+a-bloody-drillmark = A bloody drillmark
+a-chilling-skull = A chilling skull
+is-etched-onto-the-side-of-the = { $a1 } is etched onto the side of the vent.
+choose-a-material-to-add-remove = Choose a material to add/remove.
+new-material = New material
+removed = removed { $a1 }
+added = added { $a1 }
+what-weight-should-it-have = What weight should it have?
+ore-pickweight = ore pickweight
+weighting-of-added = weighting of { $a1 } added
+choose-a-vent-size = Choose a vent size.
+new-size = New size

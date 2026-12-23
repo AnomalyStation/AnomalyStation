@@ -1,0 +1,14 @@
+cybernetic-limb = cybernetic limb
+augment-with = augment with { $a1 }
+replace-the-patients-with = Replace the patient's { $a1 } with { $a2 }.
+needs-to-be-empty-in-order-to = { $a1 } needs to be empty in order to be attached!
+you-begin-to-augment-s-with = You begin to augment { $a1 }'s { $a2 } with { $a3 }...
+begins-to-augment-s-with = { $a1 } begins to augment { $a2 }'s { $a3 } with { $a4 }.
+begins-to-augment-s = { $a1 } begins to augment { $a2 }'s { $a3 }.
+you-feel-a-horrible-pain-in-your = You feel a horrible pain in your { $a1 }!
+you-cant-seem-to-fit-onto-s = You can't seem to fit { $a1 } onto { $a2 }'s body!
+cant-seem-to-fit-onto-s-body = { $a1 } can't seem to fit { $a2 } onto { $a3 }'s body!
+you-successfully-augment-s-with = You successfully augment { $a1 }'s { $a2 } with { $a3 }!
+successfully-augments-s-with = { $a1 } successfully augments { $a2 }'s { $a3 } with { $a4 }!
+finishes-augmenting-s = { $a1 } finishes augmenting { $a2 }'s { $a3 }.
+your-comes-awash-with-synthetic-sensatio = Your { $a1 } comes awash with synthetic sensation!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_slotmachine;
 
 namespace Anomaly.Core.Tg;
 
@@ -90,7 +91,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
     {
         object adjective = pick(slot_adjectives);
         object noun = pick(slot_nouns);
-        return I18n.T("[] []", adjective, noun);
+        return I18n.T(Tx.text, adjective, noun);
     }
 
     /// Builds symbol_data from symbol_paths to be used for DmIcon in TGUI
@@ -165,21 +166,21 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
                     await inserted_coin.throw_at(user, 3, 10);
                     if (prob(10))
                         balance = max(balance - SPIN_PRICE, 0);
-                    to_chat(user, span_warning(I18n.T("[] spits your coin back out!", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.spits_your_coin_back_out, this)));
                     return ITEM_INTERACT_BLOCKING;
                 }
                 else
                 {
                     if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(inserted_coin)))
                         return ITEM_INTERACT_BLOCKING;
-                    balloon_alert(user, I18n.T("coin inserted"));
+                    balloon_alert(user, I18n.T(Tx.coin_inserted));
                     balance += Dm.num(inserted_coin.value);
                     qdel(inserted_coin);
                     return ITEM_INTERACT_SUCCESS;
                 }
             }
             else
-                balloon_alert(user, I18n.T("holochips only!"));
+                balloon_alert(user, I18n.T(Tx.holochips_only));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -191,13 +192,13 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
                 if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(inserted_chip)))
                     return ITEM_INTERACT_BLOCKING;
                 // MONEY_NAME_AUTOPURAL(inserted_chip.credits) (__DEFINES/economy.dm:99), inline (rules 11.1)
-                balloon_alert(user, I18n.T("[] [] inserted", inserted_chip.credits, Dm.text("credit[]", Dm.num(inserted_chip.credits) == 1 ? "" : "s")));
+                balloon_alert(user, I18n.T(Tx.inserted, inserted_chip.credits, Dm.text("credit[]", Dm.num(inserted_chip.credits) == 1 ? "" : "s")));
                 balance += Dm.num(inserted_chip.credits);
                 qdel(inserted_chip);
                 return ITEM_INTERACT_SUCCESS;
             }
             else
-                balloon_alert(user, I18n.T("coins only!"));
+                balloon_alert(user, I18n.T(Tx.coins_only));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -206,7 +207,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
         {
             if (house_bank_account != null)
             {
-                await say(I18n.T("Already linked to []!", house_bank_account.account_holder));
+                await say(I18n.T(Tx.already_linked_to, house_bank_account.account_holder));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
                 return ITEM_INTERACT_BLOCKING;
             }
@@ -215,26 +216,26 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
 
             if (id_bank_account == null)
             {
-                await say(I18n.T("No bank account detected on id card!"));
+                await say(I18n.T(Tx.no_bank_account_detected_on_id_card));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!id_bank_account.has_money(PRIZE_SMALL))
             {
-                await say(I18n.T("Insufficent funds for potential payout. Minimum of [] credits needed!", PRIZE_SMALL));
+                await say(I18n.T(Tx.insufficent_funds_for_potential_payout_m, PRIZE_SMALL));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            object msg = await tgui_input_text(user, I18n.T("Name of your slot machine (optional)"), I18n.T("Slot Customization"), I18n.T("Slot Machine"), max_length: MAX_NAME_LEN);
+            object msg = await tgui_input_text(user, I18n.T(Tx.name_of_your_slot_machine_optional), I18n.T(Tx.slot_customization), I18n.T(Tx.slot_machine), max_length: MAX_NAME_LEN);
             if (Dm.truthy(msg))
                 name = (string)msg;
 
             playsound(this, Dm.resource("sound/machines/terminal/terminal_success.ogg"), 50, TRUE);
-            desc = I18n.T("Owned by [], draws directly from [] account.", id_bank_account.account_holder, user.p_their());
+            desc = I18n.T(Tx.owned_by_draws_directly_from_account, id_bank_account.account_holder, user.p_their());
             house_bank_account = id_bank_account;
-            to_chat(user, span_notice(I18n.T("You link the slot machine to []'s account.", id_bank_account.account_holder)));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_the_slot_machine_to_s, id_bank_account.account_holder)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -246,19 +247,19 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
     {
         if (balance > 0)
         {
-            await say(I18n.T("ERROR! Please empty the machine balance before altering paymode.")); //Prevents converting coins into holocredits and vice versa
+            await say(I18n.T(Tx.error_please_empty_the_machine_balance_b)); //Prevents converting coins into holocredits and vice versa
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (paymode == HOLOCHIP)
         {
             paymode = COIN;
-            balloon_alert(user, I18n.T("now using coins"));
+            balloon_alert(user, I18n.T(Tx.now_using_coins));
         }
         else
         {
             paymode = HOLOCHIP;
-            balloon_alert(user, I18n.T("now using holochips"));
+            balloon_alert(user, I18n.T(Tx.now_using_holochips));
         }
         return ITEM_INTERACT_SUCCESS;
     }
@@ -272,7 +273,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
         var spark_system = Dm.@new<datum_effect_system_basic_spark_spread>(loc, 4, 0);
         await spark_system.start();
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        balloon_alert(user, I18n.T("machine rigged"));
+        balloon_alert(user, I18n.T(Tx.machine_rigged));
         return TRUE;
     }
 
@@ -384,7 +385,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
         if (house_bank_account.has_money(payout))
             return TRUE;
 
-        await say(I18n.T("The bank account of [] does not have enough funds to pay out the potential prize, contact them to fill up their account or lower your bet!", house_bank_account.account_holder));
+        await say(I18n.T(Tx.the_bank_account_of_does_not_have, house_bank_account.account_holder));
         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
         return FALSE;
     }
@@ -400,7 +401,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
 
         if (!Dm.truthy(await use_energy(active_power_usage, force: FALSE)))
         {
-            await say(I18n.T("Not enough energy!"));
+            await say(I18n.T(Tx.not_enough_energy));
             return;
         }
 
@@ -408,7 +409,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
         if (user != null)
         {
             the_name = user.real_name;
-            visible_message(span_notice(I18n.T("[] pulls the lever and the slot machine starts spinning!", user)));
+            visible_message(span_notice(I18n.T(Tx.pulls_the_lever_and_the_slot_machine, user)));
             if (isliving(user))
             {
                 var living_user = (mob_living)user;
@@ -460,22 +461,22 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
     {
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
-            balloon_alert(user, I18n.T("no power!"));
+            balloon_alert(user, I18n.T(Tx.no_power));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            balloon_alert(user, I18n.T("machine broken!"));
+            balloon_alert(user, I18n.T(Tx.machine_broken));
             return FALSE;
         }
         if (Dm.truthy(working))
         {
-            balloon_alert(user, I18n.T("already spinning!"));
+            balloon_alert(user, I18n.T(Tx.already_spinning));
             return FALSE;
         }
         if (balance < SPIN_PRICE)
         {
-            balloon_alert(user, I18n.T("insufficient balance!"));
+            balloon_alert(user, I18n.T(Tx.insufficient_balance));
             return FALSE;
         }
         return TRUE;
@@ -497,7 +498,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
     // tg: code/game/machinery/slotmachine.dm:396
     public virtual async DmTask activate_trap(mob_living user = null)
     {
-        await say(I18n.T("Big Loser! Prepare for your special prize!"));
+        await say(I18n.T(Tx.big_loser_prepare_for_your_special_prize));
 
         if (trap_path == typeof(obj_item_restraints_handcuffs))
         {
@@ -536,8 +537,8 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
         {
             winning = WINNING_JACKPOT;
             float prize = money + PRIZE_JACKPOT;
-            await say(I18n.T("JACKPOT! You win [] []!", prize, MONEY_NAME));
-            priority_announce(I18n.T("Congratulations to [] for winning the jackpot at the slot machine in []!", user != null ? user.real_name : usrname, get_area(this)));
+            await say(I18n.T(Tx.jackpot_you_win, prize, MONEY_NAME));
+            priority_announce(I18n.T(Tx.congratulations_to_for_winning_the_jackp, user != null ? user.real_name : usrname, get_area(this)));
             await user.add_mood_event(SLOTS_MOOD_CATEGORY, typeof(datum_mood_event_slots_win_jackpot));
             add_memory_in_range(user, 7, typeof(datum_memory_won_jackpot), Dm.named("protagonist", user), Dm.named("deuteragonist", this));
             jackpots += 1;
@@ -560,7 +561,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
         else if (linelength == 5)
         {
             winning = WINNING_BIG;
-            await say(I18n.T("Big Winner! You win a thousand []!", MONEY_NAME));
+            await say(I18n.T(Tx.big_winner_you_win_a_thousand, MONEY_NAME));
             await give_money(PRIZE_BIG);
             await user.add_mood_event(SLOTS_MOOD_CATEGORY, typeof(datum_mood_event_slots_win_big));
         }
@@ -568,7 +569,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
         else if (linelength == 4)
         {
             winning = WINNING_SMALL;
-            await say(I18n.T("Winner! You win four hundred []!", MONEY_NAME));
+            await say(I18n.T(Tx.winner_you_win_four_hundred, MONEY_NAME));
             await give_money(PRIZE_SMALL);
             await user.add_mood_event(SLOTS_MOOD_CATEGORY, typeof(datum_mood_event_slots_win));
         }
@@ -576,7 +577,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
         else if (linelength == 3)
         {
             winning = WINNING_FREESPIN;
-            balloon_alert(user, I18n.T("won 3 free games!"));
+            balloon_alert(user, I18n.T(Tx.won_3_free_games));
             balance += SPIN_PRICE * 4;
             money = max(money - SPIN_PRICE * 4, money);
         }
@@ -584,7 +585,7 @@ public partial class obj_machinery_computer_slot_machine : obj_machinery_compute
         else
         {
             winning = WINNING_NOTHING;
-            balloon_alert(user, I18n.T("no luck!"));
+            balloon_alert(user, I18n.T(Tx.no_luck));
             did_player_win = false;
             await user.add_mood_event(SLOTS_MOOD_CATEGORY, typeof(datum_mood_event_slots_loss));
         }

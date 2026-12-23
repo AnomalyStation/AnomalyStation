@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_spirit_holding;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,10 +70,10 @@ public partial class datum_component_spirit_holding : datum_component
     {
         if (bound_spirit == null)
         {
-            Dm.append(ref examine_list, span_notice(I18n.T("[] sleeps.[]", parent, Dm.truthy(allow_channeling) ? I18n.T(" Use [] in your hands to attempt to awaken it.", parent) : "")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.sleeps, parent, Dm.truthy(allow_channeling) ? I18n.T(Tx.use_in_your_hands_to_attempt_to, parent) : "")));
             return;
         }
-        Dm.append(ref examine_list, span_notice(I18n.T("[] is alive.", parent)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.is_alive, parent)));
     }
 
     ///signal fired on self attacking parent
@@ -89,24 +90,24 @@ public partial class datum_component_spirit_holding : datum_component
         atom thing = parent as atom;
         if (Dm.truthy(attempting_awakening))
         {
-            thing.balloon_alert(user, I18n.T("already channeling!"));
+            thing.balloon_alert(user, I18n.T(Tx.already_channeling));
             return;
         }
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_STATION_SENTIENCE)))
         {
-            thing.balloon_alert(user, I18n.T("spirits are unwilling!"));
-            to_chat(user, span_warning(I18n.T("Anomalous otherworldly energies block you from awakening []!", parent)));
+            thing.balloon_alert(user, I18n.T(Tx.spirits_are_unwilling));
+            to_chat(user, span_warning(I18n.T(Tx.anomalous_otherworldly_energies_block_yo, parent)));
             return;
         }
         if (!Dm.truthy(allow_channeling) && bound_spirit != null)
         {
-            to_chat(user, span_warning(I18n.T("Try as you might, the spirit within slumbers.")));
+            to_chat(user, span_warning(I18n.T(Tx.try_as_you_might_the_spirit_within)));
             return;
         }
         attempting_awakening = TRUE;
-        thing.balloon_alert(user, I18n.T("channeling..."));
+        thing.balloon_alert(user, I18n.T(Tx.channeling));
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
-            question: I18n.T("Do you want to play as []?", span_notice(I18n.T("Spirit of []'s blade", span_danger(Dm.str(user.real_name))))),
+            question: I18n.T(Tx.do_you_want_to_play_as, span_notice(I18n.T(Tx.spirit_of_s_blade, span_danger(Dm.str(user.real_name))))),
             check_jobban: ROLE_PAI,
             poll_time: 20 * SECONDS,
             checked_target: thing as atom_movable,
@@ -125,7 +126,7 @@ public partial class datum_component_spirit_holding : datum_component
 
         if (ghost == null)
         {
-            thing.balloon_alert(awakener, I18n.T("silence..."));
+            thing.balloon_alert(awakener, I18n.T(Tx.silence));
             attempting_awakening = FALSE;
             return;
         }
@@ -134,7 +135,7 @@ public partial class datum_component_spirit_holding : datum_component
         UnregisterSignal(parent, COMSIG_ITEM_ATTACK_SELF);
         if (QDELETED(parent)) //if the thing that we're conjuring a spirit in has been destroyed, don't create a spirit
         {
-            to_chat(ghost, span_userdanger(I18n.T("The new vessel for your spirit has been destroyed! You remain an unbound ghost.")));
+            to_chat(ghost, span_userdanger(I18n.T(Tx.the_new_vessel_for_your_spirit_has)));
             return;
         }
 
@@ -150,7 +151,7 @@ public partial class datum_component_spirit_holding : datum_component
         // Now that all of the important things are in place for our spirit, it's time for them to choose their name.
         object valid_input_name = await custom_name(awakener);
         if (Dm.truthy(valid_input_name))
-            await bound_spirit.fully_replace_character_name(null, I18n.T("The spirit of []", valid_input_name), log_new_name: TRUE);
+            await bound_spirit.fully_replace_character_name(null, I18n.T(Tx.the_spirit_of, valid_input_name), log_new_name: TRUE);
     }
 
     // tg: code/datums/components/spirit_holding.dm:106
@@ -160,7 +161,7 @@ public partial class datum_component_spirit_holding : datum_component
         // DEVIATION(DV841): the key moves with the mind (force_key_move); a ghost's mind is inactive since its body's Logout, so tg's
         // transfer_to would leave the player who answered the poll a ghost beside an empty shade
         await chosen_spirit.transfer_to(bound_spirit, force_key_move: TRUE);
-        await bound_spirit.fully_replace_character_name(null, I18n.T("The spirit of []", Dm.truthy(name_override) ? name_override : parent));
+        await bound_spirit.fully_replace_character_name(null, I18n.T(Tx.the_spirit_of, Dm.truthy(name_override) ? name_override : parent));
         bound_spirit.get_language_holder().omnitongue = TRUE; //Grants omnitongue
 
         RegisterSignal(parent, COMSIG_ATOM_RELAYMOVE, nameof(block_buckle_message));
@@ -180,10 +181,10 @@ public partial class datum_component_spirit_holding : datum_component
         iteration ??= 1;
         if (iteration > 5)
             return "indecision"; // The spirit of indecision
-        object chosen_name = await sanitize_name(await tgui_input_text(bound_spirit, I18n.T("What are you named?"), I18n.T("Spectral Nomenclature"), max_length: MAX_NAME_LEN));
+        object chosen_name = await sanitize_name(await tgui_input_text(bound_spirit, I18n.T(Tx.what_are_you_named), I18n.T(Tx.spectral_nomenclature), max_length: MAX_NAME_LEN));
         if (!Dm.truthy(chosen_name)) // with the way that sanitize_name works, it'll actually send the error message to the awakener as well.
         {
-            to_chat(awakener, span_warning(I18n.T("Your blade did not select a valid name! Please wait as they try again."))); // more verbose than what sanitize_name might pass in it's error message
+            to_chat(awakener, span_warning(I18n.T(Tx.your_blade_did_not_select_a_valid))); // more verbose than what sanitize_name might pass in it's error message
             // DEVIATION(DV839): the retry counts up; tg passes iteration++ (the old value), so a spirit that never answers is asked forever
             return await custom_name(awakener, iteration + 1);
         }
@@ -218,18 +219,18 @@ public partial class datum_component_spirit_holding : datum_component
         if (!Dm.truthy(allow_exorcism))
             return null; // just in case
         atom_movable exorcised_movable = parent as atom_movable;
-        to_chat(exorcist, span_notice(I18n.T("You begin to exorcise []...", parent)));
+        to_chat(exorcist, span_notice(I18n.T(Tx.you_begin_to_exorcise, parent)));
         playsound(parent as atom, Dm.resource("sound/effects/hallucinations/veryfar_noise.ogg"), 40, TRUE);
         if (!Dm.truthy(await do_after(exorcist, 4 * SECONDS, target: exorcised_movable)))
             return null;
         playsound(parent as atom, Dm.resource("sound/effects/pray_chaplain.ogg"), 60, TRUE);
         UnregisterSignal(exorcised_movable, Dm.list(COMSIG_ATOM_RELAYMOVE, COMSIG_BIBLE_SMACKED));
         RegisterSignal(exorcised_movable, COMSIG_ITEM_ATTACK_SELF, nameof(on_attack_self));
-        to_chat(bound_spirit, span_userdanger(I18n.T("You were exorcised!")));
+        to_chat(bound_spirit, span_userdanger(I18n.T(Tx.you_were_exorcised)));
         release_spirit();
         exorcised_movable.name = Dm.initial(exorcised_movable, "name") as string;
-        exorcist.visible_message(span_notice(I18n.T("[] exorcises []!", exorcist, exorcised_movable)),
-            span_notice(I18n.T("You successfully exorcise []!", exorcised_movable)));
+        exorcist.visible_message(span_notice(I18n.T(Tx.exorcises, exorcist, exorcised_movable)),
+            span_notice(I18n.T(Tx.you_successfully_exorcise, exorcised_movable)));
         return COMSIG_END_BIBLE_CHAIN;
     }
 
@@ -246,7 +247,7 @@ public partial class datum_component_spirit_holding : datum_component
     [SignalHandler]
     public virtual void on_destroy(datum source = null)
     {
-        to_chat(bound_spirit, span_userdanger(I18n.T("You were destroyed!")));
+        to_chat(bound_spirit, span_userdanger(I18n.T(Tx.you_were_destroyed)));
         release_spirit();
     }
 }

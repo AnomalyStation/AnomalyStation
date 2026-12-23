@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_desk_bell;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,7 +59,7 @@ public partial class obj_structure_desk_bell : obj_structure
         if (!(ring_cooldown <= world.time) && Dm.truthy(ring_cooldown_length)) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
             return TRUE;
         if (!Dm.truthy(await ring_bell(user as mob_living)))
-            to_chat(user, span_notice(I18n.T("[] is silent. Some idiot broke it.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_silent_some_idiot_broke_it, this)));
         if (Dm.truthy(ring_cooldown_length))
             ring_cooldown = world.time + ring_cooldown_length;
         return TRUE;
@@ -134,9 +135,9 @@ public partial class obj_structure_desk_bell : obj_structure
         if ((times_rang >= 10000 || prob(times_rang / 100)) && Dm.truthy(ring_cooldown_length))
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("You hear []'s clapper fall off of its hinge. Nice job, you broke it.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_hear_s_clapper_fall_off_of, this)));
             else
-                audible_message(span_notice(I18n.T("You hear []'s clapper fall off of its hinge. Nice job, you broke it.", this)));
+                audible_message(span_notice(I18n.T(Tx.you_hear_s_clapper_fall_off_of, this)));
             broken_ringer = TRUE;
         }
     }
@@ -203,7 +204,7 @@ public partial class obj_item_inhand_desk_bell : obj_item
         {
             if (chair.bell_attached == null)
             {
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach bell to wheelchair.");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attach_bell_to_wheelchair);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -263,10 +264,10 @@ public partial class obj_item_inhand_desk_bell : obj_item
 
         if (chair.bell_attached != null)
         {
-            user.balloon_alert(user, I18n.T("already has a bell!"));
+            user.balloon_alert(user, I18n.T(Tx.already_has_a_bell));
             return ITEM_INTERACT_FAILURE;
         }
-        user.balloon_alert(user, I18n.T("attaching bell..."));
+        user.balloon_alert(user, I18n.T(Tx.attaching_bell));
         if (!Dm.truthy(await do_after(user, 0.5f * SECONDS, target: chair)))
             return ITEM_INTERACT_FAILURE;
 

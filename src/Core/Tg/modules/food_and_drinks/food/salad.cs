@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_salad;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,7 +79,7 @@ public partial class obj_item_reagent_containers_cup_bowl : obj_item_reagent_con
         foreach (datum_reagent current_reagent in Dm.each_cast<datum_reagent>(reagents.reagent_list))
         {
             if (istype(current_reagent, typeof(datum_reagent_consumable_nutriment_soup)))
-                Dm.append(ref soups_found, I18n.T("&bull; [] units of []", round(Dm.num(current_reagent.volume), 0.01f), current_reagent.name));
+                Dm.append(ref soups_found, I18n.T(Tx.units_of, round(Dm.num(current_reagent.volume), 0.01f), current_reagent.name));
             else
                 unknown_volume += Dm.num(current_reagent.volume);
         }
@@ -87,10 +88,10 @@ public partial class obj_item_reagent_containers_cup_bowl : obj_item_reagent_con
             // There was no soup in the pot, do normal examine
             return null;
 
-        Dm.append(ref examine_list, I18n.T("Inside, you can see:"));
+        Dm.append(ref examine_list, I18n.T(Tx.inside_you_can_see));
         Dm.append(ref examine_list, soups_found);
         if (unknown_volume > 0)
-            Dm.append(ref examine_list, I18n.T("&bull; [] units of unknown reagents", round(unknown_volume, 0.01f)));
+            Dm.append(ref examine_list, I18n.T(Tx.units_of_unknown_reagents, round(unknown_volume, 0.01f)));
 
         return STOP_GENERIC_REAGENT_EXAMINE;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_atmos_computers__air_sensor;
 
 namespace Anomaly.Core.Tg;
 
@@ -146,8 +147,8 @@ public partial class obj_machinery_air_sensor : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use a multitool to link it to an injector, vent, or air alarm, or reset its ports.")));
-        Dm.append(ref dot, span_notice(I18n.T("Click with hand to turn it off.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_multitool_to_link_it_to)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.click_with_hand_to_turn_it_off)));
         return dot;
     }
 
@@ -159,7 +160,7 @@ public partial class obj_machinery_air_sensor : obj_machinery
         //switched off version of this air sensor but still anchored to the ground
         obj_item_air_sensor sensor = Dm.@new<obj_item_air_sensor>(drop_location());
         await sensor.set_anchored(TRUE);
-        sensor.balloon_alert(user, I18n.T("sensor turned off"));
+        sensor.balloon_alert(user, I18n.T(Tx.sensor_turned_off));
 
         //delete self
         qdel(this);
@@ -192,7 +193,7 @@ public partial class obj_machinery_air_sensor : obj_machinery
     public override async DmTask<object> multitool_act_secondary(mob_living user = null, obj_item tool = null)
     {
         reset();
-        balloon_alert(user, I18n.T("ports reset"));
+        balloon_alert(user, I18n.T(Tx.ports_reset));
         return TRUE;
     }
 
@@ -205,11 +206,11 @@ public partial class obj_machinery_air_sensor : obj_machinery
         object type = configure(multi_tool.buffer as obj_machinery_atmospherics_components_unary, TRUE);
         if (Dm.eq(type, INLET) || Dm.eq(type, OUTLET))
         {
-            string port = I18n.T("[] port", Dm.eq(type, INLET) ? I18n.T("input") : I18n.T("output"));
-            user.balloon_alert(user, I18n.T("[] configured", port));
-            to_chat(user, span_notice(I18n.T("[] has connected [] to its [].", this, multi_tool.buffer, port)));
+            string port = I18n.T(Tx.port, Dm.eq(type, INLET) ? I18n.T(Tx.input) : I18n.T(Tx.output));
+            user.balloon_alert(user, I18n.T(Tx.configured, port));
+            to_chat(user, span_notice(I18n.T(Tx.has_connected_to_its, this, multi_tool.buffer, port)));
         }
-        to_chat(user, span_notice(I18n.T("[] has been added to multitool buffer.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.has_been_added_to_multitool_buffer, this)));
         multi_tool.set_buffer(this);
 
         return ITEM_INTERACT_SUCCESS;
@@ -262,11 +263,11 @@ public partial class obj_item_air_sensor : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It's [] in place", EXAMINE_HINT(I18n.T("wrenched")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_in_place, EXAMINE_HINT(I18n.T(Tx.wrenched)))));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It should be [] in place to turn it on.", EXAMINE_HINT(I18n.T("wrenched")))));
-        Dm.append(ref dot, span_notice(I18n.T("It could be [] apart.", EXAMINE_HINT(I18n.T("welded")))));
-        Dm.append(ref dot, span_notice(I18n.T("Click with hand to turn it on.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_should_be_in_place_to_turn, EXAMINE_HINT(I18n.T(Tx.wrenched)))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_could_be_apart, EXAMINE_HINT(I18n.T(Tx.welded)))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.click_with_hand_to_turn_it_on)));
         return dot;
     }
 
@@ -290,7 +291,7 @@ public partial class obj_item_air_sensor : obj_item
         }
 
         //make the choice
-        object chamber_name = await tgui_input_list(user, I18n.T("Select Sensor Purpose"), I18n.T("Select Sensor ID"), available_sensors);
+        object chamber_name = await tgui_input_list(user, I18n.T(Tx.select_sensor_purpose), I18n.T(Tx.select_sensor_id), available_sensors);
         if (chamber_name == null)
             return dot;
 
@@ -313,7 +314,7 @@ public partial class obj_item_air_sensor : obj_item
 
             //make real air sensor in its place
             obj_machinery_air_sensor new_sensor = (obj_machinery_air_sensor)Dm.@new(sensor, get_turf(this));
-            new_sensor.balloon_alert(user, I18n.T("sensor turned on"));
+            new_sensor.balloon_alert(user, I18n.T(Tx.sensor_turned_on));
             qdel(this);
 
             break;
@@ -335,10 +336,10 @@ public partial class obj_item_air_sensor : obj_item
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return ITEM_INTERACT_BLOCKING;
 
-        ((atom)loc).balloon_alert(user, I18n.T("dismantling sensor"));
+        ((atom)loc).balloon_alert(user, I18n.T(Tx.dismantling_sensor));
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 30, amount: 1)))
             return ITEM_INTERACT_BLOCKING;
-        ((atom)loc).balloon_alert(user, I18n.T("sensor dismanteled"));
+        ((atom)loc).balloon_alert(user, I18n.T(Tx.sensor_dismanteled));
 
         await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;

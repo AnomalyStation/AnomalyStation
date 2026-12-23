@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_skill_learning_generic_skillchips_point;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,15 +84,15 @@ public partial class datum_action_change_pointer_color : datum_action
             await pick_color(user);
             return dot;
         }
-        object choice = await tgui_alert(owner, I18n.T("Reset or update pointer color?"), I18n.T("Pointer Color"), Dm.list(I18n.T("Reset"), I18n.T("Update")));
+        object choice = await tgui_alert(owner, I18n.T(Tx.reset_or_update_pointer_color), I18n.T(Tx.pointer_color), Dm.list(I18n.T(Tx.reset), I18n.T(Tx.update)));
         if (user != owner || !Dm.truthy(choice) || !Dm.truthy(await IsAvailable(feedback: TRUE)))
             return dot;
-        if (Dm.eq(choice, I18n.T("Update")))
+        if (Dm.eq(choice, I18n.T(Tx.update)))
             await pick_color(user);
         else
         {
             arrow_color = null;
-            owner.balloon_alert(owner as mob, I18n.T("pointer reset"));
+            owner.balloon_alert(owner as mob, I18n.T(Tx.pointer_reset));
             await build_all_button_icons(update_flags: UPDATE_BUTTON_ICON, force: TRUE);
         }
         return dot;
@@ -100,11 +101,11 @@ public partial class datum_action_change_pointer_color : datum_action
     // tg: code/modules/library/skill_learning/generic_skillchips/point.dm:74
     public virtual async DmTask pick_color(mob user = null)
     {
-        object ncolor = await tgui_color_picker(owner, I18n.T("Pick new color"), I18n.T("Pointer Color"), arrow_color);
+        object ncolor = await tgui_color_picker(owner, I18n.T(Tx.pick_new_color), I18n.T(Tx.pointer_color), arrow_color);
         if (user != owner || !Dm.truthy(await IsAvailable(feedback: TRUE)))
             return;
         arrow_color = ncolor;
-        owner.balloon_alert(owner as mob, I18n.T("pointer updated"));
+        owner.balloon_alert(owner as mob, I18n.T(Tx.pointer_updated));
         await build_all_button_icons(update_flags: UPDATE_BUTTON_ICON, force: TRUE);
     }
 

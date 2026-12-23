@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_dental;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,9 +19,9 @@ public partial class datum_surgery_operation_limb_add_dental_implant : datum_sur
     public override object all_required_strings()
     {
         object dot = Dm.list();
-        Dm.append(ref dot, I18n.T("operate on mouth (target mouth)"));
+        Dm.append(ref dot, I18n.T(Tx.operate_on_mouth_target_mouth));
         Dm.append(ref dot, base.all_required_strings());
-        Dm.append(ref dot, I18n.T("the mouth must have teeth"));
+        Dm.append(ref dot, I18n.T(Tx.the_mouth_must_have_teeth));
         return dot;
     }
 
@@ -59,10 +60,10 @@ public partial class datum_surgery_operation_limb_add_dental_implant : datum_sur
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to wedge [] in []...", tool, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to wedge \\the [] in [].", surgeon, tool, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to wedge something in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("Something's being jammed into your []!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_wedge_in, tool, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_wedge_in, surgeon, tool, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_wedge_something_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.somethings_being_jammed_into_your, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_dental.dm:47
@@ -74,16 +75,16 @@ public partial class datum_surgery_operation_limb_add_dental_implant : datum_sur
         await surgeon.transferItemToLoc(pill, limb, TRUE);
 
         datum_action_item_action_activate_pill pill_action = Dm.@new<datum_action_item_action_activate_pill>(pill);
-        pill_action.name = I18n.T("Activate []", pill.name);
+        pill_action.name = I18n.T(Tx.activate, pill.name);
         await pill_action.build_all_button_icons();
         await pill_action.Grant(limb.owner); //The pill never actually goes in an inventory slot, so the owner doesn't inherit actions from it
 
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You wedge [] into [].", pill, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] wedges [] into []!", surgeon, pill, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] wedges something into []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_wedge_into, pill, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.wedges_into, surgeon, pill, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.wedges_something_into, surgeon, FORMAT_LIMB_OWNER(limb))));
         return null;
     }
 }
@@ -122,10 +123,10 @@ public partial class datum_surgery_operation_limb_remove_dental_implant : datum_
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin looking in []'s mouth for dental implants...", (object)limb.owner ?? limb)),
-            span_notice(I18n.T("[] begins to look in []'s mouth.", surgeon, (object)limb.owner ?? limb)),
-            span_notice(I18n.T("[] begins to examine []'s teeth.", surgeon, (object)limb.owner ?? limb)));
-        await display_pain(limb.owner, I18n.T("You feel fingers poke around at your teeth."));
+            span_notice(I18n.T(Tx.you_begin_looking_in_s_mouth_for, (object)limb.owner ?? limb)),
+            span_notice(I18n.T(Tx.begins_to_look_in_s_mouth, surgeon, (object)limb.owner ?? limb)),
+            span_notice(I18n.T(Tx.begins_to_examine_s_teeth, surgeon, (object)limb.owner ?? limb)));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_fingers_poke_around_at_your));
     }
 
     // tg: code/modules/surgery/operations/operation_dental.dm:98
@@ -140,9 +141,9 @@ public partial class datum_surgery_operation_limb_remove_dental_implant : datum_
             display_results(
                 surgeon,
                 limb.owner,
-                span_notice(I18n.T("You don't find any dental implants in [].", FORMAT_LIMB_OWNER(limb))),
-                span_notice(I18n.T("[] doesn't find any dental implants in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-                span_notice(I18n.T("[] finishes examining [].", surgeon, FORMAT_LIMB_OWNER(limb))));
+                span_notice(I18n.T(Tx.you_dont_find_any_dental_implants_in, FORMAT_LIMB_OWNER(limb))),
+                span_notice(I18n.T(Tx.doesnt_find_any_dental_implants_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+                span_notice(I18n.T(Tx.finishes_examining, surgeon, FORMAT_LIMB_OWNER(limb))));
             return null;
         }
 
@@ -157,9 +158,9 @@ public partial class datum_surgery_operation_limb_remove_dental_implant : datum_
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You carefully remove [] from [].", yoinked, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] carefully removes [] from [].", surgeon, yoinked, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] carefully removes something from [].", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_carefully_remove_from, yoinked, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.carefully_removes_from, surgeon, yoinked, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.carefully_removes_something_from, surgeon, FORMAT_LIMB_OWNER(limb))));
         return null;
     }
 }
@@ -179,11 +180,11 @@ public partial class datum_action_item_action_activate_pill : datum_action_item_
     // tg: code/modules/surgery/operations/operation_dental.dm:137
     public override async DmTask<object> do_effect(object trigger_flags = null)
     {
-        owner.balloon_alert_to_viewers(I18n.T("[] grinds their teeth!", owner), I18n.T("you grit your teeth"));
+        owner.balloon_alert_to_viewers(I18n.T(Tx.grinds_their_teeth, owner), I18n.T(Tx.you_grit_your_teeth));
         if (!Dm.truthy(await do_after(owner, Dm.num(owner.stat) * (2.5f * SECONDS), owner, Dm.bitor(IGNORE_USER_LOC_CHANGE, IGNORE_INCAPACITATED))))
             return FALSE;
         obj_item pill = (obj_item)target;
-        to_chat(owner, span_notice(I18n.T("You grit your teeth and burst the implanted []!", pill.name)));
+        to_chat(owner, span_notice(I18n.T(Tx.you_grit_your_teeth_and_burst_the, pill.name)));
         owner.log_message(Dm.text("swallowed an implanted pill, []", pill), LOG_ATTACK);
         await ((datum_reagents)pill.reagents).trans_to(owner, Dm.num(((datum_reagents)pill.reagents).total_volume), transferred_by: owner, methods: INGEST);
         qdel(pill);

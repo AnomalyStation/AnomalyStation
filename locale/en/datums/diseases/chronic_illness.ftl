@@ -1,0 +1,15 @@
+you-feel-dizzy = You feel dizzy.
+you-look-at-your-hand-your-vision = You look at your hand. Your vision blurs.
+you-feel-a-very-sharp-pain-in = You feel a very sharp pain in your chest!
+you-feel-a-buzzing-in-your-brain = You feel a buzzing in your brain.
+you-feel-a-gruesome-pain-in-your = You feel a gruesome pain in your chest!
+collapses = { $a1 } collapses!
+your-vision-blurs-as-you-faint = Your vision blurs as you faint!
+you-feel-your-atoms-begin-to-realign = You feel your atoms begin to realign. You're safe. For now.
+there-is-no-place-for-you-in = There is no place for you in this timeline.
+is-erased-from-the-timeline = { $a1 } is erased from the timeline!
+you-are-ripped-from-the-timeline = You are ripped from the timeline!
+you-feel-your-heart-slowing = You feel your heart slowing...
+you-relax-and-slow-your-heartbeat = You relax and slow your heartbeat.
+you-feel-as-though-your-atoms-are = You feel as though your atoms are accelerating in place.
+you-feel-like-youre-being-torn-apart = You feel like you're being torn apart!

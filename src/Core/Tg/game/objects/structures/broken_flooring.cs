@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_broken_flooring;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class obj_structure_broken_flooring : obj_structure
     public override async DmTask<object> crowbar_act(mob_living user = null, obj_item tool = null)
     {
         tool.play_tool_sound(this, 80);
-        balloon_alert(user, I18n.T("tile reclaimed"));
+        balloon_alert(user, I18n.T(Tx.tile_reclaimed));
         Dm.@new<obj_item_stack_tile_iron>(get_turf(this));
         qdel(this);
         await DmTask.CompletedTask;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_boss_thing_thing_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_decimate : dat
 
         ADD_TRAIT(caster, TRAIT_IMMOBILIZED, MEGAFAUNA_TRAIT);
         caster.Shake(1.4f, 0.8f, 0.3f * SECONDS);
-        caster.visible_message(span_danger(I18n.T("[] shakes violently!", caster)));
+        caster.visible_message(span_danger(I18n.T(Tx.shakes_violently, caster)));
 
         foreach (turf_open target in Dm.each<turf_open>(Dm.sub(RANGE_TURFS(2, caster), caster.loc)))
             Dm.@new<obj_effect_temp_visual_telegraphing_exclamation_animated>(target, 1.5f * SECONDS);
@@ -90,7 +91,7 @@ public partial class datum_action_cooldown_mob_cooldown_charge_the_thing : datum
     public override async DmTask hit_target(atom_movable source = null, object target = null, object damage_dealt = null)
     {
         mob_living target_mob = target as mob_living;
-        target_mob.visible_message(span_danger(I18n.T("[] lunges into []!", source, target_mob)), span_userdanger(I18n.T("[] knocks you into the ground, slashing you in the process!", source)));
+        target_mob.visible_message(span_danger(I18n.T(Tx.lunges_into, source, target_mob)), span_userdanger(I18n.T(Tx.knocks_you_into_the_ground_slashing_you, source)));
         await target_mob.apply_damage(Dm.num(damage_dealt), BRUTE);
         await target_mob.Knockdown(0.5f * SECONDS);
         playsound(get_turf(target_mob), Dm.resource("sound/items/weapons/rapierhit.ogg"), 100, TRUE);
@@ -153,7 +154,7 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_shriek : datum
             return null;
         object dot = await base.Activate(caster);
         ADD_TRAIT(caster, TRAIT_IMMOBILIZED, MEGAFAUNA_TRAIT);
-        caster.visible_message(span_danger(I18n.T("[][] flesh starts becoming filled with holes!", caster, caster.p_s())));
+        caster.visible_message(span_danger(I18n.T(Tx.flesh_starts_becoming_filled_with_holes, caster, caster.p_s())));
         foreach (turf_open target in Dm.each<turf_open>(RANGE_TURFS(2, caster)))
             Dm.@new<obj_effect_temp_visual_telegraphing_exclamation>(target, 1.2f * SECONDS);
         _addtimer(Dm.@new<datum_callback>(this, nameof(shriek), owner), 1.2f * SECONDS, file: "code/modules/mob/living/basic/boss/thing/thing_abilities.dm", line: 126);
@@ -164,7 +165,7 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_shriek : datum
     public virtual async DmTask shriek(atom caster = null)
     {
         REMOVE_TRAIT(caster, TRAIT_IMMOBILIZED, MEGAFAUNA_TRAIT);
-        caster.visible_message(span_danger(I18n.T("[] shrieks! The sheer frequency of the sound makes your skin hurt and you feel like your brain is on fire!", caster)));
+        caster.visible_message(span_danger(I18n.T(Tx.shrieks_the_sheer_frequency_of_the_sound, caster)));
         Dm.output_to(caster, sound(Dm.resource("sound/effects/screech.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
         foreach (mob_living target in Dm.each<mob_living>(range(2, caster)))
         {
@@ -193,7 +194,7 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_cardinal_tendr
         object dot = await base.Activate(targetted_turf);
         targetted_turf = get_turf(targetted_turf);
         owner.Shake(1.4f, 0.8f, 0.3f * SECONDS);
-        owner.visible_message(span_danger(I18n.T("[] shakes violently!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.shakes_violently, owner)));
         DmList target_turfs = find_turfs(targetted_turf) as DmList;
         foreach (turf_open target in Dm.each<turf_open>(target_turfs))
             Dm.@new<obj_effect_temp_visual_telegraphing_exclamation_animated>(target, 1.5f * SECONDS);
@@ -243,7 +244,7 @@ public partial class datum_action_cooldown_mob_cooldown_the_thing_acid_spit : da
             return null;
         object dot = await base.Activate(target_atom);
         turf owner_turf = get_turf(owner);
-        owner.visible_message(span_danger(I18n.T("[] spits acid!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.spits_acid, owner)));
         DmList potential = RANGE_TURFS(4, owner_turf);
 
         for (float i = 1, n = rand(2, 4); i <= n; i++)

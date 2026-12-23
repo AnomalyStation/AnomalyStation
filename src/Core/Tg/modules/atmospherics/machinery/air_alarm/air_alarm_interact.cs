@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_air_alarm_air_alarm_interact;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,14 +27,14 @@ public partial class obj_machinery_airalarm : obj_machinery
     {
         if (!Dm.eq(buildstage, AIR_ALARM_BUILD_NO_WIRES))
             return null;
-        user.visible_message(span_notice(I18n.T("[] removes the electronics from [].", user.name, name)),
-            span_notice(I18n.T("You start prying out the circuit...")));
+        user.visible_message(span_notice(I18n.T(Tx.removes_the_electronics_from, user.name, name)),
+            span_notice(I18n.T(Tx.you_start_prying_out_the_circuit)));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 20)))
         {
             if (Dm.eq(buildstage, AIR_ALARM_BUILD_NO_WIRES))
             {
-                to_chat(user, span_notice(I18n.T("You remove the air alarm electronics.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_air_alarm_electronics)));
                 Dm.@new<obj_item_electronics_airalarm>(drop_location());
                 playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_interact.dm:11
                 buildstage = AIR_ALARM_BUILD_NO_CIRCUIT;
@@ -50,7 +51,7 @@ public partial class obj_machinery_airalarm : obj_machinery
             return null;
         tool.play_tool_sound(this);
         toggle_panel_open();
-        to_chat(user, span_notice(I18n.T("The wires have been [].", Dm.truthy(panel_open) ? "exposed" : "unexposed")));
+        to_chat(user, span_notice(I18n.T(Tx.the_wires_have_been, Dm.truthy(panel_open) ? "exposed" : "unexposed")));
         update_appearance();
         return TRUE;
     }
@@ -61,7 +62,7 @@ public partial class obj_machinery_airalarm : obj_machinery
         if (!(Dm.eq(buildstage, AIR_ALARM_BUILD_COMPLETE) && Dm.truthy(panel_open) && Dm.truthy(wires.is_all_cut())))
             return null;
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You cut the final wires.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_cut_the_final_wires)));
         var cables = Dm.@new<obj_item_stack_cable_coil>(drop_location(), 5);
         await user.put_in_hands(cables);
         buildstage = AIR_ALARM_BUILD_NO_WIRES;
@@ -74,7 +75,7 @@ public partial class obj_machinery_airalarm : obj_machinery
     {
         if (!Dm.eq(buildstage, AIR_ALARM_BUILD_NO_CIRCUIT))
             return null;
-        to_chat(user, span_notice(I18n.T("You detach \\\\the [] from the wall.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_detach_from_the_wall, this)));
         tool.play_tool_sound(this);
         obj_item_wallframe_airalarm alarm_frame = Dm.@new<obj_item_wallframe_airalarm>(drop_location());
         await user.put_in_hands(alarm_frame);
@@ -98,7 +99,7 @@ public partial class obj_machinery_airalarm : obj_machinery
     public virtual async DmTask togglelock(mob_living user = null)
     {
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))))
-            to_chat(user, span_warning(I18n.T("It does nothing!")));
+            to_chat(user, span_warning(I18n.T(Tx.it_does_nothing)));
         else
         {
             if (HAS_SILICON_ACCESS(user))
@@ -112,12 +113,12 @@ public partial class obj_machinery_airalarm : obj_machinery
             if (Dm.truthy(await allowed__proc(World.Current.usr as mob)) && !idscan_cut)
             {
                 locked = Dm.truthy(locked) ? FALSE : TRUE;
-                to_chat(user, span_notice(I18n.T("You [] the air alarm interface.", Dm.truthy(locked) ? "lock" : "unlock")));
+                to_chat(user, span_notice(I18n.T(Tx.you_the_air_alarm_interface, Dm.truthy(locked) ? "lock" : "unlock")));
                 if (!Dm.truthy(locked))
                     await ui_interact(user);
             }
             else
-                to_chat(user, span_danger(I18n.T("Access denied.")));
+                to_chat(user, span_danger(I18n.T(Tx.access_denied)));
         }
     }
 
@@ -127,7 +128,7 @@ public partial class obj_machinery_airalarm : obj_machinery
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        visible_message(span_warning(I18n.T("Sparks fly out of []!", this)));
+        visible_message(span_warning(I18n.T(Tx.sparks_fly_out_of, this)));
         balloon_alert(user, "authentication sensors scrambled");
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         return TRUE;
@@ -179,12 +180,12 @@ public partial class obj_machinery_airalarm : obj_machinery
             obj_item_stack_cable_coil cable = (obj_item_stack_cable_coil)tool;
             if (Dm.num(cable.get_amount()) < 5)
             {
-                to_chat(user, span_warning(I18n.T("You need five lengths of cable to wire the air alarm!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_five_lengths_of_cable_to)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            user.visible_message(span_notice(I18n.T("[] wires the air alarm.", user.name)),
-                span_notice(I18n.T("You start wiring the air alarm...")));
+            user.visible_message(span_notice(I18n.T(Tx.wires_the_air_alarm, user.name)),
+                span_notice(I18n.T(Tx.you_start_wiring_the_air_alarm)));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -192,7 +193,7 @@ public partial class obj_machinery_airalarm : obj_machinery
                 return ITEM_INTERACT_BLOCKING;
 
             await cable.use(5);
-            to_chat(user, span_notice(I18n.T("You wire the air alarm.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_wire_the_air_alarm)));
             await wires.repair();
             aidisabled = FALSE;
             locked = FALSE;
@@ -210,7 +211,7 @@ public partial class obj_machinery_airalarm : obj_machinery
                 if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
                     return ITEM_INTERACT_BLOCKING;
 
-                to_chat(user, span_notice(I18n.T("You insert the circuit.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_insert_the_circuit)));
                 buildstage = AIR_ALARM_BUILD_NO_WIRES;
                 update_appearance();
                 qdel(tool);
@@ -222,8 +223,8 @@ public partial class obj_machinery_airalarm : obj_machinery
                 if (!Dm.truthy(await pseudocircuit.adapt_circuit(user as mob_living_silicon_robot, circuit_cost: 0.025f * STANDARD_CELL_CHARGE)))
                     return ITEM_INTERACT_BLOCKING;
 
-                user.visible_message(span_notice(I18n.T("[] fabricates a circuit and places it into [].", user, this)),
-                    span_notice(I18n.T("You adapt an air alarm circuit and slot it into the assembly.")));
+                user.visible_message(span_notice(I18n.T(Tx.fabricates_a_circuit_and_places_it_into, user, this)),
+                    span_notice(I18n.T(Tx.you_adapt_an_air_alarm_circuit_and)));
                 buildstage = AIR_ALARM_BUILD_NO_WIRES;
                 update_appearance();
                 return ITEM_INTERACT_SUCCESS;
@@ -265,7 +266,7 @@ public partial class obj_item_wallframe_airalarm : obj_item_wallframe
         area A = get_area(user) as area;
         if (Dm.truthy(A.always_unpowered))
         {
-            balloon_alert(user, I18n.T("cannot place in this area!"));
+            balloon_alert(user, I18n.T(Tx.cannot_place_in_this_area));
             return FALSE;
         }
         return await base.try_build(support, user);
@@ -288,7 +289,7 @@ public partial class obj_machinery_airalarm : obj_machinery
     {
         if (Dm.eq(rcd_data[RCD_DESIGN_MODE], RCD_WALLFRAME))
         {
-            balloon_alert(user, I18n.T("circuit installed"));
+            balloon_alert(user, I18n.T(Tx.circuit_installed));
             buildstage = AIR_ALARM_BUILD_NO_WIRES;
             update_appearance();
             return TRUE;

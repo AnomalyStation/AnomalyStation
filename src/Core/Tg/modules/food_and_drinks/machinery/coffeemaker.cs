@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_coffeemaker;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,70 +94,70 @@ public partial class obj_machinery_coffeemaker : obj_machinery
         object dot = await base.examine(user, __extra);
         if (!in_range(user, this) && !issilicon(user) && !isobserver(user))
         {
-            Dm.append(ref dot, span_warning(I18n.T("You're too far away to examine []'s contents and display!", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.youre_too_far_away_to_examine_s, this)));
             return dot;
         }
 
         if (Dm.truthy(brewing))
         {
-            Dm.append(ref dot, span_warning(I18n.T("\\The [] is brewing.", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.is_brewing, this)));
             return dot;
         }
 
         if (Dm.truthy(panel_open))
         {
-            Dm.append(ref dot, span_notice(I18n.T("[]'s maintenance hatch is open!", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.s_maintenance_hatch_is_open, this)));
             return dot;
         }
 
         if (coffeepot != null || cartridge != null)
         {
-            Dm.append(ref dot, span_notice(I18n.T("\\The [] contains:", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.contains, this)));
             if (coffeepot != null)
-                Dm.append(ref dot, span_notice(I18n.T("- \\A [].", coffeepot)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.text, coffeepot)));
             if (cartridge != null)
-                Dm.append(ref dot, span_notice(I18n.T("- \\A [].", cartridge)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.text, cartridge)));
             return dot;
         }
 
         if (!Dm.truthy(Dm.bitand(machine_stat, NOPOWER | BROKEN)))
         {
-            Dm.append(ref dot, Dm.text("[]\n", span_notice(I18n.T("The status display reads:"))) +
-                span_notice(I18n.T("- Brewing coffee at <b>[]%</b>.", speed * 100)));
+            Dm.append(ref dot, Dm.text("[]\n", span_notice(I18n.T(Tx.the_status_display_reads))) +
+                span_notice(I18n.T(Tx.brewing_coffee_at, speed * 100)));
             if (coffeepot != null)
             {
                 foreach (datum_reagent_consumable cawfee in Dm.each_cast<datum_reagent_consumable>(((datum_reagents)coffeepot.reagents).reagent_list))
-                    Dm.append(ref dot, span_notice(I18n.T("- [] units of coffee in pot.", cawfee.volume)));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.units_of_coffee_in_pot, cawfee.volume)));
             }
             if (cartridge != null)
             {
                 if (cartridge.charges < 1)
-                    Dm.append(ref dot, span_notice(I18n.T("- grounds cartridge is empty.")));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.grounds_cartridge_is_empty)));
                 else
-                    Dm.append(ref dot, span_notice(I18n.T("- grounds cartridge has [] charges remaining.", cartridge.charges)));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.grounds_cartridge_has_charges_remaining, cartridge.charges)));
             }
         }
 
         // tg renders `x != 1 && "s"` in place: a single cup or packet reads "cup0" ("[FALSE]" is "0"), kept as tg has it
         if (coffee_cups >= 1)
-            Dm.append(ref dot, span_notice(I18n.T("There [] [] coffee cup[] left.", coffee_cups == 1 ? I18n.T("is") : I18n.T("are"), coffee_cups, Dm.num(coffee_cups != 1) is var and__1 && !Dm.truthy(and__1) ? (object)and__1 : "s")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_coffee_cup_left, coffee_cups == 1 ? I18n.T(Tx.@is) : I18n.T(Tx.are), coffee_cups, Dm.num(coffee_cups != 1) is var and__1 && !Dm.truthy(and__1) ? (object)and__1 : "s")));
         else
-            Dm.append(ref dot, span_notice(I18n.T("There are no cups left.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_are_no_cups_left)));
 
         if (sugar_packs >= 1)
-            Dm.append(ref dot, span_notice(I18n.T("There [] [] packet[] of sugar left.", sugar_packs == 1 ? I18n.T("is") : I18n.T("are"), sugar_packs, Dm.num(sugar_packs != 1) is var and__2 && !Dm.truthy(and__2) ? (object)and__2 : "s")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_packet_of_sugar_left, sugar_packs == 1 ? I18n.T(Tx.@is) : I18n.T(Tx.are), sugar_packs, Dm.num(sugar_packs != 1) is var and__2 && !Dm.truthy(and__2) ? (object)and__2 : "s")));
         else
-            Dm.append(ref dot, span_notice(I18n.T("There is no sugar left.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_no_sugar_left)));
 
         if (sweetener_packs >= 1)
-            Dm.append(ref dot, span_notice(I18n.T("There [] [] packet[] of sweetener left.", sweetener_packs == 1 ? I18n.T("is") : I18n.T("are"), sweetener_packs, Dm.num(sweetener_packs != 1) is var and__3 && !Dm.truthy(and__3) ? (object)and__3 : "s")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_packet_of_sweetener_left, sweetener_packs == 1 ? I18n.T(Tx.@is) : I18n.T(Tx.are), sweetener_packs, Dm.num(sweetener_packs != 1) is var and__3 && !Dm.truthy(and__3) ? (object)and__3 : "s")));
         else
-            Dm.append(ref dot, span_notice(I18n.T("There is no sweetener left.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_no_sweetener_left)));
 
         if (creamer_packs > 1)
-            Dm.append(ref dot, span_notice(I18n.T("There [] [] packet[] of creamer left.", creamer_packs == 1 ? I18n.T("is") : I18n.T("are"), creamer_packs, Dm.num(creamer_packs != 1) is var and__4 && !Dm.truthy(and__4) ? (object)and__4 : "s")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_packet_of_creamer_left, creamer_packs == 1 ? I18n.T(Tx.@is) : I18n.T(Tx.are), creamer_packs, Dm.num(creamer_packs != 1) is var and__4 && !Dm.truthy(and__4) ? (object)and__4 : "s")));
         else
-            Dm.append(ref dot, span_notice(I18n.T("There is no creamer left.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_no_creamer_left)));
         return dot;
     }
 
@@ -221,11 +222,11 @@ public partial class obj_machinery_coffeemaker : obj_machinery
         {
             if (coffeepot == null)
             {
-                balloon_alert(user, I18n.T("no coffeepot to remove!"));
+                balloon_alert(user, I18n.T(Tx.no_coffeepot_to_remove));
                 return FALSE;
             }
             await try_put_in_hand(coffeepot, user);
-            balloon_alert(user, I18n.T("coffeepot returned"));
+            balloon_alert(user, I18n.T(Tx.coffeepot_returned));
             coffeepot = null;
         }
         else
@@ -234,7 +235,7 @@ public partial class obj_machinery_coffeemaker : obj_machinery
             if (coffeepot != null)
                 await try_put_in_hand(coffeepot, user);
             coffeepot = new_coffeepot;
-            balloon_alert(user, I18n.T("coffeepot inserted"));
+            balloon_alert(user, I18n.T(Tx.coffeepot_inserted));
         }
 
         update_appearance(UPDATE_OVERLAYS);
@@ -297,12 +298,12 @@ public partial class obj_machinery_coffeemaker : obj_machinery
             // tg reads the reagents through a coffee_cup typed var (new_cup) whatever cup_type is; the impressa's cups are another type
             if (((datum_reagents)tool.reagents).total_volume > 0)
             {
-                balloon_alert(user, I18n.T("the cup must be empty!"));
+                balloon_alert(user, I18n.T(Tx.the_cup_must_be_empty));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (coffee_cups >= max_coffee_cups)
             {
-                balloon_alert(user, I18n.T("the cup holder is full!"));
+                balloon_alert(user, I18n.T(Tx.the_cup_holder_is_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -317,12 +318,12 @@ public partial class obj_machinery_coffeemaker : obj_machinery
             obj_item_reagent_containers_condiment_pack_sugar new_pack = (obj_item_reagent_containers_condiment_pack_sugar)tool;
             if (((datum_reagents)new_pack.reagents).total_volume < ((datum_reagents)new_pack.reagents).maximum_volume)
             {
-                balloon_alert(user, I18n.T("the pack must be full!"));
+                balloon_alert(user, I18n.T(Tx.the_pack_must_be_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (sugar_packs >= max_sugar_packs)
             {
-                balloon_alert(user, I18n.T("the sugar compartment is full!"));
+                balloon_alert(user, I18n.T(Tx.the_sugar_compartment_is_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -337,12 +338,12 @@ public partial class obj_machinery_coffeemaker : obj_machinery
             obj_item_reagent_containers_condiment_creamer new_pack = (obj_item_reagent_containers_condiment_creamer)tool;
             if (((datum_reagents)new_pack.reagents).total_volume < ((datum_reagents)new_pack.reagents).maximum_volume)
             {
-                balloon_alert(user, I18n.T("the pack must be full!"));
+                balloon_alert(user, I18n.T(Tx.the_pack_must_be_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (creamer_packs >= max_creamer_packs)
             {
-                balloon_alert(user, I18n.T("the creamer compartment is full!"));
+                balloon_alert(user, I18n.T(Tx.the_creamer_compartment_is_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -357,12 +358,12 @@ public partial class obj_machinery_coffeemaker : obj_machinery
             obj_item_reagent_containers_condiment_pack_astrotame new_pack = (obj_item_reagent_containers_condiment_pack_astrotame)tool;
             if (((datum_reagents)new_pack.reagents).total_volume < ((datum_reagents)new_pack.reagents).maximum_volume)
             {
-                balloon_alert(user, I18n.T("the pack must be full!"));
+                balloon_alert(user, I18n.T(Tx.the_pack_must_be_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             else if (sweetener_packs >= max_sweetener_packs)
             {
-                balloon_alert(user, I18n.T("the sweetener compartment is full!"));
+                balloon_alert(user, I18n.T(Tx.the_sweetener_compartment_is_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             else if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -378,7 +379,7 @@ public partial class obj_machinery_coffeemaker : obj_machinery
             if (!Dm.truthy(await user.transferItemToLoc(new_cartridge, this)))
                 return ITEM_INTERACT_BLOCKING;
             await replace_cartridge(user, new_cartridge);
-            balloon_alert(user, I18n.T("added cartridge"));
+            balloon_alert(user, I18n.T(Tx.added_cartridge));
             update_appearance(UPDATE_OVERLAYS);
             return ITEM_INTERACT_SUCCESS; //no afterattack
         }
@@ -391,27 +392,27 @@ public partial class obj_machinery_coffeemaker : obj_machinery
     {
         if (cartridge == null)
         {
-            balloon_alert(usr, I18n.T("no coffee cartidge inserted!"));
+            balloon_alert(usr, I18n.T(Tx.no_coffee_cartidge_inserted));
             return FALSE;
         }
         if (cartridge.charges < 1)
         {
-            balloon_alert(usr, I18n.T("coffee cartidge empty!"));
+            balloon_alert(usr, I18n.T(Tx.coffee_cartidge_empty));
             return FALSE;
         }
         if (coffeepot == null)
         {
-            balloon_alert(usr, I18n.T("no coffeepot inside!"));
+            balloon_alert(usr, I18n.T(Tx.no_coffeepot_inside));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER | BROKEN)))
         {
-            balloon_alert(usr, I18n.T("machine unpowered!"));
+            balloon_alert(usr, I18n.T(Tx.machine_unpowered));
             return FALSE;
         }
         if (((datum_reagents)coffeepot.reagents).total_volume >= ((datum_reagents)coffeepot.reagents).maximum_volume)
         {
-            balloon_alert(usr, I18n.T("the coffeepot is already full!"));
+            balloon_alert(usr, I18n.T(Tx.the_coffeepot_is_already_full));
             return FALSE;
         }
         return TRUE;
@@ -506,7 +507,7 @@ public partial class obj_machinery_coffeemaker : obj_machinery
     {
         if (!Dm.truthy(coffee_cups)) //shouldn't happen, but we all know how stuff manages to break
         {
-            balloon_alert(user, I18n.T("no cups left!"));
+            balloon_alert(user, I18n.T(Tx.no_cups_left));
             return;
         }
         obj_item_reagent_containers_cup_glass_coffee_cup new_cup = Dm.@new<obj_item_reagent_containers_cup_glass_coffee_cup>(get_turf(this));
@@ -520,7 +521,7 @@ public partial class obj_machinery_coffeemaker : obj_machinery
     {
         if (!Dm.truthy(sugar_packs))
         {
-            balloon_alert(user, I18n.T("no sugar left!"));
+            balloon_alert(user, I18n.T(Tx.no_sugar_left));
             return;
         }
         obj_item_reagent_containers_condiment_pack_sugar new_pack = Dm.@new<obj_item_reagent_containers_condiment_pack_sugar>(get_turf(this));
@@ -534,7 +535,7 @@ public partial class obj_machinery_coffeemaker : obj_machinery
     {
         if (!Dm.truthy(sweetener_packs))
         {
-            balloon_alert(user, I18n.T("no sweetener left!"));
+            balloon_alert(user, I18n.T(Tx.no_sweetener_left));
             return;
         }
         obj_item_reagent_containers_condiment_pack_astrotame new_pack = Dm.@new<obj_item_reagent_containers_condiment_pack_astrotame>(get_turf(this));
@@ -548,7 +549,7 @@ public partial class obj_machinery_coffeemaker : obj_machinery
     {
         if (!Dm.truthy(creamer_packs))
         {
-            balloon_alert(user, I18n.T("no creamer left!"));
+            balloon_alert(user, I18n.T(Tx.no_creamer_left));
             return;
         }
         obj_item_reagent_containers_condiment_creamer new_pack = Dm.@new<obj_item_reagent_containers_condiment_creamer>(drop_location());
@@ -612,9 +613,9 @@ public partial class obj_item_coffee_cartridge : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(charges))
-            Dm.append(ref dot, span_warning(I18n.T("The cartridge has [] portions of grounds remaining.", charges)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_cartridge_has_portions_of_grounds_re, charges)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("The cartridge has no unspent grounds remaining.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_cartridge_has_no_unspent_grounds_rem)));
         return dot;
     }
 }
@@ -631,22 +632,22 @@ public partial class obj_item_coffee_cartridge_fancy : obj_item_coffee_cartridge
         object sw__1 = coffee_type;
         if (Dm.eq(sw__1, "blend"))
         {
-            name = I18n.T("coffeemaker cartridge - Miscela di Piccione");
+            name = I18n.T(Tx.coffeemaker_cartridge_miscela_di_piccion);
             icon_state = "cartridge_blend";
         }
         else if (Dm.eq(sw__1, "blue_mountain"))
         {
-            name = I18n.T("coffeemaker cartridge - Montagna Blu");
+            name = I18n.T(Tx.coffeemaker_cartridge_montagna_blu);
             icon_state = "cartridge_blue_mtn";
         }
         else if (Dm.eq(sw__1, "kilimanjaro"))
         {
-            name = I18n.T("coffeemaker cartridge - Kilimangiaro");
+            name = I18n.T(Tx.coffeemaker_cartridge_kilimangiaro);
             icon_state = "cartridge_kilimanjaro";
         }
         else if (Dm.eq(sw__1, "mocha"))
         {
-            name = I18n.T("coffeemaker cartridge - Moka Arabica");
+            name = I18n.T(Tx.coffeemaker_cartridge_moka_arabica);
             icon_state = "cartridge_mocha";
         }
         return dot;
@@ -685,7 +686,7 @@ public partial class obj_machinery_coffeemaker_impressa : obj_machinery_coffeema
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(coffee))
-            Dm.append(ref dot, span_notice(I18n.T("The internal grinder contains [] scoop\\s of coffee beans", Dm.length(coffee))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_internal_grinder_contains_scoop_of_c, Dm.length(coffee))));
         return dot;
     }
 
@@ -753,22 +754,22 @@ public partial class obj_machinery_coffeemaker_impressa : obj_machinery_coffeema
     {
         if (coffee_amount <= 0)
         {
-            balloon_alert_to_viewers(I18n.T("no coffee beans added!"));
+            balloon_alert_to_viewers(I18n.T(Tx.no_coffee_beans_added));
             return FALSE;
         }
         if (coffeepot == null)
         {
-            balloon_alert_to_viewers(I18n.T("no coffeepot inside!"));
+            balloon_alert_to_viewers(I18n.T(Tx.no_coffeepot_inside));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER | BROKEN)))
         {
-            balloon_alert_to_viewers(I18n.T("machine unpowered!"));
+            balloon_alert_to_viewers(I18n.T(Tx.machine_unpowered));
             return FALSE;
         }
         if (((datum_reagents)coffeepot.reagents).total_volume >= ((datum_reagents)coffeepot.reagents).maximum_volume)
         {
-            balloon_alert_to_viewers(I18n.T("the coffeepot is already full!"));
+            balloon_alert_to_viewers(I18n.T(Tx.the_coffeepot_is_already_full));
             return FALSE;
         }
         return TRUE;
@@ -784,12 +785,12 @@ public partial class obj_machinery_coffeemaker_impressa : obj_machinery_coffeema
         {
             if (coffee_amount >= BEAN_CAPACITY)
             {
-                balloon_alert(user, I18n.T("the coffee container is full!"));
+                balloon_alert(user, I18n.T(Tx.the_coffee_container_is_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!HAS_TRAIT(tool, TRAIT_DRIED))
             {
-                balloon_alert(user, I18n.T("coffee beans must be dry!"));
+                balloon_alert(user, I18n.T(Tx.coffee_beans_must_be_dry));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_food_grown_coffee new_coffee = (obj_item_food_grown_coffee)tool;
@@ -797,7 +798,7 @@ public partial class obj_machinery_coffeemaker_impressa : obj_machinery_coffeema
                 return ITEM_INTERACT_BLOCKING;
             Dm.append(ref coffee, new_coffee);
             coffee_amount++;
-            balloon_alert(user, I18n.T("added coffee"));
+            balloon_alert(user, I18n.T(Tx.added_coffee));
             update_appearance(UPDATE_OVERLAYS);
             return ITEM_INTERACT_SUCCESS; //no afterattack
         }
@@ -806,7 +807,7 @@ public partial class obj_machinery_coffeemaker_impressa : obj_machinery_coffeema
         {
             if (coffee_amount >= BEAN_CAPACITY)
             {
-                balloon_alert(user, I18n.T("the coffee container is full!"));
+                balloon_alert(user, I18n.T(Tx.the_coffee_container_is_full));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_storage_box_coffeepack new_coffee_pack = (obj_item_storage_box_coffeepack)tool;
@@ -831,13 +832,13 @@ public partial class obj_machinery_coffeemaker_impressa : obj_machinery_coffeema
 
             if (Dm.truthy(added_any))
             {
-                balloon_alert(user, I18n.T("added coffee"));
+                balloon_alert(user, I18n.T(Tx.added_coffee));
                 update_appearance(UPDATE_OVERLAYS);
             }
             else if (Dm.truthy(had_nondried))
-                balloon_alert(user, I18n.T("non-dried beans inside of coffee pack!"));
+                balloon_alert(user, I18n.T(Tx.non_dried_beans_inside_of_coffee_pack));
             else
-                balloon_alert(user, I18n.T("no beans added!"));
+                balloon_alert(user, I18n.T(Tx.no_beans_added));
             return ITEM_INTERACT_SUCCESS; //no afterattack
         }
 
@@ -849,10 +850,10 @@ public partial class obj_machinery_coffeemaker_impressa : obj_machinery_coffeema
     {
         if (!Dm.truthy(coffee_cups)) //shouldn't happen, but we all know how stuff manages to break
         {
-            balloon_alert(user, I18n.T("no cups left!"));
+            balloon_alert(user, I18n.T(Tx.no_cups_left));
             return;
         }
-        balloon_alert_to_viewers(I18n.T("took cup"));
+        balloon_alert_to_viewers(I18n.T(Tx.took_cup));
         obj_item_reagent_containers_cup_glass_coffee_no_lid new_cup = Dm.@new<obj_item_reagent_containers_cup_glass_coffee_no_lid>(get_turf(this));
         await user.put_in_hands(new_cup);
         coffee_cups--;

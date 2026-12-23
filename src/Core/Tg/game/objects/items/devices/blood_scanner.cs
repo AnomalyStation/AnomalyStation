@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_blood_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,8 +28,8 @@ public partial class obj_item_blood_scanner : obj_item
         obj_item_bodypart poked_bit = poked_guy.get_bodypart(check_zone(user.zone_selected) as string) as obj_item_bodypart;
         if (!Dm.truthy(poked_bit))
             return null;
-        user.visible_message(span_notice(I18n.T("[] pricks [] with [].", user, poked_guy, this)), span_notice(I18n.T("You begin scanning [] with [].", poked_guy, this)), ignored_mobs: poked_guy);
-        to_chat(poked_guy, span_notice(I18n.T("[] slides the needle of [] into your [] and begins pressing buttons.", user, this, poked_bit)));
+        user.visible_message(span_notice(I18n.T(Tx.pricks_with, user, poked_guy, this)), span_notice(I18n.T(Tx.you_begin_scanning_with, poked_guy, this)), ignored_mobs: poked_guy);
+        to_chat(poked_guy, span_notice(I18n.T(Tx.slides_the_needle_of_into_your_and, user, this, poked_bit)));
         object success = await do_after(user, 2 * SECONDS, poked_guy);
         if (Dm.truthy(success))
             scan_blood(scanner: user, scanned_person: poked_guy);
@@ -49,8 +50,8 @@ public partial class obj_item_blood_scanner : obj_item
             return NONE;
         mob_living_carbon poked_guy = (mob_living_carbon)interacting_with;
         obj_item_bodypart poked_bit = poked_guy.get_bodypart(check_zone(user.zone_selected) as string) as obj_item_bodypart;
-        user.visible_message(span_notice(I18n.T("[] pricks [] with [].", user, poked_guy, this)), span_notice(I18n.T("You begin scanning [] with [].", poked_guy, this)), ignored_mobs: poked_guy);
-        to_chat(poked_guy, span_notice(I18n.T("[] slides the needle of [] into your [] and begins pressing buttons.", user, this, poked_bit)));
+        user.visible_message(span_notice(I18n.T(Tx.pricks_with, user, poked_guy, this)), span_notice(I18n.T(Tx.you_begin_scanning_with, poked_guy, this)), ignored_mobs: poked_guy);
+        to_chat(poked_guy, span_notice(I18n.T(Tx.slides_the_needle_of_into_your_and, user, this, poked_bit)));
         object success = await do_after(user, 2 * SECONDS, poked_guy);
         if (Dm.truthy(success))
             chemscan(user, poked_guy, reagent_types_to_check: typeof(datum_reagent_medicine));
@@ -70,24 +71,24 @@ public partial class obj_item_blood_scanner : obj_item
         object render_list = Dm.list();
         object oxy_loss = scanned_person.get_oxy_loss();
         object tox_loss = scanned_person.get_tox_loss();
-        Dm.append(ref render_list, span_info(I18n.T("You read the []'s screen:\n", this)));
-        Dm.append(ref render_list, I18n.T("<span class='notice ml-1'>Blood Type: []</span>\n", scanned_person?.dna?.blood_type));
+        Dm.append(ref render_list, span_info(I18n.T(Tx.you_read_the_s_screen, this)));
+        Dm.append(ref render_list, I18n.T(Tx.blood_type, scanned_person?.dna?.blood_type));
         if (Dm.num(oxy_loss) > 50)//if they have knockout levels of suffocation damage
-            Dm.append(ref render_list, I18n.T("<span class='danger ml-1'>Warning: Hypoxic blood oxygen levels.</span>\n"));
+            Dm.append(ref render_list, I18n.T(Tx.warning_hypoxic_blood_oxygen_levels));
         if (Dm.num(scanned_person.get_blood_volume(apply_modifiers: TRUE)) <= BLOOD_VOLUME_SAFE)
-            Dm.append(ref render_list, I18n.T("<span class='danger ml-1'>Warning: Dangerously low blood flow.</span>\n"));
+            Dm.append(ref render_list, I18n.T(Tx.warning_dangerously_low_blood_flow));
         if (Dm.num(tox_loss) > 10)
-            Dm.append(ref render_list, I18n.T("<span class='danger ml-1'>Warning: Toxic buildup detected in bloodstream.</span>\n"));
+            Dm.append(ref render_list, I18n.T(Tx.warning_toxic_buildup_detected_in_bloods));
         if (Dm.truthy(scanned_person.has_status_effect(typeof(datum_status_effect_eigenstasium))))
-            Dm.append(ref render_list, I18n.T("<span class='danger ml-1'>Warning: Dimensional instability detected. Administer stabilizers.</span>\n"));
+            Dm.append(ref render_list, I18n.T(Tx.warning_dimensional_instability_detected));
         if (Dm.truthy(scanned_person.has_reagent(typeof(datum_reagent_gold_cursed))) || Dm.truthy(scanned_person.has_status_effect(typeof(datum_status_effect_midas_blight))))
-            Dm.append(ref render_list, I18n.T("<span class='danger ml-1'>Warning: Hemo-aurificating hexes present.</span>\n")); //can it detect normal things? barely. But ancient greed-cursed magicks? Spot on.
+            Dm.append(ref render_list, I18n.T(Tx.warning_hemo_aurificating_hexes_present)); //can it detect normal things? barely. But ancient greed-cursed magicks? Spot on.
         if (HAS_TRAIT_FROM(scanned_person, TRAIT_NODEATH, typeof(datum_reagent_inverse_penthrite)))
-            Dm.append(ref render_list, I18n.T("<span class='danger ml-1'>Warning: Frankensteinian revivification in progress.</span>\n")); //patient is currently an immortal drug-zombie
+            Dm.append(ref render_list, I18n.T(Tx.warning_frankensteinian_revivification_i)); //patient is currently an immortal drug-zombie
         if (Dm.truthy(scanned_person.has_status_effect(typeof(datum_status_effect_high_blood_pressure))))
-            Dm.append(ref render_list, I18n.T("<span class='danger ml-1'>Warning: Dangerously high blood pressure.</span>\n"));
+            Dm.append(ref render_list, I18n.T(Tx.warning_dangerously_high_blood_pressure));
         if (HAS_TRAIT(scanned_person, TRAIT_IMMUNODEFICIENCY))
-            Dm.append(ref render_list, I18n.T("<span class='danger ml-1'>Warning: Low immune cell concentration.</span>\n")); //it doe
+            Dm.append(ref render_list, I18n.T(Tx.warning_low_immune_cell_concentration)); //it doe
         to_chat(scanner, boxed_message(Dm.jointext(render_list, "")), type: MESSAGE_TYPE_INFO);
     }
 
@@ -95,9 +96,9 @@ public partial class obj_item_blood_scanner : obj_item
     public virtual async DmTask regret(mob_living stabber = null, mob_living stabbed = null, obj_item_bodypart to_stab = null)
     {
         if (to_stab != null)
-            await to_stab.force_wound_upwards(typeof(datum_wound_pierce_bleed_moderate_needle_fail), wound_source: I18n.T("idiot moved with a needle in them"));
-        stabber.visible_message(span_warning(I18n.T("[]'s needle is ripped out, tearing a hole in []'s []!", this, stabbed, to_stab)), span_warning(I18n.T("Damnit! The needle is torn out, making a tiny hole in [] [].", stabbed.p_their(), to_stab)), ignored_mobs: stabbed);
-        to_chat(stabbed, span_userdanger(I18n.T("<b>OWWW!</b> The needle of [] is ripped out, tearing a small hole in your []!", this, to_stab)));
+            await to_stab.force_wound_upwards(typeof(datum_wound_pierce_bleed_moderate_needle_fail), wound_source: I18n.T(Tx.idiot_moved_with_a_needle_in_them));
+        stabber.visible_message(span_warning(I18n.T(Tx.s_needle_is_ripped_out_tearing_a, this, stabbed, to_stab)), span_warning(I18n.T(Tx.damnit_the_needle_is_torn_out_making, stabbed.p_their(), to_stab)), ignored_mobs: stabbed);
+        to_chat(stabbed, span_userdanger(I18n.T(Tx.owww_the_needle_of_is_ripped_out, this, to_stab)));
     }
 
     // tg: code/game/objects/items/devices/blood_scanner.dm:86
@@ -107,12 +108,12 @@ public partial class obj_item_blood_scanner : obj_item
             return FALSE;
         if (scanee is not mob_living_carbon)
         {
-            to_chat(person_scanning, span_warning(I18n.T("[] is incompatible.", this)));
+            to_chat(person_scanning, span_warning(I18n.T(Tx.is_incompatible, this)));
             return FALSE;
         }
         if (!Dm.truthy(person_scanning.can_read(this)) || Dm.truthy(person_scanning.is_blind()))
         {
-            to_chat(person_scanning, span_warning(I18n.T("You are unable to read []'s screen!", this)));
+            to_chat(person_scanning, span_warning(I18n.T(Tx.you_are_unable_to_read_s_screen, this)));
             return FALSE;
         }
         return TRUE;

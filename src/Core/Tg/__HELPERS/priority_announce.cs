@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_priority_announce;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,17 +94,17 @@ public static partial class GlobalProcs
         object sw__1 = type;
         if (Dm.eq(sw__1, ANNOUNCEMENT_TYPE_PRIORITY))
         {
-            header = MAJOR_ANNOUNCEMENT_TITLE(I18n.T("Priority Announcement"));
+            header = MAJOR_ANNOUNCEMENT_TITLE(I18n.T(Tx.priority_announcement));
             if (Dm.num(length(title)) > 0)
                 header = Dm.add(header, SUBHEADER_ANNOUNCEMENT_TITLE(title));
         }
         else if (Dm.eq(sw__1, ANNOUNCEMENT_TYPE_CAPTAIN))
         {
-            header = MAJOR_ANNOUNCEMENT_TITLE(I18n.T("Captain's Announcement"));
+            header = MAJOR_ANNOUNCEMENT_TITLE(I18n.T(Tx.captains_announcement));
             GLOB.news_network.submit_article(text, "Captain's Announcement", NEWSCASTER_STATION_ANNOUNCEMENTS, null); // silicons SI6b
         }
         else if (Dm.eq(sw__1, ANNOUNCEMENT_TYPE_SYNDICATE))
-            header = MAJOR_ANNOUNCEMENT_TITLE(I18n.T("Syndicate Captain's Announcement"));
+            header = MAJOR_ANNOUNCEMENT_TITLE(I18n.T(Tx.syndicate_captains_announcement));
         else
             header = Dm.add(header, generate_unique_announcement_header(title, sender_override));
 
@@ -153,13 +154,13 @@ public static partial class GlobalProcs
         announce ??= TRUE;
         contains_advanced_html ??= FALSE;
         if (!Dm.truthy(title))
-            title = I18n.T("Classified [] Update", command_name());
+            title = I18n.T(Tx.classified_update, command_name());
 
         if (Dm.truthy(announce))
         {
             priority_announce(
-                text: I18n.T("A report has been downloaded and printed out at all communications consoles."),
-                title: I18n.T("Incoming Classified Message"),
+                text: I18n.T(Tx.a_report_has_been_downloaded_and_printed),
+                title: I18n.T(Tx.incoming_classified_message),
                 sound: ((datum_centcom_announcer)SSstation.announcer).get_rand_report_sound(),
                 has_important_message: TRUE
             );
@@ -231,12 +232,12 @@ public static partial class GlobalProcs
 
         if (Dm.gt(current_level_number, previous_level_number))
         {
-            title = I18n.T("Attention! Security level elevated to []:", current_level_name);
+            title = I18n.T(Tx.attention_security_level_elevated_to, current_level_name);
             message = selected_level.elevating_to_announcement;
         }
         else
         {
-            title = I18n.T("Attention! Security level lowered to []:", current_level_name);
+            title = I18n.T(Tx.attention_security_level_lowered_to, current_level_name);
             message = selected_level.lowering_to_announcement;
         }
 
@@ -256,7 +257,7 @@ public static partial class GlobalProcs
     {
         DmList returnable_strings = Dm.list();
         if (sender_override == null)
-            Dm.append(ref returnable_strings, MAJOR_ANNOUNCEMENT_TITLE(I18n.T("[] Update", command_name())));
+            Dm.append(ref returnable_strings, MAJOR_ANNOUNCEMENT_TITLE(I18n.T(Tx.update, command_name())));
         else
             Dm.append(ref returnable_strings, MAJOR_ANNOUNCEMENT_TITLE(sender_override));
 

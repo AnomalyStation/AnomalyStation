@@ -1,0 +1,13 @@
+you-can-write-on-the-sign-with = You can write on the sign with a <b>pen.</b>
+its-secured-to-the-floor-you-could = It's secured to the floor, you could use a <b>wrench</b> to unsecure and move it.
+its-unsecured-you-could-use-a-wrench = It's unsecured, you could use a <b>wrench</b> to secure it in place.
+it-currently-displays-the-following = {"\u000A"}It currently displays the following:
+its-blank = {"\u000A"}It's blank.
+need-a-pen = need a pen!
+what-would-you-like-to-set-this = What would you like to set this sign's text to?
+the-word-is-prohibited = The word <b>{ $a1 }</b> is prohibited: { $a2 }
+your-message-contains-are-you-sure-you = Your message contains "{ $a1 }". "{ $a2 }", Are you sure you want to say it?
+soft-blocked-word = Soft Blocked Word
+set-text = set text
+cleared-text = cleared text
+locked = locked!

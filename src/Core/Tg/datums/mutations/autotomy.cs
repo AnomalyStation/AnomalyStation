@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_autotomy;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_action_cooldown_spell_self_amputation : datum_action_
         object dot = await base.cast(target);
         if (HAS_TRAIT(cast_on, TRAIT_NODISMEMBER))
         {
-            to_chat(cast_on, span_notice(I18n.T("You concentrate really hard, but nothing happens.")));
+            to_chat(cast_on, span_notice(I18n.T(Tx.you_concentrate_really_hard_but_nothing)));
             return dot;
         }
 
@@ -44,7 +45,7 @@ public partial class datum_action_cooldown_spell_self_amputation : datum_action_
 
         if (!Dm.truthy(length(parts)))
         {
-            to_chat(cast_on, span_notice(I18n.T("You can't shed any more limbs!")));
+            to_chat(cast_on, span_notice(I18n.T(Tx.you_cant_shed_any_more_limbs)));
             return dot;
         }
 

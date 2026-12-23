@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_camera_trackable;
 
 namespace Anomaly.Core.Tg;
 
@@ -150,12 +151,12 @@ public partial class datum_trackable : datum
         if (cameraticks < CAMERA_TICK_LIMIT)
         {
             if (!Dm.truthy(cameraticks))
-                to_chat(tracking_holder, span_warning(I18n.T("Target is not near any active cameras. Attempting to reacquire...")));
+                to_chat(tracking_holder, span_warning(I18n.T(Tx.target_is_not_near_any_active_cameras)));
             cameraticks++;
             return null;
         }
 
-        to_chat(tracking_holder, span_warning(I18n.T("Unable to reacquire, cancelling track...")));
+        to_chat(tracking_holder, span_warning(I18n.T(Tx.unable_to_reacquire_cancelling_track)));
         reset_tracking();
         return null;
     }
@@ -216,7 +217,7 @@ public partial class datum_trackable : datum
         datum_weakref mob_ref = (humans[target_name] == null ? others[target_name] : humans[target_name]) as datum_weakref;
         if (mob_ref == null)
         {
-            to_chat(tracker, span_notice(I18n.T("Target is not on or near any active cameras. Tracking failed.")));
+            to_chat(tracker, span_notice(I18n.T(Tx.target_is_not_on_or_near_any)));
             return;
         }
         set_tracked_mob(mob_ref.resolve() as mob_living);
@@ -240,10 +241,10 @@ public partial class datum_trackable : datum
         datum_weakref mob_ref = (humans[tracked_mob_name] == null ? others[tracked_mob_name] : humans[tracked_mob_name]) as datum_weakref;
         if (mob_ref == null)
         {
-            to_chat(tracker, span_notice(I18n.T("Target is not on or near any active cameras. Tracking failed.")));
+            to_chat(tracker, span_notice(I18n.T(Tx.target_is_not_on_or_near_any)));
             return;
         }
-        to_chat(tracker, span_notice(I18n.T("Now tracking [] on camera.", tracked_mob_name)));
+        to_chat(tracker, span_notice(I18n.T(Tx.now_tracking_on_camera, tracked_mob_name)));
         set_tracked_mob(mob_ref.resolve() as mob_living);
     }
 

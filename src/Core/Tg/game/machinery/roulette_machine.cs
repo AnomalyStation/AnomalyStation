@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_roulette_machine;
 
 namespace Anomaly.Core.Tg;
 
@@ -155,41 +156,41 @@ public partial class obj_machinery_roulette : obj_machinery
 
         if (Dm.truthy(Dm.bitand(machine_stat, MAINT)) || !Dm.truthy(on) || Dm.truthy(locked))
         {
-            to_chat(user, span_notice(I18n.T("The machine appears to be disabled.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_machine_appears_to_be_disabled)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (player_card.registered_account == null)
         {
-            await say(I18n.T("You don't have a bank account!"));
+            await say(I18n.T(Tx.you_dont_have_a_bank_account));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (my_card == null)
         {
-            object msg = await tgui_input_text(user, I18n.T("Name of your roulette wheel"), I18n.T("Roulette Customization"), I18n.T("Roulette Machine"), max_length: MAX_NAME_LEN);
+            object msg = await tgui_input_text(user, I18n.T(Tx.name_of_your_roulette_wheel), I18n.T(Tx.roulette_customization), I18n.T(Tx.roulette_machine), max_length: MAX_NAME_LEN);
             if (!Dm.truthy(msg))
                 return ITEM_INTERACT_BLOCKING;
             name = (string)msg;
-            desc = I18n.T("Owned by [], draws directly from [] account.", player_card.registered_account.account_holder, user.p_their());
+            desc = I18n.T(Tx.owned_by_draws_directly_from_account, player_card.registered_account.account_holder, user.p_their());
             my_card = player_card;
             RegisterSignal(my_card, COMSIG_QDELETING, nameof(on_my_card_deleted));
-            to_chat(user, span_notice(I18n.T("You link the wheel to your account.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_link_the_wheel_to_your_account)));
             power_change();
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (Dm.@in(player_card, SSeconomy.dep_cards)) // IS_DEPARTMENTAL_CARD(player_card), Are they using a department ID
         {
-            await say(I18n.T("You cannot gamble with the department budget!"));
+            await say(I18n.T(Tx.you_cannot_gamble_with_the_department_bu));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.num(player_card.registered_account.account_balance) < chosen_bet_amount) //Does the player have enough funds
         {
-            await say(I18n.T("You do not have the funds to play! Lower your bet or get more money."));
+            await say(I18n.T(Tx.you_do_not_have_the_funds_to));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
             return ITEM_INTERACT_BLOCKING;
         }
@@ -293,7 +294,7 @@ public partial class obj_machinery_roulette : obj_machinery
         object color = numbers[Dm.text("[]", rolled_number)]; //Weird syntax, but dict uses strings.
         string result = Dm.text("[] []", rolled_number, color); //e.g. 31 black
 
-        await say(I18n.T("The result is: []", result));
+        await say(I18n.T(Tx.the_result_is, result));
 
         playing = FALSE;
         await update_icon(ALL, potential_payout, color, rolled_number, is_winner);
@@ -301,7 +302,7 @@ public partial class obj_machinery_roulette : obj_machinery
 
         if (!Dm.truthy(is_winner))
         {
-            await say(I18n.T("You lost! Better luck next time."));
+            await say(I18n.T(Tx.you_lost_better_luck_next_time));
             playsound(this, Dm.resource("sound/machines/synth/synth_no.ogg"), 50);
             if (isliving(user) && Dm.@in(user, viewers(null, this)))
             {
@@ -315,7 +316,7 @@ public partial class obj_machinery_roulette : obj_machinery
         object account_balance = my_card?.registered_account?.account_balance;
         potential_payout = (Dm.num(account_balance) >= Dm.num(potential_payout)) ? potential_payout : account_balance;
 
-        await say(I18n.T("You have won [] []! Congratulations!", potential_payout, MONEY_NAME));
+        await say(I18n.T(Tx.you_have_won_congratulations, potential_payout, MONEY_NAME));
         playsound(this, Dm.resource("sound/machines/synth/synth_yes.ogg"), 50);
         if (isliving(user) && Dm.@in(user, viewers(null, this)))
         {
@@ -461,7 +462,7 @@ public partial class obj_machinery_roulette : obj_machinery
     {
         if (Dm.num(my_card.registered_account.account_balance) >= Dm.num(payout))
             return TRUE; //We got the betting amount
-        await say(I18n.T("The bank account of [] does not have enough funds to pay out the potential prize, contact them to fill up their account or lower your bet!", my_card.registered_account.account_holder));
+        await say(I18n.T(Tx.the_bank_account_of_does_not_have, my_card.registered_account.account_holder));
         playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
         return FALSE;
     }
@@ -540,20 +541,20 @@ public partial class obj_machinery_roulette : obj_machinery
         object dot = await base.welder_act(user, I);
         if (Dm.truthy(Dm.bitand(machine_stat, MAINT)))
         {
-            to_chat(user, span_notice(I18n.T("You start re-attaching the top section of []...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_re_attaching_the_top_section, this)));
             if (Dm.truthy(await I.use_tool(this, user, 30, volume: 50)))
             {
-                to_chat(user, span_notice(I18n.T("You re-attach the top section of [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_re_attach_the_top_section_of, this)));
                 await set_machine_stat(Dm.bitand(machine_stat, ~MAINT));
                 icon_state = "idle";
             }
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You start welding the top section from []...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_welding_the_top_section_from, this)));
             if (Dm.truthy(await I.use_tool(this, user, 30, volume: 50)))
             {
-                to_chat(user, span_notice(I18n.T("You removed the top section of [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_removed_the_top_section_of, this)));
                 await set_machine_stat(Dm.bitor(machine_stat, MAINT));
                 icon_state = "open";
             }
@@ -578,7 +579,7 @@ public partial class obj_item_roulette_wheel_beacon : obj_item
     {
         if (Dm.truthy(used))
             return null;
-        ((atom)loc).visible_message(span_warning(I18n.T("\\The [] begins to beep loudly!", this)));
+        ((atom)loc).visible_message(span_warning(I18n.T(Tx.begins_to_beep_loudly, this)));
         used = TRUE;
         _addtimer(Dm.@new<datum_callback>(this, nameof(launch_payload)), 4 * SECONDS, file: "code/game/machinery/roulette_machine.dm", line: 464);
         return null;

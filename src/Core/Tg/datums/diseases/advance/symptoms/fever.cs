@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_fever;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,9 +46,9 @@ public partial class datum_symptom_fever : datum_symptom
             return dot;
         mob_living_carbon M = A.affected_mob;
         if (!Dm.truthy(@unsafe) || A.stage < 4)
-            to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("You feel hot.", "You feel like you're burning."))))));
+            to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_hot), I18n.T(Tx.you_feel_like_youre_burning))))));
         else
-            to_chat(M, span_userdanger(I18n.T(Dm.str(pick(Dm.list("You feel too hot.", "You feel like your blood is boiling."))))));
+            to_chat(M, span_userdanger(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_too_hot), I18n.T(Tx.you_feel_like_your_blood_is_boiling))))));
         set_body_temp(A.affected_mob, A);
         return dot;
     }

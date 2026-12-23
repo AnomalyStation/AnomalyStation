@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_plastic_surgery;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_surgery_operation_limb_plastic_surgery : datum_surger
     // tg: code/modules/surgery/operations/operation_plastic_surgery.dm:18
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("operate on head (target head)")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.operate_on_head_target_head)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_plastic_surgery.dm:21
@@ -67,7 +68,7 @@ public partial class datum_surgery_operation_limb_plastic_surgery : datum_surger
             else
             {
                 if (advanced)
-                    to_chat(surgeon, span_warning(I18n.T("You have no picture to base the appearance on!")));
+                    to_chat(surgeon, span_warning(I18n.T(Tx.you_have_no_picture_to_base_the)));
 
                 for (float i = 1, i__end = 10; i <= i__end; i++)
                 {
@@ -79,7 +80,7 @@ public partial class datum_surgery_operation_limb_plastic_surgery : datum_surger
             }
         }
 
-        operation_args[OPERATION_NEW_NAME] = await tgui_input_list(surgeon, I18n.T("New name to assign"), I18n.T("Plastic Surgery"), names);
+        operation_args[OPERATION_NEW_NAME] = await tgui_input_list(surgeon, I18n.T(Tx.new_name_to_assign), I18n.T(Tx.plastic_surgery), names);
         return Dm.num(Dm.truthy(operation_args[OPERATION_NEW_NAME]));
     }
 
@@ -90,10 +91,10 @@ public partial class datum_surgery_operation_limb_plastic_surgery : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to alter []'s appearance...", (object)limb.owner ?? limb)),
-            span_notice(I18n.T("[] begins to alter []'s appearance.", surgeon, (object)limb.owner ?? limb)),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a slicing pain across your face!"));
+            span_notice(I18n.T(Tx.you_begin_to_alter_s_appearance, (object)limb.owner ?? limb)),
+            span_notice(I18n.T(Tx.begins_to_alter_s_appearance, surgeon, (object)limb.owner ?? limb)),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_slicing_pain_across_your));
     }
 
     // tg: code/modules/surgery/operations/operation_plastic_surgery.dm:73
@@ -109,10 +110,10 @@ public partial class datum_surgery_operation_limb_plastic_surgery : datum_surger
             display_results(
                 surgeon,
                 limb.owner,
-                span_notice(I18n.T("You successfully restore []'s appearance.", (object)limb.owner ?? limb)),
-                span_notice(I18n.T("[] successfully restores []'s appearance!", surgeon, (object)limb.owner ?? limb)),
-                span_notice(I18n.T("[] finishes the operation on []", surgeon, limb.owner != null ? I18n.T("[]'s face.", limb.owner) : limb)));
-            await display_pain(limb.owner, I18n.T("The pain fades, your face feels normal again!"));
+                span_notice(I18n.T(Tx.you_successfully_restore_s_appearance, (object)limb.owner ?? limb)),
+                span_notice(I18n.T(Tx.successfully_restores_s_appearance, surgeon, (object)limb.owner ?? limb)),
+                span_notice(I18n.T(Tx.finishes_the_operation_on, surgeon, limb.owner != null ? I18n.T(Tx.s_face, limb.owner) : limb)));
+            await display_pain(limb.owner, I18n.T(Tx.the_pain_fades_your_face_feels_normal));
             return null;
         }
 
@@ -125,10 +126,10 @@ public partial class datum_surgery_operation_limb_plastic_surgery : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You alter []'s appearance completely, [] [] now [].", oldname, limb.owner.p_they(), limb.owner.p_are(), operation_args[OPERATION_NEW_NAME])),
-            span_notice(I18n.T("[] alters []'s appearance completely, [] [] now []!", surgeon, oldname, limb.owner.p_they(), limb.owner.p_are(), operation_args[OPERATION_NEW_NAME])),
-            span_notice(I18n.T("[] finishes the operation on [].", surgeon, limb.owner != null ? I18n.T("[]'s face.", limb.owner) : limb)));
-        await display_pain(limb.owner, I18n.T("The pain fades, your face feels new and unfamiliar!"));
+            span_notice(I18n.T(Tx.you_alter_s_appearance_completely_now, oldname, limb.owner.p_they(), limb.owner.p_are(), operation_args[OPERATION_NEW_NAME])),
+            span_notice(I18n.T(Tx.alters_s_appearance_completely_now, surgeon, oldname, limb.owner.p_they(), limb.owner.p_are(), operation_args[OPERATION_NEW_NAME])),
+            span_notice(I18n.T(Tx.finishes_the_operation_on_2, surgeon, limb.owner != null ? I18n.T(Tx.s_face, limb.owner) : limb)));
+        await display_pain(limb.owner, I18n.T(Tx.the_pain_fades_your_face_feels_new));
         if (ishuman(limb.owner))
         {
             mob_living_carbon_human human_target = (mob_living_carbon_human)limb.owner;
@@ -147,10 +148,10 @@ public partial class datum_surgery_operation_limb_plastic_surgery : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_warning(I18n.T("Your screw up, leaving []'s appearance disfigured!", (object)limb.owner ?? limb)),
-            span_warning(I18n.T("[] screws up, disfiguring []'s appearance!", surgeon, (object)limb.owner ?? limb)),
-            span_notice(I18n.T("[] finishes the operation on [].", surgeon, limb.owner != null ? I18n.T("[]'s face.", limb.owner) : limb)));
-        await display_pain(limb.owner, I18n.T("Your face feels horribly scarred and deformed!"));
+            span_warning(I18n.T(Tx.your_screw_up_leaving_s_appearance_disfi, (object)limb.owner ?? limb)),
+            span_warning(I18n.T(Tx.screws_up_disfiguring_s_appearance, surgeon, (object)limb.owner ?? limb)),
+            span_notice(I18n.T(Tx.finishes_the_operation_on_2, surgeon, limb.owner != null ? I18n.T(Tx.s_face, limb.owner) : limb)));
+        await display_pain(limb.owner, I18n.T(Tx.your_face_feels_horribly_scarred_and_def));
         ADD_TRAIT(limb, TRAIT_DISFIGURED, TRAIT_GENERIC);
     }
 }
@@ -178,10 +179,10 @@ public partial class datum_surgery_operation_limb_add_plastic : datum_surgery_op
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to apply plastic to []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to apply plastic to [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to perform surgery on [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a strange sensation as something is applied to your face!"));
+            span_notice(I18n.T(Tx.you_begin_to_apply_plastic_to, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_apply_plastic_to, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_perform_surgery_on, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_strange_sensation_as_somethin));
     }
 
     // tg: code/modules/surgery/operations/operation_plastic_surgery.dm:152

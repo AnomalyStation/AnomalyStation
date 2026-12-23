@@ -1,0 +1,11 @@
+you-fall-down = You fall down { $a1 }!
+the-frame-is-anchored-and-can-be = The frame is anchored and can be made into proper stairs with 10 sheets of material.
+the-frame-will-need-to-be-secured = The frame will need to be secured with a wrench before it can be completed.
+securing-stairs-frame = securing stairs frame
+securing-frame = securing frame
+you-start-disassembling = You start disassembling { $a1 }...
+secure-the-frame-first = secure the frame first!
+you-need-ten-sheets-to-do-this = You need ten { $a1 } sheets to do this!
+theres-already-stairs-built-here = There's already stairs built here!
+you-start-adding-to = You start adding { $a1 } to { $a2 }...
+you-need-ten-sheets-to-do-this-2 = You need ten sheets to do this!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_arcade_orion;
 
 namespace Anomaly.Core.Tg;
 
@@ -410,33 +411,33 @@ public partial class obj_machinery_computer_arcade_orion_trail : obj_machinery_c
     {
         object reason = null;
         if (!Dm.truthy(settlers.len))
-            reason = I18n.T("Your entire crew died, and your ship joins the fleet of ghost-ships littering the galaxy.");
+            reason = I18n.T(Tx.your_entire_crew_died_and_your_ship);
         else
         {
             if (Dm.num(food) <= 0)
             {
-                reason = I18n.T("You ran out of food and starved.");
+                reason = I18n.T(Tx.you_ran_out_of_food_and_starved);
                 if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
                 {
                     await gamer.set_nutrition(0); //yeah you pretty hongry
-                    to_chat(gamer, span_userdanger(I18n.T("Your body instantly contracts to that of one who has not eaten in months. Agonizing cramps seize you as you fall to the floor.")));
+                    to_chat(gamer, span_userdanger(I18n.T(Tx.your_body_instantly_contracts_to_that_of)));
                 }
             }
             if (Dm.num(fuel) <= 0)
             {
-                reason = I18n.T("You ran out of fuel, and drift, slowly, into a star.");
+                reason = I18n.T(Tx.you_ran_out_of_fuel_and_drift);
                 if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
                 {
                     await gamer.adjust_fire_stacks(5);
                     gamer.ignite_mob(); //flew into a star, so you're on fire
-                    to_chat(gamer, span_userdanger(I18n.T("You feel an immense wave of heat emanate from the arcade machine. Your skin bursts into flames.")));
+                    to_chat(gamer, span_userdanger(I18n.T(Tx.you_feel_an_immense_wave_of_heat)));
                 }
             }
         }
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            to_chat(gamer, span_userdanger(I18n.T("You're never going to make it to Orion...")));
+            to_chat(gamer, span_userdanger(I18n.T(Tx.youre_never_going_to_make_it_to)));
             gamer.investigate_log("has been killed by an emagged Orion Trail game.", INVESTIGATE_DEATHS);
             await gamer.death();
             obj_flags = Dm.bitand(obj_flags, ~EMAGGED); //removes the emagged status after you lose
@@ -519,13 +520,13 @@ public partial class obj_machinery_computer_arcade_orion_trail : obj_machinery_c
         playsound(loc as atom, Dm.resource("sound/items/weapons/gun/pistol/shot.ogg"), 100, TRUE);
         if (!Dm.truthy(settlers.len) || !Dm.truthy(alive))
         {
-            await say(I18n.T("The last crewmember [], shot themselves, GAME OVER!", sheriff));
+            await say(I18n.T(Tx.the_last_crewmember_shot_themselves_game, sheriff));
             if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             {
                 gamer.investigate_log("has been killed by an emagged Orion Trail game.", INVESTIGATE_DEATHS);
                 await gamer.death();
             }
-            await set_game_over(gamer, I18n.T("Your last pioneer committed suicide."));
+            await set_game_over(gamer, I18n.T(Tx.your_last_pioneer_committed_suicide));
             if (killed_crew >= ORION_STARTING_CREW_COUNT)
             {
                 gamer.mind?.adjust_experience(typeof(datum_skill_gaming), -15); //no cheating by spamming game overs
@@ -536,7 +537,7 @@ public partial class obj_machinery_computer_arcade_orion_trail : obj_machinery_c
         {
             if (Dm.truthy(findtext(gamer.name, sheriff)))
             {
-                await say(I18n.T("The crew of the ship chose to kill []!", gamer));
+                await say(I18n.T(Tx.the_crew_of_the_ship_chose_to, gamer));
                 gamer.investigate_log("has been killed by an emagged Orion Trail game.", INVESTIGATE_DEATHS);
                 await gamer.death();
             }
@@ -582,7 +583,7 @@ public partial class obj_machinery_computer_arcade_orion_trail : obj_machinery_c
     {
         user.won_game();
         gameStatus = ORION_STATUS_START;
-        await say(I18n.T("Congratulations, you made it to Orion!"));
+        await say(I18n.T(Tx.congratulations_you_made_it_to_orion));
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
             Dm.@new<obj_item_orion_ship>(loc);
@@ -602,16 +603,16 @@ public partial class obj_machinery_computer_arcade_orion_trail : obj_machinery_c
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
 
-        name = I18n.T("The Orion Trail: Realism Edition");
-        desc = I18n.T("Learn how our ancestors got to Orion, and try not to die in the process!");
+        name = I18n.T(Tx.the_orion_trail_realism_edition);
+        desc = I18n.T(Tx.learn_how_our_ancestors_got_to_orion);
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
 
         if (user == null)
             return TRUE;
 
         user.log_message(Dm.text("emagged [], activating Realism Mode.", this), LOG_GAME);
-        balloon_alert(user, I18n.T("realism mode enabled"));
-        to_chat(user, span_notice(I18n.T("You override the cheat code menu and skip to Cheat #[]: Realism Mode.", rand(1, 50))));
+        balloon_alert(user, I18n.T(Tx.realism_mode_enabled));
+        to_chat(user, span_notice(I18n.T(Tx.you_override_the_cheat_code_menu_and, rand(1, 50))));
         newgame(user as mob_living);
         return TRUE;
     }
@@ -644,10 +645,10 @@ public partial class obj_item_orion_ship : obj_item
             return dot;
         if (Dm.truthy(active))
         {
-            Dm.append(ref dot, span_notice(I18n.T("There's a little switch on the bottom. It's flipped up.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_little_switch_on_the_bottom)));
             return dot;
         }
-        Dm.append(ref dot, span_notice(I18n.T("There's a little switch on the bottom. It's flipped down.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_little_switch_on_the_bottom_2)));
         return dot;
     }
 
@@ -658,7 +659,7 @@ public partial class obj_item_orion_ship : obj_item
             return null;
 
         log_bomber(user, "primed an explosive", this, "for detonation");
-        to_chat(user, span_warning(I18n.T("You flip the switch on the underside of [].", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_flip_the_switch_on_the_underside, this)));
         active = TRUE;
         _addtimer(Dm.@new<datum_callback>(this, nameof(commit_explosion)), 1 * SECONDS, file: "code/game/machinery/computer/arcade/orion.dm", line: 528);
         return null;
@@ -673,23 +674,23 @@ public partial class obj_item_orion_ship : obj_item
         float sw__1 = Dm.num(dialogue_level);
         if (sw__1 == 0)
         {
-            await say(I18n.T("This is ship ID #[] to Orion Port Authority. We're coming in for landing, over.", rand(1, 1000)));
+            await say(I18n.T(Tx.this_is_ship_id_to_orion_port, rand(1, 1000)));
             time_for_next_level = 2 * SECONDS;
         }
         else if (sw__1 == 1)
         {
-            await say(I18n.T("Uh, Port? Having some issues with our reactor, could you check it out? Over."));
+            await say(I18n.T(Tx.uh_port_having_some_issues_with_our));
             time_for_next_level = 3 * SECONDS;
         }
         else if (sw__1 == 2)
         {
-            await say(I18n.T("Oh, God! Code Eight! CODE EIGHT! IT'S GONNA BL-"));
+            await say(I18n.T(Tx.oh_god_code_eight_code_eight_its));
             playsound(loc as atom, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 25, TRUE);
             time_for_next_level = 0.36f * SECONDS;
         }
         else if (sw__1 >= 3 && sw__1 <= INFINITY)
         {
-            visible_message(span_userdanger(I18n.T("[] explodes!", this)));
+            visible_message(span_userdanger(I18n.T(Tx.explodes, this)));
             await explosion(this, devastation_range: 2, heavy_impact_range: 4, light_impact_range: 8, flame_range: 16);
             qdel(this);
             return;

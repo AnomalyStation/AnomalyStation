@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_ion_storm;
 
 namespace Anomaly.Core.Tg;
 
@@ -954,7 +955,7 @@ public partial class datum_round_event_ion_storm : datum_round_event
     {
         await DmTask.CompletedTask;
         if (prob(announce_chance) || Dm.truthy(fake))
-            priority_announce(I18n.T("Ion storm detected near the station. Please check all AI-controlled equipment for errors."), I18n.T("Anomaly Alert"), ANNOUNCER_IONSTORM);
+            priority_announce(I18n.T(Tx.ion_storm_detected_near_the_station_plea), I18n.T(Tx.anomaly_alert), ANNOUNCER_IONSTORM);
     }
 
     // tg: code/modules/events/ion_storm.dm:45

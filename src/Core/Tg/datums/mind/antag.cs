@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mind_antag;
 
 namespace Anomaly.Core.Tg;
 
@@ -215,7 +216,7 @@ public partial class datum_mind : datum
         if (Dm.eq(uplink_spawn_location, UPLINK_RADIO) && cant_speak)
         {
             if (!Dm.truthy(silent))
-                to_chat(current, span_warning(I18n.T("You have been deemed ineligible for a radio uplink. Supplying standard uplink instead.")));
+                to_chat(current, span_warning(I18n.T(Tx.you_have_been_deemed_ineligible_for_a)));
             uplink_spawn_location = UPLINK_PDA;
         }
 
@@ -231,7 +232,7 @@ public partial class datum_mind : datum
             obj_item_implant_uplink_starting new_implant = await Dm.new_async<obj_item_implant_uplink_starting>(traitor_mob);
             await new_implant.implant(traitor_mob, null, silent: TRUE);
             if (!Dm.truthy(silent))
-                to_chat(current, span_boldnotice(I18n.T("Your Syndicate Uplink has been cunningly implanted in you, for a small TC fee. Simply trigger the uplink to access it.")));
+                to_chat(current, span_boldnotice(I18n.T(Tx.your_syndicate_uplink_has_been_cunningly)));
             add_memory(typeof(datum_memory_key_traitor_uplink_implant), Dm.named("uplink_loc", "implant"));
             return new_implant;
         }
@@ -246,23 +247,23 @@ public partial class datum_mind : datum
         new_uplink.uplink_handler.assigned_role = (traitor_mob.mind.assigned_role as datum_job)?.title;
         new_uplink.uplink_handler.assigned_species = (traitor_mob.dna.species as datum_species)?.id;
 
-        unlock_text = I18n.T("Your Uplink is cunningly disguised as your []. ", uplink_loc.name);
+        unlock_text = I18n.T(Tx.your_uplink_is_cunningly_disguised_as_yo, uplink_loc.name);
         if (uplink_loc is obj_item_modular_computer_pda)
         {
-            unlock_text += I18n.T("Simply enter the code \"[]\" into the ring tone selection to unlock its hidden features.", new_uplink.unlock_code);
+            unlock_text += I18n.T(Tx.simply_enter_the_code_into_the_ring, new_uplink.unlock_code);
             add_memory(typeof(datum_memory_key_traitor_uplink), Dm.named("uplink_loc", "PDA"), Dm.named("uplink_code", new_uplink.unlock_code));
         }
 
         else if (uplink_loc is obj_item_radio)
         {
-            unlock_text += I18n.T("Simply speak \"[]\" into frequency [] to unlock its hidden features.", new_uplink.unlock_code, RADIO_TOKEN_UPLINK);
+            unlock_text += I18n.T(Tx.simply_speak_into_frequency_to_unlock_it, new_uplink.unlock_code, RADIO_TOKEN_UPLINK);
             add_memory(typeof(datum_memory_key_traitor_uplink), Dm.named("uplink_loc", uplink_loc.name), Dm.named("uplink_code", new_uplink.unlock_code));
         }
 
         else if (uplink_loc is obj_item_pen)
         {
             object instructions = english_list(new_uplink.unlock_code as DmList);
-            unlock_text += I18n.T("Simply twist the top of the pen [] from its starting position to unlock its hidden features.", instructions);
+            unlock_text += I18n.T(Tx.simply_twist_the_top_of_the_pen, instructions);
             add_memory(typeof(datum_memory_key_traitor_uplink), Dm.named("uplink_loc", uplink_loc.name), Dm.named("uplink_code", instructions));
         }
 

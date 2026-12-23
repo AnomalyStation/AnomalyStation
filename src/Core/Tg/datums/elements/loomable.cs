@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_loomable;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class datum_element_loomable : datum_element
     [SignalHandler]
     public virtual void on_examine(obj_item source = null, mob examiner = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_notice(I18n.T("You could probably process [] at \\a <b>[]</b>.", source, Dm.initial(loom_type, (atom p) => p.name))));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.you_could_probably_process_at, source, Dm.initial(loom_type, (atom p) => p.name))));
     }
 
     /// Checks if the thing we clicked on can be used as a loom, and if we can actually loom the source at present (an example being does the stack have enough in it (if its a stack))
@@ -76,7 +77,7 @@ public partial class datum_element_loomable : datum_element
         {
             if (Dm.truthy(target_needs_anchoring) && !Dm.truthy(movable_target.anchored))
             {
-                user.balloon_alert(user, I18n.T("[] must be secured!", movable_target));
+                user.balloon_alert(user, I18n.T(Tx.must_be_secured, movable_target));
                 return null;
             }
         }
@@ -85,7 +86,7 @@ public partial class datum_element_loomable : datum_element
         {
             if (Dm.num(source_stack.amount) < Dm.num(required_amount))
             {
-                user.balloon_alert(user, I18n.T("need [] of []!", required_amount, source));
+                user.balloon_alert(user, I18n.T(Tx.need_of, required_amount, source));
                 return null;
             }
         }
@@ -110,7 +111,7 @@ public partial class datum_element_loomable : datum_element
                 if (!Dm.truthy(await stack_we_use.use(required_amount)))
                 {
                     if (spawning_amount == 0)
-                        user.balloon_alert(user, I18n.T("need [] of []!", required_amount, source));
+                        user.balloon_alert(user, I18n.T(Tx.need_of, required_amount, source));
                     break;
                 }
 
@@ -121,7 +122,7 @@ public partial class datum_element_loomable : datum_element
         {
             if (!Dm.truthy(await do_after(user, loom_time, target)))
             {
-                user.balloon_alert(user, I18n.T("interrupted!"));
+                user.balloon_alert(user, I18n.T(Tx.interrupted));
                 return;
             }
 
@@ -147,6 +148,6 @@ public partial class datum_element_loomable : datum_element
             for (float repeated = 1; repeated <= spawning_amount; repeated++)
                 new_thing = Dm.@new(resulting_atom, target.drop_location()) as atom;
         }
-        user.balloon_alert_to_viewers(I18n.T("[] []", process_completion_verb, new_thing));
+        user.balloon_alert_to_viewers(I18n.T(Tx.text, process_completion_verb, new_thing));
     }
 }

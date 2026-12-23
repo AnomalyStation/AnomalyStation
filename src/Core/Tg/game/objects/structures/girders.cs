@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_girders;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,26 +34,26 @@ public partial class obj_structure_girder : obj_structure
         switch (state)
         {
             case GIRDER_REINF:
-                Dm.append(ref dot, span_notice(I18n.T("The support struts are <b>screwed</b> in place.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_support_struts_are_screwed_in_place)));
                 break;
             case GIRDER_REINF_STRUTS:
-                Dm.append(ref dot, span_notice(I18n.T("The support struts are <i>unscrewed</i> and the inner <b>grille</b> is intact.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_support_struts_are_unscrewed_and_the)));
                 break;
             case GIRDER_NORMAL:
                 if (Dm.truthy(can_displace))
-                    Dm.append(ref dot, span_notice(I18n.T("The bolts are <b>wrenched</b> in place.")));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.the_bolts_are_wrenched_in_place)));
                 break;
             case GIRDER_DISPLACED:
-                Dm.append(ref dot, span_notice(I18n.T("The bolts are <i>loosened</i>, but the <b>screws</b> are holding [] together.", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_bolts_are_loosened_but_the_screws, this)));
                 break;
             case GIRDER_TRAM:
-                Dm.append(ref dot, span_notice(I18n.T("[] is designed for tram usage. Deconstructed with a screwdriver!", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.is_designed_for_tram_usage_deconstructed, this)));
                 break;
         }
         if (Dm.truthy(can_weld_apart))
-            Dm.append(ref dot, span_notice(I18n.T("The frame looks weak enough to be <b>welded</b> apart.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_frame_looks_weak_enough_to_be)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The frame could be sliced apart with a <b>plasmacutter</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_frame_could_be_sliced_apart_with)));
         return dot;
     }
 
@@ -63,7 +64,7 @@ public partial class obj_structure_girder : obj_structure
             return null;
         if (istype(tool, typeof(obj_item_stack_sheet_plasteel)))
         {
-            if (Dm.truthy(await try_construction_step(user, tool, 5 * SECONDS, req_state: GIRDER_NORMAL, start_alert: I18n.T("reinforcing frame..."), amount: 1)))
+            if (Dm.truthy(await try_construction_step(user, tool, 5 * SECONDS, req_state: GIRDER_NORMAL, start_alert: I18n.T(Tx.reinforcing_frame), amount: 1)))
             {
                 await replace_girder(typeof(obj_structure_girder_reinforced));
                 return ITEM_INTERACT_SUCCESS;
@@ -80,28 +81,28 @@ public partial class obj_structure_girder : obj_structure
         switch (state)
         {
             case GIRDER_TRAM:
-                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_TRAM, start_alert: I18n.T("disassembling frame..."))))
+                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_TRAM, start_alert: I18n.T(Tx.disassembling_frame))))
                 {
                     await deconstruct(disassembled: TRUE);
                     return ITEM_INTERACT_SUCCESS;
                 }
                 break;
             case GIRDER_DISPLACED:
-                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_DISPLACED, start_alert: I18n.T("disassembling frame..."))))
+                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_DISPLACED, start_alert: I18n.T(Tx.disassembling_frame))))
                 {
                     await deconstruct(disassembled: TRUE);
                     return ITEM_INTERACT_SUCCESS;
                 }
                 break;
             case GIRDER_REINF:
-                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_REINF, start_alert: I18n.T("unsecuring support struts..."))))
+                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_REINF, start_alert: I18n.T(Tx.unsecuring_support_struts))))
                 {
                     state = GIRDER_REINF_STRUTS;
                     return ITEM_INTERACT_SUCCESS;
                 }
                 break;
             case GIRDER_REINF_STRUTS:
-                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_REINF_STRUTS, start_alert: I18n.T("securing support struts..."))))
+                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_REINF_STRUTS, start_alert: I18n.T(Tx.securing_support_struts))))
                 {
                     state = GIRDER_REINF;
                     return ITEM_INTERACT_SUCCESS;
@@ -115,7 +116,7 @@ public partial class obj_structure_girder : obj_structure
     public override async DmTask<object> wirecutter_act(mob_living user = null, obj_item tool = null)
     {
         object dot = ITEM_INTERACT_BLOCKING;
-        if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_REINF_STRUTS, start_alert: I18n.T("removing inner grille..."))))
+        if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_REINF_STRUTS, start_alert: I18n.T(Tx.removing_inner_grille))))
         {
             Dm.@new<obj_item_stack_sheet_plasteel>(get_turf(this));
             await replace_girder(typeof(obj_structure_girder));
@@ -130,20 +131,20 @@ public partial class obj_structure_girder : obj_structure
         object dot = ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(can_displace))
         {
-            balloon_alert(user, I18n.T("no bolts!"));
+            balloon_alert(user, I18n.T(Tx.no_bolts));
             return dot;
         }
         switch (state)
         {
             case GIRDER_NORMAL:
-                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_NORMAL, start_alert: I18n.T("unsecuring frame..."))))
+                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_NORMAL, start_alert: I18n.T(Tx.unsecuring_frame))))
                 {
                     await replace_girder(typeof(obj_structure_girder_displaced));
                     return ITEM_INTERACT_SUCCESS;
                 }
                 break;
             case GIRDER_DISPLACED:
-                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_DISPLACED, start_alert: I18n.T("securing frame..."))))
+                if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, req_state: GIRDER_DISPLACED, start_alert: I18n.T(Tx.securing_frame))))
                 {
                     await replace_girder(typeof(obj_structure_girder));
                     return ITEM_INTERACT_SUCCESS;
@@ -160,10 +161,10 @@ public partial class obj_structure_girder : obj_structure
         // Plasmacutters can always slice apart girders.
         if (!Dm.truthy(can_weld_apart) && !istype(tool, typeof(obj_item_gun_energy_plasmacutter)))
         {
-            balloon_alert(user, I18n.T("can't weld apart!"));
+            balloon_alert(user, I18n.T(Tx.cant_weld_apart));
             return dot;
         }
-        if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, start_alert: I18n.T("slicing apart..."))))
+        if (Dm.truthy(await try_construction_step(user, tool, 4 * SECONDS, start_alert: I18n.T(Tx.slicing_apart))))
         {
             await deconstruct(disassembled: TRUE);
             return ITEM_INTERACT_SUCCESS;
@@ -196,7 +197,7 @@ public partial class obj_structure_girder : obj_structure
             return FALSE;
         if (Dm.truthy(req_floor) && !isfloorturf(loc))
         {
-            balloon_alert(user, I18n.T("needs a floor!"));
+            balloon_alert(user, I18n.T(Tx.needs_a_floor));
             return FALSE;
         }
         return TRUE;

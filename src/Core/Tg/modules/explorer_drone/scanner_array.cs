@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_explorer_drone_scanner_array;
 
 namespace Anomaly.Core.Tg;
 
@@ -116,11 +117,11 @@ public partial class datum_exoscan : datum
         switch (scan_type)
         {
             case EXOSCAN_WIDE:
-                return I18n.T("Wide: Scanning sphere starting 1 AU from the station.");
+                return I18n.T(Tx.wide_scanning_sphere_starting_1_au_from);
             case EXOSCAN_POINT:
-                return I18n.T("Point scan of []", target.display_name());
+                return I18n.T(Tx.point_scan_of, target.display_name());
             case EXOSCAN_DEEP:
-                return I18n.T("Deep scan of []", target.display_name());
+                return I18n.T(Tx.deep_scan_of, target.display_name());
         }
         return null;
     }

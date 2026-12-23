@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_brain_damage_imaginary_friend;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,7 +81,7 @@ public partial class datum_brain_trauma_special_imaginary_friend : datum_brain_t
     public virtual async DmTask get_ghost()
     {
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
-            question: I18n.T("Do you want to play as [] []?", span_danger(Dm.text("[]'s", owner.real_name)), span_notice(I18n.T("imaginary friend"))),
+            question: I18n.T(Tx.do_you_want_to_play_as, span_danger(Dm.text("[]'s", owner.real_name)), span_notice(I18n.T(Tx.imaginary_friend))),
             check_jobban: ROLE_PAI,
             poll_time: 20 * SECONDS,
             checked_target: owner,
@@ -135,9 +136,9 @@ public partial class mob_eye_imaginary_friend : mob_eye
     // tg: code/datums/brain_damage/imaginary_friend.dm:114
     public virtual void greet()
     {
-        to_chat(this, span_notice(I18n.T("<b>You are the imaginary friend of []!</b>", owner)));
-        to_chat(this, span_notice(I18n.T("You are absolutely loyal to your friend, no matter what.")));
-        to_chat(this, span_notice(I18n.T("You cannot directly influence the world around you, but you can see what [] cannot.", owner)));
+        to_chat(this, span_notice(I18n.T(Tx.you_are_the_imaginary_friend_of, owner)));
+        to_chat(this, span_notice(I18n.T(Tx.you_are_absolutely_loyal_to_your_friend)));
+        to_chat(this, span_notice(I18n.T(Tx.you_cannot_directly_influence_the_world, owner)));
     }
 
     /**
@@ -342,7 +343,7 @@ public partial class mob_eye_imaginary_friend : mob_eye
         log_sayverb_talk(message, message_mods, tag: "imaginary friend", forced_by: forced);
 
         object messagepart = generate_messagepart(message, spans, message_mods);
-        string dead_rendered = Dm.text("[] []", span_name(I18n.T("[] (Imaginary friend of [])", name, owner)), messagepart);
+        string dead_rendered = Dm.text("[] []", span_name(I18n.T(Tx.imaginary_friend_of, name, owner)), messagepart);
 
         object language = message_language ?? owner.get_selected_language();
         await Hear(this, language, message, null, null, null, spans, message_mods); // We always hear what we say
@@ -536,7 +537,7 @@ public partial class datum_emote_imaginary_friend : datum_emote
             return TRUE;
 
         mob_eye_imaginary_friend friend = (mob_eye_imaginary_friend)user;
-        string dchatmsg = Dm.text("[] []", span_bold(I18n.T("[] (Imaginary friend of [])", friend, friend.owner)), msg);
+        string dchatmsg = Dm.text("[] []", span_bold(I18n.T(Tx.imaginary_friend_of, friend, friend.owner)), msg);
         message = Dm.text("[] []", span_name(Dm.text("[]", user)), msg);
 
         turf user_turf = get_turf(user);
@@ -589,7 +590,7 @@ public partial class datum_emote_imaginary_friend_custom : datum_emote_imaginary
             return FALSE;
         if (Dm.truthy(is_banned_from(user.ckey, "Emote")))
         {
-            to_chat(user, span_boldwarning(I18n.T("You cannot send custom emotes (banned).")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.you_cannot_send_custom_emotes_banned)));
             return FALSE;
         }
         else if (QDELETED(user))
@@ -597,7 +598,7 @@ public partial class datum_emote_imaginary_friend_custom : datum_emote_imaginary
         // tg: :371
         else if (user.client != null && Dm.truthy(Dm.bitand(user.client.prefs.muted, MUTE_IC)))
         {
-            to_chat(user, span_boldwarning(I18n.T("You cannot send IC messages (muted).")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.you_cannot_send_ic_messages_muted)));
             return FALSE;
         }
         else if (!Dm.truthy(@params))
@@ -637,14 +638,14 @@ public partial class datum_action_innate_imaginary_hide : datum_action_innate
         mob_eye_imaginary_friend I = (mob_eye_imaginary_friend)owner;
         if (Dm.truthy(I.hidden))
         {
-            name = I18n.T("Show");
-            desc = I18n.T("Become visible to your owner.");
+            name = I18n.T(Tx.show);
+            desc = I18n.T(Tx.become_visible_to_your_owner);
             button_icon_state = "unhide";
         }
         else
         {
-            name = I18n.T("Hide");
-            desc = I18n.T("Hide yourself from your owner's sight.");
+            name = I18n.T(Tx.hide);
+            desc = I18n.T(Tx.hide_yourself_from_your_owners_sight);
             button_icon_state = "hide";
         }
         await build_all_button_icons();
@@ -666,13 +667,13 @@ public partial class datum_action_innate_imaginary_hide : datum_action_innate
         mob_eye_imaginary_friend fake_friend = (mob_eye_imaginary_friend)owner;
         if (Dm.truthy(fake_friend.hidden))
         {
-            name = I18n.T("Show");
-            desc = I18n.T("Become visible to your owner.");
+            name = I18n.T(Tx.show);
+            desc = I18n.T(Tx.become_visible_to_your_owner);
         }
         else
         {
-            name = I18n.T("Hide");
-            desc = I18n.T("Hide yourself from your owner's sight.");
+            name = I18n.T(Tx.hide);
+            desc = I18n.T(Tx.hide_yourself_from_your_owners_sight);
         }
         base.update_button_name(button, force, __extra);
     }
@@ -728,15 +729,15 @@ public partial class mob_eye_imaginary_friend_trapped : mob_eye_imaginary_friend
     // tg: code/datums/brain_damage/imaginary_friend.dm:538
     public override void greet()
     {
-        to_chat(this, span_notice(span_bold(I18n.T("You have managed to hold on as a figment of the new host's imagination!"))));
-        to_chat(this, span_notice(I18n.T("All hope is lost for you, but at least you may interact with your host. You do not have to be loyal to them.")));
-        to_chat(this, span_notice(I18n.T("You cannot directly influence the world around you, but you can see what the host cannot.")));
+        to_chat(this, span_notice(span_bold(I18n.T(Tx.you_have_managed_to_hold_on_as))));
+        to_chat(this, span_notice(I18n.T(Tx.all_hope_is_lost_for_you_but)));
+        to_chat(this, span_notice(I18n.T(Tx.you_cannot_directly_influence_the_world_2)));
     }
 
     // tg: code/datums/brain_damage/imaginary_friend.dm:543
     public override async DmTask setup_friend()
     {
-        real_name = I18n.T("[]?", owner.real_name);
+        real_name = I18n.T(Tx.text, owner.real_name);
         name = Dm.str(real_name);
         human_icon = Dm.icon(Dm.resource("icons/mob/simple/lavaland/lavaland_monsters.dmi"), state: "curseblob");
         await DmTask.CompletedTask;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_equipment;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_rod_of_asclepius : obj_item
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = Dm.truthy(activated) ? I18n.T("A short wooden rod with a mystical snake inseparably gripping itself and the rod to your forearm. It flows with a healing energy that disperses amongst yourself and those around you.") : Dm.initial(this, (atom p) => p.desc);
+        desc = Dm.truthy(activated) ? I18n.T(Tx.a_short_wooden_rod_with_a_mystical) : Dm.initial(this, (atom p) => p.desc);
         return dot;
     }
 
@@ -63,19 +64,19 @@ public partial class obj_item_rod_of_asclepius : obj_item
             return null;
         if (!iscarbon(user))
         {
-            to_chat(user, span_warning(I18n.T("The snake carving seems to come alive, if only for a moment, before returning to its dormant state, almost as if it finds you incapable of holding its oath.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_snake_carving_seems_to_come_alive)));
             return null;
         }
         mob_living_carbon itemUser = user as mob_living_carbon;
         if (Dm.truthy(itemUser.has_status_effect(typeof(datum_status_effect_hippocratic_oath))))
         {
-            to_chat(user, span_warning(I18n.T("You can't possibly handle the responsibility of more than one rod!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_possibly_handle_the_responsibil)));
             return null;
         }
 
         // tg: code/modules/mining/lavaland/mining_loot/equipment.dm:47 (var/static/failText)
-        string failText = TgState.Current.obj_item_rod_of_asclepius__attack_self__failText ??= span_warning(I18n.T("The snake seems unsatisfied with your incomplete oath and returns to its previous place on the rod, returning to its dormant, wooden state. You must stand still while completing your oath!"));
-        to_chat(itemUser, span_notice(I18n.T("The wooden snake that was carved into the rod seems to suddenly come alive and begins to slither down your arm! The compulsion to help others grows abnormally strong...")));
+        string failText = TgState.Current.obj_item_rod_of_asclepius__attack_self__failText ??= span_warning(I18n.T(Tx.the_snake_seems_unsatisfied_with_your_in));
+        to_chat(itemUser, span_notice(I18n.T(Tx.the_wooden_snake_that_was_carved_into)));
         foreach (object oath_line in Dm.each(oath_lines))
         {
             if (Dm.truthy(await do_after(itemUser, 3 * SECONDS, target: itemUser)))
@@ -96,7 +97,7 @@ public partial class obj_item_rod_of_asclepius : obj_item
     // tg: code/modules/mining/lavaland/mining_loot/equipment.dm:60
     public virtual async DmTask apply_oath(mob_living_carbon user = null)
     {
-        to_chat(user, span_notice(I18n.T("The snake, satisfied with your oath, attaches itself and the rod to your forearm with an inseparable grip. Your thoughts seem to only revolve around the core idea of helping others, and harm is nothing more than a distant, wicked memory...")));
+        to_chat(user, span_notice(I18n.T(Tx.the_snake_satisfied_with_your_oath_attac)));
         datum_status_effect_hippocratic_oath effect = await user.apply_status_effect(typeof(datum_status_effect_hippocratic_oath)) as datum_status_effect_hippocratic_oath;
         effect.hand = user.get_held_index_of_item(this);
         activated__proc();
@@ -132,7 +133,7 @@ public partial class obj_item_warp_cube : obj_item
         turf current_location = get_turf(user);
         if (linked == null || get_turf(linked) == null || !Dm.truthy(check_teleport_valid(this, current_location)))
         {
-            to_chat(user, span_warning(I18n.T("[] fizzles uselessly.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.fizzles_uselessly, this)));
             return null;
         }
         if (Dm.truthy(teleporting))
@@ -215,7 +216,7 @@ public partial class obj_item_immortality_talisman : obj_item
             Dm.@new<obj_effect_immortality_talisman>(get_turf(user), user);
         }
         else
-            to_chat(user, span_warning(I18n.T("[] is not ready yet!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_ready_yet, this)));
         await DmTask.CompletedTask;
         return null;
     }
@@ -255,15 +256,15 @@ public partial class obj_effect_immortality_talisman : obj_effect
 
         user.remove_traits(Dm.list(TRAIT_GODMODE, TRAIT_NO_TRANSFORM), REF(this));
         await user.forceMove(get_turf(this));
-        user.visible_message(span_danger(I18n.T("[] pops back into reality!", user)));
+        user.visible_message(span_danger(I18n.T(Tx.pops_back_into_reality, user)));
     }
 
     // tg: code/modules/mining/lavaland/mining_loot/equipment.dm:198
     public virtual async DmTask vanish(mob user = null)
     {
-        user.visible_message(span_danger(I18n.T("[] [], leaving a hole in [] place!", user, vanish_description, user.p_their())));
+        user.visible_message(span_danger(I18n.T(Tx.leaving_a_hole_in_place, user, vanish_description, user.p_their())));
 
-        desc = I18n.T("It's shaped an awful lot like [].", user.name);
+        desc = I18n.T(Tx.its_shaped_an_awful_lot_like, user.name);
         await setDir(user.dir);
 
         await user.forceMove(this);

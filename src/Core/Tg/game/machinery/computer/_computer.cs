@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer__computer;
 
 namespace Anomaly.Core.Tg;
 
@@ -124,7 +125,7 @@ public partial class obj_machinery_computer : obj_machinery
             return TRUE;
         if (Dm.truthy(circuit))
         {
-            balloon_alert(user, I18n.T("disconnecting monitor..."));
+            balloon_alert(user, I18n.T(Tx.disconnecting_monitor));
             if (Dm.truthy(await tool.use_tool(this, user, time_to_unscrew, volume: 50)))
                 await deconstruct(TRUE);
         }
@@ -178,7 +179,7 @@ public partial class obj_machinery_computer : obj_machinery
             set_tracker = true;
         }
         if (set_tracker)
-            balloon_alert_to_viewers(I18n.T("board tracker enabled"), vision_distance: 1);
+            balloon_alert_to_viewers(I18n.T(Tx.board_tracker_enabled), vision_distance: 1);
     }
 
     // tg: code/game/machinery/computer/_computer.dm:133

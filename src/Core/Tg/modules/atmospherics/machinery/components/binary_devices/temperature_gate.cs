@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_binary_devices_temperature_gate;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,11 +66,11 @@ public partial class obj_machinery_atmospherics_components_binary_temperature_ga
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("This device will let gas flow if the temperature of the gas in the input is [] than the temperature set in the interface.", Dm.truthy(inverted) ? "higher" : "lower"));
+        Dm.append(ref dot, I18n.T(Tx.this_device_will_let_gas_flow_if, Dm.truthy(inverted) ? "higher" : "lower"));
         if (Dm.truthy(inverted))
-            Dm.append(ref dot, I18n.T("The device settings can be restored if a multitool is used on it."));
+            Dm.append(ref dot, I18n.T(Tx.the_device_settings_can_be_restored_if));
         else
-            Dm.append(ref dot, I18n.T("The sensor's settings can be changed by using a multitool on the device."));
+            Dm.append(ref dot, I18n.T(Tx.the_sensors_settings_can_be_changed_by));
         return dot;
     }
 

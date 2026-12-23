@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_computers_item_pda;
 
 namespace Anomaly.Core.Tg;
 
@@ -172,11 +173,11 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
             return await base.pre_attack(target, user, modifiers, attack_modifiers);
         if (installed_cartridge.charges == 0)
         {
-            to_chat(user, span_notice(I18n.T("Out of virus charges.")));
+            to_chat(user, span_notice(I18n.T(Tx.out_of_virus_charges)));
             return await base.pre_attack(target, user, modifiers, attack_modifiers);
         }
 
-        to_chat(user, span_notice(I18n.T("You upload the virus to []!", target)));
+        to_chat(user, span_notice(I18n.T(Tx.you_upload_the_virus_to, target)));
         DmList sig_list = Dm.list(COMSIG_ATOM_ATTACK_HAND);
         if (target is obj_machinery_door_airlock)
             sig_list = Dm.list(COMSIG_AIRLOCK_OPEN, COMSIG_AIRLOCK_CLOSE);
@@ -226,7 +227,7 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
             return NONE;
         if (tool.w_class >= WEIGHT_CLASS_SMALL) // Anything equal to or larger than small won't work
         {
-            user.balloon_alert(user, I18n.T("too big!"));
+            user.balloon_alert(user, I18n.T(Tx.too_big));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -235,7 +236,7 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
             await swap_pen(user, tool);
         else
         {
-            balloon_alert(user, I18n.T("inserted []", tool));
+            balloon_alert(user, I18n.T(Tx.inserted, tool));
             inserted_item = tool;
             playsound(this, Dm.resource("sound/machines/pda_button/pda_button1.ogg"), 50, TRUE);
         }
@@ -269,7 +270,7 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
 
         if (inserted_item is obj_item item)
         {
-            balloon_alert(user, I18n.T("removed []", item));
+            balloon_alert(user, I18n.T(Tx.removed, item));
             await user.put_in_hands(item);
             inserted_item = null;
             update_appearance();
@@ -282,7 +283,7 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
     {
         if (inserted_item is obj_item item)
         {
-            balloon_alert(user, I18n.T("swapped pens"));
+            balloon_alert(user, I18n.T(Tx.swapped_pens));
             await user.put_in_hands(item);
             inserted_item = tool;
             update_appearance();
@@ -303,13 +304,13 @@ public partial class obj_item_modular_computer_pda : obj_item_modular_computer
         if (loc is mob loc_mob)
         {
             loc_mob.show_message(
-                msg: span_userdanger(I18n.T("Your [] explodes!", this)),
+                msg: span_userdanger(I18n.T(Tx.your_explodes, this)),
                 type: MSG_VISUAL,
-                alt_msg: span_warning(I18n.T("You hear a loud *pop*!")),
+                alt_msg: span_warning(I18n.T(Tx.you_hear_a_loud_pop)),
                 alt_type: MSG_AUDIBLE);
         }
         else
-            visible_message(span_danger(I18n.T("[] explodes!", this)), span_warning(I18n.T("You hear a loud *pop*!")));
+            visible_message(span_danger(I18n.T(Tx.explodes, this)), span_warning(I18n.T(Tx.you_hear_a_loud_pop)));
 
         target.client?.give_award(typeof(datum_award_achievement_misc_clickbait), target);
 

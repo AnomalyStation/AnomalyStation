@@ -1,0 +1,11 @@
+you-are-not-the-high-priest-and = You are not the high priest, and therefore cannot select a religious sect.
+you-cannot-select-a-sect-at-this = You cannot select a sect at this time.
+you-are-merely-a-deacon-of-and = You are merely a deacon of { $a1 }, and therefore cannot perform rites.
+you-are-not-holy-and-therefore-cannot = You are not holy, and therefore cannot perform rites.
+this-cannot-perform-that-kind-of-rite = This cannot perform that kind of rite.
+you-are-not-close-enough-to-perform = You are not close enough to perform the rite.
+s = { $a1 }s { $a2 }
+use-a-to-interact-with-this = Use a { $a1 } to interact with this.
+this-looks-like-it-can-be-used = This looks like it can be used to select a sect.
+desired-items-can-be-used-on-this = Desired items can be used on this to increase favor.
+you-can-invoke-rites-from-this = You can invoke rites from this.

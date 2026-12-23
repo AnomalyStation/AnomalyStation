@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_ruin_defender_living_floor;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class mob_living_basic_living_floor : mob_living_basic
     // tg: code/modules/mob/living/basic/ruin_defender/living_floor.dm:76
     public override async DmTask<object> crowbar_act(mob_living user = null, obj_item tool = null)
     {
-        balloon_alert(user, I18n.T("prying..."));
+        balloon_alert(user, I18n.T(Tx.prying));
         playsound(this, Dm.resource("sound/items/tools/crowbar.ogg"), 45, TRUE);
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
             return ITEM_INTERACT_BLOCKING;

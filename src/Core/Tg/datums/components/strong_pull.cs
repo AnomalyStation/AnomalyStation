@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_strong_pull;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class datum_component_strong_pull : datum_component
     {
         if (puller != parent) //for increasing grabs, you need to have a valid pull. thus, parent should be able to pull the same object again
         {
-            strongpulling.balloon_alert(puller, I18n.T("gripped too tightly!"));
+            strongpulling.balloon_alert(puller, I18n.T(Tx.gripped_too_tightly));
             return COMSIG_ATOM_CANT_PULL;
         }
         return null;

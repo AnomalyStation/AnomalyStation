@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_scanners_plant_analyzer;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,8 +37,8 @@ public partial class obj_item_plant_analyzer : obj_item
             if (!Dm.truthy(Dm.bitand(living_target.mob_biotypes, MOB_PLANT)))
                 return NONE;
 
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Scan health");
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Scan chemicals");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scan_health);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.scan_chemicals);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -48,7 +49,7 @@ public partial class obj_item_plant_analyzer : obj_item
             if (!Dm.truthy(item_target.get_plant_seed()))
                 return NONE;
 
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Scan plant stats");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.scan_plant_stats);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -137,8 +138,8 @@ public partial class obj_item_plant_analyzer : obj_item
     public virtual async DmTask plant_biotype_health_scan(mob_living scanned_mob = null, mob_living_carbon_human user = null)
     {
         user.visible_message(
-            span_notice(I18n.T("[] analyzes []'s vitals.", user, scanned_mob)),
-            span_notice(I18n.T("You analyze []'s vitals.", scanned_mob)));
+            span_notice(I18n.T(Tx.analyzes_s_vitals, user, scanned_mob)),
+            span_notice(I18n.T(Tx.you_analyze_s_vitals, scanned_mob)));
 
         healthscan(user, scanned_mob, scanpower: SCANPOWER_ADVANCED);
         add_fingerprint(user);
@@ -154,8 +155,8 @@ public partial class obj_item_plant_analyzer : obj_item
     public virtual async DmTask plant_biotype_chem_scan(mob_living scanned_mob = null, mob_living_carbon_human user = null)
     {
         user.visible_message(
-            span_notice(I18n.T("[] analyzes []'s bloodstream.", user, scanned_mob)),
-            span_notice(I18n.T("You analyze []'s bloodstream.", scanned_mob)));
+            span_notice(I18n.T(Tx.analyzes_s_bloodstream, user, scanned_mob)),
+            span_notice(I18n.T(Tx.you_analyze_s_bloodstream, scanned_mob)));
         chemscan(user, scanned_mob);
         add_fingerprint(user);
     }

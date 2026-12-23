@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_tweakcomps;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,20 +22,20 @@ public partial class datum_buildmode_mode_tweakcomps : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Right Mouse Button on buildmode button\n[] -> Left Mouse Button on machinery",
-                span_bold(I18n.T("Choose the rating of the components")), span_bold(I18n.T("Sets the chosen rating of the components on the machinery"))))));
+            I18n.T(Tx.right_mouse_button_on_buildmode_button_l,
+                span_bold(I18n.T(Tx.choose_the_rating_of_the_components)), span_bold(I18n.T(Tx.sets_the_chosen_rating_of_the_components))))));
     }
 
     // tg: code/modules/buildmode/submodes/tweakcomps.dm:11
     public override async DmTask change_settings(client target_client = null)
     {
-        object rating_to_choose = await tgui_input_text(target_client, I18n.T("Enter number of rating"), I18n.T("Number"), "1");
+        object rating_to_choose = await tgui_input_text(target_client, I18n.T(Tx.enter_number_of_rating), I18n.T(Tx.number), "1");
         if (rating_to_choose == null)
             return;
         rating_to_choose = text2num(Dm.str(rating_to_choose));
         if (rating_to_choose is not float chosen || float.IsNaN(chosen) || chosen < 0 || chosen > BUILDMODE_MAX_RATING)
         {
-            await tgui_alert(target_client, I18n.T("Input a number."));
+            await tgui_alert(target_client, I18n.T(Tx.input_a_number));
             return;
         }
 
@@ -46,14 +47,14 @@ public partial class datum_buildmode_mode_tweakcomps : datum_buildmode_mode
     {
         if (!ismachinery(@object))
         {
-            to_chat(target_client, span_warning(I18n.T("This isn't machinery!")));
+            to_chat(target_client, span_warning(I18n.T(Tx.this_isnt_machinery)));
             return null;
         }
         var machine = (obj_machinery)@object;
 
         if (machine.component_parts == null || rating == null)
         {
-            to_chat(target_client, span_warning(machine.component_parts == null ? I18n.T("This machinery doesn't have components!") : I18n.T("Choose a rating first.")));
+            to_chat(target_client, span_warning(machine.component_parts == null ? I18n.T(Tx.this_machinery_doesnt_have_components) : I18n.T(Tx.choose_a_rating_first)));
             return null;
         }
 

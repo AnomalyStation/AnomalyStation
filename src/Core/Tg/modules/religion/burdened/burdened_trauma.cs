@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_burdened_burdened_trauma;
 
 namespace Anomaly.Core.Tg;
 
@@ -119,27 +120,27 @@ public partial class datum_brain_trauma_special_burdened : datum_brain_trauma_sp
         {
             case 0:
                 if (!Dm.truthy(silent))
-                    to_chat(owner, span_warning(I18n.T("You feel no weight on your shoulders. You are not feeling []'s suffering.", GLOB.deity)));
+                    to_chat(owner, span_warning(I18n.T(Tx.you_feel_no_weight_on_your_shoulders, GLOB.deity)));
                 break;
             case 1:
                 if (!Dm.truthy(silent))
                 {
                     if (Dm.truthy(increase))
-                        to_chat(owner, span_notice(I18n.T("You begin to feel the scars on []. You must continue to burden yourself.", GLOB.deity)));
+                        to_chat(owner, span_notice(I18n.T(Tx.you_begin_to_feel_the_scars_on, GLOB.deity)));
                     else
-                        to_chat(owner, span_warning(I18n.T("The weight on your shoulders feels lighter. You are barely feeling []'s suffering.", GLOB.deity)));
+                        to_chat(owner, span_warning(I18n.T(Tx.the_weight_on_your_shoulders_feels_light, GLOB.deity)));
                 }
                 break;
             case 2:
                 if (Dm.truthy(increase))
                 {
                     if (!Dm.truthy(silent))
-                        to_chat(owner, span_notice(I18n.T("You have done well to understand []. You are almost at a breakthrough.", GLOB.deity)));
+                        to_chat(owner, span_notice(I18n.T(Tx.you_have_done_well_to_understand_you, GLOB.deity)));
                 }
                 else
                 {
                     if (!Dm.truthy(silent))
-                        to_chat(owner, span_warning(I18n.T("The weight on your shoulders feels lighter. You have lost some universal truths.")));
+                        to_chat(owner, span_warning(I18n.T(Tx.the_weight_on_your_shoulders_feels_light_2)));
                     await dna.remove_mutation(typeof(datum_mutation_telepathy), MUTATION_SOURCE_BURDENED_TRAUMA);
                     await dna.remove_mutation(typeof(datum_mutation_unintelligible), MUTATION_SOURCE_BURDENED_TRAUMA);
                     owner.remove_filter("burden_outline");
@@ -149,7 +150,7 @@ public partial class datum_brain_trauma_special_burdened : datum_brain_trauma_sp
                 if (Dm.truthy(increase))
                 {
                     if (!Dm.truthy(silent))
-                        to_chat(owner, span_notice(I18n.T("Your suffering is only a fraction of []'s, and yet the universal truths are coming to you.", GLOB.deity)));
+                        to_chat(owner, span_notice(I18n.T(Tx.your_suffering_is_only_a_fraction_of, GLOB.deity)));
                     await dna.add_mutation(typeof(datum_mutation_telepathy), MUTATION_SOURCE_BURDENED_TRAUMA);
                     await dna.add_mutation(typeof(datum_mutation_unintelligible), MUTATION_SOURCE_BURDENED_TRAUMA);
                     owner.add_filter("burden_outline", 9, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", "#6c6eff")));
@@ -157,28 +158,28 @@ public partial class datum_brain_trauma_special_burdened : datum_brain_trauma_sp
                 else
                 {
                     if (!Dm.truthy(silent))
-                        to_chat(owner, span_warning(I18n.T("The weight on your shoulders feels lighter. You feel like you're about to forget.")));
+                        to_chat(owner, span_warning(I18n.T(Tx.the_weight_on_your_shoulders_feels_light_3)));
                 }
                 break;
             case 4:
                 if (!Dm.truthy(silent))
                 {
                     if (Dm.truthy(increase))
-                        to_chat(owner, span_notice(I18n.T("It hurts, each ounce of pain a lesson told. How does [] bear this weight?", GLOB.deity)));
+                        to_chat(owner, span_notice(I18n.T(Tx.it_hurts_each_ounce_of_pain_a, GLOB.deity)));
                     else
-                        to_chat(owner, span_warning(I18n.T("The weight on your shoulders feels lighter. You're growing further from your goal.")));
+                        to_chat(owner, span_warning(I18n.T(Tx.the_weight_on_your_shoulders_feels_light_4)));
                 }
                 break;
             case 5:
                 if (Dm.truthy(increase))
                 {
                     if (!Dm.truthy(silent))
-                        to_chat(owner, span_notice(I18n.T("Your body is a canvas of loss. You are almost at a breakthrough.")));
+                        to_chat(owner, span_notice(I18n.T(Tx.your_body_is_a_canvas_of_loss)));
                 }
                 else
                 {
                     if (!Dm.truthy(silent))
-                        to_chat(owner, span_warning(I18n.T("The weight on your shoulders feels lighter. You have lost some universal truths.")));
+                        to_chat(owner, span_warning(I18n.T(Tx.the_weight_on_your_shoulders_feels_light_2)));
                     await dna.remove_mutation(typeof(datum_mutation_telekinesis), MUTATION_SOURCE_BURDENED_TRAUMA);
                     await dna.remove_mutation(typeof(datum_mutation_mindreader), MUTATION_SOURCE_BURDENED_TRAUMA);
                 }
@@ -187,39 +188,39 @@ public partial class datum_brain_trauma_special_burdened : datum_brain_trauma_sp
                 if (Dm.truthy(increase))
                 {
                     if (!Dm.truthy(silent))
-                        to_chat(owner, span_notice(I18n.T("Your suffering is respectful, your scars immaculate. More universal truths are clear, but you do not fully understand yet.")));
+                        to_chat(owner, span_notice(I18n.T(Tx.your_suffering_is_respectful_your_scars)));
                     await dna.add_mutation(typeof(datum_mutation_telekinesis), MUTATION_SOURCE_BURDENED_TRAUMA);
                     await dna.add_mutation(typeof(datum_mutation_mindreader), MUTATION_SOURCE_BURDENED_TRAUMA);
                 }
                 else
                 {
                     if (!Dm.truthy(silent))
-                        to_chat(owner, span_warning(I18n.T("The weight on your shoulders feels lighter. You feel like you're about to forget.")));
+                        to_chat(owner, span_warning(I18n.T(Tx.the_weight_on_your_shoulders_feels_light_3)));
                 }
                 break;
             case 7:
                 if (!Dm.truthy(silent))
                 {
                     if (Dm.truthy(increase))
-                        to_chat(owner, span_notice(I18n.T("The weight on your shoulders is immense. [] is shattered across the cosmos.", GLOB.deity)));
+                        to_chat(owner, span_notice(I18n.T(Tx.the_weight_on_your_shoulders_is_immense, GLOB.deity)));
                     else
-                        to_chat(owner, span_warning(I18n.T("The weight on your shoulders feels lighter. You're growing further from your goal.")));
+                        to_chat(owner, span_warning(I18n.T(Tx.the_weight_on_your_shoulders_feels_light_4)));
                 }
                 break;
             case 8:
                 if (!Dm.truthy(silent))
                 {
                     if (Dm.truthy(increase))
-                        to_chat(owner, span_notice(I18n.T("You're on the cusp of another breakthrough. [] lost everything.", GLOB.deity)));
+                        to_chat(owner, span_notice(I18n.T(Tx.youre_on_the_cusp_of_another_breakthroug, GLOB.deity)));
                     else
-                        to_chat(owner, span_warning(I18n.T("The weight on your shoulders feels lighter. You have lost some universal truths.")));
+                        to_chat(owner, span_warning(I18n.T(Tx.the_weight_on_your_shoulders_feels_light_2)));
                 }
                 break;
             case 9:
                 if (Dm.truthy(increase))
                 {
                     if (!Dm.truthy(silent))
-                        to_chat(owner, span_notice(I18n.T("You have finally broken yourself enough to understand []. It's all so clear to you.", GLOB.deity)));
+                        to_chat(owner, span_notice(I18n.T(Tx.you_have_finally_broken_yourself_enough, GLOB.deity)));
                     mob_living_carbon_human knower = owner as mob_living_carbon_human;
                     if (!(knower is mob_living_carbon_human))
                         return;

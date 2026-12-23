@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_potato;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_food_grown_potato : obj_item_food_grown
     {
         if (!Dm.truthy(tool.get_sharpness()))
             return NONE;
-        to_chat(user, span_notice(I18n.T("You cut the potato into wedges with [].", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_cut_the_potato_into_wedges_with, tool)));
         obj_item_food_grown_potato_wedges slices = Dm.@new<obj_item_food_grown_potato_wedges>();
         await remove_item_from_storage(user);
         qdel(this);

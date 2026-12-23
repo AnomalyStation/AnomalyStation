@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_skill_learning_generic_skillchips_underwater_basketweaving;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_item_skillchip_basketweaving : obj_item_skillchip
             return dot;
 
         if (!Dm.truthy(target.mind))
-            return I18n.T("Target incapable of learning recipe.");
+            return I18n.T(Tx.target_incapable_of_learning_recipe);
         return dot;
     }
 

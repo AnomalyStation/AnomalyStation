@@ -1,0 +1,11 @@
+send-transport = Send Transport
+you-are-crushed-by = You are crushed by { $a1 }!
+smashes-through = { $a1 } smashes through { $a2 }!
+violently-rams-out-of-the-way = { $a1 } violently rams { $a2 } out of the way!
+collides-into-you = { $a1 } collides into you!
+elevator-out-of-service = elevator out of service!
+elevator-controls-locked = elevator controls locked!
+moves-the-lift-upwards = { $a1 } moves the lift upwards.
+you-move-the-lift-upwards = You move the lift upwards.
+moves-the-lift-downwards = { $a1 } moves the lift downwards.
+you-move-the-lift-downwards = You move the lift downwards.

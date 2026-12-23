@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_pai;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,13 +80,13 @@ public partial class datum_controller_subsystem_pai : datum_controller_subsystem
         var candidate = candidates[user.ckey] as datum_pai_candidate;
         if (Dm.truthy(is_banned_from(user.ckey, ROLE_PAI)))
         {
-            to_chat(user, span_warning(I18n.T("You are banned from playing pAI!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_banned_from_playing_pai)));
             ui.close();
             return FALSE;
         }
         if (candidate == null)
         {
-            to_chat(user, span_warning(I18n.T("There was an error. Please resubmit.")));
+            to_chat(user, span_warning(I18n.T(Tx.there_was_an_error_please_resubmit)));
             ui.close();
             return FALSE;
         }
@@ -109,11 +110,11 @@ public partial class datum_controller_subsystem_pai : datum_controller_subsystem
             case "withdraw":
                 if (!Dm.truthy(candidate.ready))
                 {
-                    to_chat(user, span_warning(I18n.T("You need to submit an application before you can withdraw one.")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_need_to_submit_an_application_before)));
                     return FALSE;
                 }
                 candidate.ready = FALSE;
-                to_chat(user, span_notice(I18n.T("Your pAI candidacy has been withdrawn.")));
+                to_chat(user, span_notice(I18n.T(Tx.your_pai_candidacy_has_been_withdrawn)));
                 return TRUE;
         }
         return FALSE;
@@ -160,7 +161,7 @@ public partial class datum_controller_subsystem_pai : datum_controller_subsystem
     {
         if (Dm.truthy(submit_spam))
         {
-            to_chat(user, span_warning(I18n.T("Your candidacy has been submitted, but pAI cards have been alerted too recently.")));
+            to_chat(user, span_warning(I18n.T(Tx.your_candidacy_has_been_submitted_but_pa)));
             return FALSE;
         }
         submit_spam = TRUE;
@@ -169,7 +170,7 @@ public partial class datum_controller_subsystem_pai : datum_controller_subsystem
             if (pai_card.pai == null)
                 pai_card.alert_update();
         }
-        to_chat(user, span_notice(I18n.T("Your pAI candidacy has been submitted!")));
+        to_chat(user, span_notice(I18n.T(Tx.your_pai_candidacy_has_been_submitted)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(reset_submit_spam)), PAI_SPAM_TIME, Dm.bitor(TIMER_UNIQUE, TIMER_DELETE_ME), file: "code/controllers/subsystem/pai.dm", line: 109);
         return TRUE;
     }

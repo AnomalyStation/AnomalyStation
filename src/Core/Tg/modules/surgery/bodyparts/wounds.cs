@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_bodyparts_wounds;
 
 namespace Anomaly.Core.Tg;
 
@@ -399,8 +400,8 @@ public partial class obj_item_bodypart : obj_item
         if (Dm.num(current_gauze.absorption_capacity) > 0)
             return;
         owner.visible_message(
-            span_danger(I18n.T("[] on []'s [] falls away in rags.", current_gauze, owner, name)),
-            span_warning(I18n.T("[] on your [] falls away in rags.", current_gauze, name)),
+            span_danger(I18n.T(Tx.on_s_falls_away_in_rags, current_gauze, owner, name)),
+            span_warning(I18n.T(Tx.on_your_falls_away_in_rags, current_gauze, name)),
             vision_distance: COMBAT_MESSAGE_RANGE);
         await current_gauze.forceMove(drop_location() as atom);
         await owner.update_damage_overlays();
@@ -423,12 +424,12 @@ public partial class obj_item_bodypart : obj_item
             throw Dm.CRASH("assertion failed: !isnull(current_gauze)", "code/modules/surgery/bodyparts/wounds.dm", 357);
 
         helper.visible_message(
-            span_notice(I18n.T("[] starts carefully removing [] from [] [].", helper, current_gauze, helper == owner ? helper.p_their() : I18n.T("[]'s", owner), plaintext_zone)),
-            span_notice(I18n.T("You start carefully removing [] from [] []...", current_gauze, helper == owner ? I18n.T("your") : I18n.T("[]'s", owner), plaintext_zone)),
+            span_notice(I18n.T(Tx.starts_carefully_removing_from, helper, current_gauze, helper == owner ? helper.p_their() : I18n.T(Tx.s, owner), plaintext_zone)),
+            span_notice(I18n.T(Tx.you_start_carefully_removing_from, current_gauze, helper == owner ? I18n.T(Tx.your) : I18n.T(Tx.s, owner), plaintext_zone)),
             vision_distance: COMBAT_MESSAGE_RANGE);
-        helper.balloon_alert(helper, I18n.T("removing gauze..."));
+        helper.balloon_alert(helper, I18n.T(Tx.removing_gauze));
         if (helper != owner)
-            helper.balloon_alert(owner, I18n.T("removing your gauze..."));
+            helper.balloon_alert(owner, I18n.T(Tx.removing_your_gauze));
 
         if (!Dm.truthy(await do_after(helper, 3 * SECONDS, owner)))
             return;
@@ -436,13 +437,13 @@ public partial class obj_item_bodypart : obj_item
             return;
 
         helper.visible_message(
-            span_notice(I18n.T("[] finishes removing [] from [] [].", helper, current_gauze, helper == owner ? helper.p_their() : I18n.T("[]'s", owner), plaintext_zone)),
-            span_notice(I18n.T("You finish removing [] from [] [].", current_gauze, helper == owner ? I18n.T("your") : I18n.T("[]'s", owner), plaintext_zone)),
+            span_notice(I18n.T(Tx.finishes_removing_from, helper, current_gauze, helper == owner ? helper.p_their() : I18n.T(Tx.s, owner), plaintext_zone)),
+            span_notice(I18n.T(Tx.you_finish_removing_from, current_gauze, helper == owner ? I18n.T(Tx.your) : I18n.T(Tx.s, owner), plaintext_zone)),
             vision_distance: COMBAT_MESSAGE_RANGE);
 
-        helper.balloon_alert(helper, I18n.T("gauze removed"));
+        helper.balloon_alert(helper, I18n.T(Tx.gauze_removed));
         if (helper != owner)
-            helper.balloon_alert(owner, I18n.T("gauze removed"));
+            helper.balloon_alert(owner, I18n.T(Tx.gauze_removed));
 
         await helper.put_in_hands(current_gauze);
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_markets__market;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class datum_market : datum
 
         if (uplink.current_user == null) ///There is no ID card on the user, or the ID card has no account
         {
-            to_chat(user, span_warning(I18n.T("The uplink sparks, as it can't identify an ID card with a bank account on you.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_uplink_sparks_as_it_cant_identify)));
             return FALSE;
         }
         float balance = uplink.current_user.account_balance;
@@ -80,13 +81,13 @@ public partial class datum_market : datum
         // I can't get the price of the item and shipping in a clean way to the UI, so I have to do this.
         if (balance < price)
         {
-            to_chat(user, span_warning(I18n.T("You don't have enough [] in [] for [] with [] shipping.", MONEY_NAME, uplink, item, method)));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_enough_in_for_with, MONEY_NAME, uplink, item, method)));
             return FALSE;
         }
 
         if (Dm.truthy(await item.buy(uplink, user as mob, method, legal_status)))
         {
-            uplink.current_user.adjust_money(-price, I18n.T("Other: Third Party Transaction"));
+            uplink.current_user.adjust_money(-price, I18n.T(Tx.other_third_party_transaction));
             if (user is mob m_user)
                 m_user.playsound_local(get_turf(m_user), Dm.resource("sound/machines/beep/twobeep_high.ogg"), 50, TRUE);
             return TRUE;

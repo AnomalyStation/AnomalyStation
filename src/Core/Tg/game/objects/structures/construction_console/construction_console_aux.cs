@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_construction_console_construction_console_aux;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_machinery_computer_camera_advanced_base_construction_au
         }
         if (aux_controller == null)
         {
-            await say(I18n.T("ERROR: Unable to locate auxiliary base controller!"));
+            await say(I18n.T(Tx.error_unable_to_locate_auxiliary_base_co));
             return null;
         }
         return aux_controller;

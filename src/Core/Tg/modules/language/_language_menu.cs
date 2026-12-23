@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_language__language_menu;
 
 namespace Anomaly.Core.Tg;
 
@@ -116,16 +117,16 @@ public partial class datum_language_menu : datum
             case "grant_language":
                 if ((is_admin || isobserver(speaker)) && language_datum != null)
                 {
-                    DmList choices = Dm.list(I18n.T("Only Spoken"), I18n.T("Only Understood"), I18n.T("Both"));
-                    object choice = await tgui_input_list(user, I18n.T("How do you want to add this language?"), Dm.text("[]", Dm.initial(language_datum, (datum_language p) => p.name)), choices);
+                    DmList choices = Dm.list(I18n.T(Tx.only_spoken), I18n.T(Tx.only_understood), I18n.T(Tx.both));
+                    object choice = await tgui_input_list(user, I18n.T(Tx.how_do_you_want_to_add_this), Dm.text("[]", Dm.initial(language_datum, (datum_language p) => p.name)), choices);
                     if (choice == null)
                         return null;
                     float adding_flags = NONE;
-                    if (Dm.eq(choice, I18n.T("Only Spoken")))
+                    if (Dm.eq(choice, I18n.T(Tx.only_spoken)))
                         adding_flags = Dm.bitor(adding_flags, SPOKEN_LANGUAGE);
-                    else if (Dm.eq(choice, I18n.T("Only Understood")))
+                    else if (Dm.eq(choice, I18n.T(Tx.only_understood)))
                         adding_flags = Dm.bitor(adding_flags, UNDERSTOOD_LANGUAGE);
-                    else if (Dm.eq(choice, I18n.T("Both")))
+                    else if (Dm.eq(choice, I18n.T(Tx.both)))
                         adding_flags = Dm.bitor(adding_flags, ALL);
 
                     bool ask_to_remove_block = false;
@@ -133,13 +134,13 @@ public partial class datum_language_menu : datum
                     if (Dm.truthy(Dm.bitand(adding_flags, SPOKEN_LANGUAGE)) && Dm.truthy(LAZYACCESS(language_holder.blocked_speaking, language_datum)))
                     {
                         ask_to_remove_block = true;
-                        Dm.append(ref block_being_removed_on, I18n.T("spoken"));
+                        Dm.append(ref block_being_removed_on, I18n.T(Tx.spoken));
                     }
 
                     if (ask_to_remove_block)
                     {
-                        choice = await tgui_alert(user, I18n.T("Do you want to lift the blockage that's also preventing the language to be []?", block_being_removed_on.Join(I18n.T(" or "))), Dm.text("[]", Dm.initial(language_datum, (datum_language p) => p.name)), Dm.list(I18n.T("Yes"), I18n.T("No")));
-                        if (Dm.eq(choice, I18n.T("Yes")))
+                        choice = await tgui_alert(user, I18n.T(Tx.do_you_want_to_lift_the_blockage, block_being_removed_on.Join(I18n.T(Tx.or))), Dm.text("[]", Dm.initial(language_datum, (datum_language p) => p.name)), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
+                        if (Dm.eq(choice, I18n.T(Tx.yes)))
                             language_holder.remove_blocked_language(language_datum, adding_flags, LANGUAGE_ALL);
                     }
                     language_holder.grant_language(language_datum, adding_flags);
@@ -154,16 +155,16 @@ public partial class datum_language_menu : datum
             case "remove_language":
                 if ((is_admin || isobserver(speaker)) && language_datum != null)
                 {
-                    DmList choices = Dm.list(I18n.T("Only Spoken"), I18n.T("Only Understood"), I18n.T("Both"));
-                    object choice = await tgui_input_list(user, I18n.T("Which part do you wish to remove?"), Dm.text("[]", Dm.initial(language_datum, (datum_language p) => p.name)), choices);
+                    DmList choices = Dm.list(I18n.T(Tx.only_spoken), I18n.T(Tx.only_understood), I18n.T(Tx.both));
+                    object choice = await tgui_input_list(user, I18n.T(Tx.which_part_do_you_wish_to_remove), Dm.text("[]", Dm.initial(language_datum, (datum_language p) => p.name)), choices);
                     if (choice == null)
                         return null;
                     float removing_flags = NONE;
-                    if (Dm.eq(choice, I18n.T("Only Spoken")))
+                    if (Dm.eq(choice, I18n.T(Tx.only_spoken)))
                         removing_flags = Dm.bitor(removing_flags, SPOKEN_LANGUAGE);
-                    else if (Dm.eq(choice, I18n.T("Only Understood")))
+                    else if (Dm.eq(choice, I18n.T(Tx.only_understood)))
                         removing_flags = Dm.bitor(removing_flags, UNDERSTOOD_LANGUAGE);
-                    else if (Dm.eq(choice, I18n.T("Both")))
+                    else if (Dm.eq(choice, I18n.T(Tx.both)))
                         removing_flags = Dm.bitor(removing_flags, ALL);
 
                     language_holder.remove_language(language_datum, removing_flags);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_spider_spider_abilities_lay_eggs;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,14 +40,14 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs : datum_action_
         if (Dm.truthy(DOING_INTERACTION(owner, DOAFTER_SOURCE_SPIDER)))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("busy!"));
+                owner.balloon_alert(owner, I18n.T(Tx.busy));
             return FALSE;
         }
         obj_structure_spider_eggcluster eggs = Dm.locate<obj_structure_spider_eggcluster>(get_turf(owner));
         if (eggs != null)
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("already eggs here!"));
+                owner.balloon_alert(owner, I18n.T(Tx.already_eggs_here));
             return FALSE;
         }
         return TRUE;
@@ -55,17 +56,17 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs : datum_action_
     // tg: code/modules/mob/living/basic/space_fauna/spider/spider_abilities/lay_eggs.dm:42
     public override async DmTask<object> Activate(atom target = null)
     {
-        owner.balloon_alert_to_viewers(I18n.T("laying eggs..."));
+        owner.balloon_alert_to_viewers(I18n.T(Tx.laying_eggs));
         StartCooldown(360 * SECONDS, 360 * SECONDS);
         if (!Dm.truthy(await do_after(owner, egg_lay_time, target: get_turf(owner), interaction_key: DOAFTER_SOURCE_SPIDER)))
         {
-            owner.balloon_alert(owner, I18n.T("interrupted!"));
+            owner.balloon_alert(owner, I18n.T(Tx.interrupted));
             StartCooldown(0 * SECONDS);
             return null;
         }
         obj_structure_spider_eggcluster eggs = Dm.locate<obj_structure_spider_eggcluster>(get_turf(owner));
         if (eggs != null)
-            owner.balloon_alert(owner, I18n.T("already eggs here!"));
+            owner.balloon_alert(owner, I18n.T(Tx.already_eggs_here));
         else
             lay_egg();
         StartCooldown();
@@ -99,7 +100,7 @@ public partial class datum_action_cooldown_mob_cooldown_lay_eggs_enriched : datu
         if (charges <= 0)
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("must feed first!"));
+                owner.balloon_alert(owner, I18n.T(Tx.must_feed_first));
             return FALSE;
         }
         return TRUE;

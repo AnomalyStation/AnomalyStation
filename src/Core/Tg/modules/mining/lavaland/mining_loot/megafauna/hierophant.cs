@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_megafauna_hierophant;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,9 +41,9 @@ public partial class obj_item_hierophant_club : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (beacon != null)
-            Dm.append(ref dot, span_hierophant_warning(I18n.T("The beacon is currently detached.")));
+            Dm.append(ref dot, span_hierophant_warning(I18n.T(Tx.the_beacon_is_currently_detached)));
         else
-            Dm.append(ref dot, span_hierophant_warning(I18n.T("There is a beacon attached at the back end of the handle.")));
+            Dm.append(ref dot, span_hierophant_warning(I18n.T(Tx.there_is_a_beacon_attached_at_the)));
         return dot;
     }
 
@@ -66,11 +67,11 @@ public partial class obj_item_hierophant_club : obj_item
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/hierophant.dm:61
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        await say(I18n.T("Xverwpsgexmrk..."), forced: "hierophant club suicide");
-        user.visible_message(span_suicide(I18n.T("[] holds [] into the air! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        await say(I18n.T(Tx.xverwpsgexmrk), forced: "hierophant club suicide");
+        user.visible_message(span_suicide(I18n.T(Tx.holds_into_the_air_it_looks_like, user, this, user.p_theyre())));
         Dm.@new<obj_effect_temp_visual_hierophant_telegraph>(get_turf(user));
         playsound(user, Dm.resource("sound/machines/airlock/airlockopen.ogg"), 75, TRUE);
-        user.visible_message(span_hierophant_warning(I18n.T("[] fades out, leaving [] belongings behind!", user, user.p_their())));
+        user.visible_message(span_hierophant_warning(I18n.T(Tx.fades_out_leaving_belongings_behind, user, user.p_their())));
         foreach (obj_item user_item in Dm.each_cast<obj_item>(user.get_all_gear(FALSE, FALSE)))
             await user.dropItemToGround(user_item);
         foreach (turf blast_turf in Dm.each_cast<turf>(RANGE_TURFS(1, user)))
@@ -85,7 +86,7 @@ public partial class obj_item_hierophant_club : obj_item
     {
         object dot = await base.attack_self(user, modifiers, __extra);
         blink_activated = Dm.truthy(blink_activated) ? FALSE : TRUE;
-        balloon_alert(user, Dm.truthy(blink_activated) ? I18n.T("blinking enabled") : I18n.T("blinking disabled"));
+        balloon_alert(user, Dm.truthy(blink_activated) ? I18n.T(Tx.blinking_enabled) : I18n.T(Tx.blinking_disabled));
         return dot;
     }
 
@@ -150,13 +151,13 @@ public partial class obj_item_hierophant_club : obj_item
     {
         if (Dm.truthy(teleporting))
         {
-            balloon_alert(user, I18n.T("already in use!"));
+            balloon_alert(user, I18n.T(Tx.already_in_use));
             return null;
         }
 
         if (!Dm.truthy(user.is_holding(this)))
         {
-            to_chat(user, span_warning(beacon != null ? I18n.T("You need to hold the club in your hands to teleport with it!") : I18n.T("You need to hold the club in your hands to detach the beacon!")));
+            to_chat(user, span_warning(beacon != null ? I18n.T(Tx.you_need_to_hold_the_club_in) : I18n.T(Tx.you_need_to_hold_the_club_in_2)));
             return null;
         }
 
@@ -168,34 +169,34 @@ public partial class obj_item_hierophant_club : obj_item
 
         if (get_dist(user, beacon) <= 2)
         {
-            balloon_alert(user, I18n.T("too close to the beacon!"));
+            balloon_alert(user, I18n.T(Tx.too_close_to_the_beacon));
             return null;
         }
 
         turf beacon_turf = get_turf(beacon);
         if (beacon_turf == null || Dm.truthy(await beacon_turf.is_blocked_turf(TRUE)))
         {
-            balloon_alert(user, I18n.T("the beacon is blocked!"));
+            balloon_alert(user, I18n.T(Tx.the_beacon_is_blocked));
             return null;
         }
 
         if (!isturf(user.loc))
         {
-            balloon_alert(user, I18n.T("not enough room to teleport!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_room_to_teleport));
             return null;
         }
 
         turf user_turf = get_turf(user);
         teleporting = TRUE;
         await user.update_mob_action_buttons();
-        user.visible_message(span_hierophant_warning(I18n.T("[] starts to glow faintly...", user)), span_hierophant_warning(I18n.T("You begin channeling []'s power...", this)));
+        user.visible_message(span_hierophant_warning(I18n.T(Tx.starts_to_glow_faintly, user)), span_hierophant_warning(I18n.T(Tx.you_begin_channeling_s_power, this)));
         beacon.icon_state = "hierophant_tele_on";
         obj_effect_temp_visual_hierophant_telegraph_edge user_telegraph = Dm.@new<obj_effect_temp_visual_hierophant_telegraph_edge>(user_turf);
         obj_effect_temp_visual_hierophant_telegraph_edge beacon_telegraph = Dm.@new<obj_effect_temp_visual_hierophant_telegraph_edge>(beacon_turf);
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, user)))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("interrupted!"));
+                balloon_alert(user, I18n.T(Tx.interrupted));
             await stop_teleport(user);
             qdel(user_telegraph);
             qdel(beacon_telegraph);
@@ -204,14 +205,14 @@ public partial class obj_item_hierophant_club : obj_item
 
         if (beacon == null)
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             await stop_teleport(user);
             return null;
         }
 
         if (Dm.truthy(await beacon_turf.is_blocked_turf(TRUE)))
         {
-            balloon_alert(user, I18n.T("the beacon is blocked!"));
+            balloon_alert(user, I18n.T(Tx.the_beacon_is_blocked));
             await stop_teleport(user);
             return null;
         }
@@ -257,10 +258,10 @@ public partial class obj_item_hierophant_club : obj_item
             return;
         animate(victim, Dm.named("alpha", 0), Dm.named("time", 0.2f * SECONDS), Dm.named("easing", Dm.bitor(SINE_EASING, EASE_OUT)));
         await sleep(0.2f * SECONDS);
-        victim.visible_message(span_hierophant_warning(I18n.T("[] fades out!", victim)));
+        victim.visible_message(span_hierophant_warning(I18n.T(Tx.fades_out, victim)));
         object success = await do_teleport(victim, target_turf, no_effects: TRUE, channel: TELEPORT_CHANNEL_MAGIC);
         animate(victim, Dm.named("alpha", 255), Dm.named("time", 0.2f * SECONDS), Dm.named("easing", Dm.bitor(SINE_EASING, EASE_OUT)));
-        victim.visible_message(span_hierophant_warning(I18n.T("[] fades in!", victim)));
+        victim.visible_message(span_hierophant_warning(I18n.T(Tx.fades_in, victim)));
         if (user != victim && Dm.truthy(success))
             log_combat(user, victim, "teleported", null, Dm.text("from []", AREACOORD(user_turf)));
     }
@@ -271,15 +272,15 @@ public partial class obj_item_hierophant_club : obj_item
     {
         if (!isopenturf(user.loc) && !isopenspaceturf(user.loc))
         {
-            to_chat(user, span_warning(I18n.T("You need to be on solid ground to detach the beacon!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_be_on_solid_ground)));
             return;
         }
 
-        user.visible_message(span_hierophant_warning(I18n.T("[] starts fiddling with []'s pommel...", user, this)), span_notice(I18n.T("You start detaching the hierophant beacon...")));
-        balloon_alert(user, I18n.T("detaching the beacon..."));
+        user.visible_message(span_hierophant_warning(I18n.T(Tx.starts_fiddling_with_s_pommel, user, this)), span_notice(I18n.T(Tx.you_start_detaching_the_hierophant_beaco)));
+        balloon_alert(user, I18n.T(Tx.detaching_the_beacon));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, user)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return;
         }
 
@@ -294,8 +295,8 @@ public partial class obj_item_hierophant_club : obj_item
         RegisterSignal(beacon, COMSIG_QDELETING, nameof(beacon_destroyed));
 
         await user.update_mob_action_buttons();
-        user.visible_message(span_hierophant_warning(I18n.T("[] places a strange machine beneath [] feet!", user, user.p_their())), span_hierophant(I18n.T("You detach the hierophant beacon, allowing you to teleport yourself and any allies to it at any time!")));
-        to_chat(user, span_hierophant(I18n.T("You can remove the beacon to place it again by striking it with the club.")));
+        user.visible_message(span_hierophant_warning(I18n.T(Tx.places_a_strange_machine_beneath_feet, user, user.p_their())), span_hierophant(I18n.T(Tx.you_detach_the_hierophant_beacon_allowin)));
+        to_chat(user, span_hierophant(I18n.T(Tx.you_can_remove_the_beacon_to_place)));
         update_appearance(UPDATE_OVERLAYS);
     }
 
@@ -305,9 +306,9 @@ public partial class obj_item_hierophant_club : obj_item
     {
         beacon = null;
         if (ismob(loc))
-            to_chat(loc, span_hierophant(I18n.T("With a loud snap, a new beacon appears at []'s pommel.", this)));
+            to_chat(loc, span_hierophant(I18n.T(Tx.with_a_loud_snap_a_new_beacon, this)));
         else
-            visible_message(span_hierophant(I18n.T("With a loud snap, a new beacon appears at []'s pommel.", this)));
+            visible_message(span_hierophant(I18n.T(Tx.with_a_loud_snap_a_new_beacon, this)));
         playsound(this, Dm.resource("sound/effects/magic/blind.ogg"), 50, TRUE, -4);
         update_appearance(UPDATE_OVERLAYS);
     }
@@ -325,7 +326,7 @@ public partial class datum_action_innate_dash_hierophant : datum_action_innate_d
         float dist = get_dist(user, target);
         if (dist > HIEROPHANT_BLINK_RANGE)
         {
-            user.balloon_alert(user, I18n.T("too far!"));
+            user.balloon_alert(user, I18n.T(Tx.too_far));
             return FALSE;
         }
 

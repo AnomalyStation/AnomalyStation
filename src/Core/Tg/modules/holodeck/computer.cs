@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_holodeck_computer;
 
 namespace Anomaly.Core.Tg;
 
@@ -184,7 +185,7 @@ public partial class obj_machinery_computer_holodeck : obj_machinery_computer
                     await emergency_shutdown();
                 nerf(Dm.bitand(obj_flags, EMAGGED), FALSE);
                 obj_flags = Dm.bitxor(obj_flags, EMAGGED);
-                await say(I18n.T("Safeties reset. Restarting..."));
+                await say(I18n.T(Tx.safeties_reset_restarting));
                 usr.log_message("disabled Holodeck safeties.", LOG_GAME);
                 break;
         }
@@ -208,7 +209,7 @@ public partial class obj_machinery_computer_holodeck : obj_machinery_computer
 
         if (!Dm.truthy(force) && (!(holodeck_cooldown <= world.time) || Dm.truthy(spawning_simulation))) // COOLDOWN_FINISHED(src, holodeck_cooldown)
         {
-            await say(I18n.T("ERROR. Recalibrating projection apparatus."));
+            await say(I18n.T(Tx.error_recalibrating_projection_apparatus));
             return;
         }
 
@@ -250,7 +251,7 @@ public partial class obj_machinery_computer_holodeck : obj_machinery_computer
 
         if (istype(template, typeof(datum_map_template_holodeck_thunderdome1218)) && !Dm.truthy(SSshuttle.shuttle_purchase_requirements_met[SHUTTLE_UNLOCK_MEDISIM]))
         {
-            await say(I18n.T("Special note from \"1218 AD\" developer: I see you too are interested in the REAL dark ages of humanity! I've made this program also unlock some interesting shuttle designs on any communication console around. Have fun!"));
+            await say(I18n.T(Tx.special_note_from_1218_ad_developer_i));
             SSshuttle.shuttle_purchase_requirements_met[SHUTTLE_UNLOCK_MEDISIM] = TRUE;
         }
 
@@ -420,10 +421,10 @@ public partial class obj_machinery_computer_holodeck : obj_machinery_computer
         {
             var holo_organ = (obj_item_organ)holo_atom;
             if (holo_organ.owner != null) // a mob has the holo organ inside them... oh dear
-                to_chat(holo_organ.owner, span_warning(I18n.T("\\The [] inside of you fades away!", holo_organ)));
+                to_chat(holo_organ.owner, span_warning(I18n.T(Tx.inside_of_you_fades_away, holo_organ)));
         }
         if (!Dm.truthy(silent))
-            visible_message(span_notice(I18n.T("[] fades away!", holo_atom)));
+            visible_message(span_notice(I18n.T(Tx.fades_away, holo_atom)));
 
         if (Dm.truthy(is_type_in_list(holo_atom.loc, special_locs)))
             qdel(holo_atom.loc);
@@ -560,20 +561,20 @@ public partial class obj_machinery_computer_holodeck : obj_machinery_computer
             return FALSE;
         if (!Dm.truthy(LAZYLEN(emag_programs)))
         {
-            balloon_alert(user, I18n.T("no card swipe port!"));
+            balloon_alert(user, I18n.T(Tx.no_card_swipe_port));
             return FALSE;
         }
         playsound(this, SFX_SPARKS, 75, TRUE);
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         if (user != null)
         {
-            balloon_alert(user, I18n.T("safety protocols destroyed")); // im gonna keep this once since this perfectly describes it
-            to_chat(user, span_warning(I18n.T("You override the safety and security protocols.")));
+            balloon_alert(user, I18n.T(Tx.safety_protocols_destroyed)); // im gonna keep this once since this perfectly describes it
+            to_chat(user, span_warning(I18n.T(Tx.you_override_the_safety_and_security_pro)));
             user.log_message("emagged the Holodeck Control Console.", LOG_GAME);
             message_admins(Dm.text("[] emagged the Holodeck Control Console.", ADMIN_LOOKUPFLW(user)));
         }
 
-        await say(I18n.T("Warning. Automatic shutoff and derezzing protocols have been corrupted. Please call Nanotrasen maintenance and do not use the simulator."));
+        await say(I18n.T(Tx.warning_automatic_shutoff_and_derezzing));
         nerf(Dm.num(!Dm.truthy(Dm.bitand(obj_flags, EMAGGED))), FALSE);
         return TRUE;
     }

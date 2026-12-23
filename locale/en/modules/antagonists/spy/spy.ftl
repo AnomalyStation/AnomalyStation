@@ -1,0 +1,15 @@
+no-spy-uplink = No spy uplink!
+mission-failed = Mission Failed
+bounties-refreshed = Bounties refreshed.
+mission-success = Mission Success
+failed-to-give-a-spy-uplink-likely = Failed to give { $a1 } a spy uplink - likely don't have a valid item to host it.
+you-were-unable-to-be-supplied-with = You were unable to be supplied with an uplink, so you have been given the ability to create one yourself.
+your-pda = your PDA
+your-pdas-pen = your PDA's pen
+a-pen = a pen
+your-radio-headset = your radio headset
+they-completed-bounties = {" "}- They completed <b>{ $a1 }</b> bounties.
+they-received-the-following-rewards = {" "}- They received the following rewards: { $a1 }
+you-need-to-hold-something = you need to hold something!
+invalid-item = invalid item!
+uplink-created = uplink created

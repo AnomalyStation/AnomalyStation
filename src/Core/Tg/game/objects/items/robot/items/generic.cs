@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_robot_items_generic;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,13 +27,13 @@ public partial class obj_item_borg_stun : obj_item_borg
         mob_living attacked_mob = target;
         if (cooldown_check > world.time)
         {
-            user.balloon_alert(user, I18n.T("still recharging!"));
+            user.balloon_alert(user, I18n.T(Tx.still_recharging));
             return null;
         }
         if (ishuman(attacked_mob))
         {
             mob_living_carbon_human human = (mob_living_carbon_human)attacked_mob;
-            if (Dm.truthy(await human.check_block(this, 0, I18n.T("[]'s []", attacked_mob, name), MELEE_ATTACK)))
+            if (Dm.truthy(await human.check_block(this, 0, I18n.T(Tx.s, attacked_mob, name), MELEE_ATTACK)))
             {
                 playsound(attacked_mob, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE);
                 return FALSE;
@@ -54,14 +55,14 @@ public partial class obj_item_borg_stun : obj_item_borg
         {
             await attacked_mob.emp_act(EMP_HEAVY);
             attacked_mob.visible_message(
-                span_danger(I18n.T("[] shocks [] with []!", user, attacked_mob, this)),
-                span_userdanger(I18n.T("[] shocks you with []!", user, this)));
+                span_danger(I18n.T(Tx.shocks_with, user, attacked_mob, this)),
+                span_userdanger(I18n.T(Tx.shocks_you_with, user, this)));
         }
         else
         {
             attacked_mob.visible_message(
-                span_danger(I18n.T("[] prods [] with []!", user, attacked_mob, this)),
-                span_userdanger(I18n.T("[] prods you with []!", user, this)));
+                span_danger(I18n.T(Tx.prods_with, user, attacked_mob, this)),
+                span_userdanger(I18n.T(Tx.prods_you_with, user, this)));
         }
 
         playsound(loc, Dm.resource("sound/items/weapons/egloves.ogg"), 50, TRUE, -1);
@@ -103,16 +104,16 @@ public partial class obj_item_borg_cyborghug : obj_item_borg
         switch ((int)mode)
         {
             case HUG_MODE_NICE:
-                to_chat(user, span_infoplain(I18n.T("Power reset. Hugs!")));
+                to_chat(user, span_infoplain(I18n.T(Tx.power_reset_hugs)));
                 break;
             case HUG_MODE_HUG:
-                to_chat(user, span_infoplain(I18n.T("Power increased!")));
+                to_chat(user, span_infoplain(I18n.T(Tx.power_increased)));
                 break;
             case HUG_MODE_SHOCK:
-                to_chat(user, Dm.text("<span class='warningplain'>[]</span>", I18n.T("BZZT. Electrifying arms...")));
+                to_chat(user, Dm.text("<span class='warningplain'>[]</span>", I18n.T(Tx.bzzt_electrifying_arms)));
                 break;
             case HUG_MODE_CRUSH:
-                to_chat(user, Dm.text("<span class='warningplain'>[]</span>", I18n.T("ERROR: ARM ACTUATORS OVERLOADED.")));
+                to_chat(user, Dm.text("<span class='warningplain'>[]</span>", I18n.T(Tx.error_arm_actuators_overloaded)));
                 break;
         }
         return null;
@@ -138,8 +139,8 @@ public partial class obj_item_borg_cyborghug : obj_item_borg
                 if (Dm.eq(user__living.zone_selected, BODY_ZONE_HEAD))
                 {
                     user__living.visible_message(
-                        span_notice(I18n.T("[] playfully boops [] on the head!", user__living, attacked_mob)),
-                        span_notice(I18n.T("You playfully boop [] on the head!", attacked_mob))
+                        span_notice(I18n.T(Tx.playfully_boops_on_the_head, user__living, attacked_mob)),
+                        span_notice(I18n.T(Tx.you_playfully_boop_on_the_head, attacked_mob))
                     );
                     await user__living.do_attack_animation(attacked_mob, ATTACK_EFFECT_BOOP);
                     playsound(loc, Dm.resource("sound/items/weapons/tap.ogg"), 50, TRUE, -1);
@@ -149,15 +150,15 @@ public partial class obj_item_borg_cyborghug : obj_item_borg
                     if (Dm.eq(user__living.body_position, LYING_DOWN))
                     {
                         user__living.visible_message(
-                            span_notice(I18n.T("[] shakes [] trying to get [] up!", user__living, attacked_mob, attacked_mob.p_them())),
-                            span_notice(I18n.T("You shake [] trying to get [] up!", attacked_mob, attacked_mob.p_them()))
+                            span_notice(I18n.T(Tx.shakes_trying_to_get_up, user__living, attacked_mob, attacked_mob.p_them())),
+                            span_notice(I18n.T(Tx.you_shake_trying_to_get_up, attacked_mob, attacked_mob.p_them()))
                         );
                     }
                     else
                     {
                         user__living.visible_message(
-                            span_notice(I18n.T("[] hugs [] to make [] feel better!", user__living, attacked_mob, attacked_mob.p_them())),
-                            span_notice(I18n.T("You hug [] to make [] feel better!", attacked_mob, attacked_mob.p_them()))
+                            span_notice(I18n.T(Tx.hugs_to_make_feel_better, user__living, attacked_mob, attacked_mob.p_them())),
+                            span_notice(I18n.T(Tx.you_hug_to_make_feel_better, attacked_mob, attacked_mob.p_them()))
                         );
                     }
                     if (Dm.truthy(attacked_mob.resting))
@@ -166,8 +167,8 @@ public partial class obj_item_borg_cyborghug : obj_item_borg
                 else
                 {
                     user__living.visible_message(
-                        span_notice(I18n.T("[] pets []!", user__living, attacked_mob)),
-                        span_notice(I18n.T("You pet []!", attacked_mob))
+                        span_notice(I18n.T(Tx.pets, user__living, attacked_mob)),
+                        span_notice(I18n.T(Tx.you_pet, attacked_mob))
                     );
                 }
                 playsound(loc, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 50, TRUE, -1);
@@ -179,14 +180,14 @@ public partial class obj_item_borg_cyborghug : obj_item_borg
                     if (Dm.eq(attacked_mob.body_position, LYING_DOWN))
                     {
                         user__living.visible_message(
-                            span_notice(I18n.T("[] shakes [] trying to get [] up!", user__living, attacked_mob, attacked_mob.p_them())),
-                            span_notice(I18n.T("You shake [] trying to get [] up!", attacked_mob, attacked_mob.p_them()))
+                            span_notice(I18n.T(Tx.shakes_trying_to_get_up, user__living, attacked_mob, attacked_mob.p_them())),
+                            span_notice(I18n.T(Tx.you_shake_trying_to_get_up, attacked_mob, attacked_mob.p_them()))
                         );
                     }
                     else if (Dm.eq(user__living.zone_selected, BODY_ZONE_HEAD))
                     {
-                        user__living.visible_message(span_warning(I18n.T("[] bops [] on the head!", user__living, attacked_mob)),
-                            span_warning(I18n.T("You bop [] on the head!", attacked_mob))
+                        user__living.visible_message(span_warning(I18n.T(Tx.bops_on_the_head, user__living, attacked_mob)),
+                            span_warning(I18n.T(Tx.you_bop_on_the_head, attacked_mob))
                         );
                         await user__living.do_attack_animation(attacked_mob, ATTACK_EFFECT_PUNCH);
                     }
@@ -195,8 +196,8 @@ public partial class obj_item_borg_cyborghug : obj_item_borg
                         if (!Dm.truthy(Dm.bitand(!Dm.truthy(attacked_mob._listen_lookup?[COMSIG_BORG_HUG_MOB]) ? NONE : attacked_mob._SendSignal(COMSIG_BORG_HUG_MOB, Dm.list(attacked_mob, user__living)), COMSIG_BORG_HUG_HANDLED)))
                         {
                             user__living.visible_message(
-                                span_warning(I18n.T("[] hugs [] in a firm bear-hug! [] looks uncomfortable...", user__living, attacked_mob, attacked_mob)),
-                                span_warning(I18n.T("You hug [] firmly to make [] feel better! [] looks uncomfortable...", attacked_mob, attacked_mob.p_them(), attacked_mob))
+                                span_warning(I18n.T(Tx.hugs_in_a_firm_bear_hug_looks, user__living, attacked_mob, attacked_mob)),
+                                span_warning(I18n.T(Tx.you_hug_firmly_to_make_feel_better, attacked_mob, attacked_mob.p_them(), attacked_mob))
                             );
                         }
                     }
@@ -206,8 +207,8 @@ public partial class obj_item_borg_cyborghug : obj_item_borg
                 else
                 {
                     user__living.visible_message(
-                        span_warning(I18n.T("[] bops [] on the head!", user__living, attacked_mob)),
-                        span_warning(I18n.T("You bop [] on the head!", attacked_mob))
+                        span_warning(I18n.T(Tx.bops_on_the_head, user__living, attacked_mob)),
+                        span_warning(I18n.T(Tx.you_bop_on_the_head, attacked_mob))
                     );
                 }
                 playsound(loc, Dm.resource("sound/items/weapons/tap.ogg"), 50, TRUE, -1);
@@ -221,8 +222,8 @@ public partial class obj_item_borg_cyborghug : obj_item_borg
                     await attacked_mob.dropItemToGround(attacked_mob.get_active_held_item() as obj_item);
                     await attacked_mob.dropItemToGround(attacked_mob.get_inactive_held_item() as obj_item);
                     user__living.visible_message(
-                        span_userdanger(I18n.T("[] electrocutes [] with [] touch!", user__living, attacked_mob, user__living.p_their())),
-                        span_danger(I18n.T("You electrocute [] with your touch!", attacked_mob))
+                        span_userdanger(I18n.T(Tx.electrocutes_with_touch, user__living, attacked_mob, user__living.p_their())),
+                        span_danger(I18n.T(Tx.you_electrocute_with_your_touch, attacked_mob))
                     );
                 }
                 else
@@ -231,15 +232,15 @@ public partial class obj_item_borg_cyborghug : obj_item_borg
                     {
                         await attacked_mob.adjust_fire_loss(10);
                         user__living.visible_message(
-                            span_userdanger(I18n.T("[] shocks []!", user__living, attacked_mob)),
-                            span_danger(I18n.T("You shock []!", attacked_mob))
+                            span_userdanger(I18n.T(Tx.shocks, user__living, attacked_mob)),
+                            span_danger(I18n.T(Tx.you_shock, attacked_mob))
                         );
                     }
                     else
                     {
                         user__living.visible_message(
-                            span_userdanger(I18n.T("[] shocks []. It does not seem to have an effect", user__living, attacked_mob)),
-                            span_danger(I18n.T("You shock [] to no effect.", attacked_mob))
+                            span_userdanger(I18n.T(Tx.shocks_it_does_not_seem_to_have, user__living, attacked_mob)),
+                            span_danger(I18n.T(Tx.you_shock_to_no_effect, attacked_mob))
                         );
                     }
                 }
@@ -253,15 +254,15 @@ public partial class obj_item_borg_cyborghug : obj_item_borg
                 if (ishuman(attacked_mob))
                 {
                     user__living.visible_message(
-                        span_userdanger(I18n.T("[] crushes [] in [] grip!", user__living, attacked_mob, user__living.p_their())),
-                        span_danger(I18n.T("You crush [] in your grip!", attacked_mob))
+                        span_userdanger(I18n.T(Tx.crushes_in_grip, user__living, attacked_mob, user__living.p_their())),
+                        span_danger(I18n.T(Tx.you_crush_in_your_grip, attacked_mob))
                     );
                 }
                 else
                 {
                     user__living.visible_message(
-                        span_userdanger(I18n.T("[] crushes []!", user__living, attacked_mob)),
-                        span_danger(I18n.T("You crush []!", attacked_mob))
+                        span_userdanger(I18n.T(Tx.crushes, user__living, attacked_mob)),
+                        span_danger(I18n.T(Tx.you_crush, attacked_mob))
                     );
                 }
                 playsound(loc, Dm.resource("sound/items/weapons/smash.ogg"), 50, TRUE, -1);
@@ -303,7 +304,7 @@ public partial class obj_item_borg_charger : obj_item_borg
             mode = "charge";
         else
             mode = "draw";
-        to_chat(user, span_notice(I18n.T("You toggle [] to \"[]\" mode.", this, mode)));
+        to_chat(user, span_notice(I18n.T(Tx.you_toggle_to_mode, this, mode)));
         update_appearance();
         return null;
     }
@@ -324,11 +325,11 @@ public partial class obj_item_borg_charger : obj_item_borg
                 obj_machinery target_machine = target as obj_machinery;
                 if (Dm.truthy(Dm.bitand(target_machine.machine_stat, Dm.bitor(NOPOWER, BROKEN))) || !Dm.truthy(target_machine.anchored))
                 {
-                    to_chat(user, span_warning(I18n.T("[] is unpowered!", target_machine)));
+                    to_chat(user, span_warning(I18n.T(Tx.is_unpowered, target_machine)));
                     return dot;
                 }
 
-                to_chat(user, span_notice(I18n.T("You connect to []'s power line...", target_machine)));
+                to_chat(user, span_notice(I18n.T(Tx.you_connect_to_s_power_line, target_machine)));
                 while (Dm.truthy(await do_after(user, 1.5f * SECONDS, target: target_machine, show_progress: FALSE)))
                 {
                     if (user == null || user.cell == null || !Dm.eq(mode, "draw"))
@@ -340,7 +341,7 @@ public partial class obj_item_borg_charger : obj_item_borg
                     await target_machine.charge_cell__proc(0.15f * STANDARD_CELL_CHARGE, user.cell as obj_item_stock_parts_power_store);
                 }
 
-                to_chat(user, span_notice(I18n.T("You stop charging yourself.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_stop_charging_yourself)));
             }
 
             else if (Dm.truthy(is_type_in_list(target, charge_items)))
@@ -350,7 +351,7 @@ public partial class obj_item_borg_charger : obj_item_borg
                     cell = Dm.locate<obj_item_stock_parts_power_store>(target);
                 if (cell == null)
                 {
-                    to_chat(user, span_warning(I18n.T("[] has no power cell!", target)));
+                    to_chat(user, span_warning(I18n.T(Tx.has_no_power_cell, target)));
                     return dot;
                 }
 
@@ -358,16 +359,16 @@ public partial class obj_item_borg_charger : obj_item_borg
                 {
                     if (!Dm.truthy(energy_gun.can_charge))
                     {
-                        to_chat(user, span_warning(I18n.T("[] has no power port!", target)));
+                        to_chat(user, span_warning(I18n.T(Tx.has_no_power_port, target)));
                         return dot;
                     }
                 }
 
                 if (!Dm.truthy(cell.charge))
-                    to_chat(user, span_warning(I18n.T("[] has no power!", target)));
+                    to_chat(user, span_warning(I18n.T(Tx.has_no_power, target)));
 
 
-                to_chat(user, span_notice(I18n.T("You connect to []'s power port...", target)));
+                to_chat(user, span_notice(I18n.T(Tx.you_connect_to_s_power_port, target)));
 
                 while (Dm.truthy(await do_after(user, 1.5f * SECONDS, target: target, show_progress: FALSE)))
                 {
@@ -389,7 +390,7 @@ public partial class obj_item_borg_charger : obj_item_borg
                     target.update_appearance();
                 }
 
-                to_chat(user, span_notice(I18n.T("You stop charging yourself.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_stop_charging_yourself)));
             }
         }
 
@@ -400,7 +401,7 @@ public partial class obj_item_borg_charger : obj_item_borg
                 cell = Dm.locate<obj_item_stock_parts_power_store>(target);
             if (cell == null)
             {
-                to_chat(user, span_warning(I18n.T("[] has no power cell!", target)));
+                to_chat(user, span_warning(I18n.T(Tx.has_no_power_cell, target)));
                 return dot;
             }
 
@@ -408,15 +409,15 @@ public partial class obj_item_borg_charger : obj_item_borg
             {
                 if (!Dm.truthy(energy_gun.can_charge))
                 {
-                    to_chat(user, span_warning(I18n.T("[] has no power port!", target)));
+                    to_chat(user, span_warning(I18n.T(Tx.has_no_power_port, target)));
                     return dot;
                 }
             }
 
             if (Dm.num(cell.charge) >= Dm.num(cell.maxcharge))
-                to_chat(user, span_warning(I18n.T("[] is already charged!", target)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_charged, target)));
 
-            to_chat(user, span_notice(I18n.T("You connect to []'s power port...", target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_connect_to_s_power_port, target)));
 
             while (Dm.truthy(await do_after(user, 1.5f * SECONDS, target: target, show_progress: FALSE)))
             {
@@ -438,7 +439,7 @@ public partial class obj_item_borg_charger : obj_item_borg
                 target.update_appearance();
             }
 
-            to_chat(user, span_notice(I18n.T("You stop charging [].", target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_stop_charging, target)));
         }
         return dot;
     }
@@ -455,9 +456,9 @@ public partial class obj_item_harmalarm : obj_item
     {
         obj_flags = Dm.bitxor(obj_flags, EMAGGED);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            balloon_alert(user, I18n.T("safeties shorted"));
+            balloon_alert(user, I18n.T(Tx.safeties_shorted));
         else
-            balloon_alert(user, I18n.T("safeties reset"));
+            balloon_alert(user, I18n.T(Tx.safeties_reset));
         return TRUE;
     }
 
@@ -467,7 +468,7 @@ public partial class obj_item_harmalarm : obj_item
         bool safety = !Dm.truthy(Dm.bitand(obj_flags, EMAGGED));
         if (!(alarm_cooldown <= world.time)) // COOLDOWN_FINISHED, inline
         {
-            to_chat(user, Dm.text("<font color='red'>[]</font>", I18n.T("The device is still recharging!")));
+            to_chat(user, Dm.text("<font color='red'>[]</font>", I18n.T(Tx.the_device_is_still_recharging)));
             return null;
         }
 
@@ -477,7 +478,7 @@ public partial class obj_item_harmalarm : obj_item
             obj_item_stock_parts_power_store robot_cell = robot_user.cell as obj_item_stock_parts_power_store;
             if (robot_cell == null || Dm.num(robot_cell.charge) < 1200)
             {
-                to_chat(user, span_warning(I18n.T("You don't have enough charge to do this!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_dont_have_enough_charge_to_do)));
                 return null;
             }
             robot_cell.charge = Dm.num(robot_cell.charge) - 1000;
@@ -488,9 +489,9 @@ public partial class obj_item_harmalarm : obj_item
         if (safety)
         {
             user.visible_message(
-                Dm.text("<font color='red' size='2'>[]</font>", I18n.T("[] blares out a near-deafening siren from its speakers!", user)),
-                span_userdanger(iscyborg(user) ? I18n.T("Your siren blares around you!") : I18n.T("Your siren blares around and confuses you!")),
-                span_danger(I18n.T("The siren pierces your hearing!"))
+                Dm.text("<font color='red' size='2'>[]</font>", I18n.T(Tx.blares_out_a_near_deafening_siren_from, user)),
+                span_userdanger(iscyborg(user) ? I18n.T(Tx.your_siren_blares_around_you) : I18n.T(Tx.your_siren_blares_around_and_confuses_yo)),
+                span_danger(I18n.T(Tx.the_siren_pierces_your_hearing))
             );
             foreach (mob_living_carbon carbon in Dm.each<mob_living_carbon>(get_hearers_in_view(9, user)))
             {
@@ -499,19 +500,19 @@ public partial class obj_item_harmalarm : obj_item
                 await carbon.adjust_confusion(6 * SECONDS);
             }
 
-            audible_message(Dm.text("<font color='red' size='7'>[]</font>", I18n.T("HUMAN HARM")));
+            audible_message(Dm.text("<font color='red' size='7'>[]</font>", I18n.T(Tx.human_harm)));
             playsound(get_turf(this), Dm.resource("sound/mobs/non-humanoids/cyborg/harmalarm.ogg"), 70, 3);
             alarm_cooldown = world.time + HARM_ALARM_SAFETY_COOLDOWN; // COOLDOWN_START, inline
             user.log_message("used a Cyborg Harm Alarm", LOG_ATTACK);
             if (iscyborg(user))
             {
                 mob_living_silicon_robot robot_user = user as mob_living_silicon_robot;
-                to_chat(robot_user.connected_ai, Dm.text("<br>[]<br>", span_notice(I18n.T("NOTICE - Peacekeeping 'HARM ALARM' used by: []", user))));
+                to_chat(robot_user.connected_ai, Dm.text("<br>[]<br>", span_notice(I18n.T(Tx.notice_peacekeeping_harm_alarm_used_by, user))));
             }
         }
         else
         {
-            user.audible_message(Dm.text("<font color='red' size='7'>[]</font>", I18n.T("BZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZT")));
+            user.audible_message(Dm.text("<font color='red' size='7'>[]</font>", I18n.T(Tx.bzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzt)));
             foreach (mob_living living in Dm.each<mob_living>(get_hearers_in_view(9, user)))
             {
                 object bang_effect = await living.soundbang_act(SOUNDBANG_STRONG, 0, 0, 5);

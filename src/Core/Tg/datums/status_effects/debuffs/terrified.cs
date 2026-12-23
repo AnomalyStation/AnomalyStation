@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_terrified;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_status_effect_terrified : datum_status_effect
     // tg: code/datums/status_effects/debuffs/terrified.dm:12
     public override async DmTask<object> on_apply(params object[] __extra)
     {
-        to_chat(owner, span_alert(I18n.T("The darkness closes in around you, shadows dance around the corners of your vision... It feels like something is watching you!")));
+        to_chat(owner, span_alert(I18n.T(Tx.the_darkness_closes_in_around_you_shadow)));
         await owner.emote("scream");
         await owner.AddComponentFrom("terrified", typeof(datum_component_fearful), Dm.list(typeof(datum_terror_handler_simple_source_nyctophobia_terrified)), TERROR_INITIAL_AMOUNT);
         return TRUE;

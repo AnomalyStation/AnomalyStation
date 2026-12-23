@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_module_pathfinder;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,9 +62,9 @@ public partial class obj_item_mod_module_pathfinder : obj_item_mod_module
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(implant_inside))
-            Dm.append(ref dot, span_notice(I18n.T("Use it on a human to implant them.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_it_on_a_human_to_implant)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("The implant is missing.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_implant_is_missing)));
         return dot;
     }
 
@@ -74,18 +75,18 @@ public partial class obj_item_mod_module_pathfinder : obj_item_mod_module
             return null;
         if (!Dm.truthy(await do_after(user, 1.5f * SECONDS, target: target)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return null;
         }
         if (!Dm.truthy(await implant.implant(target, user))) // If implant fails
         {
-            balloon_alert(user, I18n.T("can't implant!"));
+            balloon_alert(user, I18n.T(Tx.cant_implant));
             return null;
         }
         if (target == user)
-            to_chat(user, span_notice(I18n.T("You implant yourself with [].", implant)));
+            to_chat(user, span_notice(I18n.T(Tx.you_implant_yourself_with, implant)));
         else
-            target.visible_message(span_notice(I18n.T("[] implants [].", user, target)), span_notice(I18n.T("[] implants you with [].", user, implant)));
+            target.visible_message(span_notice(I18n.T(Tx.implants, user, target)), span_notice(I18n.T(Tx.implants_you_with, user, implant)));
         playsound(this, Dm.resource("sound/effects/spray.ogg"), 30, TRUE, -6);
         return null;
     }
@@ -100,7 +101,7 @@ public partial class obj_item_mod_module_pathfinder : obj_item_mod_module
             return dot;
         }
         if (mod.wearer != null)
-            balloon_alert(activator, I18n.T("suit already worn!"));
+            balloon_alert(activator, I18n.T(Tx.suit_already_worn));
         else
             recall(activator);
         return dot;
@@ -114,12 +115,12 @@ public partial class obj_item_mod_module_pathfinder : obj_item_mod_module
             return;
         if (!Dm.truthy(await implant.implant(mod.wearer, mod.wearer)))
         {
-            balloon_alert(activator, I18n.T("can't implant!"));
+            balloon_alert(activator, I18n.T(Tx.cant_implant));
             return;
         }
-        balloon_alert(activator, I18n.T("implanted"));
+        balloon_alert(activator, I18n.T(Tx.implanted));
         if (!(activator == mod.wearer)) // someone else implanted you
-            balloon_alert(mod.wearer, I18n.T("tracker implanted!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.tracker_implanted));
         playsound(this, Dm.resource("sound/effects/spray.ogg"), 30, TRUE, -6);
     }
 
@@ -144,31 +145,31 @@ public partial class obj_item_mod_module_pathfinder : obj_item_mod_module
     {
         if (implant == null)
         {
-            balloon_alert(recaller, I18n.T("no implant!"));
+            balloon_alert(recaller, I18n.T(Tx.no_implant));
             return FALSE;
         }
         if (recaller != implant.imp_in && !Dm.truthy(allow_suit_activation)) // No pAI recalling
         {
-            balloon_alert(recaller, I18n.T("invalid user!"));
+            balloon_alert(recaller, I18n.T(Tx.invalid_user));
             return FALSE;
         }
         if (Dm.truthy(mod.open))
         {
-            balloon_alert(recaller, I18n.T("cover open!"));
+            balloon_alert(recaller, I18n.T(Tx.cover_open));
             return FALSE;
         }
         if (Dm.truthy(in_transit))
         {
-            balloon_alert(recaller, I18n.T("suit in transit!"));
+            balloon_alert(recaller, I18n.T(Tx.suit_in_transit));
             return FALSE;
         }
         object atom_on_turf = get_atom_on_turf(mod);
         if (ismob(atom_on_turf))
         {
             if (atom_on_turf == recaller)
-                balloon_alert(recaller, I18n.T("already worn!"));
+                balloon_alert(recaller, I18n.T(Tx.already_worn));
             else
-                recaller.balloon_alert(recaller, I18n.T("suit is worn by somebody else!"));
+                recaller.balloon_alert(recaller, I18n.T(Tx.suit_is_worn_by_somebody_else));
             return FALSE;
         }
 
@@ -178,9 +179,9 @@ public partial class obj_item_mod_module_pathfinder : obj_item_mod_module
         mod.Shake(pixelshiftx: 1, pixelshifty: 1, duration: PATHFINDER_PRE_ANIMATE_TIME);
         _addtimer(Dm.@new<datum_callback>(this, nameof(do_recall), recaller), PATHFINDER_PRE_ANIMATE_TIME, TIMER_DELETE_ME, file: "code/modules/mod/modules/module_pathfinder.dm", line: 136);
 
-        balloon_alert(recaller, I18n.T("suit recalled"));
+        balloon_alert(recaller, I18n.T(Tx.suit_recalled));
         if (!(recaller == mod.wearer))
-            balloon_alert(mod.wearer, I18n.T("suit recalled"));
+            balloon_alert(mod.wearer, I18n.T(Tx.suit_recalled));
         return TRUE;
     }
 
@@ -191,7 +192,7 @@ public partial class obj_item_mod_module_pathfinder : obj_item_mod_module
         object container = get_atom_on_turf(mod);
         if (ismob(container))
         {
-            balloon_alert(recaller, I18n.T("launch interrupted!"));
+            balloon_alert(recaller, I18n.T(Tx.launch_interrupted));
             in_transit = FALSE;
             return;
         }
@@ -296,12 +297,12 @@ public partial class datum_action_item_action_mod_recall : datum_action_item_act
         obj_item_implant_mod implant = target as obj_item_implant_mod;
         if (!(recall_cooldown <= world.time))
         {
-            implant.balloon_alert(owner, I18n.T("on cooldown!"));
+            implant.balloon_alert(owner, I18n.T(Tx.on_cooldown));
             return null;
         }
         if (Dm.truthy(implant.module.recall(owner)))
         {
-            implant.balloon_alert(owner, I18n.T("suit incoming..."));
+            implant.balloon_alert(owner, I18n.T(Tx.suit_incoming));
             recall_cooldown = world.time + 5 * SECONDS;
         }
         return null;

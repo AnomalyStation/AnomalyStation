@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_other_miner;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class obj_machinery_atmospherics_miner : obj_machinery_atmospheri
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         if (Dm.truthy(broken))
-            Dm.append(ref dot, I18n.T("Its debug output is printing \"[]\".", broken_message));
+            Dm.append(ref dot, I18n.T(Tx.its_debug_output_is_printing, broken_message));
         return dot;
     }
 
@@ -48,33 +49,33 @@ public partial class obj_machinery_atmospherics_miner : obj_machinery_atmospheri
         turf T = get_turf(this);
         if (!isopenturf(T))
         {
-            broken_message = span_boldnotice(I18n.T("VENT BLOCKED"));
+            broken_message = span_boldnotice(I18n.T(Tx.vent_blocked));
             set_broken(TRUE);
             return FALSE;
         }
         var OT = (turf_open)T;
         if (Dm.truthy(OT.planetary_atmos))
         {
-            broken_message = span_boldwarning(I18n.T("DEVICE NOT ENCLOSED IN A PRESSURIZED ENVIRONMENT"));
+            broken_message = span_boldwarning(I18n.T(Tx.device_not_enclosed_in_a_pressurized_env));
             set_broken(TRUE);
             return FALSE;
         }
         if (isspaceturf(T))
         {
-            broken_message = span_boldnotice(I18n.T("AIR VENTING TO SPACE"));
+            broken_message = span_boldnotice(I18n.T(Tx.air_venting_to_space));
             set_broken(TRUE);
             return FALSE;
         }
         var G = await OT.return_air() as datum_gas_mixture;
         if (Dm.num(G.return_pressure()) > (max_ext_kpa - ((spawn_mol * spawn_temp * R_IDEAL_GAS_EQUATION) / CELL_VOLUME)))
         {
-            broken_message = span_boldwarning(I18n.T("EXTERNAL PRESSURE OVER THRESHOLD"));
+            broken_message = span_boldwarning(I18n.T(Tx.external_pressure_over_threshold));
             set_broken(TRUE);
             return FALSE;
         }
         if (Dm.num(G.total_moles()) > max_ext_mol)
         {
-            broken_message = span_boldwarning(I18n.T("EXTERNAL AIR CONCENTRATION OVER THRESHOLD"));
+            broken_message = span_boldwarning(I18n.T(Tx.external_air_concentration_over_threshol));
             set_broken(TRUE);
             return FALSE;
         }
@@ -209,7 +210,7 @@ public partial class obj_machinery_atmospherics_miner : obj_machinery_atmospheri
     public override async DmTask<object> attack_ai(mob user = null)
     {
         if (Dm.truthy(broken))
-            to_chat(user, I18n.T("[] seems to be broken. Its debug interface outputs: []", this, broken_message));
+            to_chat(user, I18n.T(Tx.seems_to_be_broken_its_debug_interface, this, broken_message));
         return await base.attack_ai(user);
     }
 }

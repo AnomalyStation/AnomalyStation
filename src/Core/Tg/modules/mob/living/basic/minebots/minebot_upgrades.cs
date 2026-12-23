@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_minebots_minebot_upgrades;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,12 +37,12 @@ public partial class obj_item_mine_bot_upgrade : obj_item
         await DmTask.CompletedTask;
         if (!Dm.eq(minebot.melee_damage_upper, Dm.initial(minebot, (mob_living_basic_mining_drone p) => p.melee_damage_upper)))
         {
-            user.balloon_alert(user, I18n.T("already has armor!"));
+            user.balloon_alert(user, I18n.T(Tx.already_has_armor));
             return;
         }
         minebot.melee_damage_lower += 7;
         minebot.melee_damage_upper += 7;
-        to_chat(user, span_notice(I18n.T("You increase the close-quarter combat abilities of [].", minebot)));
+        to_chat(user, span_notice(I18n.T(Tx.you_increase_the_close_quarter_combat_ab, minebot)));
         qdel(this);
     }
 }
@@ -56,12 +57,12 @@ public partial class obj_item_mine_bot_upgrade_health : obj_item_mine_bot_upgrad
     {
         if (!Dm.eq(minebot.maxHealth, Dm.initial(minebot, (mob_living_basic_mining_drone p) => p.maxHealth)))
         {
-            to_chat(user, span_warning(I18n.T("[] already has reinforced armor!", minebot)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_reinforced_armor, minebot)));
             return;
         }
         minebot.maxHealth += 45;
         await minebot.updatehealth();
-        to_chat(user, span_notice(I18n.T("You reinforce the armor of [].", minebot)));
+        to_chat(user, span_notice(I18n.T(Tx.you_reinforce_the_armor_of, minebot)));
         qdel(this);
     }
 }
@@ -94,7 +95,7 @@ public partial class obj_item_mine_bot_upgrade_regnerative_shield : obj_item_min
     {
         if (HAS_TRAIT(minebot, TRAIT_REGEN_SHIELD))
         {
-            user.balloon_alert(minebot, I18n.T("already has it!"));
+            user.balloon_alert(minebot, I18n.T(Tx.already_has_it));
             return;
         }
         DmList shield_layers = TgState.Current.obj_item_mine_bot_upgrade_regnerative_shield__upgrade_bot__shield_layers ??= Dm.list(

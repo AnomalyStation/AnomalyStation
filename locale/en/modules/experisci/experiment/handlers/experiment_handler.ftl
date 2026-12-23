@@ -1,0 +1,9 @@
+is-not-related-to-your-currently-selecte = { $a1 } is not related to your currently selected experiment.
+you-do-not-have-an-experiment-selected = You do not have an experiment selected!
+you-scan = You scan { $a1 }.
+no-experiment-selected = No experiment selected!
+the-scan-succeeds = The scan succeeds.
+the-scan-did-not-result-in-anything = The scan did not result in anything.
+new-unique-autopsy-successfully-catalogu = New unique autopsy successfully catalogued.
+experiment-configuration = { $a1 }Experiment Configuration
+text = { $a1 } |{" "}

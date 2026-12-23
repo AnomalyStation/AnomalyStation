@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_swabbing;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,8 +64,8 @@ public partial class datum_component_swabbing : datum_component
     {
         if (Dm.truthy(LAZYLEN(swabbed_items)))
         {
-            Dm.append(ref examine_list, span_nicegreen(I18n.T("There is a microbiological sample on []!", parent)));
-            Dm.append(ref examine_list, Dm.text("[]\n", span_notice(I18n.T("You can see the following micro-organisms:"))));
+            Dm.append(ref examine_list, span_nicegreen(I18n.T(Tx.there_is_a_microbiological_sample_on, parent)));
+            Dm.append(ref examine_list, Dm.text("[]\n", span_notice(I18n.T(Tx.you_can_see_the_following_micro_organism))));
             foreach (object i in Dm.each(swabbed_items))
             {
                 datum_biological_sample samp = i as datum_biological_sample;
@@ -126,11 +127,11 @@ public partial class datum_component_swabbing : datum_component
 
         if (Dm.truthy(LAZYLEN(swabbed_items)))
         {
-            to_chat(user, span_warning(I18n.T("You cannot collect another sample on []!", parent)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_collect_another_sample_on, parent)));
             return dot;
         }
 
-        to_chat(user, span_notice(I18n.T("You start swabbing [] for samples!", target)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_swabbing_for_samples, target)));
         Waiting.Detach(async_try_to_swab(target, user)); // INVOKE_ASYNC(src, PROC_REF(async_try_to_swab), target, user)
         return dot;
     }
@@ -145,11 +146,11 @@ public partial class datum_component_swabbing : datum_component
 
         if (Dm.eq(target.SEND_SIGNAL(COMSIG_SWAB_FOR_SAMPLES, Dm.list(target, swabbed_items)), NONE)) //If we found something to swab now we let the swabbed thing handle what it would do, we just sit back and relax now.
         {
-            to_chat(user, span_warning(I18n.T("You do not manage to find anything on []!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.you_do_not_manage_to_find_anything, target)));
             return;
         }
 
-        to_chat(user, span_nicegreen(I18n.T("You manage to collect a microbiological sample from []!", target)));
+        to_chat(user, span_nicegreen(I18n.T(Tx.you_manage_to_collect_a_microbiological, target)));
 
         obj_item parent_item = (obj_item)parent;
         parent_item.update_appearance();

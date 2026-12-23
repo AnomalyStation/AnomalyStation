@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_brain_damage_phobia;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,8 +27,8 @@ public partial class datum_brain_trauma_mild_phobia : datum_brain_trauma_mild
         if (!Dm.truthy(phobia_type))
             phobia_type = pick(GLOB.phobia_types);
 
-        gain_text = span_warning(I18n.T("You start finding [] very unnerving...", phobia_type));
-        lose_text = span_notice(I18n.T("You no longer feel afraid of [].", phobia_type));
+        gain_text = span_warning(I18n.T(Tx.you_start_finding_very_unnerving, phobia_type));
+        lose_text = span_notice(I18n.T(Tx.you_no_longer_feel_afraid_of, phobia_type));
         scan_desc += Dm.text(" of []", phobia_type);
         await base.New(__extra);
     }

@@ -19,6 +19,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_gulag_teleporter;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class obj_machinery_gulag_teleporter : obj_machinery
         object dot = await base.interact(user, __extra);
         if (Dm.truthy(locked))
         {
-            to_chat(user, span_warning(I18n.T("[] is locked!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_locked, this)));
             return dot;
         }
         await toggle_open();
@@ -117,7 +118,7 @@ public partial class obj_machinery_gulag_teleporter : obj_machinery
             if (Dm.num(message_cooldown) <= world.time)
             {
                 message_cooldown = world.time + 50;
-                to_chat(user, span_warning(I18n.T("[]'s door won't budge!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_door_wont_budge, this)));
             }
             return null;
         }
@@ -141,17 +142,17 @@ public partial class obj_machinery_gulag_teleporter : obj_machinery
 
         user.change_next_special_move(CLICK_CD_BREAKOUT);
         user.visible_message(
-            span_notice(I18n.T("You see [] kicking against the door of []!", user, this)),
-            span_notice(I18n.T("You lean on the back of [] and start pushing the door open... (this will take about [].)", this, DisplayTimeText(resist_time))),
-            span_hear(I18n.T("You hear a metallic creaking from [].", this)));
+            span_notice(I18n.T(Tx.you_see_kicking_against_the_door_of, user, this)),
+            span_notice(I18n.T(Tx.you_lean_on_the_back_of_and, this, DisplayTimeText(resist_time))),
+            span_hear(I18n.T(Tx.you_hear_a_metallic_creaking_from, this)));
 
         if (Dm.truthy(await do_after(user, resist_time, target: this)))
         {
             if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || !ReferenceEquals(user.loc, this) || Dm.truthy(state_open) || !Dm.truthy(locked))
                 return null;
             locked = FALSE;
-            user.visible_message(span_warning(I18n.T("[] successfully broke out of []!", user, this)),
-                span_notice(I18n.T("You successfully break out of []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.successfully_broke_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
             await open_machine();
         }
         return null;
@@ -170,7 +171,7 @@ public partial class obj_machinery_gulag_teleporter : obj_machinery
     {
         if (Dm.truthy(panel_open))
         {
-            to_chat(usr, span_notice(I18n.T("Close the maintenance panel first.")));
+            to_chat(usr, span_notice(I18n.T(Tx.close_the_maintenance_panel_first)));
             return;
         }
 

@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_void_cold_cone;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class datum_action_cooldown_spell_cone_staggered_cone_of_cold : d
         if (on_freeze_brute_damage != 0 || on_freeze_burn_damage != 0)
             await target_mob.take_overall_damage(on_freeze_brute_damage, on_freeze_burn_damage);
 
-        to_chat(target_mob, span_userdanger(I18n.T("You feel a bitter cold!")));
+        to_chat(target_mob, span_userdanger(I18n.T(Tx.you_feel_a_bitter_cold)));
     }
 
     // tg: code/modules/spells/spell_types/cone/cone_of_cold.dm:59

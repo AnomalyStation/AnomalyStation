@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_status_display;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,12 +72,12 @@ public partial class obj_machinery_status_display : obj_machinery
     {
         object dot = null;
         dot = await base.wrench_act_secondary(user, tool);
-        balloon_alert(user, I18n.T("[]securing...", Dm.truthy(anchored) ? "un" : ""));
+        balloon_alert(user, I18n.T(Tx.securing, Dm.truthy(anchored) ? "un" : ""));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS)))
         {
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
-            balloon_alert(user, I18n.T("[]secured", Dm.truthy(anchored) ? "un" : ""));
+            balloon_alert(user, I18n.T(Tx.secured, Dm.truthy(anchored) ? "un" : ""));
             await deconstruct();
             return TRUE;
         }
@@ -90,13 +91,13 @@ public partial class obj_machinery_status_display : obj_machinery
             return null;
         if (Dm.num(atom_integrity) >= max_integrity)
         {
-            balloon_alert(user, I18n.T("it doesn't need repairs!"));
+            balloon_alert(user, I18n.T(Tx.it_doesnt_need_repairs));
             return TRUE;
         }
-        user.balloon_alert_to_viewers(I18n.T("repairing display..."), I18n.T("repairing..."));
+        user.balloon_alert_to_viewers(I18n.T(Tx.repairing_display), I18n.T(Tx.repairing));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, amount: 0, volume: 50)))
             return TRUE;
-        balloon_alert(user, I18n.T("repaired"));
+        balloon_alert(user, I18n.T(Tx.repaired));
         atom_integrity = max_integrity;
         await set_machine_stat(Dm.bitand(machine_stat, ~BROKEN));
         update_appearance();
@@ -333,30 +334,30 @@ public partial class obj_machinery_status_display : obj_machinery
         dot = await base.examine(user, __extra);
         if (Dm.truthy(LAZYLEN(active_displays)))
         {
-            Dm.append(ref dot, span_notice(I18n.T("<hr>It's currently broadcasting. You can see...")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_currently_broadcasting_you_can_see)));
             float has_any = FALSE;
             foreach (obj_effect_abstract_greenscreen_display display in Dm.each<obj_effect_abstract_greenscreen_display>(active_displays))
             {
                 foreach (atom_movable thing in Dm.each<atom_movable>(display.displaying))
                 {
-                    Dm.append(ref dot, span_notice(I18n.T("&bull; []", Dm.text("\\A []", thing.name))));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.text, Dm.text("\\A []", thing.name))));
                     has_any = TRUE;
                 }
             }
             if (!Dm.truthy(has_any))
-                Dm.append(ref dot, span_notice(I18n.T("&bull; Nothing.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.nothing)));
         }
 
         obj_effect_overlay_status_display_text message1_overlay = get_status_text(message_key_1) as obj_effect_overlay_status_display_text;
         obj_effect_overlay_status_display_text message2_overlay = get_status_text(message_key_2) as obj_effect_overlay_status_display_text;
         if (message1_overlay != null || message2_overlay != null)
         {
-            Dm.append(ref dot, I18n.T("<hr>The display says:"));
+            Dm.append(ref dot, I18n.T(Tx.the_display_says));
             // tg reads message1_overlay.message unchecked (a runtime when only the second line has a text object); the port reads it null-safe
             if (Dm.truthy(message1_overlay?.message))
-                Dm.append(ref dot, I18n.T("\t<tt>[]</tt>", html_encode(message1_overlay.message)));
+                Dm.append(ref dot, I18n.T(Tx.text_2, html_encode(message1_overlay.message)));
             if (Dm.truthy(message2_overlay?.message))
-                Dm.append(ref dot, I18n.T("\t<tt>[]</tt>", html_encode(message2_overlay.message)));
+                Dm.append(ref dot, I18n.T(Tx.text_2, html_encode(message2_overlay.message)));
         }
         return dot;
     }
@@ -1322,7 +1323,7 @@ public partial class obj_machinery_greenscreen_camera : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It's currently []broadcasting. <i>Click it to change that.</i>", display == null ? I18n.T("not ") : "")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_currently_broadcasting_click_it_to_c, display == null ? I18n.T(Tx.not) : "")));
         return dot;
     }
 
@@ -1348,7 +1349,7 @@ public partial class obj_machinery_greenscreen_camera : obj_machinery
             if (display == null)
             {
                 playsound(this, Dm.resource("sound/machines/terminal/terminal_on.ogg"), 33, TRUE, frequency: 0.5f);
-                balloon_alert_to_viewers(I18n.T("no backdrop, can't broadcast!"));
+                balloon_alert_to_viewers(I18n.T(Tx.no_backdrop_cant_broadcast));
                 return;
             }
             playsound(this, Dm.resource("sound/machines/terminal/terminal_on.ogg"), 33, FALSE);
@@ -1360,7 +1361,7 @@ public partial class obj_machinery_greenscreen_camera : obj_machinery
             playsound(this, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 33, FALSE);
             use_power = IDLE_POWER_USE;
         }
-        balloon_alert_to_viewers(display == null ? I18n.T("feed deactivated") : I18n.T("feed activated"));
+        balloon_alert_to_viewers(display == null ? I18n.T(Tx.feed_deactivated) : I18n.T(Tx.feed_activated));
     }
 
     // tg: code/game/machinery/status_display.dm:1068

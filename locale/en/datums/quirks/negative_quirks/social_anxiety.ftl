@@ -1,0 +1,16 @@
+uh = uh,
+erm = erm,
+um = um,
+you-feel-self-conscious-and-stop-talking = You feel self-conscious and stop talking. You need a moment to recover!
+you-think-of-a-dumb-thing-you = You think of a dumb thing you said a long time ago and scream internally.
+you-think-that-wouldnt-add-much-to = You think that wouldn't add much to the conversation and decide not to say it.
+you-retreat-into-yourself-you-really-don = You retreat into yourself. You <i>really</i> don't feel up to talking.
+uh-2 = Uh.
+erm-2 = Erm.
+um-2 = Um.
+you-make-eye-contact-with = You make eye contact with { $a1 }.
+you-make-eye-contact-with-2 = You make eye contact with { $a1 },{" "}
+makes-eye-contact-with-you = { $a1 } makes eye contact with you,{" "}
+causing-you-to-start-fidgeting = causing you to start fidgeting!
+causing-you-to-start-stuttering = causing you to start stuttering!
+causing-you-to-freeze-up = causing you to freeze up!

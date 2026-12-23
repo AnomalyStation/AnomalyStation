@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_heart__heart;
 
 namespace Anomaly.Core.Tg;
 
@@ -160,7 +161,7 @@ public partial class obj_item_organ_heart : obj_item_organ
     // tg: code/modules/surgery/organs/internal/heart/_heart.dm:168
     public virtual async DmTask<object> hear_beat_noise(mob_living hearer = null)
     {
-        return span_notice(I18n.T("[] heart produces [].", owner.p_Their(), beat_noise));
+        return span_notice(I18n.T(Tx.heart_produces, owner.p_Their(), beat_noise));
     }
 }
 
@@ -193,9 +194,9 @@ public partial class obj_item_organ_heart : obj_item_organ
                     // GAP(lead): the pronoun procs (p_their, __HELPERS/pronouns.dm) are not declared; visible_message is a
                     // deferred leaf (M9), so the message text is never shown.
                     object p_their__gap = null;
-                    owner.visible_message(span_danger(I18n.T("[] clutches at [] chest as if [] heart is stopping!", owner, p_their__gap, p_their__gap)));
+                    owner.visible_message(span_danger(I18n.T(Tx.clutches_at_chest_as_if_heart_is, owner, p_their__gap, p_their__gap)));
                 }
-                to_chat(owner, span_userdanger(I18n.T("You feel a terrible pain in your chest, as if your heart has stopped!")));
+                to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_a_terrible_pain_in_your)));
             }
             return;
         }
@@ -209,7 +210,7 @@ public partial class obj_item_organ_heart : obj_item_organ
             if (beat != BEAT_SLOW)
             {
                 beat = BEAT_SLOW;
-                to_chat(owner, span_notice(I18n.T("You feel your heart slow down...")));
+                to_chat(owner, span_notice(I18n.T(Tx.you_feel_your_heart_slow_down)));
                 // SEND_SOUND(owner, sound(...)) (__DEFINES/sound.dm: DIRECT_OUTPUT, rules 12)
                 Dm.output_to(owner, sound(Dm.resource("sound/effects/health/slowbeat.ogg"), repeat: TRUE, channel: CHANNEL_HEARTBEAT, volume: 40));
             }
@@ -246,12 +247,12 @@ public partial class obj_item_organ_heart : obj_item_organ
     public override object feel_for_damage(object self_aware = null)
     {
         if (Dm.truthy(owner.needs_heart()) && (!Dm.truthy(beating) || Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING))))
-            return span_boldwarning(Dm.truthy(self_aware) ? I18n.T("Your heart is not beating!") : I18n.T("You don't feel your heart beating."));
+            return span_boldwarning(Dm.truthy(self_aware) ? I18n.T(Tx.your_heart_is_not_beating) : I18n.T(Tx.you_dont_feel_your_heart_beating));
         if (Dm.num(damage) < low_threshold)
             return "";
         if (Dm.num(damage) < high_threshold)
-            return span_warning(Dm.truthy(self_aware) ? I18n.T("Your heart hurts.") : I18n.T("It hurts, and your heart rate feels irregular."));
-        return span_boldwarning(Dm.truthy(self_aware) ? I18n.T("Your heart seriously hurts!") : I18n.T("It seriously hurts, and your heart rate is all over the place."));
+            return span_warning(Dm.truthy(self_aware) ? I18n.T(Tx.your_heart_hurts) : I18n.T(Tx.it_hurts_and_your_heart_rate_feels));
+        return span_boldwarning(Dm.truthy(self_aware) ? I18n.T(Tx.your_heart_seriously_hurts) : I18n.T(Tx.it_seriously_hurts_and_your_heart_rate));
     }
 }
 
@@ -262,9 +263,9 @@ public partial class obj_item_organ_heart : obj_item_organ
     public override object get_status_text(object scanpower = null, object add_tooltips = null, float? colored = null)
     {
         if (Dm.truthy(owner.has_status_effect(typeof(datum_status_effect_heart_attack))))
-            return conditional_tooltip(I18n.T("<font color='#cc3333'>Myocardial Infarction</font>"), I18n.T("Apply defibrillation immediately. Similar electric shocks may work in emergencies."), add_tooltips);
+            return conditional_tooltip(I18n.T(Tx.myocardial_infarction), I18n.T(Tx.apply_defibrillation_immediately_similar), add_tooltips);
         if (!Dm.truthy(beating) && !Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)) && Dm.truthy(owner.needs_heart()) && owner.stat != DEAD)
-            return conditional_tooltip(I18n.T("<font color='#cc3333'>Cardiac Arrest</font>"), I18n.T("Repair tissue damage and apply defibrillation immediately."), add_tooltips);
+            return conditional_tooltip(I18n.T(Tx.cardiac_arrest), I18n.T(Tx.repair_tissue_damage_and_apply_defibrill), add_tooltips);
         return base.get_status_text(scanpower, add_tooltips, colored);
     }
 
@@ -305,8 +306,8 @@ public partial class obj_item_organ_heart_cybernetic : obj_item_organ_heart
             if (owner_needs_us)
             {
                 owner.visible_message(
-                    span_danger(I18n.T("[] clutches at [] chest as if [] heart is stopping!", owner, owner.p_their(), owner.p_their())),
-                    span_userdanger(I18n.T("You feel a terrible pain in your chest, as if your heart has stopped!"))
+                    span_danger(I18n.T(Tx.clutches_at_chest_as_if_heart_is, owner, owner.p_their(), owner.p_their())),
+                    span_userdanger(I18n.T(Tx.you_feel_a_terrible_pain_in_your))
                 );
             }
         }
@@ -378,8 +379,8 @@ public partial class obj_item_organ_heart : obj_item_organ
         if (!Dm.truthy(beating))
         {
             user.visible_message(
-                span_notice(I18n.T("[] squeezes [] to make it beat again!", user, this)),
-                span_notice(I18n.T("You squeeze [] to make it beat again!", this)));
+                span_notice(I18n.T(Tx.squeezes_to_make_it_beat_again, user, this)),
+                span_notice(I18n.T(Tx.you_squeeze_to_make_it_beat_again, this)));
             Restart();
             _addtimer(Dm.@new<datum_callback>(this, nameof(stop_if_unowned)), 8 * SECONDS, file: "code/modules/surgery/organs/internal/heart/_heart.dm", line: 72);
             return TRUE;
@@ -451,7 +452,7 @@ public partial class obj_item_organ_heart_cybernetic_surplus : obj_item_organ_he
     public override async DmTask<object> hear_beat_noise(mob_living hearer = null)
     {
         await DmTask.CompletedTask;
-        return span_danger(I18n.T("[] heart produces [].", owner.p_Their(), beat_noise));
+        return span_danger(I18n.T(Tx.heart_produces, owner.p_Their(), beat_noise));
     }
 }
 
@@ -465,7 +466,7 @@ public partial class obj_item_organ_heart_freedom : obj_item_organ_heart
         if (Dm.num(owner.health) < 5 && adrenaline_cooldown <= world.time) // COOLDOWN_FINISHED, inline
         {
             adrenaline_cooldown = world.time + Dm.num(rand(25 * SECONDS, 1 * MINUTES)); // COOLDOWN_START, inline
-            to_chat(owner, span_userdanger(I18n.T("You feel yourself dying, but you refuse to give up!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_yourself_dying_but_you_refuse)));
             await owner.heal_overall_damage(brute: 15, burn: 15, required_bodytype: BODYTYPE_ORGANIC);
             if (Dm.num(((datum_reagents)owner.reagents).get_reagent_amount(typeof(datum_reagent_medicine_ephedrine))) < 20)
                 await ((datum_reagents)owner.reagents).add_reagent(typeof(datum_reagent_medicine_ephedrine), 10);

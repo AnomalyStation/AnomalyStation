@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_living;
 
 namespace Anomaly.Core.Tg;
 
@@ -217,8 +218,8 @@ public partial class mob_living : mob
                 }
 
                 visible_message(
-                    span_notice(I18n.T("[] makes a hard landing on [] but remains unharmed from the fall[].", this, impacted_turf, graceful_landing ? I18n.T(" and stays on [] feet", p_their()) : I18n.T(" by tucking in rolling into the landing"))),
-                    span_notice(I18n.T("You brace for the fall. You make a hard landing on [], but remain unharmed[].", impacted_turf, graceful_landing ? I18n.T(" while landing on your feet") : I18n.T(" by tucking in and rolling into the landing")))
+                    span_notice(I18n.T(Tx.makes_a_hard_landing_on_but_remains, this, impacted_turf, graceful_landing ? I18n.T(Tx.and_stays_on_feet, p_their()) : I18n.T(Tx.by_tucking_in_rolling_into_the_landing))),
+                    span_notice(I18n.T(Tx.you_brace_for_the_fall_you_make, impacted_turf, graceful_landing ? I18n.T(Tx.while_landing_on_your_feet) : I18n.T(Tx.by_tucking_in_and_rolling_into_the)))
                 );
                 return Dm.bitor(dot, ZIMPACT_NO_MESSAGE);
             }
@@ -235,8 +236,8 @@ public partial class mob_living : mob
             if (small_surface_area)
             {
                 visible_message(
-                    span_notice(I18n.T("[] makes a hard landing on [], but lands safely on [] feet!", this, impacted_turf, p_their())),
-                    span_notice(I18n.T("You make a hard landing on [], but land safely on your feet!", impacted_turf))
+                    span_notice(I18n.T(Tx.makes_a_hard_landing_on_but_lands, this, impacted_turf, p_their())),
+                    span_notice(I18n.T(Tx.you_make_a_hard_landing_on_but, impacted_turf))
                 );
                 Dm.@new<obj_effect_temp_visual_mook_dust_small>(impacted_turf);
                 return dot;
@@ -246,8 +247,8 @@ public partial class mob_living : mob
             await add_movespeed_modifier(typeof(datum_movespeed_modifier_landed_on_feet));
             _addtimer(Dm.@new<datum_callback>(this, nameof(mob.remove_movespeed_modifier), typeof(datum_movespeed_modifier_landed_on_feet)), Dm.num(levels) * 2 * SECONDS, file: "code/modules/mob/living/living.dm", line: 129);
             visible_message(
-                span_danger(I18n.T("[] makes a hard landing on [], landing on [] feet painfully!", this, impacted_turf, p_their())),
-                span_userdanger(I18n.T("You make a hard landing on [], and instinctively land on your feet - painfully!", impacted_turf))
+                span_danger(I18n.T(Tx.makes_a_hard_landing_on_landing_on, this, impacted_turf, p_their())),
+                span_userdanger(I18n.T(Tx.you_make_a_hard_landing_on_and, impacted_turf))
             );
             Dm.@new<obj_effect_temp_visual_mook_dust>(impacted_turf);
         }
@@ -349,7 +350,7 @@ public partial class mob_living : mob
             if (Dm.truthy(L.pulledby) && L.pulledby != this && HAS_TRAIT(L, TRAIT_RESTRAINED))
             {
                 if (!Dm.truthy(Dm.mod(world.time, 5)))
-                    to_chat(this, span_warning(I18n.T("[] is restrained, you cannot push past.", L)));
+                    to_chat(this, span_warning(I18n.T(Tx.is_restrained_you_cannot_push_past, L)));
                 return TRUE;
             }
 
@@ -361,7 +362,7 @@ public partial class mob_living : mob
                     if (HAS_TRAIT(P, TRAIT_RESTRAINED))
                     {
                         if (!Dm.truthy(Dm.mod(world.time, 5)))
-                            to_chat(this, span_warning(I18n.T("[] is restraining [], you cannot push past.", L, P)));
+                            to_chat(this, span_warning(I18n.T(Tx.is_restraining_you_cannot_push_past, L, P)));
                         return TRUE;
                     }
                 }
@@ -612,9 +613,9 @@ public partial class mob_living : mob
         {
             if (!Dm.truthy(supress_message))
             {
-                AM.visible_message(span_danger(I18n.T("[] pulls [] from []'s grip.", this, AM, AM.pulledby)),
-                                span_danger(I18n.T("[] pulls you from []'s grip.", this, AM.pulledby)), null, null, this);
-                to_chat(this, span_notice(I18n.T("You pull [] from []'s grip!", AM, AM.pulledby)));
+                AM.visible_message(span_danger(I18n.T(Tx.pulls_from_s_grip, this, AM, AM.pulledby)),
+                                span_danger(I18n.T(Tx.pulls_you_from_s_grip, this, AM.pulledby)), null, null, this);
+                to_chat(this, span_notice(I18n.T(Tx.you_pull_from_s_grip, AM, AM.pulledby)));
             }
             log_combat(AM, AM.pulledby, "pulled from", this);
             await AM.pulledby.stop_pulling(); //an object can't be pulled by two mobs at once.
@@ -650,17 +651,17 @@ public partial class mob_living : mob
                 {
                     mob_living_carbon_human grabbed_human = (mob_living_carbon_human)M;
                     bool grabbed_by_hands = (zone_selected == "l_arm" || zone_selected == "r_arm") && grabbed_human.usable_hands > 0;
-                    M.visible_message(span_warning(I18n.T("[] grabs [] []!", this, M, grabbed_by_hands ? I18n.T("by their hands") : I18n.T("passively"))),
-                                    span_warning(I18n.T("[] grabs you []!", this, grabbed_by_hands ? I18n.T("by your hands") : I18n.T("passively"))), null, null, this);
-                    to_chat(this, span_notice(I18n.T("You grab [] []!", M, grabbed_by_hands ? I18n.T("by their hands") : I18n.T("passively"))));
+                    M.visible_message(span_warning(I18n.T(Tx.grabs, this, M, grabbed_by_hands ? I18n.T(Tx.by_their_hands) : I18n.T(Tx.passively))),
+                                    span_warning(I18n.T(Tx.grabs_you, this, grabbed_by_hands ? I18n.T(Tx.by_your_hands) : I18n.T(Tx.passively))), null, null, this);
+                    to_chat(this, span_notice(I18n.T(Tx.you_grab, M, grabbed_by_hands ? I18n.T(Tx.by_their_hands) : I18n.T(Tx.passively))));
                     // tg: code/modules/mob/living/living.dm:449
                     await grabbed_human.share_blood_on_touch(this as mob_living_carbon_human, grabbed_by_hands ? (object)ITEM_SLOT_GLOVES : Dm.bitor(ITEM_SLOT_ICLOTHING, ITEM_SLOT_OCLOTHING));
                 }
                 else
                 {
-                    M.visible_message(span_warning(I18n.T("[] grabs [] passively!", this, M)),
-                                    span_warning(I18n.T("[] grabs you passively!", this)), null, null, this);
-                    to_chat(this, span_notice(I18n.T("You grab [] passively!", M)));
+                    M.visible_message(span_warning(I18n.T(Tx.grabs_passively, this, M)),
+                                    span_warning(I18n.T(Tx.grabs_you_passively, this)), null, null, this);
+                    to_chat(this, span_notice(I18n.T(Tx.you_grab_passively, M)));
                 }
             }
 
@@ -775,13 +776,13 @@ public partial class mob_living : mob
             {
                 if (Dm.truthy(whispered))
                 {
-                    to_chat(this, span_notice(I18n.T("Your immortal body is keeping you alive! Unless you just press the UI button.")), type: MESSAGE_TYPE_INFO);
+                    to_chat(this, span_notice(I18n.T(Tx.your_immortal_body_is_keeping_you_alive)), type: MESSAGE_TYPE_INFO);
                     return;
                 }
             }
             else
             {
-                to_chat(this, span_warning(I18n.T("You are unable to succumb to death! This life continues.")), type: MESSAGE_TYPE_INFO);
+                to_chat(this, span_warning(I18n.T(Tx.you_are_unable_to_succumb_to_death)), type: MESSAGE_TYPE_INFO);
                 return;
             }
         }
@@ -789,7 +790,7 @@ public partial class mob_living : mob
         await adjust_oxy_loss(health - dead_threshold);
         await updatehealth();
         if (!Dm.truthy(whispered))
-            to_chat(this, span_notice(I18n.T("You have given up life and succumbed to death.")));
+            to_chat(this, span_notice(I18n.T(Tx.you_have_given_up_life_and_succumbed)));
         investigate_log("has succumbed to death.", INVESTIGATE_DEATHS);
         await death();
     }
@@ -873,12 +874,12 @@ public partial class mob_living : mob
     {
         if (Dm.truthy(IsSleeping()))
         {
-            to_chat(this, span_warning(I18n.T("You are already sleeping!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_are_already_sleeping)));
             return;
         }
         else
         {
-            if (Dm.eq(await tgui_alert(usr, I18n.T("You sure you want to sleep for a while?"), I18n.T("Sleep"), Dm.list(I18n.T("Yes"), I18n.T("No"))), I18n.T("Yes")))
+            if (Dm.eq(await tgui_alert(usr, I18n.T(Tx.you_sure_you_want_to_sleep_for), I18n.T(Tx.sleep), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no))), I18n.T(Tx.yes)))
                 await SetSleeping(400); //Short nap
         }
     }
@@ -977,17 +978,17 @@ public partial class mob_living : mob
             if (body_position == LYING_DOWN)
             {
                 if (!Dm.truthy(silent))
-                    to_chat(this, span_notice(I18n.T("You will now try to stay lying down on the floor.")));
+                    to_chat(this, span_notice(I18n.T(Tx.you_will_now_try_to_stay_lying)));
             }
             else if (HAS_TRAIT(this, TRAIT_FORCED_STANDING) || (Dm.truthy(buckled) && !Dm.eq(buckled.buckle_lying, NO_BUCKLE_LYING)))
             {
                 if (!Dm.truthy(silent))
-                    to_chat(this, span_notice(I18n.T("You will now lay down as soon as you are able to.")));
+                    to_chat(this, span_notice(I18n.T(Tx.you_will_now_lay_down_as_soon)));
             }
             else
             {
                 if (!Dm.truthy(silent))
-                    to_chat(this, span_notice(I18n.T("You lay down.")));
+                    to_chat(this, span_notice(I18n.T(Tx.you_lay_down)));
                 await set_lying_down();
             }
         }
@@ -996,17 +997,17 @@ public partial class mob_living : mob
             if (body_position == STANDING_UP)
             {
                 if (!Dm.truthy(silent))
-                    to_chat(this, span_notice(I18n.T("You will now try to remain standing up.")));
+                    to_chat(this, span_notice(I18n.T(Tx.you_will_now_try_to_remain_standing)));
             }
             else if (HAS_TRAIT(this, TRAIT_FLOORED) || (Dm.truthy(buckled) && !Dm.eq(buckled.buckle_lying, NO_BUCKLE_LYING)))
             {
                 if (!Dm.truthy(silent))
-                    to_chat(this, span_notice(I18n.T("You will now stand up as soon as you are able to.")));
+                    to_chat(this, span_notice(I18n.T(Tx.you_will_now_stand_up_as_soon)));
             }
             else
             {
                 if (!Dm.truthy(silent))
-                    to_chat(this, span_notice(I18n.T("You stand up.")));
+                    to_chat(this, span_notice(I18n.T(Tx.you_stand_up)));
                 get_up(instant);
             }
         }
@@ -1522,8 +1523,8 @@ public partial class mob_living : mob
             applied_damage = Dm.num(await apply_damage(damage, damagetype: BRUTE, def_zone: target_part));
         if (Dm.truthy(silent))
             return applied_damage > 0 ? TRUE : FALSE;
-        object visible_part = target_part == null ? I18n.T("side") : target_part.plaintext_zone;
-        visible_message(Dm.truthy(can_scratch) ? span_warning(I18n.T("[] scratches [] [].", this, p_their(), visible_part)) : "", span_warning(Dm.truthy(can_scratch) ? I18n.T("Your [] itches. You scratch it.", visible_part) : I18n.T("Your [] itches. ", visible_part)));
+        object visible_part = target_part == null ? I18n.T(Tx.side) : target_part.plaintext_zone;
+        visible_message(Dm.truthy(can_scratch) ? span_warning(I18n.T(Tx.scratches, this, p_their(), visible_part)) : "", span_warning(Dm.truthy(can_scratch) ? I18n.T(Tx.your_itches_you_scratch_it, visible_part) : I18n.T(Tx.your_itches, visible_part)));
         return TRUE;
     }
 
@@ -1687,9 +1688,9 @@ public partial class mob_living : mob
             float resist_chance = clamp(escape_chance / effective_grab_state, 0, 100);
             if (prob(resist_chance))
             {
-                visible_message(span_danger(I18n.T("[] breaks free of []'s grip!", this, pulledby)),
-                                span_danger(I18n.T("You break free of []'s grip!", pulledby)), null, null, pulledby);
-                to_chat(pulledby, span_warning(I18n.T("[] breaks free of your grip!", this)));
+                visible_message(span_danger(I18n.T(Tx.breaks_free_of_s_grip, this, pulledby)),
+                                span_danger(I18n.T(Tx.you_break_free_of_s_grip, pulledby)), null, null, pulledby);
+                to_chat(pulledby, span_warning(I18n.T(Tx.breaks_free_of_your_grip, this)));
                 log_combat(pulledby, this, "broke grab");
                 await pulledby.stop_pulling();
                 return TRUE;
@@ -1697,13 +1698,13 @@ public partial class mob_living : mob
 
             await adjust_stamina_loss(damage_on_resist_fail); //Do some stamina damage if we fail to resist
             visible_message(
-                span_danger(I18n.T("[] struggles as they fail to break free of []'s grip!", this, pulledby)),
-                span_warning(I18n.T("You struggle as you fail to break free of []'s grip!", pulledby)),
+                span_danger(I18n.T(Tx.struggles_as_they_fail_to_break_free, this, pulledby)),
+                span_warning(I18n.T(Tx.you_struggle_as_you_fail_to_break, pulledby)),
                 null,
                 null,
                 pulledby
             );
-            to_chat(pulledby, span_danger(I18n.T("[] struggles as they fail to break free of your grip!", this)));
+            to_chat(pulledby, span_danger(I18n.T(Tx.struggles_as_they_fail_to_break_free_2, this)));
             if (Dm.truthy(moving_resist) && Dm.truthy(client)) //we resisted by trying to move
                 client.move_delay = world.time + 4 * SECONDS;
             return FALSE;
@@ -1851,12 +1852,12 @@ public partial class mob_living : mob
     {
         if (G.trigger_guard == TRIGGER_GUARD_NONE)
         {
-            to_chat(this, span_warning(I18n.T("You are unable to fire this!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_are_unable_to_fire_this)));
             return FALSE;
         }
         if (G.trigger_guard != TRIGGER_GUARD_ALLOW_ALL && (!ISADVANCEDTOOLUSER(this) && !HAS_TRAIT(this, TRAIT_GUN_NATURAL)))
         {
-            to_chat(this, span_warning(I18n.T("You try to fire [], but can't use the trigger!", G)));
+            to_chat(this, span_warning(I18n.T(Tx.you_try_to_fire_but_cant_use, G)));
             return FALSE;
         }
         return TRUE;
@@ -2129,12 +2130,12 @@ public partial class mob_living : mob
     {
         if (Dm.truthy(C.key)) //save us from monkey hordes
             C.visible_message(span_warning(pick(
-                I18n.T("[] dives out of []'s way!", C, this),
-                I18n.T("[] stumbles over []!", C, this),
-                I18n.T("[] jumps out of []'s path!", C, this),
-                I18n.T("[] trips over [] and falls!", C, this),
-                I18n.T("[] topples over []!", C, this),
-                I18n.T("[] leaps out of []'s way!", C, this)) as string));
+                I18n.T(Tx.dives_out_of_s_way, C, this),
+                I18n.T(Tx.stumbles_over, C, this),
+                I18n.T(Tx.jumps_out_of_s_path, C, this),
+                I18n.T(Tx.trips_over_and_falls, C, this),
+                I18n.T(Tx.topples_over, C, this),
+                I18n.T(Tx.leaps_out_of_s_way, C, this)) as string));
         await C.Paralyze(40);
     }
 
@@ -2233,7 +2234,7 @@ public partial class mob_living : mob
     {
         if (identifier == 0)
             identifier = rand(1, 999);
-        name = I18n.T("[] ([])", name, identifier);
+        name = I18n.T(Tx.text, name, identifier);
         real_name = name;
     }
 
@@ -3079,16 +3080,16 @@ public partial class mob_living : mob
         if (isplatingturf(loc))
         {
             turf_open_floor smashed_plating = loc as turf_open_floor;
-            visible_message(span_danger(I18n.T("[] is thrown violently into [], smashing through it and punching straight through!", this, smashed_plating)),
-                span_userdanger(I18n.T("You're thrown violently into [], smashing through it and punching straight through!", smashed_plating)));
+            visible_message(span_danger(I18n.T(Tx.is_thrown_violently_into_smashing_throug, this, smashed_plating)),
+                span_userdanger(I18n.T(Tx.youre_thrown_violently_into_smashing_thr, smashed_plating)));
             await apply_damage(rand(5, 20), BRUTE, BODY_ZONE_CHEST);
             await smashed_plating.ScrapeAway(1, CHANGETURF_INHERIT_AIR);
         }
 
         foreach (obj_structure_lattice lattice in Dm.each<obj_structure_lattice>(loc))
         {
-            visible_message(span_danger(I18n.T("[] is thrown violently into [], smashing through it and punching straight through!", this, lattice)),
-                span_userdanger(I18n.T("You're thrown violently into [], smashing through it and punching straight through!", lattice)));
+            visible_message(span_danger(I18n.T(Tx.is_thrown_violently_into_smashing_throug, this, lattice)),
+                span_userdanger(I18n.T(Tx.youre_thrown_violently_into_smashing_thr, lattice)));
             await apply_damage(rand(5, 10), BRUTE, BODY_ZONE_CHEST);
             await lattice.deconstruct(FALSE);
         }
@@ -3097,7 +3098,7 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:2803
     public virtual void ominous_nosebleed()
     {
-        to_chat(this, span_warning(I18n.T("You feel a bit nauseous for just a moment.")));
+        to_chat(this, span_warning(I18n.T(Tx.you_feel_a_bit_nauseous_for_just)));
     }
 
     // tg: code/modules/mob/living/living.dm:2811
@@ -3127,11 +3128,11 @@ public partial class mob_living : mob
             impediments[id] = possible;
         }
 
-        object chosen = await tgui_input_list(admin, I18n.T("What speech impediment?"), I18n.T("Impede Speech"), impediments);
+        object chosen = await tgui_input_list(admin, I18n.T(Tx.what_speech_impediment), I18n.T(Tx.impede_speech), impediments);
         if (!Dm.truthy(chosen) || !ispath(impediments[chosen], typeof(datum_status_effect_speech)) || QDELETED(this) || !Dm.truthy(check_rights(NONE)))
             return;
 
-        object duration = await tgui_input_number(admin, I18n.T("How long should it last (in seconds)? Max is infinite duration."), I18n.T("Duration"), 0, INFINITY, 0 * SECONDS);
+        object duration = await tgui_input_number(admin, I18n.T(Tx.how_long_should_it_last_in_seconds), I18n.T(Tx.duration), 0, INFINITY, 0 * SECONDS);
         if (!isnum(duration) || Dm.le(duration, 0) || QDELETED(this) || !Dm.truthy(check_rights(NONE)))
             return;
 
@@ -3146,7 +3147,7 @@ public partial class mob_living : mob
 
         DmList mood_events = typesof(typeof(datum_mood_event));
 
-        object chosen = await tgui_input_list(admin, I18n.T("What mood event?"), I18n.T("Add Mood Event"), mood_events);
+        object chosen = await tgui_input_list(admin, I18n.T(Tx.what_mood_event), I18n.T(Tx.add_mood_event), mood_events);
         if (!Dm.truthy(chosen) || QDELETED(this) || !Dm.truthy(check_rights(NONE)))
             return;
 
@@ -3167,7 +3168,7 @@ public partial class mob_living : mob
         }
 
 
-        datum_mood_event chosen = await tgui_input_list(admin, I18n.T("What mood event?"), I18n.T("Remove Mood Event"), mood_events) as datum_mood_event;
+        datum_mood_event chosen = await tgui_input_list(admin, I18n.T(Tx.what_mood_event), I18n.T(Tx.remove_mood_event), mood_events) as datum_mood_event;
         if (!Dm.truthy(chosen) || QDELETED(this) || !Dm.truthy(check_rights(NONE)))
             return;
 
@@ -3234,14 +3235,14 @@ public partial class mob_living : mob
         add_faction(FACTION_NEUTRAL);
         if (!Dm.truthy(malfunctioning))
             await befriend(reviver);
-        object lazarus_policy = Dm.truthy(get_policy(ROLE_LAZARUS_GOOD)) ? get_policy(ROLE_LAZARUS_GOOD) : I18n.T("The lazarus injector has brought you back to life! You are now friendly to everyone.");
+        object lazarus_policy = Dm.truthy(get_policy(ROLE_LAZARUS_GOOD)) ? get_policy(ROLE_LAZARUS_GOOD) : I18n.T(Tx.the_lazarus_injector_has_brought_you_bac);
         if (Dm.truthy(malfunctioning))
         {
             reviver.log_message(Dm.text("has revived mob [] with a malfunctioning lazarus injector.", key_name(this)), LOG_GAME);
             if (mind != null)
                 await mind.enslave_mind_to_creator(reviver);
-            to_chat(this, span_userdanger(I18n.T("Serve [], and assist [] in completing [] goals at any cost.", reviver.real_name, reviver.p_them(), reviver.p_their())));
-            lazarus_policy = Dm.truthy(get_policy(ROLE_LAZARUS_BAD)) ? get_policy(ROLE_LAZARUS_BAD) : I18n.T("You have been revived by a malfunctioning lazarus injector! You are now enslaved by whoever revived you.");
+            to_chat(this, span_userdanger(I18n.T(Tx.serve_and_assist_in_completing_goals_at, reviver.real_name, reviver.p_them(), reviver.p_their())));
+            lazarus_policy = Dm.truthy(get_policy(ROLE_LAZARUS_BAD)) ? get_policy(ROLE_LAZARUS_BAD) : I18n.T(Tx.you_have_been_revived_by_a_malfunctionin);
         }
         to_chat(this, span_boldnotice(Dm.str(lazarus_policy)));
     }
@@ -3452,7 +3453,7 @@ public partial class mob_living : mob
     public virtual async DmTask<object> compare_fitness(mob_living scouter = null)
     {
         if (HAS_TRAIT(this, TRAIT_UNKNOWN_APPEARANCE))
-            return span_warning(I18n.T("It's impossible to tell whether this person lifts."));
+            return span_warning(I18n.T(Tx.its_impossible_to_tell_whether_this_pers));
 
         object our_fitness_level = calculate_fitness();
         object their_fitness_level = scouter.calculate_fitness();
@@ -3462,10 +3463,10 @@ public partial class mob_living : mob
         if (Dm.gt(comparative_fitness, 2))
         {
             await scouter.set_jitter_if_lower(Dm.num(comparative_fitness) * SECONDS);
-            return I18n.T("[] []", span_notice(I18n.T("You'd estimate [] fitness level at about...", p_their())), span_boldwarning(I18n.T("What?!? []???", our_fitness_level)));
+            return I18n.T(Tx.text_2, span_notice(I18n.T(Tx.youd_estimate_fitness_level_at_about, p_their())), span_boldwarning(I18n.T(Tx.what, our_fitness_level)));
         }
 
-        return span_notice(I18n.T("You'd estimate [] fitness level at about []. []", p_their(), our_fitness_level, Dm.le(comparative_fitness, 0.33f) ? I18n.T("Pathetic.") : ""));
+        return span_notice(I18n.T(Tx.youd_estimate_fitness_level_at_about_2, p_their(), our_fitness_level, Dm.le(comparative_fitness, 0.33f) ? I18n.T(Tx.pathetic) : ""));
     }
 
     // tg: code/modules/mob/living/living.dm:3119
@@ -3588,7 +3589,7 @@ public partial class mob_living : mob
 
         if (IS_UNCONSCIOUS_OR_CRIT(this))
         {
-            to_chat(this, span_warning(I18n.T("You are not conscious enough for this action!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_are_not_conscious_enough_for_this)));
             return FALSE;
         }
 
@@ -3602,7 +3603,7 @@ public partial class mob_living : mob
 
             if (Dm.truthy(INCAPACITATED_IGNORING(this, ignore_flags)))
             {
-                to_chat(this, span_warning(I18n.T("You are incapacitated at the moment!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_are_incapacitated_at_the_moment)));
                 return FALSE;
             }
         }
@@ -3612,7 +3613,7 @@ public partial class mob_living : mob
         // Also if it is not set, the mob could be incapcitated, knocked out, unconscious, asleep, EMP'd, etc.
         if (!Dm.truthy(Dm.bitand(mobility_flags, MOBILITY_UI)) && !Dm.truthy(Dm.bitand(action_bitflags, ALLOW_RESTING)))
         {
-            to_chat(this, span_warning(I18n.T("You don't have the mobility for this!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_dont_have_the_mobility_for_this)));
             return FALSE;
         }
 
@@ -3621,12 +3622,12 @@ public partial class mob_living : mob
         {
             if (HAS_TRAIT(this, TRAIT_HANDS_BLOCKED))
             {
-                to_chat(this, span_warning(I18n.T("You hands are blocked for this action!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_hands_are_blocked_for_this_action)));
                 return FALSE;
             }
             if (!Dm.truthy(can_hold_items(target as obj_item))) // almost redundant if it weren't for mobs
             {
-                to_chat(this, span_warning(I18n.T("You don't have the hands for this action!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_dont_have_the_hands_for_this)));
                 return FALSE;
             }
         }
@@ -3639,7 +3640,7 @@ public partial class mob_living : mob
                 if (!Dm.truthy(Dm.bitand(action_bitflags, ALLOW_SILICON_REACH))) // silicons can ignore range checks (except pAIs)
                 {
                     if (!Dm.truthy(Dm.bitand(action_bitflags, SILENT_ADJACENCY)))
-                        to_chat(this, span_warning(I18n.T("You are too far away!")));
+                        to_chat(this, span_warning(I18n.T(Tx.you_are_too_far_away)));
                     return FALSE;
                 }
             }
@@ -3648,7 +3649,7 @@ public partial class mob_living : mob
                 if (Dm.truthy(Dm.bitand(action_bitflags, FORBID_TELEKINESIS_REACH)))
                 {
                     if (!Dm.truthy(Dm.bitand(action_bitflags, SILENT_ADJACENCY)))
-                        to_chat(this, span_warning(I18n.T("You are too far away!")));
+                        to_chat(this, span_warning(I18n.T(Tx.you_are_too_far_away)));
                     return FALSE;
                 }
 
@@ -3656,7 +3657,7 @@ public partial class mob_living : mob
                 if (mob_DNA == null || !Dm.truthy(mob_DNA.check_mutation(typeof(datum_mutation_telekinesis))) || !Dm.truthy(tkMaxRangeCheck(this, target)))
                 {
                     if (!Dm.truthy(Dm.bitand(action_bitflags, SILENT_ADJACENCY)))
-                        to_chat(this, span_warning(I18n.T("You are too far away!")));
+                        to_chat(this, span_warning(I18n.T(Tx.you_are_too_far_away)));
                     return FALSE;
                 }
             }
@@ -3664,31 +3665,31 @@ public partial class mob_living : mob
 
         if (Dm.truthy(Dm.bitand(action_bitflags, NEED_VENTCRAWL)) && !HAS_TRAIT(this, TRAIT_VENTCRAWLER_NUDE) && !HAS_TRAIT(this, TRAIT_VENTCRAWLER_ALWAYS))
         {
-            to_chat(this, span_warning(I18n.T("You wouldn't fit!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_wouldnt_fit)));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(action_bitflags, NEED_DEXTERITY)) && !ISADVANCEDTOOLUSER(this))
         {
-            to_chat(this, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(action_bitflags, NEED_LITERACY)) && !Dm.truthy(is_literate()))
         {
-            to_chat(this, span_warning(I18n.T("You can't comprehend any of this!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_cant_comprehend_any_of_this)));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(action_bitflags, NEED_LIGHT)) && !Dm.truthy(has_light_nearby()) && !Dm.truthy(has_nightvision()))
         {
-            to_chat(this, span_warning(I18n.T("You need more light to do this!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_need_more_light_to_do_this)));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(action_bitflags, NEED_GRAVITY)) && !Dm.truthy(has_gravity()))
         {
-            to_chat(this, span_warning(I18n.T("You need gravity to do this!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_need_gravity_to_do_this)));
             return FALSE;
         }
 
@@ -3906,13 +3907,13 @@ public partial class mob_living : mob
         foreach (obj_item held_item in Dm.each<obj_item>(held_items))
         {
             if (Dm.length(holding) == 0)
-                Dm.append(holding, I18n.T("[] [] holding \\a []", p_They(), p_are(), held_item));
+                Dm.append(holding, I18n.T(Tx.holding, p_They(), p_are(), held_item));
             else if (Dm.num(held_items.Find(held_item)) == len)
-                Dm.append(holding, I18n.T(", and \\a []", held_item));
+                Dm.append(holding, I18n.T(Tx.and, held_item));
             else
-                Dm.append(holding, I18n.T(", \\a []", held_item));
+                Dm.append(holding, I18n.T(Tx.text_3, held_item));
         }
-        return I18n.T("You can also see [] on the photo[][]", this, health < (maxHealth * 0.75f) ? I18n.T(", looking a bit hurt") : "",
+        return I18n.T(Tx.you_can_also_see_on_the_photo, this, health < (maxHealth * 0.75f) ? I18n.T(Tx.looking_a_bit_hurt) : "",
             Dm.length(holding) != 0 ? Dm.text(". [].", holding.Join("")) : ".");
     }
 

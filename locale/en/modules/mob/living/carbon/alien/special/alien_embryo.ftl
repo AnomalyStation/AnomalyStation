@@ -1,0 +1,14 @@
+its-small-and-weak-barely-the-size = It's small and weak, barely the size of a foetus.
+its-grown-quite-large-and-writhes-slight = It's grown quite large, and writhes slightly as you look at it.
+your-throat-feels-sore = Your throat feels sore.
+mucous-runs-down-the-back-of-your = Mucous runs down the back of your throat.
+your-muscles-ache = Your muscles ache.
+your-stomach-hurts = Your stomach hurts.
+you-feel-something-tearing-its-way-out = You feel something tearing its way out of your chest...
+stage-6 = Stage: { $a1 }/6
+an-is-bursting-out-of = An { $a1 } is bursting out of { $a2 }!
+alien = alien
+bursts-out-of-in-a-shower-of = { $a1 } bursts out of { $a2 } in a shower of gore!
+you-exit-your-previous-host = You exit { $a1 }, your previous host.
+you-hear-organic-matter-ripping-and-tear = You hear organic matter ripping and tearing!
+wriggles-out-of = { $a1 } wriggles out of { $a2 }!

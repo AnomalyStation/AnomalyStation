@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_revenant_revenant_skill;
 
 namespace Anomaly.Core.Tg;
 
@@ -108,7 +109,7 @@ public partial class datum_component_revenant_ability : datum_component
             if (ghost.essence_excess >= unlock_amount)
                 return NONE;
             if (Dm.truthy(feedback))
-                to_chat(ghost, span_revenwarning(I18n.T("You don't have enough essence to unlock []!", Dm.initial(source, nameof(source.name)))));
+                to_chat(ghost, span_revenwarning(I18n.T(Tx.you_dont_have_enough_essence_to_unlock, Dm.initial(source, nameof(source.name)))));
             return SPELL_CANCEL_CAST;
         }
 
@@ -129,13 +130,13 @@ public partial class datum_component_revenant_ability : datum_component
         {
             if (ghost.unlock(unlock_amount))
             {
-                to_chat(ghost, span_revennotice(I18n.T("You have unlocked []!", Dm.initial(source, nameof(source.name)))));
+                to_chat(ghost, span_revennotice(I18n.T(Tx.you_have_unlocked, Dm.initial(source, nameof(source.name)))));
                 locked = FALSE;
                 update_spell_name();
             }
             else
             {
-                to_chat(ghost, span_revenwarning(I18n.T("You don't have enough essence to unlock []!", Dm.initial(source, nameof(source.name)))));
+                to_chat(ghost, span_revenwarning(I18n.T(Tx.you_dont_have_enough_essence_to_unlock, Dm.initial(source, nameof(source.name)))));
             }
             return SPELL_CANCEL_CAST;
         }

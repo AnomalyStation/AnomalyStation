@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_radar;
 
 namespace Anomaly.Core.Tg;
 
@@ -444,7 +445,7 @@ public partial class datum_computer_file_program_radar_fission360 : datum_comput
         foreach (obj_machinery_nuclearbomb bomb in Dm.each<obj_machinery_nuclearbomb>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_nuclearbomb))))
         {
             if (Dm.truthy(bomb.timing))
-                Dm.append(ref examine_list, span_danger(I18n.T("Extreme danger. Arming signal detected. Time remaining: [].", bomb.get_time_left())));
+                Dm.append(ref examine_list, span_danger(I18n.T(Tx.extreme_danger_arming_signal_detected_ti, bomb.get_time_left())));
         }
         return examine_list;
     }
@@ -462,12 +463,12 @@ public partial class datum_computer_file_program_radar_fission360 : datum_comput
 
         playsound(computer, "sound/items/nuke_toy_lowpower.ogg", 50, FALSE);
         if (isliving(computer.loc))
-            to_chat(computer.loc, span_userdanger(I18n.T("Your [] vibrates and lets out an ominous alarm. Uh oh.", computer.name)));
+            to_chat(computer.loc, span_userdanger(I18n.T(Tx.your_vibrates_and_lets_out_an_ominous, computer.name)));
         else
         {
             computer.audible_message(
-                span_danger(I18n.T("[] vibrates and lets out an ominous alarm. Uh oh.", computer)),
-                span_notice(I18n.T("[] begins to vibrate rapidly. Wonder what that means...", computer)));
+                span_danger(I18n.T(Tx.vibrates_and_lets_out_an_ominous_alarm, computer)),
+                span_notice(I18n.T(Tx.begins_to_vibrate_rapidly_wonder_what_th, computer)));
         }
     }
 }

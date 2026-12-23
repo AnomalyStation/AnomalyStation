@@ -1,0 +1,15 @@
+you-stumble-through-battered-by-forces-b = You stumble through { $a1 }, battered by forces beyond your comprehension, landing anywhere but where you thought you were going.
+enchanted-by-the-mansus = Enchanted by the Mansus!
+using-an-id-on-this-or-using = Using an ID on this or using this ID on another ID will consume it and allow you to copy its accesses.
+using-this-in-hand-allows-you-to = <b>Using this in-hand</b> allows you to change its appearance.
+using-this-on-a-pair-of-doors = <b>Using this on a pair of doors</b>, allows you to link them together. Entering one door will transport you to the other, while heathens are instead teleported to a random airlock.
+ctrl-clicking-the-id-makes-the-id = <b>Ctrl-clicking the ID</b>, makes the ID make inverted portals instead, which teleport you onto a random airlock onstation, while heathens are teleported to the destination.
+shapeshift-into = Shapeshift into?
+shapeshift = Shapeshift
+no-options = no options!
+creating-inverted-rifts = { $a1 } creating inverted rifts
+text = { $a1 }
+consumed-card = consumed card
+you-use-to-link-and-together = You use { $a1 }, to link { $a2 } and { $a3 } together.
+link-2-2 = link 2/2
+link-1-2 = link 1/2

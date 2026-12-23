@@ -1,0 +1,11 @@
+use-while-in-your-hand-to-change = Use while in your hand to change what type of { $a1 } you want.
+superb = superb
+great = great
+good = good
+fairly-decent = fairly decent
+mediocre = mediocre
+those-could-work-as-a-throwing-weapon = Those could work as a { $a1 } throwing weapon.
+you-can-not-reform-this = You can not reform this!
+shaped-into-with = { $a1 } shaped { $a2 } into { $a3 } with { $a4 }.
+you-shaped-into-with = You shaped { $a1 } into { $a2 } with { $a3 }.
+you-hear-welding = You hear welding.

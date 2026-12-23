@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_medical_bodybag;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,7 +66,7 @@ public partial class obj_item_bodybag : obj_item
     {
         if (isopenturf(user.loc))
         {
-            user.visible_message(span_suicide(I18n.T("[] is crawling into []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_crawling_into_it_looks_like_trying, user, this, user.p_theyre())));
             obj_structure_closet_body_bag R = Dm.@new(unfoldedbag_path, user.loc) as obj_structure_closet_body_bag;
             R.add_fingerprint(user);
             qdel(this);
@@ -89,7 +90,7 @@ public partial class obj_item_bodybag_bluespace : obj_item_bodybag
         if (Dm.truthy(contents.len))
         {
             string s = contents.len == 1 ? "" : "s";
-            dot.Add(span_notice(I18n.T("You can make out the shape[] of [] object[] through the fabric.", s, contents.len, s)));
+            dot.Add(span_notice(I18n.T(Tx.you_can_make_out_the_shape_of, s, contents.len, s)));
         }
         return dot;
     }
@@ -101,7 +102,7 @@ public partial class obj_item_bodybag_bluespace : obj_item_bodybag
         {
             Waiting.NoSleep(A.forceMove(get_turf(this)));
             if (isliving(A))
-                to_chat(A, span_notice(I18n.T("You suddenly feel the space around you torn apart! You're free!")));
+                to_chat(A, span_notice(I18n.T(Tx.you_suddenly_feel_the_space_around_you)));
         }
         return base.Destroy(force);
     }
@@ -114,7 +115,7 @@ public partial class obj_item_bodybag_bluespace : obj_item_bodybag
         {
             await inside.forceMove(item_bag);
             if (isliving(inside))
-                to_chat(inside, span_notice(I18n.T("You suddenly feel air around you! You're free!")));
+                to_chat(inside, span_notice(I18n.T(Tx.you_suddenly_feel_air_around_you_youre)));
         }
         await item_bag.open(user as mob_living);
         item_bag.add_fingerprint(user);
@@ -128,22 +129,22 @@ public partial class obj_item_bodybag_bluespace : obj_item_bodybag
     {
         if (Dm.truthy(user.incapacitated))
         {
-            to_chat(user, span_warning(I18n.T("You can't get out while you're restrained like this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_get_out_while_youre_restrained)));
             return null;
         }
         user.change_next_special_move(CLICK_CD_BREAKOUT);
-        to_chat(user, span_notice(I18n.T("You claw at the fabric of [], trying to tear it open...", this)));
-        to_chat(loc, span_warning(I18n.T("Someone starts trying to break free of []!", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_claw_at_the_fabric_of_trying, this)));
+        to_chat(loc, span_warning(I18n.T(Tx.someone_starts_trying_to_break_free_of, this)));
         if (!Dm.truthy(await do_after(user, 12 * SECONDS, this, timed_action_flags: Dm.bitor(IGNORE_TARGET_LOC_CHANGE, IGNORE_HELD_ITEM))))
             return null;
         // you are still in the bag? time to go unless you KO'd, honey!
         // if they escape during this time and you rebag them the timer is still clocking down and does NOT reset so they can very easily get out.
         if (Dm.truthy(user.incapacitated))
         {
-            to_chat(loc, span_warning(I18n.T("The pressure subsides. It seems that they've stopped resisting...")));
+            to_chat(loc, span_warning(I18n.T(Tx.the_pressure_subsides_it_seems_that_they)));
             return null;
         }
-        loc.visible_message(span_warning(I18n.T("[] suddenly appears in front of []!", user, loc)), span_userdanger(I18n.T("[] breaks free of []!", user, this)));
+        loc.visible_message(span_warning(I18n.T(Tx.suddenly_appears_in_front_of, user, loc)), span_userdanger(I18n.T(Tx.breaks_free_of, user, this)));
         qdel(this);
         return null;
     }

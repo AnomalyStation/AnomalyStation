@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_bombable_turf;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,6 +77,6 @@ public partial class datum_element_bombable_turf : datum_element
     [SignalHandler]
     public virtual void on_examined(turf source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("It seems to be slightly cracked...")));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_seems_to_be_slightly_cracked)));
     }
 }

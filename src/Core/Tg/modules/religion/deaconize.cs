@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_deaconize;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class datum_religion_rites_deaconize : datum_religion_rites
     {
         if (!ismovable(religious_tool))
         {
-            to_chat(user, span_warning(I18n.T("This rite requires a religious device that individuals can be buckled to.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_rite_requires_a_religious_device_th)));
             return FALSE;
         }
         atom_movable movable_reltool = religious_tool as atom_movable;
@@ -41,7 +42,7 @@ public partial class datum_religion_rites_deaconize : datum_religion_rites
         mob_living_carbon_human possible_deacon = Dm.locate<mob_living_carbon_human>(movable_reltool.buckled_mobs);
         if (possible_deacon == null)
         {
-            to_chat(user, span_warning(I18n.T("Nothing is buckled to the []!", movable_reltool)));
+            to_chat(user, span_warning(I18n.T(Tx.nothing_is_buckled_to_the, movable_reltool)));
             return FALSE;
         }
         if (!Dm.truthy(is_valid_for_deacon(possible_deacon, user)))
@@ -50,7 +51,7 @@ public partial class datum_religion_rites_deaconize : datum_religion_rites
         if (potential_deacon == null || (possible_deacon != potential_deacon))
         {
             Waiting.Detach(invite_deacon(possible_deacon));
-            to_chat(user, span_notice(I18n.T("They have been offered the opportunity to join our ranks. Wait for them to decide and try again.")));
+            to_chat(user, span_notice(I18n.T(Tx.they_have_been_offered_the_opportunity_t)));
             return FALSE;
         }
         return await base.perform_rite(user, religious_tool);
@@ -63,22 +64,22 @@ public partial class datum_religion_rites_deaconize : datum_religion_rites
         dot = await base.invoke_effect(user, religious_tool);
         if (!Dm.@in(potential_deacon, ((atom_movable)religious_tool).buckled_mobs)) //checks one last time if the right corpse is still buckled
         {
-            to_chat(user, span_warning(I18n.T("[] is no longer on the altar!", potential_deacon)));
+            to_chat(user, span_warning(I18n.T(Tx.is_no_longer_on_the_altar, potential_deacon)));
             return FALSE;
         }
         if (IS_UNCONSCIOUS_OR_CRIT(potential_deacon))
         {
-            to_chat(user, span_warning(I18n.T("[] has to be conscious for the rite to work!", potential_deacon)));
+            to_chat(user, span_warning(I18n.T(Tx.has_to_be_conscious_for_the_rite, potential_deacon)));
             return FALSE;
         }
         if (potential_deacon.mind == null)
         {
-            to_chat(user, span_warning(I18n.T("[]'s mind appears to be elsewhere!", potential_deacon)));
+            to_chat(user, span_warning(I18n.T(Tx.s_mind_appears_to_be_elsewhere, potential_deacon)));
             return FALSE;
         }
         if (Dm.truthy(IS_CULTIST(potential_deacon)))//what the fuck?!
         {
-            to_chat(user, span_warning(I18n.T("[] has seen a true, dark evil in []'s heart, and they have been smitten!", GLOB.deity, potential_deacon)));
+            to_chat(user, span_warning(I18n.T(Tx.has_seen_a_true_dark_evil_in, GLOB.deity, potential_deacon)));
             playsound(get_turf(religious_tool), Dm.resource("sound/effects/pray.ogg"), 50, TRUE);
             await potential_deacon.gib(Dm.bitor(DROP_ORGANS, DROP_BODYPARTS));
             return FALSE;
@@ -86,7 +87,7 @@ public partial class datum_religion_rites_deaconize : datum_religion_rites
         datum_brain_trauma_special_honorbound honor = (user as mob_living_carbon)?.has_trauma_type(typeof(datum_brain_trauma_special_honorbound)) as datum_brain_trauma_special_honorbound;
         if (honor != null && Dm.@in(potential_deacon, honor.guilty))
             Dm.remove(ref honor.guilty, potential_deacon);
-        to_chat(user, span_notice(I18n.T("[] has bound [] to the code! They are now a holy role (albeit the lowest level of such)!", GLOB.deity, potential_deacon)));
+        to_chat(user, span_notice(I18n.T(Tx.has_bound_to_the_code_they_are, GLOB.deity, potential_deacon)));
         potential_deacon.mind.set_holy_role(HOLY_ROLE_DEACON);
         await GLOB.religious_sect.on_conversion(potential_deacon);
         playsound(get_turf(religious_tool), Dm.resource("sound/effects/pray.ogg"), 50, TRUE);
@@ -99,12 +100,12 @@ public partial class datum_religion_rites_deaconize : datum_religion_rites
     {
         if (IS_UNCONSCIOUS_OR_CRIT(possible_deacon))
         {
-            to_chat(user, span_warning(I18n.T("[] needs to be alive and conscious to join!", possible_deacon)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_be_alive_and_conscious_to, possible_deacon)));
             return FALSE;
         }
         if (possible_deacon.mind != null && Dm.truthy(possible_deacon.mind.holy_role))
         {
-            to_chat(user, span_warning(I18n.T("[] is already a member of the religion!", possible_deacon)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_a_member_of_the_religion, possible_deacon)));
             return FALSE;
         }
         return TRUE;
@@ -117,8 +118,8 @@ public partial class datum_religion_rites_deaconize : datum_religion_rites
     // tg: code/modules/religion/deaconize.dm:87
     public virtual async DmTask invite_deacon(mob_living_carbon_human invited = null)
     {
-        object ask = await tgui_alert(invited, I18n.T("Join []? You will be expected to follow the chaplain's order.", GLOB.deity), I18n.T("Invitation"), Dm.list(I18n.T("Yes"), I18n.T("No")), 60 * SECONDS);
-        if (!Dm.eq(ask, I18n.T("Yes")))
+        object ask = await tgui_alert(invited, I18n.T(Tx.join_you_will_be_expected_to_follow, GLOB.deity), I18n.T(Tx.invitation), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)), 60 * SECONDS);
+        if (!Dm.eq(ask, I18n.T(Tx.yes)))
             return;
         potential_deacon = invited;
     }

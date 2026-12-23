@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_dissection;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,8 +27,8 @@ public partial class datum_surgery_operation_basic_dissection : datum_surgery_op
     {
         object dot = null;
         Dm.append(ref dot, base.all_required_strings());
-        Dm.append(ref dot, I18n.T("the patient must be deceased"));
-        Dm.append(ref dot, I18n.T("the patient must not have been dissected prior"));
+        Dm.append(ref dot, I18n.T(Tx.the_patient_must_be_deceased));
+        Dm.append(ref dot, I18n.T(Tx.the_patient_must_not_have_been_dissected));
         return dot;
     }
 
@@ -45,9 +46,9 @@ public partial class datum_surgery_operation_basic_dissection : datum_surgery_op
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You begin to dissect []...", patient)),
-            span_notice(I18n.T("[] begins to dissect [].", surgeon, patient)),
-            span_notice(I18n.T("[] begins to dissect [].", surgeon, patient)));
+            span_notice(I18n.T(Tx.you_begin_to_dissect, patient)),
+            span_notice(I18n.T(Tx.begins_to_dissect, surgeon, patient)),
+            span_notice(I18n.T(Tx.begins_to_dissect, surgeon, patient)));
     }
 
     // tg: code/modules/surgery/operations/operation_dissection.dm:37
@@ -58,9 +59,9 @@ public partial class datum_surgery_operation_basic_dissection : datum_surgery_op
         display_results(
             surgeon,
             patient,
-            span_warning(I18n.T("You dissect [], but don't find anything particularly interesting.", patient)),
-            span_warning(I18n.T("[] dissects [].", surgeon, patient)),
-            span_warning(I18n.T("[] dissects [].", surgeon, patient)));
+            span_warning(I18n.T(Tx.you_dissect_but_dont_find_anything_parti, patient)),
+            span_warning(I18n.T(Tx.dissects, surgeon, patient)),
+            span_warning(I18n.T(Tx.dissects, surgeon, patient)));
         await give_paper(surgeon, points_earned);
         await patient.apply_damage(80, BRUTE, BODY_ZONE_CHEST);
         ADD_TRAIT(patient, TRAIT_DISSECTED, EXPERIMENTAL_SURGERY_TRAIT);
@@ -74,9 +75,9 @@ public partial class datum_surgery_operation_basic_dissection : datum_surgery_op
         display_results(
             surgeon,
             patient,
-            span_warning(I18n.T("You dissect [], discovering [] point[] of data!", patient, points_earned, Dm.num(points_earned) == 1 ? "" : "s")),
-            span_warning(I18n.T("[] dissects [].", surgeon, patient)),
-            span_warning(I18n.T("[] dissects [].", surgeon, patient)));
+            span_warning(I18n.T(Tx.you_dissect_discovering_point_of_data, patient, points_earned, Dm.num(points_earned) == 1 ? "" : "s")),
+            span_warning(I18n.T(Tx.dissects, surgeon, patient)),
+            span_warning(I18n.T(Tx.dissects, surgeon, patient)));
         await give_paper(surgeon, points_earned);
         await patient.apply_damage(80, BRUTE, BODY_ZONE_CHEST);
         ADD_TRAIT(patient, TRAIT_DISSECTED, EXPERIMENTAL_SURGERY_TRAIT);
@@ -148,7 +149,7 @@ public partial class obj_item_research_notes : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It is worth [] research points.", value)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_worth_research_points, value)));
         return dot;
     }
 
@@ -170,22 +171,22 @@ public partial class obj_item_research_notes : obj_item
     {
         if (Dm.num(value) >= TECHWEB_TIER_5_POINTS)
         {
-            name = I18n.T("revolutionary discovery in the field of []", origin_type);
+            name = I18n.T(Tx.revolutionary_discovery_in_the_field_of, origin_type);
             icon_state = "docs_verified";
         }
         else if (Dm.num(value) >= TECHWEB_TIER_3_POINTS)
         {
-            name = I18n.T("essay about []", origin_type);
+            name = I18n.T(Tx.essay_about, origin_type);
             icon_state = "paper_words";
         }
         else if (Dm.num(value) >= TECHWEB_TIER_1_POINTS)
         {
-            name = I18n.T("notes of []", origin_type);
+            name = I18n.T(Tx.notes_of, origin_type);
             icon_state = "paperslip_words";
         }
         else
         {
-            name = I18n.T("fragmentary data of []", origin_type);
+            name = I18n.T(Tx.fragmentary_data_of, origin_type);
             icon_state = "scrap";
         }
     }

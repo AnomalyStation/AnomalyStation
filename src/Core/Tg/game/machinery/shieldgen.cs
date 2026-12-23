@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_shieldgen;
 
 namespace Anomaly.Core.Tg;
 
@@ -189,33 +190,33 @@ public partial class obj_machinery_shieldgen : obj_machinery
             return dot;
         if (Dm.truthy(locked) && !HAS_SILICON_ACCESS(user))
         {
-            to_chat(user, span_warning(I18n.T("The machine is locked, you are unable to use it!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_machine_is_locked_you_are_unable)));
             return dot;
         }
         if (Dm.truthy(panel_open))
         {
-            to_chat(user, span_warning(I18n.T("The panel must be closed before operating this machine!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_panel_must_be_closed_before_operatin)));
             return dot;
         }
 
         if (Dm.truthy(active))
         {
-            user.visible_message(span_notice(I18n.T("[] deactivated \\the [].", user, this)),
-                span_notice(I18n.T("You deactivate \\the [].", this)),
-                span_hear(I18n.T("You hear heavy droning fade out.")));
+            user.visible_message(span_notice(I18n.T(Tx.deactivated, user, this)),
+                span_notice(I18n.T(Tx.you_deactivate, this)),
+                span_hear(I18n.T(Tx.you_hear_heavy_droning_fade_out)));
             shields_down();
         }
         else
         {
             if (Dm.truthy(anchored))
             {
-                user.visible_message(span_notice(I18n.T("[] activated \\the [].", user, this)),
-                    span_notice(I18n.T("You activate \\the [].", this)),
-                    span_hear(I18n.T("You hear heavy droning.")));
+                user.visible_message(span_notice(I18n.T(Tx.activated, user, this)),
+                    span_notice(I18n.T(Tx.you_activate, this)),
+                    span_hear(I18n.T(Tx.you_hear_heavy_droning)));
                 shields_up();
             }
             else
-                to_chat(user, span_warning(I18n.T("The device must first be secured to the floor!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_device_must_first_be_secured_to)));
         }
         return dot;
     }
@@ -226,9 +227,9 @@ public partial class obj_machinery_shieldgen : obj_machinery
         tool.play_tool_sound(this, 100);
         toggle_panel_open();
         if (Dm.truthy(panel_open))
-            to_chat(user, span_notice(I18n.T("You open the panel and expose the wiring.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_open_the_panel_and_expose_the)));
         else
-            to_chat(user, span_notice(I18n.T("You close the panel.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_close_the_panel)));
         return TRUE;
     }
 
@@ -238,22 +239,22 @@ public partial class obj_machinery_shieldgen : obj_machinery
         object dot = TRUE;
         if (Dm.truthy(locked))
         {
-            to_chat(user, span_warning(I18n.T("The bolts are covered! Unlocking this would retract the covers.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_bolts_are_covered_unlocking_this_wou)));
             return dot;
         }
         if (!Dm.truthy(anchored) && !Dm.truthy(isinspace()))
         {
             tool.play_tool_sound(this, 100);
-            balloon_alert(user, I18n.T("secured"));
+            balloon_alert(user, I18n.T(Tx.secured));
             await set_anchored(TRUE);
         }
         else if (Dm.truthy(anchored))
         {
             tool.play_tool_sound(this, 100);
-            balloon_alert(user, I18n.T("unsecured"));
+            balloon_alert(user, I18n.T(Tx.unsecured));
             if (Dm.truthy(active))
             {
-                to_chat(user, span_notice(I18n.T("\\The [] shuts off!", this)));
+                to_chat(user, span_notice(I18n.T(Tx.shuts_off, this)));
                 shields_down();
             }
             await set_anchored(FALSE);
@@ -269,10 +270,10 @@ public partial class obj_machinery_shieldgen : obj_machinery
             obj_item_stack_cable_coil coil = (obj_item_stack_cable_coil)tool;
             if (Dm.num(coil.get_amount()) < 1)
             {
-                to_chat(user, span_warning(I18n.T("You need one length of cable to repair []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_one_length_of_cable_to, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(user, span_notice(I18n.T("You begin to replace the wires...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_to_replace_the_wires)));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
             if (Dm.num(coil.get_amount()) < 1)
@@ -280,7 +281,7 @@ public partial class obj_machinery_shieldgen : obj_machinery
             await coil.use(1);
             atom_integrity = max_integrity;
             await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(BROKEN)));
-            to_chat(user, span_notice(I18n.T("You repair \\the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_repair, this)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -289,16 +290,16 @@ public partial class obj_machinery_shieldgen : obj_machinery
         {
             if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             {
-                to_chat(user, span_danger(I18n.T("Error, access controller damaged!")));
+                to_chat(user, span_danger(I18n.T(Tx.error_access_controller_damaged)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await allowed__proc(user)))
             {
-                to_chat(user, span_danger(I18n.T("Access denied.")));
+                to_chat(user, span_danger(I18n.T(Tx.access_denied)));
                 return ITEM_INTERACT_BLOCKING;
             }
             locked = Dm.truthy(locked) ? FALSE : TRUE;
-            to_chat(user, span_notice(I18n.T("You [] the controls.", Dm.truthy(locked) ? "lock" : "unlock")));
+            to_chat(user, span_notice(I18n.T(Tx.you_the_controls, Dm.truthy(locked) ? "lock" : "unlock")));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -310,7 +311,7 @@ public partial class obj_machinery_shieldgen : obj_machinery
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            to_chat(user, span_warning(I18n.T("The access controller is damaged!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_access_controller_is_damaged)));
             return FALSE;
         }
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
@@ -422,9 +423,9 @@ public partial class obj_machinery_power_shieldwallgen : obj_machinery_power
                 add_load(active_power_usage);
             else
             {
-                visible_message(span_danger(I18n.T("[] shuts down due to lack of power!", this)),
-                    I18n.T("If this message is ever seen, something is wrong."),
-                    span_hear(I18n.T("You hear heavy droning fade out.")));
+                visible_message(span_danger(I18n.T(Tx.shuts_down_due_to_lack_of_power, this)),
+                    I18n.T(Tx.if_this_message_is_ever_seen_something),
+                    span_hear(I18n.T(Tx.you_hear_heavy_droning_fade_out)));
                 deactivate();
                 log_game(Dm.text("[] deactivated due to lack of power at []", this, AREACOORD(this)));
             }
@@ -513,7 +514,7 @@ public partial class obj_machinery_power_shieldwallgen : obj_machinery_power
         if (Dm.truthy(active))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("Turn off the shield generator first!")));
+                to_chat(user, span_warning(I18n.T(Tx.turn_off_the_shield_generator_first)));
             return FAILED_UNFASTEN;
         }
         return base.can_be_unfasten_wrench(user, silent);
@@ -534,7 +535,7 @@ public partial class obj_machinery_power_shieldwallgen : obj_machinery_power
     {
         if (!Dm.truthy(panel_open) && Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("unlock first!"));
+            balloon_alert(user, I18n.T(Tx.unlock_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -557,16 +558,16 @@ public partial class obj_machinery_power_shieldwallgen : obj_machinery_power
         {
             if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             {
-                balloon_alert(user, I18n.T("malfunctioning!"));
+                balloon_alert(user, I18n.T(Tx.malfunctioning));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await allowed__proc(user)))
             {
-                balloon_alert(user, I18n.T("no access!"));
+                balloon_alert(user, I18n.T(Tx.no_access));
                 return ITEM_INTERACT_BLOCKING;
             }
             locked = Dm.truthy(locked) ? FALSE : TRUE;
-            balloon_alert(user, Dm.truthy(locked) ? I18n.T("locked!") : I18n.T("unlocked"));
+            balloon_alert(user, Dm.truthy(locked) ? I18n.T(Tx.locked) : I18n.T(Tx.unlocked));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -588,38 +589,38 @@ public partial class obj_machinery_power_shieldwallgen : obj_machinery_power
             return dot;
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("not secured!"));
+            balloon_alert(user, I18n.T(Tx.not_secured));
             return dot;
         }
         if (Dm.truthy(locked) && !HAS_SILICON_ACCESS(user))
         {
-            balloon_alert(user, I18n.T("locked!"));
+            balloon_alert(user, I18n.T(Tx.locked));
             return dot;
         }
         if (!Dm.truthy(powernet))
         {
-            balloon_alert(user, I18n.T("needs to be powered by wire!"));
+            balloon_alert(user, I18n.T(Tx.needs_to_be_powered_by_wire));
             return dot;
         }
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("panel open!"));
+            balloon_alert(user, I18n.T(Tx.panel_open));
             return dot;
         }
 
         if (Dm.truthy(active))
         {
-            user.visible_message(span_notice(I18n.T("[] turned \\the [] off.", user, this)),
-                span_notice(I18n.T("You turn off \\the [].", this)),
-                span_hear(I18n.T("You hear heavy droning fade out.")));
+            user.visible_message(span_notice(I18n.T(Tx.turned_off, user, this)),
+                span_notice(I18n.T(Tx.you_turn_off, this)),
+                span_hear(I18n.T(Tx.you_hear_heavy_droning_fade_out)));
             deactivate();
             user.log_message(Dm.text("deactivated [].", this), LOG_GAME);
         }
         else
         {
-            user.visible_message(span_notice(I18n.T("[] turned \\the [] on.", user, this)),
-                span_notice(I18n.T("You turn on \\the [].", this)),
-                span_hear(I18n.T("You hear heavy droning.")));
+            user.visible_message(span_notice(I18n.T(Tx.turned_on, user, this)),
+                span_notice(I18n.T(Tx.you_turn_on, this)),
+                span_hear(I18n.T(Tx.you_hear_heavy_droning)));
             await activate();
             user.log_message(Dm.text("activated [].", this), LOG_GAME);
         }
@@ -632,7 +633,7 @@ public partial class obj_machinery_power_shieldwallgen : obj_machinery_power
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            to_chat(user, span_warning(I18n.T("The access controller is damaged!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_access_controller_is_damaged)));
             return FALSE;
         }
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
@@ -682,7 +683,7 @@ public partial class obj_machinery_shieldwall : obj_machinery
         }
         foreach (mob_living L in Dm.each<mob_living>(get_turf(this)))
         {
-            visible_message(span_danger(I18n.T("\\The [] is suddenly occupying the same space as \\the []!", this, L)));
+            visible_message(span_danger(I18n.T(Tx.is_suddenly_occupying_the_same_space_as, this, L)));
             L.investigate_log(Dm.text("has been gibbed by [].", this), INVESTIGATE_DEATHS);
             Waiting.NoSleep(L.gib(DROP_ALL_REMAINS));
         }

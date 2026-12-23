@@ -3,6 +3,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_BeltHotbar;
 
 namespace Anomaly.Core.Tg;
 
@@ -295,7 +296,7 @@ public sealed class BeltHotbar
             // tg: code/modules/mob/living/carbon/human/inventory.dm:415
             if (!Dm.truthy(belt.atom_storage.attempt_insert(item, user)))
             {
-                to_chat(user, span_warning(I18n.T("You can't fit [] into your []!", item, belt.name)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_fit_into_your, item, belt.name)));
                 return false;
             }
             return true;
@@ -350,7 +351,7 @@ public sealed class BeltHotbar
             return false;
         if (Dm.truthy(storage.locked))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is locked!", belt)));
+            to_chat(user, span_warning(I18n.T(Tx.is_locked, belt)));
             return false;
         }
         return true;

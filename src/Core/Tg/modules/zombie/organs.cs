@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_zombie_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class obj_item_organ_zombie_infection : obj_item_organ
     // tg: code/modules/zombie/organs.dm:42
     public override async DmTask on_find(mob_living finder = null)
     {
-        to_chat(finder, span_warning(I18n.T("Inside the head is a disgusting black web of pus and viscera, bound tightly around the brain like some biological harness.")));
+        to_chat(finder, span_warning(I18n.T(Tx.inside_the_head_is_a_disgusting_black)));
     }
 
     // tg: code/modules/zombie/organs.dm:47
@@ -80,7 +81,7 @@ public partial class obj_item_organ_zombie_infection : obj_item_organ
         {
             Waiting.NoSleep(owner.adjust_tox_loss(0.5f * Dm.num(seconds_per_tick)));
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(owner, span_danger(I18n.T("You feel sick...")));
+                to_chat(owner, span_danger(I18n.T(Tx.you_feel_sick)));
         }
         if (Dm.truthy(timer_id) || HAS_TRAIT(owner, TRAIT_SUICIDED) || owner.get_organ_by_type(typeof(obj_item_organ_brain)) == null)
             return null;
@@ -88,7 +89,7 @@ public partial class obj_item_organ_zombie_infection : obj_item_organ
             return null;
         if (!Dm.truthy(owner.has_status_effect(typeof(datum_status_effect_zombie))))
         {
-            to_chat(owner, span_cult_large(I18n.T("You can feel your heart stopping, but something isn't right... life has not abandoned your broken form. You can only feel a deep and immutable hunger that not even death can stop, you will rise again!")));
+            to_chat(owner, span_cult_large(I18n.T(Tx.you_can_feel_your_heart_stopping_but)));
         }
         float revive_time = rand(revive_time_min, revive_time_max);
         timer_id = _addtimer(Dm.@new<datum_callback>(this, nameof(zombify), owner), revive_time, TIMER_STOPPABLE, file: "code/modules/zombie/organs.dm", line: 64);
@@ -109,7 +110,7 @@ public partial class obj_item_organ_zombie_infection : obj_item_organ
         bool stand_up = IS_UNCONSCIOUS(target);
 
         //Fully heal the zombie's damage the first time they rise
-        if (!Dm.truthy(await target.heal_and_revive(0, span_danger(I18n.T("[] suddenly convulses, as [][] gain a ravenous hunger in [] eyes!", target, target.p_they(), stand_up ? I18n.T(" stagger to [] feet and", target.p_their()) : "", target.p_their())))))
+        if (!Dm.truthy(await target.heal_and_revive(0, span_danger(I18n.T(Tx.suddenly_convulses_as_gain_a_ravenous_hu, target, target.p_they(), stand_up ? I18n.T(Tx.stagger_to_feet_and, target.p_their()) : "", target.p_their())))))
             return;
 
         zombie_welcome(target);
@@ -123,7 +124,7 @@ public partial class obj_item_organ_zombie_infection : obj_item_organ
         ghost_poll = WEAKREF(await target.AddComponent(typeof(datum_component_ghost_direct_control),
             Dm.named("ban_type", NONE),
             Dm.named("poll_ignore_key", POLL_IGNORE_RECOVERED_CREW),
-            Dm.named("poll_question", I18n.T("Do you want to be a []?", span_green(target.mind == null ? I18n.T("mindless zombie") : I18n.T("zombie")))),
+            Dm.named("poll_question", I18n.T(Tx.do_you_want_to_be_a, span_green(target.mind == null ? I18n.T(Tx.mindless_zombie) : I18n.T(Tx.zombie)))),
             Dm.named("role_name", "zombie"),
             Dm.named("extra_control_checks", Dm.@new<datum_callback>(this, nameof(check_ghost_control_eligibility))),
             Dm.named("after_assumed_control", Dm.@new<datum_callback>(this, nameof(after_ghost_control))),
@@ -154,8 +155,8 @@ public partial class obj_item_organ_zombie_infection : obj_item_organ
     {
         if (new_zombie.client != null)
         {
-            to_chat(new_zombie, span_alien(I18n.T("You HUNGER!")));
-            to_chat(new_zombie, span_alertalien(I18n.T("You are now a zombie! Do not seek to be cured, do not help any non-zombies in any way, do not harm your zombie brethren and spread the disease by killing others. You are a creature of hunger and violence.")));
+            to_chat(new_zombie, span_alien(I18n.T(Tx.you_hunger)));
+            to_chat(new_zombie, span_alertalien(I18n.T(Tx.you_are_now_a_zombie_do_not)));
             playsound(new_zombie, Dm.resource("sound/effects/hallucinations/far_noise.ogg"), 50, TRUE);
         }
 

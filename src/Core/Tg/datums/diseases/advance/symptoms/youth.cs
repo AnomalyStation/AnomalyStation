@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_youth;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class datum_symptom_youth : datum_symptom
                 if (H.age > 41)
                 {
                     H.age = 41;
-                    to_chat(H, span_notice(I18n.T("You haven't had this much energy in years!")));
+                    to_chat(H, span_notice(I18n.T(Tx.you_havent_had_this_much_energy_in)));
                 }
             }
             else if (A.stage == 2)
@@ -47,7 +48,7 @@ public partial class datum_symptom_youth : datum_symptom
                 if (H.age > 36)
                 {
                     H.age = 36;
-                    to_chat(H, span_notice(I18n.T("You're suddenly in a good mood.")));
+                    to_chat(H, span_notice(I18n.T(Tx.youre_suddenly_in_a_good_mood)));
                 }
             }
             else if (A.stage == 3)
@@ -55,7 +56,7 @@ public partial class datum_symptom_youth : datum_symptom
                 if (H.age > 31)
                 {
                     H.age = 31;
-                    to_chat(H, span_notice(I18n.T("You begin to feel more lithe.")));
+                    to_chat(H, span_notice(I18n.T(Tx.you_begin_to_feel_more_lithe)));
                 }
             }
             else if (A.stage == 4)
@@ -63,7 +64,7 @@ public partial class datum_symptom_youth : datum_symptom
                 if (H.age > 26)
                 {
                     H.age = 26;
-                    to_chat(H, span_notice(I18n.T("You feel reinvigorated.")));
+                    to_chat(H, span_notice(I18n.T(Tx.you_feel_reinvigorated)));
                 }
             }
             else if (A.stage == 5)
@@ -71,7 +72,7 @@ public partial class datum_symptom_youth : datum_symptom
                 if (H.age > 21)
                 {
                     H.age = 21;
-                    to_chat(H, span_notice(I18n.T("You feel like you can take on the world!")));
+                    to_chat(H, span_notice(I18n.T(Tx.you_feel_like_you_can_take_on)));
                 }
             }
         }

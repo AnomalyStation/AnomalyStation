@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_circuitboards_computer_circuitboards;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_circuitboard_computer : obj_item_circuitboard
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(GetComponent(typeof(datum_component_gps))))
-            Dm.append(ref dot, span_info(I18n.T("there's a small, blinking light!")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.theres_a_small_blinking_light)));
         return dot;
     }
 }
@@ -37,8 +38,8 @@ public partial class obj_item_circuitboard_computer_atmos_alert : obj_item_circu
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("The board is configured to [].", Dm.truthy(station_only) ? I18n.T("track all station and mining alarms") : I18n.T("track alarms on the same z-level"))));
-        Dm.append(ref dot, span_notice(I18n.T("The board mode can be changed with a [].", EXAMINE_HINT(I18n.T("multitool")))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_board_is_configured_to, Dm.truthy(station_only) ? I18n.T(Tx.track_all_station_and_mining_alarms) : I18n.T(Tx.track_alarms_on_the_same_z_level))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_board_mode_can_be_changed_with, EXAMINE_HINT(I18n.T(Tx.multitool)))));
         return dot;
     }
 
@@ -46,7 +47,7 @@ public partial class obj_item_circuitboard_computer_atmos_alert : obj_item_circu
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
         station_only = Dm.truthy(station_only) ? FALSE : TRUE;
-        balloon_alert(user, I18n.T("tracking set to []", Dm.truthy(station_only) ? I18n.T("station") : I18n.T("z-level")));
+        balloon_alert(user, I18n.T(Tx.tracking_set_to, Dm.truthy(station_only) ? I18n.T(Tx.station) : I18n.T(Tx.z_level)));
         return TRUE;
     }
 }
@@ -59,30 +60,30 @@ public partial class obj_item_circuitboard_computer_tram_controls : obj_item_cir
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("The board is configured for tram ID [] and a [] installation.", specific_transport_id, install_type)));
-        Dm.append(ref dot, span_notice(I18n.T("The tram ID can be changed with a []. The installation mode can be changed with a [].", EXAMINE_HINT("multitool"), EXAMINE_HINT("screwdriver"))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_board_is_configured_for_tram_id, specific_transport_id, install_type)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_tram_id_can_be_changed_with, EXAMINE_HINT("multitool"), EXAMINE_HINT("screwdriver"))));
         return dot;
     }
 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:402
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
-        object selected_install_type = await tgui_input_list(user, I18n.T("Window mounted or standalone?"), I18n.T("Off the rails"), Dm.list(NORMAL_WINDOW, SPLIT_WINDOW, STANDALONE));
+        object selected_install_type = await tgui_input_list(user, I18n.T(Tx.window_mounted_or_standalone), I18n.T(Tx.off_the_rails), Dm.list(NORMAL_WINDOW, SPLIT_WINDOW, STANDALONE));
         if (selected_install_type == null)
             return NONE;
         install_type = Dm.text("[]", selected_install_type);
-        to_chat(user, span_notice(I18n.T("[] is now aligned in installation mode [].", this, install_type)));
+        to_chat(user, span_notice(I18n.T(Tx.is_now_aligned_in_installation_mode, this, install_type)));
         return ITEM_INTERACT_SUCCESS;
     }
 
     // tg: code/game/objects/items/circuitboards/computer_circuitboards.dm:410
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
-        object selected_transport_id = await tgui_input_list(user, I18n.T("Which tram?"), I18n.T("Off the rails"), SStransport.debug_tram_list);
+        object selected_transport_id = await tgui_input_list(user, I18n.T(Tx.which_tram), I18n.T(Tx.off_the_rails), SStransport.debug_tram_list);
         if (selected_transport_id == null)
             return NONE;
         specific_transport_id = Dm.text("[]", selected_transport_id);
-        to_chat(user, span_notice(I18n.T("[] is now programmed to control [].", this, specific_transport_id)));
+        to_chat(user, span_notice(I18n.T(Tx.is_now_programmed_to_control, this, specific_transport_id)));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -113,7 +114,7 @@ public partial class obj_item_circuitboard_computer_slot_machine : obj_item_circ
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        object current_theme = I18n.T("Unknown");
+        object current_theme = I18n.T(Tx.unknown);
         foreach (object theme_name in Dm.each(slot_themes))
         {
             if (Dm.eq(slot_themes[theme_name], build_path))
@@ -122,7 +123,7 @@ public partial class obj_item_circuitboard_computer_slot_machine : obj_item_circ
                 break;
             }
         }
-        Dm.append(ref dot, span_info(I18n.T("[] is set to the [] theme. You can use a screwdriver to reconfigure it.", this, current_theme)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.is_set_to_the_theme_you_can, this, current_theme)));
         return dot;
     }
 
@@ -131,15 +132,15 @@ public partial class obj_item_circuitboard_computer_slot_machine : obj_item_circ
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, I18n.T("board mode is broken!"));
+            balloon_alert(user, I18n.T(Tx.board_mode_is_broken));
             return FALSE;
         }
 
-        object choice = await tgui_input_list(user, I18n.T("Choose a slot machine theme"), I18n.T("Theme Selection"), slot_themes);
+        object choice = await tgui_input_list(user, I18n.T(Tx.choose_a_slot_machine_theme), I18n.T(Tx.theme_selection), slot_themes);
         if (choice == null)
             return ITEM_INTERACT_BLOCKING;
         build_path = slot_themes[choice] as Type;
-        to_chat(user, span_notice(I18n.T("You set the board to the [] theme.", choice)));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_the_board_to_the_theme, choice)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -151,7 +152,7 @@ public partial class obj_item_circuitboard_computer_slot_machine : obj_item_circ
 
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         build_path = typeof(obj_machinery_computer_slot_machine_syndicate);
-        balloon_alert(user, I18n.T("illegal slot machine loaded"));
+        balloon_alert(user, I18n.T(Tx.illegal_slot_machine_loaded));
         return TRUE;
     }
 }
@@ -201,10 +202,10 @@ public partial class obj_item_circuitboard_computer_cargo : obj_item_circuitboar
         if (!Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
             contraband = Dm.truthy(contraband) ? FALSE : TRUE;
-            to_chat(user, span_notice(I18n.T("Receiver spectrum set to [].", Dm.truthy(contraband) ? I18n.T("Broad") : I18n.T("Standard"))));
+            to_chat(user, span_notice(I18n.T(Tx.receiver_spectrum_set_to, Dm.truthy(contraband) ? I18n.T(Tx.broad) : I18n.T(Tx.standard))));
         }
         else
-            to_chat(user, span_alert(I18n.T("The spectrum chip is unresponsive.")));
+            to_chat(user, span_alert(I18n.T(Tx.the_spectrum_chip_is_unresponsive)));
         return dot;
     }
 
@@ -216,7 +217,7 @@ public partial class obj_item_circuitboard_computer_cargo : obj_item_circuitboar
 
         contraband = TRUE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        to_chat(user, span_notice(I18n.T("You adjust []'s routing and receiver spectrum, unlocking special supplies and contraband.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_adjust_s_routing_and_receiver_spectr, this)));
         return TRUE;
     }
 
@@ -245,7 +246,7 @@ public partial class obj_item_circuitboard_computer_cargo_express : obj_item_cir
 
         contraband = TRUE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        to_chat(user, span_notice(I18n.T("You change the routing protocols, allowing the Drop Pod to land anywhere on the station.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_routing_protocols_allowin)));
         return TRUE;
     }
 
@@ -255,12 +256,12 @@ public partial class obj_item_circuitboard_computer_cargo_express : obj_item_cir
         if (!Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
             contraband = Dm.truthy(contraband) ? FALSE : TRUE;
-            to_chat(user, span_notice(I18n.T("Receiver spectrum set to [].", Dm.truthy(contraband) ? I18n.T("Broad") : I18n.T("Standard"))));
+            to_chat(user, span_notice(I18n.T(Tx.receiver_spectrum_set_to, Dm.truthy(contraband) ? I18n.T(Tx.broad) : I18n.T(Tx.standard))));
             return TRUE;
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You reset the destination-routing protocols and receiver spectrum to factory defaults.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_reset_the_destination_routing_protoc)));
             contraband = FALSE;
             obj_flags = Dm.bitand(obj_flags, ~EMAGGED);
             return TRUE;
@@ -278,9 +279,9 @@ public partial class obj_item_circuitboard_computer_rdconsole : obj_item_circuit
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("The board is configured to [] researched nodes on radio.", Dm.truthy(silence_announcements) ? "silence" : "announce")));
-        Dm.append(ref dot, span_notice(I18n.T("The board mode can be changed with a [].", EXAMINE_HINT("multitool"))));
-        Dm.append(ref dot, span_notice(I18n.T("The board is [], and can be [] with an ID that has research access.", Dm.truthy(locked) ? "locked" : "unlocked", Dm.truthy(locked) ? "unlocked" : "locked")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_board_is_configured_to_researched_no, Dm.truthy(silence_announcements) ? "silence" : "announce")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_board_mode_can_be_changed_with, EXAMINE_HINT("multitool"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_board_is_and_can_be_with, Dm.truthy(locked) ? "locked" : "unlocked", Dm.truthy(locked) ? "unlocked" : "locked")));
         return dot;
     }
 
@@ -305,7 +306,7 @@ public partial class obj_item_circuitboard_computer_rdconsole : obj_item_circuit
         if (Dm.truthy(locked))
         {
             locked = FALSE;
-            to_chat(user, span_notice(I18n.T("You magnetically trigger the locking mechanism, causing it to unlock.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_magnetically_trigger_the_locking_mec)));
         }
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
@@ -313,7 +314,7 @@ public partial class obj_item_circuitboard_computer_rdconsole : obj_item_circuit
 
         Dm.combine(ref obj_flags, EMAGGED);
         silence_announcements = FALSE;
-        to_chat(user, span_notice(I18n.T("You overload the node announcement chip, forcing every node to be announced on the common channel.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_overload_the_node_announcement_chip)));
         return TRUE;
     }
 
@@ -331,9 +332,9 @@ public partial class obj_item_circuitboard_computer_rdconsole : obj_item_circuit
         locked = Dm.truthy(locked) ? FALSE : TRUE;
         balloon_alert(user, Dm.truthy(locked) ? "locked" : "unlocked");
         user.visible_message(
-            span_notice(I18n.T("\\The [] unlock[] \\the [] with \\the [].", user, user.p_s(), this, tool)),
-            span_notice(I18n.T("You unlock \\the [] with \\the [].", this, tool)),
-            span_hear(I18n.T("You hear a soft beep.")));
+            span_notice(I18n.T(Tx.unlock_with, user, user.p_s(), this, tool)),
+            span_notice(I18n.T(Tx.you_unlock_with, this, tool)),
+            span_hear(I18n.T(Tx.you_hear_a_soft_beep)));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -347,15 +348,15 @@ public partial class obj_item_circuitboard_computer_libraryconsole : obj_item_ci
         await DmTask.CompletedTask;
         if (build_path == typeof(obj_machinery_computer_libraryconsole_bookmanagement))
         {
-            name = I18n.T("Library Visitor Console");
+            name = I18n.T(Tx.library_visitor_console);
             build_path = typeof(obj_machinery_computer_libraryconsole);
-            to_chat(user, span_notice(I18n.T("Defaulting access protocols.")));
+            to_chat(user, span_notice(I18n.T(Tx.defaulting_access_protocols)));
         }
         else
         {
-            name = I18n.T("Book Inventory Management Console");
+            name = I18n.T(Tx.book_inventory_management_console);
             build_path = typeof(obj_machinery_computer_libraryconsole_bookmanagement);
-            to_chat(user, span_notice(I18n.T("Access protocols successfully updated.")));
+            to_chat(user, span_notice(I18n.T(Tx.access_protocols_successfully_updated)));
         }
         return TRUE;
     }
@@ -373,10 +374,10 @@ public partial class obj_item_circuitboard_computer_shuttle : obj_item_circuitbo
         if (!Dm.truthy(shuttle))
         {
             bool on_shuttle_frame = HAS_TRAIT(get_turf(machine), TRAIT_SHUTTLE_CONSTRUCTION_TURF);
-            Waiting.NoSleep(machine.say(on_shuttle_frame ? I18n.T("Console will automatically link on shuttle completion.") : I18n.T("No shuttle available for linking.")));
+            Waiting.NoSleep(machine.say(on_shuttle_frame ? I18n.T(Tx.console_will_automatically_link_on_shutt) : I18n.T(Tx.no_shuttle_available_for_linking)));
         }
         else if (!(shuttle is obj_docking_port_mobile_custom))
-            Waiting.NoSleep(machine.say(I18n.T("Cannot link to this kind of shuttle!")));
+            Waiting.NoSleep(machine.say(I18n.T(Tx.cannot_link_to_this_kind_of_shuttle)));
         else
             Waiting.NoSleep(machine.connect_to_shuttle(TRUE, (obj_docking_port_mobile)shuttle));
     }

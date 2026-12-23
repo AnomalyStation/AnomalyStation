@@ -1,0 +1,10 @@
+alt-click-to-the-dust-cover = <b>alt + click</b> to { $a1 } the dust cover.
+close = close
+open = open
+it-seems-like-you-could-use-an = It seems like you could use an <b>empty hand</b> to remove the magazine.
+cover = cover { $a1 }
+opened = opened
+closed = closed
+close-the-cover = close the cover!
+open-the-cover = open the cover!
+the-br-38-is-nanotrasens-latest-foray = The BR-38 is Nanotrasen's latest foray into entirely in-house, standard-issue-ready, accelerator-assisted ballistic firearms.<br><br>The acceleration rail built into the barrel assembly boosts fired projectiles to higher velocities than unassisted bullets, allowing even less powerful cartridges, such as the venerable .38 Special, to have improved ballistic performance and stopping power. Even though the chambering makes this more of a pistol-caliber carbine than a battle rifle, countless arguments in both the marketing office and the corporate boardroom about the name meant that something had to give; in this case, the slightly misleading designation.<br><br>It's hard to cover up everything about its troubled development, though.<br><br>In a sour twist of irony for Nanotrasen's historical issues with ballistics-based security weapons, the BR-38 has one significant flaw. It is possible for the weapons system to suffer from unintended discombulations due to closed heat distribution systems, should the weapon be tampered with. Nanotrasen's weapons R&D teams are still working on this issue, while also trying to work out why the weapon's onboard computation systems suffer from so many calculation errors, before moving onto a full commercial rollout.

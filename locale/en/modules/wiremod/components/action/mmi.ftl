@@ -1,0 +1,9 @@
+message-from-remote-circuit = Message from remote circuit:{" "}
+you-hear-a-message = You hear a message:{" "}
+no-consciousness-detected = no consciousness detected!
+locked = locked!
+already-has-brain = already has brain!
+connect-to = Connect to { $a1 }?
+occupied = occupied!
+established-connection-with-remote-circu = Established connection with remote circuit.
+disconnected-from-remote-circuit = Disconnected from remote circuit.

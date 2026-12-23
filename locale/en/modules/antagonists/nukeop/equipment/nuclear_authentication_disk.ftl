@@ -1,0 +1,9 @@
+sleeps-soundly-sleep-tight-disky = { $a1 } sleeps soundly. Sleep tight, disky.
+the-serial-numbers-on-are-incorrect = The serial numbers on { $a1 } are incorrect.
+looks-like-just-bitten-into-something-im = { $a1 } looks like { $a2 } just bitten into something important.
+wait-is-this-the-nuke-disk = Wait, is this the nuke disk?
+wait-what = Wait... what?
+captures = { $a1 } captures { $a2 }!
+youve-got-the-disk-defend-it-with = You've got the disk! Defend it with your life!
+is-going-delta-it-looks-like-trying = { $a1 } is going delta! It looks like { $a2 } trying to commit suicide!
+is-destroyed-by-the-nuclear-blast = { $a1 } is destroyed by the nuclear blast!

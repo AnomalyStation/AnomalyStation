@@ -1,0 +1,9 @@
+emote-does-not-exist-say-help-for = '{ $a1 }' emote does not exist. Say *help for a list.
+unusable-emote-say-help-for-a-list = Unusable emote '{ $a1 }'. Say *help for a list.
+available-emotes-you-can-use-them-with = Available emotes, you can use them with say { $a1 } {"\u000A"}
+note-emotes-highlighted-in-blue-play-a = Note - emotes highlighted in blue play a sound {"\u000A"}{"\u000A"}
+attempts-to-do-a-flip-and-falls = { $a1 } attempts to do a flip and falls over, what a doofus!
+you-attempt-to-do-a-flip-while = You attempt to do a flip while still off balance from the last flip and fall down!
+stumbles-a-bit-after-their-flip = { $a1 } stumbles a bit after their flip.
+you-stumble-a-bit-from-still-being = You stumble a bit from still being off balance from your last flip.
+you-feel-woozy-from-spinning = You feel woozy from spinning.

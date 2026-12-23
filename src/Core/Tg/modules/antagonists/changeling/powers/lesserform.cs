@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_lesserform;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,14 +50,14 @@ public partial class datum_action_changeling_lesserform : datum_action_changelin
     {
         if (Dm.truthy(Dm.bitand(user.movement_type, VENTCRAWLING)))
         {
-            user.balloon_alert(user, I18n.T("can't transform in pipes!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_transform_in_pipes));
             return FALSE;
         }
         datum_antagonist_changeling changeling = IS_CHANGELING(user) as datum_antagonist_changeling;
         datum_changeling_profile chosen_form = await select_form(changeling, user) as datum_changeling_profile;
         if (chosen_form == null)
             return FALSE;
-        to_chat(user, span_notice(I18n.T("We transform our appearance.")));
+        to_chat(user, span_notice(I18n.T(Tx.we_transform_our_appearance)));
         datum_dna chosen_dna = chosen_form.dna;
         datum_species chosen_species = chosen_dna.species as datum_species;
         user.humanize(species: chosen_species, instant: transform_instantly);
@@ -80,7 +81,7 @@ public partial class datum_action_changeling_lesserform : datum_action_changelin
     // tg: code/modules/antagonists/changeling/powers/lesserform.dm:55
     public virtual async DmTask<object> become_monkey(mob_living_carbon_human user = null)
     {
-        to_chat(user, span_warning(I18n.T("Our genes cry out!")));
+        to_chat(user, span_warning(I18n.T(Tx.our_genes_cry_out)));
         user.monkeyize(instant: transform_instantly);
         return TRUE;
     }
@@ -98,8 +99,8 @@ public partial class datum_action_changeling_lesserform : datum_action_changelin
     {
         if (ismonkey(owner))
         {
-            name = I18n.T("Human Form");
-            desc = I18n.T("We change back into a human. Costs 5 chemicals.");
+            name = I18n.T(Tx.human_form);
+            desc = I18n.T(Tx.we_change_back_into_a_human_costs);
         }
         else
         {

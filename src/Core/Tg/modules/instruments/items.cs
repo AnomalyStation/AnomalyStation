@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_instruments_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class obj_item_instrument : obj_item
     // tg: code/modules/instruments/items.dm:39
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to play 'Gloomy Sunday'! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_play_gloomy_sunday_it_looks, user, user.p_theyre())));
         await DmTask.CompletedTask;
         return BRUTELOSS;
     }
@@ -146,7 +147,7 @@ public partial class obj_item_instrument_harmonica : obj_item_instrument
             return;
         if (!ismob(loc))
             throw Dm.CRASH(Dm.text("[] was still registered to listen in on [] but was not found to be on their mob.", this, source), "code/modules/instruments/items.dm", 229);
-        to_chat(loc, span_warning(I18n.T("You stop playing the harmonica to talk...")));
+        to_chat(loc, span_warning(I18n.T(Tx.you_stop_playing_the_harmonica_to_talk)));
         song.playing = FALSE;
     }
 }

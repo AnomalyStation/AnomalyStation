@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_forbidden_book;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,8 +41,8 @@ public partial class obj_item_codex_cicatrix : obj_item
         if (!IS_HERETIC(user))
             return result;
 
-        Dm.append(result, span_notice(I18n.T("Can be used to tap influences for additional knowledge points.")));
-        Dm.append(result, span_notice(I18n.T("Can also be used to draw or remove transmutation runes with ease.")));
+        Dm.append(result, span_notice(I18n.T(Tx.can_be_used_to_tap_influences_for)));
+        Dm.append(result, span_notice(I18n.T(Tx.can_also_be_used_to_draw_or)));
         return result;
     }
 
@@ -118,13 +119,13 @@ public partial class obj_item_codex_cicatrix_morbus : obj_item_codex_cicatrix
         var result = await base.examine(user, __extra) as DmList;
         if (IS_HERETIC(user))
         {
-            Dm.append(result, span_info(I18n.T("Can be used to cast a curse with blood in your offhand by right clicking a rune.")));
+            Dm.append(result, span_info(I18n.T(Tx.can_be_used_to_cast_a_curse)));
             return result;
         }
-        Dm.append(result, span_danger(I18n.T("The eyes stop blinking. They stare at you. Their gaze burns...")));
+        Dm.append(result, span_danger(I18n.T(Tx.the_eyes_stop_blinking_they_stare_at)));
         if (user is not mob_living_carbon_human human_user)
             return result;
-        to_chat(human_user, span_userdanger(I18n.T("Your mind burns as you stare at the pages!")));
+        to_chat(human_user, span_userdanger(I18n.T(Tx.your_mind_burns_as_you_stare_at)));
         await human_user.adjust_organ_loss(ORGAN_SLOT_BRAIN, 10, 190);
         await human_user.add_mood_event("gates_of_mansus", typeof(datum_mood_event_gates_of_mansus));
         return result;
@@ -143,7 +144,7 @@ public partial class obj_item_codex_cicatrix_morbus : obj_item_codex_cicatrix
         DmList curse_list = Dm.list();
         foreach (System.Type curses in Dm.each<System.Type>(subtypesof(typeof(datum_heretic_knowledge_curse))))
             curse_list[Dm.initial(curses, (datum_heretic_knowledge_curse k) => k.name)] = curses;
-        object selected_curse = await tgui_input_list(user, I18n.T("Cast any curse"), I18n.T("Select a curse!"), curse_list, timeout: 0);
+        object selected_curse = await tgui_input_list(user, I18n.T(Tx.cast_any_curse), I18n.T(Tx.select_a_curse), curse_list, timeout: 0);
         if (!Dm.truthy(selected_curse))
             return NONE;
 
@@ -153,7 +154,7 @@ public partial class obj_item_codex_cicatrix_morbus : obj_item_codex_cicatrix
         var held_offhand = user.get_inactive_held_item() as atom;
         if (held_offhand == null)
         {
-            user.balloon_alert(user, I18n.T("no catalyst!"));
+            user.balloon_alert(user, I18n.T(Tx.no_catalyst));
             return NONE;
         }
         // tg gathers the offhand's blood into a list here that nothing reads, and its "no blood!" check (a null test of

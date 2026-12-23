@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events__event;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class datum_round_event_control : datum
         {
             if (!Dm.truthy(triggering))
             {
-                to_chat(usr, span_admin(I18n.T("You are too late to cancel that event")));
+                to_chat(usr, span_admin(I18n.T(Tx.you_are_too_late_to_cancel_that)));
                 return null;
             }
             triggering = FALSE;
@@ -125,7 +126,7 @@ public partial class datum_round_event_control : datum
         {
             if (!Dm.truthy(triggering))
             {
-                to_chat(usr, span_admin(I18n.T("Too late to change events now!")));
+                to_chat(usr, span_admin(I18n.T(Tx.too_late_to_change_events_now)));
                 return null;
             }
             triggering = FALSE;
@@ -246,7 +247,7 @@ public partial class datum_round_event : datum
         if (Dm.truthy(control.alert_observers) && atom_of_interest != null)
         {
             notify_ghosts(
-                I18n.T("[] has an object of interest: []!", control.name, atom_of_interest),
+                I18n.T(Tx.has_an_object_of_interest, control.name, atom_of_interest),
                 source: atom_of_interest);
         }
     }

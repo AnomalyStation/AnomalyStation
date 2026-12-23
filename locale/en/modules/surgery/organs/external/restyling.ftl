@@ -1,0 +1,9 @@
+there-are-no-restylable-features-there = There are no restylable features there!
+this-tool-is-incompatible-with-the = This tool is incompatible with the { $a1 }!
+select-a-new-style = Select a new style
+grooming = Grooming
+tries-to-change = { $a1 } tries to change { $a2 } { $a3 }.
+you-try-to-change = You try to change { $a1 } { $a2 }.
+your = your
+successfully-changes = { $a1 } successfully changes { $a2 } { $a3 }.
+you-successfully-change = You successfully change { $a1 } { $a2 }.

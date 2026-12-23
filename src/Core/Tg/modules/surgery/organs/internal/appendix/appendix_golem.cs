@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_appendix_appendix_golem;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,7 +78,7 @@ public partial class datum_action_cooldown_internal_smelting : datum_action_cool
         if (!islava(owner.loc))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("requires lava!"));
+                owner.balloon_alert(owner, I18n.T(Tx.requires_lava));
             return FALSE;
         }
         return TRUE;
@@ -99,10 +100,10 @@ public partial class datum_action_cooldown_internal_smelting : datum_action_cool
         obj_item_stack_ore held_ore = Dm.locate<obj_item_stack_ore>(target.held_items);
         if (held_ore?.refined_type == null)
         {
-            target.balloon_alert(target, I18n.T("nothing to smelt!"));
+            target.balloon_alert(target, I18n.T(Tx.nothing_to_smelt));
             return;
         }
-        target.balloon_alert(owner, I18n.T("smelting..."));
+        target.balloon_alert(owner, I18n.T(Tx.smelting));
         if (!Dm.truthy(await do_after(target, smelt_speed, target: held_ore, timed_action_flags: IGNORE_USER_LOC_CHANGE, extra_checks: Dm.@new<datum_callback>(this, nameof(IsAvailable), FALSE), interaction_key: REF(this))))
             return;
         obj_item smelted = Dm.@new(held_ore.refined_type) as obj_item;
@@ -110,7 +111,7 @@ public partial class datum_action_cooldown_internal_smelting : datum_action_cool
         await target.put_in_hands(smelted);
         if (held_ore == null)
         {
-            target.balloon_alert(target, I18n.T("no ore left!"));
+            target.balloon_alert(target, I18n.T(Tx.no_ore_left));
             return;
         }
         smelt_speed = Math.Max(smelt_speed - speed_up_interval, minimum_smelt_speed);

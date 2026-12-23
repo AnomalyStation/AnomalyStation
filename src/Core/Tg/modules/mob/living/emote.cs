@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_emote;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class datum_emote_living_tongue : datum_emote_living
         var human_user = user as mob_living_carbon_human;
         if (human_user != null && !Dm.truthy(human_user.get_organ_slot(ORGAN_SLOT_TONGUE)))
         {
-            to_chat(human_user, span_warning(I18n.T("You don't have a tongue!")));
+            to_chat(human_user, span_warning(I18n.T(Tx.you_dont_have_a_tongue)));
             return null;
         }
         object dot = await base.run_emote(user, @params, type_override, intentional);
@@ -204,10 +205,10 @@ public partial class datum_emote_living_point : datum_emote_living
                     if (one_leg)
                         success_prob -= 40;
                     if (prob(success_prob))
-                        message_param = I18n.T("[]points at %t with their []!", one_leg ? I18n.T("jumps into the air and ") : "", Dm.truthy(has_shoes) ? I18n.T("leg") : I18n.T("toes"));
+                        message_param = I18n.T(Tx.points_at_t_with_their, one_leg ? I18n.T(Tx.jumps_into_the_air_and) : "", Dm.truthy(has_shoes) ? I18n.T(Tx.leg) : I18n.T(Tx.toes));
                     else
                     {
-                        message_param = I18n.T("[]tries to point at %t with their [], falling down in the process!", one_leg ? I18n.T("jumps into the air and ") : "", Dm.truthy(has_shoes) ? I18n.T("leg") : I18n.T("toes"));
+                        message_param = I18n.T(Tx.tries_to_point_at_t_with_their, one_leg ? I18n.T(Tx.jumps_into_the_air_and) : "", Dm.truthy(has_shoes) ? I18n.T(Tx.leg) : I18n.T(Tx.toes));
                         await our_carbon.Paralyze(2 * SECONDS);
                     }
                     PointCooldown(user, 1 * SECONDS, 365);
@@ -216,19 +217,19 @@ public partial class datum_emote_living_point : datum_emote_living
                 {
                     if (Dm.truthy(our_carbon.get_organ_slot(ORGAN_SLOT_EYES)))
                     {
-                        message_param = I18n.T("gives a meaningful glance at %t!");
+                        message_param = I18n.T(Tx.gives_a_meaningful_glance_at_t);
                         PointCooldown(this, 1.5f * SECONDS, 369);
                     }
                     else
                     {
                         if (Dm.truthy(our_carbon.get_organ_slot(ORGAN_SLOT_TONGUE)))
                         {
-                            message_param = I18n.T("motions their tongue towards %t!");
+                            message_param = I18n.T(Tx.motions_their_tongue_towards_t);
                             PointCooldown(this, 2 * SECONDS, 373);
                         }
                         else
                         {
-                            message_param = I18n.T("[] trying to motion towards %t.", span_userdanger(I18n.T("bumps [] head on the ground", user.p_their())));
+                            message_param = I18n.T(Tx.trying_to_motion_towards_t, span_userdanger(I18n.T(Tx.bumps_head_on_the_ground, user.p_their())));
                             await our_carbon.adjust_organ_loss(ORGAN_SLOT_BRAIN, 5);
                             playsound(user, Dm.resource("sound/effects/glass/glassbash.ogg"), 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
                             PointCooldown(this, 2.5f * SECONDS, 378);
@@ -275,7 +276,7 @@ public partial class datum_emote_living_scream : datum_emote_living
     {
         object dot = base.select_message_type(user, msg, intentional);
         if (!Dm.truthy(intentional) && isanimal_or_basicmob(user))
-            return I18n.T("makes a loud and pained whimper.");
+            return I18n.T(Tx.makes_a_loud_and_pained_whimper);
         return dot;
     }
 
@@ -482,7 +483,7 @@ public partial class datum_emote_living_custom : datum_emote_living
             return FALSE;
         if (user.ckey != null && Dm.truthy(is_banned_from(user.ckey, "Emote")))
         {
-            to_chat(user, span_boldwarning(I18n.T("You cannot send custom emotes (banned).")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.you_cannot_send_custom_emotes_banned)));
             return FALSE;
         }
 
@@ -491,7 +492,7 @@ public partial class datum_emote_living_custom : datum_emote_living
         // tg: :764
         if (user.client != null && Dm.truthy(Dm.bitand(user.client.prefs.muted, MUTE_IC)))
         {
-            to_chat(user, span_boldwarning(I18n.T("You cannot send IC messages (muted).")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.you_cannot_send_ic_messages_muted)));
             return FALSE;
         }
         return dot;
@@ -513,14 +514,14 @@ public partial class datum_emote_living_custom : datum_emote_living
         stop_bad_mime ??= Dm.regex("says|exclaims|yells|asks");
         if (Dm.truthy(stop_bad_mime.Find(input, 1, 1)))
         {
-            to_chat(user, span_danger(I18n.T("Invalid emote.")));
+            to_chat(user, span_danger(I18n.T(Tx.invalid_emote)));
             return FALSE;
         }
         DmList filter_result = is_ic_filtered(input);
 
         if (filter_result != null)
         {
-            to_chat(user, span_warning(I18n.T("That emote contained a word prohibited in IC emotes! Consider reviewing the server rules.")));
+            to_chat(user, span_warning(I18n.T(Tx.that_emote_contained_a_word_prohibited_i)));
             to_chat(user, span_warning(Dm.text("\"[]\"", input)));
             REPORT_CHAT_FILTER_TO_USER(user, filter_result);
             log_filter("IC Emote", input, filter_result);
@@ -532,7 +533,7 @@ public partial class datum_emote_living_custom : datum_emote_living
 
         if (filter_result != null)
         {
-            if (!Dm.eq(await tgui_alert(user, I18n.T("Your emote contains \"[]\". \"[]\", Are you sure you want to emote it?", filter_result[CHAT_FILTER_INDEX_WORD], filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.your_emote_contains_are_you_sure_you, filter_result[CHAT_FILTER_INDEX_WORD], filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T(Tx.soft_blocked_word), Dm.list("Yes", "No")), "Yes"))
             {
                 SSblackbox.record_feedback("tally", "soft_ic_blocked_words", 1, LOWER_TEXT(datum_controller_configuration.soft_ic_filter_regex.match));
                 log_filter("Soft IC Emote", input, filter_result);
@@ -574,7 +575,7 @@ public partial class datum_emote_living_custom : datum_emote_living
             case "Both":
                 return EMOTE_VISIBLE | EMOTE_AUDIBLE;
             default:
-                await tgui_alert(usr, I18n.T("Unable to use this emote, must be either hearable or visible."));
+                await tgui_alert(usr, I18n.T(Tx.unable_to_use_this_emote_must_be));
                 return FALSE;
         }
     }
@@ -639,13 +640,13 @@ public partial class datum_emote_living_kiss : datum_emote_living
         var kiss_blower = Dm.@new(kiss_type, user) as obj_item;
         if (Dm.truthy(await user.put_in_hands(kiss_blower)))
         {
-            to_chat(user, span_notice(I18n.T("You ready your kiss-blowing hand.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_ready_your_kiss_blowing_hand)));
             ink_action?.StartCooldown();
             return dot;
         }
 
         qdel(kiss_blower);
-        to_chat(user, span_warning(I18n.T("You're incapable of blowing a kiss in your current state.")));
+        to_chat(user, span_warning(I18n.T(Tx.youre_incapable_of_blowing_a_kiss_in)));
         return dot;
     }
 }

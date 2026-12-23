@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_other_mobs;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,7 +75,7 @@ public partial class mob_living_carbon : mob_living
             obj_item_bodypart check_arm = get_active_hand() as obj_item_bodypart;
             if (Dm.truthy(check_arm?.bodypart_disabled))
             {
-                to_chat(this, span_warning(I18n.T("Your [] is in no condition to be used.", check_arm.name)));
+                to_chat(this, span_warning(I18n.T(Tx.your_is_in_no_condition_to_be, check_arm.name)));
                 return FALSE;
             }
 
@@ -216,7 +217,7 @@ public partial class atom : datum
             return FALSE;
         if (Dm.truthy(Dm.bitand(interaction_flags_atom, INTERACT_ATOM_REQUIRES_DEXTERITY)) && !ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return FALSE;
         }
         if (!Dm.truthy(Dm.bitand(interaction_flags_atom, INTERACT_ATOM_IGNORE_INCAPACITATED)))

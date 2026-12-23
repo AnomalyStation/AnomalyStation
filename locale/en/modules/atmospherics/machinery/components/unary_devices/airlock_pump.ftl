@@ -1,0 +1,15 @@
+you-cannot-unwrench-it-is-secured-firmly = You cannot unwrench { $a1 }, it is secured firmly in place!
+you-cannot-unwrench-wait-for-the-cycle = You cannot unwrench { $a1 }, wait for the cycle completion!
+airlock-pair-not-found = Airlock pair not found.
+pressurizing-airlock = Pressurizing airlock.
+decompressing-airlock = Decompressing airlock.
+docking-request-queued = Docking request queued.
+error-d11-please-re-initiate-docking-seq = ERROR: D11. Please re-initiate docking sequence.
+docking-sequence-initiated = Docking sequence initiated
+docking-complete = Docking complete.
+docking-connection-terminated = Docking connection terminated.
+cycling-setup-failed-no-opposite-airlock = Cycling setup failed. No opposite airlocks found.
+cycling-setup-complete = Cycling setup complete.
+you-align-yourself-with-the-output = You align yourself with the { $a1 } output.
+whirrs-as-lose-power-disengaging-airlock = { $a1 } whirrs as { $a2 } lose{ $a3 } power, disengaging airlock bolts.
+whirrs-as-regain-power-re-engaging-airlo = { $a1 } whirrs as { $a2 } regain{ $a3 } power, re-engaging airlock bolts.

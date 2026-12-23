@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_tank;
 
 namespace Anomaly.Core.Tg;
 
@@ -111,10 +112,10 @@ public partial class obj_machinery_atmospherics_components_tank : obj_machinery_
         DmList dot = await base.examine(user, __extra) as DmList;
         string wrench_hint = EXAMINE_HINT("wrench");
         if (!Dm.truthy(initialize_directions))
-            dot.Add(span_notice(I18n.T("A pipe port can be opened with a [].", wrench_hint)));
+            dot.Add(span_notice(I18n.T(Tx.a_pipe_port_can_be_opened_with, wrench_hint)));
         else
-            dot.Add(span_notice(I18n.T("The pipe port can be moved or closed with a [].", wrench_hint)));
-        dot.Add(span_notice(I18n.T("A holographic sticker on it says that its maximum safe pressure is: [].", siunit_pressure(max_pressure, 0))));
+            dot.Add(span_notice(I18n.T(Tx.the_pipe_port_can_be_moved_or, wrench_hint)));
+        dot.Add(span_notice(I18n.T(Tx.a_holographic_sticker_on_it_says_that, siunit_pressure(max_pressure, 0))));
         return dot;
     }
 
@@ -459,7 +460,7 @@ public partial class obj_machinery_atmospherics_components_tank : obj_machinery_
             return dot;
         if (!Dm.truthy(tool.tool_start_check(user, amount: 0, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return dot;
-        to_chat(user, span_notice(I18n.T("You begin to repair the cracks in the gas tank...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_repair_the_cracks_in)));
         float repair_amount = Dm.num(max_integrity) / 10;
         do
         {
@@ -467,7 +468,7 @@ public partial class obj_machinery_atmospherics_components_tank : obj_machinery_
                 return dot;
         }
         while (Dm.truthy(await repair_damage(repair_amount)));
-        to_chat(user, span_notice(I18n.T("The gas tank has been fully repaired and all cracks sealed.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_gas_tank_has_been_fully_repaired)));
         return dot;
     }
 
@@ -476,7 +477,7 @@ public partial class obj_machinery_atmospherics_components_tank : obj_machinery_
     {
         await base.welder_act_secondary(user, tool);
         object dot = TRUE;
-        to_chat(user, span_notice(I18n.T("You begin cutting open the gas tank...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_cutting_open_the_gas_tank)));
         var current_location = get_turf(this) as turf;
         var airmix = await current_location.return_air() as datum_gas_mixture;
 
@@ -487,7 +488,7 @@ public partial class obj_machinery_atmospherics_components_tank : obj_machinery_
         if (internal_pressure > 2 * ONE_ATMOSPHERE)
         {
             time_taken *= 2;
-            to_chat(user, span_warning(I18n.T("The tank seems to be pressurized, are you sure this is a good idea?")));
+            to_chat(user, span_warning(I18n.T(Tx.the_tank_seems_to_be_pressurized_are)));
             unsafe_release = true;
         }
 
@@ -497,7 +498,7 @@ public partial class obj_machinery_atmospherics_components_tank : obj_machinery_
         if (unsafe_release)
             await unsafe_pressure_release(user, internal_pressure);
         await deconstruct(disassembled: TRUE);
-        to_chat(user, span_notice(I18n.T("You finish cutting open the sealed gas tank, revealing the innards.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_finish_cutting_open_the_sealed_gas)));
         return dot;
     }
 
@@ -585,9 +586,9 @@ public partial class obj_structure_tank_frame : obj_structure
         string wrenched_hint = EXAMINE_HINT("wrenched");
 
         if (!Dm.truthy(anchored))
-            dot.Add(span_notice(I18n.T("[] has not been [] to the floor yet.", this, wrenched_hint)));
+            dot.Add(span_notice(I18n.T(Tx.has_not_been_to_the_floor_yet, this, wrenched_hint)));
         else
-            dot.Add(span_notice(I18n.T("[] is [] to the floor.", this, wrenched_hint)));
+            dot.Add(span_notice(I18n.T(Tx.is_to_the_floor, this, wrenched_hint)));
 
         switch (construction_state)
         {
@@ -595,14 +596,14 @@ public partial class obj_structure_tank_frame : obj_structure
             {
                 string screwed_hint = EXAMINE_HINT("screwed");
                 string plating_hint = EXAMINE_HINT("metal plating");
-                dot.Add(span_notice(I18n.T("[] is [] together and now just needs some [].", this, screwed_hint, plating_hint)));
+                dot.Add(span_notice(I18n.T(Tx.is_together_and_now_just_needs_some, this, screwed_hint, plating_hint)));
                 break;
             }
             case TANK_PLATING_UNSECURED:
             {
                 string crowbar_hint = EXAMINE_HINT("crowbar");
                 string welder_hint = EXAMINE_HINT("welder");
-                dot.Add(span_notice(I18n.T("The plating has been firmly attached and would need a [] to detach, but still needs to be sealed by a [].", crowbar_hint, welder_hint)));
+                dot.Add(span_notice(I18n.T(Tx.the_plating_has_been_firmly_attached_and, crowbar_hint, welder_hint)));
                 break;
             }
         }
@@ -662,11 +663,11 @@ public partial class obj_structure_tank_frame : obj_structure
         if (construction_state != TANK_FRAME)
             return dot;
         dot = TRUE;
-        to_chat(user, span_notice(I18n.T("You begin taking apart [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_taking_apart, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 1 * SECONDS)))
             return dot;
         await deconstruct(TRUE);
-        to_chat(user, span_notice(I18n.T("[] has been taken apart.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.has_been_taken_apart, this)));
         return dot;
     }
 
@@ -675,16 +676,16 @@ public partial class obj_structure_tank_frame : obj_structure
     {
         object dot = FALSE;
         if (stack.material_type == null)
-            balloon_alert(user, I18n.T("invalid material!"));
+            balloon_alert(user, I18n.T(Tx.invalid_material));
         var stack_mat = await SSmaterials.get_material(stack.material_type) as datum_material;
         if (!Dm.truthy(Dm.bitand(stack_mat.mat_flags, MATERIAL_CLASS_RIGID)))
         {
-            to_chat(user, span_notice(I18n.T("This material doesn't seem rigid enough to hold the shape of a tank...")));
+            to_chat(user, span_notice(I18n.T(Tx.this_material_doesnt_seem_rigid_enough_t)));
             return dot;
         }
 
         dot = TRUE;
-        to_chat(user, span_notice(I18n.T("You begin adding [] to []...", stack, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_adding_to, stack, this)));
         if (!Dm.truthy(await stack.use_tool(this, user, 3 * SECONDS)))
             return dot;
         if (!Dm.truthy(await stack.use(obj_machinery_atmospherics_components_tank.TANK_PLATING_SHEETS)))
@@ -703,14 +704,14 @@ public partial class obj_structure_tank_frame : obj_structure
                 amount_more = "just a bit more";
             else
                 amount_more = "an indeterminate amount more";
-            to_chat(user, span_notice(I18n.T("You don't have enough [] to add all the plating. Maybe [].", stack, amount_more)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dont_have_enough_to_add_all, stack, amount_more)));
             return dot;
         }
 
         material_end_product = stack_mat;
         construction_state = TANK_PLATING_UNSECURED;
         update_appearance(UPDATE_ICON);
-        to_chat(user, span_notice(I18n.T("You finish attaching [] to [].", stack, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_finish_attaching_to, stack, this)));
         return dot;
     }
 
@@ -721,7 +722,7 @@ public partial class obj_structure_tank_frame : obj_structure
         if (construction_state != TANK_PLATING_UNSECURED)
             return dot;
         dot = TRUE;
-        to_chat(user, span_notice(I18n.T("You start prying off the outer plating...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_prying_off_the_outer_plating)));
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS)))
             return dot;
         construction_state = TANK_FRAME;
@@ -740,12 +741,12 @@ public partial class obj_structure_tank_frame : obj_structure
         dot = TRUE;
         if (!Dm.truthy(anchored))
         {
-            to_chat(user, span_notice(I18n.T("You need to <b>wrench</b> [] to the floor before finishing.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_need_to_wrench_to_the_floor, this)));
             return dot;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 0, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return dot;
-        to_chat(user, span_notice(I18n.T("You begin sealing the outer plating with the welder...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_sealing_the_outer_plating_with)));
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 60)))
             return dot;
 
@@ -756,7 +757,7 @@ public partial class obj_structure_tank_frame : obj_structure
         DmList new_custom_materials = Dm.list(Dm.kv(material_end_product, obj_machinery_atmospherics_components_tank.TANK_PLATING_SHEETS * SHEET_MATERIAL_AMOUNT));
         await new_tank.set_custom_materials(new_custom_materials);
         await new_tank.on_construction(user, new_tank.pipe_color, new_tank.piping_layer);
-        to_chat(user, span_notice(I18n.T("[] has been sealed and is ready to accept gases.", new_tank)));
+        to_chat(user, span_notice(I18n.T(Tx.has_been_sealed_and_is_ready_to, new_tank)));
         qdel(this);
         return dot;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_lavalandruin_code_syndicate_base;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_machinery_power_supermatter_crystal_shard_syndicate : o
     {
         if (tool is obj_item_scalpel_supermatter) //You can already yoink the docs as a free objective win, another would be just gross
         {
-            to_chat(user, span_danger(I18n.T("This shard's already in Syndicate custody, taking it again could cause more harm than good.")));
+            to_chat(user, span_danger(I18n.T(Tx.this_shards_already_in_syndicate_custody)));
             return ITEM_INTERACT_BLOCKING;
         }
 

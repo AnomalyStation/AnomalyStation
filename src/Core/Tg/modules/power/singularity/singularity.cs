@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_singularity_singularity;
 
 namespace Anomaly.Core.Tg;
 
@@ -305,9 +306,9 @@ public partial class obj_singularity : obj
         object dot = COMPONENT_CANCEL_ATTACK_CHAIN;
         mob_living_carbon jedi = user as mob_living_carbon;
         jedi.visible_message(
-            span_danger(I18n.T("[]'s head begins to collapse in on itself!", jedi)),
-            span_userdanger(I18n.T("Your head feels like it's collapsing in on itself! This was really not a good idea!")),
-            span_hear(I18n.T("You hear something crack and explode in gore.")));
+            span_danger(I18n.T(Tx.s_head_begins_to_collapse_in_on, jedi)),
+            span_userdanger(I18n.T(Tx.your_head_feels_like_its_collapsing_in)),
+            span_hear(I18n.T(Tx.you_hear_something_crack_and_explode_in)));
         await jedi.Stun(3 * SECONDS);
         Dm.@new<obj_effect_gibspawner_generic>(get_turf(jedi), jedi);
         await jedi.apply_damage(30, BRUTE, BODY_ZONE_HEAD);
@@ -399,8 +400,8 @@ public partial class obj_singularity : obj
         name = Dm.text("unstable []", Dm.initial<obj_singularity, string>(this, s => s.name));
         desc = Dm.text("[] It seems to be collapsing in on itself.", Dm.initial<obj_singularity, string>(this, s => s.desc));
         visible_message(
-            message: span_danger(I18n.T("As [] consumes [], it begins to collapse in on itself!", this, boh)),
-            blind_message: span_hear(I18n.T("You hear aggressive crackling!")),
+            message: span_danger(I18n.T(Tx.as_consumes_it_begins_to_collapse_in, this, boh)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_aggressive_crackling)),
             vision_distance: 15);
         playsound(loc as atom, "sound/effects/clockcult_gateway_disrupted.ogg", 200, vary: TRUE, extrarange: 3, falloff_exponent: 1, frequency: -1, pressure_affected: FALSE, ignore_walls: TRUE, falloff_distance: 7);
         _addtimer(Dm.@new<datum_callback>(this, nameof(consume_boh_sfx)), 4 * SECONDS, file: "code/modules/power/singularity/singularity.dm", line: 340);
@@ -555,8 +556,8 @@ public partial class obj_singularity : obj
         foreach (mob_living_carbon burned_mob in Dm.each<mob_living_carbon>(urange(20, this, 1)))
         {
             burned_mob.visible_message(
-                span_warning(I18n.T("[]'s skin bursts into flame!", burned_mob)),
-                span_userdanger(I18n.T("You feel an inner fire as your skin bursts into flames!"))
+                span_warning(I18n.T(Tx.s_skin_bursts_into_flame, burned_mob)),
+                span_userdanger(I18n.T(Tx.you_feel_an_inner_fire_as_your))
             );
             await burned_mob.adjust_fire_stacks(5);
             burned_mob.ignite_mob();
@@ -577,7 +578,7 @@ public partial class obj_singularity : obj
             if (!HAS_TRAIT(stunned_mob, TRAIT_MESON_VISION))
                 await apply_stun(stunned_mob);
             else
-                to_chat(stunned_mob, span_notice(I18n.T("You look directly into \\the [], good thing your vision is protected!", this)));
+                to_chat(stunned_mob, span_notice(I18n.T(Tx.you_look_directly_into_good_thing_your, this)));
         }
     }
 
@@ -586,8 +587,8 @@ public partial class obj_singularity : obj
     {
         await stunned_mob.apply_effect(60, EFFECT_STUN);
         stunned_mob.visible_message(
-            span_danger(I18n.T("[] stares blankly at \\the []!", stunned_mob, this)),
-            span_userdanger(I18n.T("You look directly into \\the [] and feel weak.", this))
+            span_danger(I18n.T(Tx.stares_blankly_at, stunned_mob, this)),
+            span_userdanger(I18n.T(Tx.you_look_directly_into_and_feel_weak, this))
         );
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_tripwire;
 
 namespace Anomaly.Core.Tg;
 
@@ -103,8 +104,8 @@ public partial class obj_structure_tripwire : obj_structure
 
         DmList drivers = falling_down.return_drivers();
 
-        visible_message(span_danger(I18n.T("[] topples over \\the []!", falling_down, this)),
-            blind_message: span_danger(I18n.T("You hear a deafening CRASH!")),
+        visible_message(span_danger(I18n.T(Tx.topples_over, falling_down, this)),
+            blind_message: span_danger(I18n.T(Tx.you_hear_a_deafening_crash)),
             ignored_mobs: drivers);
 
         foreach (mob_living driver in Dm.each_cast<mob_living>(drivers)) // can any mechs have two drivers? No. Could they? yes.
@@ -112,13 +113,13 @@ public partial class obj_structure_tripwire : obj_structure
             float damage = Dm.num(await driver.apply_damage(damage_value / 3, BRUTE, BODY_ZONE_HEAD, Dm.num_or_null(driver.run_armor_check(BODY_ZONE_HEAD, MELEE)), wound_bonus: 30, wound_clothing: FALSE));
             string falling_string = null;
             if (damage == 0)
-                falling_string = I18n.T("You rapidly fall forward but only lightly hit []'s controls. ", falling_down);
+                falling_string = I18n.T(Tx.you_rapidly_fall_forward_but_only_lightl, falling_down);
             else if (damage >= 0 && damage <= 10)
-                falling_string = I18n.T("You rapidly fall forward and hit your head on []'s controls! ", falling_down);
+                falling_string = I18n.T(Tx.you_rapidly_fall_forward_and_hit_your, falling_down);
             else if (damage >= 10 && damage <= INFINITY)
-                falling_string = I18n.T("You rapidly fall forward and smash your head against []'s controls! ", falling_down);
+                falling_string = I18n.T(Tx.you_rapidly_fall_forward_and_smash_your, falling_down);
 
-            falling_string += I18n.T("When you recover, you [] begin righting [].", damage_value > 40 ? I18n.T("slowly") : I18n.T("quickly"), falling_down);
+            falling_string += I18n.T(Tx.when_you_recover_you_begin_righting, damage_value > 40 ? I18n.T(Tx.slowly) : I18n.T(Tx.quickly), falling_down);
             to_chat(driver, span_danger(falling_string));
         }
     }
@@ -192,18 +193,18 @@ public partial class obj_structure_tripwire_post : obj_structure_tripwire
         if (opposing_post == null)
             return NONE;
 
-        visible_message(span_notice(I18n.T("[] begins cutting through \\the []'s tripwire...", user, this)),
-            span_notice(I18n.T("You begin cutting through \\the []'s tripwire...", this)),
-            span_hear(I18n.T("You hear snipping.")));
+        visible_message(span_notice(I18n.T(Tx.begins_cutting_through_s_tripwire, user, this)),
+            span_notice(I18n.T(Tx.you_begin_cutting_through_s_tripwire, this)),
+            span_hear(I18n.T(Tx.you_hear_snipping)));
         if (!Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS)))
             return ITEM_INTERACT_BLOCKING;
 
         if (opposing_post == null)
             return ITEM_INTERACT_BLOCKING;
 
-        visible_message(span_notice(I18n.T("[] cuts away \\the []'s tripwire.", user, this)),
-            span_notice(I18n.T("You finish cutting \\the []'s tripwire.", this)),
-            span_hear(I18n.T("You hear a final snip.")));
+        visible_message(span_notice(I18n.T(Tx.cuts_away_s_tripwire, user, this)),
+            span_notice(I18n.T(Tx.you_finish_cutting_s_tripwire, this)),
+            span_hear(I18n.T(Tx.you_hear_a_final_snip)));
         Dm.@new<obj_item_stack_cable_coil>(drop_location(), 20);
         clear_wire();
         return ITEM_INTERACT_SUCCESS;
@@ -232,7 +233,7 @@ public partial class obj_structure_tripwire_post : obj_structure_tripwire
 
         if (Dm.truthy(are_we_tying)) // if it's on a different z level, or further than would be reasonable, refuse to acknowledge the distance and mulligan.
         {
-            to_chat(user, span_notice(I18n.T("You tie one end of \\the [] around \\the [].", irrelevant_cable, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_tie_one_end_of_around, irrelevant_cable, this)));
             irrelevant_cable.connecting_post = WEAKREF(this) as datum_weakref;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -245,19 +246,19 @@ public partial class obj_structure_tripwire_post : obj_structure_tripwire
 
         if (distance_between > 4)
         {
-            to_chat(user, span_notice(I18n.T("The post on the other end is too far away!")));
+            to_chat(user, span_notice(I18n.T(Tx.the_post_on_the_other_end_is)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (distance_between == 0)
         {
-            to_chat(user, span_notice(I18n.T("No point in connecting them, they're already together.")));
+            to_chat(user, span_notice(I18n.T(Tx.no_point_in_connecting_them_theyre_alrea)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.eq(connecting_post.x, x) && !Dm.eq(connecting_post.y, y))
         {
-            to_chat(user, span_notice(I18n.T("The wire will be much less effective at an angle.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_wire_will_be_much_less_effective)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -278,7 +279,7 @@ public partial class obj_structure_tripwire_post : obj_structure_tripwire
             {
                 connect_to_post(connecting_post, direction_to_extend);
                 connecting_post.connect_to_post(this, REVERSE_DIR(direction_to_extend));
-                to_chat(user, span_notice(I18n.T("You successfully wire together the two posts.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_successfully_wire_together_the_two_p)));
                 qdel(irrelevant_cable);
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -286,7 +287,7 @@ public partial class obj_structure_tripwire_post : obj_structure_tripwire
             if (Dm.truthy(await iterating_turf.is_blocked_turf(TRUE)))
             {
                 clear_wire();
-                to_chat(user, span_notice(I18n.T("You can't feed the cable through solid objects.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_cant_feed_the_cable_through_solid)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -316,14 +317,14 @@ public partial class obj_structure_tripwire_post : obj_structure_tripwire
     {
         if (opposing_post != null)
         {
-            balloon_alert(user, I18n.T("unwire first!"));
+            balloon_alert(user, I18n.T(Tx.unwire_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await tool.use_tool(this, user, 0)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("[]anchored", Dm.truthy(anchored) ? "un" : ""));
+        balloon_alert(user, I18n.T(Tx.anchored, Dm.truthy(anchored) ? "un" : ""));
         await set_anchored(Dm.not(anchored));
         return ITEM_INTERACT_SUCCESS;
     }
@@ -381,16 +382,16 @@ public partial class obj_structure_tripwire_cable : obj_structure_tripwire
     // tg: code/game/objects/structures/tripwire.dm:203
     public override async DmTask<object> wirecutter_act(mob_living user = null, obj_item tool = null)
     {
-        visible_message(span_notice(I18n.T("[] begins cutting through \\the []...", user, this)),
-            span_notice(I18n.T("You begin cutting through \\the []...", this)),
-            span_hear(I18n.T("You hear snipping.")));
+        visible_message(span_notice(I18n.T(Tx.begins_cutting_through, user, this)),
+            span_notice(I18n.T(Tx.you_begin_cutting_through, this)),
+            span_hear(I18n.T(Tx.you_hear_snipping)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS)))
             return ITEM_INTERACT_BLOCKING;
 
-        visible_message(span_notice(I18n.T("[] cuts away \\the [].", user, this)),
-            span_notice(I18n.T("You finish cutting \\the [].", this)),
-            span_hear(I18n.T("You hear a final snip.")));
+        visible_message(span_notice(I18n.T(Tx.cuts_away, user, this)),
+            span_notice(I18n.T(Tx.you_finish_cutting, this)),
+            span_hear(I18n.T(Tx.you_hear_a_final_snip)));
         Dm.@new<obj_item_stack_cable_coil>(drop_location(), 20);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -414,7 +415,7 @@ public partial class obj_item_tripwire_cable : obj_item
     {
         if (!Dm.truthy(connecting_post.resolve()))
             return null;
-        to_chat(user, span_notice(I18n.T("You recoil the length of cable until it's all back together again.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_recoil_the_length_of_cable_until)));
         connecting_post = null;
         await DmTask.CompletedTask;
         return null;
@@ -423,7 +424,7 @@ public partial class obj_item_tripwire_cable : obj_item
     // tg: code/game/objects/structures/tripwire.dm:332
     public override async DmTask<object> wirecutter_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(I18n.T("You cut off the cable's excess bulk.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_cut_off_the_cables_excess_bulk)));
         Dm.@new<obj_item_stack_cable_coil>(drop_location(), 15);
         qdel(this);
         await DmTask.CompletedTask;

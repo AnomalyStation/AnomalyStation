@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_dbcore;
 
 namespace Anomaly.Core.Tg;
 
@@ -127,7 +128,7 @@ public partial class datum_controller_subsystem_dbcore : datum_controller_subsys
     public override async DmTask Shutdown()
     {
         shutting_down = TRUE;
-        string initial_msg = I18n.T("Clearing DB Queries. (Standby: []; Active: []; All: [])", length(queries_standby), length(queries_active), length(all_queries));
+        string initial_msg = I18n.T(Tx.clearing_db_queries_standby_active_all, length(queries_standby), length(queries_active), length(all_queries));
         to_chat(world, span_boldannounce(initial_msg));
         log_world(initial_msg);
         float start_time = REALTIMEOFDAY();
@@ -136,7 +137,7 @@ public partial class datum_controller_subsystem_dbcore : datum_controller_subsys
         if (RoundDatabaseSeam.Current is IRoundDatabase database && GLOB.round_id != null)
             database.SetRoundShutdown(Dm.text("[]", GLOB.round_id), SSticker?.end_state);
 
-        string completed_message = I18n.T("Done clearing DB queries in [] (Standby: []; Active: []; All: [])]", DisplayTimeText(REALTIMEOFDAY() - start_time),
+        string completed_message = I18n.T(Tx.done_clearing_db_queries_in_standby_acti, DisplayTimeText(REALTIMEOFDAY() - start_time),
             length(queries_standby), length(queries_active), length(all_queries));
         to_chat(world, span_boldannounce(completed_message));
         log_world(completed_message);

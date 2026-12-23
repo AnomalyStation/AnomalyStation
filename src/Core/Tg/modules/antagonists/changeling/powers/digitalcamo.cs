@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_digitalcamo;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,12 +24,12 @@ public partial class datum_action_changeling_digitalcamo : datum_action_changeli
         await base.sting_action(user, target);
         if (Dm.truthy(active))
         {
-            to_chat(user, span_notice(I18n.T("We return to normal.")));
+            to_chat(user, span_notice(I18n.T(Tx.we_return_to_normal)));
             user.RemoveElement(typeof(datum_element_digitalcamo));
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("We distort our form to hide from the AI.")));
+            to_chat(user, span_notice(I18n.T(Tx.we_distort_our_form_to_hide_from)));
             await user.AddElement(typeof(datum_element_digitalcamo));
         }
         active = Dm.not(active);

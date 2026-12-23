@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_muffles_speech;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class datum_element_muffles_speech : datum_element
     {
         if (!Dm.truthy(emote.hands_use_check) && Dm.truthy(Dm.bitand(emote.emote_type, EMOTE_AUDIBLE)))
         {
-            source.audible_message(I18n.T("makes a []noise.", pick("strong ", "weak ", "")), audible_message_flags: Dm.bitor(EMOTE_MESSAGE, ALWAYS_SHOW_SELF_MESSAGE));
+            source.audible_message(I18n.T(Tx.makes_a_noise, pick("strong ", "weak ", "")), audible_message_flags: Dm.bitor(EMOTE_MESSAGE, ALWAYS_SHOW_SELF_MESSAGE));
             return COMPONENT_CANT_EMOTE;
         }
         return NONE;
@@ -109,7 +110,7 @@ public partial class datum_element_muffles_speech : datum_element
     public virtual async DmTask fail_spellcast(mob_living source = null, datum_action_cooldown_spell spell = null)
     {
         await spell.invocation__proc(source);
-        to_chat(source, span_warning(I18n.T("Your mouth covering is making it difficult to say the correct words to cast []...", spell)));
+        to_chat(source, span_warning(I18n.T(Tx.your_mouth_covering_is_making_it_difficu, spell)));
         if (source.click_intercept == spell)
             await spell.unset_click_ability(source, refund_cooldown: TRUE);
         spell.StartCooldown(2 * SECONDS);

@@ -1,0 +1,11 @@
+it-is-bolted-to-the-floor = It is <b>bolted</b> to the floor.
+the-bolts-on-the-bottom-are-unsecured = The <i>bolts</i> on the bottom are unsecured.
+it-is-holding = It is holding \a { $a1 }.
+it-is-empty = It is empty.
+it-is-held-together-by-some-screws = It is held together by some <b>screws</b>.
+does-not-fit-in = { $a1 } does not fit in { $a2 }.
+you-begin-to-unwrench = You begin to unwrench { $a1 }.
+you-begin-to-wrench = You begin to wrench { $a1 }.
+you-successfully-unwrench = You successfully unwrench { $a1 }.
+you-successfully-wrench = You successfully wrench { $a1 }.
+you-take-from = You take { $a1 } from { $a2 }.

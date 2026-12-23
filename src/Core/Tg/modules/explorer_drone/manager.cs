@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_explorer_drone_manager;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class datum_adventure_browser : datum
     [SignalHandler]
     public virtual void resolve_adventure(datum source = null, object result = null)
     {
-        feedback_message = I18n.T("Adventure ended with result : []", result);
+        feedback_message = I18n.T(Tx.adventure_ended_with_result, result);
         QDEL_NULL(ref temp_adventure);
     }
 
@@ -61,12 +62,12 @@ public partial class datum_adventure_browser : datum
                 temp_adventure = target.create_adventure() as datum_adventure;
                 if (!Dm.truthy(temp_adventure))
                 {
-                    feedback_message = I18n.T("Instantiating adventure failed. Check runtime logs for details.");
+                    feedback_message = I18n.T(Tx.instantiating_adventure_failed_check_run);
                     return TRUE;
                 }
                 RegisterSignal(temp_adventure, COMSIG_ADVENTURE_FINISHED, nameof(resolve_adventure));
                 temp_adventure.start_adventure();
-                feedback_message = I18n.T("Adventure started");
+                feedback_message = I18n.T(Tx.adventure_started);
                 return TRUE;
             }
             case "adventure_choice":
@@ -75,7 +76,7 @@ public partial class datum_adventure_browser : datum
             case "end_play":
                 if (Dm.truthy(temp_adventure))
                     QDEL_NULL(ref temp_adventure);
-                feedback_message = I18n.T("Adventure stopped");
+                feedback_message = I18n.T(Tx.adventure_stopped);
                 return TRUE;
         }
         return dot;

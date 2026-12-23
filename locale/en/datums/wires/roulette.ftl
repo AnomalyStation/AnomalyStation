@@ -1,0 +1,10 @@
+the-machines-bolts = The machines bolts { $a1 }
+have-engaged = have engaged!
+have-disengaged = have disengaged.
+the-main-circuit-is = The main circuit is { $a1 }.
+the-main-system-lock-appears-to-be = The main system lock appears to be { $a1 }.
+the-account-balance-system-appears-to-be = The account balance system appears to be { $a1 }.
+connected-to = connected to { $a1 }
+disconnected = disconnected
+owner-reset = Owner reset!
+unauthorized-prize-vend-detected-locking = Unauthorized prize vend detected! Locking down machine!

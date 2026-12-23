@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_ventcrawling;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class mob_living : mob
         bool ventcrawler = HAS_TRAIT(this, TRAIT_VENTCRAWLER_ALWAYS) || HAS_TRAIT(this, TRAIT_VENTCRAWLER_NUDE);
         if (!ventcrawler)
             return;
-        to_chat(this, span_notice(I18n.T("You can ventcrawl! Use alt+click on vents to quickly travel about the station.")));
+        to_chat(this, span_notice(I18n.T(Tx.you_can_ventcrawl_use_alt_click_on)));
     }
 
     /// Checks if the mob is able to enter the vent, and provides feedback if they are unable to.
@@ -44,31 +45,31 @@ public partial class mob_living : mob
         if (IS_UNCONSCIOUS_OR_CRIT(this))
         {
             if (Dm.truthy(provide_feedback))
-                to_chat(this, span_warning(I18n.T("You must be conscious to do this!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_must_be_conscious_to_do_this)));
             return null;
         }
         if (HAS_TRAIT(this, TRAIT_IMMOBILIZED))
         {
             if (Dm.truthy(provide_feedback))
-                to_chat(this, span_warning(I18n.T("You currently can't move into the vent!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_currently_cant_move_into_the_vent)));
             return null;
         }
         if (HAS_TRAIT(this, TRAIT_HANDS_BLOCKED))
         {
             if (Dm.truthy(provide_feedback))
-                to_chat(this, span_warning(I18n.T("You need to be able to use your hands to ventcrawl!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_need_to_be_able_to_use)));
             return null;
         }
         if (Dm.truthy(has_buckled_mobs()))
         {
             if (Dm.truthy(provide_feedback))
-                to_chat(this, span_warning(I18n.T("You can't vent crawl with other creatures on you!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_cant_vent_crawl_with_other_creatures)));
             return null;
         }
         if (buckled != null)
         {
             if (Dm.truthy(provide_feedback))
-                to_chat(this, span_warning(I18n.T("You can't vent crawl while buckled!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_cant_vent_crawl_while_buckled)));
             return null;
         }
         if (iscarbon(this) && required_nudity)
@@ -76,7 +77,7 @@ public partial class mob_living : mob
             if (Dm.truthy(Dm.length(get_equipped_items(Dm.bitor(INCLUDE_POCKETS, INCLUDE_HELD)))))
             {
                 if (Dm.truthy(provide_feedback))
-                    to_chat(this, span_warning(I18n.T("You can't crawl around in the ventilation ducts with items!")));
+                    to_chat(this, span_warning(I18n.T(Tx.you_cant_crawl_around_in_the_ventilation)));
                 return null;
             }
         }
@@ -87,7 +88,7 @@ public partial class mob_living : mob
                 // Add cooldown to prevent welded vent message spam during movement
                 if (welded_vent_message_cd <= world.time) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
                 {
-                    to_chat(this, span_warning(I18n.T("You can't crawl around a welded vent!")));
+                    to_chat(this, span_warning(I18n.T(Tx.you_cant_crawl_around_a_welded_vent)));
                     welded_vent_message_cd = world.time + 2 * SECONDS; // COOLDOWN_START (__DEFINES/cooldowns.dm:111)
                 }
             }
@@ -97,7 +98,7 @@ public partial class mob_living : mob
         if (!Dm.truthy(Dm.bitand(vent_movement, VENTCRAWL_ENTRANCE_ALLOWED)))
         {
             if (Dm.truthy(provide_feedback))
-                to_chat(this, span_warning(I18n.T("You can't enter this vent!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_cant_enter_this_vent)));
             return null;
         }
 
@@ -116,17 +117,17 @@ public partial class mob_living : mob
         //Handle the exit here
         if (HAS_TRAIT(this, TRAIT_MOVE_VENTCRAWLING) && loc is obj_machinery_atmospherics && Dm.truthy(Dm.bitand(movement_type, VENTCRAWLING)))
         {
-            to_chat(this, span_notice(I18n.T("You begin climbing out from the ventilation system...")));
+            to_chat(this, span_notice(I18n.T(Tx.you_begin_climbing_out_from_the_ventilat)));
             if (has_client && client == null)
                 return;
             if (!Dm.truthy(await do_after(this, 1 * SECONDS, target: ventcrawl_target)))
                 return;
             if (Dm.truthy(ventcrawl_target.welded)) // in case it got welded during our sleep
             {
-                to_chat(this, span_warning(I18n.T("You can't crawl around a welded vent!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_cant_crawl_around_a_welded_vent)));
                 return;
             }
-            visible_message(span_notice(I18n.T("[] scrambles out from the ventilation ducts!", this)), span_notice(I18n.T("You scramble out from the ventilation ducts.")));
+            visible_message(span_notice(I18n.T(Tx.scrambles_out_from_the_ventilation_ducts, this)), span_notice(I18n.T(Tx.you_scramble_out_from_the_ventilation_du)));
             await forceMove(ventcrawl_target.loc);
             REMOVE_TRAIT(this, TRAIT_MOVE_VENTCRAWLING, VENTCRAWLING_TRAIT);
             update_pipe_vision();
@@ -139,22 +140,22 @@ public partial class mob_living : mob
             if (vent_parent != null && (Dm.truthy(vent_parent.members.len) || Dm.truthy(vent_parent.other_atmos_machines)))
             {
                 await ventcrawl_target.flick_overlay_static(Dm.image(Dm.resource("icons/effects/vent_indicator.dmi"), icon_state: "arrow", layer: ABOVE_MOB_LAYER, dir: get_dir(this.loc, ventcrawl_target.loc)), 2 * SECONDS);
-                visible_message(span_notice(I18n.T("[] begins climbing into the ventilation system...", this)), span_notice(I18n.T("You begin climbing into the ventilation system...")));
+                visible_message(span_notice(I18n.T(Tx.begins_climbing_into_the_ventilation_sys, this)), span_notice(I18n.T(Tx.you_begin_climbing_into_the_ventilation)));
                 if (!Dm.truthy(await do_after(this, 2.5f * SECONDS, target: ventcrawl_target, extra_checks: Dm.@new<datum_callback>(this, nameof(can_enter_vent), ventcrawl_target))))
                     return;
                 if (has_client && client == null)
                     return;
                 if (Dm.truthy(ventcrawl_target.welded)) // in case it got welded during our sleep
                 {
-                    to_chat(this, span_warning(I18n.T("You can't crawl around a welded vent!")));
+                    to_chat(this, span_warning(I18n.T(Tx.you_cant_crawl_around_a_welded_vent)));
                     return;
                 }
                 await ventcrawl_target.flick_overlay_static(Dm.image(Dm.resource("icons/effects/vent_indicator.dmi"), icon_state: "insert", layer: ABOVE_MOB_LAYER), 1 * SECONDS);
-                visible_message(span_notice(I18n.T("[] scrambles into the ventilation ducts!", this)), span_notice(I18n.T("You climb into the ventilation ducts.")));
+                visible_message(span_notice(I18n.T(Tx.scrambles_into_the_ventilation_ducts, this)), span_notice(I18n.T(Tx.you_climb_into_the_ventilation_ducts)));
                 await move_into_vent(ventcrawl_target);
             }
             else
-                to_chat(this, span_warning(I18n.T("This ventilation duct is not connected to anything!")));
+                to_chat(this, span_warning(I18n.T(Tx.this_ventilation_duct_is_not_connected_t)));
         }
     }
 
@@ -202,7 +203,7 @@ public partial class mob_living_basic_slime : mob_living_basic
         if (buckled != null)
         {
             if (Dm.truthy(provide_feedback))
-                to_chat(this, span_warning(I18n.T("You can't vent crawl while feeding!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_cant_vent_crawl_while_feeding)));
             return null;
         }
         return await base.can_enter_vent(ventcrawl_target, provide_feedback);

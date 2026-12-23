@@ -1,0 +1,11 @@
+violently-grabs = { $a1 } violently grabs { $a2 }!
+youre-violently-grabbed-by = You're violently grabbed by { $a1 }!
+you-hear-sounds-of-aggressive-fondling = You hear sounds of aggressive fondling!
+you-violently-grab = You violently grab { $a1 }!
+s = { $a1 } { $a2 }s { $a3 }!
+youre-ed-by = You're { $a1 }ed by { $a2 }!
+you-hear-a-sickening-sound-of-flesh = You hear a sickening sound of flesh hitting flesh!
+you = You { $a1 } { $a2 }!
+s-with-such-inhuman-strength-that-it = { $a1 } { $a2 }s { $a3 } with such inhuman strength that it sends { $a4 } flying backwards!
+youre-ed-by-with-such-inhuman-strength = You're { $a1 }ed by { $a2 } with such inhuman strength that it sends you flying backwards!
+you-with-such-inhuman-strength-that-it = You { $a1 } { $a2 } with such inhuman strength that it sends { $a3 } flying backwards!

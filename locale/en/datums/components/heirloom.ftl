@@ -1,0 +1,3 @@
+it-is-your-precious-family-heirloom-keep = It is your precious { $a1 } family heirloom. Keep it safe!
+this-must-be-s-family-heirloom-it = This must be { $a1 }'s family heirloom! It smells just like them...
+it-is-the-family-heirloom-belonging-to = It is the { $a1 } family heirloom, belonging to { $a2 }.

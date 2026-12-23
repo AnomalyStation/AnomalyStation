@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_closets_bodybag;
 
 namespace Anomaly.Core.Tg;
 
@@ -104,14 +105,14 @@ public partial class obj_structure_closet_body_bag : obj_structure_closet
             return FALSE;
         if (Dm.truthy(opened))
         {
-            to_chat(the_folder, span_warning(I18n.T("You wrestle with [], but it won't fold while unzipped.", this)));
+            to_chat(the_folder, span_warning(I18n.T(Tx.you_wrestle_with_but_it_wont_fold, this)));
             return FALSE;
         }
         foreach (object content_thing in Dm.each(contents))
         {
             if (content_thing is mob || isobj(content_thing))
             {
-                to_chat(the_folder, span_warning(I18n.T("There are too many things inside of [] to fold it up!", this)));
+                to_chat(the_folder, span_warning(I18n.T(Tx.there_are_too_many_things_inside_of, this)));
                 return FALSE;
             }
         }
@@ -128,7 +129,7 @@ public partial class obj_structure_closet_body_bag : obj_structure_closet
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:102
     public virtual async DmTask perform_fold(mob_living_carbon_human the_folder = null)
     {
-        visible_message(span_notice(I18n.T("[] folds up [].", the_folder, this)));
+        visible_message(span_notice(I18n.T(Tx.folds_up, the_folder, this)));
         await the_folder.put_in_hands(await undeploy_bodybag(the_folder.loc));
     }
 
@@ -165,7 +166,7 @@ public partial class obj_structure_closet_body_bag : obj_structure_closet
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER) || Dm.truthy(held_item.get_sharpness()))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Remove []", Dm.truthy(pinned) ? "Paper" : "Tag");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove, Dm.truthy(pinned) ? "Paper" : "Tag");
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         else if (!Dm.truthy(pinned) && istype(held_item, typeof(obj_item_paper)) && !Dm.truthy(opened))
@@ -207,16 +208,16 @@ public partial class obj_structure_closet_body_bag : obj_structure_closet
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(tag_name))
-            dot.Add(span_info(I18n.T("The tag reads: []", tag_name)));
+            dot.Add(span_info(I18n.T(Tx.the_tag_reads, tag_name)));
         if (pinned != null)
         {
             if (get_dist(user, this) <= 2 && user.client != null)
                 await pinned.ui_interact(user);
             else
-                dot.Add(span_smallnoticeital(I18n.T("There's a paper pinned to the bag, but you can't make out what it says.")));
+                dot.Add(span_smallnoticeital(I18n.T(Tx.theres_a_paper_pinned_to_the_bag)));
         }
         if (Dm.truthy(can_scan_through))
-            dot.Add(span_notice(I18n.T("The walls of the bag are thin enough to scan through via a <b>health analyzer</b>.")));
+            dot.Add(span_notice(I18n.T(Tx.the_walls_of_the_bag_are_thin)));
         return dot;
     }
 
@@ -225,7 +226,7 @@ public partial class obj_structure_closet_body_bag : obj_structure_closet
     {
         if ((Dm.truthy(tag_name) && Dm.eq(tool.tool_behaviour, TOOL_WIRECUTTER)) || Dm.truthy(tool.get_sharpness()))
         {
-            to_chat(user, span_notice(I18n.T("You cut the tag off [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cut_the_tag_off, this)));
             playsound(this, SFX_WRITING_PEN, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls: FALSE);
             tag_name = null;
             update_appearance();
@@ -260,7 +261,7 @@ public partial class obj_structure_closet_body_bag : obj_structure_closet
                 await pinned.forceMove(drop_location() as atom);
                 return TRUE; // force open, no user, or we can't take the note out from inside
             }
-            balloon_alert(user, I18n.T("paper removed"));
+            balloon_alert(user, I18n.T(Tx.paper_removed));
             if (!Dm.truthy(await user.put_in_inactive_hand(pinned)) && pinned.loc == this)
                 await pinned.forceMove(drop_location() as atom);
             return FALSE; // blocked the open action
@@ -288,25 +289,25 @@ public partial class obj_structure_closet_body_bag_bluespace : obj_structure_clo
             return FALSE;
         if (Dm.truthy(opened))
         {
-            to_chat(the_folder, span_warning(I18n.T("You wrestle with [], but it won't fold while unzipped.", this)));
+            to_chat(the_folder, span_warning(I18n.T(Tx.you_wrestle_with_but_it_wont_fold, this)));
             return FALSE;
         }
         //end copypaste zone
         if (contents.len >= Dm.num(mob_storage_capacity) / 2)
         {
-            to_chat(the_folder, span_warning(I18n.T("There are too many things inside of [] to fold it up!", this)));
+            to_chat(the_folder, span_warning(I18n.T(Tx.there_are_too_many_things_inside_of, this)));
             return FALSE;
         }
 
         if (Dm.truthy(the_folder.in_contents_of(this)))
         {
-            to_chat(the_folder, span_warning(I18n.T("You can't fold [] while you're inside of it!", this)));
+            to_chat(the_folder, span_warning(I18n.T(Tx.you_cant_fold_while_youre_inside_of, this)));
             return FALSE;
         }
 
         foreach (obj_item_bodybag_bluespace B in Dm.each<obj_item_bodybag_bluespace>(contents))
         {
-            to_chat(the_folder, span_warning(I18n.T("You can't recursively fold bluespace body bags!")));
+            to_chat(the_folder, span_warning(I18n.T(Tx.you_cant_recursively_fold_bluespace_body)));
             return FALSE;
         }
         return TRUE;
@@ -315,7 +316,7 @@ public partial class obj_structure_closet_body_bag_bluespace : obj_structure_clo
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:154
     public override async DmTask perform_fold(mob_living_carbon_human the_folder = null)
     {
-        visible_message(span_notice(I18n.T("[] folds up [].", the_folder, this)));
+        visible_message(span_notice(I18n.T(Tx.folds_up, the_folder, this)));
         obj_item_bodybag folding_bodybag = await undeploy_bodybag(the_folder.loc);
         float max_weight_of_contents = Dm.num(Dm.initial(folding_bodybag, nameof(obj_item.w_class)));
         foreach (object am in Dm.each(contents.Copy()))
@@ -323,7 +324,7 @@ public partial class obj_structure_closet_body_bag_bluespace : obj_structure_clo
             atom_movable content = am as atom_movable;
             await content.forceMove(folding_bodybag);
             if (isliving(content))
-                to_chat(content, span_userdanger(I18n.T("You're suddenly forced into a tiny, compressed space!")));
+                to_chat(content, span_userdanger(I18n.T(Tx.youre_suddenly_forced_into_a_tiny_compre)));
             if (HAS_TRAIT(content, TRAIT_DWARF))
             {
                 max_weight_of_contents = max(WEIGHT_CLASS_NORMAL, max_weight_of_contents);
@@ -395,7 +396,7 @@ public partial class obj_structure_closet_body_bag_environmental : obj_structure
     {
         object dot = await base.togglelock(user, silent);
         foreach (mob_living target in Dm.each<mob_living>(contents))
-            to_chat(target, span_warning(I18n.T("You hear a faint hiss, and a white mist fills your vision...")));
+            to_chat(target, span_warning(I18n.T(Tx.you_hear_a_faint_hiss_and_a)));
         return dot;
     }
 
@@ -422,7 +423,7 @@ public partial class obj_structure_closet_body_bag_environmental_prisoner : obj_
     {
         if (Dm.truthy(cinched))
         {
-            to_chat(the_folder, span_warning(I18n.T("You wrestle with [], but it won't fold while its straps are fastened.", this)));
+            to_chat(the_folder, span_warning(I18n.T(Tx.you_wrestle_with_but_it_wont_fold_2, this)));
             return FALSE;
         }
         return base.attempt_fold(the_folder);
@@ -437,7 +438,7 @@ public partial class obj_structure_closet_body_bag_environmental_prisoner : obj_
 
         if (Dm.truthy(cinched) && !Dm.truthy(force))
         {
-            to_chat(user, span_danger(I18n.T("The buckles on [] are cinched down, preventing it from opening.", this)));
+            to_chat(user, span_danger(I18n.T(Tx.the_buckles_on_are_cinched_down_preventi, this)));
             return FALSE;
         }
 
@@ -464,16 +465,16 @@ public partial class obj_structure_closet_body_bag_environmental_prisoner : obj_
             return await base.container_resist_act(user, __extra);
 
         user.change_next_special_move(CLICK_CD_BREAKOUT);
-        user.visible_message(span_warning(I18n.T("Someone in [] begins to wriggle!", this)),
-            span_notice(I18n.T("You start wriggling, attempting to loosen []'s buckles... (this will take about [].)", this, DisplayTimeText(breakout_time))),
-            span_hear(I18n.T("You hear straining cloth from [].", this)));
+        user.visible_message(span_warning(I18n.T(Tx.someone_in_begins_to_wriggle, this)),
+            span_notice(I18n.T(Tx.you_start_wriggling_attempting_to_loosen, this, DisplayTimeText(breakout_time))),
+            span_hear(I18n.T(Tx.you_hear_straining_cloth_from, this)));
         if (Dm.truthy(await do_after(user, breakout_time, this)))
         {
             if (user == null || Dm.truthy(IS_UNCONSCIOUS_OR_CRIT(user)) || user.loc != this || Dm.truthy(opened) || !Dm.truthy(cinched))
                 return null;
             //we check after a while whether there is a point of resisting anymore and whether the user is capable of resisting
-            user.visible_message(span_danger(I18n.T("[] successfully broke out of []!", user, this)),
-                span_notice(I18n.T("You successfully break out of []!", this)));
+            user.visible_message(span_danger(I18n.T(Tx.successfully_broke_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
             if (loc is obj_machinery_disposal)
                 return await base.container_resist_act(user, __extra);
             bust_open();
@@ -481,7 +482,7 @@ public partial class obj_structure_closet_body_bag_environmental_prisoner : obj_
         else
         {
             if (user.loc == this) //so we don't get the message if we resisted multiple times and succeeded.
-                to_chat(user, span_warning(I18n.T("You fail to break out of []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_fail_to_break_out_of, this)));
         }
         return null;
     }
@@ -508,12 +509,12 @@ public partial class obj_structure_closet_body_bag_environmental_prisoner : obj_
     {
         if (Dm.truthy(opened))
         {
-            to_chat(user, span_warning(I18n.T("You can't close the buckles while [] is unzipped!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_close_the_buckles_while_is, this)));
             return null;
         }
         if (Dm.@in(user, contents))
         {
-            to_chat(user, span_warning(I18n.T("You can't reach the buckles from here!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_reach_the_buckles_from_here)));
             return null;
         }
         if (iscarbon(user))
@@ -521,17 +522,17 @@ public partial class obj_structure_closet_body_bag_environmental_prisoner : obj_
         if (!Dm.truthy(cinched))
         {
             foreach (mob_living target in Dm.each<mob_living>(contents))
-                to_chat(target, span_userdanger(I18n.T("You feel the lining of [] tighten around you! Soon, you won't be able to escape!", this)));
-            user.visible_message(span_notice(I18n.T("[] begins cinching down the buckles on [].", user, this)));
+                to_chat(target, span_userdanger(I18n.T(Tx.you_feel_the_lining_of_tighten_around, this)));
+            user.visible_message(span_notice(I18n.T(Tx.begins_cinching_down_the_buckles_on, user, this)));
             if (!Dm.truthy(await do_after(user, cinch_time, this)))
                 return null;
         }
         cinched = Dm.truthy(cinched) ? FALSE : TRUE;
         if (Dm.truthy(cinched))
             playsound(loc, cinch_sound, 15, TRUE, -2);
-        user.visible_message(span_notice(I18n.T("[] []cinches [].", user, Dm.truthy(cinched) ? "" : "un", this)),
-            span_notice(I18n.T("You []cinch [].", Dm.truthy(cinched) ? "" : "un", this)),
-            span_hear(I18n.T("You hear stretching followed by metal clicking from [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.cinches, user, Dm.truthy(cinched) ? "" : "un", this)),
+            span_notice(I18n.T(Tx.you_cinch, Dm.truthy(cinched) ? "" : "un", this)),
+            span_hear(I18n.T(Tx.you_hear_stretching_followed_by_metal_cl, this)));
         user.log_message(Dm.text("[] secure environmental bag []", Dm.truthy(cinched) ? "cinched" : "uncinched", this), LOG_GAME);
         update_appearance();
         return null;
@@ -631,11 +632,11 @@ public partial class obj_structure_closet_body_bag_environmental_stasis : obj_st
     {
         float percent = 100 * Dm.num(get_integrity_percentage());
         if (percent >= 50 && percent <= 75)
-            return span_warning(I18n.T("It looks worn."));
+            return span_warning(I18n.T(Tx.it_looks_worn));
         if (percent >= 25 && percent <= 50)
-            return span_warning(I18n.T("It appears moderately worn."));
+            return span_warning(I18n.T(Tx.it_appears_moderately_worn));
         if (percent >= 0 && percent <= 25)
-            return span_boldwarning(I18n.T("It's falling apart!"));
+            return span_boldwarning(I18n.T(Tx.its_falling_apart));
         return null;
     }
 
@@ -735,7 +736,7 @@ public partial class obj_structure_closet_body_bag_environmental_stasis : obj_st
     {
         await target.apply_status_effect(typeof(datum_status_effect_grouped_stasis), REF(this));
         if (!Dm.truthy(INCAPACITATED_IGNORING(target, INCAPABLE_STASIS)))
-            to_chat(target, span_notice(I18n.T("You feel a cold, numbing sensation...")));
+            to_chat(target, span_notice(I18n.T(Tx.you_feel_a_cold_numbing_sensation)));
         RegisterSignal(target, COMSIG_LIVING_EARLY_UNARMED_ATTACK, nameof(skip_to_attack_hand));
     }
 
@@ -753,7 +754,7 @@ public partial class obj_structure_closet_body_bag_environmental_stasis : obj_st
     {
         target.remove_status_effect(typeof(datum_status_effect_grouped_stasis), REF(this));
         if (!Dm.truthy(INCAPACITATED_IGNORING(target, INCAPABLE_STASIS)))
-            to_chat(target, span_notice(I18n.T("You can feel your fingers and toes again.")));
+            to_chat(target, span_notice(I18n.T(Tx.you_can_feel_your_fingers_and_toes)));
         UnregisterSignal(target, COMSIG_LIVING_EARLY_UNARMED_ATTACK);
     }
 
@@ -792,18 +793,18 @@ public partial class obj_structure_closet_body_bag_environmental_stasis : obj_st
 
         user.change_next_special_move(6 * SECONDS);
         user.visible_message(
-            span_warning(I18n.T("Something in [] begins to wriggle!", this)),
-            span_notice(I18n.T("You start wriggling, attempting to climb out of []... (This will take about [].)", this, DisplayTimeText(breakout_time))),
-            span_hear(I18n.T("You hear straining cloth from [].", this)));
+            span_warning(I18n.T(Tx.something_in_begins_to_wriggle, this)),
+            span_notice(I18n.T(Tx.you_start_wriggling_attempting_to_climb, this, DisplayTimeText(breakout_time))),
+            span_hear(I18n.T(Tx.you_hear_straining_cloth_from, this)));
         if (Dm.truthy(await do_after(user, breakout_time, this, timed_action_flags: IGNORE_TARGET_LOC_CHANGE, extra_checks: Dm.@new<datum_callback>(this, nameof(breakout_checks), user))))
         {
             user.visible_message(
-                span_danger(I18n.T("[] climbs out of []!", user, this)),
-                span_notice(I18n.T("You successfully climb out of []!", this)));
+                span_danger(I18n.T(Tx.climbs_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_successfully_climb_out_of, this)));
             await open(user, force: TRUE, special_effects: FALSE);
         }
         else if (!QDELETED(user) && user.loc == this)
-            user.show_message(I18n.T("You fail to break out of []!", this), MSG_VISUAL);
+            user.show_message(I18n.T(Tx.you_fail_to_break_out_of, this), MSG_VISUAL);
         return null;
     }
 
@@ -823,7 +824,7 @@ public partial class obj_structure_closet_body_bag_environmental_stasis : obj_st
             Dm.@new<obj_effect_decal_cleanable_shreds>(loc, name);
             Dm.@new<obj_item_stack_sheet_cloth>(loc, 4);
         }
-        loc.visible_message(span_warning(I18n.T("[] unwinds into threads!", this)), vision_distance: COMBAT_MESSAGE_RANGE);
+        loc.visible_message(span_warning(I18n.T(Tx.unwinds_into_threads, this)), vision_distance: COMBAT_MESSAGE_RANGE);
         playsound(loc, Dm.resource("sound/items/duct_tape/duct_tape_rip.ogg"), 50, TRUE, frequency: 0.5f);
         foreach (mob_living left_behind in Dm.each<mob_living>(contents))
             await left_behind.Knockdown(3 * SECONDS);

@@ -1,0 +1,12 @@
+it-contains-fruit-ready-to-be-fermented = It contains { $a1 } fruit{ $a2 } ready to be fermented.
+to-take-them-out-of = { $a1 } to take them out of { $a2 }.
+it-is-currently-open-letting-you-fill = It is currently open, letting you fill it with fruits or reagents.
+it-is-currently-closed-letting-it-fermen = It is currently closed, letting it ferment fruits or draw reagents from its tap.
+added-fruit = added fruit
+added-fruit-2 = added { $a1 } fruit{ $a2 }
+empty = empty!
+emptied = emptied { $a1 }
+its-full = it's full!
+cant-ferment-this = can't ferment this!
+cant-take-from-bag = can't take from bag!
+cant-take-fruit = can't take fruit!

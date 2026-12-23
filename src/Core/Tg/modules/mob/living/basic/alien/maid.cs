@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_alien_maid;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,9 +34,9 @@ public partial class mob_living_basic_alien_maid : mob_living_basic_alien
 
         await target.wash(CLEAN_SCRUB);
         if (target is obj_effect_decal_cleanable)
-            visible_message(span_notice(I18n.T("[] cleans up \\the [].", this, target)));
+            visible_message(span_notice(I18n.T(Tx.cleans_up, this, target)));
         else
-            visible_message(span_notice(I18n.T("[] polishes \\the [].", this, target)));
+            visible_message(span_notice(I18n.T(Tx.polishes, this, target)));
         return BASIC_MOB_END_ATTACK_CHAIN_COOLDOWN;
     }
 }

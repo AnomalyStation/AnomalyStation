@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_stamps;
 
 namespace Anomaly.Core.Tg;
 
@@ -15,7 +16,7 @@ public partial class obj_item_stamp : obj_item
     // tg: code/modules/paperwork/stamps.dm:17
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] stamps 'VOID' on [] forehead, then promptly falls over, dead.", user, user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.stamps_void_on_forehead_then_promptly_fa, user, user.p_their())));
         playsound(this, Dm.resource("sound/items/handling/standard_stamp.ogg"), 50, vary: TRUE);
         return OXYLOSS;
     }

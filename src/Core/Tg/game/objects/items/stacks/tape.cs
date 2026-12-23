@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_tape;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_stack_medical_wrap_sticky_tape : obj_item_stack_me
             object new_tape_gag = Dm.@new(tape_gag, this);
             await user.put_in_hands(new_tape_gag as obj_item);
             await use(1);
-            to_chat(user, span_notice(I18n.T("You rip off a piece of tape.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_rip_off_a_piece_of_tape)));
             playsound(user, Dm.resource("sound/items/duct_tape/duct_tape_snap.ogg"), 50, TRUE);
             return TRUE;
         }
@@ -45,7 +46,7 @@ public partial class obj_item_stack_medical_wrap_sticky_tape : obj_item_stack_me
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You could rip a piece off by using an empty hand.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_rip_a_piece_off_by)));
         return dot;
     }
 
@@ -58,11 +59,11 @@ public partial class obj_item_stack_medical_wrap_sticky_tape : obj_item_stack_me
 
         if (Dm.eq((target.get_embed() as datum)?.type, conferred_embed))
         {
-            to_chat(user, span_warning(I18n.T("[] is already coated in []!", target, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_coated_in, target, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] begins wrapping [] with [].", user, target, this)), span_notice(I18n.T("You begin wrapping [] with [].", target, this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_wrapping_with, user, target, this)), span_notice(I18n.T(Tx.you_begin_wrapping_with, target, this)));
         playsound(user, Dm.resource("sound/items/duct_tape/duct_tape_rip.ogg"), 50, TRUE);
 
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: target)))
@@ -73,7 +74,7 @@ public partial class obj_item_stack_medical_wrap_sticky_tape : obj_item_stack_me
         if (istype(target, typeof(obj_item_clothing_gloves_fingerless)))
         {
             var O = Dm.@new<obj_item_clothing_gloves_tackler_offbrand>();
-            to_chat(user, span_notice(I18n.T("You turn [] into [] with [].", target, O, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_turn_into_with, target, O, this)));
             QDEL_NULL(ref target);
             await user.put_in_hands(O);
             return ITEM_INTERACT_SUCCESS;
@@ -81,13 +82,13 @@ public partial class obj_item_stack_medical_wrap_sticky_tape : obj_item_stack_me
 
         if (Dm.eq((target.get_embed() as datum)?.type, conferred_embed))
         {
-            to_chat(user, span_warning(I18n.T("[] is already coated in []!", target, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_coated_in, target, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         target.set_embed(conferred_embed);
-        to_chat(user, span_notice(I18n.T("You finish wrapping [] with [].", target, this)));
-        target.name = I18n.T("[] []", prefix, target.name);
+        to_chat(user, span_notice(I18n.T(Tx.you_finish_wrapping_with, target, this)));
+        target.name = I18n.T(Tx.text, prefix, target.name);
 
         if (target is obj_item_grenade sticky_bomb)
             sticky_bomb.sticky = TRUE;
@@ -122,11 +123,11 @@ public partial class obj_item_stack_medical_wrap_sticky_tape_duct : obj_item_sta
 
             if (!Dm.truthy(robot_is_damaged))
             {
-                user.balloon_alert(user, I18n.T("[] is not damaged!", robotic_pal));
+                user.balloon_alert(user, I18n.T(Tx.is_not_damaged, robotic_pal));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            user.visible_message(span_notice(I18n.T("[] begins repairing [] with [].", user, robotic_pal, this)), span_notice(I18n.T("You begin repairing [] with [].", robotic_pal, this)));
+            user.visible_message(span_notice(I18n.T(Tx.begins_repairing_with, user, robotic_pal, this)), span_notice(I18n.T(Tx.you_begin_repairing_with, robotic_pal, this)));
             playsound(user, Dm.resource("sound/items/duct_tape/duct_tape_rip.ogg"), 50, TRUE);
 
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: robotic_pal)))
@@ -134,7 +135,7 @@ public partial class obj_item_stack_medical_wrap_sticky_tape_duct : obj_item_sta
 
             await robotic_pal.adjust_brute_loss(-object_repair_value);
             await use(1);
-            to_chat(user, span_notice(I18n.T("You finish repairing [] with [].", interacting_with, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_finish_repairing_with, interacting_with, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -143,7 +144,7 @@ public partial class obj_item_stack_medical_wrap_sticky_tape_duct : obj_item_sta
 
         if (HAS_TRAIT(interacting_with, TRAIT_DUCT_TAPE_UNREPAIRABLE))
         {
-            user.balloon_alert(user, I18n.T("cannot be repaired with duct tape!"));
+            user.balloon_alert(user, I18n.T(Tx.cannot_be_repaired_with_duct_tape));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -153,11 +154,11 @@ public partial class obj_item_stack_medical_wrap_sticky_tape_duct : obj_item_sta
 
         if (!object_is_damaged)
         {
-            user.balloon_alert(user, I18n.T("[] is not damaged!", object_to_repair));
+            user.balloon_alert(user, I18n.T(Tx.is_not_damaged, object_to_repair));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] begins repairing [] with [].", user, object_to_repair, this)), span_notice(I18n.T("You begin repairing [] with [].", object_to_repair, this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_repairing_with, user, object_to_repair, this)), span_notice(I18n.T(Tx.you_begin_repairing_with, object_to_repair, this)));
         playsound(user, Dm.resource("sound/items/duct_tape/duct_tape_rip.ogg"), 50, TRUE);
 
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: object_to_repair)))
@@ -169,7 +170,7 @@ public partial class obj_item_stack_medical_wrap_sticky_tape_duct : obj_item_sta
             await object_to_repair.repair_damage(object_repair_value);
 
         await use(1);
-        to_chat(user, span_notice(I18n.T("You finish repairing [] with [].", interacting_with, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_finish_repairing_with, interacting_with, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 }

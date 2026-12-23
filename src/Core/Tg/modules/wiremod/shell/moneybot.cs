@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_moneybot;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_structure_money_bot : obj_structure
             return null;
         await set_anchored(Dm.not(anchored));
         tool.play_tool_sound(this);
-        balloon_alert(user, Dm.truthy(anchored) ? I18n.T("secured") : I18n.T("unsecured"));
+        balloon_alert(user, Dm.truthy(anchored) ? I18n.T(Tx.secured) : I18n.T(Tx.unsecured));
         return TRUE;
     }
 }
@@ -188,12 +189,12 @@ public partial class obj_item_circuit_component_money_bot : obj_item_circuit_com
         object amount_to_insert = item.get_item_credit_value();
         if (!Dm.truthy(amount_to_insert))
         {
-            balloon_alert(attacker, I18n.T("this has no value!"));
+            balloon_alert(attacker, I18n.T(Tx.this_has_no_value));
             return;
         }
 
         attached_bot.add_money(amount_to_insert);
-        balloon_alert(attacker, I18n.T("inserted [] [].", amount_to_insert, MONEY_NAME));
+        balloon_alert(attacker, I18n.T(Tx.inserted, amount_to_insert, MONEY_NAME));
         money_input.set_output(amount_to_insert);
         entity.set_output(attacker);
         money_trigger.set_output(COMPONENT_SIGNAL);

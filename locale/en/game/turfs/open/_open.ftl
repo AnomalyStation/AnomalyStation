@@ -1,0 +1,13 @@
+you-slipped-on = You slipped on \the { $a1 }!
+you-slipped = You slipped!
+there-is-already-a-catwalk-here = There is already a catwalk here!
+you-construct-a-catwalk = You construct a catwalk.
+you-need-two-rods-to-build-a = You need two rods to build a catwalk!
+you-construct-a-lattice = You construct a lattice.
+you-need-one-rod-to-build-a = You need one rod to build a lattice.
+needs-support-place-rods = needs support, place rods!
+need-a-floor-tile-to-build = need a floor tile to build!
+no-tram-base = no tram base!
+no-tile = no tile!
+there-is-no-transport-frame-to-attach = There is no transport frame to attach the anchor!
+not-enough-titanium = not enough titanium!

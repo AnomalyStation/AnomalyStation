@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wizard_imposter;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_round_event_wizard_imposter : datum_round_event_wizar
             if (mind.current is not mob_living_carbon_human wizard)
                 continue;
             var master = mind.has_antag_datum(typeof(datum_antagonist_wizard)) as datum_antagonist_wizard;
-            var chosen_one = await SSpolling.poll_ghost_candidates(I18n.T("Would you like to be an []?", span_notice(I18n.T("imposter wizard"))),
+            var chosen_one = await SSpolling.poll_ghost_candidates(I18n.T(Tx.would_you_like_to_be_an, span_notice(I18n.T(Tx.imposter_wizard))),
                 check_jobban: ROLE_WIZARD, alert_pic: typeof(obj_item_clothing_head_wizard), jump_target: wizard, role_name_text: "imposter wizard", amount_to_pick: 1) as mob_dead_observer;
             if (chosen_one == null)
                 return null;

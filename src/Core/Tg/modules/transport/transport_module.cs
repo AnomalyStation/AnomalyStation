@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_transport_module;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_structure_transport_linear : obj_structure_transport
         object dot = base.Initialize(mapload, __extra);
         // Yes if it's VV'd it won't be accurate but it probably shouldn't ever be
         if (Dm.truthy(radial_travel))
-            Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T("Send Transport"))));
+            Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("lmb_text", I18n.T(Tx.send_transport))));
 
         ADD_TRAIT(this, TRAIT_CHASM_STOPPER, INNATE_TRAIT);
         set_movement_registrations();
@@ -354,7 +355,7 @@ public partial class obj_structure_transport_linear : obj_structure_transport
 
                 foreach (mob_living crushed in Dm.each<mob_living>(dest_turf.contents))
                 {
-                    to_chat(crushed, span_userdanger(I18n.T("You are crushed by []!", this)));
+                    to_chat(crushed, span_userdanger(I18n.T(Tx.you_are_crushed_by, this)));
                     if (Dm.truthy(violent_landing))
                     {
                         // Violent landing = gibbed. But the nicest kind of gibbing, keeping everything intact.
@@ -432,14 +433,14 @@ public partial class obj_structure_transport_linear : obj_structure_transport
                         {
                             if (Dm.truthy(victim_structure.anchored) && Dm.eq(Dm.initial(victim_structure, nameof(victim_structure.anchored)), TRUE))
                             {
-                                visible_message(span_danger(I18n.T("[] smashes through []!", this, victim_structure)));
+                                visible_message(span_danger(I18n.T(Tx.smashes_through, this, victim_structure)));
                                 await victim_structure.deconstruct(FALSE);
                             }
                             else
                             {
                                 if (throw_target == null)
                                     throw_target = get_edge_target_turf(this, turn(Dm.num(travel_direction), Dm.num(pick(45, -45)))) as atom;
-                                visible_message(span_danger(I18n.T("[] violently rams [] out of the way!", this, victim_structure)));
+                                visible_message(span_danger(I18n.T(Tx.violently_rams_out_of_the_way, this, victim_structure)));
                                 victim_structure.anchored = FALSE;
                                 await victim_structure.take_damage(rand(20, 25) * collision_lethality);
                                 await victim_structure.throw_at(throw_target, 200 * collision_lethality, 4 * collision_lethality);
@@ -459,7 +460,7 @@ public partial class obj_structure_transport_linear : obj_structure_transport
                     if (victim_machine.layer >= LOW_OBJ_LAYER) //avoids stuff that is probably flush with the ground
                     {
                         playsound(this, Dm.resource("sound/effects/bang.ogg"), 50, TRUE);
-                        visible_message(span_danger(I18n.T("[] smashes through []!", this, victim_machine)));
+                        visible_message(span_danger(I18n.T(Tx.smashes_through, this, victim_machine)));
                         qdel(victim_machine);
                     }
                 }
@@ -489,7 +490,7 @@ public partial class obj_structure_transport_linear : obj_structure_transport
 
                     if (Dm.truthy(datum_transport_controller_linear.ignored_smashthroughs[victim_living.type]))
                         continue;
-                    to_chat(victim_living, span_userdanger(I18n.T("[] collides into you!", this)));
+                    to_chat(victim_living, span_userdanger(I18n.T(Tx.collides_into_you, this)));
                     victim_living.SEND_SIGNAL(COMSIG_LIVING_HIT_BY_TRAM, Dm.list(victim_living, this));
                     playsound(this, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
                     float damage = 0;
@@ -774,7 +775,7 @@ public partial class obj_structure_transport_linear : obj_structure_transport
         add_fingerprint(user);
         if (!Dm.truthy(length(possible_directions)))
         {
-            balloon_alert(user, I18n.T("elevator out of service!"));
+            balloon_alert(user, I18n.T(Tx.elevator_out_of_service));
             return;
         }
 
@@ -794,7 +795,7 @@ public partial class obj_structure_transport_linear : obj_structure_transport
         if (result != null && !Dm.eq(result, "Cancel") && Dm.truthy(Dm.bitand(transport_controller_datum.controller_status, CONTROLS_LOCKED)))
         {
             // Only show this message if they actually wanted to move
-            balloon_alert(user, I18n.T("elevator controls locked!"));
+            balloon_alert(user, I18n.T(Tx.elevator_controls_locked));
             return;
         }
         switch (result)
@@ -906,10 +907,10 @@ public partial class obj_structure_transport_linear : obj_structure_transport
     public virtual void show_fluff_message(object direction = null, mob user = null)
     {
         if (Dm.eq(direction, UP))
-            user.visible_message(span_notice(I18n.T("[] moves the lift upwards.", user)), span_notice(I18n.T("You move the lift upwards.")));
+            user.visible_message(span_notice(I18n.T(Tx.moves_the_lift_upwards, user)), span_notice(I18n.T(Tx.you_move_the_lift_upwards)));
 
         if (Dm.eq(direction, DOWN))
-            user.visible_message(span_notice(I18n.T("[] moves the lift downwards.", user)), span_notice(I18n.T("You move the lift downwards.")));
+            user.visible_message(span_notice(I18n.T(Tx.moves_the_lift_downwards, user)), span_notice(I18n.T(Tx.you_move_the_lift_downwards)));
     }
 }
 
@@ -952,7 +953,7 @@ public partial class obj_structure_transport_linear_debug : obj_structure_transp
         if (result != null && !Dm.eq(result, "Cancel") && Dm.truthy(Dm.bitand(transport_controller_datum.controller_status, CONTROLS_LOCKED)))
         {
             // Only show this message if they actually wanted to move
-            balloon_alert(user, I18n.T("elevator controls locked!"));
+            balloon_alert(user, I18n.T(Tx.elevator_controls_locked));
             return;
         }
 

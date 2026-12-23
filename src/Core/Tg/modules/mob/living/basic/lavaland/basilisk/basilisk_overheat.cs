@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_basilisk_basilisk_overheat;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_status_effect_basilisk_overheat : datum_status_effect
         if (!Dm.truthy(dot) || !(owner is mob_living_basic_mining_basilisk) || IS_UNCONSCIOUS_OR_CRIT(owner))
             return FALSE;
         mob_living_basic_mining_basilisk hot_stuff = owner as mob_living_basic_mining_basilisk;
-        hot_stuff.visible_message(span_warning(I18n.T("[] is getting fired up!", hot_stuff)));
+        hot_stuff.visible_message(span_warning(I18n.T(Tx.is_getting_fired_up, hot_stuff)));
         await hot_stuff.fully_heal();
         hot_stuff.icon_living = "basilisk_alert";
         hot_stuff.icon_state = "basilisk_alert";
@@ -58,7 +59,7 @@ public partial class datum_status_effect_basilisk_overheat : datum_status_effect
 
         if (IS_UNCONSCIOUS_OR_CRIT(hot_stuff))
             return dot;
-        hot_stuff.visible_message(span_notice(I18n.T("[] seems to have cooled down.", hot_stuff)));
+        hot_stuff.visible_message(span_notice(I18n.T(Tx.seems_to_have_cooled_down, hot_stuff)));
         obj_effect_particle_effect_fluid_smoke poof = Dm.@new<obj_effect_particle_effect_fluid_smoke>(get_turf(hot_stuff));
         poof.lifetime = 2 * SECONDS;
         return dot;

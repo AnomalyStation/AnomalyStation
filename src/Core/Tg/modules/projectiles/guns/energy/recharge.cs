@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_energy_recharge;
 
 namespace Anomaly.Core.Tg;
 
@@ -127,7 +128,7 @@ public partial class obj_item_gun_energy_recharge : obj_item_gun_energy
         if (!Dm.truthy(suppressed) && Dm.truthy(recharge_sound))
             playsound(loc, recharge_sound, 60, TRUE);
         else
-            to_chat(loc, span_warning(I18n.T("[] silently charges up.", this)));
+            to_chat(loc, span_warning(I18n.T(Tx.silently_charges_up, this)));
         update_appearance();
     }
 
@@ -175,7 +176,7 @@ public partial class obj_item_gun_energy_recharge_fisher : obj_item_gun_energy_r
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_examine_lore),
-            Dm.named("lore", I18n.T("The SC/FISHER is an illegally-modified kinetic accelerator that's been cut down and refit into a miniature energy gun chassis, optimized for temporary, but effective, electronic warfare.<br><br>The reengineered kinetic accelerator central to the SC/FISHER's functionality has been modified for its kinetic bolts to <b>temporarily disrupt flashlights, cameras, APCs, and pAI speech modules</b>, in return for dealing no damage. This effect works longer against targets struck with the SC/FISHER either in melee or by having it thrown at them, but you probably shouldn't be throwing it at people.<br><br>While some would argue that sacrificing damage for a light-disrupting, fixture-breaking gimmick makes the SC/FISHER a dead-end in equipment development, others argue that it is both amusing and tactically sound to be able to shoot at light sources and pesky pAIs to disrupt their function.<br><br>Caveat emptor."))));
+            Dm.named("lore", I18n.T(Tx.the_sc_fisher_is_an_illegally_modified))));
         return dot;
     }
 

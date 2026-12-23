@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_bone_repair;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class datum_surgery_operation_limb_repair_dislocation : datum_sur
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:23
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("the limb must be dislocated")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.the_limb_must_be_dislocated)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:26
@@ -60,10 +61,10 @@ public partial class datum_surgery_operation_limb_repair_dislocation : datum_sur
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to reset the dislocation in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to reset the dislocation in [] with [].", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] begins to reset the dislocation in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("Your [] aches with pain!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_reset_the_dislocation_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_reset_the_dislocation_in_with, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.begins_to_reset_the_dislocation_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.your_aches_with_pain, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:43
@@ -79,10 +80,10 @@ public partial class datum_surgery_operation_limb_repair_dislocation : datum_sur
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully reset the dislocation in [].", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully resets the dislocation in []!", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully resets the dislocation in []!", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("Your [] feels much better now!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_successfully_reset_the_dislocation_i, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_resets_the_dislocation_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_resets_the_dislocation_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.your_feels_much_better_now, limb.plaintext_zone));
         return null;
     }
 
@@ -93,10 +94,10 @@ public partial class datum_surgery_operation_limb_repair_dislocation : datum_sur
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You fail to reset the dislocation in [], causing further damage!", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] fails to reset the dislocation in [], causing further damage!", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] fails to reset the dislocation in []!", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("The pain in your [] intensifies!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_fail_to_reset_the_dislocation_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.fails_to_reset_the_dislocation_in_causin, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.fails_to_reset_the_dislocation_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.the_pain_in_your_intensifies, limb.plaintext_zone));
         await limb.receive_damage(25, damage_source: tool);
     }
 }
@@ -126,7 +127,7 @@ public partial class datum_surgery_operation_limb_repair_hairline : datum_surger
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:90
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("the limb must have a hairline fracture")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.the_limb_must_have_a_hairline_fracture)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:93
@@ -145,10 +146,10 @@ public partial class datum_surgery_operation_limb_repair_hairline : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to repair the fracture in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to repair the fracture in [] with [].", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] begins to repair the fracture in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("Your [] aches with pain!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_repair_the_fracture_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_repair_the_fracture_in_with, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.begins_to_repair_the_fracture_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.your_aches_with_pain, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:108
@@ -161,9 +162,9 @@ public partial class datum_surgery_operation_limb_repair_hairline : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully repair the fracture in [].", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully repairs the fracture in []!", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully repairs the fracture in []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_successfully_repair_the_fracture_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_repairs_the_fracture_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_repairs_the_fracture_in, surgeon, FORMAT_LIMB_OWNER(limb))));
         return null;
     }
 }
@@ -193,7 +194,7 @@ public partial class datum_surgery_operation_limb_reset_compound : datum_surgery
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:142
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("the limb must have a compound fracture")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.the_limb_must_have_a_compound_fracture)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:145
@@ -213,10 +214,10 @@ public partial class datum_surgery_operation_limb_reset_compound : datum_surgery
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to reset the bone in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to reset the bone in [] with [].", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] begins to reset the bone in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("The aching pain in your [] is overwhelming!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_reset_the_bone_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_reset_the_bone_in_with, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.begins_to_reset_the_bone_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.the_aching_pain_in_your_is_overwhelming, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:161
@@ -230,9 +231,9 @@ public partial class datum_surgery_operation_limb_reset_compound : datum_surgery
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully reset the bone in [].", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully resets the bone in [] with []!", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] successfully resets the bone in []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_successfully_reset_the_bone_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_resets_the_bone_in_with, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.successfully_resets_the_bone_in, surgeon, FORMAT_LIMB_OWNER(limb))));
         return null;
     }
 }
@@ -262,7 +263,7 @@ public partial class datum_surgery_operation_limb_repair_compound : datum_surger
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:194
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("the limb's compound fracture has been reset")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.the_limbs_compound_fracture_has_been_res)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:197
@@ -282,10 +283,10 @@ public partial class datum_surgery_operation_limb_repair_compound : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to repair the fracture in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to repair the fracture in [] with [].", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] begins to repair the fracture in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("The aching pain in your [] is overwhelming!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_repair_the_fracture_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_repair_the_fracture_in_with, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.begins_to_repair_the_fracture_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.the_aching_pain_in_your_is_overwhelming, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:213
@@ -297,9 +298,9 @@ public partial class datum_surgery_operation_limb_repair_compound : datum_surger
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully repair the fracture in [].", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully repairs the fracture in [] with []!", surgeon, FORMAT_LIMB_OWNER(limb), tool)),
-            span_notice(I18n.T("[] successfully repairs the fracture in []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_successfully_repair_the_fracture_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_repairs_the_fracture_in_wit, surgeon, FORMAT_LIMB_OWNER(limb), tool)),
+            span_notice(I18n.T(Tx.successfully_repairs_the_fracture_in, surgeon, FORMAT_LIMB_OWNER(limb))));
         return null;
     }
 }
@@ -329,7 +330,7 @@ public partial class datum_surgery_operation_limb_prepare_cranium_repair : datum
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:244
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("the cranium must be fractured")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.the_cranium_must_be_fractured)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:247
@@ -349,10 +350,10 @@ public partial class datum_surgery_operation_limb_prepare_cranium_repair : datum
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to discard the smaller skull debris in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to discard the smaller skull debris in []...", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to poke around in []...", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("Your brain feels like it's getting stabbed by little shards of glass!"));
+            span_notice(I18n.T(Tx.you_begin_to_discard_the_smaller_skull, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_discard_the_smaller_skull_debr, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_poke_around_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.your_brain_feels_like_its_getting_stabbe));
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:263
@@ -392,7 +393,7 @@ public partial class datum_surgery_operation_limb_repair_cranium : datum_surgery
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:289
     public override object all_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("the debris has been cleared from the cranial fissure")), base.all_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.the_debris_has_been_cleared_from_the)), base.all_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:292
@@ -412,11 +413,11 @@ public partial class datum_surgery_operation_limb_repair_cranium : datum_surgery
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to repair []'s skull as best you can...", (object)limb.owner ?? limb)),
-            span_notice(I18n.T("[] begins to repair []'s skull with [].", surgeon, (object)limb.owner ?? limb, tool)),
-            span_notice(I18n.T("[] begins to repair []'s skull.", surgeon, (object)limb.owner ?? limb)));
+            span_notice(I18n.T(Tx.you_begin_to_repair_s_skull_as, (object)limb.owner ?? limb)),
+            span_notice(I18n.T(Tx.begins_to_repair_s_skull_with, surgeon, (object)limb.owner ?? limb, tool)),
+            span_notice(I18n.T(Tx.begins_to_repair_s_skull, surgeon, (object)limb.owner ?? limb)));
 
-        await display_pain(limb.owner, I18n.T("You can feel pieces of your skull rubbing against your brain!"));
+        await display_pain(limb.owner, I18n.T(Tx.you_can_feel_pieces_of_your_skull));
     }
 
     // tg: code/modules/surgery/operations/operation_bone_repair.dm:309
@@ -429,9 +430,9 @@ public partial class datum_surgery_operation_limb_repair_cranium : datum_surgery
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully repair []'s skull.", (object)limb.owner ?? limb)),
-            span_notice(I18n.T("[] successfully repairs []'s skull with [].", surgeon, (object)limb.owner ?? limb, tool)),
-            span_notice(I18n.T("[] successfully repairs []'s skull.", surgeon, (object)limb.owner ?? limb)));
+            span_notice(I18n.T(Tx.you_successfully_repair_s_skull, (object)limb.owner ?? limb)),
+            span_notice(I18n.T(Tx.successfully_repairs_s_skull_with, surgeon, (object)limb.owner ?? limb, tool)),
+            span_notice(I18n.T(Tx.successfully_repairs_s_skull, surgeon, (object)limb.owner ?? limb)));
         return null;
     }
 }

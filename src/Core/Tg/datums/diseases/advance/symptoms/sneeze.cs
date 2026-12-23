@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_sneeze;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_symptom_sneeze : datum_symptom
             await active_disease.airborne_spread(spread_range: this.spread_range, force_spread: TRUE, require_facing: TRUE);
             if (Dm.truthy(cartoon_sneezing)) //Yeah, this can fling you around even if you have a space suit helmet on. It's, uh, bluespace snot, yeah.
             {
-                to_chat(affected_mob, span_userdanger(I18n.T("You are launched violently backwards by an all-mighty sneeze!")));
+                to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_are_launched_violently_backwards_by)));
                 float sneeze_distance = rand(2, 4); //twice as far as a normal baseball bat strike will fling you
                 turf target = get_ranged_target_turf(affected_mob, REVERSE_DIR(affected_mob.dir), sneeze_distance) as turf;
                 await affected_mob.throw_at(target, sneeze_distance, rand(1, 4)); //with the wounds update, sneezing at 7 speed was causing peoples bones to spontaneously explode, turning cartoonish sneezing into a nightmarishly lethal GBS 2.0 outbreak

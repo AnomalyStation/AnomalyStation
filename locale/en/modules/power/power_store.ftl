@@ -1,0 +1,11 @@
+this-one-has-a-rating-of = {" "}This one has a rating of { $a1 }{ $a2 }.
+and-you-should-not-swallow-it = , and you should not swallow it
+this-seems-to-be-faulty = This { $a1 } seems to be faulty!
+the-charge-meter-reads = The charge meter reads { $a1 }%.
+is-licking-the-electrodes-of-it-looks = { $a1 } is licking the electrodes of { $a2 }! It looks like { $a3 } trying to commit suicide!
+chickens-out = { $a1 } chickens out!
+theres-not-enough-charge-in-to-kill = There's not enough charge in { $a1 } to kill you!
+out-of-charge = out of charge!
+you-begin-clumsily-channeling-power-from = You begin clumsily channeling power from { $a1 } into your body.
+stomach-removed = stomach removed!?
+your-charge-is-full = your charge is full!

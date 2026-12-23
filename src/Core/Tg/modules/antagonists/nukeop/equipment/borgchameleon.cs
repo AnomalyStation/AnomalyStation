@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nukeop_equipment_borgchameleon;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,10 +69,10 @@ public partial class obj_item_borg_chameleon : obj_item
             if (isturf(borg.loc))
                 await toggle(borg);
             else
-                to_chat(user, span_warning(I18n.T("You can't use [] while inside something!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_use_while_inside_something, this)));
         }
         else
-            to_chat(user, span_warning(I18n.T("You need at least [] of charge in your cell to use []!", display_energy(ACTIVATION_COST), this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_of_charge_in, display_energy(ACTIVATION_COST), this)));
         return null;
     }
 
@@ -81,30 +82,30 @@ public partial class obj_item_borg_chameleon : obj_item
         if (Dm.truthy(active))
         {
             playsound(this, Dm.resource("sound/effects/pop.ogg"), 100, TRUE, -6);
-            to_chat(user, span_notice(I18n.T("You deactivate the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_deactivate_the, this)));
             deactivate(user);
         }
         else
         {
             if (Dm.truthy(animation_playing))
             {
-                to_chat(user, span_notice(I18n.T("the [] is recharging.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.the_is_recharging, this)));
                 return;
             }
             animation_playing = TRUE;
-            to_chat(user, span_notice(I18n.T("You activate the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_the, this)));
             playsound(this, Dm.resource("sound/effects/seedling_chargeup.ogg"), 100, TRUE, -6);
             apply_wibbly_filters(user);
             var cell = (obj_item_stock_parts_power_store)user.cell;
             if (Dm.truthy(await do_after(user, 5 * SECONDS, user, cog_icon: null)) && Dm.truthy(await cell.use(ACTIVATION_COST)))
             {
                 playsound(this, Dm.resource("sound/effects/bamf.ogg"), 100, TRUE, -6);
-                to_chat(user, span_notice(I18n.T("You are now disguised as the Nanotrasen engineering borg \"[]\".", friendlyName)));
+                to_chat(user, span_notice(I18n.T(Tx.you_are_now_disguised_as_the_nanotrasen, friendlyName)));
                 activate(user);
             }
             else
             {
-                to_chat(user, span_warning(I18n.T("The chameleon field fizzles.")));
+                to_chat(user, span_warning(I18n.T(Tx.the_chameleon_field_fizzles)));
                 do_sparks(3, FALSE, user);
             }
             remove_wibbly_filters(user);
@@ -170,7 +171,7 @@ public partial class obj_item_borg_chameleon : obj_item
     {
         if (Dm.truthy(active))
         {
-            to_chat(user, span_danger(I18n.T("Your chameleon field deactivates.")));
+            to_chat(user, span_danger(I18n.T(Tx.your_chameleon_field_deactivates)));
             deactivate(user);
         }
     }

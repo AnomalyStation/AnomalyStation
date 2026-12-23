@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_sweets;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_food_bubblegum : obj_item_food
     // tg: code/modules/food_and_drinks/food/sweets.dm:207
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] swallows []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.swallows_it_looks_like_trying_to_commit, user, this, user.p_theyre())));
         qdel(this);
         return TOXLOSS;
     }
@@ -118,7 +119,7 @@ public partial class obj_item_food_bubblegum_bubblegum : obj_item_food_bubblegum
         if (prob(15))
             await victim.cause_hallucination(typeof(datum_hallucination_oh_yeah), "bubblegum bubblegum", Dm.named("haunt_them", TRUE));
         else
-            to_chat(victim, span_warning(Dm.text("[]", pick(I18n.T("You hear faint whispers."), I18n.T("You smell ash."), I18n.T("You feel hot."), I18n.T("You hear a roar in the distance.")))));
+            to_chat(victim, span_warning(Dm.text("[]", pick(I18n.T(Tx.you_hear_faint_whispers), I18n.T(Tx.you_smell_ash), I18n.T(Tx.you_feel_hot), I18n.T(Tx.you_hear_a_roar_in_the_distance)))));
     }
 
     // tg: code/modules/food_and_drinks/food/sweets.dm:261  (BUBBLEGUM_HALLUCINATION_LINES, __HELPERS/hallucinations.dm:296, expanded inline)

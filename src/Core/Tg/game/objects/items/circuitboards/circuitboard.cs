@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_circuitboards_circuitboard;
 
 namespace Anomaly.Core.Tg;
 
@@ -115,7 +116,7 @@ public partial class obj_item_circuitboard_machine : obj_item_circuitboard
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(LAZYLEN(req_components)))
         {
-            Dm.append(ref dot, span_info(I18n.T("It requires no components.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_requires_no_components)));
             return dot;
         }
 
@@ -163,10 +164,10 @@ public partial class obj_item_circuitboard_machine : obj_item_circuitboard
             //append decoded name to final result
             if (component_name == null)
                 stack_trace(Dm.text("[] was an invalid component", component_path), "code/game/objects/items/circuitboards/circuitboard.dm", 202);
-            Dm.append(ref nice_list, I18n.T("[] []\\s", component_amount, component_name));
+            Dm.append(ref nice_list, I18n.T(Tx.text, component_amount, component_name));
         }
 
-        Dm.append(ref dot, span_info(I18n.T("It requires [].", english_list(nice_list))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.it_requires, english_list(nice_list))));
         return dot;
     }
 

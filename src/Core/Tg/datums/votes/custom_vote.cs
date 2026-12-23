@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_votes_custom_vote;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class datum_vote_custom_vote : datum_vote
                 return FALSE;
             default:
                 stack_trace(Dm.text("Got '[]' in create_vote() for custom voting.", custom_count_method), "code/datums/votes/custom_vote.dm", 46);
-                to_chat(vote_creator, span_boldwarning(I18n.T("Unknown choice method. Contact a coder.")));
+                to_chat(vote_creator, span_boldwarning(I18n.T(Tx.unknown_choice_method_contact_a_coder)));
                 return FALSE;
         }
 
@@ -94,7 +95,7 @@ public partial class datum_vote_custom_vote : datum_vote
                 return FALSE;
             default:
                 stack_trace(Dm.text("Got '[]' in create_vote() for custom voting.", custom_win_method), "code/datums/votes/custom_vote.dm", 66);
-                to_chat(vote_creator, span_boldwarning(I18n.T("Unknown winner method. Contact a coder.")));
+                to_chat(vote_creator, span_boldwarning(I18n.T(Tx.unknown_winner_method_contact_a_coder)));
                 return FALSE;
         }
 

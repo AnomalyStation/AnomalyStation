@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_influences;
 
 namespace Anomaly.Core.Tg;
 
@@ -134,7 +135,7 @@ public partial class obj_effect_heretic_influence : obj_effect
         if (user is not mob_living living || !Dm.truthy(user.mind?.has_antag_datum(typeof(datum_antagonist_heretic))))
             return DmTask<object>.FromResult(SECONDARY_ATTACK_CALL_NORMAL);
         if (Dm.truthy(being_drained))
-            loc.balloon_alert(user, I18n.T("already being drained!"));
+            loc.balloon_alert(user, I18n.T(Tx.already_being_drained));
         else
             Waiting.Detach(drain_influence(living, 1));
         return DmTask<object>.FromResult(SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN);
@@ -163,7 +164,7 @@ public partial class obj_effect_heretic_influence : obj_effect
     public async DmTask drain_influence(mob_living user, float knowledge_to_gain, float drain_speed = HERETIC_RIFT_DEFAULT_DRAIN_SPEED)
     {
         being_drained = TRUE;
-        loc.balloon_alert(user, I18n.T("draining influence..."));
+        loc.balloon_alert(user, I18n.T(Tx.draining_influence));
         var overlay = (mutable_appearance)mutable_appearance("icons/mob/effects/heretic_aura.dmi", "heretic_eye_dripping");
         if (drain_speed < HERETIC_RIFT_DEFAULT_DRAIN_SPEED)
         {
@@ -173,11 +174,11 @@ public partial class obj_effect_heretic_influence : obj_effect
         if (!Dm.truthy(await do_after(user, drain_speed, this, cog_icon: null)))
         {
             being_drained = FALSE;
-            loc.balloon_alert(user, I18n.T("interrupted!"));
+            loc.balloon_alert(user, I18n.T(Tx.interrupted));
             user.cut_overlay(overlay);
             return;
         }
-        loc.balloon_alert(user, I18n.T("influence drained"));
+        loc.balloon_alert(user, I18n.T(Tx.influence_drained));
         user.cut_overlay(overlay);
         if (user.mind?.has_antag_datum(typeof(datum_antagonist_heretic)) is datum_antagonist_heretic heretic)
         {
@@ -193,7 +194,7 @@ public partial class obj_effect_heretic_influence : obj_effect
         if (user != null)
         {
             to_chat(user, span_hypnophrase(Dm.text("[]", pick_list(HERETIC_INFLUENCE_FILE, "drain_message"))));
-            to_chat(user, span_warning(I18n.T("[] begins to fade into reality!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.begins_to_fade_into_reality, this)));
         }
         var illusion = Dm.@new<obj_effect_visible_heretic_influence>(drop_location());
         illusion.name = Dm.text("\\improper") + pick_list(HERETIC_INFLUENCE_FILE, "drained") + " " + format_text(name);
@@ -229,17 +230,17 @@ public partial class obj_effect_visible_heretic_influence : obj_effect
         if (Dm.truthy(result) || user is not mob_living_carbon_human human)
             return result;
         if (Dm.truthy(human.mind?.has_antag_datum(typeof(datum_antagonist_heretic))))
-            to_chat(user, span_boldwarning(I18n.T("You know better than to tempt forces out of your control!")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.you_know_better_than_to_tempt_forces)));
         else if (human.get_active_hand() is obj_item_bodypart arm)
         {
             if (prob(25))
             {
-                to_chat(user, span_userdanger(I18n.T("An otherwordly presence tears and atomizes your [] as you try to touch the hole in the very fabric of reality!", arm.name)));
+                to_chat(user, span_userdanger(I18n.T(Tx.an_otherwordly_presence_tears_and_atomiz, arm.name)));
                 if (Dm.truthy(await arm.dismember()))
                     await arm.forceMove(this);
             }
             else
-                to_chat(user, span_danger(I18n.T("You pull your hand away from the hole as the eldritch energy flails, trying to latch onto existence itself!")));
+                to_chat(user, span_danger(I18n.T(Tx.you_pull_your_hand_away_from_the)));
         }
         return TRUE;
     }
@@ -250,12 +251,12 @@ public partial class obj_effect_visible_heretic_influence : obj_effect
         if (user is not mob_living_carbon_human human)
             return null;
         if (Dm.truthy(human.mind?.has_antag_datum(typeof(datum_antagonist_heretic))))
-            to_chat(user, span_boldwarning(I18n.T("You know better than to tempt forces out of your control!")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.you_know_better_than_to_tempt_forces)));
         else if (Dm.truthy(human.can_block_magic(MAGIC_RESISTANCE_MIND)))
-            visible_message(span_danger(I18n.T("Psychic endrils lash out from [], batting ineffectively at []'s head.", this, user)));
+            visible_message(span_danger(I18n.T(Tx.psychic_endrils_lash_out_from_batting_in, this, user)));
         else
         {
-            visible_message(span_userdanger(I18n.T("Psychic tendrils lash out from [], psychically grabbing onto []'s psychically sensitive mind and tearing [] head off!", this, user, user.p_their())));
+            visible_message(span_userdanger(I18n.T(Tx.psychic_tendrils_lash_out_from_psychical, this, user, user.p_their())));
             if (human.get_bodypart(BODY_ZONE_HEAD) is obj_item_bodypart head && Dm.truthy(await head.dismember()))
                 await head.forceMove(this);
             else
@@ -273,7 +274,7 @@ public partial class obj_effect_visible_heretic_influence : obj_effect
         lines.Add(span_hypnophrase(Dm.text("[]", pick_list(HERETIC_INFLUENCE_FILE, "examine"))));
         if (user is mob_living_carbon_human human && !Dm.truthy(human.mind?.has_antag_datum(typeof(datum_antagonist_heretic))))
         {
-            lines.Add(span_userdanger(I18n.T("Your mind burns as you stare at the tear!")));
+            lines.Add(span_userdanger(I18n.T(Tx.your_mind_burns_as_you_stare_at)));
             await human.adjust_organ_loss(ORGAN_SLOT_BRAIN, 10, 190);
             await human.add_mood_event("gates_of_mansus", typeof(datum_mood_event_gates_of_mansus));
         }

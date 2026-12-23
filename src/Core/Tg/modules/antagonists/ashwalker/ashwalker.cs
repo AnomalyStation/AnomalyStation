@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_ashwalker_ashwalker;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,10 +82,10 @@ public partial class datum_team_ashwalkers : datum_team
     {
         DmList report = Dm.list();
 
-        Dm.append(report, span_header(I18n.T("An Ash Walker Tribe inhabited the wastes...</span><br>")));
+        Dm.append(report, span_header(I18n.T(Tx.an_ash_walker_tribe_inhabited_the_wastes)));
         if (Dm.truthy(length(members))) //The team is generated alongside the tendril, and it's entirely possible that nobody takes the role.
         {
-            Dm.append(report, I18n.T("The []s were:", member_name));
+            Dm.append(report, I18n.T(Tx.the_s_were, member_name));
             Dm.append(report, printplayerlist(members));
 
             var necropolis_objective = Dm.locate<datum_objective_protect_object>(objectives);
@@ -92,24 +93,24 @@ public partial class datum_team_ashwalkers : datum_team
             if (necropolis_objective != null)
             {
                 Dm.remove(ref objectives, necropolis_objective); //So we don't count it in the check for other objectives.
-                Dm.append(report, I18n.T("<b>The [] was tasked with defending the Necropolis:</b>", name));
+                Dm.append(report, I18n.T(Tx.the_was_tasked_with_defending_the_necrop, name));
                 if (Dm.truthy(necropolis_objective.check_completion()))
-                    Dm.append(report, span_greentext(span_header(I18n.T("The nest stands! Glory to the Necropolis!<br>"))));
+                    Dm.append(report, span_greentext(span_header(I18n.T(Tx.the_nest_stands_glory_to_the_necropolis))));
                 else
-                    Dm.append(report, span_redtext(span_header(I18n.T("The Necropolis was destroyed, the tribe has fallen...<br>"))));
+                    Dm.append(report, span_redtext(span_header(I18n.T(Tx.the_necropolis_was_destroyed_the_tribe_h))));
             }
 
             if (Dm.truthy(length(objectives)))
             {
-                Dm.append(report, span_header(I18n.T("The []'s other objectives were:", name)));
+                Dm.append(report, span_header(I18n.T(Tx.the_s_other_objectives_were, name)));
                 printobjectives(objectives);
             }
 
-            Dm.append(report, I18n.T("The [] managed to perform <b>[]</b> sacrifices to the Necropolis. From this, the Necropolis produced <b>[]</b> Ash Walker eggs.", name, sacrifices_made, eggs_created));
+            Dm.append(report, I18n.T(Tx.the_managed_to_perform_sacrifices_to_the, name, sacrifices_made, eggs_created));
         }
         else
         {
-            Dm.append(report, I18n.T("<b>But none of its eggs hatched!</b>"));
+            Dm.append(report, I18n.T(Tx.but_none_of_its_eggs_hatched));
         }
 
         return Dm.text("<div class='panel redborder'>[]</div>", report.Join("<br>"));

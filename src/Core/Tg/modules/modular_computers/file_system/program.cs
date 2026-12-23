@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_program;
 
 namespace Anomaly.Core.Tg;
 
@@ -144,7 +145,7 @@ public partial class datum_computer_file_program : datum_computer_file
         if (!Dm.truthy(Dm.bitand(hardware_flag, can_run_on_flags)))
         {
             if (Dm.truthy(loud) && computer != null && user != null)
-                to_chat(user, span_danger(I18n.T("\\The [] flashes a \"Hardware Error - Incompatible software\" warning.", computer)));
+                to_chat(user, span_danger(I18n.T(Tx.flashes_a_hardware_error_incompatible_so, computer)));
             return FALSE;
         }
         return TRUE;
@@ -201,7 +202,7 @@ public partial class datum_computer_file_program : datum_computer_file
             if (accesscard == null)
             {
                 if (Dm.truthy(loud) && user != null)
-                    to_chat(user, span_danger(I18n.T("\\The [] flashes an \"RFID Error - Unable to scan ID\" warning.", computer)));
+                    to_chat(user, span_danger(I18n.T(Tx.flashes_an_rfid_error_unable_to_scan, computer)));
                 return FALSE;
             }
             access = accesscard.GetAccess() as DmList;
@@ -214,7 +215,7 @@ public partial class datum_computer_file_program : datum_computer_file
         }
 
         if (Dm.truthy(loud) && user != null)
-            to_chat(user, span_danger(I18n.T("\\The [] flashes an \"Access Denied\" warning.", computer)));
+            to_chat(user, span_danger(I18n.T(Tx.flashes_an_access_denied_warning, computer)));
         return FALSE;
     }
 

@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_equipment_glands_glands_small;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_item_organ_heart_gland_access : obj_item_organ_heart_gl
     // tg: code/modules/antagonists/abductor/equipment/glands/access.dm:10
     public override async DmTask activate()
     {
-        to_chat(owner, span_notice(I18n.T("You feel like a VIP for some reason.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_feel_like_a_vip_for_some)));
         await owner.AddComponent(typeof(datum_component_simple_access), SSid_access.get_region_access_list(Dm.list(REGION_ALL_GLOBAL)), this);
     }
 }
@@ -30,7 +31,7 @@ public partial class obj_item_organ_heart_gland_blood : obj_item_organ_heart_gla
         if (!ishuman(owner) || (owner as mob_living_carbon_human).dna.species == null)
             return;
         var owner_mob = owner as mob_living_carbon_human;
-        to_chat(owner_mob, span_warning(I18n.T("You feel your blood heat up for a moment.")));
+        to_chat(owner_mob, span_warning(I18n.T(Tx.you_feel_your_blood_heat_up_for)));
         Type new_blood_reagent = get_random_reagent_id() as Type;
         // Try to find a corresponding blood type for this reagent
         datum_blood_type new_blood_type = get_blood_type(new_blood_reagent) as datum_blood_type;
@@ -117,7 +118,7 @@ public partial class obj_item_organ_heart_gland_electric : obj_item_organ_heart_
     public override async DmTask activate()
     {
         owner.visible_message(span_danger(Dm.text("[]'s skin starts emitting electric arcs!", owner)),
-            span_warning(I18n.T("You feel electric energy building up inside you!")));
+            span_warning(I18n.T(Tx.you_feel_electric_energy_building_up_ins)));
         playsound(get_turf(owner), SFX_SPARKS, 100, TRUE, -1, SHORT_RANGE_SOUND_EXTRARANGE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(zap)), rand(3 * SECONDS, 10 * SECONDS), file: "code/modules/antagonists/abductor/equipment/glands/electric.dm", line: 24);
         await DmTask.CompletedTask;
@@ -137,8 +138,8 @@ public partial class obj_item_organ_heart_gland_plasma : obj_item_organ_heart_gl
     // tg: code/modules/antagonists/abductor/equipment/glands/plasma.dm:10
     public override async DmTask activate()
     {
-        to_chat(owner, span_warning(I18n.T("You feel bloated.")));
-        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), owner, span_userdanger(I18n.T("A massive stomachache overcomes you."))), 15 * SECONDS, file: "code/modules/antagonists/abductor/equipment/glands/plasma.dm", line: 12);
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_bloated)));
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), owner, span_userdanger(I18n.T(Tx.a_massive_stomachache_overcomes_you))), 15 * SECONDS, file: "code/modules/antagonists/abductor/equipment/glands/plasma.dm", line: 12);
         _addtimer(Dm.@new<datum_callback>(this, nameof(vomit_plasma)), 20 * SECONDS, file: "code/modules/antagonists/abductor/equipment/glands/plasma.dm", line: 13);
         await DmTask.CompletedTask;
     }
@@ -179,7 +180,7 @@ public partial class obj_item_organ_heart_gland_slime : obj_item_organ_heart_gla
     // tg: code/modules/antagonists/abductor/equipment/glands/slime.dm:20
     public override async DmTask activate()
     {
-        to_chat(owner, span_warning(I18n.T("You feel nauseated!")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_nauseated)));
         await owner.vomit(VOMIT_CATEGORY_DEFAULT, lost_nutrition: 20);
 
         var new_baby_slime = Dm.@new<mob_living_basic_slime>(get_turf(owner), typeof(datum_slime_type_grey));
@@ -193,7 +194,7 @@ public partial class obj_item_organ_heart_gland_spiderman : obj_item_organ_heart
     // tg: code/modules/antagonists/abductor/equipment/glands/spider.dm:9
     public override async DmTask activate()
     {
-        to_chat(owner, span_warning(I18n.T("You feel something crawling in your skin.")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_something_crawling_in_your_skin)));
         owner.add_faction(FACTION_SPIDER);
         var spider = Dm.@new<mob_living_basic_spider_growing_spiderling>(owner.drop_location());
         spider.directive = Dm.text("Protect your nest inside [].", owner.real_name);
@@ -207,7 +208,7 @@ public partial class obj_item_organ_heart_gland_transform : obj_item_organ_heart
     // tg: code/modules/antagonists/abductor/equipment/glands/transform.dm:11
     public override async DmTask activate()
     {
-        to_chat(owner, span_notice(I18n.T("You feel unlike yourself.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_feel_unlike_yourself)));
         await randomize_human(owner as mob_living_carbon_human);
         Type species = pick(Dm.list(typeof(datum_species_human), typeof(datum_species_lizard), typeof(datum_species_moth), typeof(datum_species_fly))) as Type;
         (owner as mob_living_carbon_human).set_species(species);
@@ -220,7 +221,7 @@ public partial class obj_item_organ_heart_gland_trauma : obj_item_organ_heart_gl
     // tg: code/modules/antagonists/abductor/equipment/glands/trauma.dm:10
     public override async DmTask activate()
     {
-        to_chat(owner, span_warning(I18n.T("You feel a spike of pain in your head.")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_spike_of_pain_in)));
         if (prob(33))
             await owner.gain_trauma_type(typeof(datum_brain_trauma_special), rand(TRAUMA_RESILIENCE_BASIC, TRAUMA_RESILIENCE_LOBOTOMY));
         else if (prob(20))
@@ -236,7 +237,7 @@ public partial class obj_item_organ_heart_gland_ventcrawling : obj_item_organ_he
     // tg: code/modules/antagonists/abductor/equipment/glands/ventcrawl.dm:10
     public override async DmTask activate()
     {
-        to_chat(owner, span_notice(I18n.T("You feel very stretchy.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_feel_very_stretchy)));
         ADD_TRAIT(owner, TRAIT_VENTCRAWLER_ALWAYS, GetType());
         await DmTask.CompletedTask;
     }
@@ -248,7 +249,7 @@ public partial class obj_item_organ_heart_gland_viral : obj_item_organ_heart_gla
     // tg: code/modules/antagonists/abductor/equipment/glands/viral.dm:10
     public override async DmTask activate()
     {
-        to_chat(owner, span_warning(I18n.T("You feel sick.")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_sick)));
         var A = await random_virus(pick(2, 6), 6);
         A.carrier = TRUE;
         await owner.ForceContractDisease(A, FALSE, TRUE);

@@ -1,0 +1,13 @@
+wont-fit-in = { $a1 } won't fit in { $a2 }.
+theres-something-in = There's something in { $a1 }.
+begins-inserting-into = { $a1 } begins inserting { $a2 } into { $a3 }.
+you-start-to-insert-the-into = You start to insert the { $a1 } into { $a2 }.
+begins-tearing-at = { $a1 } begins tearing at { $a2 }.
+you-start-to-rip-into = You start to rip into { $a1 }.
+you-cant-seem-to-insert-into = You can't seem to insert { $a1 } into { $a2 }.
+you-slip-inside = You slip { $a1 } inside { $a2 }.
+theres-nothing-in = There's nothing in { $a1 }.
+slowly-pulls-out-of = { $a1 } slowly pulls { $a2 } out of { $a3 }.
+you-slowly-pull-out-of = You slowly pull { $a1 } out of { $a2 }.
+falls-out-of = { $a1 } falls out of { $a2 }.
+it-feels-like-theres-something-in = It feels like there's something in { $a1 }...!

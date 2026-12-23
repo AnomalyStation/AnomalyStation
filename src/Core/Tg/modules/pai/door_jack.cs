@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_pai_door_jack;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class mob_living_silicon_pai : mob_living_silicon
                 return TRUE;
             case PAI_DOOR_JACK_CANCEL:
                 QDEL_NULL(ref hacking_cable);
-                visible_message(span_notice(I18n.T("The cable retracts into the pAI.")));
+                visible_message(span_notice(I18n.T(Tx.the_cable_retracts_into_the_pai)));
                 return TRUE;
         }
         return FALSE;
@@ -62,13 +63,13 @@ public partial class mob_living_silicon_pai : mob_living_silicon
         mob_living_carbon hacker = get_holder();
         if (hacker != null && Dm.truthy(await hacker.put_in_hands(hacking_cable))) //important to double check since get_holder can return non-null values that aren't carbons.
         {
-            hacker.visible_message(span_notice(I18n.T("A port on [] opens to reveal a cable, which [] quickly grabs.", this, hacker)), span_notice(I18n.T("A port on [] opens to reveal a cable, which you quickly grab.", this)), span_hear(I18n.T("You hear the soft click of a plastic component and manage to catch the falling cable.")));
+            hacker.visible_message(span_notice(I18n.T(Tx.a_port_on_opens_to_reveal_a, this, hacker)), span_notice(I18n.T(Tx.a_port_on_opens_to_reveal_a_2, this)), span_hear(I18n.T(Tx.you_hear_the_soft_click_of_a)));
             track_pai();
             track_thing(hacking_cable);
             return TRUE;
         }
         await hacking_cable.forceMove(drop_location() as atom);
-        hacking_cable.visible_message(message: span_notice(I18n.T("A port on [] opens to reveal a cable, which promptly falls to the floor.", this)), blind_message: span_hear(I18n.T("You hear the soft click of a plastic component fall to the ground.")));
+        hacking_cable.visible_message(message: span_notice(I18n.T(Tx.a_port_on_opens_to_reveal_a_3, this)), blind_message: span_hear(I18n.T(Tx.you_hear_the_soft_click_of_a_2)));
         track_pai();
         track_thing(hacking_cable);
         return TRUE;
@@ -213,7 +214,7 @@ public partial class obj_item_camera_siliconcam_pai_camera : obj_item_camera_sil
     public override async DmTask after_picture(mob user = null, datum_picture picture = null)
     {
         object number = Dm.length(stored);
-        picture.picture_name = I18n.T("Image [] (taken by [])", number, loc.name);
+        picture.picture_name = I18n.T(Tx.image_taken_by, number, loc.name);
         stored[picture] = TRUE;
         playsound(this, SFX_POLAROID, 75, TRUE, -3);
         balloon_alert(user, "image recorded");
@@ -239,7 +240,7 @@ public partial class obj_item_camera_siliconcam_pai_camera : obj_item_camera_sil
             return FALSE;
         }
         await printpicture(user, selection);
-        user.visible_message(span_notice(I18n.T("A picture appears on top of the chassis of []!", pai.name)), span_notice(I18n.T("You print a photograph.")));
+        user.visible_message(span_notice(I18n.T(Tx.a_picture_appears_on_top_of_the, pai.name)), span_notice(I18n.T(Tx.you_print_a_photograph)));
         return TRUE;
     }
 }

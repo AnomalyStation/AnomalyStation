@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_hedges;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,11 +21,11 @@ public partial class obj_item_grown_shrub : obj_item_grown
         turf player_turf = get_turf(user);
         if (player_turf != null && Dm.truthy(await player_turf.is_blocked_turf(TRUE)))
             return FALSE;
-        user.visible_message(span_danger(I18n.T("[] begins to plant \\the []...", user, this)));
+        user.visible_message(span_danger(I18n.T(Tx.begins_to_plant, user, this)));
         if (Dm.truthy(await do_after(user, 8 * SECONDS, target: user.drop_location())))
         {
             Dm.@new<obj_structure_hedge_opaque>(user.drop_location());
-            to_chat(user, span_notice(I18n.T("You plant \\the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_plant, this)));
             qdel(this);
         }
         return null;
@@ -39,7 +40,7 @@ public partial class obj_structure_hedge : obj_structure
     {
         if (!Dm.truthy(opacity) || !HAS_TRAIT(user, TRAIT_BONSAI) || !Dm.truthy(tool.get_sharpness()))
             return NONE;
-        balloon_alert(user, I18n.T("trimming..."));
+        balloon_alert(user, I18n.T(Tx.trimming));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
         await set_opacity(FALSE);

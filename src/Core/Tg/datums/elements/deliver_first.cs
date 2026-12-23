@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_deliver_first;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,8 +55,8 @@ public partial class datum_element_deliver_first : datum_element
     [SignalHandler]
     public virtual void on_examine(obj_structure_closet target = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_warning(I18n.T("An electronic delivery lock prevents this from opening until it reaches its destination, [].", GLOB.areas_by_type[goal_area_type])));
-        Dm.append(examine_list, span_warning(I18n.T("This crate cannot be sold until it is opened.")));
+        Dm.append(examine_list, span_warning(I18n.T(Tx.an_electronic_delivery_lock_prevents_thi, GLOB.areas_by_type[goal_area_type])));
+        Dm.append(examine_list, span_warning(I18n.T(Tx.this_crate_cannot_be_sold_until_it)));
     }
 
     ///registers the signal that blocks target from opening when outside of the valid area, returns if it is now unlocked
@@ -83,7 +84,7 @@ public partial class datum_element_deliver_first : datum_element
     [SignalHandler]
     public virtual void on_emag(obj_structure_closet target = null, mob emagger = null)
     {
-        emagger?.balloon_alert(emagger, I18n.T("delivery lock bypassed"));
+        emagger?.balloon_alert(emagger, I18n.T(Tx.delivery_lock_bypassed));
         remove_lock(target);
     }
 
@@ -97,7 +98,7 @@ public partial class datum_element_deliver_first : datum_element
         if (target is obj_structure_closet_crate opening_crate && opening_crate.manifest != null) //we don't want to send feedback if they're just tearing off the manifest
             return BLOCK_OPEN;
         if (user != null)
-            target.balloon_alert(user, I18n.T("access denied until delivery!"));
+            target.balloon_alert(user, I18n.T(Tx.access_denied_until_delivery));
         if (deny_cooldown <= world.time) // COOLDOWN_FINISHED(src, deny_cooldown), inline
         {
             playsound(target, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
@@ -124,7 +125,7 @@ public partial class datum_element_deliver_first : datum_element
     // tg: code/datums/elements/deliver_first.dm:98
     public virtual void remove_lock(obj_structure_closet target = null)
     {
-        target.visible_message(span_notice(I18n.T("[]'s delivery lock self destructs, spewing sparks from the mechanism!", target)));
+        target.visible_message(span_notice(I18n.T(Tx.s_delivery_lock_self_destructs_spewing_s, target)));
         var spark_system = Dm.@new<datum_effect_system_basic_spark_spread>(target.loc, 4, 0);
         Waiting.NoSleep(spark_system.start());
         playsound(target, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE); // tg plays it at the element, which has no place, so nobody hears it

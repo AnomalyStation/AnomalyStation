@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_under__suit_sensor;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,9 +19,9 @@ public partial class obj_item_suit_sensor : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(broken))
-            dot.Add(span_warning(I18n.T("It's currently broken. You can use a piece of [] to fix it.", EXAMINE_HINT("cable"))));
+            dot.Add(span_warning(I18n.T(Tx.its_currently_broken_you_can_use_a, EXAMINE_HINT("cable"))));
         else
-            dot.Add(span_notice(I18n.T("It's currently set on '[]'.", GLOB.suit_sensor_mode_to_defines.Find(Dm.num(sensor_mode) + 1))));
+            dot.Add(span_notice(I18n.T(Tx.its_currently_set_on, GLOB.suit_sensor_mode_to_defines.Find(Dm.num(sensor_mode) + 1))));
         return dot;
     }
 
@@ -64,18 +65,18 @@ public partial class obj_item_suit_sensor : obj_item
             return FALSE;
         if (Dm.truthy(broken))
         {
-            balloon_alert(user, I18n.T("fix it first!"));
+            balloon_alert(user, I18n.T(Tx.fix_it_first));
             return dot;
         }
         object current_mode_text = GLOB.suit_sensor_mode_to_defines[Dm.num(sensor_mode) + 1];
-        object new_mode = await tgui_input_list(user, I18n.T("Select a sensor mode"), I18n.T("Suit Sensors"), GLOB.suit_sensor_mode_to_defines, current_mode_text);
+        object new_mode = await tgui_input_list(user, I18n.T(Tx.select_a_sensor_mode), I18n.T(Tx.suit_sensors), GLOB.suit_sensor_mode_to_defines, current_mode_text);
         if (new_mode == null || Dm.truthy(broken) || !Dm.truthy(Dm.bitand(living.mobility_flags, MOBILITY_USE)) || !Dm.truthy(await IsReachableBy(user)))
         {
-            user.balloon_alert(user, I18n.T("can't do that now!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_do_that_now));
             return dot;
         }
         set_mode(GLOB.suit_sensor_mode_to_defines[new_mode]);
-        balloon_alert(user, I18n.T("sensor set to '[]'", LOWER_TEXT(new_mode)));
+        balloon_alert(user, I18n.T(Tx.sensor_set_to, LOWER_TEXT(new_mode)));
         return dot;
     }
 
@@ -101,12 +102,12 @@ public partial class obj_item_suit_sensor : obj_item
             return await base.item_interaction(user, tool, modifiers, __extra);
         if (!Dm.truthy(broken))
         {
-            balloon_alert(user, I18n.T("not broken!"));
+            balloon_alert(user, I18n.T(Tx.not_broken));
             return ITEM_INTERACT_BLOCKING;
         }
         obj_item_stack_cable_coil cabling = tool as obj_item_stack_cable_coil;
         await cabling.use(1);
-        balloon_alert(user, I18n.T("suit sensor repaired"));
+        balloon_alert(user, I18n.T(Tx.suit_sensor_repaired));
         broken = FALSE;
         update_appearance(UPDATE_OVERLAYS);
         return ITEM_INTERACT_SUCCESS;

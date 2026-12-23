@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_condiment;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_reagent_containers_condiment : obj_item_reagent_co
     // tg: code/modules/reagents/reagent_containers/condiment.dm:39
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is trying to eat the entire []! It looks like [] forgot how food works!", user, this, user.p_they())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_trying_to_eat_the_entire_it, user, this, user.p_they())));
         return OXYLOSS;
     }
 
@@ -61,21 +62,21 @@ public partial class obj_item_reagent_containers_condiment : obj_item_reagent_co
         if (target == user)
         {
             user.visible_message(
-                span_notice(I18n.T("[] swallows some of the contents of \\the [].", user, this)),
-                span_notice(I18n.T("You swallow some of the contents of \\the [].", this)));
+                span_notice(I18n.T(Tx.swallows_some_of_the_contents_of, user, this)),
+                span_notice(I18n.T(Tx.you_swallow_some_of_the_contents_of, this)));
         }
         else
         {
             target.visible_message(
-                span_warning(I18n.T("[] attempts to feed [] from [].", user, target, this)),
-                span_warning(I18n.T("[] attempts to feed you from [].", user, this)));
+                span_warning(I18n.T(Tx.attempts_to_feed_from, user, target, this)),
+                span_warning(I18n.T(Tx.attempts_to_feed_you_from, user, this)));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target)))
                 return ITEM_INTERACT_BLOCKING;
             if (reagents == null || !Dm.truthy((reagents as datum_reagents).total_volume))
                 return ITEM_INTERACT_BLOCKING; // The condiment might be empty after the delay.
             target.visible_message(
-                span_warning(I18n.T("[] fed [] from [].", user, target, this)),
-                span_warning(I18n.T("[] fed you from [].", user, this)));
+                span_warning(I18n.T(Tx.fed_from, user, target, this)),
+                span_warning(I18n.T(Tx.fed_you_from, user, this)));
             log_combat(user, target, "fed", (reagents as datum_reagents).get_reagent_log_string());
         }
         await (reagents as datum_reagents).trans_to(target, 10, transferred_by: user, methods: INGEST);
@@ -126,12 +127,12 @@ public partial class obj_item_reagent_containers_condiment_saltshaker : obj_item
     // tg: code/modules/reagents/reagent_containers/condiment.dm:148
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to swap forms with the salt shaker! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_swap_forms_with_the_salt, user, user.p_theyre())));
         string newname = Dm.text("[]", name);
         name = Dm.text("[]", user.name);
         user.name = newname;
         user.real_name = newname;
-        desc = I18n.T("Salt. From dead crew, presumably.");
+        desc = I18n.T(Tx.salt_from_dead_crew_presumably);
         return TOXLOSS;
     }
 
@@ -147,10 +148,10 @@ public partial class obj_item_reagent_containers_condiment_saltshaker : obj_item
             datum_reagents holder = reagents as datum_reagents;
             if (!Dm.truthy(holder.has_reagent(typeof(datum_reagent_consumable_salt), 2)))
             {
-                to_chat(user, span_warning(I18n.T("You don't have enough salt to make a pile!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_dont_have_enough_salt_to_make)));
                 return null;
             }
-            user.visible_message(span_notice(I18n.T("[] shakes some salt onto [].", user, target)), span_notice(I18n.T("You shake some salt onto [].", target)));
+            user.visible_message(span_notice(I18n.T(Tx.shakes_some_salt_onto, user, target)), span_notice(I18n.T(Tx.you_shake_some_salt_onto, target)));
             await holder.remove_reagent(typeof(datum_reagent_consumable_salt), 2);
             Dm.@new<obj_effect_decal_cleanable_food_salt>(target);
             return ITEM_INTERACT_SUCCESS;
@@ -194,18 +195,18 @@ public partial class obj_item_reagent_containers_condiment_pack : obj_item_reage
             datum_reagents holder = reagents as datum_reagents;
             if (!Dm.truthy(holder.total_volume))
             {
-                to_chat(user, span_warning(I18n.T("You tear open [], but there's nothing in it.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_tear_open_but_theres_nothing_in, this)));
                 qdel(this);
                 return ITEM_INTERACT_BLOCKING;
             }
             datum_reagents target_reagents = target.reagents as datum_reagents;
             if (target_reagents.total_volume >= target_reagents.maximum_volume)
             {
-                to_chat(user, span_warning(I18n.T("You tear open [], but [] is stacked so high that it just drips off!", this, target)));
+                to_chat(user, span_warning(I18n.T(Tx.you_tear_open_but_is_stacked_so, this, target)));
                 qdel(this);
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(user, span_notice(I18n.T("You tear open [] above [] and the condiments drip onto it.", this, target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_tear_open_above_and_the_condiments, this, target)));
             await holder.trans_to(target, Dm.num(amount_per_transfer_from_this), transferred_by: user);
             qdel(this);
             return ITEM_INTERACT_SUCCESS;
@@ -252,8 +253,8 @@ public partial class obj_item_reagent_containers_condiment_enzyme : obj_item_rea
         datum_chemical_reaction recipe = GLOB.chemical_reactions_list[typeof(datum_chemical_reaction_food_cheesewheel)] as datum_chemical_reaction;
         object milk_required = recipe.required_reagents[typeof(datum_reagent_consumable_milk)];
         object enzyme_required = recipe.required_catalysts[typeof(datum_reagent_consumable_enzyme)];
-        Dm.append(ref dot, span_notice(I18n.T("[] milk, [] enzyme and you got cheese.", milk_required, enzyme_required)));
-        Dm.append(ref dot, span_warning(I18n.T("Remember, the enzyme isn't used up, so return it to the bottle, dingus!")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.milk_enzyme_and_you_got_cheese, milk_required, enzyme_required)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.remember_the_enzyme_isnt_used_up_so)));
         return dot;
     }
 }
@@ -272,7 +273,7 @@ public partial class obj_item_reagent_containers_condiment_sugar : obj_item_reag
         object eggwhite_required = standard_recipe.required_reagents[typeof(datum_reagent_consumable_eggwhite)];
         object sugar_required = standard_recipe.required_reagents[typeof(datum_reagent_consumable_sugar)];
         object soymilk_required = alt_recipe.required_reagents[typeof(datum_reagent_consumable_soymilk)];
-        Dm.append(ref dot, span_notice(I18n.T("[] flour, [] sugar, and either [] egg yolk + [] egg white or [] soy milk yields a cake dough. You can make pie dough from it.", flour_required, sugar_required, eggyolk_required, eggwhite_required, soymilk_required)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.flour_sugar_and_either_egg_yolk_egg, flour_required, sugar_required, eggyolk_required, eggwhite_required, soymilk_required)));
         return dot;
     }
 }
@@ -287,8 +288,8 @@ public partial class obj_item_reagent_containers_condiment_milk : obj_item_reage
         datum_chemical_reaction recipe = GLOB.chemical_reactions_list[typeof(datum_chemical_reaction_food_cheesewheel)] as datum_chemical_reaction;
         object milk_required = recipe.required_reagents[typeof(datum_reagent_consumable_milk)];
         object enzyme_required = recipe.required_catalysts[typeof(datum_reagent_consumable_enzyme)];
-        Dm.append(ref dot, span_notice(I18n.T("[] milk, [] enzyme and you got cheese.", milk_required, enzyme_required)));
-        Dm.append(ref dot, span_warning(I18n.T("Remember, the enzyme isn't used up, so return it to the bottle, dingus!")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.milk_enzyme_and_you_got_cheese, milk_required, enzyme_required)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.remember_the_enzyme_isnt_used_up_so)));
         return dot;
     }
 }
@@ -307,9 +308,9 @@ public partial class obj_item_reagent_containers_condiment_flour : obj_item_reag
         object cakebatter_flour_required = recipe_cakebatter.required_reagents[typeof(datum_reagent_consumable_flour)];
         object cakebatter_eggyolk_required = recipe_cakebatter.required_reagents[typeof(datum_reagent_consumable_eggyolk)];
         object cakebatter_sugar_required = recipe_cakebatter.required_reagents[typeof(datum_reagent_consumable_sugar)];
-        Dm.append(ref dot, I18n.T("<b><i>You retreat inward and recall the teachings of... Making Dough...</i></b>"));
-        Dm.append(ref dot, span_notice(I18n.T("[] flour, [] water makes normal dough. You can make flat dough from it.", dough_flour_required, dough_water_required)));
-        Dm.append(ref dot, span_notice(I18n.T("[] flour, [] egg yolk (or soy milk), [] sugar makes cake dough. You can make pie dough from it.", cakebatter_flour_required, cakebatter_eggyolk_required, cakebatter_sugar_required)));
+        Dm.append(ref dot, I18n.T(Tx.you_retreat_inward_and_recall_the_teachi));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.flour_water_makes_normal_dough_you_can, dough_flour_required, dough_water_required)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.flour_egg_yolk_or_soy_milk_sugar, cakebatter_flour_required, cakebatter_eggyolk_required, cakebatter_sugar_required)));
         return dot;
     }
 }

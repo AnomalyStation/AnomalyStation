@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_lost_crew_body_bags;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_structure_closet_body_bag_lost_crew_with_body : obj_str
     {
         if (!Dm.truthy(body_spawned))
         {
-            to_chat(the_folder, span_warning(I18n.T("The body inside of [] prevents you from folding it up!", this)));
+            to_chat(the_folder, span_warning(I18n.T(Tx.the_body_inside_of_prevents_you_from, this)));
             return FALSE;
         }
         return base.attempt_fold(the_folder);

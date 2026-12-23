@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_raptor_food;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,20 +64,20 @@ public partial class datum_element_raptor_food : datum_element
         // Only personality or color probability effects, or just pure negatives
         if (strognest_effect == 0)
         {
-            Dm.append(ref examine_list, span_notice(I18n.T("You reckon this would have unique effects on your raptor's offspring if you fed it to them...")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_reckon_this_would_have_unique_effect)));
             return;
         }
 
         if (Dm.eq(strognest_effect, attack_modifier))
-            Dm.append(ref examine_list, span_notice(I18n.T("You reckon this would have make your raptor's offspring stronger if you fed it to them...")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_reckon_this_would_have_make_your)));
         else if (Dm.eq(strognest_effect, health_modifier))
-            Dm.append(ref examine_list, span_notice(I18n.T("You reckon this would have make your raptor's offspring tougher if you fed it to them...")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_reckon_this_would_have_make_your_2)));
         else if (Dm.eq(strognest_effect, speed_modifier))
-            Dm.append(ref examine_list, span_notice(I18n.T("You reckon this would have make your raptor's offspring faster if you fed it to them...")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_reckon_this_would_have_make_your_3)));
         else if (Dm.eq(strognest_effect, ability_modifier))
-            Dm.append(ref examine_list, span_notice(I18n.T("You reckon this would have make your raptor's offspring more capable if you fed it to them...")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_reckon_this_would_have_make_your_4)));
         else if (Dm.eq(strognest_effect, growth_modifier))
-            Dm.append(ref examine_list, span_notice(I18n.T("You reckon this would have make your raptor's offspring grow faster if you fed it to them...")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_reckon_this_would_have_make_your_5)));
     }
 
     // tg: code/datums/elements/raptor_food.dm:65

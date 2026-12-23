@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_holosign;
 
 namespace Anomaly.Core.Tg;
 
@@ -181,13 +182,13 @@ public partial class obj_structure_holosign_barrier : obj_structure_holosign
     {
         if (!Dm.truthy(openable))
         {
-            (user as mob)?.balloon_alert(user as mob, I18n.T("unable!"));
+            (user as mob)?.balloon_alert(user as mob, I18n.T(Tx.unable));
             return;
         }
 
         if (!(cooldown_open <= world.time)) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         {
-            (user as mob)?.balloon_alert(user as mob, I18n.T("on cooldown!"));
+            (user as mob)?.balloon_alert(user as mob, I18n.T(Tx.on_cooldown));
             return;
         }
 

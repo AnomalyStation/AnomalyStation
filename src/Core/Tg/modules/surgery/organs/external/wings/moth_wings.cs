@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_external_wings_moth_wings;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class obj_item_organ_wings_moth : obj_item_organ_wings
     {
         if (!Dm.truthy(burnt) && Dm.num(human.bodytemperature) >= 800 && Dm.num(human.fire_stacks) > 0) //do not go into the extremely hot light. you will not survive
         {
-            to_chat(human, span_danger(I18n.T("Your precious wings burn to a crisp!")));
+            to_chat(human, span_danger(I18n.T(Tx.your_precious_wings_burn_to_a_crisp)));
             Waiting.NoSleep(human.add_mood_event("burnt_wings", typeof(datum_mood_event_burnt_wings)));
 
             burn_wings();
@@ -92,7 +93,7 @@ public partial class obj_item_organ_wings_moth : obj_item_organ_wings
     public override object feel_for_damage(object self_aware = null)
     {
         if (Dm.truthy(burnt))
-            return I18n.T("Your wings are all burnt up!");
+            return I18n.T(Tx.your_wings_are_all_burnt_up);
         return base.feel_for_damage(self_aware);
     }
 }

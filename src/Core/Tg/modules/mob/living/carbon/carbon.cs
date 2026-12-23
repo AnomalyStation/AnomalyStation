@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_carbon;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,7 +106,7 @@ public partial class mob_living_carbon : mob_living
             obj_item tourniquet = LAZYACCESS(limb?.applied_items, LIMB_ITEM_TOURNIQUET) as obj_item;
             if (QDELETED(limb) || QDELETED(patient) || QDELETED(tourniquet))
                 return null;
-            balloon_alert_to_viewers(I18n.T("removing tourniquet..."));
+            balloon_alert_to_viewers(I18n.T(Tx.removing_tourniquet));
             if (!Dm.truthy(await do_after(usr as atom_movable, 4 * SECONDS, target: this)))
                 return null;
             if (QDELETED(limb) || QDELETED(patient) || QDELETED(tourniquet) || limb.owner != patient || tourniquet.loc != limb)
@@ -115,7 +116,7 @@ public partial class mob_living_carbon : mob_living
             animate(Dm.named("pixel_w", SHAKE_ANIMATION_OFFSET__carbon * -2 * direction), Dm.named("time", 0.1f * SECONDS), Dm.named("flags", ANIMATION_RELATIVE));
             animate(Dm.named("pixel_w", SHAKE_ANIMATION_OFFSET__carbon * direction), Dm.named("time", 0.1f * SECONDS), Dm.named("easing", Dm.bitor(QUAD_EASING, EASE_IN)), Dm.named("flags", ANIMATION_RELATIVE));
 
-            balloon_alert_to_viewers(I18n.T("tourniquet removed"));
+            balloon_alert_to_viewers(I18n.T(Tx.tourniquet_removed));
             await ((mob)usr).put_in_hands(tourniquet);
             return null;
         }
@@ -158,13 +159,13 @@ public partial class mob_living_carbon : mob_living
         if (Dm.truthy(handcuffed))
             buckle_cd = Dm.num(handcuffed.breakouttime);
 
-        visible_message(span_warning(I18n.T("[] attempts to unbuckle []self!", this, p_them())),
-                    span_notice(I18n.T("You attempt to unbuckle yourself... (This will take around [] and you must stay still.)", DisplayTimeText(buckle_cd))));
+        visible_message(span_warning(I18n.T(Tx.attempts_to_unbuckle_self, this, p_them())),
+                    span_notice(I18n.T(Tx.you_attempt_to_unbuckle_yourself_this_wi, DisplayTimeText(buckle_cd))));
 
         if (!Dm.truthy(await do_after(this, buckle_cd, target: this, timed_action_flags: IGNORE_HELD_ITEM, cog_icon: null)))
         {
             if (Dm.truthy(buckled))
-                to_chat(this, span_warning(I18n.T("You fail to unbuckle yourself!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_fail_to_unbuckle_yourself)));
             return;
         }
 
@@ -228,7 +229,7 @@ public partial class mob_living_carbon : mob_living
             return null; //The blocking object should sent a fluff-appropriate to_chat about cuff removal being blocked
         if (Dm.truthy(DOING_INTERACTION(this, REF(cuffs))))
         {
-            to_chat(this, span_warning(I18n.T("You're already attempting to remove []!", cuffs)));
+            to_chat(this, span_warning(I18n.T(Tx.youre_already_attempting_to_remove, cuffs)));
             return null;
         }
 
@@ -236,22 +237,22 @@ public partial class mob_living_carbon : mob_living
             breakouttime = cuffs.breakouttime;
         if (!Dm.truthy(cuff_break))
         {
-            visible_message(span_warning(I18n.T("[] attempts to remove []!", this, cuffs)));
-            to_chat(this, span_notice(I18n.T("You attempt to remove []... (This will take around [] and you need to stand still.)", cuffs, DisplayTimeText(breakouttime))));
+            visible_message(span_warning(I18n.T(Tx.attempts_to_remove, this, cuffs)));
+            to_chat(this, span_notice(I18n.T(Tx.you_attempt_to_remove_this_will_take, cuffs, DisplayTimeText(breakouttime))));
             if (Dm.truthy(await do_after(this, breakouttime, target: this, timed_action_flags: IGNORE_HELD_ITEM, cog_icon: null, interaction_key: REF(cuffs))))
                 dot = await clear_cuffs(cuffs, cuff_break);
             else
-                to_chat(this, span_warning(I18n.T("You fail to remove []!", cuffs)));
+                to_chat(this, span_warning(I18n.T(Tx.you_fail_to_remove, cuffs)));
         }
         else if (cuff_break == FAST_CUFFBREAK)
         {
             breakouttime = 5 * SECONDS;
-            visible_message(span_warning(I18n.T("[] is trying to break []!", this, cuffs)));
-            to_chat(this, span_notice(I18n.T("You attempt to break []... (This will take around 5 seconds and you need to stand still.)", cuffs)));
+            visible_message(span_warning(I18n.T(Tx.is_trying_to_break, this, cuffs)));
+            to_chat(this, span_notice(I18n.T(Tx.you_attempt_to_break_this_will_take, cuffs)));
             if (Dm.truthy(await do_after(this, breakouttime, target: this, timed_action_flags: IGNORE_HELD_ITEM)))
                 dot = await clear_cuffs(cuffs, cuff_break);
             else
-                to_chat(this, span_warning(I18n.T("You fail to break []!", cuffs)));
+                to_chat(this, span_warning(I18n.T(Tx.you_fail_to_break, cuffs)));
         }
         else if (cuff_break == INSTANT_CUFFBREAK)
         {
@@ -281,8 +282,8 @@ public partial class mob_living_carbon : mob_living
         DmList all_restraints = get_all_attached_restraints() as DmList;
         if (!Dm.@in(I, all_restraints))
             return FALSE;
-        visible_message(span_danger(I18n.T("[] manages to [] []!", this, Dm.truthy(cuff_break) ? "break" : "remove", I)));
-        to_chat(this, span_notice(I18n.T("You successfully [] [].", Dm.truthy(cuff_break) ? "break" : "remove", I)));
+        visible_message(span_danger(I18n.T(Tx.manages_to, this, Dm.truthy(cuff_break) ? "break" : "remove", I)));
+        to_chat(this, span_notice(I18n.T(Tx.you_successfully, Dm.truthy(cuff_break) ? "break" : "remove", I)));
 
         if (Dm.truthy(cuff_break))
         {
@@ -367,8 +368,8 @@ public partial class mob_living_carbon : mob_living
             if (Dm.truthy(message))
             {
                 visible_message(
-                    span_warning(I18n.T("[] dry heaves!", this)),
-                    span_userdanger(I18n.T("You try to throw up, but there's nothing in your stomach!"))
+                    span_warning(I18n.T(Tx.dry_heaves, this)),
+                    span_userdanger(I18n.T(Tx.you_try_to_throw_up_but_theres))
                 );
             }
             if (Dm.truthy(stun))
@@ -387,7 +388,7 @@ public partial class mob_living_carbon : mob_living
         {
             if (Dm.truthy(message))
             {
-                visible_message(span_danger(I18n.T("[] throws up all over []self!", this, p_them())), span_userdanger(I18n.T("You throw up all over yourself!")));
+                visible_message(span_danger(I18n.T(Tx.throws_up_all_over_self, this, p_them())), span_userdanger(I18n.T(Tx.you_throw_up_all_over_yourself)));
                 await add_mood_event("vomit", typeof(datum_mood_event_vomitself));
             }
             distance = 0;
@@ -395,8 +396,8 @@ public partial class mob_living_carbon : mob_living
         else if (Dm.truthy(message))
         {
             visible_message(
-                span_danger(I18n.T("[] throws up!", this)),
-                span_userdanger(I18n.T("You throw up!"))
+                span_danger(I18n.T(Tx.throws_up, this)),
+                span_userdanger(I18n.T(Tx.you_throw_up))
             );
             if (!HAS_TRAIT(this, TRAIT_VOMIT_SLURPER))
                 await add_mood_event("vomit", typeof(datum_mood_event_vomit));
@@ -451,8 +452,8 @@ public partial class mob_living_carbon : mob_living
     // tg: code/modules/mob/living/carbon/carbon.dm:385
     public virtual async DmTask expel_ingested(atom bite = null, object amount = null)
     {
-        visible_message(span_danger(I18n.T("[] throws up all over []self!", this, p_them())),
-            span_userdanger(I18n.T("You are unable to keep the [] down without a stomach!", bite)));
+        visible_message(span_danger(I18n.T(Tx.throws_up_all_over_self, this, p_them())),
+            span_userdanger(I18n.T(Tx.you_are_unable_to_keep_the_down, bite)));
 
         turf floor = get_turf(this);
         obj_effect_decal_cleanable_vomit spew = Dm.@new<obj_effect_decal_cleanable_vomit>(floor, await get_static_viruses());
@@ -1429,12 +1430,12 @@ public partial class mob_living_carbon : mob_living
         }
         if (!Dm.truthy(can_bleed()))
         {
-            to_chat(this, span_notice(I18n.T("You get a headache.")));
+            to_chat(this, span_notice(I18n.T(Tx.you_get_a_headache)));
             return;
         }
         float add_stacks = HAS_TRAIT(this, TRAIT_BLOOD_FOUNTAIN) ? 7 : 5;
         head.adjustBleedStacks(add_stacks);
-        visible_message(span_notice(I18n.T("[] gets a nosebleed.", this)), span_warning(I18n.T("You get a nosebleed.")));
+        visible_message(span_notice(I18n.T(Tx.gets_a_nosebleed, this)), span_warning(I18n.T(Tx.you_get_a_nosebleed)));
     }
 
     // tg: code/modules/mob/living/carbon/carbon.dm:1271  (the M7 projectiles slice)
@@ -1464,14 +1465,14 @@ public partial class mob_living_carbon : mob_living
             if (overeatduration >= OVEREAT_TIME_LIMIT)
                 return;
 
-            to_chat(this, span_notice(I18n.T("You feel fit again!")));
+            to_chat(this, span_notice(I18n.T(Tx.you_feel_fit_again)));
             remove_traits(Dm.list(TRAIT_FAT, TRAIT_OFF_BALANCE_TACKLER), OBESITY);
             return;
         }
 
         if (overeatduration >= OVEREAT_TIME_LIMIT)
         {
-            to_chat(this, span_danger(I18n.T("You suddenly feel blubbery!")));
+            to_chat(this, span_danger(I18n.T(Tx.you_suddenly_feel_blubbery)));
             add_traits(Dm.list(TRAIT_FAT, TRAIT_OFF_BALANCE_TACKLER), OBESITY);
         }
     }
@@ -1514,8 +1515,8 @@ public partial class mob_living_carbon : mob_living
             }
             else if (!iscarbon(hit_atom) && Dm.truthy(extra_speed))
                 await take_bodypart_damage(5 * extra_speed, check_armor: TRUE, wound_bonus: extra_speed * 5);
-            visible_message(span_danger(I18n.T("[] crashes into [][]!", this, hit_atom, Dm.truthy(extra_speed) ? I18n.T(" really hard") : "")),
-                span_userdanger(I18n.T("You violently crash into [][]!", hit_atom, Dm.truthy(extra_speed) ? I18n.T(" extra hard") : "")));
+            visible_message(span_danger(I18n.T(Tx.crashes_into, this, hit_atom, Dm.truthy(extra_speed) ? I18n.T(Tx.really_hard) : "")),
+                span_userdanger(I18n.T(Tx.you_violently_crash_into, hit_atom, Dm.truthy(extra_speed) ? I18n.T(Tx.extra_hard) : "")));
             log_combat(hit_atom, this, "crashes ");
             oof_noise = TRUE;
         }
@@ -1538,8 +1539,8 @@ public partial class mob_living_carbon : mob_living
 
             if (Dm.truthy(blocked))
             {
-                visible_message(span_danger(I18n.T("[] crashes into [][], but [] blocked the worst of it!", this, victim, Dm.truthy(extra_speed) ? I18n.T(" really hard") : "", victim)),
-                    span_userdanger(I18n.T("You violently crash into [][], but [] managed to block the worst of it!", victim, Dm.truthy(extra_speed) ? I18n.T(" extra hard") : "", victim)));
+                visible_message(span_danger(I18n.T(Tx.crashes_into_but_blocked_the_worst_of, this, victim, Dm.truthy(extra_speed) ? I18n.T(Tx.really_hard) : "", victim)),
+                    span_userdanger(I18n.T(Tx.you_violently_crash_into_but_managed_to, victim, Dm.truthy(extra_speed) ? I18n.T(Tx.extra_hard) : "", victim)));
                 log_combat(this, victim, "crashed into and was blocked by");
                 return dot.Value;
             }
@@ -1548,15 +1549,15 @@ public partial class mob_living_carbon : mob_living
                 await victim.take_bodypart_damage(10 + 5 * extra_speed, check_armor: TRUE, wound_bonus: extra_speed * 5);
                 await victim.apply_damage(10 + 10 * extra_speed, STAMINA);
                 await victim.adjust_staggered_up_to(STAGGERED_SLOWDOWN_LENGTH * 2, 10 * SECONDS);
-                visible_message(span_danger(I18n.T("[] crashes into [][], but [] was able to stay on their feet!", this, victim, Dm.truthy(extra_speed) ? I18n.T(" really hard") : "", victim)),
-                    span_userdanger(I18n.T("You violently crash into [][], but [] managed to stay on their feet!", victim, Dm.truthy(extra_speed) ? I18n.T(" extra hard") : "", victim)));
+                visible_message(span_danger(I18n.T(Tx.crashes_into_but_was_able_to_stay, this, victim, Dm.truthy(extra_speed) ? I18n.T(Tx.really_hard) : "", victim)),
+                    span_userdanger(I18n.T(Tx.you_violently_crash_into_but_managed_to_2, victim, Dm.truthy(extra_speed) ? I18n.T(Tx.extra_hard) : "", victim)));
             }
             else
             {
                 await victim.Paralyze(2 * SECONDS);
                 await victim.take_bodypart_damage(10 + 5 * extra_speed, check_armor: TRUE, wound_bonus: extra_speed * 5);
-                visible_message(span_danger(I18n.T("[] crashes into [][], knocking them both over!", this, victim, Dm.truthy(extra_speed) ? I18n.T(" really hard") : "")),
-                    span_userdanger(I18n.T("You violently crash into [][]!", victim, Dm.truthy(extra_speed) ? I18n.T(" extra hard") : "")));
+                visible_message(span_danger(I18n.T(Tx.crashes_into_knocking_them_both_over, this, victim, Dm.truthy(extra_speed) ? I18n.T(Tx.really_hard) : "")),
+                    span_userdanger(I18n.T(Tx.you_violently_crash_into, victim, Dm.truthy(extra_speed) ? I18n.T(Tx.extra_hard) : "")));
             }
             log_combat(this, victim, "crashed into");
         }
@@ -1636,7 +1637,7 @@ public partial class mob_living_carbon : mob_living
             await organ.forceMove(drop_location() as atom);
         }
         if (organs_amt != 0)
-            to_chat(user, span_notice(I18n.T("You retrieve some of []'s internal organs!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_retrieve_some_of_s_internal_organs, this)));
         await remove_all_embedded_objects();
     }
 

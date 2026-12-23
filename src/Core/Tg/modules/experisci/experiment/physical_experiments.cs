@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_physical_experiments;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,18 +22,18 @@ public partial class datum_experiment_physical_meat_wall_explosion : datum_exper
     {
         if (!iswallturf(currently_scanned_atom))
         {
-            await linked_experiment_handler.announce_message(I18n.T("Incorrect object for experiment."));
+            await linked_experiment_handler.announce_message(I18n.T(Tx.incorrect_object_for_experiment));
             return FALSE;
         }
 
         if (!Dm.truthy(await currently_scanned_atom.has_material_type(typeof(datum_material_meat))))
         {
-            await linked_experiment_handler.announce_message(I18n.T("Object is not made out of the correct materials."));
+            await linked_experiment_handler.announce_message(I18n.T(Tx.object_is_not_made_out_of_the));
             return FALSE;
         }
 
         RegisterSignal(currently_scanned_atom, COMSIG_ATOM_BULLET_ACT, nameof(check_experiment));
-        await linked_experiment_handler.announce_message(I18n.T("Experiment ready to start."));
+        await linked_experiment_handler.announce_message(I18n.T(Tx.experiment_ready_to_start));
         return TRUE;
     }
 
@@ -46,7 +47,7 @@ public partial class datum_experiment_physical_meat_wall_explosion : datum_exper
     public override async DmTask<object> check_progress()
     {
         DmList dot = null;
-        Dm.append(ref dot, EXPERIMENT_PROG_BOOL(I18n.T("Fire an emitter at a tracked meat wall"), is_complete()));
+        Dm.append(ref dot, EXPERIMENT_PROG_BOOL(I18n.T(Tx.fire_an_emitter_at_a_tracked_meat), is_complete()));
         return dot;
     }
 
@@ -81,12 +82,12 @@ public partial class datum_experiment_physical_arcade_winner : datum_experiment_
     {
         if (!(currently_scanned_atom is obj_machinery_computer_arcade))
         {
-            await linked_experiment_handler.announce_message(I18n.T("Incorrect object for experiment."));
+            await linked_experiment_handler.announce_message(I18n.T(Tx.incorrect_object_for_experiment));
             return FALSE;
         }
 
         RegisterSignal(currently_scanned_atom, COMSIG_ARCADE_VICTORY, nameof(win_arcade));
-        await linked_experiment_handler.announce_message(I18n.T("Experiment ready to start."));
+        await linked_experiment_handler.announce_message(I18n.T(Tx.experiment_ready_to_start));
         return TRUE;
     }
 
@@ -100,7 +101,7 @@ public partial class datum_experiment_physical_arcade_winner : datum_experiment_
     public override async DmTask<object> check_progress()
     {
         DmList dot = null;
-        Dm.append(ref dot, EXPERIMENT_PROG_BOOL(I18n.T("Win an arcade game at a tracked arcade cabinet."), is_complete()));
+        Dm.append(ref dot, EXPERIMENT_PROG_BOOL(I18n.T(Tx.win_an_arcade_game_at_a_tracked), is_complete()));
         return dot;
     }
 

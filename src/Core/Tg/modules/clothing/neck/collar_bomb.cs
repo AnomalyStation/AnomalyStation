@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_neck_collar_bomb;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_item_clothing_neck_collar_bomb : obj_item_clothing_neck
         DmList dot = await base.examine(user, __extra) as DmList;
         if (user.get_item_by_slot(ITEM_SLOT_NECK) == this)
             return dot;
-        Dm.append(ref dot, span_tinynotice(I18n.T("It has a [] panel that could be interacted with...", EXAMINE_HINT(I18n.T("wire")))));
+        Dm.append(ref dot, span_tinynotice(I18n.T(Tx.it_has_a_panel_that_could_be, EXAMINE_HINT(I18n.T(Tx.wire)))));
         return dot;
     }
 
@@ -99,18 +100,18 @@ public partial class obj_item_clothing_neck_collar_bomb : obj_item_clothing_neck
         playsound(this, Dm.resource("sound/effects/snap.ogg"), 75, TRUE);
         if (!ishuman(loc))
         {
-            balloon_alert_to_viewers(I18n.T("dud..."));
+            balloon_alert_to_viewers(I18n.T(Tx.dud));
             active = FALSE;
             return;
         }
         var brian = (mob_living_carbon_human)loc;
         if (brian.get_item_by_slot(ITEM_SLOT_NECK) != this)
         {
-            balloon_alert_to_viewers(I18n.T("dud..."));
+            balloon_alert_to_viewers(I18n.T(Tx.dud));
             active = FALSE;
             return;
         }
-        visible_message(span_warning(I18n.T("[] goes off, outright decapitating []!", this, brian)), span_hear(I18n.T("You hear a fleshy boom!")));
+        visible_message(span_warning(I18n.T(Tx.goes_off_outright_decapitating, this, brian)), span_hear(I18n.T(Tx.you_hear_a_fleshy_boom)));
         playsound(this, SFX_EXPLOSION, 30, TRUE);
         await brian.apply_damage(200, BRUTE, BODY_ZONE_HEAD);
         var myhead = brian.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
@@ -132,7 +133,7 @@ public partial class obj_item_collar_bomb_button : obj_item
         object dot = await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, this)))
             return dot;
-        balloon_alert_to_viewers(I18n.T("pushing the button..."));
+        balloon_alert_to_viewers(I18n.T(Tx.pushing_the_button));
         if (!Dm.truthy(await do_after(user, 1.2f * SECONDS, target: this)))
             return dot;
         playsound(user, Dm.resource("sound/machines/click.ogg"), 25, TRUE);

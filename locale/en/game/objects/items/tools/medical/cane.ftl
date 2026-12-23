@@ -1,0 +1,2 @@
+extended = extended
+collapsed = collapsed

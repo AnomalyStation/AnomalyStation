@@ -1,0 +1,11 @@
+ritual-failed-invalid-location = ritual failed, invalid location!
+ritual-failed-not-cold-enough = ritual failed, not cold enough!
+hums-with-power-but-is-not-cold = { $a1 } hums with power, but { $a2 } is not cold enough to create a conduit!
+you-plunge-deep-into-trying-to-rip = You plunge { $a1 } deep into { $a2 }, trying to rip open a conduit to the void!
+plunges-into-a-dark-energy-begins-to = { $a1 } plunges { $a2 } { $a3 } into { $a4 } - { $a5 }, a dark energy begins to flow from the site!
+but-instead-of-nothing-happening = but instead of nothing happening
+contrary-to-what-you-expected = contrary to what you expected
+the-conduit-opens-releasing-a-storm-of = The conduit opens, releasing a storm of void energy! { $a1 } shatters into a million tiny shards!
+a-conduit-to-the-void-opens-releasing = A conduit to the void opens, releasing a storm of void energy!
+the-void-storm-surrounding-deflects = The void storm surrounding { $a1 } deflects { $a2 }!
+the-void-storm-protects-you-from = The void storm protects you from { $a1 }!

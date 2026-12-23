@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_signs;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class datum_action_item_action_nano_picket_sign : datum_action_it
     {
         if (target is not obj_item_picket_sign sign)
             return FALSE;
-        object input = await tgui_input_text(owner, I18n.T("What would you like to write on the sign?"), I18n.T("Sign Label"), max_length: 30);
+        object input = await tgui_input_text(owner, I18n.T(Tx.what_would_you_like_to_write_on), I18n.T(Tx.sign_label), max_length: 30);
         if (Dm.truthy(input) && Dm.truthy(await ((mob)owner).can_perform_action(sign)))
         {
             sign.label = input as string;

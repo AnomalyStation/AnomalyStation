@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_human_stripping;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,10 +106,10 @@ public partial class datum_strippable_item_mob_item_slot_jumpsuit : datum_stripp
     // tg: code/modules/mob/living/carbon/human/human_stripping.dm:78
     public virtual async DmTask do_adjust_jumpsuit(atom source = null, mob user = null, obj_item_clothing_under jumpsuit = null)
     {
-        to_chat(source, span_notice(I18n.T("[] is trying to adjust your [].", user, jumpsuit)));
+        to_chat(source, span_notice(I18n.T(Tx.is_trying_to_adjust_your, user, jumpsuit)));
         if (!Dm.truthy(await do_after(user, (jumpsuit.strip_delay * 0.5f), source)))
             return;
-        to_chat(source, span_notice(I18n.T("[] successfully adjusted your [].", user, jumpsuit)));
+        to_chat(source, span_notice(I18n.T(Tx.successfully_adjusted_your, user, jumpsuit)));
         jumpsuit.toggle_jumpsuit_adjust();
 
         if (!ismob(source))
@@ -136,25 +137,25 @@ public partial class datum_strippable_item_mob_item_slot_jumpsuit : datum_stripp
             Dm.kv(Dm.text("[]", SENSOR_VITALS), "Vitals"),
             Dm.kv(Dm.text("[]", SENSOR_COORDS), "Tracking"));
 
-        object new_mode_str = await tgui_input_list(user, I18n.T("Adjust suit sensors"), I18n.T("Adjust Sensors"), sensor_mode_text_to_num, senor_mode_num_to_text[Dm.text("[]", jumpsuit.sensor_mode)]);
+        object new_mode_str = await tgui_input_list(user, I18n.T(Tx.adjust_suit_sensors), I18n.T(Tx.adjust_sensors), sensor_mode_text_to_num, senor_mode_num_to_text[Dm.text("[]", jumpsuit.sensor_mode)]);
         object new_mode = sensor_mode_text_to_num[new_mode_str];
         if (new_mode == null) // also catches returning null
             return;
 
         if (!Dm.truthy(await user.Adjacent(source)))
         {
-            source.balloon_alert(user, I18n.T("can't reach!"));
+            source.balloon_alert(user, I18n.T(Tx.cant_reach));
             return;
         }
 
-        to_chat(source, span_notice(I18n.T("[] is trying to adjust your []'s sensor.", user, jumpsuit.name)));
+        to_chat(source, span_notice(I18n.T(Tx.is_trying_to_adjust_your_s_sensor, user, jumpsuit.name)));
         if (!Dm.truthy(await do_after(user, jumpsuit.strip_delay * 0.5f, source)) || !Dm.truthy(jumpsuit.set_sensor_mode(new_mode))) // takes the same amount of time as adjusting it
         {
-            source.balloon_alert(user, I18n.T("failed!"));
+            source.balloon_alert(user, I18n.T(Tx.failed));
             return;
         }
-        source.balloon_alert(user, I18n.T("changed sensors"));
-        to_chat(source, span_notice(I18n.T("[] successfully adjusted your []'s sensor.", user, jumpsuit.name)));
+        source.balloon_alert(user, I18n.T(Tx.changed_sensors));
+        to_chat(source, span_notice(I18n.T(Tx.successfully_adjusted_your_s_sensor, user, jumpsuit.name)));
         user.log_message(Dm.text("changed suit sensors of [] to []", key_name(source), new_mode_str), LOG_ATTACK, color: "red");
         source.log_message(Dm.text("suit sensors changed to [] by []", new_mode_str, key_name(user)), LOG_VICTIM, color: "orange", log_globally: FALSE);
     }
@@ -170,25 +171,25 @@ public partial class datum_strippable_item_mob_item_slot_jumpsuit : datum_stripp
             Dm.append_at(accessory_choices, jumpsuit_accessory.name, jumpsuit_accessory);
         }
 
-        object chosen_accessory_name = await tgui_input_list(user, I18n.T("Select which accessory to strip"), I18n.T("Select Accessory"), accessory_choices);
+        object chosen_accessory_name = await tgui_input_list(user, I18n.T(Tx.select_which_accessory_to_strip), I18n.T(Tx.select_accessory), accessory_choices);
         obj_item_clothing_accessory chosen_accessory = accessory_choices[chosen_accessory_name] as obj_item_clothing_accessory;
         if (chosen_accessory == null)
             return;
 
         if (!Dm.truthy(await user.Adjacent(source)))
         {
-            source.balloon_alert(user, I18n.T("can't reach!"));
+            source.balloon_alert(user, I18n.T(Tx.cant_reach));
             return;
         }
 
-        to_chat(source, span_notice(I18n.T("[] is trying to take [] off of []!", user, chosen_accessory, jumpsuit)));
+        to_chat(source, span_notice(I18n.T(Tx.is_trying_to_take_off_of, user, chosen_accessory, jumpsuit)));
         if (!Dm.truthy(await do_after(user, chosen_accessory.strip_delay, source)))
         {
-            source.balloon_alert(user, I18n.T("failed!"));
+            source.balloon_alert(user, I18n.T(Tx.failed));
             return;
         }
 
-        to_chat(source, span_notice(I18n.T("[] has taken [] off of [].", user, chosen_accessory, jumpsuit)));
+        to_chat(source, span_notice(I18n.T(Tx.has_taken_off_of, user, chosen_accessory, jumpsuit)));
         jumpsuit.remove_accessory(chosen_accessory);
         jumpsuit.update_appearance();
         await chosen_accessory.forceMove(jumpsuit.drop_location() as atom);
@@ -317,7 +318,7 @@ public partial class datum_strippable_item_mob_item_slot_pocket : datum_strippab
         if (item == null)
             return FALSE;
 
-        to_chat(user, span_notice(I18n.T("You try to empty []'s [] pocket.", source, pocket_side)));
+        to_chat(user, span_notice(I18n.T(Tx.you_try_to_empty_s_pocket, source, pocket_side)));
 
         user.log_message(Dm.text("is pickpocketing [] of [] ([])", key_name(source), item, pocket_side), LOG_ATTACK, color: "red");
         source.log_message(Dm.text("is being pickpocketed of [] by [] ([])", item, key_name(user), pocket_side), LOG_VICTIM, color: "orange", log_globally: FALSE);
@@ -334,7 +335,7 @@ public partial class datum_strippable_item_mob_item_slot_pocket : datum_strippab
     // tg: code/modules/mob/living/carbon/human/human_stripping.dm:265
     public virtual void warn_owner(atom owner = null)
     {
-        to_chat(owner, span_warning(I18n.T("You feel your [] pocket being fumbled with!", pocket_side)));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_your_pocket_being_fumbled_with, pocket_side)));
     }
 }
 
@@ -374,11 +375,11 @@ public static partial class GlobalProcs
             return;
 
         carbon_source.visible_message(
-            span_danger(I18n.T("[] tries to [] the valve on []'s [].", user, (carbon_source.@internal != item) ? I18n.T("open") : I18n.T("close"), source, item.name)),
-            span_userdanger(I18n.T("[] tries to [] the valve on your [].", user, (carbon_source.@internal != item) ? I18n.T("open") : I18n.T("close"), item.name)),
+            span_danger(I18n.T(Tx.tries_to_the_valve_on_s, user, (carbon_source.@internal != item) ? I18n.T(Tx.open) : I18n.T(Tx.close), source, item.name)),
+            span_userdanger(I18n.T(Tx.tries_to_the_valve_on_your, user, (carbon_source.@internal != item) ? I18n.T(Tx.open) : I18n.T(Tx.close), item.name)),
             ignored_mobs: user);
 
-        to_chat(user, span_notice(I18n.T("You try to [] the valve on []'s []...", (carbon_source.@internal != item) ? I18n.T("open") : I18n.T("close"), source, item.name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_try_to_the_valve_on_s, (carbon_source.@internal != item) ? I18n.T(Tx.open) : I18n.T(Tx.close), source, item.name)));
 
         if (!Dm.truthy(await do_after(user, INTERNALS_TOGGLE_DELAY, carbon_source)))
             return;
@@ -393,11 +394,11 @@ public static partial class GlobalProcs
         }
 
         carbon_source.visible_message(
-            span_danger(I18n.T("[] [] the valve on []'s [].", user, carbon_source.@internal == null ? I18n.T("closes") : I18n.T("opens"), source, item.name)),
-            span_userdanger(I18n.T("[] [] the valve on your [].", user, carbon_source.@internal == null ? I18n.T("closes") : I18n.T("opens"), item.name)),
+            span_danger(I18n.T(Tx.the_valve_on_s, user, carbon_source.@internal == null ? I18n.T(Tx.closes) : I18n.T(Tx.opens), source, item.name)),
+            span_userdanger(I18n.T(Tx.the_valve_on_your, user, carbon_source.@internal == null ? I18n.T(Tx.closes) : I18n.T(Tx.opens), item.name)),
             ignored_mobs: user);
 
-        to_chat(user, span_notice(I18n.T("You [] the valve on []'s [].", carbon_source.@internal == null ? I18n.T("close") : I18n.T("open"), source, item.name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_valve_on_s, carbon_source.@internal == null ? I18n.T(Tx.close) : I18n.T(Tx.open), source, item.name)));
     }
 }
 

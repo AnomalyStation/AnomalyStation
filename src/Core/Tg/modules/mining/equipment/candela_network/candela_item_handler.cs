@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_candela_network_candela_item_handler;
 
 namespace Anomaly.Core.Tg;
 
@@ -181,7 +182,7 @@ public partial class datum_candela_item_handler : datum
 
         set_network(null);
         if (owner != null && !Dm.truthy(silent))
-            parent.balloon_alert(owner, I18n.T("connection lost!"));
+            parent.balloon_alert(owner, I18n.T(Tx.connection_lost));
         return null;
     }
 
@@ -220,7 +221,7 @@ public partial class datum_candela_item_handler : datum
 
         set_network(null);
         if (owner != null)
-            parent.balloon_alert(owner, I18n.T("connection lost!"));
+            parent.balloon_alert(owner, I18n.T(Tx.connection_lost));
         return null;
     }
 

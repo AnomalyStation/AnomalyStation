@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_burning;
 
 namespace Anomaly.Core.Tg;
 
@@ -141,7 +142,7 @@ public partial class datum_component_burning : datum_component
     [SignalHandler]
     public virtual void on_examine(atom source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_danger(I18n.T("[] burning!", source.p_Theyre())));
+        Dm.append(ref examine_list, span_danger(I18n.T(Tx.burning, source.p_Theyre())));
     }
 
     /// Handles searing the hand of anyone who tries to touch parent without protection.
@@ -151,13 +152,13 @@ public partial class datum_component_burning : datum_component
     {
         if (!iscarbon(user) || Dm.truthy(user.can_touch_burning(source)))
         {
-            to_chat(user, span_notice(I18n.T("You put out the fire on [].", source)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_out_the_fire_on, source)));
             Waiting.NoSleep(source.extinguish());
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
 
         Waiting.NoSleep(user.apply_damage(5, BURN, user.get_active_hand()));
-        to_chat(user, span_userdanger(I18n.T("You burn your hand on []!", source)));
+        to_chat(user, span_userdanger(I18n.T(Tx.you_burn_your_hand_on, source)));
         Waiting.Detach(user.emote("scream")); // INVOKE_ASYNC
         playsound(source, SFX_SEAR, 50, TRUE);
         return COMPONENT_CANCEL_ATTACK_CHAIN;

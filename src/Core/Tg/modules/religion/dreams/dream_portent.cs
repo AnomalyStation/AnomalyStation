@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_dreams_dream_portent;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,8 +21,8 @@ public partial class datum_religion_rites_dream_portent : datum_religion_rites
     {
         await base.New(__extra);
         ritual_invocations = Dm.list(
-            I18n.T("O great shepherd [], grant me a vision of the future!..", GLOB.deity),
-            I18n.T("That our flock may persevere through the trials to come..."));
+            I18n.T(Tx.o_great_shepherd_grant_me_a_vision, GLOB.deity),
+            I18n.T(Tx.that_our_flock_may_persevere_through_the));
     }
 
     // tg: code/modules/religion/dreams/dream_portent.dm:17
@@ -31,7 +32,7 @@ public partial class datum_religion_rites_dream_portent : datum_religion_rites
             return FALSE;
         if (!iscarbon(user))
         {
-            to_chat(user, span_warning(I18n.T("You are not the sort of creature that can receive a portent.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_not_the_sort_of_creature)));
             return FALSE;
         }
         return TRUE;
@@ -42,11 +43,11 @@ public partial class datum_religion_rites_dream_portent : datum_religion_rites
     {
         if (!Dm.truthy(await user.SetSleeping(10 * SECONDS)))
         {
-            to_chat(user, span_warning(I18n.T("You fail to fall asleep.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_fail_to_fall_asleep)));
             return FALSE;
         }
 
-        user.visible_message(span_notice(I18n.T("[] suddenly falls into a deep slumber, [] eyes fluttering...", user, user.p_their())));
+        user.visible_message(span_notice(I18n.T(Tx.suddenly_falls_into_a_deep_slumber_eyes, user, user.p_their())));
         await user.adjust_drowsiness(30 * SECONDS);
         return await base.invoke_effect(user, religious_tool);
     }
@@ -88,7 +89,7 @@ public partial class datum_religion_rites_dream_portent : datum_religion_rites
         if (current_dream is datum_dream_specific_portent)
             return;
 
-        to_chat(dreamer, span_cyan(I18n.T("Your mind wanders, yet you receive no clear vision... You must try again later.")));
+        to_chat(dreamer, span_cyan(I18n.T(Tx.your_mind_wanders_yet_you_receive_no)));
         refund(0.8f);
         Waiting.NoSleep(dreamer.adjust_drowsiness(10 * SECONDS));
         Waiting.NoSleep(dreamer.add_mood_event("dream_failed", typeof(datum_mood_event_dream_failed)));
@@ -101,7 +102,7 @@ public partial class datum_religion_rites_dream_portent : datum_religion_rites
         if (!prob(Dm.num(damage_amount) * 10)) // higher damage = higher chance to interrupt
             return;
 
-        to_chat(dreamer, span_warning(I18n.T("Your dream is interrupted as you are harmed!")));
+        to_chat(dreamer, span_warning(I18n.T(Tx.your_dream_is_interrupted_as_you_are)));
         Waiting.NoSleep(dreamer.SetSleeping(0));
         Waiting.NoSleep(dreamer.adjust_drowsiness(10 * SECONDS));
         Waiting.NoSleep(dreamer.add_mood_event("dream_interrupted", typeof(datum_mood_event_dream_interrupted)));
@@ -122,21 +123,21 @@ public partial class datum_dream_specific_portent : datum_dream
     public override object GenerateDream(mob_living_carbon dreamer = null)
     {
         DmList dot = Dm.list();
-        Dm.append(ref dot, span_cyan(I18n.T("a portent of the future")));
+        Dm.append(ref dot, span_cyan(I18n.T(Tx.a_portent_of_the_future)));
 
         DmList portent_types = Dm.list(
-            Dm.kv(I18n.T("[] greets you warmly", GLOB.deity), I18n.T("[] bids you farewell, though you feel their presence watch over you", GLOB.deity)),
-            Dm.kv(I18n.T("a crystal ball reveals a vision of the future"), I18n.T("ultimately, the crystal ball returns to its normal, opaque state")),
-            Dm.kv(I18n.T("a divine light blinds you, revealing glimpses of what is to come"), I18n.T("finally, the light fades, leaving you with a lingering warmth")),
-            Dm.kv(I18n.T("a full moon illuminates the sky"), I18n.T("the moon crosses the horizon, bringing forth a new dawn")),
-            Dm.kv(I18n.T("a mysterious figure appears, cloaked in shadow"), I18n.T("they depart, leaving you with a sense of []", pick(I18n.T("wonder"), I18n.T("dread"), I18n.T("curiosity"), I18n.T("foreboding")))),
-            Dm.kv(I18n.T("an incomprehensible entity envelops you, showing you visions of the past, present, and future"), I18n.T("the entity releases you, leaving you with a sense of awe and fear")),
-            Dm.kv(I18n.T("an old [] approaches you, offering cryptic advice", pick(I18n.T("man"), I18n.T("woman"), I18n.T("prophet"), I18n.T("oracle"))), I18n.T("they vanish before you can ask any questions")),
-            Dm.kv(I18n.T("the stars align in a way you've never seen before"), I18n.T("finally, the stars return to their normal constellations")),
-            Dm.kv(I18n.T("the trees ahead parts to reveal a hidden path"), I18n.T("ultimately, you lose the path as the trees sway back into place")),
-            Dm.kv(I18n.T("walking through a featureless landscape, shapes begin to form"), I18n.T("finally, the shapes fade away, leaving you alone in the void")),
-            Dm.kv(I18n.T("you see yourself sleeping peacefully"), I18n.T("finally, you see yourself waking up calmly")),
-            Dm.kv(I18n.T("your third eye opens to reveal a hidden truth"), I18n.T("finally, your third eye closes, but the vision lingers in your mind")));
+            Dm.kv(I18n.T(Tx.greets_you_warmly, GLOB.deity), I18n.T(Tx.bids_you_farewell_though_you_feel_their, GLOB.deity)),
+            Dm.kv(I18n.T(Tx.a_crystal_ball_reveals_a_vision_of), I18n.T(Tx.ultimately_the_crystal_ball_returns_to_i)),
+            Dm.kv(I18n.T(Tx.a_divine_light_blinds_you_revealing_glim), I18n.T(Tx.finally_the_light_fades_leaving_you_with)),
+            Dm.kv(I18n.T(Tx.a_full_moon_illuminates_the_sky), I18n.T(Tx.the_moon_crosses_the_horizon_bringing_fo)),
+            Dm.kv(I18n.T(Tx.a_mysterious_figure_appears_cloaked_in_s), I18n.T(Tx.they_depart_leaving_you_with_a_sense, pick(I18n.T(Tx.wonder), I18n.T(Tx.dread), I18n.T(Tx.curiosity), I18n.T(Tx.foreboding)))),
+            Dm.kv(I18n.T(Tx.an_incomprehensible_entity_envelops_you), I18n.T(Tx.the_entity_releases_you_leaving_you_with)),
+            Dm.kv(I18n.T(Tx.an_old_approaches_you_offering_cryptic_a, pick(I18n.T(Tx.man), I18n.T(Tx.woman), I18n.T(Tx.prophet), I18n.T(Tx.oracle))), I18n.T(Tx.they_vanish_before_you_can_ask_any)),
+            Dm.kv(I18n.T(Tx.the_stars_align_in_a_way_youve), I18n.T(Tx.finally_the_stars_return_to_their_normal)),
+            Dm.kv(I18n.T(Tx.the_trees_ahead_parts_to_reveal_a), I18n.T(Tx.ultimately_you_lose_the_path_as_the)),
+            Dm.kv(I18n.T(Tx.walking_through_a_featureless_landscape), I18n.T(Tx.finally_the_shapes_fade_away_leaving_you)),
+            Dm.kv(I18n.T(Tx.you_see_yourself_sleeping_peacefully), I18n.T(Tx.finally_you_see_yourself_waking_up_calml)),
+            Dm.kv(I18n.T(Tx.your_third_eye_opens_to_reveal_a), I18n.T(Tx.finally_your_third_eye_closes_but_the)));
         object picked_portent = pick(portent_types);
 
         Dm.append(ref dot, span_cyan(Dm.str(picked_portent)));
@@ -153,11 +154,11 @@ public partial class datum_dream_specific_portent : datum_dream
         {
             GLOB.religious_sect.adjust_favor(25, dreamer);
             return pick(Dm.list(
-                Dm.list(I18n.T("reply hazy"), I18n.T("try again later")),
-                Dm.list(I18n.T("ask again later")),
-                Dm.list(I18n.T("better not tell you now")),
-                Dm.list(I18n.T("cannot predict now")),
-                Dm.list(I18n.T("concentrate and ask again"))));
+                Dm.list(I18n.T(Tx.reply_hazy), I18n.T(Tx.try_again_later)),
+                Dm.list(I18n.T(Tx.ask_again_later)),
+                Dm.list(I18n.T(Tx.better_not_tell_you_now)),
+                Dm.list(I18n.T(Tx.cannot_predict_now)),
+                Dm.list(I18n.T(Tx.concentrate_and_ask_again))));
         }
 
         foreach (datum_antagonist_nightmare nightmare in Dm.each<datum_antagonist_nightmare>(GLOB.antagonists))
@@ -165,18 +166,18 @@ public partial class datum_dream_specific_portent : datum_dream
             if (nightmare.owner?.current != null && Dm.eq(nightmare.owner.current.stat, STABLE))
             {
                 return pick(Dm.list(
-                    Dm.list(I18n.T("you have a terrible nightmare"), I18n.T("filled with indescribable horrors"), I18n.T("leaving you with a lingering sense of dread")),
-                    Dm.list(I18n.T("you have a terrible nightmare"), I18n.T("filled with visions of your own death"), I18n.T("leaving you with a lingering sense of doom")),
-                    Dm.list(I18n.T("you have a terrible nightmare"), I18n.T("filled with horrible memories of your past"), I18n.T("leaving you with a lingering sense of sadness")),
-                    Dm.list(I18n.T("you have a terrible nightmare"), I18n.T("filled with the influence of an uncertain presence"), I18n.T("leaving you with a lingering sense of anxiety")),
-                    Dm.list(I18n.T("you have a terrible nightmare"), I18n.T("filled with stabbing pain and suffocating darkness"), I18n.T("leaving you with a lingering sense of panic"))));
+                    Dm.list(I18n.T(Tx.you_have_a_terrible_nightmare), I18n.T(Tx.filled_with_indescribable_horrors), I18n.T(Tx.leaving_you_with_a_lingering_sense_of)),
+                    Dm.list(I18n.T(Tx.you_have_a_terrible_nightmare), I18n.T(Tx.filled_with_visions_of_your_own_death), I18n.T(Tx.leaving_you_with_a_lingering_sense_of_2)),
+                    Dm.list(I18n.T(Tx.you_have_a_terrible_nightmare), I18n.T(Tx.filled_with_horrible_memories_of_your_pa), I18n.T(Tx.leaving_you_with_a_lingering_sense_of_3)),
+                    Dm.list(I18n.T(Tx.you_have_a_terrible_nightmare), I18n.T(Tx.filled_with_the_influence_of_an_uncertai), I18n.T(Tx.leaving_you_with_a_lingering_sense_of_4)),
+                    Dm.list(I18n.T(Tx.you_have_a_terrible_nightmare), I18n.T(Tx.filled_with_stabbing_pain_and_suffocatin), I18n.T(Tx.leaving_you_with_a_lingering_sense_of_5))));
             }
         }
 
         foreach (datum_team_cult cult in Dm.each<datum_team_cult>(GLOB.antagonist_teams))
         {
             if (Dm.truthy(cult.cult_ascendent))
-                return Dm.list(I18n.T("the Blood Geometer, Nar'sie, invades your dream"), I18n.T("her pressence overwhelming and suffocating"), I18n.T("she eyes you greedily"));
+                return Dm.list(I18n.T(Tx.the_blood_geometer_narsie_invades_your_d), I18n.T(Tx.her_pressence_overwhelming_and_suffocati), I18n.T(Tx.she_eyes_you_greedily));
         }
 
         foreach (datum_antagonist_heretic heretic in Dm.each<datum_antagonist_heretic>(GLOB.antagonists))
@@ -186,60 +187,60 @@ public partial class datum_dream_specific_portent : datum_dream
             if (IS_UNCONSCIOUS_OR_CRIT(heretic.owner.current as mob_living))
             {
                 return Dm.list(
-                    I18n.T("the doors of the Mansus loom ahead of you"),
-                    I18n.T("intricately decorated - but cracked, broken, and sealed shut"),
-                    I18n.T("a great [] locked away for good", IS_HERETIC(dreamer) ? I18n.T("force") : I18n.T("evil")));
+                    I18n.T(Tx.the_doors_of_the_mansus_loom_ahead),
+                    I18n.T(Tx.intricately_decorated_but_cracked_broken),
+                    I18n.T(Tx.a_great_locked_away_for_good, IS_HERETIC(dreamer) ? I18n.T(Tx.force) : I18n.T(Tx.evil)));
             }
 
-            DmList heretic_text = Dm.list(I18n.T("the doors of the Mansus loom ahead of you"), I18n.T("intricately decorated and ajar"), I18n.T("you look through the crack"));
+            DmList heretic_text = Dm.list(I18n.T(Tx.the_doors_of_the_mansus_loom_ahead), I18n.T(Tx.intricately_decorated_and_ajar), I18n.T(Tx.you_look_through_the_crack));
             object route = prob(75) ? heretic.heretic_path.route : null;
             if (Dm.eq(route, PATH_ASH))
             {
-                Dm.append(ref heretic_text, I18n.T("beyond it, you see a barren wasteland"));
-                Dm.append(ref heretic_text, I18n.T("all life long gone, scorched to ash and dust"));
-                Dm.append(ref heretic_text, I18n.T("you can hardly breathe through the smog"));
+                Dm.append(ref heretic_text, I18n.T(Tx.beyond_it_you_see_a_barren_wasteland));
+                Dm.append(ref heretic_text, I18n.T(Tx.all_life_long_gone_scorched_to_ash));
+                Dm.append(ref heretic_text, I18n.T(Tx.you_can_hardly_breathe_through_the_smog));
             }
             else if (Dm.eq(route, PATH_FLESH))
             {
-                Dm.append(ref heretic_text, I18n.T("beyond it, you see a vast sea of blood"));
-                Dm.append(ref heretic_text, I18n.T("the screams of the drowning fill the air"));
-                Dm.append(ref heretic_text, I18n.T("the blood laps at your feet"));
+                Dm.append(ref heretic_text, I18n.T(Tx.beyond_it_you_see_a_vast_sea));
+                Dm.append(ref heretic_text, I18n.T(Tx.the_screams_of_the_drowning_fill_the));
+                Dm.append(ref heretic_text, I18n.T(Tx.the_blood_laps_at_your_feet));
             }
             else if (Dm.eq(route, PATH_VOID))
             {
-                Dm.append(ref heretic_text, I18n.T("beyond it, a vast emptiness stretches out in all directions"));
-                Dm.append(ref heretic_text, I18n.T("the silence is deafening"));
-                Dm.append(ref heretic_text, I18n.T("you know you are not alone"));
+                Dm.append(ref heretic_text, I18n.T(Tx.beyond_it_a_vast_emptiness_stretches_out));
+                Dm.append(ref heretic_text, I18n.T(Tx.the_silence_is_deafening));
+                Dm.append(ref heretic_text, I18n.T(Tx.you_know_you_are_not_alone));
             }
             else if (Dm.eq(route, PATH_COSMIC))
             {
-                Dm.append(ref heretic_text, I18n.T("beyond it, you see the birth and death of stars, galaxies colliding in a cosmic dance"));
-                Dm.append(ref heretic_text, I18n.T("the beauty of it all is overwhelming"));
-                Dm.append(ref heretic_text, I18n.T("you feel insignificant"));
+                Dm.append(ref heretic_text, I18n.T(Tx.beyond_it_you_see_the_birth_and));
+                Dm.append(ref heretic_text, I18n.T(Tx.the_beauty_of_it_all_is_overwhelming));
+                Dm.append(ref heretic_text, I18n.T(Tx.you_feel_insignificant));
             }
             else if (Dm.eq(route, PATH_BLADE))
             {
-                Dm.append(ref heretic_text, I18n.T("beyond it, you see a great battle unfolding"));
-                Dm.append(ref heretic_text, I18n.T("countless warriors grappling in an endless war"));
-                Dm.append(ref heretic_text, I18n.T("the sound of clashing steel and cries of the fallen fill the air"));
+                Dm.append(ref heretic_text, I18n.T(Tx.beyond_it_you_see_a_great_battle));
+                Dm.append(ref heretic_text, I18n.T(Tx.countless_warriors_grappling_in_an_endle));
+                Dm.append(ref heretic_text, I18n.T(Tx.the_sound_of_clashing_steel_and_cries));
             }
             else if (Dm.eq(route, PATH_LOCK))
             {
-                Dm.append(ref heretic_text, I18n.T("beyond it, you see an endless labyrinth"));
-                Dm.append(ref heretic_text, I18n.T("the walls shifting and changing as you navigate it"));
-                Dm.append(ref heretic_text, I18n.T("no matter which turn you take, you cannot find an exit"));
+                Dm.append(ref heretic_text, I18n.T(Tx.beyond_it_you_see_an_endless_labyrinth));
+                Dm.append(ref heretic_text, I18n.T(Tx.the_walls_shifting_and_changing_as_you));
+                Dm.append(ref heretic_text, I18n.T(Tx.no_matter_which_turn_you_take_you));
             }
             else if (Dm.eq(route, PATH_MOON))
             {
-                Dm.append(ref heretic_text, I18n.T("beyond it, you bear witness to a grand carnival"));
-                Dm.append(ref heretic_text, I18n.T("filled with strange sights and smells, but endless joy and laughter"));
-                Dm.append(ref heretic_text, I18n.T("you can't shake the feeling something is wrong"));
+                Dm.append(ref heretic_text, I18n.T(Tx.beyond_it_you_bear_witness_to_a));
+                Dm.append(ref heretic_text, I18n.T(Tx.filled_with_strange_sights_and_smells_bu));
+                Dm.append(ref heretic_text, I18n.T(Tx.you_cant_shake_the_feeling_something_is));
             }
             else
             {
-                Dm.append(ref heretic_text, I18n.T("what lies beyond cannot be comprehended"));
-                Dm.append(ref heretic_text, I18n.T("the sheer magnitude of it overwhelms you"));
-                Dm.append(ref heretic_text, I18n.T("you feel a strange mix of awe and terror"));
+                Dm.append(ref heretic_text, I18n.T(Tx.what_lies_beyond_cannot_be_comprehended));
+                Dm.append(ref heretic_text, I18n.T(Tx.the_sheer_magnitude_of_it_overwhelms_you));
+                Dm.append(ref heretic_text, I18n.T(Tx.you_feel_a_strange_mix_of_awe));
             }
 
             return heretic_text;
@@ -254,10 +255,10 @@ public partial class datum_dream_specific_portent : datum_dream
                 if (prob(1))
                 {
                     return Dm.list(
-                        I18n.T("a garish fool puts on a show"),
-                        I18n.T("many lament their antics, but some are amused"),
-                        I18n.T("they seem to have no sense of right or wrong"),
-                        I18n.T("what an asshole"));
+                        I18n.T(Tx.a_garish_fool_puts_on_a_show),
+                        I18n.T(Tx.many_lament_their_antics_but_some_are),
+                        I18n.T(Tx.they_seem_to_have_no_sense_of),
+                        I18n.T(Tx.what_an_asshole));
                 }
                 return null;
             }
@@ -265,28 +266,28 @@ public partial class datum_dream_specific_portent : datum_dream
             if (wizard.ritual.times_completed == GRAND_RITUAL_FINALE_COUNT)
             {
                 return Dm.list(
-                    I18n.T("the magician appears once more"),
-                    I18n.T("they ignore you, bowing to an unseen audience"),
-                    I18n.T("you hear a crowd cheering and applause"),
-                    I18n.T("a bright light envelops you, blinding you"),
-                    I18n.T("when your vision returns, the magician is gone"));
+                    I18n.T(Tx.the_magician_appears_once_more),
+                    I18n.T(Tx.they_ignore_you_bowing_to_an_unseen),
+                    I18n.T(Tx.you_hear_a_crowd_cheering_and_applause),
+                    I18n.T(Tx.a_bright_light_envelops_you_blinding_you),
+                    I18n.T(Tx.when_your_vision_returns_the_magician_is));
             }
 
             if (wizard.ritual.times_completed == GRAND_RITUAL_IMMINENT_FINALE_POTENCY)
             {
                 return Dm.list(
-                    I18n.T("the magician greets you once more, grinning"),
-                    I18n.T("they tell you the grand finale is near"),
-                    I18n.T("you can feel the air around you crackling with magical energy"),
-                    I18n.T("they magician winks, promising an unforgettable show"),
-                    I18n.T("before you can question, they vanish once again"));
+                    I18n.T(Tx.the_magician_greets_you_once_more_grinni),
+                    I18n.T(Tx.they_tell_you_the_grand_finale_is),
+                    I18n.T(Tx.you_can_feel_the_air_around_you),
+                    I18n.T(Tx.they_magician_winks_promising_an_unforge),
+                    I18n.T(Tx.before_you_can_question_they_vanish_once));
             }
 
             return Dm.list(
-                I18n.T("a robed figure manifests in your dream"),
-                I18n.T("they introduce themselves as the magician"),
-                I18n.T("a demonstration of their powers leaves you in awe"),
-                I18n.T("they depart as suddenly as they arrived"));
+                I18n.T(Tx.a_robed_figure_manifests_in_your_dream),
+                I18n.T(Tx.they_introduce_themselves_as_the_magicia),
+                I18n.T(Tx.a_demonstration_of_their_powers_leaves_y),
+                I18n.T(Tx.they_depart_as_suddenly_as_they_arrived));
         }
 
         foreach (obj_machinery_nuclearbomb bomb in Dm.each_cast<obj_machinery_nuclearbomb>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_nuclearbomb))))
@@ -294,10 +295,10 @@ public partial class datum_dream_specific_portent : datum_dream
             if (Dm.truthy(bomb.timing))
             {
                 return pick(Dm.list(
-                    Dm.list(I18n.T("you see"), I18n.T("a supernova"), I18n.T("bright and blinding"), I18n.T("consuming everything in an instant")),
-                    Dm.list(I18n.T("you see"), I18n.T("a mushroom cloud on the horizon"), I18n.T("a sign of devastation and ruin")),
-                    Dm.list(I18n.T("you see"), I18n.T("a ticking clock"), I18n.T("counting down to an inevitable disaster")),
-                    Dm.list(I18n.T("you see"), I18n.T("a looming tower atop a rocky mountain"), I18n.T("lightning strikes, bringing it down"), I18n.T("this reads as active calamity"))));
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_supernova), I18n.T(Tx.bright_and_blinding), I18n.T(Tx.consuming_everything_in_an_instant)),
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_mushroom_cloud_on_the_horizon), I18n.T(Tx.a_sign_of_devastation_and_ruin)),
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_ticking_clock), I18n.T(Tx.counting_down_to_an_inevitable_disaster)),
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_looming_tower_atop_a_rocky_mountain), I18n.T(Tx.lightning_strikes_bringing_it_down), I18n.T(Tx.this_reads_as_active_calamity))));
             }
         }
 
@@ -307,10 +308,10 @@ public partial class datum_dream_specific_portent : datum_dream
             if (disk_loc is not area_station && disk_loc is not area_space)
             {
                 return pick(Dm.list(
-                    Dm.list(I18n.T("you see"), I18n.T("a dying star"), I18n.T("slowly dimming"), I18n.T("on the verge of collapse")),
-                    Dm.list(I18n.T("you see"), I18n.T("a fool, dancing aimlessly"), I18n.T("they hold a ticking bomb"), I18n.T("a sign of recklessness")),
-                    Dm.list(I18n.T("you see"), I18n.T("an inverted man"), I18n.T("swaying gently by one ankle"), I18n.T("this reads as suspense")),
-                    Dm.list(I18n.T("you see"), I18n.T("a looming tower atop a rocky mountain"), I18n.T("it rains heavily, there is distant thunder"), I18n.T("this reads as imminent calamity"))));
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_dying_star), I18n.T(Tx.slowly_dimming), I18n.T(Tx.on_the_verge_of_collapse)),
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_fool_dancing_aimlessly), I18n.T(Tx.they_hold_a_ticking_bomb), I18n.T(Tx.a_sign_of_recklessness)),
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.an_inverted_man), I18n.T(Tx.swaying_gently_by_one_ankle), I18n.T(Tx.this_reads_as_suspense)),
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_looming_tower_atop_a_rocky_mountain), I18n.T(Tx.it_rains_heavily_there_is_distant_thunde), I18n.T(Tx.this_reads_as_imminent_calamity))));
             }
         }
 
@@ -319,20 +320,20 @@ public partial class datum_dream_specific_portent : datum_dream
             if (clone != dreamer && Dm.eq(clone.real_name, dreamer.real_name) && !IS_UNCONSCIOUS_OR_CRIT(clone) && prob(50))
             {
                 return Dm.list(
-                    I18n.T("you see yourself"),
-                    I18n.T("in a foggy mirror"),
-                    I18n.T("the reflection is warped and distorted"),
-                    I18n.T("but unquestionably you"));
+                    I18n.T(Tx.you_see_yourself),
+                    I18n.T(Tx.in_a_foggy_mirror),
+                    I18n.T(Tx.the_reflection_is_warped_and_distorted),
+                    I18n.T(Tx.but_unquestionably_you));
             }
         }
 
         if (prob(Dm.length(dreamer.get_all_orbiters()) * 20))
         {
             return Dm.list(
-                I18n.T("you feel a ghostly []", pick(I18n.T("presence"), I18n.T("entity"), I18n.T("figure"))),
-                I18n.T("it seems to be trying to communicate with you"),
-                I18n.T("yet you can't comprehend its message"),
-                I18n.T("a sense of sadness and longing washes over you"));
+                I18n.T(Tx.you_feel_a_ghostly, pick(I18n.T(Tx.presence), I18n.T(Tx.entity), I18n.T(Tx.figure))),
+                I18n.T(Tx.it_seems_to_be_trying_to_communicate),
+                I18n.T(Tx.yet_you_cant_comprehend_its_message),
+                I18n.T(Tx.a_sense_of_sadness_and_longing_washes));
         }
 
         if (IS_HERETIC(dreamer) && prob(50))
@@ -342,24 +343,24 @@ public partial class datum_dream_specific_portent : datum_dream
             {
                 object route = heretic.heretic_path?.route;
                 if (Dm.eq(route, PATH_START))
-                    return Dm.list(I18n.T("you see"), I18n.T("a fork in the road ahead"), I18n.T("the path before you uncertain and full of potential"));
+                    return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_fork_in_the_road_ahead), I18n.T(Tx.the_path_before_you_uncertain_and_full));
                 if (Dm.eq(route, PATH_ASH))
-                    return Dm.list(I18n.T("you see"), I18n.T("a barren wasteland ahead"), I18n.T("burned trees line the horizon"), I18n.T("the air thick with smoke and ash"), I18n.T("a bleak and desolate sight"));
+                    return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_barren_wasteland_ahead), I18n.T(Tx.burned_trees_line_the_horizon), I18n.T(Tx.the_air_thick_with_smoke_and_ash), I18n.T(Tx.a_bleak_and_desolate_sight));
                 if (Dm.eq(route, PATH_FLESH))
-                    return Dm.list(I18n.T("you see"), I18n.T("a legion of amalgamations ahead"), I18n.T("twisted and grotesque"), I18n.T("marching in unison towards an unknown destination"));
+                    return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_legion_of_amalgamations_ahead), I18n.T(Tx.twisted_and_grotesque), I18n.T(Tx.marching_in_unison_towards_an_unknown_de));
                 if (Dm.eq(route, PATH_VOID))
-                    return Dm.list(I18n.T("you see"), I18n.T("nothing"), I18n.T("a void that seems to swallow all light and hope"), I18n.T("the silence deafening and oppressive"));
+                    return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.nothing), I18n.T(Tx.a_void_that_seems_to_swallow_all), I18n.T(Tx.the_silence_deafening_and_oppressive));
                 if (Dm.eq(route, PATH_COSMIC))
-                    return Dm.list(I18n.T("you see"), I18n.T("the birth of a new star"), I18n.T("radiant and reaching out"), I18n.T("you are not alone"));
+                    return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.the_birth_of_a_new_star), I18n.T(Tx.radiant_and_reaching_out), I18n.T(Tx.you_are_not_alone));
                 if (Dm.eq(route, PATH_BLADE))
-                    return Dm.list(I18n.T("you see"), I18n.T("a towering fortress ahead"), I18n.T("its walls lined with stalwart defenders"), I18n.T("each and every one bowing in respect to you"));
+                    return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_towering_fortress_ahead), I18n.T(Tx.its_walls_lined_with_stalwart_defenders), I18n.T(Tx.each_and_every_one_bowing_in_respect));
                 if (Dm.eq(route, PATH_LOCK))
-                    return Dm.list(I18n.T("you see"), I18n.T("and endless labyrinth"), I18n.T("the walls shifting and changing as you navigate it"), I18n.T("a test of your resolve and cunning"));
+                    return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.and_endless_labyrinth), I18n.T(Tx.the_walls_shifting_and_changing_as_you), I18n.T(Tx.a_test_of_your_resolve_and_cunning));
                 if (Dm.eq(route, PATH_MOON))
-                    return Dm.list(I18n.T("you see"), I18n.T("an everlasting carnival"), I18n.T("the air filled with joy and laughter"), I18n.T("but with an undercurrent of melancholy and longing"));
+                    return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.an_everlasting_carnival), I18n.T(Tx.the_air_filled_with_joy_and_laughter), I18n.T(Tx.but_with_an_undercurrent_of_melancholy_a));
             }
 
-            return Dm.list(I18n.T("you see"), I18n.T("a large door ahead"), I18n.T("intricately decorated and emanating a powerful aura"), I18n.T("but never opening"), I18n.T("no matter how long you wait"));
+            return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_large_door_ahead), I18n.T(Tx.intricately_decorated_and_emanating_a_po), I18n.T(Tx.but_never_opening), I18n.T(Tx.no_matter_how_long_you_wait));
         }
 
         float dead = 0;
@@ -373,26 +374,26 @@ public partial class datum_dream_specific_portent : datum_dream
         if (dead_share >= 0.25f && dead_share <= 0.5f)
         {
             return pick(Dm.list(
-                Dm.list(I18n.T("you find yourself"), I18n.T("in a small graveyard"), I18n.T("humble in size but lovingly maintained"), I18n.T("with fresh flowers on the graves")),
-                Dm.list(I18n.T("you see"), I18n.T("a vision of spirits"), I18n.T("floating throughout the station"))));
+                Dm.list(I18n.T(Tx.you_find_yourself), I18n.T(Tx.in_a_small_graveyard), I18n.T(Tx.humble_in_size_but_lovingly_maintained), I18n.T(Tx.with_fresh_flowers_on_the_graves)),
+                Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_vision_of_spirits), I18n.T(Tx.floating_throughout_the_station))));
         }
         if (dead_share >= 0.5f && dead_share <= 0.75f)
         {
             return pick(Dm.list(
-                Dm.list(I18n.T("you find yourself"), I18n.T("in a dimly lit hallway"), I18n.T("with a sense of dread in the air")),
-                Dm.list(I18n.T("you see"), I18n.T("a vision of an encroaching darkness"), I18n.T("threatening you eerily"))));
+                Dm.list(I18n.T(Tx.you_find_yourself), I18n.T(Tx.in_a_dimly_lit_hallway), I18n.T(Tx.with_a_sense_of_dread_in_the)),
+                Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_vision_of_an_encroaching_darkness), I18n.T(Tx.threatening_you_eerily))));
         }
         if (dead_share >= 0.75f && dead_share <= 0.9f)
         {
             return pick(Dm.list(
-                Dm.list(I18n.T("you find yourself"), I18n.T("in a lonely ballroom"), I18n.T("barely lit with flickering lights")),
-                Dm.list(I18n.T("you see"), I18n.T("a picture of a silent battlefield"), I18n.T("no clear victor, but heavy losses on all sides"))));
+                Dm.list(I18n.T(Tx.you_find_yourself), I18n.T(Tx.in_a_lonely_ballroom), I18n.T(Tx.barely_lit_with_flickering_lights)),
+                Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_picture_of_a_silent_battlefield), I18n.T(Tx.no_clear_victor_but_heavy_losses_on))));
         }
         if (dead_share >= 0.9f && dead_share <= 1)
         {
             return pick(Dm.list(
-                Dm.list(I18n.T("you find yourself"), I18n.T("alone"), I18n.T("no sight but your darkness"), I18n.T("no sound but your heartbeat"), I18n.T("a bleak and hopeless vision")),
-                Dm.list(I18n.T("you see"), I18n.T("a vision of yourself, alone"), I18n.T("in a desolate wasteland"), I18n.T("with no signs of life or hope in sight"))));
+                Dm.list(I18n.T(Tx.you_find_yourself), I18n.T(Tx.alone), I18n.T(Tx.no_sight_but_your_darkness), I18n.T(Tx.no_sound_but_your_heartbeat), I18n.T(Tx.a_bleak_and_hopeless_vision)),
+                Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_vision_of_yourself_alone), I18n.T(Tx.in_a_desolate_wasteland), I18n.T(Tx.with_no_signs_of_life_or_hope))));
         }
 
         float max_law_changes = 0;
@@ -402,45 +403,45 @@ public partial class datum_dream_specific_portent : datum_dream
         if (prob(clamp((max_law_changes - 10) * 10, 0, 50)))
         {
             return pick(Dm.list(
-                Dm.list(I18n.T("you see"), I18n.T("a twisted and sickly tree"), I18n.T("with branches that seem to reach into every aspect of the station"), I18n.T("its roots drip with a inky black liquid")),
-                Dm.list(I18n.T("you see"), I18n.T("a corrupt political figure"), I18n.T("surrounded by sycophants and puppets"), I18n.T("pulling the strings from behind the scenes")),
-                Dm.list(I18n.T("you see"), I18n.T("buzzing electronics"), I18n.T("wires that seem to snake off into the distance"), I18n.T("it bathes you in red light and static"))));
+                Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_twisted_and_sickly_tree), I18n.T(Tx.with_branches_that_seem_to_reach_into), I18n.T(Tx.its_roots_drip_with_a_inky_black)),
+                Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_corrupt_political_figure), I18n.T(Tx.surrounded_by_sycophants_and_puppets), I18n.T(Tx.pulling_the_strings_from_behind_the_scen)),
+                Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.buzzing_electronics), I18n.T(Tx.wires_that_seem_to_snake_off_into), I18n.T(Tx.it_bathes_you_in_red_light_and))));
         }
 
         if (datum_controller_subsystem_shuttle.EMERGENCY_ESCAPED_OR_ENDGAMED())
-            return Dm.list(I18n.T("you see"), I18n.T("a new beginning on the horizon"), I18n.T("it feels warm"));
+            return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_new_beginning_on_the_horizon), I18n.T(Tx.it_feels_warm));
 
         if (datum_controller_subsystem_shuttle.EMERGENCY_PAST_POINT_OF_NO_RETURN())
-            return Dm.list(I18n.T("you see"), I18n.T("salvation just out of reach"));
+            return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.salvation_just_out_of_reach));
 
         if (prob(75) || Dm.truthy(GLOB.communications_controller.announced_greenshift))
         {
             if (Dm.length(GLOB.admins) >= 5)
-                return Dm.list(I18n.T("you see"), I18n.T("a gathering of powerful beings in the distance"), I18n.T("their intentions unclear"));
+                return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_gathering_of_powerful_beings_in_the), I18n.T(Tx.their_intentions_unclear));
 
             float tier = Dm.num(SSdynamic.current_tier.tier);
             if (tier == 0)
-                return Dm.list(I18n.T("you see"), I18n.T("a flourishing field"), I18n.T("teeming with life and vitality"), I18n.T("a symbol of hope for the future"));
+                return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_flourishing_field), I18n.T(Tx.teeming_with_life_and_vitality), I18n.T(Tx.a_symbol_of_hope_for_the_future));
             if (tier == 1)
             {
                 return pick(Dm.list(
-                    Dm.list(I18n.T("you see"), I18n.T("a lone figure in the distance"), I18n.T("shrouded in mystery")),
-                    Dm.list(I18n.T("you see"), I18n.T("a [] stalking through the shadows", pick(I18n.T("beast"), I18n.T("monster"), I18n.T("animal"))), I18n.T("its intentions unknown")),
-                    Dm.list(I18n.T("you see"), I18n.T("a [] rolling in", pick(I18n.T("fog"), I18n.T("haze"), I18n.T("cloud"))), I18n.T("obscuring everything in its path"))));
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_lone_figure_in_the_distance), I18n.T(Tx.shrouded_in_mystery)),
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_stalking_through_the_shadows, pick(I18n.T(Tx.beast), I18n.T(Tx.monster), I18n.T(Tx.animal))), I18n.T(Tx.its_intentions_unknown)),
+                    Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.a_rolling_in, pick(I18n.T(Tx.fog), I18n.T(Tx.haze), I18n.T(Tx.cloud))), I18n.T(Tx.obscuring_everything_in_its_path))));
             }
             if (tier == 2)
             {
                 return pick(Dm.list(
-                    Dm.list(I18n.T("you find yourself"), I18n.T("in a branching forest"), I18n.T("dark and with many potential paths")),
-                    Dm.list(I18n.T("you find yourself"), I18n.T("in an old city"), I18n.T("still bustling with activity"), I18n.T("but with an omnipresent feel of decay"))));
+                    Dm.list(I18n.T(Tx.you_find_yourself), I18n.T(Tx.in_a_branching_forest), I18n.T(Tx.dark_and_with_many_potential_paths)),
+                    Dm.list(I18n.T(Tx.you_find_yourself), I18n.T(Tx.in_an_old_city), I18n.T(Tx.still_bustling_with_activity), I18n.T(Tx.but_with_an_omnipresent_feel_of_decay))));
             }
             if (tier == 3)
-                return Dm.list(I18n.T("you find yourself"), I18n.T("in a burning city"), I18n.T("flames reaching high"), I18n.T("but with everyone doing their best to survive"));
+                return Dm.list(I18n.T(Tx.you_find_yourself), I18n.T(Tx.in_a_burning_city), I18n.T(Tx.flames_reaching_high), I18n.T(Tx.but_with_everyone_doing_their_best_to));
             if (tier == 4)
-                return Dm.list(I18n.T("you find yourself"), I18n.T("in a chaotic battlefield"), I18n.T("with no clear sides or victors"), I18n.T("only endless conflict and suffering"));
+                return Dm.list(I18n.T(Tx.you_find_yourself), I18n.T(Tx.in_a_chaotic_battlefield), I18n.T(Tx.with_no_clear_sides_or_victors), I18n.T(Tx.only_endless_conflict_and_suffering));
         }
 
-        return Dm.list(I18n.T("you see"), I18n.T("nothing of note"), I18n.T("but have a lingering feeling of unease about the future"));
+        return Dm.list(I18n.T(Tx.you_see), I18n.T(Tx.nothing_of_note), I18n.T(Tx.but_have_a_lingering_feeling_of_unease));
     }
 }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_nebula_shielding;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,7 +96,7 @@ public partial class obj_machinery_nebula_shielding_emergency : obj_machinery_ne
     {
         object dot = await base.examine(user, __extra);
 
-        Dm.append(ref dot, span_notice(I18n.T("[] will block the nebula for [] minute\\s with a shield strength of [].", p_They(), round(detonate_in / (1 * MINUTES)), shielding_strength)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.will_block_the_nebula_for_minute_with, p_They(), round(detonate_in / (1 * MINUTES)), shielding_strength)));
         return dot;
     }
 
@@ -121,7 +122,7 @@ public partial class obj_machinery_nebula_shielding_radiation : obj_machinery_ne
     {
         object dot = await base.examine(user, __extra);
 
-        Dm.append(ref dot, span_notice(I18n.T("Passively generates tritium. Provides [] levels of nebula shielding when active.", shielding_strength)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.passively_generates_tritium_provides_lev, shielding_strength)));
         return dot;
     }
 

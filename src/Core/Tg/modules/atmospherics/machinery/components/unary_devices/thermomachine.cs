@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_unary_devices_thermomachine;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,7 +88,7 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
         {
             await set_anchored(FALSE);
             set_panel_open(TRUE);
-            balloon_alert(user, I18n.T("the port is already in use!"));
+            balloon_alert(user, I18n.T(Tx.the_port_is_already_in_use));
         }
     }
 
@@ -170,17 +171,17 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("With the panel open:")));
-        Dm.append(ref dot, span_notice(I18n.T(" -Use a wrench with left-click to rotate [] and right-click to unanchor it.", this)));
-        Dm.append(ref dot, span_notice(I18n.T(" -Use a multitool with left-click to change the piping layer and right-click to change the piping color.")));
-        Dm.append(ref dot, span_notice(I18n.T(" -[] to cycle between temperaure ranges.", EXAMINE_HINT(I18n.T("AltClick")))));
-        Dm.append(ref dot, span_notice(I18n.T(" -[] to toggle on/off.", EXAMINE_HINT(I18n.T("CtrlClick")))));
-        Dm.append(ref dot, span_notice(I18n.T("The thermostat is set to []K ([]C).", target_temperature, (T0C - Dm.num(target_temperature)) * -1)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.with_the_panel_open)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_wrench_with_left_click_to, this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_multitool_with_left_click_to)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.to_cycle_between_temperaure_ranges, EXAMINE_HINT(I18n.T(Tx.altclick)))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.to_toggle_on_off, EXAMINE_HINT(I18n.T(Tx.ctrlclick)))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_thermostat_is_set_to_k_c, target_temperature, (T0C - Dm.num(target_temperature)) * -1)));
 
         if (in_range(user, this) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Heat capacity at <b>[] Joules per Kelvin</b>.", heat_capacity)));
-            Dm.append(ref dot, span_notice(I18n.T("Temperature range <b>[]K - []K ([]C - []C)</b>.", min_temperature, max_temperature, (T0C - min_temperature) * -1, (T0C - max_temperature) * -1)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.heat_capacity_at_joules_per_kelvin, heat_capacity)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.temperature_range_k_k_c_c, min_temperature, max_temperature, (T0C - min_temperature) * -1, (T0C - max_temperature) * -1)));
         }
         return dot;
     }
@@ -190,7 +191,7 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
     {
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("close panel!"));
+            balloon_alert(user, I18n.T(Tx.close_panel));
             return CLICK_ACTION_BLOCKING;
         }
 
@@ -202,7 +203,7 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
             target_temperature = T20C;
 
         investigate_log(Dm.text("was set to [] K by []", target_temperature, key_name(user)), INVESTIGATE_ATMOS);
-        balloon_alert(user, I18n.T("temperature reset to [] K", target_temperature));
+        balloon_alert(user, I18n.T(Tx.temperature_reset_to_k, target_temperature));
         update_appearance(UPDATE_ICON);
         return CLICK_ACTION_SUCCESS;
     }
@@ -260,12 +261,12 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
     {
         if (Dm.truthy(on))
         {
-            balloon_alert(user, I18n.T("turn off!"));
+            balloon_alert(user, I18n.T(Tx.turn_off));
             return ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("anchor!"));
+            balloon_alert(user, I18n.T(Tx.anchor));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -289,11 +290,11 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
     {
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open panel!"));
+            balloon_alert(user, I18n.T(Tx.open_panel));
             return ITEM_INTERACT_SUCCESS;
         }
         piping_layer = (Dm.num(piping_layer) >= PIPING_LAYER_MAX) ? PIPING_LAYER_MIN : (Dm.num(piping_layer) + 1);
-        to_chat(user, span_notice(I18n.T("You change the circuitboard to layer [].", piping_layer)));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_circuitboard_to_layer, piping_layer)));
         if (Dm.truthy(anchored))
             reconnect_nodes();
         update_appearance(UPDATE_ICON);
@@ -305,13 +306,13 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
     {
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open panel!"));
+            balloon_alert(user, I18n.T(Tx.open_panel));
             return ITEM_INTERACT_SUCCESS;
         }
         color_index = (color_index >= GLOB.pipe_paint_colors.len) ? (color_index = 1) : (color_index = 1 + color_index);
         set_pipe_color(GLOB.pipe_paint_colors[GLOB.pipe_paint_colors[color_index]]);
-        visible_message(span_notice(I18n.T("[] set []'s pipe color to [].", user, this, GLOB.pipe_color_name[pipe_color])), ignored_mobs: user);
-        to_chat(user, span_notice(I18n.T("You set []'s pipe color to [].", this, GLOB.pipe_color_name[pipe_color])));
+        visible_message(span_notice(I18n.T(Tx.set_s_pipe_color_to, user, this, GLOB.pipe_color_name[pipe_color])), ignored_mobs: user);
+        to_chat(user, span_notice(I18n.T(Tx.you_set_s_pipe_color_to, this, GLOB.pipe_color_name[pipe_color])));
         if (Dm.truthy(anchored))
             reconnect_nodes();
         update_appearance(UPDATE_ICON);
@@ -336,12 +337,12 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
     {
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open panel!"));
+            balloon_alert(user, I18n.T(Tx.open_panel));
             return ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(anchored) && Dm.truthy(check_pipe_on_turf()))
         {
-            visible_message(span_warning(I18n.T("A pipe is hogging the port. Remove the obstruction or change the machine piping layer.")));
+            visible_message(span_warning(I18n.T(Tx.a_pipe_is_hogging_the_port_remove)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (Dm.truthy(await default_unfasten_wrench(user, tool)))
@@ -413,7 +414,7 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
                 float? adjust = text2num(@params["adjust"]);
                 if (Dm.eq(target, "input"))
                 {
-                    target = await input(usr, I18n.T("Set new target ([]-[] K):", min_temperature, max_temperature), name, target_temperature); // as num|null
+                    target = await input(usr, I18n.T(Tx.set_new_target_k, min_temperature, max_temperature), name, target_temperature); // as num|null
                     if (target != null)
                         dot = TRUE;
                 }
@@ -447,14 +448,14 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
             return NONE;
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("close panel!"));
+            balloon_alert(user, I18n.T(Tx.close_panel));
             return CLICK_ACTION_BLOCKING;
         }
         if (!Dm.truthy(is_operational))
             return CLICK_ACTION_BLOCKING;
 
         set_on(Dm.truthy(on) ? FALSE : TRUE);
-        balloon_alert(user, I18n.T("turned []", Dm.truthy(on) ? "on" : "off"));
+        balloon_alert(user, I18n.T(Tx.turned, Dm.truthy(on) ? "on" : "off"));
         investigate_log(Dm.text("was turned [] by []", Dm.truthy(on) ? "on" : "off", key_name(user)), INVESTIGATE_ATMOS);
         return CLICK_ACTION_SUCCESS;
     }

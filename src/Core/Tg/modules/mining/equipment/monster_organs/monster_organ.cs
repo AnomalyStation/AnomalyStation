@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_monster_organs_monster_organ;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,17 +24,17 @@ public partial class obj_item_mining_stabilizer : obj_item
         obj_item_organ_monster_core target_core = interacting_with as obj_item_organ_monster_core;
         if (target_core == null)
         {
-            balloon_alert(user, I18n.T("invalid target!"));
+            balloon_alert(user, I18n.T(Tx.invalid_target));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(target_core.preserve()))
         {
-            balloon_alert(user, I18n.T("organ decayed!"));
+            balloon_alert(user, I18n.T(Tx.organ_decayed));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("organ stabilized"));
+        balloon_alert(user, I18n.T(Tx.organ_stabilized));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -64,15 +65,15 @@ public partial class obj_item_organ_monster_core : obj_item_organ
             return dot;
         float estimated_time_left = round(Dm.num(timeleft(decay_timer)), 1 * MINUTES);
         if (estimated_time_left == 4 * MINUTES)
-            Dm.append(ref dot, span_notice(I18n.T("It's fresh and still pulsating with the last vestiges of life.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_fresh_and_still_pulsating_with_the)));
         else if (estimated_time_left == 3 * MINUTES)
-            Dm.append(ref dot, span_notice(I18n.T("It still looks pretty fresh.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_still_looks_pretty_fresh)));
         else if (estimated_time_left == 2 * MINUTES)
-            Dm.append(ref dot, span_notice(I18n.T("It's not as fresh as could be.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_not_as_fresh_as_could_be)));
         else if (estimated_time_left == 1 * MINUTES)
-            Dm.append(ref dot, span_notice(I18n.T("Signs of decay are starting to set in. It might not be good for much longer.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.signs_of_decay_are_starting_to_set)));
         else if (estimated_time_left >= 0 * SECONDS && estimated_time_left <= 1 * MINUTES)
-            Dm.append(ref dot, span_warning(I18n.T("Signs of decay have set in, but it still looks alive. It's probably about to become unusable really quickly.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.signs_of_decay_have_set_in_but)));
         return dot;
     }
 
@@ -90,14 +91,14 @@ public partial class obj_item_organ_monster_core : obj_item_organ
 
         if (Dm.truthy(inert))
         {
-            to_chat(target_carbon, span_notice(I18n.T("[] breaks down as you try to insert it.", this)));
+            to_chat(target_carbon, span_notice(I18n.T(Tx.breaks_down_as_you_try_to_insert, this)));
             qdel(this);
             return FALSE;
         }
         if (!Dm.truthy(decay_timer))
             return TRUE;
         preserve(TRUE);
-        target_carbon.visible_message(span_notice(I18n.T("[] stabilizes as it's inserted.", this)));
+        target_carbon.visible_message(span_notice(I18n.T(Tx.stabilizes_as_its_inserted, this)));
         return TRUE;
     }
 
@@ -106,7 +107,7 @@ public partial class obj_item_organ_monster_core : obj_item_organ
     {
         if (!Dm.truthy(inert) && !Dm.truthy(special))
         {
-            (target_carbon as mob_living_carbon)?.visible_message(span_notice(I18n.T("[] rapidly decays as it's removed.", this)));
+            (target_carbon as mob_living_carbon)?.visible_message(span_notice(I18n.T(Tx.rapidly_decays_as_its_removed, this)));
             go_inert();
         }
         await base.on_mob_remove(target_carbon, special, movement_flags);
@@ -140,7 +141,7 @@ public partial class obj_item_organ_monster_core : obj_item_organ
         inert = TRUE;
         deltimer(decay_timer);
         decay_timer = null;
-        name = I18n.T("decayed []", name);
+        name = I18n.T(Tx.decayed, name);
         update_appearance();
         return TRUE;
     }
@@ -210,21 +211,21 @@ public partial class obj_item_organ_monster_core : obj_item_organ
     {
         if (!isliving(target))
         {
-            balloon_alert(user, I18n.T("invalid target!"));
+            balloon_alert(user, I18n.T(Tx.invalid_target));
             return;
         }
         if (Dm.truthy(inert))
         {
-            balloon_alert(user, I18n.T("organ decayed!"));
+            balloon_alert(user, I18n.T(Tx.organ_decayed));
             return;
         }
         mob_living live_target = target as mob_living;
         if (live_target.stat == DEAD)
         {
-            balloon_alert(user, I18n.T("they're dead!"));
+            balloon_alert(user, I18n.T(Tx.theyre_dead));
             return;
         }
-        balloon_alert(user, I18n.T("applied organ"));
+        balloon_alert(user, I18n.T(Tx.applied_organ));
         apply_to(live_target, user);
     }
 

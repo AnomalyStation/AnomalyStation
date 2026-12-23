@@ -1,0 +1,9 @@
+it-looks-like-it-can-be-climbed = It looks like it can be climbed on.
+is-knocked-off = { $a1 } is knocked off { $a2 }.
+youre-knocked-off = You're knocked off { $a1 }!
+you-hear-a-cry-from-followed-by = You hear a cry from { $a1 }, followed by a slam.
+starts-climbing-onto = { $a1 } starts climbing onto { $a2 }.
+you-start-climbing-onto = You start climbing onto { $a1 }...
+climbs-onto = { $a1 } climbs onto { $a2 }.
+you-climb-onto = You climb onto { $a1 }.
+you-fail-to-climb-onto = You fail to climb onto { $a1 }.

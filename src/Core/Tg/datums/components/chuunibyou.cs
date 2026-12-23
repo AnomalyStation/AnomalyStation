@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_chuunibyou;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,20 +40,20 @@ public partial class datum_component_chuunibyou : datum_component
         if (!Dm.truthy(chuunibyou_invocations))
         {
             chuunibyou_invocations = Dm.list(
-                Dm.kv(SCHOOL_UNSET, I18n.T("This is embarrassing... I can't remember the words... um... maybe if I just wave my hand like this... no, that's not wor- Ah! There it goes!")),
-                Dm.kv(SCHOOL_HOLY, I18n.T("By the grace of the holy one, I summon the light of salvation. Let my allies rejoice. O, Heaven! Bless them!")),
-                Dm.kv(SCHOOL_PSYCHIC, I18n.T("By the secret of the hidden one, I reveal the truth of creation. Let my mind expand. O, Mystery! Enlighten me!")),
-                Dm.kv(SCHOOL_MIME, I18n.T("O, Silence! Embrace my soul and amplify my gesture. Let me create the illusion and manipulate the perception!")),
-                Dm.kv(SCHOOL_RESTORATION, I18n.T("I invoke the name of the goddess of mercy, hear my plea and grant your blessing to this soul! Divine Grace!")),
+                Dm.kv(SCHOOL_UNSET, I18n.T(Tx.this_is_embarrassing_i_cant_remember_the)),
+                Dm.kv(SCHOOL_HOLY, I18n.T(Tx.by_the_grace_of_the_holy_one)),
+                Dm.kv(SCHOOL_PSYCHIC, I18n.T(Tx.by_the_secret_of_the_hidden_one)),
+                Dm.kv(SCHOOL_MIME, I18n.T(Tx.o_silence_embrace_my_soul_and_amplify)),
+                Dm.kv(SCHOOL_RESTORATION, I18n.T(Tx.i_invoke_the_name_of_the_goddess)),
 
-                Dm.kv(SCHOOL_EVOCATION, I18n.T("Behold, the ultimate power of the Dark Flame Master! I call upon the ancient forces of chaos and destruction to unleash their wrath upon my enemies!")),
-                Dm.kv(SCHOOL_TRANSMUTATION, I18n.T("I invoke the law of equivalent exchange, the balance of the cosmos. As I offer this sacrifice, I demand a new creation. Reveal, the mystery of transmutation!")),
-                Dm.kv(SCHOOL_TRANSLOCATION, I18n.T("By the power of the spatial rifts, I bend the fabric of reality and move across the dimensions! Let nothing stand in my way as I travel to my destination!")),
-                Dm.kv(SCHOOL_CONJURATION, I18n.T("With the eye of fate, I see through the threads of destiny. Nothing can hide from me. Witness me, witness the miracle of manifestation!")),
+                Dm.kv(SCHOOL_EVOCATION, I18n.T(Tx.behold_the_ultimate_power_of_the_dark)),
+                Dm.kv(SCHOOL_TRANSMUTATION, I18n.T(Tx.i_invoke_the_law_of_equivalent_exchange)),
+                Dm.kv(SCHOOL_TRANSLOCATION, I18n.T(Tx.by_the_power_of_the_spatial_rifts)),
+                Dm.kv(SCHOOL_CONJURATION, I18n.T(Tx.with_the_eye_of_fate_i_see)),
 
-                Dm.kv(SCHOOL_NECROMANCY, I18n.T("I am the Lord of the Dead, the Master of Bones, the Ruler of Shadows. I command the legions of the damned to rise from their graves and serve me!")),
-                Dm.kv(SCHOOL_FORBIDDEN, I18n.T("I renounce the laws of this world and embrace the chaos of the old gods! Let the forbidden power flow through me and destroy everything in its path!")),
-                Dm.kv(SCHOOL_SANGUINE, I18n.T("I cover my eye with an eyepatch to seal my true power, but now I will unleash it upon you. I feast on the life force of my prey and grow stronger with every drop!")));
+                Dm.kv(SCHOOL_NECROMANCY, I18n.T(Tx.i_am_the_lord_of_the_dead)),
+                Dm.kv(SCHOOL_FORBIDDEN, I18n.T(Tx.i_renounce_the_laws_of_this_world)),
+                Dm.kv(SCHOOL_SANGUINE, I18n.T(Tx.i_cover_my_eye_with_an_eyepatch)));
         }
         await DmTask.CompletedTask;
         return null;
@@ -131,14 +132,14 @@ public partial class datum_component_chuunibyou : datum_component
         casting_spell = FALSE;
         if (!(heal_cooldown <= world.time)) // COOLDOWN_FINISHED(src, heal_cooldown), inline (rules 11.1 (a))
         {
-            to_chat(source, span_danger(I18n.T("Your chuuni powers are on cooldown! You fail to heal!")));
+            to_chat(source, span_danger(I18n.T(Tx.your_chuuni_powers_are_on_cooldown_you)));
             return;
         }
         heal_cooldown = world.time + CHUUNIBYOU_COOLDOWN_TIME; // COOLDOWN_START(src, heal_cooldown, CHUUNIBYOU_COOLDOWN_TIME)
 
         Waiting.NoSleep(source.heal_overall_damage(heal_amount));
         playsound(source, Dm.resource("sound/effects/magic/staff_healing.ogg"), 30);
-        to_chat(source, span_danger(I18n.T("You feel slightly healed by your chuuni powers.")));
+        to_chat(source, span_danger(I18n.T(Tx.you_feel_slightly_healed_by_your_chuuni)));
     }
 }
 

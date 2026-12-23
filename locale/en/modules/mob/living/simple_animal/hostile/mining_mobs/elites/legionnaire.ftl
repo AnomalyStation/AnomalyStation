@@ -1,0 +1,10 @@
+prepares-to-charge = { $a1 } prepares to charge!
+tramples-and-kicks = { $a1 } tramples and kicks { $a2 }!
+tramples-you-and-kicks-you-away = { $a1 } tramples you and kicks you away!
+s-head-flies-off = { $a1 }'s head flies off!
+the-top-of-s-spine-leaks-a = The top of { $a1 }'s spine leaks a black liquid, forming into a skull!
+summons-a-bonfire-on = { $a1 } summons a bonfire on { $a2 }!
+melts-down-into-a-burning-pile-of = { $a1 } melts down into a burning pile of bones!
+forms-from-the-bonfire = { $a1 } forms from the bonfire!
+spews-smoke-from-its-maw = { $a1 } spews smoke from its maw!
+spews-smoke-from-the-tip-of-their = { $a1 } spews smoke from the tip of their spine!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_energy_laser_gatling;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,7 +81,7 @@ public partial class obj_item_minigunpack : obj_item
                     if (!Dm.truthy(await user.put_in_hands(gun)))
                     {
                         armed = FALSE;
-                        to_chat(user, span_warning(I18n.T("You need a free hand to hold the gun!")));
+                        to_chat(user, span_warning(I18n.T(Tx.you_need_a_free_hand_to_hold)));
                         return null;
                     }
                     update_appearance();
@@ -88,7 +89,7 @@ public partial class obj_item_minigunpack : obj_item
                 }
             }
             else
-                to_chat(user, span_warning(I18n.T("You are already holding the gun!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_are_already_holding_the_gun)));
         }
         else
             await base.attack_hand(user, modifiers, __extra);
@@ -128,9 +129,9 @@ public partial class obj_item_minigunpack : obj_item
         await gun.forceMove(this);
         armed = FALSE;
         if (user != null)
-            to_chat(user, span_notice(I18n.T("You attach \\the [] to \\the [].", gun, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attach_to, gun, this)));
         else
-            visible_message(span_warning(I18n.T("\\The [] snaps back onto \\the []!", gun, this)));
+            visible_message(span_warning(I18n.T(Tx.snaps_back_onto, gun, this)));
         update_appearance();
         await user.update_worn_back();
     }
@@ -184,7 +185,7 @@ public partial class obj_item_gun_energy_minigun : obj_item_gun_energy
         object dot = null;
         if (ammo_pack != null && ammo_pack.overheat >= ammo_pack.overheat_max)
         {
-            to_chat(user, span_warning(I18n.T("The gun's heat sensor locked the trigger to prevent lens damage!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_guns_heat_sensor_locked_the_trigger)));
             return dot;
         }
         dot = await base.process_fire(target, user, message, @params, zone_override, bonus_spread);
@@ -204,7 +205,7 @@ public partial class obj_item_gun_energy_minigun : obj_item_gun_energy
     {
         if (ammo_pack == null || ammo_pack.loc != user)
         {
-            to_chat(user, span_warning(I18n.T("You need the backpack power source to fire the gun!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_the_backpack_power_source_to)));
             return FALSE;
         }
         return await base.try_fire_gun(target, user, @params);

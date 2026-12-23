@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_cat2_medicine_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,15 +52,15 @@ public partial class datum_reagent_medicine_c2_helbital : datum_reagent_medicine
         if (Dm.truthy(good_kind_of_healing) && !Dm.truthy(reaping) && SPT_PROB(0.005f, seconds_per_tick)) //janken with the grim reaper!
         {
             notify_ghosts(
-                I18n.T("[] has entered a game of rock-paper-scissors with death!", mob.real_name),
+                I18n.T(Tx.has_entered_a_game_of_rock_paper, mob.real_name),
                 source: mob,
                 header: "Who Will Win?");
             reaping = TRUE;
             if (Dm.truthy(await mob.apply_status_effect(typeof(datum_status_effect_necropolis_curse), CURSE_BLINDING)))
                 helbent = TRUE;
-            to_chat(mob, span_hierophant(I18n.T("Malevolent spirits appear before you, bartering your life in a 'friendly' game of rock, paper, scissors. Which do you choose?")));
+            to_chat(mob, span_hierophant(I18n.T(Tx.malevolent_spirits_appear_before_you_bar)));
             float timeisticking = world.time;
-            object RPSchoice = await tgui_alert(mob, I18n.T("Janken Time! You have 60 Seconds to Choose!"), I18n.T("Rock Paper Scissors"), Dm.list("rock", "paper", "scissors"), 60);
+            object RPSchoice = await tgui_alert(mob, I18n.T(Tx.janken_time_you_have_60_seconds_to), I18n.T(Tx.rock_paper_scissors), Dm.list("rock", "paper", "scissors"), 60);
             if (QDELETED(mob) || (timeisticking + (1.1f * MINUTES) < world.time))
             {
                 reaping = FALSE;
@@ -67,26 +68,26 @@ public partial class datum_reagent_medicine_c2_helbital : datum_reagent_medicine
             }
             if (!Dm.truthy(RPSchoice))
             {
-                to_chat(mob, span_hierophant(I18n.T("You decide to not press your luck, but the spirits remain... hopefully they'll go away soon.")));
+                to_chat(mob, span_hierophant(I18n.T(Tx.you_decide_to_not_press_your_luck)));
                 reaping = FALSE;
                 return dot;
             }
             float sw__1 = rand(1, 3);
             if (sw__1 == 1) //You Tied!
             {
-                to_chat(mob, span_hierophant(I18n.T("You tie, and the malevolent spirits disappear... for now.")));
+                to_chat(mob, span_hierophant(I18n.T(Tx.you_tie_and_the_malevolent_spirits_disap)));
                 reaping = FALSE;
             }
             else if (sw__1 == 2) //You lost!
             {
-                to_chat(mob, span_hierophant(I18n.T("You lose, and the malevolent spirits smirk eerily as they surround your body.")));
+                to_chat(mob, span_hierophant(I18n.T(Tx.you_lose_and_the_malevolent_spirits_smir)));
                 mob.investigate_log("has lost rock paper scissors with the grim reaper and been dusted.", INVESTIGATE_DEATHS);
                 await mob.dust();
                 return dot;
             }
             else if (sw__1 == 3) //VICTORY ROYALE
             {
-                to_chat(mob, span_hierophant(I18n.T("You win, and the malevolent spirits fade away as well as your wounds.")));
+                to_chat(mob, span_hierophant(I18n.T(Tx.you_win_and_the_malevolent_spirits_fade)));
                 mob.client.give_award(typeof(datum_award_achievement_jobs_helbitaljanken), mob);
                 await mob.revive(Dm.bitand(HEAL_ALL, Dm.bitnot(HEAL_REFRESH_ORGANS)));
                 await holder.del_reagent(type);
@@ -123,7 +124,7 @@ public partial class datum_reagent_medicine_c2_helbital : datum_reagent_medicine
         if (current_cycle >= 50) //greater than 10u in the system
         {
             await affected_mob.AddComponent(typeof(datum_component_omen), Dm.named("incidents_left", min(round(current_cycle / 51), 3))); //no more than 3 bad incidents for dropping more than 10u
-            to_chat(affected_mob, span_hierophant_warning(I18n.T("You feel a sense of heavy dread and grave misfortune settle in as the substance leaves your body.")));
+            to_chat(affected_mob, span_hierophant_warning(I18n.T(Tx.you_feel_a_sense_of_heavy_dread)));
         }
     }
 }
@@ -178,7 +179,7 @@ public partial class datum_reagent_medicine_c2_probital : datum_reagent_medicine
             await affected_mob.adjust_drowsiness(2 * SECONDS * k);
         if (Dm.num(affected_mob.get_stamina_loss()) >= 100)
         {
-            to_chat(affected_mob, span_warning(I18n.T("You feel more tired than you usually do, perhaps if you rest your eyes for a bit...")));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_more_tired_than_you_usually)));
             need_mob_update += Dm.num(await affected_mob.adjust_stamina_loss(-100, updating_stamina: FALSE)); // Don't add the biotype parameter here as it results in infinite sleep and chat spam.
             await affected_mob.Sleeping(10 * SECONDS);
         }
@@ -577,10 +578,10 @@ public partial class datum_reagent_medicine_c2_synthflesh : datum_reagent_medici
             await carbies.updatehealth();
             if (Dm.truthy(show_message))
             {
-                carbies.visible_message(span_nicegreen(I18n.T("A rubbery liquid partially coats []'s burns.", carbies)));
+                carbies.visible_message(span_nicegreen(I18n.T(Tx.a_rubbery_liquid_partially_coats_s_burns, carbies)));
                 if (carbies.stat != DEAD)
                 {
-                    to_chat(carbies, span_danger(I18n.T("You feel your burns and bruises healing! It stings like hell!")));
+                    to_chat(carbies, span_danger(I18n.T(Tx.you_feel_your_burns_and_bruises_healing)));
                     await carbies.add_mood_event("painful_medicine", typeof(datum_mood_event_painful_medicine));
                 }
             }
@@ -594,7 +595,7 @@ public partial class datum_reagent_medicine_c2_synthflesh : datum_reagent_medici
         if (Dm.num(carbies.get_fire_loss()) > UNHUSK_DAMAGE_THRESHOLD)
         {
             if (Dm.truthy(show_message) && !Dm.truthy(need_mob_update))
-                carbies.visible_message(span_minoralert(I18n.T("The liquid fails to properly stick on []. []'s burns need to be repaired first!", carbies, carbies)));
+                carbies.visible_message(span_minoralert(I18n.T(Tx.the_liquid_fails_to_properly_stick_on, carbies, carbies)));
             return;
         }
 
@@ -614,7 +615,7 @@ public partial class datum_reagent_medicine_c2_synthflesh : datum_reagent_medici
             await carbies.cure_husk(BURN);
             await ((datum_reagents)carbies.reagents).remove_reagent(typeof(datum_reagent_medicine_c2_synthflesh), current_volume); // consume the synthflesh, it won't do anything in their blood
             //we're avoiding using the phrases "burnt flesh" and "burnt skin" here because carbies could be a skeleton or a golem or something
-            carbies.visible_message(span_nicegreen(I18n.T("A rubbery liquid coats []'s burns. [] looks a lot healthier!", carbies, carbies)));
+            carbies.visible_message(span_nicegreen(I18n.T(Tx.a_rubbery_liquid_coats_s_burns_looks, carbies, carbies)));
         }
         else if (Dm.truthy(show_message) && !Dm.truthy(need_mob_update))
         {
@@ -625,11 +626,11 @@ public partial class datum_reagent_medicine_c2_synthflesh : datum_reagent_medici
                     return;
                 // TIMER_COOLDOWN_START(carbies, REF(carbies), 16 SECONDS) (__DEFINES/cooldowns.dm:77, it expands addtimer: inline, rules 11.1 (f))
                 LAZYSET(ref carbies.dm_datum_cold.cooldowns, REF(carbies), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), carbies, REF(carbies)), 16 * SECONDS, file: "code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm", line: 562));
-                carbies.visible_message(span_boldnotice(I18n.T("The liquid fails to properly stick on []. There isn't enough to unhusk!", carbies)));
+                carbies.visible_message(span_boldnotice(I18n.T(Tx.the_liquid_fails_to_properly_stick_on_2, carbies)));
             }
             else
             {
-                carbies.visible_message(span_nicegreen(I18n.T("A rubbery liquid partially mends []... It seems more is required to fully unhusk!", carbies)));
+                carbies.visible_message(span_nicegreen(I18n.T(Tx.a_rubbery_liquid_partially_mends_it_seem, carbies)));
             }
         }
     }
@@ -674,14 +675,14 @@ public partial class datum_reagent_medicine_c2_penthrite : datum_reagent_medicin
             await mob.set_dizzy_if_lower(1 * rand(0 * SECONDS, 4 * SECONDS) * k);
 
             if (SPT_PROB(18, seconds_per_tick))
-                to_chat(mob, span_danger(I18n.T("Your body is trying to give up, but your heart is still beating!")));
+                to_chat(mob, span_danger(I18n.T(Tx.your_body_is_trying_to_give_up)));
         }
 
         if (mob.health <= (mob.crit_threshold + HEALTH_THRESHOLD_FULLCRIT * (2 * Dm.num(normalise_creation_purity())))) //certain death below this threshold
         {
             REMOVE_TRAIT(mob, TRAIT_STABLEHEART, type); //we have to remove the stable heart trait before we give them a heart attack
             mob.remove_traits(subject_traits, type);
-            to_chat(mob, span_danger(I18n.T("You feel something rupturing inside your chest!")));
+            to_chat(mob, span_danger(I18n.T(Tx.you_feel_something_rupturing_inside_your)));
             if (!HAS_TRAIT(mob, TRAIT_ANALGESIA))
                 await mob.emote("scream");
             mob.set_heartattack(TRUE);

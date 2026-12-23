@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers_iv_drip;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class obj_machinery_iv_drip_plumbing : obj_machinery_iv_drip
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null || !Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
             return dot;
-        context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.nchor, Dm.truthy(anchored) ? "Una" : "A");
         return CONTEXTUAL_SCREENTIP_SET;
     }
 

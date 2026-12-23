@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_actions_leave_host;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,10 +30,10 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_eject : datum
         mob_living_carbon_human host = worm.host;
 
         host.visible_message(
-            message: span_danger(I18n.T("\\The [] collapse[] and start[] shaking violently!", host, host.p_s(), host.p_s())),
+            message: span_danger(I18n.T(Tx.collapse_and_start_shaking_violently, host, host.p_s(), host.p_s())),
             ignored_mobs: owner);
 
-        to_chat(owner, span_danger(I18n.T("You begin leaving your host...")));
+        to_chat(owner, span_danger(I18n.T(Tx.you_begin_leaving_your_host)));
 
         host.add_traits(Dm.list(TRAIT_FLOORED, TRAIT_INCAPACITATED, TRAIT_IMMOBILIZED), REF(this));
 

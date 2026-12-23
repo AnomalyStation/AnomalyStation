@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_sign_language;
 
 namespace Anomaly.Core.Tg;
 
@@ -104,14 +105,14 @@ public partial class datum_component_sign_language : datum_component
         mob_living_carbon carbon_parent = parent as mob_living_carbon;
         obj_item_organ_tongue tongue = carbon_parent.get_organ_slot(ORGAN_SLOT_TONGUE) as obj_item_organ_tongue;
         if (Dm.truthy(tongue))
-            tongue.temp_say_mod = I18n.T("signs");
+            tongue.temp_say_mod = I18n.T(Tx.signs);
         //this speech relies on hands, which we have our own way of garbling speech when they're occupied, so we can have this always on
         ADD_TRAIT(carbon_parent, TRAIT_SPEAKS_CLEARLY, SPEAKING_FROM_HANDS);
-        carbon_parent.verb_ask = I18n.T("signs");
-        carbon_parent.verb_exclaim = I18n.T("signs");
-        carbon_parent.verb_whisper = I18n.T("subtly signs");
-        carbon_parent.verb_sing = I18n.T("rythmically signs");
-        carbon_parent.verb_yell = I18n.T("emphatically signs");
+        carbon_parent.verb_ask = I18n.T(Tx.signs);
+        carbon_parent.verb_exclaim = I18n.T(Tx.signs);
+        carbon_parent.verb_whisper = I18n.T(Tx.subtly_signs);
+        carbon_parent.verb_sing = I18n.T(Tx.rythmically_signs);
+        carbon_parent.verb_yell = I18n.T(Tx.emphatically_signs);
         carbon_parent.bubble_icon = "signlang";
         RegisterSignal(carbon_parent, COMSIG_CARBON_GAIN_ORGAN, nameof(on_added_organ));
         RegisterSignal(carbon_parent, COMSIG_MOB_TRY_SPEECH, nameof(on_try_speech));
@@ -161,7 +162,7 @@ public partial class datum_component_sign_language : datum_component
         if (!istype(new_organ, typeof(obj_item_organ_tongue)))
             return;
         obj_item_organ_tongue new_tongue = new_organ as obj_item_organ_tongue;
-        new_tongue.temp_say_mod = I18n.T("signs");
+        new_tongue.temp_say_mod = I18n.T(Tx.signs);
     }
 
     /// Signal proc for [COMSIG_MOB_TRY_SPEECH]
@@ -173,40 +174,40 @@ public partial class datum_component_sign_language : datum_component
         mob_living_carbon carbon_parent = parent as mob_living_carbon;
         if (HAS_MIND_TRAIT(carbon_parent, TRAIT_MIMING))
         {
-            to_chat(carbon_parent, span_green(I18n.T("You stop yourself from signing in favor of the artform of mimery!")));
+            to_chat(carbon_parent, span_green(I18n.T(Tx.you_stop_yourself_from_signing_in_favor)));
             return COMPONENT_CANNOT_SPEAK;
         }
 
         float sw__1 = check_signables_state();
         if (sw__1 == SIGN_HANDS_FULL) // Full hands
         {
-            carbon_parent.visible_message(I18n.T("tries to sign, but can't with [] hands full!", carbon_parent.p_their()), visible_message_flags: EMOTE_MESSAGE);
+            carbon_parent.visible_message(I18n.T(Tx.tries_to_sign_but_cant_with_hands, carbon_parent.p_their()), visible_message_flags: EMOTE_MESSAGE);
             return COMPONENT_CANNOT_SPEAK;
         }
         else if (sw__1 == SIGN_HANDS_COMPLETELY_RESTRAINED) // Restrained
         {
-            carbon_parent.visible_message(I18n.T("tries to sign, but can't with [] hands bound!", carbon_parent.p_their()), visible_message_flags: EMOTE_MESSAGE);
+            carbon_parent.visible_message(I18n.T(Tx.tries_to_sign_but_cant_with_hands_2, carbon_parent.p_their()), visible_message_flags: EMOTE_MESSAGE);
             return COMPONENT_CANNOT_SPEAK;
         }
         // If we're handcuffed, we can still sign, but it's slow
         else if (sw__1 == SIGN_SLOWLY_FROM_CUFFS)
         {
-            carbon_parent.visible_message(I18n.T("struggles, signing slowly with [] hands cuffed...", carbon_parent.p_their()), visible_message_flags: EMOTE_MESSAGE);
+            carbon_parent.visible_message(I18n.T(Tx.struggles_signing_slowly_with_hands_cuff, carbon_parent.p_their()), visible_message_flags: EMOTE_MESSAGE);
             return COMPONENT_IGNORE_CAN_SPEAK;
         }
         else if (sw__1 == SIGN_ARMLESS) // No arms
         {
-            to_chat(carbon_parent, span_warning(I18n.T("You can't sign with no hands!")));
+            to_chat(carbon_parent, span_warning(I18n.T(Tx.you_cant_sign_with_no_hands)));
             return COMPONENT_CANNOT_SPEAK;
         }
         else if (sw__1 == SIGN_ARMS_DISABLED) // Arms but they're disabled
         {
-            to_chat(carbon_parent, span_warning(I18n.T("You can't sign with your hands right now!")));
+            to_chat(carbon_parent, span_warning(I18n.T(Tx.you_cant_sign_with_your_hands_right)));
             return COMPONENT_CANNOT_SPEAK;
         }
         else if (sw__1 == SIGN_TRAIT_BLOCKED) // Hands blocked or emote mute
         {
-            to_chat(carbon_parent, span_warning(I18n.T("You can't sign at the moment!")));
+            to_chat(carbon_parent, span_warning(I18n.T(Tx.you_cant_sign_at_the_moment)));
             return COMPONENT_CANNOT_SPEAK;
         }
 
@@ -287,7 +288,7 @@ public partial class datum_component_sign_language : datum_component
         else if (check_signables_state() != SIGN_OKAY || HAS_MIND_TRAIT(carbon_parent, TRAIT_MIMING)) // Cannot cast if miming or not SIGN_OKAY
         {
             if (Dm.truthy(feedback))
-                to_chat(carbon_parent, span_warning(I18n.T("You can't sign the words to invoke []!", spell)));
+                to_chat(carbon_parent, span_warning(I18n.T(Tx.you_cant_sign_the_words_to_invoke, spell)));
             return SPELL_INVOCATION_FAIL;
         }
 
@@ -387,11 +388,11 @@ public partial class datum_component_sign_language : datum_component
                 return; // You can't see someone's expression if their face is obscured (or disfigured)
         }
         if (Dm.eq(emote_tone, TONE_INQUISITIVE))
-            carbon_parent.visible_message(span_bold(I18n.T("quirks [] brows quizzically.", carbon_parent.p_their())), visible_message_flags: Dm.bitor(EMOTE_MESSAGE, BLOCK_SELF_HIGHLIGHT_MESSAGE));
+            carbon_parent.visible_message(span_bold(I18n.T(Tx.quirks_brows_quizzically, carbon_parent.p_their())), visible_message_flags: Dm.bitor(EMOTE_MESSAGE, BLOCK_SELF_HIGHLIGHT_MESSAGE));
         else if (Dm.eq(emote_tone, TONE_EMPHATIC))
-            carbon_parent.visible_message(span_bold(I18n.T("widens [] eyes emphatically!", carbon_parent.p_their())), visible_message_flags: Dm.bitor(EMOTE_MESSAGE, BLOCK_SELF_HIGHLIGHT_MESSAGE));
+            carbon_parent.visible_message(span_bold(I18n.T(Tx.widens_eyes_emphatically, carbon_parent.p_their())), visible_message_flags: Dm.bitor(EMOTE_MESSAGE, BLOCK_SELF_HIGHLIGHT_MESSAGE));
         else if (Dm.eq(emote_tone, TONE_INQUISITIVE_EMPHATIC))
-            carbon_parent.visible_message(span_bold(I18n.T("wears an intense, befuddled expression!")), visible_message_flags: Dm.bitor(EMOTE_MESSAGE, BLOCK_SELF_HIGHLIGHT_MESSAGE));
+            carbon_parent.visible_message(span_bold(I18n.T(Tx.wears_an_intense_befuddled_expression)), visible_message_flags: Dm.bitor(EMOTE_MESSAGE, BLOCK_SELF_HIGHLIGHT_MESSAGE));
     }
 
     /// Removes the tonal indicator overlay completely

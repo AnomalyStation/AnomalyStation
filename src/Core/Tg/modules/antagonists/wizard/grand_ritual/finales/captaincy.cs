@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_grand_ritual_finales_captaincy;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,8 +28,8 @@ public partial class datum_grand_finale_usurp : datum_grand_finale
             await human.Unconscious(3 * SECONDS);
             if (Dm.eq(human, invoker) || Dm.truthy(is_human_invader(human)))
                 continue;
-            to_chat(human, span_notice(I18n.T("The world spins and dissolves. Your past flashes before your eyes, backwards.\nLife strolls back into the ocean and shrinks into nothingness, planets explode into storms of solar dust, the stars rush back to greet each other at the beginning of things and then... you snap back to the present. \nEverything is just as it was and always has been. \n\nA stray thought sticks in the forefront of your mind. \n[] \nIs... that right?",
-                span_hypnophrase(I18n.T("I'm so glad that [] is our legally appointed Captain!", invoker.real_name)))));
+            to_chat(human, span_notice(I18n.T(Tx.the_world_spins_and_dissolves_your_past,
+                span_hypnophrase(I18n.T(Tx.im_so_glad_that_is_our_legally, invoker.real_name)))));
             if (is_captain_job(human.mind.assigned_role))
             {
                 captains.Add(human);
@@ -39,7 +40,7 @@ public partial class datum_grand_finale_usurp : datum_grand_finale
         }
         await dress_candidate(candidate);
         GLOB.manifest.modify(invoker.real_name, JOB_CAPTAIN, JOB_CAPTAIN);
-        minor_announce(I18n.T("Captain [] on deck!", invoker.real_name));
+        minor_announce(I18n.T(Tx.captain_on_deck, invoker.real_name));
         foreach (var former in Dm.each<mob_living_carbon_human>(captains))
             await create_vendetta(former.mind, invoker.mind);
         foreach (var other in Dm.each<mob_living_carbon_human>(crew))

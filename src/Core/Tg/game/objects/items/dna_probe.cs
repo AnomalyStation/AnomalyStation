@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_dna_probe;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class obj_item_dna_probe : obj_item
         if (our_vault == null)
         {
             dna_vault_ref = WEAKREF(target) as datum_weakref; //linking the dna vault with the probe
-            balloon_alert(user, I18n.T("vault linked"));
+            balloon_alert(user, I18n.T(Tx.vault_linked));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_success.ogg"), 50);
             return TRUE;
         }
@@ -100,7 +101,7 @@ public partial class obj_item_dna_probe : obj_item
         }
         target.check_goal();
         playsound(target, Dm.resource("sound/machines/compiler/compiler-stage1.ogg"), 50);
-        to_chat(user, span_notice(I18n.T("[] new datapoints uploaded.", uploaded)));
+        to_chat(user, span_notice(I18n.T(Tx.new_datapoints_uploaded, uploaded)));
         return uploaded;
     }
 
@@ -111,7 +112,7 @@ public partial class obj_item_dna_probe : obj_item
         if (our_vault == null)
         {
             playsound(user, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50);
-            balloon_alert(user, I18n.T("need database!"));
+            balloon_alert(user, I18n.T(Tx.need_database));
             return FALSE;
         }
         if (target is obj_machinery_hydroponics)
@@ -121,22 +122,22 @@ public partial class obj_item_dna_probe : obj_item
                 return FALSE;
             if (Dm.truthy(our_vault.plant_dna[hydro_tray.myseed.type]))
             {
-                balloon_alert(user, I18n.T("data already in vault!"));
+                balloon_alert(user, I18n.T(Tx.data_already_in_vault));
                 return FALSE;
             }
             if (Dm.truthy(stored_dna_plants[hydro_tray.myseed.type]))
             {
-                balloon_alert(user, I18n.T("data already in scanner!"));
+                balloon_alert(user, I18n.T(Tx.data_already_in_scanner));
                 return FALSE;
             }
             if (hydro_tray.plant_status != HYDROTRAY_PLANT_HARVESTABLE) // So it's bit harder.
             {
-                balloon_alert(user, I18n.T("plant is not harvestable!"));
+                balloon_alert(user, I18n.T(Tx.plant_is_not_harvestable));
                 return FALSE;
             }
             stored_dna_plants[hydro_tray.myseed.type] = TRUE;
             playsound(this, Dm.resource("sound/machines/compiler/compiler-stage2.ogg"), 50);
-            balloon_alert(user, I18n.T("data added"));
+            balloon_alert(user, I18n.T(Tx.data_added));
             return TRUE;
         }
 
@@ -145,22 +146,22 @@ public partial class obj_item_dna_probe : obj_item
             var human_target = (mob_living_carbon_human)target;
             if (Dm.truthy(our_vault.human_dna[human_target.dna.unique_identity]))
             {
-                balloon_alert(user, I18n.T("data already in vault!"));
+                balloon_alert(user, I18n.T(Tx.data_already_in_vault));
                 return FALSE;
             }
             if (Dm.truthy(stored_dna_human[human_target.dna.unique_identity]))
             {
-                balloon_alert(user, I18n.T("data already in scanner!"));
+                balloon_alert(user, I18n.T(Tx.data_already_in_scanner));
                 return FALSE;
             }
             if (!Dm.truthy(Dm.bitand(human_target.mob_biotypes, MOB_ORGANIC)))
             {
-                balloon_alert(user, I18n.T("no compatible dna!"));
+                balloon_alert(user, I18n.T(Tx.no_compatible_dna));
                 return FALSE;
             }
             stored_dna_human[human_target.dna.unique_identity] = TRUE;
             playsound(this, Dm.resource("sound/machines/compiler/compiler-stage2.ogg"), 50);
-            balloon_alert(user, I18n.T("data added"));
+            balloon_alert(user, I18n.T(Tx.data_added));
             return TRUE;
         }
 
@@ -168,12 +169,12 @@ public partial class obj_item_dna_probe : obj_item
             return FALSE;
         if (Dm.truthy(our_vault.animal_dna[target.type]))
         {
-            balloon_alert(user, I18n.T("data already in vault!"));
+            balloon_alert(user, I18n.T(Tx.data_already_in_vault));
             return FALSE;
         }
         if (Dm.truthy(stored_dna_animal[target.type]))
         {
-            balloon_alert(user, I18n.T("data already in scanner!"));
+            balloon_alert(user, I18n.T(Tx.data_already_in_scanner));
             return FALSE;
         }
         if (isliving(target))
@@ -181,14 +182,14 @@ public partial class obj_item_dna_probe : obj_item
             var living_target = (mob_living)target;
             if (!Dm.truthy(Dm.bitand(living_target.mob_biotypes, MOB_ORGANIC)))
             {
-                balloon_alert(user, I18n.T("no compatible dna!"));
+                balloon_alert(user, I18n.T(Tx.no_compatible_dna));
                 return FALSE;
             }
         }
 
         stored_dna_animal[target.type] = TRUE;
         playsound(this, Dm.resource("sound/machines/compiler/compiler-stage2.ogg"), 50);
-        balloon_alert(user, I18n.T("data added"));
+        balloon_alert(user, I18n.T(Tx.data_added));
         return TRUE;
     }
 
@@ -215,7 +216,7 @@ public partial class obj_item_dna_probe_carp_scanner : obj_item_dna_probe
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        dot = Dm.list(span_notice(I18n.T("Using this on a Space Carp will harvest its DNA. Use it in-hand once complete to mutate it with yourself.")));
+        dot = Dm.list(span_notice(I18n.T(Tx.using_this_on_a_space_carp_will)));
         return dot;
     }
 
@@ -226,7 +227,7 @@ public partial class obj_item_dna_probe_carp_scanner : obj_item_dna_probe
         {
             carp_dna_loaded = TRUE;
             playsound(this, Dm.resource("sound/machines/compiler/compiler-stage2.ogg"), 50);
-            balloon_alert(user, I18n.T("dna scanned"));
+            balloon_alert(user, I18n.T(Tx.dna_scanned));
         }
         else
             return base.scan_dna(target, user);
@@ -247,16 +248,16 @@ public partial class obj_item_dna_probe_carp_scanner : obj_item_dna_probe
         object dot = await base.attack_self(user, modifiers, __extra);
         if (!Dm.truthy(carp_dna_loaded))
         {
-            to_chat(user, span_notice(I18n.T("Space carp DNA is required to use the self-mutation mechanism!")));
+            to_chat(user, span_notice(I18n.T(Tx.space_carp_dna_is_required_to_use)));
             return dot;
         }
-        to_chat(user, span_notice(I18n.T("You pull out the needle from [] and flip the switch, and start injecting yourself with it.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_pull_out_the_needle_from_and, this)));
         if (!Dm.truthy(await do_after(user, CARP_MIX_DNA_TIMER)))
             return dot;
         mob_living_basic_space_dragon new_dragon = await user.change_mob_type(typeof(mob_living_basic_space_dragon), location: loc, delete_old_mob: TRUE) as mob_living_basic_space_dragon;
         new_dragon.add_filter("anger_glow", 3, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_CARP_RIFT_RED), Dm.kv("size", 5)));
         await new_dragon.add_movespeed_modifier(typeof(datum_movespeed_modifier_dragon_rage));
-        priority_announce(I18n.T("A large organic energy flux has been recorded near of [], please stand-by.", station_name()), I18n.T("Lifesign Alert"));
+        priority_announce(I18n.T(Tx.a_large_organic_energy_flux_has_been, station_name()), I18n.T(Tx.lifesign_alert));
         qdel(this);
         return dot;
     }

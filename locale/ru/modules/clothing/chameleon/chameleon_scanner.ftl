@@ -1,0 +1,12 @@
+# machine draft
+scan-target-outfit = Сканировать наряд цели
+# machine draft
+scan-target-outfit-and-equip = Просканировать экипировку цели и надеть
+# machine draft
+theres-a-small-button-on-the-bottom = На нижней стороне есть маленькая кнопка. Вы узнаёте в этом скрытый <i>Хамелеон-сканер 6000</i>.
+# machine draft
+left-click-will-stealthily-scan-a-target = <b>Левый клик</b> скрытно сканирует цель на расстоянии до { $a1 } { $a1 ->
+        [one] метра
+       *[few] метров
+        [many] метров
+    } и загружает её наряд как пользовательский комплект для вас.

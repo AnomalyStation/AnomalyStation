@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_security_implant_track;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,13 +55,13 @@ public partial class obj_item_implant_tracking : obj_item_implant
 
         if (Dm.eq(@params["implant_action"], "warn"))
         {
-            object warning = await tgui_input_text(user, I18n.T("What warning do you want to send to []?", imp_in.name), I18n.T("Messaging"), max_length: MAX_MESSAGE_LEN);
+            object warning = await tgui_input_text(user, I18n.T(Tx.what_warning_do_you_want_to_send, imp_in.name), I18n.T(Tx.messaging), max_length: MAX_MESSAGE_LEN);
             if (!Dm.truthy(warning) || QDELETED(this) || QDELETED(user) || QDELETED(console) || imp_in == null)
                 return TRUE;
             if (!Dm.truthy(console.is_operational) || !Dm.truthy(await user.can_perform_action(console, NEED_DEXTERITY | ALLOW_SILICON_REACH)))
                 return TRUE;
 
-            to_chat(imp_in, span_hear(I18n.T("You hear a voice in your head saying: '[]'", warning)));
+            to_chat(imp_in, span_hear(I18n.T(Tx.you_hear_a_voice_in_your_head, warning)));
             log_directed_talk(user, imp_in, warning, LOG_SAY, "implant message");
             return TRUE;
         }

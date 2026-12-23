@@ -1,0 +1,13 @@
+chor = { $a1 }chor
+the-maximum-volume-display-reads-u-capac = The maximum volume display reads: <b>{ $a1 }u capacity</b>. Contains:
+u-of = { $a1 }u of { $a2 }
+nothing = Nothing.
+its-in-place = It's { $a1 } in place.
+anchored = anchored
+needs-to-be-to-start-operations = Needs to be { $a1 } to start operations.
+it-can-be-apart = It can be { $a1 } apart.
+welded = welded
+a-can-be-used-to-flush-out = A { $a1 } can be used to flush out reagents.
+plunger = plunger
+you-start-slicing-apart = You start slicing \the { $a1 } apart.
+you-slice-apart = You slice \the { $a1 } apart.

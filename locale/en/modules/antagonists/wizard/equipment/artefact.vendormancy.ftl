@@ -1,0 +1,10 @@
+busy = busy!
+no-charges = no charges!
+too-far = too far!
+too-close = too close!
+already-summoning = already summoning!
+blocked = blocked!
+summoning = summoning...
+summons-a-runic-vendor = { $a1 } summons a runic vendor!
+recharging = recharging...
+fully-charged = fully charged

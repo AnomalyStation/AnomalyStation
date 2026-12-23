@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_skill_reward;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_element_skill_reward : datum_element
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("You notice a powerful aura about this item, suggesting that only the truly experienced may wield it.")));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_notice_a_powerful_aura_about_this)));
     }
 
     // tg: code/datums/elements/skill_reward.dm:22
@@ -45,7 +46,7 @@ public partial class datum_element_skill_reward : datum_element
     {
         if (!Dm.truthy(LAZYACCESS(modifiers, CTRL_CLICK)) && !Dm.truthy(check_equippable(user))) //Allows other players to drag it around at least.
         {
-            to_chat(user, span_warning(I18n.T("You feel completely and utterly unworthy to even touch \\the [].", source)));
+            to_chat(user, span_warning(I18n.T(Tx.you_feel_completely_and_utterly_unworthy, source)));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
         return NONE;
@@ -58,7 +59,7 @@ public partial class datum_element_skill_reward : datum_element
     {
         if (Dm.truthy(check_equippable(user)) || !Dm.@in(source, user.get_equipped_items(Dm.bitor(INCLUDE_POCKETS, INCLUDE_ACCESSORIES))))
             return NONE;
-        to_chat(user, span_warning(I18n.T("You feel completely and utterly unworthy to even touch \\the [].", source)));
+        to_chat(user, span_warning(I18n.T(Tx.you_feel_completely_and_utterly_unworthy, source)));
         Waiting.NoSleep(user.dropItemToGround(source as obj_item, TRUE));
         return COMPONENT_EQUIPPED_FAILED;
     }

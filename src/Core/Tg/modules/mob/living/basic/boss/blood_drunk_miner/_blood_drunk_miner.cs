@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_boss_blood_drunk_miner__blood_drunk_miner;
 
 namespace Anomaly.Core.Tg;
 
@@ -187,8 +188,8 @@ public partial class mob_living_basic_boss_blood_drunk_miner : mob_living_basic_
 
         changeNext_move(CLICK_CD_MELEE);
         victim.visible_message(
-            span_danger(I18n.T("[] slashes at [] with [] cleaving saw!", this, victim, p_their())),
-            span_userdanger(I18n.T("You are slashed at by []'s cleaving saw!", this)));
+            span_danger(I18n.T(Tx.slashes_at_with_cleaving_saw, this, victim, p_their())),
+            span_userdanger(I18n.T(Tx.you_are_slashed_at_by_s_cleaving, this)));
 
         float delay = HAS_TRAIT(miner_saw, TRAIT_TRANSFORM_ACTIVE) ? 0.5f * SECONDS : 0.3f * SECONDS;
         await apply_status_effect(typeof(datum_status_effect_saw_slashes_slowdown), delay);

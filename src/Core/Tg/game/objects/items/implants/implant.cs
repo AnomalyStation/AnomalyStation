@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,7 +94,7 @@ public partial class obj_item_implant : obj_item
                 security_implants++;
                 if (security_implants >= SECURITY_IMPLANT_CAP) //We've found too many security implants in this mob, and will reject implantation by normal means
                 {
-                    balloon_alert(user, I18n.T("too many security implants!"));
+                    balloon_alert(user, I18n.T(Tx.too_many_security_implants));
                     return FALSE;
                 }
             }
@@ -271,13 +272,13 @@ public partial class obj_item_implant : obj_item
     {
         if (Dm.eq(@params["implant_action"], "self_destruct"))
         {
-            object warning = await tgui_alert(user, I18n.T("Activation will harmlessly self-destruct this implant. Proceed?"), I18n.T("You sure?"), Dm.list("Yes", "No"));
+            object warning = await tgui_alert(user, I18n.T(Tx.activation_will_harmlessly_self_destruct), I18n.T(Tx.you_sure), Dm.list("Yes", "No"));
             if (!Dm.eq(warning, "Yes") || QDELETED(this) || QDELETED(user) || QDELETED(console) || imp_in == null)
                 return TRUE;
             if (!Dm.truthy(console.is_operational) || !Dm.truthy(await user.can_perform_action(console, NEED_DEXTERITY | ALLOW_SILICON_REACH)))
                 return TRUE;
 
-            to_chat(imp_in, span_hear(I18n.T("You feel a tiny jolt from inside of you as one of your implants fizzles out.")));
+            to_chat(imp_in, span_hear(I18n.T(Tx.you_feel_a_tiny_jolt_from_inside)));
             do_sparks(number: 2, cardinal_only: FALSE, source: imp_in);
             await deconstruct();
             return TRUE;

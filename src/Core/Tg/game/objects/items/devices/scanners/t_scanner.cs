@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_scanners_t_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_t_scanner : obj_item
     // tg: code/game/objects/items/devices/scanners/t_scanner.dm:21  (gaps DV2)
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to emit terahertz-rays into [] brain with []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_emit_terahertz_rays_into_brain, user, user.p_their(), this, user.p_theyre())));
         return TOXLOSS;
     }
 

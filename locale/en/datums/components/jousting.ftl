@@ -1,0 +1,9 @@
+it-can-be-used-on-a-vehicle = It can be used on a vehicle for jousting, dealing potential knockdowns and additional damage.
+their = { $a1 } { $a2 } { $a3 } { $a4 } their { $a5 }
+impales = impales
+slams-into = slams into
+on = on
+with = with
+and-knocks = {" "}and knocks { $a1 } { $a2 }
+off-of = off of { $a1 }
+down = down

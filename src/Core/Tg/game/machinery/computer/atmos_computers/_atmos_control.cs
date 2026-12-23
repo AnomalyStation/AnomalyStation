@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_atmos_computers__atmos_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -98,7 +99,7 @@ public partial class obj_machinery_computer_atmos_control : obj_machinery_comput
         }
 
         // As long as we dont put any funny chars in the strings it should match.
-        object new_name = await tgui_input_list(user, I18n.T("Select the device set"), I18n.T("Reconnect"), available_devices);
+        object new_name = await tgui_input_list(user, I18n.T(Tx.select_the_device_set), I18n.T(Tx.reconnect), available_devices);
         if (new_name == null)
             return FALSE;
         object new_id = available_devices[new_name];
@@ -109,7 +110,7 @@ public partial class obj_machinery_computer_atmos_control : obj_machinery_comput
         atmos_chambers[new_id] = new_name;
         last_chamber_id = (string)new_id;
 
-        name = I18n.T("[][]", new_name, Dm.truthy(control) ? I18n.T(" Control") : I18n.T(" Monitor"));
+        name = I18n.T(Tx.text, new_name, Dm.truthy(control) ? I18n.T(Tx.control) : I18n.T(Tx.monitor));
 
         return TRUE;
     }

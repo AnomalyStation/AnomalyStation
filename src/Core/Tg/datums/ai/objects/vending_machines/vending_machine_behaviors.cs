@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_objects_vending_machines_vending_machine_behaviors;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,14 +74,14 @@ public partial class datum_bt_node_ai_behavior_vendor_crush : datum_bt_node_ai_b
         var vendor_pawn = (obj_machinery_vending)controller.pawn;
         if (Dm.truthy(Dm.bitand(await vendor_pawn.tilt(target_turf, 0), SUCCESSFULLY_CRUSHED_MOB)))
         {
-            await vendor_pawn.say(pick(I18n.T("Supersize this!"), I18n.T("Eat my shiny metal ass!"), I18n.T("Want to consume some of my products?"), I18n.T("SMASH!"), I18n.T("Don't you love these smashing prices!")));
+            await vendor_pawn.say(pick(I18n.T(Tx.supersize_this), I18n.T(Tx.eat_my_shiny_metal_ass), I18n.T(Tx.want_to_consume_some_of_my_products), I18n.T(Tx.smash), I18n.T(Tx.dont_you_love_these_smashing_prices)));
             controller.set_blackboard_key(BB_VENDING_LAST_HIT_SUCCESSFUL, TRUE);
         }
         else
         {
             if (Dm.truthy(vendor_pawn.icon_deny))
                 flick(vendor_pawn.icon_deny, vendor_pawn);
-            await vendor_pawn.say(pick(I18n.T("Get back here!"), I18n.T("Don't you want my well priced love?")));
+            await vendor_pawn.say(pick(I18n.T(Tx.get_back_here), I18n.T(Tx.dont_you_want_my_well_priced_love)));
             controller.set_blackboard_key(BB_VENDING_LAST_HIT_SUCCESSFUL, FALSE);
         }
         controller.set_blackboard_key(BB_VENDING_UNTILT_COOLDOWN, world.time + untilt_cooldown);
@@ -105,7 +106,7 @@ public partial class datum_bt_node_ai_behavior_vendor_rise_up : datum_bt_node_ai
     public override object perform(object seconds_per_tick = null, datum_ai_controller controller = null)
     {
         var vendor_pawn = (obj_machinery_vending)controller.pawn;
-        vendor_pawn.visible_message(span_warning(I18n.T("[] untilts itself!", vendor_pawn)));
+        vendor_pawn.visible_message(span_warning(I18n.T(Tx.untilts_itself, vendor_pawn)));
         if (Dm.truthy(controller.blackboard[BB_VENDING_LAST_HIT_SUCCESSFUL]))
             controller.set_blackboard_key(BB_VENDING_TILT_COOLDOWN, world.time + success_tilt_cooldown);
         Waiting.NoSleep(vendor_pawn.untilt());

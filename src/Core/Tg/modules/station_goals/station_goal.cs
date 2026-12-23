@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_station_goals_station_goal;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class datum_station_goal : datum
     // tg: code/modules/station_goals/station_goal.dm:9
     public virtual async DmTask send_report()
     {
-        priority_announce(I18n.T("Priority Nanotrasen directive received. Project \"[]\" details inbound.", name), I18n.T("Incoming Priority Message"), (SSstation.announcer as datum_centcom_announcer)?.get_rand_report_sound());
-        print_command_report(get_report(), I18n.T("Nanotrasen Directive [] \\Roman[]", pick(GLOB.phonetic_alphabet), rand(1, 50)), announce: FALSE);
+        priority_announce(I18n.T(Tx.priority_nanotrasen_directive_received_p, name), I18n.T(Tx.incoming_priority_message), (SSstation.announcer as datum_centcom_announcer)?.get_rand_report_sound());
+        print_command_report(get_report(), I18n.T(Tx.nanotrasen_directive, pick(GLOB.phonetic_alphabet), rand(1, 50)), announce: FALSE);
         on_report();
     }
 
@@ -46,9 +47,9 @@ public partial class datum_station_goal : datum
     public virtual object get_result()
     {
         if (Dm.truthy(check_completion()))
-            return I18n.T("<li>[] : []</li>", name, span_greentext(I18n.T("Completed!")));
+            return I18n.T(Tx.text, name, span_greentext(I18n.T(Tx.completed)));
         else
-            return I18n.T("<li>[] : []</li>", name, span_redtext(I18n.T("Failed!")));
+            return I18n.T(Tx.text, name, span_redtext(I18n.T(Tx.failed)));
     }
 
     // tg: code/modules/station_goals/station_goal.dm:30

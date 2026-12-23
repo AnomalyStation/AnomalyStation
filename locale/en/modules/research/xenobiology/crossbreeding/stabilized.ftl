@@ -1,0 +1,10 @@
+which-do-you-want-to-reset = Which do you want to reset?
+familiar-adjustment = Familiar Adjustment
+you-prod-and-it-shudders-slightly = You prod { $a1 }, and it shudders slightly.
+you-squeeze-and-a-shape-seems-to = You squeeze { $a1 }, and a shape seems to shift around inside.
+you-poke-and-it-lets-out-a = You poke { $a1 }, and it lets out a glowing pulse.
+would-you-like-to-change-the-name = Would you like to change the name of { $a1 }
+name-change = Name change
+you-speak-softly-into-and-it-shakes = You speak softly into { $a1 }, and it shakes slightly in response.
+already-has-a-regenerative-crossbreed-st = { $a1 } already has a regenerative crossbreed stored in it!
+you-place-in-prepping-the-extract-for = You place { $a1 } in { $a2 }, prepping the extract for automatic application!

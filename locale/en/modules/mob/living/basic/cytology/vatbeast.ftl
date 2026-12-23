@@ -1,0 +1,9 @@
+command-tentacle-slap = Command Tentacle Slap
+command-your-steed-to-slap-a-creature = Command your steed to slap a creature with its tentacles.
+you-prepare-your-pimp-tentacle-left-clic = You prepare your { $a1 }pimp-tentacle. <b>Left-click to slap a target!</b>
+steeds = steed's{" "}
+you-stop-preparing-your-pimp-tentacle = You stop preparing your { $a1 }pimp-tentacle.
+too-far = too far!
+you-command-to-slap-with-its-tentacles = You command { $a1 } to slap { $a2 } with its tentacles.
+slaps-with-its-tentacle = { $a1 } slaps { $a2 } with its tentacle!
+you-slap-with-your-tentacle = You slap { $a1 } with your tentacle.

@@ -1,0 +1,17 @@
+you-feel-less-hungry = You feel less hungry...
+you-feel-very-full = You feel very full...
+you-feel-like-your-insides-are-burning = You feel like your insides are burning.
+your-reviver-implant-shuts-down-and-star = Your reviver implant shuts down and starts recharging. It will be ready again in { $a1 }.
+you-feel-a-faint-buzzing-as-your = You feel a faint buzzing as your reviver implant starts patching your wounds...
+s-body-twitches-a-bit = { $a1 }'s body twitches a bit.
+you-feel-like-something-is-patching-your = You feel like something is patching your injured body.
+you-are-being-revived-by = You are being revived by { $a1 }!
+s-body-convulses-a-bit = { $a1 }'s body convulses a bit.
+you-feel-a-horrible-agony-in-your = You feel a horrible agony in your chest!
+you-feel-your-heart-beating-again = You feel your heart beating again!
+your-thrusters-set-seems-to-be-broken = Your thrusters set seems to be broken!
+you-turn-your-thrusters-set-on = You turn your thrusters set on.
+you-turn-your-thrusters-set-off = You turn your thrusters set off.
+you-feel-shearing-pain-as-your-body = You feel shearing pain as your body is crushed like a soda can!
+core-already-installed = core already installed!
+core-installed = core installed

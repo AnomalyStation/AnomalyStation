@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nukeop_datums_operative;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_antagonist_nukeop : datum_antagonist
     public override async DmTask greet()
     {
         play_stinger();
-        to_chat(owner, span_big(I18n.T("You are a [] agent!", nuke_team != null ? nuke_team.syndicate_name : "syndicate")));
+        to_chat(owner, span_big(I18n.T(Tx.you_are_a_agent, nuke_team != null ? nuke_team.syndicate_name : "syndicate")));
         await owner.announce_objectives();
     }
 
@@ -197,10 +198,10 @@ public partial class datum_antagonist_nukeop : datum_antagonist
         if (Dm.truthy(code))
         {
             antag_memory = Dm.str(antag_memory) + Dm.text("<B>Syndicate Nuclear Bomb Code</B>: []<br>", code);
-            to_chat(owner.current, I18n.T("The nuclear authorization code is: <B>[]</B>", code));
+            to_chat(owner.current, I18n.T(Tx.the_nuclear_authorization_code_is, code));
         }
         else
-            to_chat(admin, span_danger(I18n.T("No valid nuke found!")));
+            to_chat(admin, span_danger(I18n.T(Tx.no_valid_nuke_found)));
     }
 
     // tg: code/modules/antagonists/nukeop/datums/operative.dm:165
@@ -231,7 +232,7 @@ public partial class datum_antagonist_nukeop : datum_antagonist
     {
         antag_memory = Dm.str(antag_memory) + Dm.text("<B>[] Code</B>: []<br>", nuke_team.tracked_nuke, nuke_team.memorized_code);
         owner.add_memory(typeof(datum_memory_key_nuke_code), Dm.named("nuclear_code", nuke_team.memorized_code));
-        to_chat(owner, I18n.T("The nuclear authorization code is: <B>[]</B>", nuke_team.memorized_code));
+        to_chat(owner, I18n.T(Tx.the_nuclear_authorization_code_is, nuke_team.memorized_code));
     }
 
     /// Actually moves our nukie to where they should be

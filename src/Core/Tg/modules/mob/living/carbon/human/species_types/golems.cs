@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_golems;
 
 namespace Anomaly.Core.Tg;
 
@@ -85,7 +86,7 @@ public partial class datum_species_golem : datum_species
         if (!IS_DEAD_OR_FAKING(source))
             return;
 
-        Dm.append(ref examine_text, span_warning(I18n.T("This golem appears to be in a state of disrepair. It may be possible to rebuild it by adding minerals into its form.")));
+        Dm.append(ref examine_text, span_warning(I18n.T(Tx.this_golem_appears_to_be_in_a)));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/golems.dm:119
@@ -105,7 +106,7 @@ public partial class datum_species_golem : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/golems.dm:131
     public virtual async DmTask rebuild(mob_living_carbon_human source = null, mob_living user = null, obj_item_stack mats = null)
     {
-        source.notify_revival(I18n.T("You are being rebuilt by []!", user.real_name));
+        source.notify_revival(I18n.T(Tx.you_are_being_rebuilt_by, user.real_name));
         bool brute_ready = Dm.num(source.get_brute_loss()) < 50;
         bool burn_ready = Dm.num(source.get_fire_loss()) < 50;
         bool nutrition_ready = Dm.num(source.nutrition) > NUTRITION_LEVEL_VERY_HUNGRY;
@@ -113,14 +114,14 @@ public partial class datum_species_golem : datum_species
         while (Dm.truthy(check_rebuild(source, user, mats)))
         {
             user.visible_message(
-                span_notice(I18n.T("[] uses some of [] to rebuild []'s form.", user, mats, source)),
-                span_notice(I18n.T("You use some of [] to rebuild []'s form.", mats, source)));
+                span_notice(I18n.T(Tx.uses_some_of_to_rebuild_s_form, user, mats, source)),
+                span_notice(I18n.T(Tx.you_use_some_of_to_rebuild_s, mats, source)));
 
             float do_after_time = 2 * SECONDS;
             if (brute_ready && burn_ready && nutrition_ready && Dm.truthy(source.can_be_revived()))
             {
                 do_after_time *= 4;
-                user.show_message(span_notice(I18n.T("[] looks almost fully rebuilt, this will take a bit longer...", source)), MSG_VISUAL);
+                user.show_message(span_notice(I18n.T(Tx.looks_almost_fully_rebuilt_this_will_tak, source)), MSG_VISUAL);
             }
             if (HAS_TRAIT(user, TRAIT_QUICK_BUILD))
                 do_after_time *= 0.75f;
@@ -143,7 +144,7 @@ public partial class datum_species_golem : datum_species
             {
                 if (Dm.num(source.get_brute_loss()) < 50)
                 {
-                    user.show_message(span_notice(I18n.T("[] looks sturdier than ever! It's not long now...", source)), MSG_VISUAL);
+                    user.show_message(span_notice(I18n.T(Tx.looks_sturdier_than_ever_its_not_long, source)), MSG_VISUAL);
                     brute_ready = true;
                 }
                 continue;
@@ -152,7 +153,7 @@ public partial class datum_species_golem : datum_species
             {
                 if (Dm.num(source.get_fire_loss()) < 50)
                 {
-                    user.show_message(span_notice(I18n.T("[] seems to be regaining its integrity! Just a bit more...", source)), MSG_VISUAL);
+                    user.show_message(span_notice(I18n.T(Tx.seems_to_be_regaining_its_integrity_just, source)), MSG_VISUAL);
                     burn_ready = true;
                 }
                 continue;
@@ -161,7 +162,7 @@ public partial class datum_species_golem : datum_species
             {
                 if (Dm.num(source.nutrition) > NUTRITION_LEVEL_HUNGRY)
                 {
-                    user.show_message(span_notice(I18n.T("[] seems to be stabilizing its form! Almost there...", source)), MSG_VISUAL);
+                    user.show_message(span_notice(I18n.T(Tx.seems_to_be_stabilizing_its_form_almost, source)), MSG_VISUAL);
                     nutrition_ready = true;
                 }
                 continue;
@@ -170,8 +171,8 @@ public partial class datum_species_golem : datum_species
             if (Dm.truthy(await source.revive(excess_healing: 10))) // give a bit of organ/tox/oxy healing for free
             {
                 source.visible_message(
-                    span_notice(I18n.T("[] stabilizes and reforms into a functional state!", source)),
-                    span_boldnotice(I18n.T("You stabilize and reform into a functional state!")),
+                    span_notice(I18n.T(Tx.stabilizes_and_reforms_into_a_functional, source)),
+                    span_boldnotice(I18n.T(Tx.you_stabilize_and_reform_into_a_function)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
                 await source.set_resting(FALSE, silent: TRUE, instant: TRUE);
             }
@@ -223,8 +224,8 @@ public partial class datum_species_golem : datum_species
             if (!Dm.truthy(early_warning) && warning_cd <= world.time && !IS_UNCONSCIOUS(source)) // COOLDOWN_FINISHED, inline
             {
                 source.visible_message(
-                    span_warning(I18n.T("[] shudders weakly as their form begins to destabilize!", source)),
-                    span_bolddanger(I18n.T("You feel your form destabilizing as you run low on material to sustain yourself! Find some minerals to eat soon, or you may crumble!")),
+                    span_warning(I18n.T(Tx.shudders_weakly_as_their_form_begins_to, source)),
+                    span_bolddanger(I18n.T(Tx.you_feel_your_form_destabilizing_as_you)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
                 early_warning = TRUE;
                 warning_cd = world.time + 1 * MINUTES; // COOLDOWN_START, inline
@@ -238,8 +239,8 @@ public partial class datum_species_golem : datum_species
             if (!Dm.truthy(final_warning) && warning_cd <= world.time && !IS_UNCONSCIOUS(source))
             {
                 source.visible_message(
-                    span_warning(I18n.T("[] looks like they're on the verge of falling apart!", source)),
-                    span_userdanger(I18n.T("Your form shudders violently as you near complete destabilization! Eat some minerals quickly, or you may crumble!")),
+                    span_warning(I18n.T(Tx.looks_like_theyre_on_the_verge_of, source)),
+                    span_userdanger(I18n.T(Tx.your_form_shudders_violently_as_you_near)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
                 final_warning = TRUE;
                 warning_cd = world.time + 1 * MINUTES;
@@ -251,8 +252,8 @@ public partial class datum_species_golem : datum_species
         if (Dm.num(source.nutrition) < 2 && source.stat != DEAD)
         {
             source.visible_message(
-                span_warning(I18n.T("[] shudders and crumbles into a pile of inert rocks!", source)),
-                span_userdanger(I18n.T("You run our of material to sustain your animated form, and crumble into a pile of inert rocks!")),
+                span_warning(I18n.T(Tx.shudders_and_crumbles_into_a_pile_of, source)),
+                span_userdanger(I18n.T(Tx.you_run_our_of_material_to_sustain)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             source.investigate_log("starved to death as a golem", INVESTIGATE_DEATHS);
             Waiting.NoSleep(source.death());
@@ -262,20 +263,20 @@ public partial class datum_species_golem : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/golems.dm:257
     public override object get_physical_attributes()
     {
-        return I18n.T("Golems are hardy creatures made out of stone, which are thus naturally resistant to many dangers, including asphyxiation, fire, radiation, electricity, and viruses.They gain special abilities depending on the type of material consumed, but they need to consume material to keep their body animated.");
+        return I18n.T(Tx.golems_are_hardy_creatures_made_out_of);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/golems.dm:261
     public override object get_species_description()
     {
-        return I18n.T("Golems are lithoid creatures who eat rocks and minerals to survive and adapt.");
+        return I18n.T(Tx.golems_are_lithoid_creatures_who_eat_roc);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/golems.dm:264
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("While Golems have long been commonly found on frontier worlds, peacefully mining and otherwise living in harmony with the environment, it is believed they were originally constructed in Nanotrasen laboratories as a form of cheap labor. Whatever happened up to this point is unknown, but they have since gained freedom and are now a rare sight in the galaxy."));
+            I18n.T(Tx.while_golems_have_long_been_commonly_fou));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/golems.dm:271
@@ -286,26 +287,26 @@ public partial class datum_species_golem : datum_species
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "user-shield"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Lithoid")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Lithoids are creatures made out of minerals instead of blood and flesh. They are strong and immune to many environmental and personal dangers such as fire, radiation, lack of air, lava, viruses, and dismemberment.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.lithoid)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.lithoids_are_creatures_made_out_of_miner)))));
 
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "gem"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Metamorphic Rock")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Consuming minerals can grant Lithoids temporary benefits based on the type consumed.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.metamorphic_rock)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.consuming_minerals_can_grant_lithoids_te)))));
 
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "tools"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Natural Miners")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Golems can see dimly in the dark, sense minerals, break boulders, and mine stone with their bare hands. They can even smelt ores in an internal furnace, if their surrounding environment is hot enough.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.natural_miners)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.golems_can_see_dimly_in_the_dark)))));
 
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "bolt"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Anima")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Maintaining the force animating stone is taxing. Lithoids must eat frequently in order to avoid returning to inanimate statues, and only derive nutrition from eating minerals.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.anima)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.maintaining_the_force_animating_stone_is)))));
 
         return to_add;
     }

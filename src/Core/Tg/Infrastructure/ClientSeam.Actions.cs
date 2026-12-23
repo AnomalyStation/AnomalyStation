@@ -3,6 +3,7 @@ using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_ClientSeam_Actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -150,7 +151,7 @@ public static partial class ClientSeam
             }
             if (messenger == null)
             {
-                GlobalProcs.to_chat(player.mob, GlobalProcs.span_warning(I18n.T("You have no PDA.")));
+                GlobalProcs.to_chat(player.mob, GlobalProcs.span_warning(I18n.T(Tx.you_have_no_pda)));
                 return;
             }
             Waiting.Detach(messenger.Topic(Dm.text("choice=open"), Dm.list(Dm.kv("choice", "open"))));

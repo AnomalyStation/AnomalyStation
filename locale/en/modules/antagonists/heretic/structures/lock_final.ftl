@@ -1,0 +1,9 @@
+would-you-like-to-be-a-random = Would you like to be a random { $a1 } attacking the crew?
+eldritch-monster = eldritch monster
+the-rip-in-space-spasms-and-disappears = The rip in space spasms and disappears!
+you-can-use-this-to-enter-the = You can use this to enter the world as a foul monster.
+become-a-monster = Become a monster?
+ascended-rift = Ascended Rift
+yes = Yes
+no = No
+the-stations-crew-must-be-culled = The station's crew must be culled.

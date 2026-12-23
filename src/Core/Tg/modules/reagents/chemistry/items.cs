@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,14 +29,14 @@ public partial class obj_item_ph_booklet : obj_item
                 icon_state = "pHbooklet_open";
             if (!Dm.truthy(number_of_pages))
             {
-                to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
                 add_fingerprint(user);
                 return null;
             }
             obj_item_ph_paper page = Dm.@new<obj_item_ph_paper>(get_turf(user));
             page.add_fingerprint(user);
             await user.put_in_active_hand(page);
-            to_chat(user, span_notice(I18n.T("You take [] out of \\the [].", page, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_take_out_of, page, this)));
             number_of_pages = Dm.num(number_of_pages) - 1;
             playsound(user.loc, Dm.resource("sound/items/poster/poster_ripped.ogg"), 50, TRUE);
             add_fingerprint(user);
@@ -56,7 +57,7 @@ public partial class obj_item_ph_booklet : obj_item
             return null;
         if (!Dm.truthy(number_of_pages))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
             add_fingerprint(user);
             return null;
         }
@@ -65,7 +66,7 @@ public partial class obj_item_ph_booklet : obj_item
         obj_item_ph_paper P = Dm.@new<obj_item_ph_paper>(get_turf(user));
         P.add_fingerprint(user);
         await user.put_in_active_hand(P);
-        to_chat(user, span_notice(I18n.T("You take [] out of \\the [].", P, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_take_out_of, P, this)));
         number_of_pages = Dm.num(number_of_pages) - 1;
         playsound(user.loc, Dm.resource("sound/items/poster/poster_ripped.ogg"), 50, TRUE);
         add_fingerprint(user);
@@ -109,7 +110,7 @@ public partial class obj_item_ph_paper : obj_item
             return NONE;
         if (Dm.truthy(used))
         {
-            to_chat(user, span_warning(I18n.T("[] has already been used!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_already_been_used, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         float rounded_ph = round(Dm.num(holder.ph), 1);
@@ -136,12 +137,12 @@ public partial class obj_item_ph_meter : obj_item
     {
         if (scanmode == SHORTENED_CHEM_OUTPUT)
         {
-            to_chat(user, span_notice(I18n.T("You switch the chemical analyzer to provide a detailed description of each reagent.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_switch_the_chemical_analyzer_to_prov)));
             scanmode = DETAILED_CHEM_OUTPUT;
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You switch the chemical analyzer to not include reagent descriptions in its report.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_switch_the_chemical_analyzer_to_not)));
             scanmode = SHORTENED_CHEM_OUTPUT;
         }
         await DmTask.CompletedTask;
@@ -227,7 +228,7 @@ public partial class obj_item_burner : obj_item
             if (Dm.num(tool.heat) >= 1000)
             {
                 await set_lit(TRUE);
-                user.visible_message(span_notice(I18n.T("[] lights up the [].", user, this)));
+                user.visible_message(span_notice(I18n.T(Tx.lights_up_the, user, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
             return NONE;
@@ -236,7 +237,7 @@ public partial class obj_item_burner : obj_item
         if (Dm.truthy(lit))
         {
             await (tool.reagents as datum_reagents).expose_temperature(get_temperature());
-            to_chat(user, span_notice(I18n.T("You heat up the [] with the [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_heat_up_the_with_the, tool, this)));
             playsound(user.loc, Dm.resource("sound/effects/chemistry/heatdam.ogg"), 50, TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -247,18 +248,18 @@ public partial class obj_item_burner : obj_item
             datum_reagents container_reagents = container.reagents as datum_reagents;
             if (!Dm.truthy(container_reagents.total_volume))
             {
-                to_chat(user, span_warning(I18n.T("[] is empty and can't be poured!", container)));
+                to_chat(user, span_warning(I18n.T(Tx.is_empty_and_cant_be_poured, container)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.truthy((reagents as datum_reagents).holder_full()))
             {
-                to_chat(user, span_warning(I18n.T("[] is full.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_full, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             object trans = await container_reagents.trans_to(this, Dm.num(container.amount_per_transfer_from_this), transferred_by: user);
-            to_chat(user, span_notice(I18n.T("You fill [] with [] unit[] of the contents of [].", this, trans, Dm.num(trans) == 1 ? "" : "s", container)));
+            to_chat(user, span_notice(I18n.T(Tx.you_fill_with_unit_of_the_contents, this, trans, Dm.num(trans) == 1 ? "" : "s", container)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -275,7 +276,7 @@ public partial class obj_item_burner : obj_item
         {
             obj_item_reagent_containers container = interacting_with as obj_item_reagent_containers;
             await (container.reagents as datum_reagents).expose_temperature(get_temperature());
-            user.visible_message(span_notice(I18n.T("[] heats up [].", user, this)), span_notice(I18n.T("You heat up [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.heats_up, user, this)), span_notice(I18n.T(Tx.you_heat_up, this)));
             playsound(user, Dm.resource("sound/effects/chemistry/heatdam.ogg"), 50, TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -286,7 +287,7 @@ public partial class obj_item_burner : obj_item
             if (Dm.num(item.get_temperature()) >= FIRE_MINIMUM_TEMPERATURE_TO_EXIST)
             {
                 await set_lit(TRUE);
-                user.visible_message(span_notice(I18n.T("[] lights up [].", user, this)), span_notice(I18n.T("You light up [].", this)));
+                user.visible_message(span_notice(I18n.T(Tx.lights_up, user, this)), span_notice(I18n.T(Tx.you_light_up, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
         }
@@ -346,7 +347,7 @@ public partial class obj_item_burner : obj_item
         if (Dm.truthy(lit))
         {
             await set_lit(FALSE);
-            user.visible_message(span_notice(I18n.T("[] snuffs out []'s flame.", user, this)));
+            user.visible_message(span_notice(I18n.T(Tx.snuffs_out_s_flame, user, this)));
         }
         return dot;
     }
@@ -448,7 +449,7 @@ public partial class obj_item_thermometer : obj_item
         if (!Dm.truthy(await user.transferItemToLoc(this, interacting_with)))
             return ITEM_INTERACT_BLOCKING;
         attached_to_reagents = interacting_with.reagents as datum_reagents;
-        to_chat(user, span_notice(I18n.T("You add the [] to [].", this, interacting_with)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_the_to, this, interacting_with)));
         await ui_interact(user);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -512,7 +513,7 @@ public partial class obj_item_thermometer : obj_item
     // tg: code/modules/reagents/chemistry/items.dm:363
     public virtual async DmTask try_put_in_hand(obj @object = null, mob_living user = null)
     {
-        to_chat(user, span_notice(I18n.T("You remove the [] from [].", this, attached_to_reagents?.my_atom)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_from, this, attached_to_reagents?.my_atom)));
         if (!issilicon(user) && Dm.truthy(in_range(loc, user)))
             await user.put_in_hands(@object as obj_item);
         else

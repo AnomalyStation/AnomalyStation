@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_singularity_containment_field;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,7 +106,7 @@ public partial class obj_machinery_field_containment : obj_machinery_field
         }
         if (ismegafauna(user))
         {
-            user.visible_message(span_warning(I18n.T("[] glows fiercely as the containment field flickers out!", user)));
+            user.visible_message(span_warning(I18n.T(Tx.glows_fiercely_as_the_containment_field, user)));
             field_gen_1.calc_power(INFINITY); //rip that 'containment' field
             await ((mob_living)user).adjust_brute_loss(-((mob_living_simple_animal)user).obj_damage);
         }
@@ -223,9 +224,9 @@ public partial class obj_machinery_field : obj_machinery
             if (prob(20))
                 await user.Stun(40);
             await user.take_overall_damage(burn: shock_damage);
-            user.visible_message(span_danger(I18n.T("[] is shocked by \\the []!", user.name, this)),
-                span_userdanger(I18n.T("Energy pulse detected, system damaged!")),
-                span_hear(I18n.T("You hear an electrical crack.")));
+            user.visible_message(span_danger(I18n.T(Tx.is_shocked_by, user.name, this)),
+                span_userdanger(I18n.T(Tx.energy_pulse_detected_system_damaged)),
+                span_hear(I18n.T(Tx.you_hear_an_electrical_crack)));
         }
 
         await user.updatehealth();
@@ -248,7 +249,7 @@ public partial class obj_machinery_field : obj_machinery
         do_sparks(5, TRUE, considered_atom.loc);
         atom target = get_edge_target_turf(considered_atom, get_dir(this, get_step_away(considered_atom, this))) as atom;
         if (isliving(considered_atom))
-            to_chat(considered_atom, span_userdanger(I18n.T("The field repels you with tremendous force!")));
+            to_chat(considered_atom, span_userdanger(I18n.T(Tx.the_field_repels_you_with_tremendous_for)));
         playsound(this, Dm.resource("sound/effects/gravhit.ogg"), 50, TRUE);
         await considered_atom.throw_at(target, 200, 4);
         _addtimer(Dm.@new<datum_callback>(this, nameof(clear_shock)), 0.5f * SECONDS, file: "code/modules/power/singularity/containment_field.dm", line: 168);

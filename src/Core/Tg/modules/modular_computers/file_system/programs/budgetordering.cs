@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_budgetordering;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                 requestonly = FALSE;
                 can_approve_requests = TRUE;
                 // If buyer is a departmental budget, replaces "Cargo" with that budget - we're not using the cargo budget here
-                data["department"] = I18n.T("[] Requisitions", buyer.account_holder);
+                data["department"] = I18n.T(Tx.requisitions, buyer.account_holder);
             }
             else
             {
@@ -116,7 +117,7 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
         data["can_send"] = FALSE; //There is no situation where I want the app to be able to send the shuttle AWAY from the station, but conversely is fine.
         data["can_approve_requests"] = can_approve_requests;
         data["app_cost"] = TRUE;
-        object message = I18n.T("Remember to stamp and send back the supply manifests.");
+        object message = I18n.T(Tx.remember_to_stamp_and_send_back_the);
         if (Dm.truthy(SSshuttle.centcom_message))
             message = SSshuttle.centcom_message;
         if (Dm.truthy(SSshuttle.supply_blocked))
@@ -163,7 +164,7 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                 Dm.kv("orderer", order.orderer),
                 Dm.kv("reason", order.reason),
                 Dm.kv("id", order.id),
-                Dm.kv("account", order.paying_account != null ? order.paying_account.account_holder : I18n.T("Cargo Department")))));
+                Dm.kv("account", order.paying_account != null ? order.paying_account.account_holder : I18n.T(Tx.cargo_department)))));
         }
         data["requests"] = requests;
 
@@ -201,13 +202,13 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                 if (Dm.eq(SSshuttle.supply.getDockedId(), docking_home))
                 {
                     await SSshuttle.moveShuttle(cargo_shuttle, docking_away, TRUE);
-                    await computer.say(I18n.T("The supply shuttle is departing."));
+                    await computer.say(I18n.T(Tx.the_supply_shuttle_is_departing));
                     user.investigate_log("sent the supply shuttle away.", INVESTIGATE_CARGO);
                 }
                 else
                 {
                     user.investigate_log("called the supply shuttle.", INVESTIGATE_CARGO);
-                    await computer.say(I18n.T("The supply shuttle has been called and will arrive in [] minute\\s.", SSshuttle.supply.timeLeft(600)));
+                    await computer.say(I18n.T(Tx.the_supply_shuttle_has_been_called_and, SSshuttle.supply.timeLeft(600)));
                     await SSshuttle.moveShuttle(cargo_shuttle, docking_home, TRUE);
                 }
                 dot = TRUE;
@@ -229,7 +230,7 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                 else
                 {
                     await SSshuttle.shuttle_loan.loan_shuttle();
-                    await computer.say(I18n.T("The supply shuttle has been loaned to CentCom."));
+                    await computer.say(I18n.T(Tx.the_supply_shuttle_has_been_loaned_to));
                     user.investigate_log("accepted a shuttle loan event.", INVESTIGATE_CARGO);
                     user.log_message("accepted a shuttle loan event.", LOG_GAME);
                     dot = TRUE;
@@ -270,19 +271,19 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                 {
                     if (id_card_customer == null)
                     {
-                        await computer.say(I18n.T("No ID card detected."));
+                        await computer.say(I18n.T(Tx.no_id_card_detected));
                         return null;
                     }
                     if (Dm.@in(id_card_customer, SSeconomy.dep_cards)) // IS_DEPARTMENTAL_CARD
                     {
-                        await computer.say(I18n.T("[] cannot be used to make purchases.", id_card_customer));
+                        await computer.say(I18n.T(Tx.cannot_be_used_to_make_purchases, id_card_customer));
                         return null;
                     }
                     account = id_card_customer.registered_account;
                     name = id_card_customer.registered_account?.account_holder;
                     if (account == null)
                     {
-                        await computer.say(I18n.T("Invalid bank account."));
+                        await computer.say(I18n.T(Tx.invalid_bank_account));
                         return null;
                     }
                 }
@@ -291,7 +292,7 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                 datum_bank_account personal_department = null;
                 if ((Dm.truthy(requestonly) && !Dm.truthy(self_paid)) || computer.stored_id?.GetID() == null)
                 {
-                    reason = await tgui_input_text(user, I18n.T("Reason"), name, max_length: MAX_MESSAGE_LEN);
+                    reason = await tgui_input_text(user, I18n.T(Tx.reason), name, max_length: MAX_MESSAGE_LEN);
                     if (reason == null || Dm.truthy(await base.ui_act(action, @params, ui, state)))
                         return null;
                 }
@@ -301,7 +302,7 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                     personal_department = SSeconomy.get_dep_account(id_card_customer.registered_account.account_job.paycheck_department);
                     if (!Dm.eq(personal_department.account_holder, "Cargo Budget"))
                     {
-                        object dept_choice = await tgui_alert(user, I18n.T("Which department are you requesting this for?"), I18n.T("Choose request department"), Dm.list("Cargo Budget", Dm.text("[]", personal_department.account_holder)));
+                        object dept_choice = await tgui_alert(user, I18n.T(Tx.which_department_are_you_requesting_this), I18n.T(Tx.choose_request_department), Dm.list("Cargo Budget", Dm.text("[]", personal_department.account_holder)));
                         if (!Dm.truthy(dept_choice))
                             return null;
                         if (Dm.eq(dept_choice, "Cargo Budget"))
@@ -312,14 +313,14 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                 if (Dm.truthy(Dm.bitand(pack.order_flags, ORDER_GOODY)) && !Dm.truthy(self_paid))
                 {
                     playsound(computer, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-                    await computer.say(I18n.T("ERROR: Small crates may only be purchased by private accounts."));
+                    await computer.say(I18n.T(Tx.error_small_crates_may_only_be_purchased));
                     return null;
                 }
 
                 if (Dm.eq(SSshuttle.supply.get_order_count(pack), OVER_ORDER_LIMIT))
                 {
                     playsound(computer, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-                    await computer.say(I18n.T("ERROR: No more then [] of any pack may be ordered at once", CARGO_MAX_ORDER));
+                    await computer.say(I18n.T(Tx.error_no_more_then_of_any_pack, CARGO_MAX_ORDER));
                     return null;
                 }
 
@@ -334,20 +335,20 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
                     computer.stored_paper -= 1;
                     if (computer.stored_paper <= 4)
                     {
-                        await computer.say(I18n.T("Paper's storage has only [] papers. Refill please!", computer.stored_paper));
+                        await computer.say(I18n.T(Tx.papers_storage_has_only_papers_refill_pl, computer.stored_paper));
                         if (computer.stored_paper <= 1)
-                            await computer.say(I18n.T("Only 1 paper has left, refill please!"));
+                            await computer.say(I18n.T(Tx.only_1_paper_has_left_refill_please));
                     }
                 }
                 else
-                    await computer.say(I18n.T("Requisition cannot be printed, paper storage is empty. Please insert more paper!"));
+                    await computer.say(I18n.T(Tx.requisition_cannot_be_printed_paper_stor));
                 if ((Dm.truthy(requestonly) && !Dm.truthy(self_paid)) || computer.stored_id?.GetID() == null)
                     Dm.append(ref SSshuttle.request_list, SO);
                 else
                 {
                     Dm.append(ref SSshuttle.shopping_list, SO);
                     if (Dm.truthy(self_paid))
-                        await computer.say(I18n.T("Order processed. The price will be charged to []'s bank account on delivery.", account.account_holder));
+                        await computer.say(I18n.T(Tx.order_processed_the_price_will_be_charge, account.account_holder));
                 }
                 playsound(computer, Dm.resource("sound/effects/coin2.ogg"), 40, TRUE);
                 dot = TRUE;

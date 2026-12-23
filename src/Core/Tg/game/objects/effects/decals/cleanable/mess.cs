@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_decals_cleanable_mess;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_effect_decal_cleanable_vomit : obj_effect_decal_cleanab
         if (Dm.truthy(dot) || !HAS_TRAIT(user, TRAIT_VOMIT_SLURPER))
             return dot;
         playsound(get_turf(this), Dm.resource("sound/items/drink.ogg"), 50, TRUE); //slurp
-        user.visible_message(span_alert(I18n.T("[] extends a small proboscis into the vomit pool, sucking it with a slurping sound.", user)));
+        user.visible_message(span_alert(I18n.T(Tx.extends_a_small_proboscis_into_the_vomit, user)));
         if (await lazy_init_reagents() is datum_reagents pool)
             await pool.trans_to(user, ((datum_reagents)reagents).total_volume, transferred_by: user, methods: INGEST);
         qdel(this);
@@ -128,7 +129,7 @@ public partial class obj_effect_decal_cleanable_shreds : obj_effect_decal_cleana
         pixel_x = rand(-10, 10);
         pixel_y = rand(-10, 10);
         if (oldname != null)
-            desc = I18n.T("The sad remains of what used to be \\a [].", oldname);
+            desc = I18n.T(Tx.the_sad_remains_of_what_used_to, oldname);
         dot = base.Initialize(mapload, Dm.forward(__extra, oldname));
         return dot;
     }

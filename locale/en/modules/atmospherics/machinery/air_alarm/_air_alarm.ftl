@@ -1,0 +1,9 @@
+it-is-missing-air-alarm-electronics = It is missing air alarm electronics.
+it-is-missing-wiring = It is missing wiring.
+right-click-to-the-interface = Right-click to { $a1 } the interface.
+unlock = unlock
+lock = lock
+ai-control-has-been-disabled = AI control has been disabled.
+linking-disabled = linking disabled
+sensor-already-connected = sensor already connected!
+connected-sensor = connected sensor

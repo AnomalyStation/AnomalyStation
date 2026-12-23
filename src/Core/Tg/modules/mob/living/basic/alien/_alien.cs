@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_alien__alien;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class mob_living_basic_alien : mob_living_basic
             return FALSE;
         if (Dm.locate<obj_structure_alien_weeds_node>(get_turf(this)) != null)
             return FALSE;
-        visible_message(span_alertalien(I18n.T("[] plants some alien weeds!", this)));
+        visible_message(span_alertalien(I18n.T(Tx.plants_some_alien_weeds, this)));
         Dm.@new<obj_structure_alien_weeds_node>(loc);
         return TRUE;
     }
@@ -56,7 +57,7 @@ public partial class mob_living_basic_alien : mob_living_basic
             return FALSE;
         if (Dm.locate<obj_structure_alien_egg>(get_turf(this)) != null)
             return FALSE;
-        visible_message(span_alertalien(I18n.T("[] lays an egg!", this)));
+        visible_message(span_alertalien(I18n.T(Tx.lays_an_egg, this)));
         Dm.@new<obj_structure_alien_egg>(loc);
         return TRUE;
     }

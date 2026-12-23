@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wounds_scars__scars;
 
 namespace Anomaly.Core.Tg;
 
@@ -98,7 +99,7 @@ public partial class datum_scar : datum
         if (!Dm.truthy(description))
         {
             stack_trace(Dm.text("no valid description found for scar! file: [] keyword: [] wound: []", scar_file, scar_keyword, W.type), "code/datums/wounds/scars/_scars.dm", 86);
-            description = I18n.T("general disfigurement");
+            description = I18n.T(Tx.general_disfigurement);
         }
 
         precise_location = pick_list_replacements(SCAR_LOC_FILE, limb.body_zone);
@@ -208,7 +209,7 @@ public partial class datum_scar : datum
         if (victim == null || !Dm.truthy(is_visible(viewer)))
             return null;
 
-        string msg = I18n.T("[] [] [] on [] [].", victim.p_They(), victim.p_have(), description, victim.p_their(), precise_location);
+        string msg = I18n.T(Tx.on, victim.p_They(), victim.p_have(), description, victim.p_their(), precise_location);
         switch (severity)
         {
             case WOUND_SEVERITY_MODERATE:
@@ -218,14 +219,14 @@ public partial class datum_scar : datum
                 msg = span_smallnoticeital(Dm.text("[]", msg));
                 break;
             case WOUND_SEVERITY_CRITICAL:
-                msg = span_smallnoticeital(I18n.T("<b>[]</b>", msg));
+                msg = span_smallnoticeital(I18n.T(Tx.text, msg));
                 break;
             case WOUND_SEVERITY_LOSS:
-                msg = I18n.T("[] [] [].", victim.p_Their(), limb.plaintext_zone, description); // different format
-                msg = span_notice(I18n.T("<i><b>[]</b></i>", msg));
+                msg = I18n.T(Tx.text_2, victim.p_Their(), limb.plaintext_zone, description); // different format
+                msg = span_notice(I18n.T(Tx.text_3, msg));
                 break;
         }
-        return I18n.T("\t[]", msg);
+        return I18n.T(Tx.text_4, msg);
     }
 
     /// Whether a scar can currently be seen by the viewer

@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_heretic_raw_prophet;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,8 +35,8 @@ public partial class mob_living_basic_heretic_summon_raw_prophet : mob_living_ba
         Waiting.NoSleep(AddElement(typeof(datum_element_wheel)));
         Waiting.NoSleep(AddElement(typeof(datum_element_death_drops), Dm.list(typeof(obj_effect_gibspawner_human), typeof(obj_item_bodypart_arm_left), typeof(obj_item_organ_eyes))));
         Waiting.NoSleep(AddComponent(typeof(datum_component_focused_attacker)));
-        string on_link_message = I18n.T("You feel something new enter your sphere of mind... You hear whispers of people far away, screeches of horror and a huming of welcome to []'s Mansus Link.", this);
-        string on_unlink_message = I18n.T("Your mind shatters as []'s Mansus Link leaves your mind.", this);
+        string on_link_message = I18n.T(Tx.you_feel_something_new_enter_your_sphere, this);
+        string on_unlink_message = I18n.T(Tx.your_mind_shatters_as_s_mansus_link, this);
         Waiting.NoSleep(AddComponent(
             typeof(datum_component_mind_linker_active_linking),
             Dm.named("network_name", "Mansus Link"),

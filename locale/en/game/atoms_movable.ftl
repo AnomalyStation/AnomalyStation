@@ -1,0 +1,13 @@
+crashes-into = { $a1 } crashes into { $a2 }!
+you-crash-into = You crash into { $a1 }!
+theres-nowhere-to-go-in-that-direction = There's nowhere to go in that direction!
+incapable-of-flight = { $a1 } { $a2 } incapable of flight.
+you-are-not-superman = You are not Superman.
+you-cant-move-there = You can't move there!
+grabs-passively = { $a1 } grabs { $a2 } passively.
+grabs-you-passively = { $a1 } grabs you passively.
+forcefully-pushes-against = { $a1 } forcefully pushes against { $a2 }!
+you-forcefully-push-against = You forcefully push against { $a1 }!
+crushes-past = { $a1 } crushes past { $a2 }!
+you-crush = You crush { $a1 }!
+has-no-factions-left-to-remove = { $a1 } has no factions left to remove!

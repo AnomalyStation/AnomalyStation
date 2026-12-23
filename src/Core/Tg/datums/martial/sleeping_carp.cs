@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial_sleeping_carp;
 
 namespace Anomaly.Core.Tg;
 
@@ -91,12 +92,12 @@ public partial class datum_martial_art_the_sleeping_carp : datum_martial_art
 
         await attacker.do_attack_animation(defender, ATTACK_EFFECT_PUNCH);
         defender.visible_message(
-            span_danger(I18n.T("[] violently twists []'s []!", attacker, defender, affecting)),
-            span_userdanger(I18n.T("[] violently twists your []!", attacker, affecting)),
-            span_hear(I18n.T("You hear a sickening sound of bone snapping!")),
+            span_danger(I18n.T(Tx.violently_twists_s, attacker, defender, affecting)),
+            span_userdanger(I18n.T(Tx.violently_twists_your, attacker, affecting)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_bone)),
             null,
             attacker);
-        to_chat(attacker, span_danger(I18n.T("You violently twist []'s []!", defender, affecting)));
+        to_chat(attacker, span_danger(I18n.T(Tx.you_violently_twist_s, defender, affecting)));
         playsound(defender, "sound/items/weapons/punch1.ogg", 25, TRUE, -1);
         log_combat(attacker, defender, "wrist wrenched (Sleeping Carp)");
         await defender.apply_damage(20, BRUTE, affecting, wound_bonus: 30);
@@ -110,9 +111,9 @@ public partial class datum_martial_art_the_sleeping_carp : datum_martial_art
     {
         await attacker.do_attack_animation(defender, ATTACK_EFFECT_KICK);
         defender.visible_message(
-            span_warning(I18n.T("[] kicks [] square in the chest, sending them flying!", attacker, defender)),
-            span_userdanger(I18n.T("You are kicked square in the chest by [], sending you flying!", attacker)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_warning(I18n.T(Tx.kicks_square_in_the_chest_sending_them, attacker, defender)),
+            span_userdanger(I18n.T(Tx.you_are_kicked_square_in_the_chest, attacker)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             COMBAT_MESSAGE_RANGE,
             attacker);
         playsound(attacker, "sound/effects/hit_kick.ogg", 50, TRUE, -1);
@@ -132,14 +133,14 @@ public partial class datum_martial_art_the_sleeping_carp : datum_martial_art
         if (Dm.eq(defender.body_position, STANDING_UP))
         {
             await defender.Knockdown(4 * SECONDS);
-            defender.visible_message(span_warning(I18n.T("[] kicks [] in the head, sending them face first into the floor!", attacker, defender)),
-                        span_userdanger(I18n.T("You are kicked in the head by [], sending you crashing to the floor!", attacker)), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), COMBAT_MESSAGE_RANGE, attacker);
+            defender.visible_message(span_warning(I18n.T(Tx.kicks_in_the_head_sending_them_face, attacker, defender)),
+                        span_userdanger(I18n.T(Tx.you_are_kicked_in_the_head_by, attacker)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), COMBAT_MESSAGE_RANGE, attacker);
         }
         else
         {
             await defender.drop_all_held_items();
-            defender.visible_message(span_warning(I18n.T("[] kicks [] in the head!", attacker, defender)),
-                        span_userdanger(I18n.T("You are kicked in the head by []!", attacker)), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), COMBAT_MESSAGE_RANGE, attacker);
+            defender.visible_message(span_warning(I18n.T(Tx.kicks_in_the_head, attacker, defender)),
+                        span_userdanger(I18n.T(Tx.you_are_kicked_in_the_head_by_2, attacker)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), COMBAT_MESSAGE_RANGE, attacker);
         }
         await defender.apply_damage(40, STAMINA);
         await defender.adjust_dizzy_up_to(10 * SECONDS, 10 * SECONDS);
@@ -155,9 +156,9 @@ public partial class datum_martial_art_the_sleeping_carp : datum_martial_art
         await attacker.do_attack_animation(defender, ATTACK_EFFECT_KICK);
         playsound(attacker, "sound/effects/hit_kick.ogg", 50, TRUE, -1);
         defender.visible_message(
-            span_warning(I18n.T("[] violently slams [] knee into []!", attacker, attacker.p_their(), defender)),
-            span_userdanger(I18n.T("You slam your knee straight into []!", defender)),
-            span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+            span_warning(I18n.T(Tx.violently_slams_knee_into, attacker, attacker.p_their(), defender)),
+            span_userdanger(I18n.T(Tx.you_slam_your_knee_straight_into, defender)),
+            span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
             COMBAT_MESSAGE_RANGE,
             attacker);
         await defender.apply_damage(20, STAMINA);
@@ -188,8 +189,8 @@ public partial class datum_martial_art_the_sleeping_carp : datum_martial_art
         if (!IS_UNCONSCIOUS(defender) && Dm.num(defender.get_stamina_loss()) >= 80) //We put our target to sleep.
         {
             defender.visible_message(
-                span_danger(I18n.T("[] carefully pinch a nerve in []'s neck, knocking them out cold!", attacker, defender)),
-                span_userdanger(I18n.T("[] pinches something in your neck, and you fall unconscious!", attacker)));
+                span_danger(I18n.T(Tx.carefully_pinch_a_nerve_in_s_neck, attacker, defender)),
+                span_userdanger(I18n.T(Tx.pinches_something_in_your_neck_and_you, attacker)));
             grab_log_description = "grabbed and nerve pinched";
             await defender.Unconscious(10 * SECONDS);
         }
@@ -211,11 +212,11 @@ public partial class datum_martial_art_the_sleeping_carp : datum_martial_art
             {
                 playsound(defender, "sound/effects/wounds/crack1.ogg", 100);
                 defender.visible_message(
-                    span_danger(I18n.T("[] snaps the neck of []!", attacker, defender)),
-                    span_userdanger(I18n.T("Your neck is snapped by []!", attacker)),
-                    span_hear(I18n.T("You hear a sickening snap!")),
+                    span_danger(I18n.T(Tx.snaps_the_neck_of, attacker, defender)),
+                    span_userdanger(I18n.T(Tx.your_neck_is_snapped_by, attacker)),
+                    span_hear(I18n.T(Tx.you_hear_a_sickening_snap)),
                     ignored_mobs: attacker);
-                to_chat(attacker, span_danger(I18n.T("In a swift motion, you snap the neck of []!", defender)));
+                to_chat(attacker, span_danger(I18n.T(Tx.in_a_swift_motion_you_snap_the, defender)));
                 log_combat(attacker, defender, "snapped neck");
                 await defender.apply_damage(100, BRUTE, BODY_ZONE_HEAD, wound_bonus: CANT_WOUND);
                 if (!HAS_TRAIT(defender, TRAIT_NODEATH))
@@ -294,8 +295,8 @@ public partial class datum_martial_art_the_sleeping_carp : datum_martial_art
             return NONE;
 
         carp_user.visible_message(
-            span_danger(I18n.T("[] effortlessly swats [] aside! [] can block bullets with [] bare hands!", carp_user, hitting_projectile, carp_user.p_They(), carp_user.p_their())),
-            span_userdanger(I18n.T("You deflect []!", hitting_projectile)));
+            span_danger(I18n.T(Tx.effortlessly_swats_aside_can_block_bulle, carp_user, hitting_projectile, carp_user.p_They(), carp_user.p_their())),
+            span_userdanger(I18n.T(Tx.you_deflect, hitting_projectile)));
         playsound(carp_user, SFX_BULLET_MISS, 75, TRUE);
         hitting_projectile.firer = carp_user;
         hitting_projectile.set_angle(rand(0, 360)); //SHING
@@ -312,8 +313,8 @@ public partial class datum_martial_art_the_sleeping_carp : datum_martial_art
         if (!Dm.truthy(can_deflect(carp_user)))
             return null;
         carp_user.visible_message(
-            span_danger(I18n.T("[] carefully dodges []'s []!", carp_user, attacker, touch_weapon)),
-            span_userdanger(I18n.T("You take great care to remain untouched by []'s []!", attacker, touch_weapon)));
+            span_danger(I18n.T(Tx.carefully_dodges_s, carp_user, attacker, touch_weapon)),
+            span_userdanger(I18n.T(Tx.you_take_great_care_to_remain_untouched, attacker, touch_weapon)));
         return COMPONENT_NO_AFTERATTACK;
     }
 
@@ -334,8 +335,8 @@ public partial class datum_martial_art_the_sleeping_carp : datum_martial_art
             return NONE;
 
         carp_user.visible_message(
-            span_danger(I18n.T("[] cleanly avoids [] with incredible speed!", carp_user, attack_text)),
-            span_userdanger(I18n.T("You dodge []", attack_text)));
+            span_danger(I18n.T(Tx.cleanly_avoids_with_incredible_speed, carp_user, attack_text)),
+            span_userdanger(I18n.T(Tx.you_dodge, attack_text)));
         playsound(carp_user.loc, "sound/items/weapons/punchmiss.ogg", 25, TRUE, -1);
         return SUCCESSFUL_BLOCK;
     }
@@ -460,7 +461,7 @@ public partial class obj_item_staff_bostaff : obj_item_staff
         add_fingerprint(user);
         if (HAS_TRAIT(user, TRAIT_CLUMSY) && prob(50))
         {
-            to_chat(user, span_warning(I18n.T("You club yourself over the head with [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_club_yourself_over_the_head_with, this)));
             await user.Paralyze(6 * SECONDS);
             if (user is mob_living_carbon_human H)
                 await H.apply_damage(2 * force, BRUTE, BODY_ZONE_HEAD);
@@ -475,7 +476,7 @@ public partial class obj_item_staff_bostaff : obj_item_staff
         var C = target_mob as mob_living_carbon;
         if (IS_UNCONSCIOUS_OR_CRIT(C))
         {
-            to_chat(user, span_warning(I18n.T("It would be dishonorable to attack a foe while they cannot retaliate.")));
+            to_chat(user, span_warning(I18n.T(Tx.it_would_be_dishonorable_to_attack_a)));
             return null;
         }
         if (Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK)))
@@ -485,15 +486,15 @@ public partial class obj_item_staff_bostaff : obj_item_staff
             if (target_mob is not mob_living_carbon_human H)
                 return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
             DmList fluffmessages = Dm.list("club", "smack", "broadside", "beat", "slam");
-            H.visible_message(span_warning(I18n.T("[] []s [] with []!", user, pick(fluffmessages), H, this)),
-                            span_userdanger(I18n.T("[] []s you with []!", user, pick(fluffmessages), this)), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), null, user);
-            to_chat(user, span_danger(I18n.T("You [] [] with []!", pick(fluffmessages), H, this)));
+            H.visible_message(span_warning(I18n.T(Tx.s_with, user, pick(fluffmessages), H, this)),
+                            span_userdanger(I18n.T(Tx.s_you_with, user, pick(fluffmessages), this)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), null, user);
+            to_chat(user, span_danger(I18n.T(Tx.you_with, pick(fluffmessages), H, this)));
             playsound(get_turf(user), "sound/effects/woodhit.ogg", 75, TRUE, -1);
             await H.adjust_stamina_loss(rand(13, 20));
             if (prob(10))
             {
-                H.visible_message(span_warning(I18n.T("[] collapses!", H)),
-                                span_userdanger(I18n.T("Your legs give out!")));
+                H.visible_message(span_warning(I18n.T(Tx.collapses, H)),
+                                span_userdanger(I18n.T(Tx.your_legs_give_out)));
                 await H.Paralyze(8 * SECONDS);
             }
             if (Dm.truthy(H.staminaloss) && !Dm.truthy(H.IsSleeping()))
@@ -501,9 +502,9 @@ public partial class obj_item_staff_bostaff : obj_item_staff
                 float total_health = Dm.num(H.health) - Dm.num(H.staminaloss);
                 if (total_health <= Dm.num(H.crit_threshold) && !IS_UNCONSCIOUS_OR_CRIT(H))
                 {
-                    H.visible_message(span_warning(I18n.T("[] delivers a heavy hit to []'s head, knocking [] out cold!", user, H, H.p_them())),
-                                    span_userdanger(I18n.T("You're knocked unconscious by []!", user)), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), null, user);
-                    to_chat(user, span_danger(I18n.T("You deliver a heavy hit to []'s head, knocking [] out cold!", H, H.p_them())));
+                    H.visible_message(span_warning(I18n.T(Tx.delivers_a_heavy_hit_to_s_head, user, H, H.p_them())),
+                                    span_userdanger(I18n.T(Tx.youre_knocked_unconscious_by, user)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), null, user);
+                    to_chat(user, span_danger(I18n.T(Tx.you_deliver_a_heavy_hit_to_s, H, H.p_them())));
                     await H.SetSleeping(60 * SECONDS);
                     await H.adjust_organ_loss(ORGAN_SLOT_BRAIN, 15, 150);
                 }

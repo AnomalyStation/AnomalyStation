@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_closed_wall_concrete_walls;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,14 +29,14 @@ public partial class turf_closed_wall_concrete : turf_closed_wall
     public override object deconstruction_hints(mob user = null)
     {
         DmList dot = Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("[] look[] like you could smash [] with <b>[]</b>.", p_They(), p_s(), p_them(), tool_behaviour_name(TOOL_MINING))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.look_like_you_could_smash_with, p_They(), p_s(), p_them(), tool_behaviour_name(TOOL_MINING))));
         // DM's switch ranges, first match: 0.8 to 0.99, 0.4 to 0.8, 0 to 0.4
         if (harden_lvl >= 0.8f && harden_lvl <= 0.99f)
-            Dm.append(ref dot, I18n.T("[] look[] nearly dry.", p_They(), p_s()));
+            Dm.append(ref dot, I18n.T(Tx.look_nearly_dry, p_They(), p_s()));
         else if (harden_lvl >= 0.4f && harden_lvl <= 0.8f)
-            Dm.append(ref dot, I18n.T("[] look[] a little wet.", p_They(), p_s()));
+            Dm.append(ref dot, I18n.T(Tx.look_a_little_wet, p_They(), p_s()));
         else if (harden_lvl >= 0f && harden_lvl <= 0.4f)
-            Dm.append(ref dot, I18n.T("[] look[] freshly poured.", p_They(), p_s()));
+            Dm.append(ref dot, I18n.T(Tx.look_freshly_poured, p_They(), p_s()));
         return dot;
     }
 
@@ -52,7 +53,7 @@ public partial class turf_closed_wall_concrete : turf_closed_wall
     {
         if (Dm.eq(I.tool_behaviour, TOOL_MINING))
         {
-            to_chat(user, span_notice(I18n.T("You begin breaking the wall...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_breaking_the_wall)));
             float cell_x = x, cell_y = y, cell_z = z;
             if (Dm.truthy(await I.use_tool(this, user as mob_living, slicing_duration, volume: 100)))
             {
@@ -63,7 +64,7 @@ public partial class turf_closed_wall_concrete : turf_closed_wall
                 float break_prob = hardness + (1 - harden_lvl) * (100 - hardness);
                 if (prob(break_prob))
                 {
-                    to_chat(user, span_notice(I18n.T("You break the wall.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_break_the_wall)));
                     await dismantle_wall();
                     // TURF-IDENTITY: tg's src is now the turf dismantle_wall left
                     Dm.@new<obj_effect_decal_cleanable_concrete_dust>(locate(cell_x, cell_y, cell_z));

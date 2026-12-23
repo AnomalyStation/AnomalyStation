@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_patch;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,12 +26,12 @@ public partial class obj_item_reagent_containers_applicator_patch : obj_item_rea
         obj_item_bodypart affecting = carbon_eater.get_bodypart(check_zone(user.zone_selected) as string) as obj_item_bodypart;
         if (affecting == null)
         {
-            to_chat(user, span_warning(I18n.T("The limb is missing!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_limb_is_missing)));
             return FALSE;
         }
         if (!Dm.truthy(IS_ORGANIC_LIMB(affecting)))
         {
-            to_chat(user, span_notice(I18n.T("Medicine won't work on an inorganic limb!")));
+            to_chat(user, span_notice(I18n.T(Tx.medicine_wont_work_on_an_inorganic_limb)));
             return FALSE;
         }
         return TRUE;
@@ -221,7 +222,7 @@ public partial class obj_item_reagent_containers_applicator_patch_synthflesh : o
         if (HAS_TRAIT_FROM(carbies, TRAIT_HUSK, BURN) && Dm.num(carbies.get_fire_loss()) > UNHUSK_DAMAGE_THRESHOLD * 2.5f)
         {
             // give them a warning if the mob is a husk but synthflesh won't unhusk yet
-            carbies.visible_message(span_boldwarning(I18n.T("[]'s burns need to be repaired first before synthflesh will unhusk it!", carbies)));
+            carbies.visible_message(span_boldwarning(I18n.T(Tx.s_burns_need_to_be_repaired_first, carbies)));
         }
         return dot;
     }

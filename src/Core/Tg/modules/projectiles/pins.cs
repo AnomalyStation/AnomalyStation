@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_pins;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,14 +50,14 @@ public partial class obj_item_firing_pin : obj_item
             if (Dm.truthy(await gun_insert(user, targeted_gun)))
             {
                 if (old_pin != null)
-                    balloon_alert(user, I18n.T("swapped firing pin"));
+                    balloon_alert(user, I18n.T(Tx.swapped_firing_pin));
                 else
-                    balloon_alert(user, I18n.T("inserted firing pin"));
+                    balloon_alert(user, I18n.T(Tx.inserted_firing_pin));
             }
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("This firearm already has a firing pin installed.")));
+            to_chat(user, span_notice(I18n.T(Tx.this_firearm_already_has_a_firing_pin)));
         }
 
         return ITEM_INTERACT_SUCCESS;
@@ -68,7 +69,7 @@ public partial class obj_item_firing_pin : obj_item
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("authentication checks overridden"));
+        balloon_alert(user, I18n.T(Tx.authentication_checks_overridden));
         return TRUE;
     }
 
@@ -114,8 +115,8 @@ public partial class obj_item_firing_pin : obj_item
         {
             if (user != null)
             {
-                user.show_message(Dm.text("[]<br>", span_danger(I18n.T("SELF-DESTRUCTING..."))), MSG_VISUAL);
-                to_chat(user, span_userdanger(I18n.T("[] explodes!", gun)));
+                user.show_message(Dm.text("[]<br>", span_danger(I18n.T(Tx.self_destructing))), MSG_VISUAL);
+                to_chat(user, span_userdanger(I18n.T(Tx.explodes, gun)));
             }
             await explosion(this, devastation_range: -1, light_impact_range: 2, flash_range: 3);
             if (gun != null)
@@ -222,7 +223,7 @@ public partial class obj_item_firing_pin_dna : obj_item_firing_pin
             if (M.dna != null && Dm.truthy(M.dna.unique_enzymes))
             {
                 unique_enzymes = M.dna.unique_enzymes;
-                balloon_alert(user, I18n.T("dna lock set"));
+                balloon_alert(user, I18n.T(Tx.dna_lock_set));
                 return ITEM_INTERACT_SUCCESS;
             }
             return ITEM_INTERACT_BLOCKING;
@@ -251,7 +252,7 @@ public partial class obj_item_firing_pin_dna : obj_item_firing_pin
             if (carbon_user != null && carbon_user.dna != null && Dm.truthy(carbon_user.dna.unique_enzymes))
             {
                 unique_enzymes = carbon_user.dna.unique_enzymes;
-                balloon_alert(user, I18n.T("dna lock set"));
+                balloon_alert(user, I18n.T(Tx.dna_lock_set));
             }
         }
         else
@@ -270,7 +271,7 @@ public partial class obj_item_firing_pin_paywall : obj_item_firing_pin
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         multi_payment = Dm.not(multi_payment);
-        to_chat(user, span_notice(I18n.T("You set the pin to [].", Dm.truthy(multi_payment) ? I18n.T("process payment for every shot") : I18n.T("one-time license payment"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_the_pin_to, Dm.truthy(multi_payment) ? I18n.T(Tx.process_payment_for_every_shot) : I18n.T(Tx.one_time_license_payment))));
         return null;
     }
 
@@ -279,7 +280,7 @@ public partial class obj_item_firing_pin_paywall : obj_item_firing_pin
     {
         object dot = await base.examine(user, __extra);
         if (pin_owner != null)
-            Dm.append(ref dot, span_notice(I18n.T("This firing pin is currently authorized to pay into the account of [].", pin_owner.account_holder)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_firing_pin_is_currently_authorized, pin_owner.account_holder)));
         return dot;
     }
 
@@ -292,7 +293,7 @@ public partial class obj_item_firing_pin_paywall : obj_item_firing_pin
         {
             dot = await base.gun_insert(user, new_gun, starting);
             // MONEY_NAME_AUTOPURAL(payment_amount) (__DEFINES/economy.dm:99), inline (rules 11.1)
-            gun.desc += span_notice(I18n.T("This [] has a [] cost of [] [].", gun.name, Dm.truthy(multi_payment) ? I18n.T("per-shot") : I18n.T("license permit"), payment_amount, Dm.text("credit[]", Dm.eq(payment_amount, 1) ? "" : "s")));
+            gun.desc += span_notice(I18n.T(Tx.this_has_a_cost_of, gun.name, Dm.truthy(multi_payment) ? I18n.T(Tx.per_shot) : I18n.T(Tx.license_permit), payment_amount, Dm.text("credit[]", Dm.eq(payment_amount, 1) ? "" : "s")));
             return dot;
         }
 
@@ -300,7 +301,7 @@ public partial class obj_item_firing_pin_paywall : obj_item_firing_pin
             await forceMove(new_gun.drop_location() as atom);
         else
         {
-            to_chat(user, span_warning(I18n.T("ERROR: Please swipe valid identification card before installing firing pin!")));
+            to_chat(user, span_warning(I18n.T(Tx.error_please_swipe_valid_identification)));
             await user.put_in_hands(this);
         }
         return FALSE;
@@ -321,28 +322,28 @@ public partial class obj_item_firing_pin_paywall : obj_item_firing_pin
         obj_item_card_id id = tool as obj_item_card_id;
         if (id.registered_account == null)
         {
-            to_chat(user, span_warning(I18n.T("ERROR: Identification card lacks registered bank account!")));
+            to_chat(user, span_warning(I18n.T(Tx.error_identification_card_lacks_register)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (pin_owner != null && id.registered_account != pin_owner)
         {
-            to_chat(user, span_warning(I18n.T("ERROR: This firing pin has already been authorized!")));
+            to_chat(user, span_warning(I18n.T(Tx.error_this_firing_pin_has_already_been)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (id.registered_account == pin_owner)
         {
-            to_chat(user, span_notice(I18n.T("You unlink the card from the firing pin.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_unlink_the_card_from_the_firing)));
             Dm.remove(ref gun_owners, user.get_bank_account());
             pin_owner = null;
             return ITEM_INTERACT_SUCCESS;
         }
-        object transaction_amount = await tgui_input_number(user, I18n.T("Insert valid deposit amount for gun purchase"), I18n.T("Money Deposit"));
+        object transaction_amount = await tgui_input_number(user, I18n.T(Tx.insert_valid_deposit_amount_for_gun_purc), I18n.T(Tx.money_deposit));
         if (!Dm.truthy(transaction_amount) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return ITEM_INTERACT_BLOCKING;
         pin_owner = id.registered_account;
         payment_amount = transaction_amount;
         Dm.append(ref gun_owners, user.get_bank_account());
-        to_chat(user, span_notice(I18n.T("You link the card to the firing pin.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_link_the_card_to_the_firing)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -358,27 +359,27 @@ public partial class obj_item_firing_pin_paywall : obj_item_firing_pin
             {
                 if (!Dm.truthy(gun.can_shoot()))
                     return TRUE; //So you don't get charged for attempting to fire an empty gun.
-                if (Dm.truthy(credit_card_details.adjust_money(-Dm.num(payment_amount), I18n.T("Firing Pin: Gun Rent"))))
+                if (Dm.truthy(credit_card_details.adjust_money(-Dm.num(payment_amount), I18n.T(Tx.firing_pin_gun_rent))))
                 {
                     if (pin_owner != null)
-                        pin_owner.adjust_money(payment_amount, I18n.T("Firing Pin: Payout For Gun Rent"));
+                        pin_owner.adjust_money(payment_amount, I18n.T(Tx.firing_pin_payout_for_gun_rent));
                     return TRUE;
                 }
-                to_chat(user, span_warning(I18n.T("ERROR: User balance insufficent for successful transaction!")));
+                to_chat(user, span_warning(I18n.T(Tx.error_user_balance_insufficent_for_succe)));
                 return FALSE;
             }
             return TRUE;
         }
         if (credit_card_details == null)
         {
-            to_chat(user, span_warning(I18n.T("ERROR: User has no valid bank account to subtract neccesary funds from!")));
+            to_chat(user, span_warning(I18n.T(Tx.error_user_has_no_valid_bank_account)));
             return FALSE;
         }
         if (active_prompt_user == user)
             return FALSE;
         active_prompt_user = user;
         // MONEY_NAME_AUTOPURAL(payment_amount) (__DEFINES/economy.dm:99), inline (rules 11.1)
-        object license_request = await tgui_alert(user, I18n.T("Do you wish to pay [] [] for []?", payment_amount, Dm.text("credit[]", Dm.eq(payment_amount, 1) ? "" : "s"), Dm.truthy(multi_payment) ? I18n.T("each shot of []", gun.name) : I18n.T("usage license of []", gun.name)), I18n.T("Weapon Purchase"), Dm.list("Yes", "No"), 15 * SECONDS);
+        object license_request = await tgui_alert(user, I18n.T(Tx.do_you_wish_to_pay_for, payment_amount, Dm.text("credit[]", Dm.eq(payment_amount, 1) ? "" : "s"), Dm.truthy(multi_payment) ? I18n.T(Tx.each_shot_of, gun.name) : I18n.T(Tx.usage_license_of, gun.name)), I18n.T(Tx.weapon_purchase), Dm.list("Yes", "No"), 15 * SECONDS);
         if (!Dm.truthy(await user.can_perform_action(this)))
         {
             active_prompt_user = null;
@@ -390,23 +391,23 @@ public partial class obj_item_firing_pin_paywall : obj_item_firing_pin
             if (Dm.truthy(multi_payment))
             {
                 Dm.append(ref gun_owners, credit_card_details);
-                to_chat(user, span_notice(I18n.T("Gun rental terms agreed to, have a secure day!")));
+                to_chat(user, span_notice(I18n.T(Tx.gun_rental_terms_agreed_to_have_a)));
             }
-            else if (Dm.truthy(credit_card_details.adjust_money(-Dm.num(payment_amount), I18n.T("Firing Pin: Gun License"))))
+            else if (Dm.truthy(credit_card_details.adjust_money(-Dm.num(payment_amount), I18n.T(Tx.firing_pin_gun_license))))
             {
                 if (pin_owner != null)
-                    pin_owner.adjust_money(payment_amount, I18n.T("Firing Pin: Gun License Bought"));
+                    pin_owner.adjust_money(payment_amount, I18n.T(Tx.firing_pin_gun_license_bought));
                 Dm.append(ref gun_owners, credit_card_details);
-                to_chat(user, span_notice(I18n.T("Gun license purchased, have a secure day!")));
+                to_chat(user, span_notice(I18n.T(Tx.gun_license_purchased_have_a_secure_day)));
             }
             else
             {
-                to_chat(user, span_warning(I18n.T("ERROR: User balance insufficent for successful transaction!")));
+                to_chat(user, span_warning(I18n.T(Tx.error_user_balance_insufficent_for_succe)));
             }
         }
         else if (Dm.eq(sw__1, "No") || sw__1 == null)
         {
-            to_chat(user, span_warning(I18n.T("ERROR: User has declined to purchase gun license!")));
+            to_chat(user, span_warning(I18n.T(Tx.error_user_has_declined_to_purchase_gun)));
         }
 
         active_prompt_user = null;
@@ -437,7 +438,7 @@ public partial class obj_item_firing_pin_tag : obj_item_firing_pin
     public override async DmTask auth_fail(mob_living user = null)
     {
         await base.auth_fail(user);
-        to_chat(user, span_warning(I18n.T("You need to be wearing [] laser tag armor!", tagcolor)));
+        to_chat(user, span_warning(I18n.T(Tx.you_need_to_be_wearing_laser_tag, tagcolor)));
     }
 }
 

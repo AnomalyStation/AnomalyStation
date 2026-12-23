@@ -1,0 +1,16 @@
+unanchor = Unanchor
+anchor = Anchor
+load-weapon = Load weapon
+fire-weapon = Fire weapon
+gun-firing = gun firing!
+already-loaded = already loaded!
+starts-loading = { $a1 } starts loading { $a2 }.
+not-loaded = not loaded!
+looking-down-at-you-recall-a-tale = <b><i>Looking down at \the { $a1 }, you recall a tale told to you in some distant memory...</i></b>
+to-commit-an-act-of-vengeance-is = To commit an act of vengeance is not unlike to enter a blood pact with a devil, ending the life of another, at the cost of your own.
+when-humanity-first-spilled-the-blood-of = When humanity first spilled the blood of its own kind, with likely nothing more than a rock, the seal was broken. Vengeance was borne unto the world.
+however-vengeance-alone-is-not-enough-to = However, vengeance alone is not enough to carry through the grim deed of murder. One must gain an advantage over their adversary.
+as-such-the-man-who-ended-anothers = As such, the man who ended another's life with a stone, was in turn smote himself by another wielding a spear. After spears, bows. Swords. Guns. Tanks. Missiles. And on and on Vengeance fed. Growing stronger. Growing Worse.
+vengeance-persists-to-this-day-it-someti = Vengeance persists to this day. It sometimes may slumber, seemingly content with having gorged itself, but in the end, its ceaseless hunger can be neither numbed nor sated.
+crank-weapon = Crank weapon
+starts-winding = { $a1 } starts winding { $a2 }.

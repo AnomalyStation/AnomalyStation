@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_cable;
 
 namespace Anomaly.Core.Tg;
 
@@ -287,7 +288,7 @@ public partial class obj_structure_cable : obj_structure
         if (Dm.truthy(await shock__proc(user, 50)))
             return ITEM_INTERACT_BLOCKING;
 
-        user.visible_message(span_notice(I18n.T("[] cuts the cable.", user)), span_notice(I18n.T("You cut the cable.")));
+        user.visible_message(span_notice(I18n.T(Tx.cuts_the_cable, user)), span_notice(I18n.T(Tx.you_cut_the_cable)));
         investigate_log(Dm.text("was cut by [] in []", key_name(usr), AREACOORD(this)), INVESTIGATE_WIRES);
         await deconstruct();
         return ITEM_INTERACT_SUCCESS;
@@ -362,9 +363,9 @@ public partial class obj_structure_cable : obj_structure
     public virtual object get_power_info()
     {
         if (Dm.num(powernet?.avail) > 0)
-            return span_danger(I18n.T("Total power: []\nLoad: []\nExcess power: []", display_power(powernet.avail), display_power(powernet.load), display_power(surplus())));
+            return span_danger(I18n.T(Tx.total_power_load_excess_power, display_power(powernet.avail), display_power(powernet.load), display_power(surplus())));
         else
-            return span_danger(I18n.T("The cable is not powered."));
+            return span_danger(I18n.T(Tx.the_cable_is_not_powered));
     }
 
     // shock the user with probability prb
@@ -705,9 +706,9 @@ public partial class obj_structure_cable_multilayer : obj_structure_cable
     {
         object dot = null;
         Dm.append(ref dot, await base.examine(user, __extra));
-        Dm.append(ref dot, span_notice(I18n.T("L1:[].", Dm.truthy(Dm.bitand(cable_layer, CABLE_LAYER_1)) ? I18n.T("Connect") : I18n.T("Disconnect"))));
-        Dm.append(ref dot, span_notice(I18n.T("L2:[].", Dm.truthy(Dm.bitand(cable_layer, CABLE_LAYER_2)) ? I18n.T("Connect") : I18n.T("Disconnect"))));
-        Dm.append(ref dot, span_notice(I18n.T("L3:[].", Dm.truthy(Dm.bitand(cable_layer, CABLE_LAYER_3)) ? I18n.T("Connect") : I18n.T("Disconnect"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.l1, Dm.truthy(Dm.bitand(cable_layer, CABLE_LAYER_1)) ? I18n.T(Tx.connect) : I18n.T(Tx.disconnect))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.l2, Dm.truthy(Dm.bitand(cable_layer, CABLE_LAYER_2)) ? I18n.T(Tx.connect) : I18n.T(Tx.disconnect))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.l3, Dm.truthy(Dm.bitand(cable_layer, CABLE_LAYER_3)) ? I18n.T(Tx.connect) : I18n.T(Tx.disconnect))));
         return dot;
     }
 
@@ -731,17 +732,17 @@ public partial class obj_structure_cable_multilayer : obj_structure_cable
         if (Dm.eq(sw__1, "Layer 1"))
         {
             CL = CABLE_LAYER_1;
-            to_chat(user, span_warning(I18n.T("You toggle L1 connection.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_toggle_l1_connection)));
         }
         else if (Dm.eq(sw__1, "Layer 2"))
         {
             CL = CABLE_LAYER_2;
-            to_chat(user, span_warning(I18n.T("You toggle L2 connection.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_toggle_l2_connection)));
         }
         else if (Dm.eq(sw__1, "Layer 3"))
         {
             CL = CABLE_LAYER_3;
-            to_chat(user, span_warning(I18n.T("You toggle L3 connection.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_toggle_l3_connection)));
         }
 
         await cut_cable_from_powernet(FALSE);
@@ -763,7 +764,7 @@ public partial class obj_structure_cable_multilayer : obj_structure_cable
             return FALSE;
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return FALSE;
         }
         if (Dm.truthy(user.incapacitated) || !Dm.truthy(await user.Adjacent(this)))
@@ -787,7 +788,7 @@ public partial class obj_structure_cable_multilayer : obj_structure_cable
     // tg: code/modules/power/cable.dm:858
     public override async DmTask<object> click_ctrl(mob user = null)
     {
-        to_chat(user, span_warning(I18n.T("You push the reset button.")));
+        to_chat(user, span_warning(I18n.T(Tx.you_push_the_reset_button)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(Reload)), 10, TIMER_UNIQUE, file: "code/modules/power/cable.dm", line: 860); //spam protect
         return CLICK_ACTION_SUCCESS;
     }
@@ -856,7 +857,7 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, I18n.T("<b>Use it in hand</b> to change the layer you are placing on, amongst other things."));
+        Dm.append(ref dot, I18n.T(Tx.use_it_in_hand_to_change_the));
         return dot;
     }
 
@@ -866,7 +867,7 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
         if (Dm.truthy(novariants))
             return null;
         object dot = base.update_name(updates);
-        name = I18n.T("cable []", (Dm.num(amount) < 3) ? I18n.T("piece") : I18n.T("coil"));
+        name = I18n.T(Tx.cable, (Dm.num(amount) < 3) ? I18n.T(Tx.piece) : I18n.T(Tx.coil));
         return dot;
     }
 
@@ -876,7 +877,7 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
         if (Dm.truthy(novariants))
             return null;
         object dot = base.update_desc(updates);
-        desc = I18n.T("A [] of insulated power cable.", (Dm.num(amount) < 3) ? I18n.T("piece") : I18n.T("coil"));
+        desc = I18n.T(Tx.a_of_insulated_power_cable, (Dm.num(amount) < 3) ? I18n.T(Tx.piece) : I18n.T(Tx.coil));
         return dot;
     }
 
@@ -903,9 +904,9 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         if (Dm.truthy(locate_type(typeof(obj_structure_chair_stool), get_turf(user))))
-            user.visible_message(span_suicide(I18n.T("[] is making a noose with []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_making_a_noose_with_it_looks, user, this, user.p_theyre())));
         else
-            user.visible_message(span_suicide(I18n.T("[] is strangling []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_strangling_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         return OXYLOSS;
     }
 
@@ -916,7 +917,7 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
             return FALSE;
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return FALSE;
         }
         if (Dm.truthy(user.incapacitated) || !Dm.truthy(await user.Adjacent(this)))
@@ -973,8 +974,8 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
         }
         else if (Dm.eq(sw__1, "Multilayer cable hub"))
         {
-            name = I18n.T("multilayer cable hub");
-            desc = I18n.T("A multilayer cable hub.");
+            name = I18n.T(Tx.multilayer_cable_hub);
+            desc = I18n.T(Tx.a_multilayer_cable_hub);
             icon = Dm.resource("icons/obj/pipes_n_cables/structures.dmi");
             icon_state = "cable_bridge";
             novariants = TRUE;
@@ -984,8 +985,8 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
         }
         else if (Dm.eq(sw__1, "Multi Z layer cable hub"))
         {
-            name = I18n.T("multi z layer cable hub");
-            desc = I18n.T("A multi-z layer cable hub.");
+            name = I18n.T(Tx.multi_z_layer_cable_hub);
+            desc = I18n.T(Tx.a_multi_z_layer_cable_hub);
             icon = Dm.resource("icons/obj/pipes_n_cables/structures.dmi");
             icon_state = "cablerelay-broken-cable";
             novariants = TRUE;
@@ -1041,12 +1042,12 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
 
         if (!Dm.truthy(affecting.burn_dam))
         {
-            balloon_alert(user, I18n.T("limb not damaged"));
+            balloon_alert(user, I18n.T(Tx.limb_not_damaged));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] starts to fix some of the wires in [] [].", user, attacked_humanoid == user ? user.p_their() : I18n.T("[]'s", attacked_humanoid), affecting.name)),
-            span_notice(I18n.T("You start fixing some of the wires in [] [].", attacked_humanoid == user ? I18n.T("your") : I18n.T("[]'s", attacked_humanoid), affecting.name)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to_fix_some_of_the_wires, user, attacked_humanoid == user ? user.p_their() : I18n.T(Tx.s, attacked_humanoid), affecting.name)),
+            span_notice(I18n.T(Tx.you_start_fixing_some_of_the_wires, attacked_humanoid == user ? I18n.T(Tx.your) : I18n.T(Tx.s, attacked_humanoid), affecting.name)));
 
         float use_delay = Dm.truthy(repeating) ? 1 * SECONDS : 0;
         if (user == attacked_humanoid)
@@ -1077,19 +1078,19 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
 
         if (!isturf(target_turf) || target_turf.underfloor_accessibility < UNDERFLOOR_INTERACTABLE || !Dm.truthy(target_turf.can_have_cabling()))
         {
-            to_chat(user, span_warning(I18n.T("You can only lay cables on catwalks and plating!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_can_only_lay_cables_on_catwalks)));
             return null;
         }
 
         if (Dm.num(get_amount()) < 1) // Out of cable
         {
-            to_chat(user, span_warning(I18n.T("There is no cable left!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_cable_left)));
             return null;
         }
 
         if (get_dist(target_turf, user) > 1) // Too far
         {
-            to_chat(user, span_warning(I18n.T("You can't lay cable at a place that far away!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_lay_cable_at_a_place)));
             return null;
         }
 
@@ -1097,7 +1098,7 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
         {
             if (Dm.truthy(Dm.bitand(old_cable.cable_layer, target_layer)))
             {
-                to_chat(user, span_warning(I18n.T("There's already a cable at that position!")));
+                to_chat(user, span_warning(I18n.T(Tx.theres_already_a_cable_at_that_position)));
                 return null;
             }
         }

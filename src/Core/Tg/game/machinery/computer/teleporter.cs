@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_teleporter;
 
 namespace Anomaly.Core.Tg;
 
@@ -115,7 +116,7 @@ public partial class obj_machinery_computer_teleporter : obj_machinery_computer
         data["power_station"] = power_station != null ? TRUE : FALSE;
         data["teleporter_hub"] = power_station?.teleporter_hub != null ? TRUE : FALSE;
         data["regime_set"] = regime_set;
-        data["target"] = target == null ? I18n.T("None") : Dm.text("[] []", get_area(target), regime_set != REGIME_GATE ? "" : REGIME_TELEPORTER);
+        data["target"] = target == null ? I18n.T(Tx.none) : Dm.text("[] []", get_area(target), regime_set != REGIME_GATE ? "" : REGIME_TELEPORTER);
         data["calibrating"] = calibrating;
 
         if (Dm.truthy(power_station?.teleporter_hub?.calibrated) || (power_station?.teleporter_hub != null && power_station.teleporter_hub.accuracy >= 3))
@@ -143,12 +144,12 @@ public partial class obj_machinery_computer_teleporter : obj_machinery_computer
 
         if (!Dm.truthy(check_hub_connection()))
         {
-            await say(I18n.T("Error: Unable to detect hub."));
+            await say(I18n.T(Tx.error_unable_to_detect_hub));
             return dot;
         }
         if (Dm.truthy(calibrating))
         {
-            await say(I18n.T("Error: Calibration in progress. Stand by."));
+            await say(I18n.T(Tx.error_calibration_in_progress_stand_by));
             return dot;
         }
 
@@ -167,16 +168,16 @@ public partial class obj_machinery_computer_teleporter : obj_machinery_computer
             case "calibrate":
                 if (target_ref == null)
                 {
-                    await say(I18n.T("Error: No target set to calibrate to."));
+                    await say(I18n.T(Tx.error_no_target_set_to_calibrate_to));
                     return dot;
                 }
                 if (Dm.truthy(power_station.teleporter_hub.calibrated) || power_station.teleporter_hub.accuracy >= 3)
                 {
-                    await say(I18n.T("Hub is already calibrated!"));
+                    await say(I18n.T(Tx.hub_is_already_calibrated));
                     return dot;
                 }
 
-                await say(I18n.T("Processing hub calibration to target..."));
+                await say(I18n.T(Tx.processing_hub_calibration_to_target));
                 calibrating = TRUE;
                 power_station.update_appearance();
                 _addtimer(Dm.@new<datum_callback>(this, nameof(finish_calibration)), 5 * SECONDS * (3 - power_station.teleporter_hub.accuracy), file: "code/game/machinery/computer/teleporter.dm", line: 119); //Better parts mean faster calibration
@@ -209,10 +210,10 @@ public partial class obj_machinery_computer_teleporter : obj_machinery_computer
         if (Dm.truthy(check_hub_connection()))
         {
             power_station.teleporter_hub.calibrated = TRUE;
-            await say(I18n.T("Calibration complete."));
+            await say(I18n.T(Tx.calibration_complete));
         }
         else
-            await say(I18n.T("Error: Unable to detect hub."));
+            await say(I18n.T(Tx.error_unable_to_detect_hub));
         power_station?.update_appearance();
     }
 
@@ -314,7 +315,7 @@ public partial class obj_machinery_computer_teleporter : obj_machinery_computer
 
         if (regime_set == REGIME_TELEPORTER)
         {
-            object desc = await tgui_input_list(usr, I18n.T("Select a location to lock in"), I18n.T("Locking Computer"), (DmList)sort_list(targets));
+            object desc = await tgui_input_list(usr, I18n.T(Tx.select_a_location_to_lock_in), I18n.T(Tx.locking_computer), (DmList)sort_list(targets));
             if (desc == null || !Dm.truthy(await user.can_perform_action(this, ALLOW_SILICON_REACH)))
                 return;
             set_teleport_target(targets[desc]);
@@ -324,11 +325,11 @@ public partial class obj_machinery_computer_teleporter : obj_machinery_computer
         {
             if (!Dm.truthy(length(targets)))
             {
-                to_chat(user, span_alert(I18n.T("No active connected stations located.")));
+                to_chat(user, span_alert(I18n.T(Tx.no_active_connected_stations_located)));
                 return;
             }
 
-            object desc = await tgui_input_list(usr, I18n.T("Select a station to lock in"), I18n.T("Locking Computer"), (DmList)sort_list(targets));
+            object desc = await tgui_input_list(usr, I18n.T(Tx.select_a_station_to_lock_in), I18n.T(Tx.locking_computer), (DmList)sort_list(targets));
             if (desc == null || !Dm.truthy(await user.can_perform_action(this, ALLOW_SILICON_REACH)))
                 return;
             var target_station = targets[desc] as obj_machinery_teleport_station;

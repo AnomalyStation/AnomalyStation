@@ -1,0 +1,9 @@
+baps-on-the-head-with = { $a1 } baps { $a2 } on the head with { $a3 }!
+you-bap-on-the-head-with = You bap { $a1 } on the head with { $a2 }!
+begins-wrapping-self-in-it-looks-like = { $a1 } begins wrapping { $a2 }self in \the { $a3 }! It looks like { $a4 } trying to commit suicide!
+not-enough-paper = not enough paper!
+cant-be-wrapped = can't be wrapped!
+cant-wrap-while-open = can't wrap while open!
+cant-wrap = can't wrap!
+cant-wrap-while-anchored = can't wrap while anchored!
+wraps = { $a1 } wraps { $a2 }.

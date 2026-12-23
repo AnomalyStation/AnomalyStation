@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_laserpointer;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class obj_item_laser_pointer : obj_item
         if (diode != null)
         {
             tool.play_tool_sound(this);
-            balloon_alert(user, I18n.T("removed diode"));
+            balloon_alert(user, I18n.T(Tx.removed_diode));
             await diode.forceMove(drop_location() as atom);
             diode = null;
             return TRUE;
@@ -65,7 +66,7 @@ public partial class obj_item_laser_pointer : obj_item
         if (!Dm.eq(tool_behaviour, TOOL_WIRECUTTER) && !Dm.eq(tool_behaviour, TOOL_HEMOSTAT))
             return await base.tool_act(user, tool, modifiers);
         tool.play_tool_sound(this);
-        balloon_alert(user, I18n.T("removed crystal lens"));
+        balloon_alert(user, I18n.T(Tx.removed_crystal_lens));
         await crystal_lens.forceMove(drop_location() as atom);
         crystal_lens = null;
         return ITEM_INTERACT_SUCCESS;
@@ -78,26 +79,26 @@ public partial class obj_item_laser_pointer : obj_item
         {
             if (diode != null)
             {
-                balloon_alert(user, I18n.T("already has a diode!"));
+                balloon_alert(user, I18n.T(Tx.already_has_a_diode));
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_stock_parts attack_diode = (obj_item_stock_parts)tool;
             if (crystal_lens != null && attack_diode.rating < 3) //only tier 3 and up are small enough to fit
             {
-                to_chat(user, span_warning(I18n.T("You try to jam \\the [] in place, but \\the [] is in the way!", tool.name, crystal_lens.name)));
+                to_chat(user, span_warning(I18n.T(Tx.you_try_to_jam_in_place_but, tool.name, crystal_lens.name)));
                 playsound(this, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 20);
                 if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
                     return ITEM_INTERACT_BLOCKING;
                 atom atom_to_teleport = pick(Dm.list(user, tool)) as atom;
                 if (atom_to_teleport == user)
                 {
-                    to_chat(user, span_warning(I18n.T("You jam \\the [] in too hard and break \\the [] inside, teleporting you away!", tool.name, crystal_lens.name)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_jam_in_too_hard_and_break, tool.name, crystal_lens.name)));
                     await user.drop_all_held_items();
                 }
                 else if (atom_to_teleport == tool)
                 {
                     await tool.forceMove(drop_location() as atom);
-                    to_chat(user, span_warning(I18n.T("You jam \\the [] in too hard and break \\the [] inside, teleporting \\the [] away!", tool.name, crystal_lens.name, tool.name)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_jam_in_too_hard_and_break_2, tool.name, crystal_lens.name, tool.name)));
                 }
                 await do_teleport(atom_to_teleport as atom_movable, get_turf(this), crystal_lens.blink_range, asoundin: Dm.resource("sound/effects/phasein.ogg"), channel: TELEPORT_CHANNEL_BLUESPACE);
                 qdel(crystal_lens);
@@ -107,7 +108,7 @@ public partial class obj_item_laser_pointer : obj_item
                 return ITEM_INTERACT_BLOCKING;
             playsound(this, Dm.resource("sound/items/tools/screwdriver.ogg"), 30);
             diode = (obj_item_stock_parts_micro_laser)tool;
-            balloon_alert(user, I18n.T("installed \\the []", diode.name));
+            balloon_alert(user, I18n.T(Tx.installed, diode.name));
             //we have a diode now, try starting a charge sequence in case the pointer was charging when we took out the diode
             recharging = TRUE;
             START_PROCESSING(SSobj, this);
@@ -118,27 +119,27 @@ public partial class obj_item_laser_pointer : obj_item
         {
             if (crystal_lens != null)
             {
-                balloon_alert(user, I18n.T("already has a lens!"));
+                balloon_alert(user, I18n.T(Tx.already_has_a_lens));
                 return ITEM_INTERACT_BLOCKING;
             }
             //the crystal stack we're trying to install a crystal from
             obj_item_stack_ore_bluespace_crystal crystal_stack = (obj_item_stack_ore_bluespace_crystal)tool;
             if (diode != null && diode.rating < 3) //only lasers of tier 3 and up can house a lens
             {
-                to_chat(user, span_warning(I18n.T("You try to jam \\the [] in front of the diode, but it's a bad fit!", crystal_stack.name)));
+                to_chat(user, span_warning(I18n.T(Tx.you_try_to_jam_in_front_of, crystal_stack.name)));
                 playsound(this, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 20);
                 if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
                     return ITEM_INTERACT_BLOCKING;
                 atom atom_to_teleport = pick(Dm.list(user, this)) as atom;
                 if (atom_to_teleport == user)
                 {
-                    to_chat(user, span_warning(I18n.T("You press on \\the [] too hard and are teleported away!", crystal_stack.name)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_press_on_too_hard_and_are, crystal_stack.name)));
                     await user.drop_all_held_items();
                 }
                 else if (atom_to_teleport == this)
                 {
                     await forceMove(drop_location() as atom);
-                    to_chat(user, span_warning(I18n.T("You press on \\the [] too hard and \\the [] is teleported away!", crystal_stack.name, this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_press_on_too_hard_and_is, crystal_stack.name, this)));
                 }
                 await do_teleport(atom_to_teleport as atom_movable, get_turf(this), crystal_stack.blink_range, asoundin: Dm.resource("sound/effects/phasein.ogg"), channel: TELEPORT_CHANNEL_BLUESPACE);
                 await crystal_stack.use_tool(this, user, amount: 1); //use only one if we were installing from a stack of crystals
@@ -151,8 +152,8 @@ public partial class obj_item_laser_pointer : obj_item
             await single_crystal.forceMove(this);
             crystal_lens = single_crystal;
             playsound(this, Dm.resource("sound/items/tools/screwdriver2.ogg"), 30);
-            balloon_alert(user, I18n.T("installed \\the []", crystal_lens.name));
-            to_chat(user, span_notice(I18n.T("You install a [] in []. It can now be used to shine through obstacles at the cost of double the energy drain.", crystal_lens.name, this)));
+            balloon_alert(user, I18n.T(Tx.installed, crystal_lens.name));
+            to_chat(user, span_notice(I18n.T(Tx.you_install_a_in_it_can_now, crystal_lens.name, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -166,14 +167,14 @@ public partial class obj_item_laser_pointer : obj_item
         if (in_range(user, this) || isobserver(user))
         {
             if (diode == null)
-                dot.Add(span_notice(I18n.T("The diode is missing.")));
+                dot.Add(span_notice(I18n.T(Tx.the_diode_is_missing)));
             else
-                dot.Add(span_notice(I18n.T("A class <b>[]</b> laser diode is installed. It is <i>screwed</i> in place.", diode.rating)));
-            dot.Add(span_notice(I18n.T("A small display reads out that[] there is <b>[]%</b> total charge remaining.", Dm.truthy(recharge_locked) ? I18n.T(" it is currently recharging to full, and") : "", energy * 10)));
+                dot.Add(span_notice(I18n.T(Tx.a_class_laser_diode_is_installed_it, diode.rating)));
+            dot.Add(span_notice(I18n.T(Tx.a_small_display_reads_out_that_there, Dm.truthy(recharge_locked) ? I18n.T(Tx.it_is_currently_recharging_to_full_and) : "", energy * 10)));
             if (crystal_lens != null)
-                dot.Add(span_notice(I18n.T("There is a <b>[]</b> fit neatly before the focus lens. It can be <i>plucked out</i> with some <i>wirecutters</i>.", crystal_lens.name)));
+                dot.Add(span_notice(I18n.T(Tx.there_is_a_fit_neatly_before_the, crystal_lens.name)));
             else if (diode != null) //hint at the ability to modify the pointer with a crystal only if we have a diode
-                dot.Add(span_notice(I18n.T("<i>You could examine it more thoroughly...</i>")));
+                dot.Add(span_notice(I18n.T(Tx.you_could_examine_it_more_thoroughly)));
         }
         return dot;
     }
@@ -186,11 +187,11 @@ public partial class obj_item_laser_pointer : obj_item
             return dot;
         float rating = diode.rating.GetValueOrDefault();
         if (rating == 1)
-            dot.Add(I18n.T("<i>\\The [] is fit neatly into the casing.</i>", diode.name));
+            dot.Add(I18n.T(Tx.is_fit_neatly_into_the_casing, diode.name));
         else if (rating == 2)
-            dot.Add(I18n.T("<i>\\The [] is secured in place, with a little bit of room left between it and the focus lens.</i>", diode.name));
+            dot.Add(I18n.T(Tx.is_secured_in_place_with_a_little, diode.name));
         else if (rating >= 3 && rating <= 4)
-            dot.Add(I18n.T("<i>\\The []'s size is much smaller compared to the previous generation lasers, and the wide margin between it and the focus lens could probably house <b>a crystal</b> of some sort.</i>", diode.name));
+            dot.Add(I18n.T(Tx.s_size_is_much_smaller_compared_to, diode.name));
         return dot;
     }
 
@@ -215,17 +216,17 @@ public partial class obj_item_laser_pointer : obj_item
     {
         if (diode == null)
         {
-            to_chat(user, span_notice(I18n.T("You point [] at [], but nothing happens!", this, target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_point_at_but_nothing_happens, this, target)));
             return;
         }
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return;
         }
         if (HAS_TRAIT(user, TRAIT_CHUNKYFINGERS))
         {
-            to_chat(user, span_warning(I18n.T("Your fingers can't press the button!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_fingers_cant_press_the_button)));
             return;
         }
 
@@ -233,19 +234,19 @@ public partial class obj_item_laser_pointer : obj_item
         {
             if (!IN_GIVEN_RANGE(target, user, max_range.GetValueOrDefault()))
             {
-                to_chat(user, span_warning(I18n.T("\\The [] is too far away!", target)));
+                to_chat(user, span_warning(I18n.T(Tx.is_too_far_away, target)));
                 return;
             }
             if (!Dm.@in(user, LinkedLevels.Through(target, c => view(max_range, c)))) //check if we are visible from the target's PoV // DEVIATION(DV1731): through open space
             {
                 if (crystal_lens == null)
                 {
-                    to_chat(user, span_warning(I18n.T("You can't point with [] through walls!", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_cant_point_with_through_walls, this)));
                     return;
                 }
                 if (!(Dm.truthy(Dm.bitand(user.sight, SEE_OBJS)) || Dm.truthy(Dm.bitand(user.sight, SEE_MOBS)))) //only let it work if we have xray or thermals. mesons don't count because they are easier to get.
                 {
-                    to_chat(user, span_notice(I18n.T("You can't quite make out your target and you fail to shine at it.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_cant_quite_make_out_your_target)));
                     return;
                 }
             }
@@ -256,7 +257,7 @@ public partial class obj_item_laser_pointer : obj_item
         //nothing happens if the battery has been drained and has not fully recharged yet
         if (Dm.truthy(recharge_locked))
         {
-            to_chat(user, span_notice(I18n.T("You point [] at [], but it's still charging.", this, target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_point_at_but_its_still_charging, this, target)));
             return;
         }
 
@@ -271,7 +272,7 @@ public partial class obj_item_laser_pointer : obj_item
         {
             mob_living_carbon target_humanoid = (mob_living_carbon)target;
             if (target_humanoid.stat == DEAD)
-                outmsg = span_notice(I18n.T("You point [] at [], but [] appear[] to be dead!", this, target_humanoid, target_humanoid.p_they(), target_humanoid.p_s()));
+                outmsg = span_notice(I18n.T(Tx.you_point_at_but_appear_to_be, this, target_humanoid, target_humanoid.p_they(), target_humanoid.p_s()));
             else if (Dm.eq(user.zone_selected, BODY_ZONE_PRECISE_EYES))
             {
                 //Intensity of the laser dot to pass to flash_act
@@ -283,12 +284,12 @@ public partial class obj_item_laser_pointer : obj_item
                 //chance to actually hit the eyes depends on internal component
                 if (prob(effectchance * rating) && !always_fail && Dm.truthy(await target_humanoid.flash_act(severity)))
                 {
-                    outmsg = span_notice(I18n.T("You blind [] by shining [] in [] eyes.", target_humanoid, this, target_humanoid.p_their()));
+                    outmsg = span_notice(I18n.T(Tx.you_blind_by_shining_in_eyes, target_humanoid, this, target_humanoid.p_their()));
                     log_combat(user, target_humanoid, "blinded with a laser pointer", this);
                 }
                 else
                 {
-                    outmsg = span_warning(I18n.T("You fail to blind [] by shining [] at [] eyes!", target_humanoid, this, target_humanoid.p_their()));
+                    outmsg = span_warning(I18n.T(Tx.you_fail_to_blind_by_shining_at, target_humanoid, this, target_humanoid.p_their()));
                     log_combat(user, target_humanoid, "attempted to blind with a laser pointer", this);
                 }
             }
@@ -299,17 +300,17 @@ public partial class obj_item_laser_pointer : obj_item
             mob_living_silicon target_sillycone = (mob_living_silicon)target;
             //chance to actually hit the eyes depends on internal component
             if (target_sillycone.stat == DEAD)
-                outmsg = span_notice(I18n.T("You point [] at [], but [] appear[] to be non-functioning.", this, target_sillycone, target_sillycone.p_they(), target_sillycone.p_s()));
+                outmsg = span_notice(I18n.T(Tx.you_point_at_but_appear_to_be_2, this, target_sillycone, target_sillycone.p_they(), target_sillycone.p_s()));
             if (prob(effectchance * rating) && Dm.truthy(await target_sillycone.flash_act(affect_silicon: TRUE)))
             {
                 await target_sillycone.set_temp_blindness_if_lower(5 * SECONDS);
-                to_chat(target_sillycone, span_danger(I18n.T("Your sensors were overloaded by a laser!")));
-                outmsg = span_notice(I18n.T("You overload [] by shining [] at [] sensors.", target_sillycone, this, target_sillycone.p_their()));
+                to_chat(target_sillycone, span_danger(I18n.T(Tx.your_sensors_were_overloaded_by_a_laser)));
+                outmsg = span_notice(I18n.T(Tx.you_overload_by_shining_at_sensors, target_sillycone, this, target_sillycone.p_their()));
                 log_combat(user, target_sillycone, "shone in the sensors", this);
             }
             else
             {
-                outmsg = span_warning(I18n.T("You fail to overload [] by shining [] at [] sensors!", target_sillycone, this, target_sillycone.p_their()));
+                outmsg = span_warning(I18n.T(Tx.you_fail_to_overload_by_shining_at, target_sillycone, this, target_sillycone.p_their()));
                 log_combat(user, target_sillycone, "attempted to shine in the sensors", this);
             }
         }
@@ -318,15 +319,15 @@ public partial class obj_item_laser_pointer : obj_item
         {
             obj_machinery_camera target_camera = (obj_machinery_camera)target;
             if (!Dm.truthy(target_camera.camera_enabled) && !Dm.truthy(target_camera.emped))
-                outmsg = span_notice(I18n.T("You point [] at [], but it seems to be disabled.", this, target_camera));
+                outmsg = span_notice(I18n.T(Tx.you_point_at_but_it_seems_to, this, target_camera));
             else if (prob(effectchance * rating))
             {
                 await target_camera.emp_act(EMP_HEAVY);
-                outmsg = span_notice(I18n.T("You hit the lens of [] with [], temporarily disabling the camera!", target_camera, this));
+                outmsg = span_notice(I18n.T(Tx.you_hit_the_lens_of_with_temporarily, target_camera, this));
                 log_combat(user, target_camera, "EMPed", this);
             }
             else
-                outmsg = span_warning(I18n.T("You miss the lens of [] with []!", target_camera, this));
+                outmsg = span_warning(I18n.T(Tx.you_miss_the_lens_of_with, target_camera, this));
         }
 
         //Make any mob with catlike instincts near the target face the target, with a chance of pouncing (moving) toward it.
@@ -339,15 +340,15 @@ public partial class obj_item_laser_pointer : obj_item
             {
                 if (prob(effectchance * rating))
                 {
-                    target_cat.visible_message(span_warning(I18n.T("[] makes a grab for the light!", target_cat)), span_userdanger(I18n.T("LIGHT!")));
+                    target_cat.visible_message(span_warning(I18n.T(Tx.makes_a_grab_for_the_light, target_cat)), span_userdanger(I18n.T(Tx.light)));
                     await target_cat.Move(targloc, get_dir(target_cat, targloc));
                     log_combat(user, target_cat, "moved with a laser pointer", this);
                 }
                 else
-                    target_cat.visible_message(span_notice(I18n.T("[] looks briefly distracted by the light.", target_cat)), span_warning(I18n.T("You're briefly tempted by the shiny light...")));
+                    target_cat.visible_message(span_notice(I18n.T(Tx.looks_briefly_distracted_by_the_light, target_cat)), span_warning(I18n.T(Tx.youre_briefly_tempted_by_the_shiny_light)));
             }
             else
-                target_cat.visible_message(span_notice(I18n.T("[] stares at the light.", target_cat)), span_warning(I18n.T("You stare at the light...")));
+                target_cat.visible_message(span_notice(I18n.T(Tx.stares_at_the_light, target_cat)), span_warning(I18n.T(Tx.you_stare_at_the_light)));
         }
         //The pointer is shining, change its sprite to show
         icon_state = Dm.text("pointer_[]", pointer_icon_state);
@@ -370,7 +371,7 @@ public partial class obj_item_laser_pointer : obj_item
         if (Dm.truthy(outmsg))
             to_chat(user, outmsg);
         else
-            to_chat(user, span_info(I18n.T("You point [] at [].", this, target)));
+            to_chat(user, span_info(I18n.T(Tx.you_point_at, this, target)));
 
         //we have successfully shone our pointer, reduce our battery depending on whether we have an extra lens or not
         energy -= crystal_lens != null ? 2 : 1;
@@ -383,7 +384,7 @@ public partial class obj_item_laser_pointer : obj_item
             }
             if (energy <= 0) //battery is completely dry, recharge the pointer to full then let us use it again
             {
-                to_chat(user, span_warning(I18n.T("[]'s battery is overused, it needs time to recharge!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_battery_is_overused_it_needs_time, this)));
                 recharge_locked = TRUE;
             }
         }

@@ -1,0 +1,10 @@
+the-patient-must-not-be-husked = the patient must not be husked
+you-begin-to-pump-s-stomach = You begin to pump { $a1 }'s stomach...
+begins-to-pump-s-stomach = { $a1 } begins to pump { $a2 }'s stomach.
+begins-to-press-on-s-abdomen = { $a1 } begins to press on { $a2 }'s abdomen.
+you-feel-a-horrible-sloshing-feeling-in = You feel a horrible sloshing feeling in your gut! You're going to be sick!
+forces-to-vomit-cleansing-their-stomach = { $a1 } forces { $a2 } to vomit, cleansing their stomach of some chemicals!
+forces-to-vomit = { $a1 } forces { $a2 } to vomit!
+you-screw-up-bruising-s-chest = You screw up, bruising { $a1 }'s chest!
+screws-up-bruising-s-chest = { $a1 } screws up, bruising { $a2 }'s chest!
+screws-up = { $a1 } screws up!

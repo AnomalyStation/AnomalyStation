@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_revolution_revolution;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,14 +34,14 @@ public partial class datum_antagonist_rev : datum_antagonist
         await new_owner.add_antag_datum(this);
         message_admins(Dm.text("[] has rev'ed [].", key_name_admin(admin), key_name_admin(new_owner)));
         log_admin(Dm.text("[] has rev'ed [].", key_name(admin), key_name(new_owner)));
-        to_chat(new_owner.current, span_userdanger(I18n.T("You are a member of the revolution!")));
+        to_chat(new_owner.current, span_userdanger(I18n.T(Tx.you_are_a_member_of_the_revolution)));
     }
 
     // tg: code/modules/antagonists/revolution/revolution.dm:29
     public override async DmTask<object> apply_innate_effects(mob_living mob_override = null)
     {
         mob_living M = mob_override ?? owner.current as mob_living;
-        await handle_clown_mutation(M, mob_override != null ? null : I18n.T("Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself."));
+        await handle_clown_mutation(M, mob_override != null ? null : I18n.T(Tx.your_training_has_allowed_you_to_overcom));
         add_team_hud(M, typeof(datum_antagonist_rev));
         return null;
     }
@@ -103,7 +104,7 @@ public partial class datum_antagonist_rev : datum_antagonist
         new_revhead.silent = TRUE;
         await old_owner.add_antag_datum(new_revhead, old_team);
         new_revhead.silent = FALSE;
-        to_chat(old_owner, span_userdanger(I18n.T("You have proved your devotion to revolution! You are a head revolutionary now!")));
+        to_chat(old_owner, span_userdanger(I18n.T(Tx.you_have_proved_your_devotion_to_revolut)));
     }
 
     // tg: code/modules/antagonists/revolution/revolution.dm:75
@@ -181,16 +182,16 @@ public partial class datum_antagonist_rev : datum_antagonist
     {
         if (owner.current == null)
             return;
-        owner.current.balloon_alert_to_viewers(I18n.T("deconverted!"));
+        owner.current.balloon_alert_to_viewers(I18n.T(Tx.deconverted));
         if (ishuman(owner.current))
         {
-            owner.current.visible_message(span_deconversion_message(I18n.T("[] looks like [] just remembered [] real allegiance!", owner.current, owner.current.p_theyve(), owner.current.p_their())), null, null, null, owner.current);
-            to_chat(owner, Dm.text("<span class='deconversion_message bold'>[]</span>", I18n.T("You are no longer a brainwashed revolutionary! Your memory is hazy from the time you were a rebel...the only thing you remember is the name of the one who brainwashed you....")));
+            owner.current.visible_message(span_deconversion_message(I18n.T(Tx.looks_like_just_remembered_real_allegian, owner.current, owner.current.p_theyve(), owner.current.p_their())), null, null, null, owner.current);
+            to_chat(owner, Dm.text("<span class='deconversion_message bold'>[]</span>", I18n.T(Tx.you_are_no_longer_a_brainwashed_revoluti)));
         }
         else if (issilicon(owner.current))
         {
-            owner.current.visible_message(span_deconversion_message(I18n.T("The frame beeps contentedly, purging the hostile memory engram from the MMI before initializing it.")), null, null, null, owner.current);
-            to_chat(owner, span_userdanger(I18n.T("The frame's firmware detects and deletes your neural reprogramming! You remember nothing but the name of the one who flashed you.")));
+            owner.current.visible_message(span_deconversion_message(I18n.T(Tx.the_frame_beeps_contentedly_purging_the)), null, null, null, owner.current);
+            to_chat(owner, span_userdanger(I18n.T(Tx.the_frames_firmware_detects_and_deletes)));
         }
         await DmTask.CompletedTask;
     }
@@ -242,12 +243,12 @@ public partial class datum_antagonist_rev_head : datum_antagonist_rev
             object new_objective = trim(sanitize(@params["conversion_objective"]), MAX_CHARTER_LEN);
             if (!Dm.truthy(new_objective))
             {
-                await tgui_alert(usr, I18n.T("Your objective is invalid. Please try again."));
+                await tgui_alert(usr, I18n.T(Tx.your_objective_is_invalid_please_try_aga));
                 return dot;
             }
             if (Dm.truthy(is_ic_filtered(new_objective)))
             {
-                await tgui_alert(usr, I18n.T("Your objective contains IC filtered words. Please remove them and try again."));
+                await tgui_alert(usr, I18n.T(Tx.your_objective_contains_ic_filtered_word));
                 return dot;
             }
 
@@ -266,7 +267,7 @@ public partial class datum_antagonist_rev_head : datum_antagonist_rev
         await new_owner.add_antag_datum(this);
         message_admins(Dm.text("[] has head-rev'ed [].", key_name_admin(admin), key_name_admin(new_owner)));
         log_admin(Dm.text("[] has head-rev'ed [].", key_name(admin), key_name(new_owner)));
-        to_chat(new_owner.current, span_userdanger(I18n.T("You are a member of the revolutionaries' leadership now!")));
+        to_chat(new_owner.current, span_userdanger(I18n.T(Tx.you_are_a_member_of_the_revolutionaries)));
     }
 
     // tg: code/modules/antagonists/revolution/revolution.dm:128
@@ -390,13 +391,13 @@ public partial class datum_antagonist_rev_head : datum_antagonist_rev
             return;
         if (IS_UNCONSCIOUS_OR_CRIT(flashed))
         {
-            to_chat(source, span_warning(I18n.T("[] must be conscious before you can convert []!", flashed.p_They(), flashed.p_them())));
+            to_chat(source, span_warning(I18n.T(Tx.must_be_conscious_before_you_can_convert, flashed.p_They(), flashed.p_them())));
             return;
         }
 
         if (flashed.mind == null || !Dm.truthy(GET_CLIENT(flashed)))
         {
-            to_chat(source, span_warning(I18n.T("[]'s mind is so vacant that it is not susceptible to influence!", flashed)));
+            to_chat(source, span_warning(I18n.T(Tx.s_mind_is_so_vacant_that_it, flashed)));
             return;
         }
 
@@ -408,7 +409,7 @@ public partial class datum_antagonist_rev_head : datum_antagonist_rev
             flash.times_used--; // Flashes are less likely to burn out for headrevs, when used for conversion
         }
         else
-            to_chat(source, span_warning(I18n.T("[] seems resistant to []!", flashed, flash)));
+            to_chat(source, span_warning(I18n.T(Tx.seems_resistant_to, flashed, flash)));
     }
 
     /// Used / called async from [proc/on_flash] to deliver a funny meme line
@@ -420,7 +421,7 @@ public partial class datum_antagonist_rev_head : datum_antagonist_rev
             var human_flashed = (mob_living_carbon_human)flashed;
             human_flashed.force_say();
         }
-        await flashed.say(I18n.T("You son of a bitch! I'm in."), forced: "That son of a bitch! They're in. (April Fools)");
+        await flashed.say(I18n.T(Tx.you_son_of_a_bitch_im_in), forced: "That son of a bitch! They're in. (April Fools)");
     }
 
     // tg: code/modules/antagonists/revolution/revolution.dm:249
@@ -489,9 +490,9 @@ public partial class datum_antagonist_rev_head : datum_antagonist_rev
         }
 
         string conversion_formatted = span_slightly_larger(span_hypnophrase(Dm.str(set_conversion_objective)));
-        string hint_formatted = span_warning(I18n.T("This is a guideline instilled upon you from your (new) leader - while you are expected to follow it where possible, it is not a strict order. Further orders from your (new) leader(s) may supersede this."));
+        string hint_formatted = span_warning(I18n.T(Tx.this_is_a_guideline_instilled_upon_you));
 
-        to_chat(rev_mind.current, fieldset_block(span_warning(I18n.T("A directive echoes through your mind...")), Dm.text("[]<br>[]", conversion_formatted, hint_formatted), "boxed_message red_box"));
+        to_chat(rev_mind.current, fieldset_block(span_warning(I18n.T(Tx.a_directive_echoes_through_your_mind)), Dm.text("[]<br>[]", conversion_formatted, hint_formatted), "boxed_message red_box"));
         rev_mind.current.log_message(Dm.text("has been given a conversion guideline from []: []", key_name(owner.current), set_conversion_objective), color: COLOR_CULT_RED);
     }
 
@@ -506,7 +507,7 @@ public partial class datum_antagonist_rev_head : datum_antagonist_rev
         new_rev.silent = TRUE;
         await old_owner.add_antag_datum(new_rev, old_team);
         new_rev.silent = FALSE;
-        to_chat(old_owner, span_userdanger(I18n.T("Revolution has been disappointed of your leader traits! You are a regular revolutionary now!")));
+        to_chat(old_owner, span_userdanger(I18n.T(Tx.revolution_has_been_disappointed_of_your)));
     }
 
     // tg: code/modules/antagonists/revolution/revolution.dm:361
@@ -514,21 +515,21 @@ public partial class datum_antagonist_rev_head : datum_antagonist_rev
     {
         if (Dm.eq(deconversion_source, DECONVERTER_STATION_WIN) || owner.current == null)
             return;
-        owner.current.balloon_alert_to_viewers(I18n.T("deconverted!"));
+        owner.current.balloon_alert_to_viewers(I18n.T(Tx.deconverted));
         if (ishuman(owner.current))
         {
             if (owner.current.stat != DEAD)
             {
-                owner.current.visible_message(span_deconversion_message(I18n.T("[] looks like [] just remembered [] real allegiance!", owner.current, owner.current.p_theyve(), owner.current.p_their())), null, null, null, owner.current);
-                to_chat(owner, Dm.text("<span class='deconversion_message bold'>[]</span>", I18n.T("You have given up your cause of overthrowing the command staff. You are no longer a Head Revolutionary.")));
+                owner.current.visible_message(span_deconversion_message(I18n.T(Tx.looks_like_just_remembered_real_allegian, owner.current, owner.current.p_theyve(), owner.current.p_their())), null, null, null, owner.current);
+                to_chat(owner, Dm.text("<span class='deconversion_message bold'>[]</span>", I18n.T(Tx.you_have_given_up_your_cause_of)));
             }
             else
-                to_chat(owner, Dm.text("<span class='deconversion_message bold'>[]</span>", I18n.T("The sweet release of death. You are no longer a Head Revolutionary.")));
+                to_chat(owner, Dm.text("<span class='deconversion_message bold'>[]</span>", I18n.T(Tx.the_sweet_release_of_death_you_are)));
         }
         else if (issilicon(owner.current))
         {
-            owner.current.visible_message(span_deconversion_message(I18n.T("The frame beeps contentedly, suppressing the disloyal personality traits from the MMI before initializing it.")), null, null, null, owner.current);
-            to_chat(owner, span_userdanger(I18n.T("The frame's firmware detects and suppresses your unwanted personality traits! You feel more content with the leadership around these parts.")));
+            owner.current.visible_message(span_deconversion_message(I18n.T(Tx.the_frame_beeps_contentedly_suppressing)), null, null, null, owner.current);
+            to_chat(owner, span_userdanger(I18n.T(Tx.the_frames_firmware_detects_and_suppress)));
         }
         await DmTask.CompletedTask;
     }
@@ -557,9 +558,9 @@ public partial class datum_antagonist_rev_head : datum_antagonist_rev
         {
             object where = await ((mob_living_carbon_human)carbon_owner).equip_conspicuous_item(Dm.@new<obj_item_assembly_flash_handheld>());
             if (Dm.truthy(where))
-                to_chat(carbon_owner, I18n.T("The flash in your [] will help you to persuade the crew to join your cause.", where));
+                to_chat(carbon_owner, I18n.T(Tx.the_flash_in_your_will_help_you, where));
             else
-                to_chat(carbon_owner, I18n.T("The Syndicate were unfortunately unable to get you a flash."));
+                to_chat(carbon_owner, I18n.T(Tx.the_syndicate_were_unfortunately_unable));
         }
 
         if (Dm.truthy(give_hud))
@@ -567,9 +568,9 @@ public partial class datum_antagonist_rev_head : datum_antagonist_rev
             var hud = Dm.@new<obj_item_organ_cyberimp_eyes_hud_security_syndicate>();
             await hud.Insert(carbon_owner);
             if (carbon_owner.get_quirk(typeof(datum_quirk_body_purist)) != null)
-                to_chat(carbon_owner, I18n.T("Being a body purist, you would never accept cybernetic implants. Upon hearing this, your employers signed you up for a special program, which... for some odd reason, you just can't remember... either way, the program must have worked, because you have gained the ability to keep track of who is mindshield-implanted, and therefore unable to be recruited."));
+                to_chat(carbon_owner, I18n.T(Tx.being_a_body_purist_you_would_never));
             else
-                to_chat(carbon_owner, I18n.T("Your eyes have been implanted with a cybernetic security HUD which will help you keep track of who is mindshield-implanted, and therefore unable to be recruited."));
+                to_chat(carbon_owner, I18n.T(Tx.your_eyes_have_been_implanted_with_a));
         }
     }
 }
@@ -702,12 +703,12 @@ public partial class datum_team_revolution : datum_team
         }
 
         if (num_survivors > 0)
-            Dm.append(ref result, I18n.T("Command's Approval Rating: <B>[]%</B><br>", 100 - Dm.num(round((num_revs / num_survivors) * 100, 0.1f))));
+            Dm.append(ref result, I18n.T(Tx.commands_approval_rating, 100 - Dm.num(round((num_revs / num_survivors) * 100, 0.1f))));
 
         if (Dm.truthy(headrevs.len))
         {
             DmList headrev_part = Dm.list();
-            Dm.append(ref headrev_part, span_header(I18n.T("The head revolutionaries were:")));
+            Dm.append(ref headrev_part, span_header(I18n.T(Tx.the_head_revolutionaries_were)));
             Dm.append(ref headrev_part, printplayerlist(headrevs, !Dm.eq(GLOB.revolution_handler.result, REVOLUTION_VICTORY) ? TRUE : FALSE));
             Dm.append(ref result, headrev_part.Join("<br>"));
         }
@@ -715,7 +716,7 @@ public partial class datum_team_revolution : datum_team
         if (Dm.truthy(revs.len))
         {
             DmList rev_part = Dm.list();
-            Dm.append(ref rev_part, span_header(I18n.T("The revolutionaries were:")));
+            Dm.append(ref rev_part, span_header(I18n.T(Tx.the_revolutionaries_were)));
             Dm.append(ref rev_part, printplayerlist(revs, !Dm.eq(GLOB.revolution_handler.result, REVOLUTION_VICTORY) ? TRUE : FALSE));
             Dm.append(ref result, rev_part.Join("<br>"));
         }
@@ -723,14 +724,14 @@ public partial class datum_team_revolution : datum_team
         var heads = SSjob.get_all_heads() as DmList;
         if (Dm.truthy(heads.len))
         {
-            string head_text = span_header(I18n.T("The heads of staff were:"));
+            string head_text = span_header(I18n.T(Tx.the_heads_of_staff_were));
             head_text += "<ul class='playerlist'>";
             foreach (datum_mind head in Dm.each<datum_mind>(heads))
             {
                 bool target = Dm.@in(head, targets);
                 head_text += "<li>";
                 if (target)
-                    head_text += span_redtext(I18n.T("Target"));
+                    head_text += span_redtext(I18n.T(Tx.target));
                 head_text += Dm.text("[]</li>", printplayer(head, 1));
             }
             head_text += "</ul><br>";

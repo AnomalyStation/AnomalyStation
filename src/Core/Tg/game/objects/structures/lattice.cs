@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_lattice;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class obj_structure_lattice : obj_structure
     // tg: code/game/objects/structures/lattice.dm:55
     public virtual object deconstruction_hints(mob user = null)
     {
-        return span_notice(I18n.T("The rods look like they could be <b>cut</b>. There's space for more <i>rods</i> or a <i>tile</i>."));
+        return span_notice(I18n.T(Tx.the_rods_look_like_they_could_be));
     }
 
     // tg: code/game/objects/structures/lattice.dm:58
@@ -96,7 +97,7 @@ public partial class obj_structure_lattice : obj_structure
     {
         if (Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
             return NONE;
-        to_chat(user, span_notice(I18n.T("Slicing [] joints ...", name)));
+        to_chat(user, span_notice(I18n.T(Tx.slicing_joints, name)));
         await deconstruct();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -129,7 +130,7 @@ public partial class obj_structure_lattice_catwalk : obj_structure_lattice
     // tg: code/game/objects/structures/lattice.dm:129
     public override object deconstruction_hints(mob user = null)
     {
-        return span_notice(I18n.T("The supporting rods look like they could be <b>cut</b>."));
+        return span_notice(I18n.T(Tx.the_supporting_rods_look_like_they_could));
     }
 
     // tg: code/game/objects/structures/lattice.dm:132
@@ -290,7 +291,7 @@ public partial class obj_structure_lattice_catwalk_boulder : obj_structure_latti
     {
         if (ismetaltile(tool))
         {
-            balloon_alert(user, I18n.T("too unstable!"));
+            balloon_alert(user, I18n.T(Tx.too_unstable));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.item_interaction(user, tool, modifiers, __extra);
@@ -323,7 +324,7 @@ public partial class obj_structure_lattice_catwalk_boulder : obj_structure_latti
     // tg: code/game/objects/structures/lattice.dm:234
     public virtual async DmTask self_destruct()
     {
-        visible_message(span_notice(I18n.T("\\The [] sinks and dissapears!", this)));
+        visible_message(span_notice(I18n.T(Tx.sinks_and_dissapears, this)));
         playsound(this, Dm.resource("sound/effects/gas_hissing.ogg"), 20);
         // remove_shared_particles(warning_particle): particles are not ported
         await deconstruct();

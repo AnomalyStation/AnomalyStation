@@ -1,0 +1,13 @@
+the-patient-must-be-deceased = the patient must be deceased
+the-patient-must-be-in-a-revivable = the patient must be in a revivable state
+you-prepare-to-give-s-brain-the = You prepare to give { $a1 }'s brain the spark of life with { $a2 }.
+prepares-to-give-s-brain-the-spark = { $a1 } prepares to give { $a2 }'s brain the spark of life with { $a3 }.
+prepares-to-give-s-brain-the-spark-2 = { $a1 } prepares to give { $a2 }'s brain the spark of life.
+someone-is-trying-to-zap-your-brain = Someone is trying to zap your brain.
+you-successfully-shock-s-brain-with = You successfully shock { $a1 }'s brain with { $a2 }...
+sends-a-powerful-shock-to-s-brain = { $a1 } sends a powerful shock to { $a2 }'s brain with { $a3 }...
+sends-a-powerful-shock-to-s-brain-2 = { $a1 } sends a powerful shock to { $a2 }'s brain...
+wakes-up-alive-and-aware = ...{ $a1 } wakes up, alive and aware!
+convulse-then-lie-still = ...{ $a1 } convulse{ $a2 }, then lie{ $a3 } still.
+you-shock-s-brain-with-but-nt = You shock { $a1 }'s brain with { $a2 }, but { $a3 } { $a4 }n't react.
+shocks-s-brain-with-but-nt-react = { $a1 } shocks { $a2 }'s brain with { $a3 }, but { $a4 } { $a5 }n't react.

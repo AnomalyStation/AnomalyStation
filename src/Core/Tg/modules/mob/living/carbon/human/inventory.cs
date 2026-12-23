@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_inventory;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (HAS_TRAIT(equip_target, TRAIT_NODROP) && Dm.@in(equip_target, held_items))
         {
             if (!Dm.truthy(disable_warning))
-                to_chat(this, span_warning(I18n.T("[] won't budge, it's impossible to put it on!", equip_target)));
+                to_chat(this, span_warning(I18n.T(Tx.wont_budge_its_impossible_to_put_it, equip_target)));
             return FALSE;
         }
         return await ((datum_species)dna.species).can_equip(equip_target, slot, disable_warning, this, bypass_equip_delay_self, ignore_equipped, indirect_action);
@@ -217,7 +218,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         }
         else
         {
-            to_chat(this, span_danger(I18n.T("You are trying to equip this item to an unsupported inventory slot. Report this to a coder!")));
+            to_chat(this, span_danger(I18n.T(Tx.you_are_trying_to_equip_this_item)));
             not_handled = TRUE;
         }
 
@@ -305,7 +306,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         {
             if (thing == null)
             {
-                to_chat(this, span_warning(I18n.T("You have no [] to take something out of!", slot_item_name)));
+                to_chat(this, span_warning(I18n.T(Tx.you_have_no_to_take_something_out, slot_item_name)));
                 return;
             }
             if (Dm.truthy(await equip_to_slot_if_possible(thing, slot_type)))
@@ -321,7 +322,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
             {
                 if (Dm.truthy(Dm.bitand(thing_reject, COMPONENT_STORAGE_HOTKEY_HANDLED)))
                     return;
-                to_chat(this, span_warning(I18n.T("You can't fit [] into your []!", thing, equipped_item.name)));
+                to_chat(this, span_warning(I18n.T(Tx.you_cant_fit_into_your, thing, equipped_item.name)));
             }
             return;
         }
@@ -329,19 +330,19 @@ public partial class mob_living_carbon_human : mob_living_carbon
             return;
         if (Dm.truthy(equipped_item.atom_storage.locked)) // Determines if container is locked before trying to put something in or take something out so we dont give out information on contents (or lack of)
         {
-            to_chat(this, span_warning(I18n.T("\\The [] is locked!", equipped_item)));
+            to_chat(this, span_warning(I18n.T(Tx.is_locked, equipped_item)));
             return;
         }
         if (thing != null) // put thing in storage item
         {
             if (!Dm.truthy(equipped_item.atom_storage?.attempt_insert(thing, this)))
-                to_chat(this, span_warning(I18n.T("You can't fit [] into your []!", thing, equipped_item.name)));
+                to_chat(this, span_warning(I18n.T(Tx.you_cant_fit_into_your, thing, equipped_item.name)));
             return;
         }
         DmList contents = storage.real_location.contents;
         if (!Dm.truthy(contents.len)) // nothing to take out
         {
-            to_chat(this, span_warning(I18n.T("There's nothing in your [] to take out!", equipped_item.name)));
+            to_chat(this, span_warning(I18n.T(Tx.theres_nothing_in_your_to_take_out, equipped_item.name)));
             return;
         }
         obj_item stored = contents[contents.len] as obj_item;
@@ -415,17 +416,17 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (wear_mask != null)
         {
             // Invalid mask
-            to_chat(this, span_warning(I18n.T("[] can't use []!", wear_mask, tank)));
+            to_chat(this, span_warning(I18n.T(Tx.cant_use, wear_mask, tank)));
         }
         else if (head != null)
         {
             // Invalid headgear
-            to_chat(this, span_warning(I18n.T("[] isn't airtight! You need a mask!", head)));
+            to_chat(this, span_warning(I18n.T(Tx.isnt_airtight_you_need_a_mask, head)));
         }
         else
         {
             // Not wearing any breathing apparatus.
-            to_chat(this, span_warning(I18n.T("You need a mask!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_need_a_mask)));
         }
         return null;
     }

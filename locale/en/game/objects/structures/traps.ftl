@@ -1,0 +1,9 @@
+flares-brightly = { $a1 } flares brightly!
+you-reveal = You reveal { $a1 }!
+snaps-shut = { $a1 } snaps shut!
+fugitive-has-triggered-this-trap-in-the = Fugitive has triggered this trap in the { $a1 }!
+you-set-up-examine-while-close-to = You set up { $a1 }. Examine while close to disarm it.
+spontaneous-combustion = <B>Spontaneous combustion!</B>
+youre-frozen-solid = You're frozen solid!
+the-ground-quakes-beneath-your-feet = The ground quakes beneath your feet!
+with-a-crack-the-hostile-constructs-come = With a crack, the hostile constructs come out of hiding, stunning you!

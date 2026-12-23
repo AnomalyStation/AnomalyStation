@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_chills;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,9 +46,9 @@ public partial class datum_symptom_chills : datum_symptom
             return dot;
         mob_living_carbon M = A.affected_mob;
         if (!Dm.truthy(@unsafe) || A.stage < 4)
-            to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("You feel cold.", "You shiver."))))));
+            to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_cold), I18n.T(Tx.you_shiver))))));
         else
-            to_chat(M, span_userdanger(I18n.T(Dm.str(pick(Dm.list("You feel your blood run cold.", "You feel ice in your veins.", "You feel like you can't heat up.", "You shiver violently."))))));
+            to_chat(M, span_userdanger(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_your_blood_run_cold), I18n.T(Tx.you_feel_ice_in_your_veins), I18n.T(Tx.you_feel_like_you_cant_heat_up), I18n.T(Tx.you_shiver_violently))))));
         set_body_temp(A.affected_mob, A);
         return dot;
     }

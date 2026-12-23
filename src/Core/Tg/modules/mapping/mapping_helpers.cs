@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapping_mapping_helpers;
 
 namespace Anomaly.Core.Tg;
 
@@ -913,7 +914,7 @@ public partial class obj_effect_mapping_helpers_dead_body_placer : obj_effect_ma
         if (numtrays == 0)
         {
             if (Dm.truthy(admin_spawned))
-                message_admins(I18n.T("[] spawned at [] failed to find a closed morgue to spawn a body!", this, ADMIN_VERBOSEJMP(this)));
+                message_admins(I18n.T(Tx.spawned_at_failed_to_find_a_closed, this, ADMIN_VERBOSEJMP(this)));
             else
                 log_mapping(Dm.text("[] at [],[] could not find any morgues.", this, x, y));
             return;
@@ -985,7 +986,7 @@ public partial class obj_effect_mapping_helpers_ianbirthday : obj_effect_mapping
             turf food_turf = Dm.truthy(length(table_turfs)) ? pick(table_turfs) as turf : dogbed_turf;
             Dm.@new<obj_item_knife_kitchen>(food_turf);
             obj_item_food_cake_birthday iancake = Dm.@new<obj_item_food_cake_birthday>(food_turf);
-            iancake.desc = I18n.T("Happy birthday, Ian!");
+            iancake.desc = I18n.T(Tx.happy_birthday_ian);
         }
 
         if (!Dm.truthy(length(open_turfs)))
@@ -1074,7 +1075,7 @@ public partial class obj_effect_mapping_helpers_iannewyear : obj_effect_mapping_
 
         Dm.@new<obj_item_clothing_head_costume_festive>(dogbed_turf);
         obj_item_reagent_containers_cup_glass_bottle_champagne iandrink = Dm.@new<obj_item_reagent_containers_cup_glass_bottle_champagne>(dogbed_turf);
-        iandrink.name = I18n.T("dog champagne");
+        iandrink.name = I18n.T(Tx.dog_champagne);
         iandrink.pixel_y += 8;
         iandrink.pixel_x += 8;
 

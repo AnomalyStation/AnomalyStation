@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_touch__touch;
 
 namespace Anomaly.Core.Tg;
 
@@ -90,9 +91,9 @@ public partial class datum_action_cooldown_spell_touch : datum_action_cooldown_s
         {
             await reset_spell_cooldown();
             if (Dm.num(cast_on.usable_hands) == 0)
-                to_chat(cast_on, span_warning(I18n.T("You dont have any usable hands!")));
+                to_chat(cast_on, span_warning(I18n.T(Tx.you_dont_have_any_usable_hands)));
             else
-                to_chat(cast_on, span_warning(I18n.T("Your hands are full!")));
+                to_chat(cast_on, span_warning(I18n.T(Tx.your_hands_are_full)));
             return FALSE;
         }
 
@@ -231,7 +232,7 @@ public partial class datum_action_cooldown_spell_touch : datum_action_cooldown_s
             return FALSE;
         if (!Dm.truthy(Dm.bitand(caster.mobility_flags, MOBILITY_USE)))
         {
-            caster.balloon_alert(caster, I18n.T("can't reach out!"));
+            caster.balloon_alert(caster, I18n.T(Tx.cant_reach_out));
             return FALSE;
         }
 

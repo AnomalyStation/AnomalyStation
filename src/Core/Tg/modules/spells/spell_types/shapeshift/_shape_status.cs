@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_shapeshift__shape_status;
 
 namespace Anomaly.Core.Tg;
 
@@ -107,7 +108,7 @@ public partial class datum_status_effect_shapechange_mob : datum_status_effect
     public virtual async DmTask on_mob_transformed(mob_living source = null)
     {
         mob_living revealed_mob = caster_mob;
-        source.visible_message(span_warning(I18n.T("[] gets pulled back to their normal form!", revealed_mob)));
+        source.visible_message(span_warning(I18n.T(Tx.gets_pulled_back_to_their_normal_form, revealed_mob)));
         await restore_caster();
         await revealed_mob.Paralyze(10 * SECONDS, ignore_canstun: TRUE);
     }

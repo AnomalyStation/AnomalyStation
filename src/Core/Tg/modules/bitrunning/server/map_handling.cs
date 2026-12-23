@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_server_map_handling;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,18 +29,18 @@ public partial class obj_machinery_quantum_server : obj_machinery
 
         if (!Dm.truthy(length(avatar_connection_refs)))
         {
-            balloon_alert_to_viewers(I18n.T("powering down domain..."));
+            balloon_alert_to_viewers(I18n.T(Tx.powering_down_domain));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 40, vary: TRUE);
             reset();
             return;
         }
 
-        balloon_alert_to_viewers(I18n.T("notifying clients..."));
+        balloon_alert_to_viewers(I18n.T(Tx.notifying_clients));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_alert.ogg"), 100, vary: TRUE);
         user.visible_message(
-            span_danger(I18n.T("[] begins depowering the server!", user)),
-            span_notice(I18n.T("You start disconnecting clients...")),
-            span_danger(I18n.T("You hear frantic keying on a keyboard.")));
+            span_danger(I18n.T(Tx.begins_depowering_the_server, user)),
+            span_notice(I18n.T(Tx.you_start_disconnecting_clients)),
+            span_danger(I18n.T(Tx.you_hear_frantic_keying_on_a_keyboard)));
 
         SEND_SIGNAL(COMSIG_BITRUNNER_SHUTDOWN_ALERT, Dm.list(this, user));
 
@@ -58,19 +59,19 @@ public partial class obj_machinery_quantum_server : obj_machinery
 
         if (map_key == null)
         {
-            balloon_alert_to_viewers(I18n.T("no domain specified!"));
+            balloon_alert_to_viewers(I18n.T(Tx.no_domain_specified));
             return FALSE;
         }
 
         if (generated_domain != null)
         {
-            balloon_alert_to_viewers(I18n.T("stop the current domain first!"));
+            balloon_alert_to_viewers(I18n.T(Tx.stop_the_current_domain_first));
             return FALSE;
         }
 
         if (Dm.truthy(length(avatar_connection_refs)))
         {
-            balloon_alert_to_viewers(I18n.T("all clients must disconnect!"));
+            balloon_alert_to_viewers(I18n.T(Tx.all_clients_must_disconnect));
             return FALSE;
         }
 
@@ -80,7 +81,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
         /// If any one of these fail, it reverts the entire process
         if (!Dm.truthy(await load_domain(map_key)) || !Dm.truthy(await load_map_items()) || !Dm.truthy(await load_mob_segments()))
         {
-            balloon_alert_to_viewers(I18n.T("initialization failed!"));
+            balloon_alert_to_viewers(I18n.T(Tx.initialization_failed));
             scrub_vdom();
             is_ready = TRUE;
             return FALSE;
@@ -108,7 +109,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
             await setup_glitch();
 
         playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 30, vary: TRUE);
-        balloon_alert_to_viewers(I18n.T("domain loaded."));
+        balloon_alert_to_viewers(I18n.T(Tx.domain_loaded));
         generated_domain.start_time = world.time;
         points -= generated_domain.cost;
         update_use_power(ACTIVE_POWER_USE);
@@ -119,9 +120,9 @@ public partial class obj_machinery_quantum_server : obj_machinery
 
         if (Dm.truthy(generated_domain.announce_to_ghosts))
         {
-            notify_ghosts(I18n.T("Bitrunners have loaded a domain that offers ghost interactions. Check the spawners menu for more information."),
+            notify_ghosts(I18n.T(Tx.bitrunners_have_loaded_a_domain_that_off),
                 this,
-                I18n.T("Matrix Glitch"));
+                I18n.T(Tx.matrix_glitch));
         }
 
         return TRUE;
@@ -145,7 +146,7 @@ public partial class obj_machinery_quantum_server : obj_machinery
 
         if (Dm.truthy(generated_domain.mission_min_candidates) && !(polling_cooldown <= world.time) /* COOLDOWN_FINISHED */)
         {
-            await say(I18n.T("Advanced NPC algorithms resetting, please wait [] or load a different domain.", DisplayTimeText(polling_cooldown)));
+            await say(I18n.T(Tx.advanced_npc_algorithms_resetting_please, DisplayTimeText(polling_cooldown)));
             playsound(this, Dm.text("sound/machines/buzz-[].ogg", pick("sigh", "two")), 50, TRUE);
             return FALSE;
         }
@@ -154,8 +155,8 @@ public partial class obj_machinery_quantum_server : obj_machinery
         if (Dm.truthy(generated_domain.mission_min_candidates))
         {
             playsound(this, Dm.resource("sound/machines/chime.ogg"), 50, TRUE);
-            await say(I18n.T("Loading advanced NPCs..."));
-            DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T("Do you want to play as a virtual [] in a bitrunner domain?", generated_domain.spawner_role), ROLE_GHOST_ROLE, ROLE_GHOST_ROLE, 15 * SECONDS, POLL_IGNORE_SHUTTLE_DENIZENS, TRUE) as DmList;
+            await say(I18n.T(Tx.loading_advanced_npcs));
+            DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T(Tx.do_you_want_to_play_as_a, generated_domain.spawner_role), ROLE_GHOST_ROLE, ROLE_GHOST_ROLE, 15 * SECONDS, POLL_IGNORE_SHUTTLE_DENIZENS, TRUE) as DmList;
             for (float amount = 1, amount__end = generated_domain.mission_max_candidates; amount <= amount__end; amount++)
             {
                 if (Dm.truthy(length(candidates))) // If no candidates, fails in code below anyways
@@ -164,15 +165,15 @@ public partial class obj_machinery_quantum_server : obj_machinery
 
             if (Dm.num(length(lucky_ghosts)) < generated_domain.mission_min_candidates)
             {
-                notify_ghosts(I18n.T("Not enough candidates for []! Aborting mission!", generated_domain.spawner_role));
+                notify_ghosts(I18n.T(Tx.not_enough_candidates_for_aborting_missi, generated_domain.spawner_role));
                 playsound(this, Dm.text("sound/machines/buzz-[].ogg", pick("sigh", "two")), 50, TRUE);
-                await say(I18n.T("Error! Unable to load advanced NPCs. Please try again or select different domain."));
+                await say(I18n.T(Tx.error_unable_to_load_advanced_npcs_pleas));
                 polling_cooldown = world.time + POLLING_COOLDOWN_TIME; // COOLDOWN_START
                 return FALSE;
             }
 
             playsound(this, Dm.resource("sound/machines/ping.ogg"), 50, TRUE);
-            await say(I18n.T("Success!"));
+            await say(I18n.T(Tx.success));
         }
 
         generated_domain.load_advanced_npcs(lucky_ghosts);

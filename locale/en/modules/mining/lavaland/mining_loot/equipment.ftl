@@ -1,0 +1,11 @@
+a-short-wooden-rod-with-a-mystical = A short wooden rod with a mystical snake inseparably gripping itself and the rod to your forearm. It flows with a healing energy that disperses amongst yourself and those around you.
+the-snake-carving-seems-to-come-alive = The snake carving seems to come alive, if only for a moment, before returning to its dormant state, almost as if it finds you incapable of holding its oath.
+you-cant-possibly-handle-the-responsibil = You can't possibly handle the responsibility of more than one rod!
+the-snake-seems-unsatisfied-with-your-in = The snake seems unsatisfied with your incomplete oath and returns to its previous place on the rod, returning to its dormant, wooden state. You must stand still while completing your oath!
+the-wooden-snake-that-was-carved-into = The wooden snake that was carved into the rod seems to suddenly come alive and begins to slither down your arm! The compulsion to help others grows abnormally strong...
+the-snake-satisfied-with-your-oath-attac = The snake, satisfied with your oath, attaches itself and the rod to your forearm with an inseparable grip. Your thoughts seem to only revolve around the core idea of helping others, and harm is nothing more than a distant, wicked memory...
+fizzles-uselessly = { $a1 } fizzles uselessly.
+is-not-ready-yet = { $a1 } is not ready yet!
+pops-back-into-reality = { $a1 } pops back into reality!
+leaving-a-hole-in-place = { $a1 } { $a2 }, leaving a hole in { $a3 } place!
+its-shaped-an-awful-lot-like = It's shaped an awful lot like { $a1 }.

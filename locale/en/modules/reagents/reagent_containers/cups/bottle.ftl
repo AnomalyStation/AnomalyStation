@@ -1,0 +1,11 @@
+acidic-buffer-bottle = Acidic buffer bottle
+a-small-bottle-of-acidic-buffer = A small bottle of acidic buffer.
+basic-buffer-bottle = Basic buffer bottle
+a-small-bottle-of-basic-buffer = A small bottle of basic buffer.
+alt-click-to-toggle-the-pump-cap = Alt-click to toggle the pump cap.
+use-a-pen-on-it-to-rename = Use a pen on it to rename it.
+bottle-empty = bottle empty!
+container-full = container full!
+transferred-unit = transferred { $a1 } unit\s
+put-pump-cap-on = put pump cap on
+removed-pump-cap = removed pump cap

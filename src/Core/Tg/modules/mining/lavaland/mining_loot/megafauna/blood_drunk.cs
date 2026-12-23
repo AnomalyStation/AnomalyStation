@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_megafauna_blood_drunk;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,10 +43,10 @@ public partial class obj_item_melee_cleaving_saw : obj_item_melee
     {
         object dot = await base.examine(user, __extra);
         Dm.append(ref dot, span_notice(HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE)
-            ? I18n.T("It is open, will cleave enemies in a wide arc and deal additional damage to fauna.")
-            : I18n.T("It is closed, and can be used for rapid consecutive attacks that cause fauna to bleed.")));
-        Dm.append(ref dot, span_notice(I18n.T("Both modes will build up existing bleed effects, doing a burst of high damage if the bleed is built up high enough.")));
-        Dm.append(ref dot, span_notice(I18n.T("Transforming it immediately after an attack causes the next attack to come out faster.")));
+            ? I18n.T(Tx.it_is_open_will_cleave_enemies_in)
+            : I18n.T(Tx.it_is_closed_and_can_be_used)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.both_modes_will_build_up_existing_bleed)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.transforming_it_immediately_after_an_att)));
         return dot;
     }
 
@@ -53,8 +54,8 @@ public partial class obj_item_melee_cleaving_saw : obj_item_melee
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         user.visible_message(span_suicide(HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE)
-            ? I18n.T("[] is closing [] on [] neck! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())
-            : I18n.T("[] is opening [] into [] chest! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+            ? I18n.T(Tx.is_closing_on_neck_it_looks_like, user, this, user.p_their(), user.p_theyre())
+            : I18n.T(Tx.is_opening_into_chest_it_looks_like, user, this, user.p_their(), user.p_theyre())));
         await attack_self(user);
         return BRUTELOSS;
     }
@@ -135,7 +136,7 @@ public partial class obj_item_melee_cleaving_saw : obj_item_melee
     {
         user.changeNext_move(CLICK_CD_MELEE * 0.25f);
         if (user != null)
-            balloon_alert(user, Dm.truthy(active) ? I18n.T("opened []", this) : I18n.T("closed []", this));
+            balloon_alert(user, Dm.truthy(active) ? I18n.T(Tx.opened, this) : I18n.T(Tx.closed, this));
         playsound(this, Dm.resource("sound/effects/magic/clockwork/fellowship_armory.ogg"), 35, TRUE, frequency: 90000 - (Dm.num(active) * 30000));
         return COMPONENT_NO_DEFAULT_MESSAGE;
     }
@@ -171,7 +172,7 @@ public partial class obj_item_knife_hunting_wildhunter : obj_item_knife_hunting
             return NONE;
         if (!Dm.truthy(Dm.length(trophy.wildhunter_drops)))
             return NONE;
-        balloon_alert(user, I18n.T("cutting trophy..."));
+        balloon_alert(user, I18n.T(Tx.cutting_trophy));
         if (!Dm.truthy(await do_after(user, 4 * SECONDS, trophy)))
             return ITEM_INTERACT_BLOCKING;
         foreach ((object path, object count) in Dm.pairs(trophy.wildhunter_drops))

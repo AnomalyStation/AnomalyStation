@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_server_signal_handlers;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,8 +87,8 @@ public partial class obj_machinery_quantum_server : obj_machinery
     [SignalHandler]
     public virtual void on_goal_turf_examined(datum source = null, mob examiner = null, DmList examine_text = null)
     {
-        Dm.append(examine_text, span_info(I18n.T("Beneath your gaze, the floor pulses subtly with streams of encoded data.")));
-        Dm.append(examine_text, span_info(I18n.T("It seems to be part of the location designated for retrieving encrypted payloads.")));
+        Dm.append(examine_text, span_info(I18n.T(Tx.beneath_your_gaze_the_floor_pulses_subtl)));
+        Dm.append(examine_text, span_info(I18n.T(Tx.it_seems_to_be_part_of_the)));
     }
 
     /// Scans over the inbound created_atoms from lazy templates

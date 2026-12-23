@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_blood_worm_text_feedback;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,25 +50,25 @@ public partial class mob_living_basic_blood_worm : mob_living_basic
         float rounded_volume = Dm.ceil(cached_blood_volume);
         string growth_string = "";
         if (HAS_TRAIT(bloodbag, TRAIT_BLOOD_WORM_HOST))
-            growth_string = I18n.T(", but consuming it is impossible, as they are a host");
+            growth_string = I18n.T(Tx.but_consuming_it_is_impossible_as_they);
         else if (total_blood_now < Dm.num(cocoon_act?.total_blood_required))
         {
             float rounded_growth = CEILING(potential_gain / Dm.num(cocoon_act.total_blood_required) * 100, 1);
             if (rounded_growth > 0)
-                growth_string = I18n.T(", consuming it would contribute <b>[]%</b> to your growth", rounded_growth);
+                growth_string = I18n.T(Tx.consuming_it_would_contribute_to_your_gr, rounded_growth);
             else
-                growth_string = I18n.T(", but consuming it wouldn't contribute to your growth");
+                growth_string = I18n.T(Tx.but_consuming_it_wouldnt_contribute_to_y);
         }
         else if (!(this is mob_living_basic_blood_worm_adult))
-            growth_string = I18n.T(". You are already ready to mature");
+            growth_string = I18n.T(Tx.you_are_already_ready_to_mature);
         else
-            growth_string = I18n.T(". You are already fully grown");
+            growth_string = I18n.T(Tx.you_are_already_fully_grown);
         string synth_string = Dm.text("[]%", Dm.ceil(synth_content * 100));
         if (synth_content <= 0)
-            synth_string = I18n.T("not");
+            synth_string = I18n.T(Tx.not);
         else if (synth_content >= 1)
-            synth_string = I18n.T("fully");
-        Dm.append(result, span_notice(I18n.T("[] [] [] unit[] of blood[]. [] blood is <b>[]</b> synthetic.", target.p_They(), target.p_have(), rounded_volume, rounded_volume == 1 ? "" : "s", growth_string, target.p_Their(), synth_string)));
+            synth_string = I18n.T(Tx.fully);
+        Dm.append(result, span_notice(I18n.T(Tx.unit_of_blood_blood_is_synthetic, target.p_They(), target.p_have(), rounded_volume, rounded_volume == 1 ? "" : "s", growth_string, target.p_Their(), synth_string)));
     }
 
     // tg: code/modules/antagonists/blood_worm/blood_worm_text_feedback.dm:63

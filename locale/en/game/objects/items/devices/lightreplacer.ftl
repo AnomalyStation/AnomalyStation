@@ -1,0 +1,17 @@
+already-full = already full!
+need-glass-sheets = need { $a1 } glass sheets!
+glass-inserted = glass inserted
+stuck-in-your-hand = stuck in your hand!
+light-inserted = light inserted
+nothing-usable-in = nothing usable in { $a1 }!
+lights-inserted = lights inserted
+too-impure = too impure!
+shard-inserted = shard inserted
+s-lights-are-now-filled-with-plasma = { $a1 }'s lights are now filled with plasma! Be careful to only install them in disabled light fixtures, lest they explode!
+lights-fragments = { $a1 } lights, { $a2 }/{ $a3 } fragments
+you-finish-with-a-light-tube = You finish \the { $a1 } with a light tube.
+it-has-light-remaining-plus-fragment = It has { $a1 } light\s remaining (plus { $a2 }/{ $a3 } fragment\s).
+fabricates-a-new-bulb-from-the-broken = \The { $a1 } fabricates a new bulb from the broken glass it has stored. { $a2 }
+light-already-installed = light already installed!
+light-replacer-empty = light replacer empty!
+on-cooldown = on cooldown!

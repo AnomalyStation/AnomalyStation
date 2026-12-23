@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_actions_inject_blood;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject : datu
         if (worm.get_worm_health() - health_cost < minimum_health)
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("out of blood!"));
+                owner.balloon_alert(owner, I18n.T(Tx.out_of_blood));
             return FALSE;
         }
 
@@ -58,10 +59,10 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_inject : datu
         await host.apply_status_effect(status_effect_type, worm);
 
         host.visible_message(
-            message: span_danger(I18n.T("[]'s wounds start healing unnaturally quickly!", host)),
+            message: span_danger(I18n.T(Tx.s_wounds_start_healing_unnaturally_quick, host)),
             ignored_mobs: owner);
 
-        to_chat(owner, span_notice(I18n.T("You inject blood into the damaged tissues of your host.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_inject_blood_into_the_damaged_tissue)));
 
         worm.adjust_worm_health(-health_cost);
 

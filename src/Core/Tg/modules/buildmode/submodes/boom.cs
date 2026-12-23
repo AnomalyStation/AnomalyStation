@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_boom;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,8 +30,8 @@ public partial class datum_buildmode_mode_boom : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Right Mouse Button on buildmode button\n[] -> Mouse Button on obj\n\n[] Using the \"Config/Launch Supplypod\" verb allows you to do this in an IC way (i.e., making a cruise missile come down from the sky and explode wherever you click!)",
-                span_bold(I18n.T("Set explosion destructiveness")), span_bold(I18n.T("Kaboom")), span_warning(I18n.T("NOTE:"))))));
+            I18n.T(Tx.right_mouse_button_on_buildmode_button_m,
+                span_bold(I18n.T(Tx.set_explosion_destructiveness)), span_bold(I18n.T(Tx.kaboom)), span_warning(I18n.T(Tx.note))))));
     }
 
     // tg: code/modules/buildmode/submodes/boom.dm:26
@@ -38,7 +39,7 @@ public partial class datum_buildmode_mode_boom : datum_buildmode_mode
     {
         foreach (object explosion_level in Dm.each(explosions.Copy()))
         {
-            object range = await admin_input_number(c, I18n.T("Range of total []. 0 to none", explosion_level), I18n.T("Input"));
+            object range = await admin_input_number(c, I18n.T(Tx.range_of_total_0_to_none, explosion_level), I18n.T(Tx.input));
             if (range == null || Dm.num(range) < 0)
                 explosions[explosion_level] = 0;
             else

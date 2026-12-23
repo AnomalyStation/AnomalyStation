@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_notepad;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,7 +66,7 @@ public partial class datum_computer_file_program_notepad : datum_computer_file_p
         object file_stored = target_disk != null ? target_disk.add_file(new_file) : computer.store_file(new_file, user);
         if (!Dm.truthy(file_stored))
         {
-            to_chat(user, span_warning(I18n.T("Error occured while saving the file!")));
+            to_chat(user, span_warning(I18n.T(Tx.error_occured_while_saving_the_file)));
             qdel(new_file);
             return;
         }

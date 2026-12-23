@@ -1,0 +1,12 @@
+rips-in-a-single-decisive-motion-reveali = { $a1 } rips { $a2 } in a single, decisive motion... revealing another poster?
+you-browse-some-of-the-posters-informati = <i>You browse some of the poster's information...</i>
+plasma-scientific-name-amenthium-is-clas = Plasma (scientific name Amenthium) is classified by TerraGov as a Grade 1 Health Hazard, and has significant risks to health associated with chronic exposure.
+plasma-is-known-to-cross-the-blood = Plasma is known to cross the blood/brain barrier and bioaccumulate in brain tissue, where it begins to result in degradation of brain function. The mechanism for attack is not yet fully known, and as such no concrete preventative advice is available barring proper use of PPE (gloves + protective jumpsuit + respirator).
+in-small-doses-plasma-induces-confusion = In small doses, plasma induces confusion, short-term amnesia, and heightened aggression. These effects persist with continual exposure.
+in-individuals-with-chronic-exposure-sev = In individuals with chronic exposure, severe effects have been noted. Further heightened aggression, long-term amnesia, Alzheimer's symptoms, schizophrenia, macular degeneration, aneurysms, heightened risk of stroke, and Parkinsons symptoms have all been noted.
+it-is-recommended-that-all-individuals-i = It is recommended that all individuals in unprotected contact with raw plasma regularly check with company health officials.
+for-more-information-please-check-with-t = For more information, please check with TerraGov's extranet site on Amenthium: www.terra.gov/health_and_safety/amenthium/, or our internal risk-assessment documents (document numbers #47582-b (Plasma safety data sheets) and #64210 through #64225 (PPE regulations for working with Plasma), available via NanoDoc to all employees).
+nanotrasen-always-looking-after-your-hea = Nanotrasen: Always looking after your health.
+from-our-roots-in-trois-rivi-res = From our roots in Trois-Rivières, we've worked to bring you the best coffee money can buy since 1965.
+so-stop-by-jims-today-have-a = So stop by Jim's today- have a hot cup of coffee and a donut, and live like the Québécois do.
+jim-nortons-qu-b-cois-coffee-toujours = Jim Norton's Québécois Coffee: Toujours Le Bienvenu.

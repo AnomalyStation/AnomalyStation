@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mecha_construction_paths;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,30 +85,30 @@ public partial class datum_component_construction_mecha : datum_component_constr
         return Dm.list(
             Dm.list(
                 Dm.kv("key", TOOL_WRENCH),
-                Dm.kv("desc", I18n.T("The hydraulic systems can be connected with a <b>wrench</b>.")),
-                Dm.kv("forward_message", I18n.T("connected the hydraulic systems"))
+                Dm.kv("desc", I18n.T(Tx.the_hydraulic_systems_can_be_connected_w)),
+                Dm.kv("forward_message", I18n.T(Tx.connected_the_hydraulic_systems))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_WRENCH),
-                Dm.kv("desc", I18n.T("The hydraulic systems are connected, and can be activated with a <b>screwdriver</b>.")),
-                Dm.kv("forward_message", I18n.T("activated the hydraulic systems")),
-                Dm.kv("backward_message", I18n.T("disconnected the hydraulic systems"))
+                Dm.kv("desc", I18n.T(Tx.the_hydraulic_systems_are_connected_and)),
+                Dm.kv("forward_message", I18n.T(Tx.activated_the_hydraulic_systems)),
+                Dm.kv("backward_message", I18n.T(Tx.disconnected_the_hydraulic_systems))
             ),
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stack_cable_coil)),
                 Dm.kv("amount", 5),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("The hydraulic systems are active, and the frame can be <b>wired</b>.")),
-                Dm.kv("forward_message", I18n.T("added wiring")),
-                Dm.kv("backward_message", I18n.T("deactivated the hydraulic systems"))
+                Dm.kv("desc", I18n.T(Tx.the_hydraulic_systems_are_active_and_the)),
+                Dm.kv("forward_message", I18n.T(Tx.added_wiring)),
+                Dm.kv("backward_message", I18n.T(Tx.deactivated_the_hydraulic_systems))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_WIRECUTTER),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("The wiring is added, and can be adjusted with <b>wirecutters</b>.")),
-                Dm.kv("forward_message", I18n.T("adjusted wiring")),
-                Dm.kv("backward_message", I18n.T("removed wiring"))
+                Dm.kv("desc", I18n.T(Tx.the_wiring_is_added_and_can_be)),
+                Dm.kv("forward_message", I18n.T(Tx.adjusted_wiring)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_wiring))
             )
         );
     }
@@ -122,31 +123,31 @@ public partial class datum_component_construction_mecha : datum_component_constr
                 Dm.kv("key", circuit_control),
                 Dm.kv("action", ITEM_DELETE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("The wiring is adjusted, and the <b>central control module</b> slot has opened.")),
-                Dm.kv("forward_message", I18n.T("added central control module")),
-                Dm.kv("backward_message", I18n.T("disconnected wiring"))
+                Dm.kv("desc", I18n.T(Tx.the_wiring_is_adjusted_and_the_central)),
+                Dm.kv("forward_message", I18n.T(Tx.added_central_control_module)),
+                Dm.kv("backward_message", I18n.T(Tx.disconnected_wiring))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("Central control module is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured central control module")),
-                Dm.kv("backward_message", I18n.T("removed central control module"))
+                Dm.kv("desc", I18n.T(Tx.central_control_module_is_installed_and)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_central_control_module)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_central_control_module))
             ),
             Dm.list(
                 Dm.kv("key", circuit_periph),
                 Dm.kv("action", ITEM_DELETE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("Central control module is secured, and the <b>peripheral control module</b> slot has opened.")),
-                Dm.kv("forward_message", I18n.T("added peripheral control module")),
-                Dm.kv("backward_message", I18n.T("unsecured central control module"))
+                Dm.kv("desc", I18n.T(Tx.central_control_module_is_secured_and_th)),
+                Dm.kv("forward_message", I18n.T(Tx.added_peripheral_control_module)),
+                Dm.kv("backward_message", I18n.T(Tx.unsecured_central_control_module))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("Peripheral control module is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured peripheral control module")),
-                Dm.kv("backward_message", I18n.T("removed peripheral control module"))
+                Dm.kv("desc", I18n.T(Tx.peripheral_control_module_is_installed_a)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_peripheral_control_module)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_peripheral_control_module))
             )
         );
     }
@@ -164,16 +165,16 @@ public partial class datum_component_construction_mecha : datum_component_constr
                 Dm.kv("key", circuit_weapon),
                 Dm.kv("action", ITEM_DELETE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("Peripherals control module is secured, and the <b>weapon control module</b> slot has opened.")),
-                Dm.kv("forward_message", I18n.T("added weapon control module")),
-                Dm.kv("backward_message", I18n.T("unsecured peripheral control module"))
+                Dm.kv("desc", I18n.T(Tx.peripherals_control_module_is_secured_an)),
+                Dm.kv("forward_message", I18n.T(Tx.added_weapon_control_module)),
+                Dm.kv("backward_message", I18n.T(Tx.unsecured_peripheral_control_module))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("Weapon control module is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured weapon control module")),
-                Dm.kv("backward_message", I18n.T("removed weapon control module"))
+                Dm.kv("desc", I18n.T(Tx.weapon_control_module_is_installed_and_c)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_weapon_control_module)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_weapon_control_module))
             )
         );
     }
@@ -184,69 +185,69 @@ public partial class datum_component_construction_mecha : datum_component_constr
     public virtual DmList get_stockpart_steps()
     {
         string prevstep_text = circuit_weapon != null
-            ? I18n.T("Weapon control module is secured, and the <b>scanning module</b> can be added.")
-            : I18n.T("Peripherals control module is secured, and the <b>scanning module</b> can be added.");
-        string backward_text = circuit_weapon != null ? I18n.T("unsecured weapon control module") : I18n.T("unsecured peripheral module");
+            ? I18n.T(Tx.weapon_control_module_is_secured_and_the)
+            : I18n.T(Tx.peripherals_control_module_is_secured_an_2);
+        string backward_text = circuit_weapon != null ? I18n.T(Tx.unsecured_weapon_control_module) : I18n.T(Tx.unsecured_peripheral_module);
         return Dm.list(
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stock_parts_scanning_module)),
                 Dm.kv("action", ITEM_MOVE_INSIDE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
                 Dm.kv("desc", prevstep_text),
-                Dm.kv("forward_message", I18n.T("added scanning module")),
+                Dm.kv("forward_message", I18n.T(Tx.added_scanning_module)),
                 Dm.kv("backward_message", backward_text)
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("Scanning module is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured scanning module")),
-                Dm.kv("backward_message", I18n.T("removed scanning module"))
+                Dm.kv("desc", I18n.T(Tx.scanning_module_is_installed_and_can_be)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_scanning_module)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_scanning_module))
             ),
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stock_parts_capacitor)),
                 Dm.kv("action", ITEM_MOVE_INSIDE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("Scanning module is secured, the <b>capacitor</b> can be added.")),
-                Dm.kv("forward_message", I18n.T("added capacitor")),
-                Dm.kv("backward_message", I18n.T("unscecured scanning module"))
+                Dm.kv("desc", I18n.T(Tx.scanning_module_is_secured_the_capacitor)),
+                Dm.kv("forward_message", I18n.T(Tx.added_capacitor)),
+                Dm.kv("backward_message", I18n.T(Tx.unscecured_scanning_module))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("Capacitor is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured capacitor")),
-                Dm.kv("backward_message", I18n.T("removed capacitor"))
+                Dm.kv("desc", I18n.T(Tx.capacitor_is_installed_and_can_be_screwe)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_capacitor)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_capacitor))
             ),
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stock_parts_servo)),
                 Dm.kv("action", ITEM_MOVE_INSIDE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("Scanning module is secured, the <b>servo</b> can be added.")),
-                Dm.kv("forward_message", I18n.T("added servo")),
-                Dm.kv("backward_message", I18n.T("unsecured capacitor"))
+                Dm.kv("desc", I18n.T(Tx.scanning_module_is_secured_the_servo_can)),
+                Dm.kv("forward_message", I18n.T(Tx.added_servo)),
+                Dm.kv("backward_message", I18n.T(Tx.unsecured_capacitor))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("Servo is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured servo")),
-                Dm.kv("backward_message", I18n.T("removed servo"))
+                Dm.kv("desc", I18n.T(Tx.servo_is_installed_and_can_be_screwed)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_servo)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_servo))
             ),
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stock_parts_power_store_cell)),
                 Dm.kv("action", ITEM_MOVE_INSIDE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("Servo is secured, and the <b>power cell</b> can be added.")),
-                Dm.kv("forward_message", I18n.T("added power cell")),
-                Dm.kv("backward_message", I18n.T("unsecured servo"))
+                Dm.kv("desc", I18n.T(Tx.servo_is_secured_and_the_power_cell)),
+                Dm.kv("forward_message", I18n.T(Tx.added_power_cell)),
+                Dm.kv("backward_message", I18n.T(Tx.unsecured_servo))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("The power cell is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured power cell")),
-                Dm.kv("backward_message", I18n.T("removed power cell"))
+                Dm.kv("desc", I18n.T(Tx.the_power_cell_is_installed_and_can)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_power_cell)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_power_cell))
             )
         );
     }
@@ -265,9 +266,9 @@ public partial class datum_component_construction_mecha : datum_component_constr
                     Dm.kv("key", inner_plating),
                     Dm.kv("amount", inner_plating_amount),
                     Dm.kv("back_key", TOOL_SCREWDRIVER),
-                    Dm.kv("desc", I18n.T("The power cell is secured, [] sheets of [] can be used as inner plating.", inner_plating_amount, plating_name)),
-                    Dm.kv("forward_message", I18n.T("installed internal armor layer")),
-                    Dm.kv("backward_message", I18n.T("unsecured power cell"))
+                    Dm.kv("desc", I18n.T(Tx.the_power_cell_is_secured_sheets_of, inner_plating_amount, plating_name)),
+                    Dm.kv("forward_message", I18n.T(Tx.installed_internal_armor_layer)),
+                    Dm.kv("backward_message", I18n.T(Tx.unsecured_power_cell))
                 )
             );
         }
@@ -278,9 +279,9 @@ public partial class datum_component_construction_mecha : datum_component_constr
                     Dm.kv("key", inner_plating),
                     Dm.kv("action", ITEM_DELETE),
                     Dm.kv("back_key", TOOL_SCREWDRIVER),
-                    Dm.kv("desc", I18n.T("The power cell is secured, [] can be used as inner plating.", plating_name)),
-                    Dm.kv("forward_message", I18n.T("installed internal armor layer")),
-                    Dm.kv("backward_message", I18n.T("unsecured power cell"))
+                    Dm.kv("desc", I18n.T(Tx.the_power_cell_is_secured_can_be, plating_name)),
+                    Dm.kv("forward_message", I18n.T(Tx.installed_internal_armor_layer)),
+                    Dm.kv("backward_message", I18n.T(Tx.unsecured_power_cell))
                 )
             );
         }
@@ -289,16 +290,16 @@ public partial class datum_component_construction_mecha : datum_component_constr
             Dm.list(
                 Dm.kv("key", TOOL_WRENCH),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("Inner plating is installed, and can be <b>wrenched</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured internal armor layer")),
-                Dm.kv("backward_message", I18n.T("pried off internal armor layer"))
+                Dm.kv("desc", I18n.T(Tx.inner_plating_is_installed_and_can_be)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_internal_armor_layer)),
+                Dm.kv("backward_message", I18n.T(Tx.pried_off_internal_armor_layer))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_WELDER),
                 Dm.kv("back_key", TOOL_WRENCH),
-                Dm.kv("desc", I18n.T("Inner plating is wrenched, and can be <b>welded</b>.")),
-                Dm.kv("forward_message", I18n.T("welded internal armor layer")),
-                Dm.kv("backward_message", I18n.T("unfastened internal armor layer"))
+                Dm.kv("desc", I18n.T(Tx.inner_plating_is_wrenched_and_can_be)),
+                Dm.kv("forward_message", I18n.T(Tx.welded_internal_armor_layer)),
+                Dm.kv("backward_message", I18n.T(Tx.unfastened_internal_armor_layer))
             )
         ));
         return first_step;
@@ -318,9 +319,9 @@ public partial class datum_component_construction_mecha : datum_component_constr
                     Dm.kv("key", outer_plating),
                     Dm.kv("amount", outer_plating_amount),
                     Dm.kv("back_key", TOOL_WELDER),
-                    Dm.kv("desc", I18n.T("Inner plating is welded, [] sheets of [] can be used as external armor.", outer_plating_amount, plating_name)),
-                    Dm.kv("forward_message", I18n.T("installed external armor layer")),
-                    Dm.kv("backward_message", I18n.T("cut off internal armor layer"))
+                    Dm.kv("desc", I18n.T(Tx.inner_plating_is_welded_sheets_of_can, outer_plating_amount, plating_name)),
+                    Dm.kv("forward_message", I18n.T(Tx.installed_external_armor_layer)),
+                    Dm.kv("backward_message", I18n.T(Tx.cut_off_internal_armor_layer))
                 )
             );
         }
@@ -331,9 +332,9 @@ public partial class datum_component_construction_mecha : datum_component_constr
                     Dm.kv("key", outer_plating),
                     Dm.kv("action", ITEM_DELETE),
                     Dm.kv("back_key", TOOL_WELDER),
-                    Dm.kv("desc", I18n.T("Inner plating is welded, [] can be used as external armor.", plating_name)),
-                    Dm.kv("forward_message", I18n.T("installed external armor layer")),
-                    Dm.kv("backward_message", I18n.T("cut off internal armor layer"))
+                    Dm.kv("desc", I18n.T(Tx.inner_plating_is_welded_can_be_used, plating_name)),
+                    Dm.kv("forward_message", I18n.T(Tx.installed_external_armor_layer)),
+                    Dm.kv("backward_message", I18n.T(Tx.cut_off_internal_armor_layer))
                 )
             );
         }
@@ -342,16 +343,16 @@ public partial class datum_component_construction_mecha : datum_component_constr
             Dm.list(
                 Dm.kv("key", TOOL_WRENCH),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("External armor is installed, and can be <b>wrenched</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured external armor layer")),
-                Dm.kv("backward_message", I18n.T("pried off external armor layer"))
+                Dm.kv("desc", I18n.T(Tx.external_armor_is_installed_and_can_be)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_external_armor_layer)),
+                Dm.kv("backward_message", I18n.T(Tx.pried_off_external_armor_layer))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_WELDER),
                 Dm.kv("back_key", TOOL_WRENCH),
-                Dm.kv("desc", I18n.T("External armor is wrenched, and can be <b>welded</b>.")),
-                Dm.kv("forward_message", I18n.T("welded external armor layer")),
-                Dm.kv("backward_message", I18n.T("unfastened external armor layer"))
+                Dm.kv("desc", I18n.T(Tx.external_armor_is_wrenched_and_can_be)),
+                Dm.kv("forward_message", I18n.T(Tx.welded_external_armor_layer)),
+                Dm.kv("backward_message", I18n.T(Tx.unfastened_external_armor_layer))
             )
         ));
         return first_step;
@@ -395,7 +396,7 @@ public partial class datum_component_construction_unordered_mecha_chassis : datu
         if (Dm.truthy(dot))
         {
             atom parent_atom = parent as atom;
-            user.balloon_alert_to_viewers(I18n.T("connected []", I));
+            user.balloon_alert_to_viewers(I18n.T(Tx.connected, I));
             parent_atom.add_overlay(I.icon_state + "+o");
             qdel(I);
         }
@@ -421,9 +422,9 @@ public partial class datum_component_construction_mecha_ripley : datum_component
     {
         // we yoink the first step of adding plating and modify the flavor a bit
         DmList first_step = base.get_outer_plating_steps()[1] as DmList;
-        first_step["desc"] = I18n.T("Plating is welded, and 10 <b>rods</b> can be used to install the cockpit.");
-        first_step["forward_message"] = I18n.T("installed cockpit");
-        first_step["backward_message"] = I18n.T("cut off plating");
+        first_step["desc"] = I18n.T(Tx.plating_is_welded_and_10_rods_can);
+        first_step["forward_message"] = I18n.T(Tx.installed_cockpit);
+        first_step["backward_message"] = I18n.T(Tx.cut_off_plating);
 
         // then we add our own second step for welding the cockpit in place
         return Dm.list(
@@ -431,9 +432,9 @@ public partial class datum_component_construction_mecha_ripley : datum_component
             Dm.list(
                 Dm.kv("key", TOOL_WELDER),
                 Dm.kv("back_key", TOOL_WIRECUTTER),
-                Dm.kv("desc", I18n.T("Cockpit wire screen is installed, and can be <b>welded</b>.")),
-                Dm.kv("forward_message", I18n.T("welded cockpit")),
-                Dm.kv("backward_message", I18n.T("cut off cockpit"))
+                Dm.kv("desc", I18n.T(Tx.cockpit_wire_screen_is_installed_and_can)),
+                Dm.kv("forward_message", I18n.T(Tx.welded_cockpit)),
+                Dm.kv("backward_message", I18n.T(Tx.cut_off_cockpit))
             )
         );
     }
@@ -461,37 +462,37 @@ public partial class datum_component_construction_mecha_clarke : datum_component
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stack_conveyor)),
                 Dm.kv("amount", 4),
-                Dm.kv("desc", I18n.T("The treads can be added using 4 sheets of conveyor belts.")),
-                Dm.kv("forward_message", I18n.T("added tread systems"))
+                Dm.kv("desc", I18n.T(Tx.the_treads_can_be_added_using_4)),
+                Dm.kv("forward_message", I18n.T(Tx.added_tread_systems))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_WRENCH),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("The treads are installed, and the hydraulic systems can be connected with a <b>wrench</b>.")),
-                Dm.kv("forward_message", I18n.T("connected the hydraulic systems")),
-                Dm.kv("backward_message", I18n.T("removed tread systems"))
+                Dm.kv("desc", I18n.T(Tx.the_treads_are_installed_and_the_hydraul)),
+                Dm.kv("forward_message", I18n.T(Tx.connected_the_hydraulic_systems)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_tread_systems))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_WRENCH),
-                Dm.kv("desc", I18n.T("The hydraulic systems are connected, and can be activated with a <b>screwdriver</b>.")),
-                Dm.kv("forward_message", I18n.T("activated hydraulic systems")),
-                Dm.kv("backward_message", I18n.T("disconnected hydraulic systems"))
+                Dm.kv("desc", I18n.T(Tx.the_hydraulic_systems_are_connected_and)),
+                Dm.kv("forward_message", I18n.T(Tx.activated_hydraulic_systems)),
+                Dm.kv("backward_message", I18n.T(Tx.disconnected_hydraulic_systems))
             ),
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stack_cable_coil)),
                 Dm.kv("amount", 5),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("The hydraulic systems are active, and the frame can be <b>wired</b>.")),
-                Dm.kv("forward_message", I18n.T("added wiring")),
-                Dm.kv("backward_message", I18n.T("deactivated hydraulic systems"))
+                Dm.kv("desc", I18n.T(Tx.the_hydraulic_systems_are_active_and_the)),
+                Dm.kv("forward_message", I18n.T(Tx.added_wiring)),
+                Dm.kv("backward_message", I18n.T(Tx.deactivated_hydraulic_systems))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_WIRECUTTER),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("The wiring is added, and can be adjusted with <b>wirecutters</b>.")),
-                Dm.kv("forward_message", I18n.T("adjusted wiring")),
-                Dm.kv("backward_message", I18n.T("removed wiring"))
+                Dm.kv("desc", I18n.T(Tx.the_wiring_is_added_and_can_be)),
+                Dm.kv("forward_message", I18n.T(Tx.adjusted_wiring)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_wiring))
             )
         );
     }
@@ -523,7 +524,7 @@ public partial class datum_component_construction_mecha_honker : datum_component
         if (I is obj_item_bikehorn)
         {
             playsound(parent as atom, Dm.resource("sound/items/bikehorn.ogg"), 50, TRUE);
-            user.balloon_alert_to_hearers(I18n.T("*HONK*"));
+            user.balloon_alert_to_hearers(I18n.T(Tx.honk));
             return TRUE;
         }
 
@@ -542,7 +543,7 @@ public partial class datum_component_construction_mecha_phazon : datum_component
 
         if (I is obj_item_assembly_signaler_anomaly && !istype(I, required_core))
         {
-            to_chat(user, span_warning(I18n.T("The anomaly core socket only accepts \\a []!", Dm.initial(required_core, (atom p) => p.name))));
+            to_chat(user, span_warning(I18n.T(Tx.the_anomaly_core_socket_only_accepts, Dm.initial(required_core, (atom p) => p.name))));
             return FALSE;
         }
 
@@ -557,87 +558,87 @@ public partial class datum_component_construction_mecha_phazon : datum_component
                 Dm.kv("key", typeof(obj_item_stock_parts_scanning_module)),
                 Dm.kv("action", ITEM_MOVE_INSIDE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("Weapon control module is secured, and the <b>scanning module</b> can be added.")),
-                Dm.kv("forward_message", I18n.T("added scanning module")),
-                Dm.kv("backward_message", I18n.T("unsecured weapon control module"))
+                Dm.kv("desc", I18n.T(Tx.weapon_control_module_is_secured_and_the)),
+                Dm.kv("forward_message", I18n.T(Tx.added_scanning_module)),
+                Dm.kv("backward_message", I18n.T(Tx.unsecured_weapon_control_module))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("Scanning module is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured scanning module")),
-                Dm.kv("backward_message", I18n.T("removed scanning module"))
+                Dm.kv("desc", I18n.T(Tx.scanning_module_is_installed_and_can_be)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_scanning_module)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_scanning_module))
             ),
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stock_parts_capacitor)),
                 Dm.kv("action", ITEM_MOVE_INSIDE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("Scanning module is secured, and the <b>capacitor</b> can be added.")),
-                Dm.kv("forward_message", I18n.T("added capacitor")),
-                Dm.kv("backward_message", I18n.T("unsecured scanning module"))
+                Dm.kv("desc", I18n.T(Tx.scanning_module_is_secured_and_the_capac)),
+                Dm.kv("forward_message", I18n.T(Tx.added_capacitor)),
+                Dm.kv("backward_message", I18n.T(Tx.unsecured_scanning_module))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("Capacitor is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured capacitor")),
-                Dm.kv("backward_message", I18n.T("removed capacitor"))
+                Dm.kv("desc", I18n.T(Tx.capacitor_is_installed_and_can_be_screwe)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_capacitor)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_capacitor))
             ),
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stock_parts_servo)),
                 Dm.kv("action", ITEM_MOVE_INSIDE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("Capacitor is secured, the <b>servo</b> can be added.")),
-                Dm.kv("forward_message", I18n.T("added servo")),
-                Dm.kv("backward_message", I18n.T("unsecured capacitor"))
+                Dm.kv("desc", I18n.T(Tx.capacitor_is_secured_the_servo_can_be)),
+                Dm.kv("forward_message", I18n.T(Tx.added_servo)),
+                Dm.kv("backward_message", I18n.T(Tx.unsecured_capacitor))
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("Servo is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured servo")),
-                Dm.kv("backward_message", I18n.T("removed servo"))
+                Dm.kv("desc", I18n.T(Tx.servo_is_installed_and_can_be_screwed)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_servo)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_servo))
             ),
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stack_ore_bluespace_crystal)),
                 Dm.kv("amount", 1),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("Servo is secured, and the <b>bluespace crystal</b> can be added.")),
-                Dm.kv("forward_message", I18n.T("added bluespace crystal")),
-                Dm.kv("backward_message", I18n.T("unsecured servo"))
+                Dm.kv("desc", I18n.T(Tx.servo_is_secured_and_the_bluespace_cryst)),
+                Dm.kv("forward_message", I18n.T(Tx.added_bluespace_crystal)),
+                Dm.kv("backward_message", I18n.T(Tx.unsecured_servo))
             ),
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stack_cable_coil)),
                 Dm.kv("amount", 5),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("The bluespace crystal is installed, and can be <b>wired</b> to the mech systems.")),
-                Dm.kv("forward_message", I18n.T("connected bluespace crystal")),
-                Dm.kv("backward_message", I18n.T("removed bluespace crystal")),
+                Dm.kv("desc", I18n.T(Tx.the_bluespace_crystal_is_installed_and_c)),
+                Dm.kv("forward_message", I18n.T(Tx.connected_bluespace_crystal)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_bluespace_crystal)),
                 Dm.kv("icon_state", "phazon19")
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_WIRECUTTER),
-                Dm.kv("desc", I18n.T("The bluespace crystal is connected, and the system can be engaged with a <b>screwdriver</b>.")),
-                Dm.kv("forward_message", I18n.T("engaded bluespace crystal")),
-                Dm.kv("backward_message", I18n.T("disconnected bluespace crystal")),
+                Dm.kv("desc", I18n.T(Tx.the_bluespace_crystal_is_connected_and_t)),
+                Dm.kv("forward_message", I18n.T(Tx.engaded_bluespace_crystal)),
+                Dm.kv("backward_message", I18n.T(Tx.disconnected_bluespace_crystal)),
                 Dm.kv("icon_state", "phazon20")
             ),
             Dm.list(
                 Dm.kv("key", typeof(obj_item_stock_parts_power_store_cell)),
                 Dm.kv("action", ITEM_MOVE_INSIDE),
                 Dm.kv("back_key", TOOL_SCREWDRIVER),
-                Dm.kv("desc", I18n.T("The bluespace crystal is engaged, and the <b>power cell</b> can be added.")),
-                Dm.kv("forward_message", I18n.T("added power cell")),
-                Dm.kv("backward_message", I18n.T("disengaged bluespace crystal")),
+                Dm.kv("desc", I18n.T(Tx.the_bluespace_crystal_is_engaged_and_the)),
+                Dm.kv("forward_message", I18n.T(Tx.added_power_cell)),
+                Dm.kv("backward_message", I18n.T(Tx.disengaged_bluespace_crystal)),
                 Dm.kv("icon_state", "phazon21")
             ),
             Dm.list(
                 Dm.kv("key", TOOL_SCREWDRIVER),
                 Dm.kv("back_key", TOOL_CROWBAR),
-                Dm.kv("desc", I18n.T("The power cell is installed, and can be <b>screwed</b> into place.")),
-                Dm.kv("forward_message", I18n.T("secured power cell")),
-                Dm.kv("backward_message", I18n.T("removed power cell")),
+                Dm.kv("desc", I18n.T(Tx.the_power_cell_is_installed_and_can)),
+                Dm.kv("forward_message", I18n.T(Tx.secured_power_cell)),
+                Dm.kv("backward_message", I18n.T(Tx.removed_power_cell)),
                 Dm.kv("icon_state", "phazon21")
             )
         );
@@ -653,9 +654,9 @@ public partial class datum_component_construction_mecha_phazon : datum_component
                 Dm.kv("key", required_core),
                 Dm.kv("action", ITEM_DELETE),
                 Dm.kv("back_key", TOOL_WELDER),
-                Dm.kv("desc", I18n.T("The external armor is welded, and the <b>[]</b> socket is open.", core_name)),
-                Dm.kv("forward_message", I18n.T("inserted []", core_name)),
-                Dm.kv("backward_message", I18n.T("cut off external armor")),
+                Dm.kv("desc", I18n.T(Tx.the_external_armor_is_welded_and_the, core_name)),
+                Dm.kv("forward_message", I18n.T(Tx.inserted, core_name)),
+                Dm.kv("backward_message", I18n.T(Tx.cut_off_external_armor)),
                 Dm.kv("skip_state", TRUE)
             )
         ));

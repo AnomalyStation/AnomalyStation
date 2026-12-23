@@ -1,0 +1,16 @@
+tears-into-you-for-your-unworthy-display = { $a1 } tears into you for your unworthy display of arrogance!
+you-can-perform-a-death-knell-using = You can perform a death knell using { $a1 } on a human with Right-Click. If they were sentient (whether currently or at some point), { $a2 } is empowered on a successful death knell.
+seems-to-have-quite-a-bit-of = { $a1 } seems to have quite a bit of reach. You might be able to hit things from further away.
+is-empowered-and-humming-with-energy = { $a1 } is empowered and humming with energy.
+is-sated-but-still-demands-more-perform = { $a1 } is sated, but still demands more. Perform the death knell!
+is-still-anticipating-the-strike-best-no = { $a1 } is still. Anticipating the strike. Best not anger it by denying it the opportuntiy to taste blood.
+you-do-not-think-you-can-behead = You do not think you can behead this creature...
+there-is-no-head-to-reap = There is no head to reap.
+a-pointless-existence-youll-get-no-benef = A pointless existence. You'll get no benefit from this death knell beyond the satisfaction of beheading this foul thing.
+this-soul-is-almost-nonexistent-but-can = This soul is almost nonexistent. But { $a1 } can still gain something from this sacrifice. A puppet.
+begins-to-raise-above-s = { $a1 } begins to raise { $a2 } above { $a3 }'s { $a4 }.
+begins-to-raise-aiming-to-slice-off = { $a1 } begins to raise { $a2 }, aiming to slice off your { $a3 }!
+swings-down-slicing-s-clean-off-you = { $a1 } swings { $a2 } down, slicing { $a3 }'s { $a4 } clean off! You think { $a5 } may have grown stronger!
+as-you-perform-the-death-knell-on = As you perform the death knell on { $a1 }, { $a2 } gains power! For a time...
+shudders-and-rises-up-into-the-air = { $a1 } shudders and rises up into the air in a pale green nimbus!
+falls-back-to-the-ground-stationary-once = { $a1 } falls back to the ground, stationary once more.

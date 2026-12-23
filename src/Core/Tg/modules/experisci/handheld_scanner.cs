@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_handheld_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_item_experi_scanner : obj_item
     // tg: code/modules/experisci/handheld_scanner.dm:37
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is giving in to the Great Toilet Beyond! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_giving_in_to_the_great_toilet, user, user.p_theyre())));
 
         await forceMove(drop_location() as atom);
         await user.forceMove(this);

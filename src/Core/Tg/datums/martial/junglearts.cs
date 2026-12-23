@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial_junglearts;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,12 +50,12 @@ public partial class datum_martial_art_jungle_arts : datum_martial_art
                 await attacker.do_attack_animation(defender, ATTACK_EFFECT_CLAW);
                 await attacker.emote("spin");
                 defender.visible_message(
-                    span_danger(I18n.T("[]'s tail [] [] down to the ground!", attacker, atk_verb, defender)),
-                    span_userdanger(I18n.T("Your body twists as you're [] to the ground by []'s tail!", atk_verb, attacker)),
-                    span_hear(I18n.T("You hear a snap, followed by a thud!")),
+                    span_danger(I18n.T(Tx.s_tail_down_to_the_ground, attacker, atk_verb, defender)),
+                    span_userdanger(I18n.T(Tx.your_body_twists_as_youre_to_the, atk_verb, attacker)),
+                    span_hear(I18n.T(Tx.you_hear_a_snap_followed_by_a)),
                     null,
                     attacker);
-                to_chat(attacker, span_danger(I18n.T("You latch your tail to [], [] them to the ground!", defender, atk_verb)));
+                to_chat(attacker, span_danger(I18n.T(Tx.you_latch_your_tail_to_them_to, defender, atk_verb)));
                 await defender.apply_damage(rand(5, 10), Dm.str(attacker.get_attack_type()));
                 playsound(attacker, "sound/items/weapons/whip.ogg", 50, TRUE, -1);
                 await defender.Knockdown(2 * SECONDS);
@@ -72,12 +73,12 @@ public partial class datum_martial_art_jungle_arts : datum_martial_art
                 atk_verb = Dm.str(pick("whipped", "flogged", "lashed"));
                 await attacker.do_attack_animation(defender, ATTACK_EFFECT_CLAW);
                 defender.visible_message(
-                    span_danger(I18n.T("[]'s tail [] [] in one quick motion!", attacker, atk_verb, defender)),
-                    span_userdanger(I18n.T("You feel a sharp sting as you're [] by []!", atk_verb, attacker)),
-                    span_hear(I18n.T("You hear a sharp whipping noise!")),
+                    span_danger(I18n.T(Tx.s_tail_in_one_quick_motion, attacker, atk_verb, defender)),
+                    span_userdanger(I18n.T(Tx.you_feel_a_sharp_sting_as_youre, atk_verb, attacker)),
+                    span_hear(I18n.T(Tx.you_hear_a_sharp_whipping_noise)),
                     null,
                     attacker);
-                to_chat(attacker, span_danger(I18n.T("In one motion, you [] [] quickly!", atk_verb, defender)));
+                to_chat(attacker, span_danger(I18n.T(Tx.in_one_motion_you_quickly, atk_verb, defender)));
                 await defender.apply_damage(rand(10, 15), Dm.str(attacker.get_attack_type()));
                 playsound(attacker, "sound/items/weapons/whip.ogg", 50, TRUE, -1);
                 await defender.drop_all_held_items();
@@ -94,12 +95,12 @@ public partial class datum_martial_art_jungle_arts : datum_martial_art
 
                 await attacker.do_attack_animation(defender, ATTACK_EFFECT_BITE);
                 defender.visible_message(
-                    span_danger(I18n.T("[] []s [] violently!", attacker, atk_verb, defender)),
-                    span_userdanger(I18n.T("You're viciously []ed by []!", atk_verb, attacker)),
-                    span_hear(I18n.T("You hear a violent gnawing sound!")),
+                    span_danger(I18n.T(Tx.s_violently, attacker, atk_verb, defender)),
+                    span_userdanger(I18n.T(Tx.youre_viciously_ed_by, atk_verb, attacker)),
+                    span_hear(I18n.T(Tx.you_hear_a_violent_gnawing_sound)),
                     null,
                     attacker);
-                to_chat(attacker, span_danger(I18n.T("You [] [] with vicious force!", atk_verb, defender)));
+                to_chat(attacker, span_danger(I18n.T(Tx.you_with_vicious_force, atk_verb, defender)));
                 await defender.apply_damage(rand(10, 20), damagetype: BRUTE, sharpness: SHARP_POINTY, wound_bonus: 50);
                 playsound(attacker, "sound/items/weapons/bite.ogg", 50, TRUE, -1);
                 if (HAS_TRAIT(attacker, TRAIT_PACIFISM))

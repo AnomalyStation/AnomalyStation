@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_megaphone;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,9 +18,9 @@ public partial class obj_item_megaphone : obj_item
     // tg: code/game/objects/items/devices/megaphone.dm:14  (gaps DV2)
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is uttering [] last words into \\the []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_uttering_last_words_into_it_looks, user, user.p_their(), this, user.p_theyre())));
         spamcheck = 0;//so they dont have to worry about recharging
-        await user.say(I18n.T("AAAAAAAAAAAARGHHHHH"), forced: "megaphone suicide");//he must have died while coding this
+        await user.say(I18n.T(Tx.aaaaaaaaaaaarghhhhh), forced: "megaphone suicide");//he must have died while coding this
         return OXYLOSS;
     }
 
@@ -51,7 +52,7 @@ public partial class obj_item_megaphone : obj_item
             return;
         if (spamcheck > Dm.num(world.time))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] needs to recharge!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_recharge, this)));
         }
         else
         {
@@ -86,7 +87,7 @@ public partial class obj_item_megaphone : obj_item
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
-        balloon_alert(user, I18n.T("voice synthesizer overloaded"));
+        balloon_alert(user, I18n.T(Tx.voice_synthesizer_overloaded));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         voicespan = Dm.list(SPAN_REALLYBIG, "userdanger");
         return TRUE;

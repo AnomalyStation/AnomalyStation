@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_positive_quirks_spacer;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,14 +65,14 @@ public partial class datum_quirk_spacer_born : datum_quirk
         if (spacer_account != null)
         {
             spacer_account.payday_modifier = Dm.num(spacer_account.payday_modifier) * 1.25f;
-            to_chat(quirk_holder, span_info(I18n.T("Given your background as a Spacer, you are awarded with a 25% hazard pay bonus due to your [] assignment.", on_a_planet ? I18n.T("station") : I18n.T("occupational"))));
+            to_chat(quirk_holder, span_info(I18n.T(Tx.given_your_background_as_a_spacer_you, on_a_planet ? I18n.T(Tx.station) : I18n.T(Tx.occupational))));
         }
 
         // Supply them with some patches to help out on their new assignment
         var disgust_killers = Dm.@new<obj_item_storage_pill_bottle_ondansetron>();
-        disgust_killers.desc += I18n.T(" Best to take one when travelling to a planet's surface.");
+        disgust_killers.desc += I18n.T(Tx.best_to_take_one_when_travelling_to);
         if (Dm.truthy(quirk_holder.equip_to_storage(disgust_killers, ITEM_SLOT_BACK, indirect_action: TRUE, del_on_fail: TRUE)))
-            to_chat(quirk_holder, span_info(I18n.T("You have[]been given some anti-emetic patches to assist in adjusting to planetary gravity.", spacer_account == null ? " " : I18n.T(" also "))));
+            to_chat(quirk_holder, span_info(I18n.T(Tx.you_have_been_given_some_anti_emetic, spacer_account == null ? " " : I18n.T(Tx.also))));
         return DmTask.CompletedTask;
     }
 
@@ -168,7 +169,7 @@ public partial class datum_quirk_spacer_born : datum_quirk
         Waiting.NoSleep(afflicted.add_mood_event("spacer", typeof(datum_mood_event_spacer_on_planet)));
         Waiting.NoSleep(afflicted.add_movespeed_modifier(typeof(datum_movespeed_modifier_spacer_on_planet)));
         afflicted.remove_status_effect(typeof(datum_status_effect_spacer)); // removes the wellness effect.
-        to_chat(afflicted, span_danger(I18n.T("You feel a bit sick under the gravity here.")));
+        to_chat(afflicted, span_danger(I18n.T(Tx.you_feel_a_bit_sick_under_the)));
     }
 
     /**
@@ -194,7 +195,7 @@ public partial class datum_quirk_spacer_born : datum_quirk
         Waiting.NoSleep(afflicted.add_mood_event("spacer", moodlet_picked));
         Waiting.NoSleep(afflicted.add_movespeed_modifier(movespeed_mod_picked));
         if (!Dm.truthy(skip_timers))
-            to_chat(afflicted, span_danger(I18n.T("You've been here for too long. The gravity really starts getting to you.")));
+            to_chat(afflicted, span_danger(I18n.T(Tx.youve_been_here_for_too_long_the)));
     }
 
     /**
@@ -229,7 +230,7 @@ public partial class datum_quirk_spacer_born : datum_quirk
         afflicted.remove_status_effect(typeof(datum_status_effect_spacer));
         afflicted.clear_mood_event("spacer");
         // Does not remove the movement modifier yet, it lingers until you fully recover
-        to_chat(afflicted, span_green(I18n.T("You start feeling better now that you're back in space.")));
+        to_chat(afflicted, span_green(I18n.T(Tx.you_start_feeling_better_now_that_youre)));
     }
 
     /**
@@ -250,7 +251,7 @@ public partial class datum_quirk_spacer_born : datum_quirk
         Waiting.NoSleep(afflicted.add_mood_event("spacer", typeof(datum_mood_event_spacer_in_space)));
         Waiting.NoSleep(afflicted.add_movespeed_modifier(typeof(datum_movespeed_modifier_spacer_in_space)));
         if (!Dm.truthy(skip_timers))
-            to_chat(afflicted, span_green(I18n.T("You feel better.")));
+            to_chat(afflicted, span_green(I18n.T(Tx.you_feel_better)));
     }
 
     /**
@@ -283,6 +284,6 @@ public partial class datum_quirk_spacer_born : datum_quirk
         Waiting.NoSleep(afflicted.add_mood_event("spacer", typeof(datum_mood_event_spacer_on_planet_low_grav)));
         Waiting.NoSleep(afflicted.add_movespeed_modifier(typeof(datum_movespeed_modifier_spacer_in_space)));
         if (!Dm.truthy(skip_timers) && !was_in_space)
-            to_chat(afflicted, span_green(I18n.T("You feel like you're back in space!")));
+            to_chat(afflicted, span_green(I18n.T(Tx.you_feel_like_youre_back_in_space)));
     }
 }

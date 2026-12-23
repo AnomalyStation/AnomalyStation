@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_riding_riding_vehicle;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,25 +46,25 @@ public partial class datum_component_riding_vehicle : datum_component_riding
         if (!Dm.truthy(keycheck(rider)))
         {
             if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
-                to_chat(rider, span_warning(I18n.T("[] has no key inserted!", movable_parent)));
+                to_chat(rider, span_warning(I18n.T(Tx.has_no_key_inserted, movable_parent)));
             return COMPONENT_RIDDEN_STOP_Z_MOVE;
         }
         if (HAS_TRAIT(rider, TRAIT_INCAPACITATED))
         {
             if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
-                to_chat(rider, span_warning(I18n.T("You cannot operate [] right now!", movable_parent)));
+                to_chat(rider, span_warning(I18n.T(Tx.you_cannot_operate_right_now, movable_parent)));
             return COMPONENT_RIDDEN_STOP_Z_MOVE;
         }
         if (Dm.truthy(Dm.bitand(ride_check_flags, RIDER_NEEDS_LEGS)) && HAS_TRAIT(rider, TRAIT_FLOORED))
         {
             if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
-                to_chat(rider, span_warning(I18n.T("You can't seem to manage that while unable to stand up enough to move []...", movable_parent)));
+                to_chat(rider, span_warning(I18n.T(Tx.you_cant_seem_to_manage_that_while, movable_parent)));
             return COMPONENT_RIDDEN_STOP_Z_MOVE;
         }
         if (Dm.truthy(Dm.bitand(ride_check_flags, RIDER_NEEDS_ARMS)) && HAS_TRAIT(rider, TRAIT_HANDS_BLOCKED))
         {
             if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
-                to_chat(rider, span_warning(I18n.T("You can't seem to hold onto [] to move it...", movable_parent)));
+                to_chat(rider, span_warning(I18n.T(Tx.you_cant_seem_to_hold_onto_to, movable_parent)));
             return COMPONENT_RIDDEN_STOP_Z_MOVE;
         }
 
@@ -82,7 +83,7 @@ public partial class datum_component_riding_vehicle : datum_component_riding
         {
             if (message_cooldown <= world.time)
             {
-                to_chat(user, span_warning(I18n.T("[] has no key inserted!", vehicle_parent)));
+                to_chat(user, span_warning(I18n.T(Tx.has_no_key_inserted, vehicle_parent)));
                 message_cooldown = world.time + 5 * SECONDS; // COOLDOWN_START(src, message_cooldown, 5 SECONDS)
             }
             return COMPONENT_DRIVER_BLOCK_MOVE;
@@ -93,14 +94,14 @@ public partial class datum_component_riding_vehicle : datum_component_riding
             if (Dm.truthy(Dm.bitand(ride_check_flags, UNBUCKLE_DISABLED_RIDER)))
             {
                 Waiting.NoSleep(vehicle_parent.unbuckle_mob(user, TRUE));
-                user.visible_message(span_danger(I18n.T("[] falls off \\the [].", user, vehicle_parent)),
-                    span_danger(I18n.T("You slip off \\the [] as your body slumps!", vehicle_parent)));
+                user.visible_message(span_danger(I18n.T(Tx.falls_off, user, vehicle_parent)),
+                    span_danger(I18n.T(Tx.you_slip_off_as_your_body_slumps, vehicle_parent)));
                 Waiting.NoSleep(user.Stun(3 * SECONDS));
             }
 
             if (message_cooldown <= world.time)
             {
-                to_chat(user, span_warning(I18n.T("You cannot operate \\the [] right now!", vehicle_parent)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_operate_right_now_2, vehicle_parent)));
                 message_cooldown = world.time + 5 * SECONDS;
             }
             return COMPONENT_DRIVER_BLOCK_MOVE;
@@ -111,14 +112,14 @@ public partial class datum_component_riding_vehicle : datum_component_riding
             if (Dm.truthy(Dm.bitand(ride_check_flags, UNBUCKLE_DISABLED_RIDER)))
             {
                 Waiting.NoSleep(vehicle_parent.unbuckle_mob(user, TRUE));
-                user.visible_message(span_danger(I18n.T("[] falls off \\the [].", user, vehicle_parent)),
-                    span_danger(I18n.T("You fall off \\the [] while trying to operate it while unable to stand!", vehicle_parent)));
+                user.visible_message(span_danger(I18n.T(Tx.falls_off, user, vehicle_parent)),
+                    span_danger(I18n.T(Tx.you_fall_off_while_trying_to_operate, vehicle_parent)));
                 Waiting.NoSleep(user.Stun(3 * SECONDS));
             }
 
             if (message_cooldown <= world.time)
             {
-                to_chat(user, span_warning(I18n.T("You can't seem to manage that while unable to stand up enough to move \\the []...", vehicle_parent)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_seem_to_manage_that_while_2, vehicle_parent)));
                 message_cooldown = world.time + 5 * SECONDS;
             }
             return COMPONENT_DRIVER_BLOCK_MOVE;
@@ -129,14 +130,14 @@ public partial class datum_component_riding_vehicle : datum_component_riding
             if (Dm.truthy(Dm.bitand(ride_check_flags, UNBUCKLE_DISABLED_RIDER)))
             {
                 Waiting.NoSleep(vehicle_parent.unbuckle_mob(user, TRUE));
-                user.visible_message(span_danger(I18n.T("[] falls off \\the [].", user, vehicle_parent)),
-                    span_danger(I18n.T("You fall off \\the [] while trying to operate it without being able to hold on!", vehicle_parent)));
+                user.visible_message(span_danger(I18n.T(Tx.falls_off, user, vehicle_parent)),
+                    span_danger(I18n.T(Tx.you_fall_off_while_trying_to_operate_2, vehicle_parent)));
                 Waiting.NoSleep(user.Stun(3 * SECONDS));
             }
 
             if (message_cooldown <= world.time)
             {
-                to_chat(user, span_warning(I18n.T("You can't seem to hold onto \\the [] to move it...", vehicle_parent)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_seem_to_hold_onto_to_2, vehicle_parent)));
                 message_cooldown = world.time + 5 * SECONDS;
             }
             return COMPONENT_DRIVER_BLOCK_MOVE;
@@ -170,7 +171,7 @@ public partial class datum_component_riding_vehicle : datum_component_riding
         }
         if (!Dm.truthy(turf_check(next, current)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] can not go onto []!", movable_parent, next)));
+            to_chat(user, span_warning(I18n.T(Tx.can_not_go_onto, movable_parent, next)));
             return null;
         }
         if (!Dm.truthy(Process_Spacemove(direction)) || !isturf(movable_parent.loc))
@@ -297,7 +298,7 @@ public partial class datum_component_riding_vehicle_scooter_skateboard : datum_c
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_notice(I18n.T("Going slow and nice at [] speed will prevent crashing into things.", EXAMINE_HINT("walk"))));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.going_slow_and_nice_at_speed_will, EXAMINE_HINT("walk"))));
     }
 
     // tg: code/datums/components/riding/riding_vehicle.dm:236
@@ -490,7 +491,7 @@ public partial class datum_component_riding_vehicle_secway : datum_component_rid
         {
             if (message_cooldown <= world.time) // COOLDOWN_FINISHED(src, message_cooldown)
             {
-                the_secway.visible_message(span_warning(I18n.T("[] sputters and refuses to move!", the_secway)));
+                the_secway.visible_message(span_warning(I18n.T(Tx.sputters_and_refuses_to_move, the_secway)));
                 playsound(get_turf(the_secway), Dm.resource("sound/effects/stall.ogg"), 70);
                 message_cooldown = world.time + 0.75f * SECONDS; // COOLDOWN_START(src, message_cooldown, 0.75 SECONDS)
             }

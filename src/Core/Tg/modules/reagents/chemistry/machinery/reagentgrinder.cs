@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_reagentgrinder;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
@@ -94,7 +95,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
         }
         else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.nchor, Dm.truthy(anchored) ? "Una" : "A");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -111,7 +112,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!Dm.truthy(in_range(user, this)) && !issilicon(user) && !isobserver(user))
         {
-            Dm.append(dot, span_warning(I18n.T("You're too far away to examine []'s contents and display!", this)));
+            Dm.append(dot, span_warning(I18n.T(Tx.youre_too_far_away_to_examine_s, this)));
             return dot;
         }
 
@@ -133,36 +134,36 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
         }
         if (Dm.truthy(to_process.len))
         {
-            Dm.append(dot, span_notice(I18n.T("Currently holding:")));
+            Dm.append(dot, span_notice(I18n.T(Tx.currently_holding)));
             foreach (object target_name in Dm.each(to_process))
-                Dm.append(dot, span_notice(I18n.T("[] []", to_process[target_name], target_name)));
-            Dm.append(dot, span_notice(I18n.T("Filled to <b>[]%</b> capacity.", round((total_weight / Dm.num(maximum_weight)) * 100))));
+                Dm.append(dot, span_notice(I18n.T(Tx.text, to_process[target_name], target_name)));
+            Dm.append(dot, span_notice(I18n.T(Tx.filled_to_capacity, round((total_weight / Dm.num(maximum_weight)) * 100))));
         }
 
         if (!QDELETED(beaker))
         {
             datum_reagents beaker_reagents = beaker.reagents as datum_reagents;
-            Dm.append(dot, span_notice(I18n.T("A beaker of <b>[]u</b> capacity is present. Contains:", beaker_reagents.maximum_volume)));
+            Dm.append(dot, span_notice(I18n.T(Tx.a_beaker_of_u_capacity_is_present, beaker_reagents.maximum_volume)));
             if (Dm.truthy(beaker_reagents.total_volume))
             {
                 foreach (datum_reagent reg in Dm.each_cast<datum_reagent>(beaker_reagents.reagent_list))
-                    Dm.append(dot, span_notice(I18n.T("[]u of []", round(Dm.num(reg.volume), CHEMICAL_VOLUME_ROUNDING), reg.name)));
+                    Dm.append(dot, span_notice(I18n.T(Tx.u_of, round(Dm.num(reg.volume), CHEMICAL_VOLUME_ROUNDING), reg.name)));
             }
             else
-                Dm.append(dot, span_notice(I18n.T("Nothing.")));
-            Dm.append(dot, span_notice(I18n.T("[] with empty hand to remove beaker.", EXAMINE_HINT("Right click"))));
+                Dm.append(dot, span_notice(I18n.T(Tx.nothing)));
+            Dm.append(dot, span_notice(I18n.T(Tx.with_empty_hand_to_remove_beaker, EXAMINE_HINT("Right click"))));
         }
         else
-            Dm.append(dot, span_warning(I18n.T("It's missing a beaker.")));
+            Dm.append(dot, span_warning(I18n.T(Tx.its_missing_a_beaker)));
 
-        Dm.append(dot, span_notice(I18n.T("You can drag a storage item to dump its contents in the grinder.")));
+        Dm.append(dot, span_notice(I18n.T(Tx.you_can_drag_a_storage_item_to)));
         if (Dm.truthy(anchored))
-            Dm.append(dot, span_notice(I18n.T("It can be [] loose.", EXAMINE_HINT("wrenched"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.it_can_be_loose, EXAMINE_HINT("wrenched"))));
         else
-            Dm.append(dot, span_warning(I18n.T("Needs to be [] in place to work.", EXAMINE_HINT("wrenched"))));
-        Dm.append(dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
+            Dm.append(dot, span_warning(I18n.T(Tx.needs_to_be_in_place_to_work, EXAMINE_HINT("wrenched"))));
+        Dm.append(dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
         if (Dm.truthy(panel_open))
-            Dm.append(dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT("pried"))));
+            Dm.append(dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT("pried"))));
         return dot;
     }
 
@@ -251,7 +252,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
             // Nothing would come from grinding or juicing
             if (!Dm.truthy(length(await ingredient.grind_results())) && !Dm.truthy((ingredient.reagents as datum_reagents)?.total_volume))
             {
-                to_chat(user, span_warning(I18n.T("You cannot grind/juice [] into reagents!", ingredient)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_grind_juice_into_reagents, ingredient)));
                 continue;
             }
 
@@ -280,7 +281,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
         {
             if (Dm.num(weapon.w_class) + total_weight > Dm.num(maximum_weight))
             {
-                to_chat(user, span_warning(I18n.T("[] is too big to fit into [].", weapon, this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_too_big_to_fit_into, weapon, this)));
                 continue;
             }
 
@@ -290,7 +291,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
 
             total_weight += Dm.num(weapon.w_class);
             items_transfered += 1;
-            to_chat(user, span_notice(I18n.T("[] was loaded into [].", weapon, this)));
+            to_chat(user, span_notice(I18n.T(Tx.was_loaded_into, weapon, this)));
         }
 
         return items_transfered;
@@ -306,7 +307,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
         if (is_reagent_container(tool) && Dm.truthy(tool.is_open_container()))
         {
             await replace_beaker(user, tool as obj_item_reagent_containers);
-            to_chat(user, span_notice(I18n.T("You add [] to [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_add_to, tool, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -333,10 +334,10 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
             object items_added = await load_items(user, to_add);
             if (!Dm.truthy(items_added))
             {
-                to_chat(user, span_warning(I18n.T("No items were added.")));
+                to_chat(user, span_warning(I18n.T(Tx.no_items_were_added)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(user, span_notice(I18n.T("[] items were added from [] to [].", items_added, tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.items_were_added_from_to, items_added, tool, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -345,21 +346,21 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
         {
             if (tool.atom_storage != null && Dm.truthy(length(tool.contents))) //anything that has internal storage would be too much recursion for us to handle
             {
-                to_chat(user, span_notice(I18n.T("Drag this item onto [] to dump its contents, or empty it to grind the container.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.drag_this_item_onto_to_dump_its, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             //add the items
             if (!Dm.truthy(await load_items(user, Dm.list(tool))))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("[] was added to [].", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.was_added_to, tool, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         //ask player to drag stuff into grinder
         else if (tool.atom_storage != null)
         {
-            to_chat(user, span_warning(I18n.T("You must drag & dump contents of [] into [].", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_drag_dump_contents_of_into, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -421,7 +422,7 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
             Dm.append(contents_to_dump, to_dump);
         }
 
-        to_chat(user, span_notice(I18n.T("You dumped [] items from [] into [].", Waiting.NoSleep(load_items(user, contents_to_dump)), storage.parent, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_dumped_items_from_into, Waiting.NoSleep(load_items(user, contents_to_dump)), storage.parent, this)));
 
         return STORAGE_DUMP_HANDLED;
     }
@@ -583,16 +584,16 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
             {
                 if (!Dm.truthy(await ingredient.juice(beaker_reagents, user)))
                 {
-                    to_chat(user, span_danger(I18n.T("[] shorts out as it tries to juice up [], and transfers it back to storage.", this, ingredient)));
+                    to_chat(user, span_danger(I18n.T(Tx.shorts_out_as_it_tries_to_juice, this, ingredient)));
                     continue;
                 }
             }
             else if (!Dm.truthy(await ingredient.grind(beaker_reagents, user)))
             {
                 if (isstack(ingredient))
-                    to_chat(user, span_notice(I18n.T("[] attempts to grind as many pieces of [] as possible.", this, ingredient)));
+                    to_chat(user, span_notice(I18n.T(Tx.attempts_to_grind_as_many_pieces_of, this, ingredient)));
                 else
-                    to_chat(user, span_danger(I18n.T("[] shorts out as it tries to grind up [], and transfers it back to storage.", this, ingredient)));
+                    to_chat(user, span_danger(I18n.T(Tx.shorts_out_as_it_tries_to_grind, this, ingredient)));
                 continue;
             }
 

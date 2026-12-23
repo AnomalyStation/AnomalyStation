@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_boulder_processing_refinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -138,7 +139,7 @@ public partial class obj_machinery_bouldertech_refinery : obj_machinery_bouldert
     public override async DmTask<object> plunger_act(obj_item_plunger attacking_plunger = null, mob_living user = null, object reinforced = null)
     {
         object dot = await base.plunger_act(attacking_plunger, user, reinforced);
-        balloon_alert(user, I18n.T("emptying..."));
+        balloon_alert(user, I18n.T(Tx.emptying));
         if (Dm.truthy(await do_after(user, 2 * SECONDS, this)))
         {
             datum_reagents holder = (datum_reagents)reagents;
@@ -228,7 +229,7 @@ public partial class obj_machinery_bouldertech_refinery_smelter : obj_machinery_
     // tg: code/modules/mining/boulder_processing/refinery.dm:165
     public override async DmTask gib_mob(mob_living rockman = null)
     {
-        rockman.visible_message(span_warning(I18n.T("[] is processed by []!", rockman, this)), span_userdanger(I18n.T("You get melted into rock by []!", this)));
+        rockman.visible_message(span_warning(I18n.T(Tx.is_processed_by, rockman, this)), span_userdanger(I18n.T(Tx.you_get_melted_into_rock_by, this)));
         rockman.investigate_log(Dm.text("was melted by [] for having the MOB_MINERAL mob biotype", this), INVESTIGATE_DEATHS);
         await rockman.dust();
     }

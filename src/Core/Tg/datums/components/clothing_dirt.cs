@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_clothing_dirt;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,7 +79,7 @@ public partial class datum_component_clothing_dirt : datum_component
         mob_living_carbon wearer = clothing.loc as mob_living_carbon;
         if (Dm.truthy(wearer.is_blind()) && !Dm.truthy(wearer.is_blind_from(EYES_COVERED)))
             return null;
-        to_chat(wearer, span_warning(I18n.T("It's hard to see with all the stuff covering your []...", clothing.name)));
+        to_chat(wearer, span_warning(I18n.T(Tx.its_hard_to_see_with_all_the, clothing.name)));
         return null;
     }
 
@@ -109,7 +110,7 @@ public partial class datum_component_clothing_dirt : datum_component
     {
         obj_item_clothing clothing = parent as obj_item_clothing;
         if (dirtiness > 0)
-            Dm.append(ref examine_list, span_warning(I18n.T("It appears to be covered in something. []", clothing.tint >= TINT_MILD ? I18n.T("Won't see much while wearing it until you wash it off.") : I18n.T("Any more and you might struggle to see through it."))));
+            Dm.append(ref examine_list, span_warning(I18n.T(Tx.it_appears_to_be_covered_in_something, clothing.tint >= TINT_MILD ? I18n.T(Tx.wont_see_much_while_wearing_it_until) : I18n.T(Tx.any_more_and_you_might_struggle_to))));
     }
 
     // tg: code/datums/components/clothing_dirt.dm:82
@@ -236,8 +237,8 @@ public partial class datum_component_clothing_dirt : datum_component
         remove_tint(FALSE);
         dirtiness = Dm.min(3, dirtiness + Dm.num(rand(2, 3)));
         apply_tint(TRUE);
-        user.visible_message(span_danger(I18n.T("[] sprays [] into the face of []!", user, spraycan, wearer)));
-        to_chat(wearer, span_userdanger(I18n.T("[] sprays [] into your face!", user, spraycan)));
+        user.visible_message(span_danger(I18n.T(Tx.sprays_into_the_face_of, user, spraycan, wearer)));
+        to_chat(wearer, span_userdanger(I18n.T(Tx.sprays_into_your_face, user, spraycan)));
         return COMPONENT_CANCEL_SPRAYPAINT;
     }
 

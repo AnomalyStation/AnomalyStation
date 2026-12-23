@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_oven;
 
 namespace Anomaly.Core.Tg;
 
@@ -122,7 +123,7 @@ public partial class obj_machinery_oven : obj_machinery
                     if (HAS_TRAIT(smeller, TRAIT_ANOSMIA))
                         Dm.append(ref asomnia_hadders, smeller);
                 }
-                visible_message(span_danger(I18n.T("You smell a burnt smell coming from []!", this)), ignored_mobs: asomnia_hadders);
+                visible_message(span_danger(I18n.T(Tx.you_smell_a_burnt_smell_coming_from, this)), ignored_mobs: asomnia_hadders);
             }
         }
         set_smoke_state(worst_cooked_food_state);
@@ -143,7 +144,7 @@ public partial class obj_machinery_oven : obj_machinery
         if (!Dm.truthy(await user.transferItemToLoc(tool, this, silent: FALSE)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You put [] in [].", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_put_in, tool, this)));
         add_tray_to_oven((obj_item_plate)tool, user);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -203,7 +204,7 @@ public partial class obj_machinery_oven : obj_machinery
         {
             playsound(this, Dm.resource("sound/machines/oven/oven_open.ogg"), 75, TRUE);
             set_smoke_state(OVEN_SMOKE_STATE_NONE);
-            to_chat(user, span_notice(I18n.T("You open [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_open, this)));
             end_processing();
             if (used_tray != null)
                 used_tray.vis_flags = Dm.bitand(used_tray.vis_flags, Dm.bitnot(VIS_HIDE));
@@ -211,7 +212,7 @@ public partial class obj_machinery_oven : obj_machinery
         else
         {
             playsound(this, Dm.resource("sound/machines/oven/oven_close.ogg"), 75, TRUE);
-            to_chat(user, span_notice(I18n.T("You close [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_close, this)));
             if (used_tray != null)
             {
                 begin_processing();
@@ -240,7 +241,7 @@ public partial class obj_machinery_oven : obj_machinery
         {
             playsound(this, Dm.resource("sound/machines/oven/oven_open.ogg"), 75, TRUE);
             set_smoke_state(OVEN_SMOKE_STATE_NONE);
-            to_chat(user, span_notice(I18n.T("You open [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_open, this)));
             end_processing();
             if (used_tray != null)
                 used_tray.vis_flags = Dm.bitand(used_tray.vis_flags, Dm.bitnot(VIS_HIDE));
@@ -248,7 +249,7 @@ public partial class obj_machinery_oven : obj_machinery
         else
         {
             playsound(this, Dm.resource("sound/machines/oven/oven_close.ogg"), 75, TRUE);
-            to_chat(user, span_notice(I18n.T("You close [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_close, this)));
             if (used_tray != null)
             {
                 begin_processing();
@@ -366,14 +367,14 @@ public partial class obj_item_plate_oven_tray : obj_item_plate
 
         if (Dm.length(contents) >= max_items)
         {
-            balloon_alert(user, I18n.T("it's full!"));
+            balloon_alert(user, I18n.T(Tx.its_full));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (item is not obj_item_storage_bag_tray)
         {
             // Non-tray dumping requires a do_after
-            to_chat(user, span_notice(I18n.T("You start dumping out the contents of [] into []...", item, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_dumping_out_the_contents_of, item, this)));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: item)))
                 return ITEM_INTERACT_BLOCKING;
         }
@@ -393,7 +394,7 @@ public partial class obj_item_plate_oven_tray : obj_item_plate
         }
         if (Dm.truthy(loaded))
         {
-            to_chat(user, span_notice(I18n.T("You insert [] item\\s into [].", loaded, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_item_into, loaded, this)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }

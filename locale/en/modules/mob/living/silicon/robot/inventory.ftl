@@ -1,0 +1,11 @@
+that-module-is-already-activated = That module is already activated.
+all-modules-are-disabled = All modules are disabled!
+deactivate-a-module-first = Deactivate a module first!
+you-cant-drop-your-module = You can't drop your { $a1 } module.
+sounds-an-alarm-critical-error-all-modul = { $a1 } sounds an alarm! "CRITICAL ERROR: ALL modules OFFLINE."
+critical-error-built-in-security-camera = CRITICAL ERROR: Built in security camera OFFLINE.
+critical-error-all-modules-offline = CRITICAL ERROR: ALL modules OFFLINE.
+sounds-an-alarm-system-error-module-offl = { $a1 } sounds an alarm! "SYSTEM ERROR: Module { $a2 } OFFLINE."
+system-error-module-offline = SYSTEM ERROR: Module { $a1 } OFFLINE.
+you-hear-your-built-in-security-camera = You hear your built in security camera focus adjust as it comes back online!
+error-cleared-module-back-online = ERROR CLEARED: Module { $a1 } back online.

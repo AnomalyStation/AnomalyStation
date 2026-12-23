@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_bounties_mecha;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_bounty_item_mech : datum_bounty_item
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        description = I18n.T("Upper management has requested holodiagnostic scans of \\a [] mech be sent as soon as possible. A <b>diagnostic holoscan</b> can be generated from inside a new mecha. Ship it to receive a large payment.", name);
+        description = I18n.T(Tx.upper_management_has_requested_holodiagn, name);
     }
 
     // tg: code/modules/cargo/bounties/mecha.dm:10
@@ -29,7 +30,7 @@ public partial class datum_bounty_item_mech : datum_bounty_item
             return dot;
 
         if (shipped is obj_vehicle_sealed_mecha)
-            shipped.balloon_alert_to_viewers(I18n.T("make diagnostic from inside!"));
+            shipped.balloon_alert_to_viewers(I18n.T(Tx.make_diagnostic_from_inside));
 
         var diagnostic_sheet = shipped as obj_item_mecha_diagnostic;
         if (diagnostic_sheet?.mech_data == null)

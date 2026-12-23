@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_chaplain_chaplain_vorpal_scythe;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_shard_scythe : obj_item
         if (scythe.empowerment >= obj_item_vorpalscythe.SCYTHE_SATED)
             return await base.Retract();
 
-        to_chat(owner, span_userdanger(I18n.T("[] tears into you for your unworthy display of arrogance!", scythe)));
+        to_chat(owner, span_userdanger(I18n.T(Tx.tears_into_you_for_your_unworthy_display, scythe)));
         playsound(owner, Dm.resource("sound/effects/magic/demon_attack1.ogg"), 50, TRUE);
         await owner.apply_damage(25, BRUTE, hand, wound_bonus: 10, sharpness: SHARP_EDGED);
         return await base.Retract();
@@ -59,16 +60,16 @@ public partial class obj_item_vorpalscythe : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("You can perform a death knell using [] on a human with Right-Click. If they were sentient (whether currently or at some point), [] is empowered on a successful death knell.", this, this)));
-        Dm.append(ref dot, span_notice(I18n.T("[] seems to have quite a bit of reach. You might be able to hit things from further away.", this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_perform_a_death_knell_using, this, this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.seems_to_have_quite_a_bit_of, this)));
 
         float current_empowerment = empowerment;
         if (current_empowerment == SCYTHE_EMPOWERED)
-            Dm.append(ref dot, span_notice(I18n.T("[] is empowered and humming with energy.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_empowered_and_humming_with_energy, this)));
         else if (current_empowerment == SCYTHE_SATED)
-            Dm.append(ref dot, span_notice(I18n.T("[] is sated, but still demands more. Perform the death knell!", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_sated_but_still_demands_more_perform, this)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("[] is still. Anticipating the strike. Best not anger it by denying it the opportuntiy to taste blood.", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_still_anticipating_the_strike_best_no, this)));
         return dot;
     }
 
@@ -123,7 +124,7 @@ public partial class obj_item_vorpalscythe : obj_item
 
         if (HAS_TRAIT(potential_reaping, TRAIT_NODISMEMBER))
         {
-            to_chat(user, span_warning(I18n.T("You do not think you can behead this creature...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_do_not_think_you_can_behead)));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
@@ -133,7 +134,7 @@ public partial class obj_item_vorpalscythe : obj_item
         reaped_head = potential_reaping.get_bodypart(check_zone(user.zone_selected) as string) as obj_item_bodypart_head;
         if (reaped_head == null)
         {
-            to_chat(user, span_warning(I18n.T("There is no head to reap.")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_head_to_reap)));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         head_name = reaped_head.name;
@@ -145,19 +146,19 @@ public partial class obj_item_vorpalscythe : obj_item
         {
             if (HAS_TRAIT(potential_reaping, TRAIT_LESSER_HUMANOID))
             {
-                to_chat(user, span_warning(I18n.T("A pointless existence. You'll get no benefit from this death knell beyond the satisfaction of beheading this foul thing.")));
+                to_chat(user, span_warning(I18n.T(Tx.a_pointless_existence_youll_get_no_benef)));
                 potential_empowerment = SCYTHE_WEAK;
             }
             else
             {
-                to_chat(user, span_warning(I18n.T("This soul is almost nonexistent. But [] can still gain something from this sacrifice. A puppet.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.this_soul_is_almost_nonexistent_but_can, this)));
                 potential_empowerment = SCYTHE_SATED;
             }
         }
 
         float death_knell_speed_mod = 1;
 
-        potential_reaping.visible_message(span_danger(I18n.T("[] begins to raise [] above []'s [].", user, this, potential_reaping, head_name)), span_userdanger(I18n.T("[] begins to raise [], aiming to slice off your []!", user, this, head_name)));
+        potential_reaping.visible_message(span_danger(I18n.T(Tx.begins_to_raise_above_s, user, this, potential_reaping, head_name)), span_userdanger(I18n.T(Tx.begins_to_raise_aiming_to_slice_off, user, this, head_name)));
         if (IS_UNCONSCIOUS(potential_reaping) || HAS_TRAIT(potential_reaping, TRAIT_INCAPACITATED)) //if the victim is incapacitated (due to paralysis, a stun, being in staminacrit, etc.), critted, unconscious, or dead, it's much easier to properly behead
             death_knell_speed_mod *= 0.5f;
         if (!Dm.eq(potential_reaping.stat, DEAD) && Dm.truthy(potential_reaping.has_status_effect(typeof(datum_status_effect_jitter)))) //jittering will make it harder to perform the death knell, even if they're still
@@ -173,15 +174,15 @@ public partial class obj_item_vorpalscythe : obj_item
         {
             playsound(get_turf(potential_reaping), Dm.resource("sound/items/weapons/bladeslice.ogg"), 250, TRUE);
             await reaped_head.dismember();
-            user.visible_message(span_danger(I18n.T("[] swings [] down, slicing []'s [] clean off! You think [] may have grown stronger!", user, this, potential_reaping, head_name, this)), span_notice(I18n.T("As you perform the death knell on [], [] gains power! For a time...", potential_reaping, this)));
+            user.visible_message(span_danger(I18n.T(Tx.swings_down_slicing_s_clean_off_you, user, this, potential_reaping, head_name, this)), span_notice(I18n.T(Tx.as_you_perform_the_death_knell_on, potential_reaping, this)));
             if (potential_empowerment == SCYTHE_SATED) //We don't want actual player heads to go wandering off, but it'll be funny if a bunch of monkeyhuman heads started floating around
             {
                 await reaped_head.AddComponent(typeof(datum_component_haunted_item),
                     Dm.named("haunt_color", "#7be595"),
                     Dm.named("haunt_duration", 1 * MINUTES),
                     Dm.named("aggro_radius", null),
-                    Dm.named("spawn_message", span_revenwarning(I18n.T("[] shudders and rises up into the air in a pale green nimbus!", reaped_head))),
-                    Dm.named("despawn_message", span_revenwarning(I18n.T("[] falls back to the ground, stationary once more.", reaped_head))),
+                    Dm.named("spawn_message", span_revenwarning(I18n.T(Tx.shudders_and_rises_up_into_the_air, reaped_head))),
+                    Dm.named("despawn_message", span_revenwarning(I18n.T(Tx.falls_back_to_the_ground_stationary_once, reaped_head))),
                     Dm.named("throw_force_bonus", 0),
                     Dm.named("throw_force_max", 0));
             }

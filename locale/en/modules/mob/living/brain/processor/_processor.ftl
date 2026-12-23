@@ -1,0 +1,9 @@
+cant-do-that-while-incapacitated-or-dead = Can't do that while incapacitated or dead!
+your-radio-is-disabled = Your radio is disabled!
+radio-is-now-receiving-broadcast = Radio is now receiving broadcast.
+radio-is-no-longer-receiving-broadcast = Radio is no longer receiving broadcast.
+indicates-that-there-is-no-mind-present = \The { $a1 } indicates that there is no mind present!
+indicates-that-their-mind-is-completely = \The { $a1 } indicates that their mind is completely unresponsive!
+indicates-that-their-mind-is-currently-i = \The { $a1 } indicates that their mind is currently inactive.
+indicates-that-their-mind-has-no-will = \The { $a1 } indicates that their mind has no will to live!
+indicates-that-the-brain-is-dead = \The { $a1 } indicates that the brain is dead!

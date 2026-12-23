@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_boomerang;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,9 +132,9 @@ public partial class datum_component_boomerang : datum_component
             last_boomerang_throw = world.time + BOOMERANG_REBOUND_INTERVAL;
         }
         true_parent.visible_message(
-            span_danger(I18n.T("[] is flying back at []!", true_parent, thrown_by)),
-            span_danger(I18n.T("You see [] fly back at you!", true_parent)),
-            span_hear(I18n.T("You hear an aerodynamic woosh!"))
+            span_danger(I18n.T(Tx.is_flying_back_at, true_parent, thrown_by)),
+            span_danger(I18n.T(Tx.you_see_fly_back_at_you, true_parent)),
+            span_hear(I18n.T(Tx.you_hear_an_aerodynamic_woosh))
         );
     }
 }

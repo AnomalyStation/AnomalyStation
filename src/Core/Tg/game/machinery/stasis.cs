@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_stasis;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_machinery_stasis : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click to [] the machine.", Dm.truthy(stasis_enabled) ? I18n.T("turn off") : I18n.T("turn on"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_the_machine, Dm.truthy(stasis_enabled) ? I18n.T(Tx.turn_off) : I18n.T(Tx.turn_on))));
         return dot;
     }
 
@@ -79,9 +80,9 @@ public partial class obj_machinery_stasis : obj_machinery
         stasis_enabled = Dm.not(stasis_enabled);
         stasis_can_toggle = world.time + STASIS_TOGGLE_COOLDOWN;
         playsound(this, Dm.resource("sound/machines/click.ogg"), 60, TRUE);
-        user.visible_message(span_notice(Dm.truthy(stasis_enabled) ? I18n.T("\\The [] powers on.", this) : I18n.T("\\The [] shuts down.", this)),
-            span_notice(Dm.truthy(stasis_enabled) ? I18n.T("You power on \\the [].", this) : I18n.T("You shut down \\the [].", this)),
-            span_hear(Dm.truthy(stasis_enabled) ? I18n.T("You hear a nearby machine power on.") : I18n.T("You hear a nearby machine shut down.")));
+        user.visible_message(span_notice(Dm.truthy(stasis_enabled) ? I18n.T(Tx.powers_on, this) : I18n.T(Tx.shuts_down, this)),
+            span_notice(Dm.truthy(stasis_enabled) ? I18n.T(Tx.you_power_on, this) : I18n.T(Tx.you_shut_down, this)),
+            span_hear(Dm.truthy(stasis_enabled) ? I18n.T(Tx.you_hear_a_nearby_machine_power_on) : I18n.T(Tx.you_hear_a_nearby_machine_shut_down)));
         play_power_sound();
         update_appearance();
         return CLICK_ACTION_SUCCESS;

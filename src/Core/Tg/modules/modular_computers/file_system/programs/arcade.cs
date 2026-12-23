@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_arcade;
 
 namespace Anomaly.Core.Tg;
 
@@ -180,21 +181,21 @@ public partial class datum_computer_file_program_arcade : datum_computer_file_pr
             case "Dispense_Tickets":
                 if (Dm.num(computer.stored_paper) <= 0)
                 {
-                    to_chat(gamer, span_notice(I18n.T("Printer is out of paper.")));
+                    to_chat(gamer, span_notice(I18n.T(Tx.printer_is_out_of_paper)));
                     return dot;
                 }
                 else
                 {
-                    computer.visible_message(span_notice(I18n.T("\\The [] prints out paper.", computer)));
+                    computer.visible_message(span_notice(I18n.T(Tx.prints_out_paper, computer)));
                     if (ticket_count >= 1)
                     {
                         Dm.@new<obj_item_stack_arcadeticket>(get_turf(computer));
-                        to_chat(gamer, span_notice(I18n.T("[] dispenses a ticket!", computer)));
+                        to_chat(gamer, span_notice(I18n.T(Tx.dispenses_a_ticket, computer)));
                         ticket_count -= 1;
                         computer.stored_paper = Dm.num(computer.stored_paper) - 1;
                     }
                     else
-                        to_chat(gamer, span_notice(I18n.T("You don't have any stored tickets!")));
+                        to_chat(gamer, span_notice(I18n.T(Tx.you_dont_have_any_stored_tickets)));
                     return TRUE;
                 }
             case "Start_Game":

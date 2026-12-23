@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_shuttle_events_player_controlled;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled
         ADD_TRAIT(new_mob, TRAIT_STASIS, GetType());
         post_spawn(new_mob);
         var chosen_one = await SSpolling.poll_ghost_candidates(
-            I18n.T("[] (Warning: you will not be able to return to your body!)", ghost_alert_string),
+            I18n.T(Tx.warning_you_will_not_be_able_to, ghost_alert_string),
             check_jobban: role_type,
             poll_time: 10 * SECONDS,
             alert_pic: new_mob,
@@ -96,7 +97,7 @@ public partial class datum_shuttle_event_simple_spawner_player_controlled_human_
     {
         object dot = base.activate();
 
-        minor_announce(I18n.T("We're sending you our bravest interns, please let them in when they arrive."),
+        minor_announce(I18n.T(Tx.were_sending_you_our_bravest_interns_ple),
             title: "Emergency Shuttle", alert: TRUE);
         return dot;
     }

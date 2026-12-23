@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery__machinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -739,7 +740,7 @@ public partial class obj_machinery : obj
 
         if (Dm.truthy(Dm.bitand(interaction_flags_machine, INTERACT_MACHINE_REQUIRES_SIGHT)) && Dm.truthy(user.is_blind()))
         {
-            to_chat(user, span_warning(I18n.T("This machine requires sight to use.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_machine_requires_sight_to_use)));
             return FALSE;
         }
 
@@ -784,9 +785,9 @@ public partial class obj_machinery : obj
 
         string ending = Dm.truthy(damage) ? "." : Dm.text(", []!", no_damage_feedback);
         living_user.visible_message(
-            span_danger(I18n.T("[] smashes [] with [] [][]", living_user, this, living_user.p_their(), hit_with_what_noun, ending)),
-            span_danger(I18n.T("You smash [] with your [][]", this, hit_with_what_noun, ending)),
-            span_hear(I18n.T("You hear a [].", Dm.truthy(damage) ? "smash" : "thud")),
+            span_danger(I18n.T(Tx.smashes_with, living_user, this, living_user.p_their(), hit_with_what_noun, ending)),
+            span_danger(I18n.T(Tx.you_smash_with_your, this, hit_with_what_noun, ending)),
+            span_hear(I18n.T(Tx.you_hear_a, Dm.truthy(damage) ? "smash" : "thud")),
             COMBAT_MESSAGE_RANGE);
         return TRUE;
     }
@@ -860,7 +861,7 @@ public partial class obj_machinery : obj
         update_last_used(user);
         if (isAI(user) && !SScameras.is_visible_by_cameras(get_turf(this))) //We check if they're an AI specifically here, so borgs/adminghosts/human wand can still access off-camera stuff.
         {
-            to_chat(user, span_warning(I18n.T("You can no longer connect to this device!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_can_no_longer_connect_to_this)));
             return FALSE;
         }
         return await base.ui_act(action, @params, ui, state);
@@ -947,7 +948,7 @@ public partial class obj_machinery : obj
             return Dm.truthy(deconstruct_on_fail) ? await default_deconstruction_crowbar(user, crowbar) : ITEM_INTERACT_BLOCKING;
 
         crowbar.play_tool_sound(this, 50);
-        user.visible_message(span_notice(I18n.T("[] pries open [].", user, this)), span_notice(I18n.T("You pry open [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.pries_open, user, this)), span_notice(I18n.T(Tx.you_pry_open, this)));
         await open_machine(density_to_set: open_density);
         if (Dm.truthy(close_after_pry)) //Should it immediately close after prying? (If not, it must be closed elsewhere)
             await close_machine(density_to_set: closed_density);
@@ -1183,7 +1184,7 @@ public partial class obj_machinery : obj
 
         screwdriver.play_tool_sound(this, 50);
         toggle_panel_open();
-        balloon_alert(user, I18n.T("maintenance hatch []", Dm.truthy(panel_open) ? "opened" : "closed"));
+        balloon_alert(user, I18n.T(Tx.maintenance_hatch, Dm.truthy(panel_open) ? "opened" : "closed"));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -1195,7 +1196,7 @@ public partial class obj_machinery : obj
 
         wrench.play_tool_sound(this, 50);
         await setDir(turn(dir, -90));
-        to_chat(user, span_notice(I18n.T("You rotate [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_rotate, this)));
         if (Dm.truthy(this._listen_lookup?[COMSIG_MACHINERY_DEFAULT_ROTATE_WRENCH]))
             this._SendSignal(COMSIG_MACHINERY_DEFAULT_ROTATE_WRENCH, Dm.list(this, user, wrench));
         return ITEM_INTERACT_SUCCESS;
@@ -1315,7 +1316,7 @@ public partial class obj_machinery : obj
                     physical_part = primary_part_base as obj;
 
                 replacer_tool.atom_storage.attempt_insert(physical_part as obj_item, user, @override: TRUE, force: STORAGE_SOFT_LOCKED, messages: FALSE);
-                to_chat(user, span_notice(I18n.T("[] replaced with [].", capitalize(physical_part.name), secondary_part_name)));
+                to_chat(user, span_notice(I18n.T(Tx.replaced_with, capitalize(physical_part.name), secondary_part_name)));
                 shouldplaysound = true; //Only play the sound when parts are actually replaced!
                 break;
             }
@@ -1382,7 +1383,7 @@ public partial class obj_machinery : obj
             }
         }
 
-        string text = span_notice(I18n.T("It contains the following parts:"));
+        string text = span_notice(I18n.T(Tx.it_contains_the_following_parts));
         foreach (object component_part in Dm.each(part_count))
         {
             string part_name;
@@ -1403,7 +1404,7 @@ public partial class obj_machinery : obj
                 icon_state = part.icon_state;
             }
             //merge icon & name into text
-            text += span_notice(Dm.text("[] []", icon2html(html_icon, user, icon_state), I18n.T("[] []\\s.", part_count[component_part], part_name)));
+            text += span_notice(Dm.text("[] []", icon2html(html_icon, user, icon_state), I18n.T(Tx.text, part_count[component_part], part_name)));
         }
 
         return text;
@@ -1414,16 +1415,16 @@ public partial class obj_machinery : obj
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
-            Dm.append(ref dot, span_notice(I18n.T("It looks broken and non-functional.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_broken_and_non_functional)));
         if (!Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
         {
             float healthpercent = Dm.num(Dm.div(atom_integrity, max_integrity)) * 100;
             if (healthpercent >= 50 && healthpercent <= 99)
-                Dm.append(ref dot, I18n.T("It looks slightly damaged."));
+                Dm.append(ref dot, I18n.T(Tx.it_looks_slightly_damaged));
             else if (healthpercent >= 25 && healthpercent <= 50)
-                Dm.append(ref dot, I18n.T("It appears heavily damaged."));
+                Dm.append(ref dot, I18n.T(Tx.it_appears_heavily_damaged));
             else if (healthpercent >= 0 && healthpercent <= 25)
-                Dm.append(ref dot, span_warning(I18n.T("It's falling apart!")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_falling_apart)));
         }
         return dot;
     }
@@ -1431,7 +1432,7 @@ public partial class obj_machinery : obj
     // tg: code/game/machinery/_machinery.dm:1252
     public override object examine_descriptor(mob user = null)
     {
-        return I18n.T("machine");
+        return I18n.T(Tx.machine);
     }
 
     // tg: code/game/machinery/_machinery.dm:1256
@@ -1499,7 +1500,7 @@ public partial class obj_machinery : obj
     // tg: code/game/machinery/_machinery.dm:1326
     public virtual void AI_notify_hack()
     {
-        string alertstr = span_userdanger(I18n.T("Network Alert: Hacking attempt detected[].", get_area(this) != null ? I18n.T(" in []", get_area_name(this, TRUE)) : I18n.T(". Unable to pinpoint location")));
+        string alertstr = span_userdanger(I18n.T(Tx.network_alert_hacking_attempt_detected, get_area(this) != null ? I18n.T(Tx.@in, get_area_name(this, TRUE)) : I18n.T(Tx.unable_to_pinpoint_location)));
         foreach (mob_living_silicon_ai AI in Dm.each<mob_living_silicon_ai>(GLOB.player_list))
             to_chat(AI, alertstr);
     }

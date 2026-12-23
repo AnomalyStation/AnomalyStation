@@ -1,0 +1,16 @@
+this-device-is-too-advanced-for-you = This device is too advanced for you!
+you-already-activated-protocol-crab-17 = You already activated Protocol CRAB-17.
+are-you-sure-you-want-to-crash = Are you sure you want to crash this market with no survivors?
+protocol-crab-17 = Protocol CRAB-17
+you-have-activated-protocol-crab-17 = You have activated Protocol CRAB-17.
+it-has-a-flashing-for-convenient-cashing = It has a flashing { $a1 } for convenient cashing out.
+id-card-reader = ID card reader
+not-ready-to-accept-transactions = not ready to accept transactions!
+the-reader-repels-your = the reader repels your { $a1 }
+card-has-no-registered-account = card has no registered account!
+funds-are-already-safe = funds are already safe!
+you-quickly-cash-out-your-funds-to = You quickly cash out your funds to a more secure banking location. Funds are safu.
+the-credit-deposit-machine-at-has-been = The credit deposit machine at { $a1 } has been destroyed. Station funds have stopped draining!
+you-have-lost-of-your-funds-a = You have lost { $a1 }% of your funds! A spacecoin credit deposit machine is located at: { $a2 }.
+protocol-crab-17-has-been-activated-a = Protocol CRAB-17 has been activated. A space-coin market has been launched at the station!
+the-spacecoin-bubble-has-popped-get-to = The spacecoin bubble has popped! Get to the credit deposit machine at { $a1 } and cash out before you lose all of your funds!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_skills__skill;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,20 +44,20 @@ public partial class datum_skill : datum
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        levelUpMessages = Dm.list(span_nicegreen(I18n.T("What the hell is []? Tell an admin if you see this message.", name)), //This first index shouldn't ever really be used
-            span_nicegreen(I18n.T("I'm starting to figure out what [] really is!", name)),
-            span_nicegreen(I18n.T("I'm getting a little better at []!", name)),
-            span_nicegreen(I18n.T("I'm getting much better at []!", name)),
-            span_nicegreen(I18n.T("I feel like I've become quite proficient at []!", name)),
-            span_nicegreen(I18n.T("After lots of practice, I've begun to truly understand the intricacies and surprising depth behind []. I now consider myself a master [].", name, title)),
-            span_nicegreen(I18n.T("Through incredible determination and effort, I've reached the peak of my [] abiltities. I'm finally able to consider myself a legendary []!", name, title)));
-        levelDownMessages = Dm.list(span_nicegreen(I18n.T("I have somehow completely lost all understanding of []. Please tell an admin if you see this.", name)),
-            span_nicegreen(I18n.T("I'm starting to forget what [] really even is. I need more practice...", name)),
-            span_nicegreen(I18n.T("I'm getting a little worse at []. I'll need to keep practicing to get better at it...", name)),
-            span_nicegreen(I18n.T("I'm getting a little worse at []...", name)),
-            span_nicegreen(I18n.T("I'm losing my [] expertise ....", name)),
-            span_nicegreen(I18n.T("I feel like I'm losing my mastery of [].", name)),
-            span_nicegreen(I18n.T("I feel as though my legendary [] skills have deteriorated. I'll need more intense training to recover my lost skills.", name)));
+        levelUpMessages = Dm.list(span_nicegreen(I18n.T(Tx.what_the_hell_is_tell_an_admin, name)), //This first index shouldn't ever really be used
+            span_nicegreen(I18n.T(Tx.im_starting_to_figure_out_what_really, name)),
+            span_nicegreen(I18n.T(Tx.im_getting_a_little_better_at, name)),
+            span_nicegreen(I18n.T(Tx.im_getting_much_better_at, name)),
+            span_nicegreen(I18n.T(Tx.i_feel_like_ive_become_quite_proficient, name)),
+            span_nicegreen(I18n.T(Tx.after_lots_of_practice_ive_begun_to, name, title)),
+            span_nicegreen(I18n.T(Tx.through_incredible_determination_and_eff, name, title)));
+        levelDownMessages = Dm.list(span_nicegreen(I18n.T(Tx.i_have_somehow_completely_lost_all_under, name)),
+            span_nicegreen(I18n.T(Tx.im_starting_to_forget_what_really_even, name)),
+            span_nicegreen(I18n.T(Tx.im_getting_a_little_worse_at_ill, name)),
+            span_nicegreen(I18n.T(Tx.im_getting_a_little_worse_at, name)),
+            span_nicegreen(I18n.T(Tx.im_losing_my_expertise, name)),
+            span_nicegreen(I18n.T(Tx.i_feel_like_im_losing_my_mastery, name)),
+            span_nicegreen(I18n.T(Tx.i_feel_as_though_my_legendary_skills, name)));
     }
 
     /**
@@ -103,12 +104,12 @@ public partial class datum_skill : datum
             return;
         if (!ispath(skill_item_path))
         {
-            to_chat(mind.current, span_nicegreen(I18n.T("My legendary [] skill is quite impressive, though it seems the Professional [] Association doesn't have any status symbols to commemorate my abilities with. I should let Centcom know of this travesty, maybe they can do something about it.", name, title)));
+            to_chat(mind.current, span_nicegreen(I18n.T(Tx.my_legendary_skill_is_quite_impressive_t, name, title)));
             return;
         }
         if (Dm.truthy(LAZYFIND(mind.skills_rewarded, type)))
         {
-            to_chat(mind.current, span_nicegreen(I18n.T("It seems the Professional [] Association won't send me another status symbol.", title)));
+            to_chat(mind.current, span_nicegreen(I18n.T(Tx.it_seems_the_professional_association_wo, title)));
             return;
         }
         await podspawn(Dm.list(
@@ -116,7 +117,7 @@ public partial class datum_skill : datum
             Dm.kv("style", typeof(datum_pod_style_advanced)),
             Dm.kv("spawn", skill_item_path),
             Dm.kv("delays", Dm.list(Dm.kv(POD_TRANSIT, 150), Dm.kv(POD_FALLING, 4), Dm.kv(POD_OPENING, 30), Dm.kv(POD_LEAVING, 30)))));
-        to_chat(mind.current, span_nicegreen(I18n.T("My legendary skill has attracted the attention of the Professional [] Association. It seems they are sending me a status symbol to commemorate my abilities.", title)));
+        to_chat(mind.current, span_nicegreen(I18n.T(Tx.my_legendary_skill_has_attracted_the_att, title)));
         LAZYADD(ref mind.skills_rewarded, type);
     }
 }

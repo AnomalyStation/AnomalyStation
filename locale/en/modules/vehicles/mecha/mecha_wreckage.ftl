@@ -1,0 +1,13 @@
+s-superstructure-folds-in-on-itself-coll = { $a1 }'s superstructure folds in on itself, collapsing into a heap of unsalvageable scrap!
+the-ai-recovery-beacon-is-active = The AI recovery beacon is active.
+you-dont-see-anything-that-can-be = You don't see anything that can be cut with { $a1 }!
+you-fail-to-salvage-anything-valuable-fr = You fail to salvage anything valuable from { $a1 }!
+cuts-from = { $a1 } cuts { $a2 } from { $a3 }.
+you-cut-from = You cut { $a1 } from { $a2 }.
+pries-from = { $a1 } pries { $a2 } from { $a3 }.
+you-pry-from = You pry { $a1 } from { $a2 }.
+you-dont-see-anything-that-can-be-2 = You don't see anything that can be pried with { $a1 }!
+no-ai-backups-found = No AI backups found.
+the-remains-of-your-file-system-have = The remains of your file system have been recovered on a mobile storage device.
+you-have-been-recovered-from-the-wreckag = You have been recovered from the wreckage!
+backup-files-recovered = Backup files recovered

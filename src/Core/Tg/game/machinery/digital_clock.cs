@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_digital_clock;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,12 +22,12 @@ public partial class obj_machinery_digital_clock : obj_machinery
     public override async DmTask<object> wrench_act_secondary(mob_living user = null, obj_item tool = null)
     {
         object dot = await base.wrench_act_secondary(user, tool);
-        balloon_alert(user, I18n.T("[]securing...", Dm.truthy(anchored) ? I18n.T("un") : ""));
+        balloon_alert(user, I18n.T(Tx.securing, Dm.truthy(anchored) ? I18n.T(Tx.un) : ""));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS)))
         {
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, vary: TRUE);
-            balloon_alert(user, I18n.T("[]secured", Dm.truthy(anchored) ? I18n.T("un") : ""));
+            balloon_alert(user, I18n.T(Tx.secured, Dm.truthy(anchored) ? I18n.T(Tx.un) : ""));
             await deconstruct();
             return TRUE;
         }
@@ -40,13 +41,13 @@ public partial class obj_machinery_digital_clock : obj_machinery
             return null;
         if (Dm.num(atom_integrity) >= max_integrity)
         {
-            balloon_alert(user, I18n.T("it doesn't need repairs!"));
+            balloon_alert(user, I18n.T(Tx.it_doesnt_need_repairs));
             return TRUE;
         }
-        balloon_alert(user, I18n.T("repairing display..."));
+        balloon_alert(user, I18n.T(Tx.repairing_display));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, amount: 0, volume: 50)))
             return TRUE;
-        balloon_alert(user, I18n.T("repaired"));
+        balloon_alert(user, I18n.T(Tx.repaired));
         atom_integrity = max_integrity;
         await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(BROKEN)));
         update_appearance();
@@ -60,12 +61,12 @@ public partial class obj_machinery_digital_clock : obj_machinery
             return null;
         if (!Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return null;
-        balloon_alert(user, I18n.T("resetting..."));
+        balloon_alert(user, I18n.T(Tx.resetting));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS)))
         {
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, vary: TRUE);
-            balloon_alert(user, I18n.T("reset"));
+            balloon_alert(user, I18n.T(Tx.reset));
             obj_flags = Dm.bitand(obj_flags, Dm.bitnot(EMAGGED));
             return TRUE;
         }

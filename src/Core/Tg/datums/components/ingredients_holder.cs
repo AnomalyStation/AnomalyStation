@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_ingredients_holder;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class datum_component_ingredients_holder : datum_component
 
         ingredient_names = processed_holder.ingredient_names;
         custom_name = processed_holder.custom_name;
-        atom_parent.name = I18n.T("[] [] []", custom_adjective(), custom_name, atom_parent.name);
+        atom_parent.name = I18n.T(Tx.text, custom_adjective(), custom_name, atom_parent.name);
         foreach (object fillcol in Dm.each(processed_holder.filling_colors))
             apply_fill(fillcol);
         return null;
@@ -113,9 +114,9 @@ public partial class datum_component_ingredients_holder : datum_component
     {
         atom atom_parent = (atom)parent;
 
-        Dm.append(ref examine_list, I18n.T("It [].", Dm.truthy(LAZYLEN(ingredient_names))
-            ? I18n.T("contains [] making a []-sized []", english_list(ingredient_names), custom_adjective(), Dm.initial(atom_parent, (atom a) => a.name))
-            : I18n.T("does not contain any ingredients")));
+        Dm.append(ref examine_list, I18n.T(Tx.it, Dm.truthy(LAZYLEN(ingredient_names))
+            ? I18n.T(Tx.contains_making_a_sized, english_list(ingredient_names), custom_adjective(), Dm.initial(atom_parent, (atom a) => a.name))
+            : I18n.T(Tx.does_not_contain_any_ingredients)));
     }
 
     //// Proc that checks if an ingredient is valid or not, returning false if it isnt and true if it is.
@@ -144,16 +145,16 @@ public partial class datum_component_ingredients_holder : datum_component
         {
             if (Dm.truthy(ingredient.is_drainable())) // For stuff like adding flour from a flour sack into a bowl, we handle the transfer of the reagent elsewhere, but we shouldn't regard it beyond some user feedback.
             {
-                attacker.balloon_alert(attacker, I18n.T("transferring..."));
+                attacker.balloon_alert(attacker, I18n.T(Tx.transferring));
                 return null;
             }
-            attacker.balloon_alert(attacker, I18n.T("doesn't go on that!"));
+            attacker.balloon_alert(attacker, I18n.T(Tx.doesnt_go_on_that));
             return null;
         }
 
         if (LAZYLEN(ingredient_names) >= Dm.num(max_ingredients))
         {
-            attacker.balloon_alert(attacker, I18n.T("too full!"));
+            attacker.balloon_alert(attacker, I18n.T(Tx.too_full));
             return COMPONENT_NO_AFTERATTACK;
         }
 
@@ -267,7 +268,7 @@ public partial class datum_component_ingredients_holder : datum_component
         }
         if (!Dm.truthy(custom_name))
             set_custom_name(ingredient);
-        atom_parent.name = I18n.T("[] [] []", custom_adjective(), custom_name, Dm.initial(atom_parent, (atom a) => a.name));
+        atom_parent.name = I18n.T(Tx.text, custom_adjective(), custom_name, Dm.initial(atom_parent, (atom a) => a.name));
         if (Dm.truthy(atom_parent._listen_lookup?[COMSIG_ATOM_CUSTOMIZED]))
             atom_parent._SendSignal(COMSIG_ATOM_CUSTOMIZED, Dm.list(atom_parent, ingredient));
         if (Dm.truthy(ingredient._listen_lookup?[COMSIG_ITEM_USED_AS_INGREDIENT]))

@@ -1,0 +1,12 @@
+select-a-species = Select a species
+human-spawner = Human Spawner
+the-mode-is = {" "}The mode is: { $a1 }
+insert-an-item-typepath-to-spawn = Insert an item typepath to spawn
+admins-only-fuck-around-and-find-out = ADMINS ONLY. FUCK AROUND AND FIND OUT.
+subtypes-only = Subtypes only?
+yes = Yes
+no = No
+as-you-try-to-use-you-hear = As you try to use { $a1 }, you hear strange tearing sounds, as if the coder gods were attempting to reach out and choke you themselves.
+are-you-certain-you-want-to-do = Are you certain you want to do that?
+admins-only-last-chance = Admins Only. Last Chance.
+you-shouldnt-have-done-that = You shouldn't have done that...

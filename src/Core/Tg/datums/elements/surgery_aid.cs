@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_surgery_aid;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,12 +54,12 @@ public partial class datum_element_surgery_aid : datum_element
         mob_living target_mob = (mob_living)target;
         if (!Dm.truthy(target_mob.has_limbs))
         {
-            context[SCREENTIP_CONTEXT_LMB] = HAS_TRAIT(source, TRAIT_READY_TO_OPERATE) ? I18n.T("Remove []", aid_name) : I18n.T("Prepare for surgery");
+            context[SCREENTIP_CONTEXT_LMB] = HAS_TRAIT(source, TRAIT_READY_TO_OPERATE) ? I18n.T(Tx.remove, aid_name) : I18n.T(Tx.prepare_for_surgery);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         obj_item_bodypart precise_part = (target_mob.get_bodypart((string)deprecise_zone(user.zone_selected)) ?? target_mob.get_bodypart(BODY_ZONE_CHEST)) as obj_item_bodypart;
-        context[SCREENTIP_CONTEXT_LMB] = HAS_TRAIT(precise_part, TRAIT_READY_TO_OPERATE) ? I18n.T("Remove []", aid_name) : I18n.T("Prepare [] for surgery", precise_part.plaintext_zone);
+        context[SCREENTIP_CONTEXT_LMB] = HAS_TRAIT(precise_part, TRAIT_READY_TO_OPERATE) ? I18n.T(Tx.remove, aid_name) : I18n.T(Tx.prepare_for_surgery_2, precise_part.plaintext_zone);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -82,11 +83,11 @@ public partial class datum_element_surgery_aid : datum_element
         if (prep == null || !Dm.@in(body_zone, prep.zones))
         {
             await target_mob.apply_status_effect(typeof(datum_status_effect_surgery_prepped), body_zone, aid_name);
-            target_mob.balloon_alert(surgeon, I18n.T("[] surgery prepared", parse_zone(body_zone)));
+            target_mob.balloon_alert(surgeon, I18n.T(Tx.surgery_prepared, parse_zone(body_zone)));
             return;
         }
         prep.untrack_surgery(body_zone);
-        target_mob.balloon_alert(surgeon, I18n.T("surgery cleared"));
+        target_mob.balloon_alert(surgeon, I18n.T(Tx.surgery_cleared));
     }
 }
 
@@ -146,10 +147,10 @@ public partial class datum_status_effect_surgery_prepped : datum_status_effect
 
         DmList aid_readable = Dm.list();
         foreach (object aid in Dm.each(surgical_aids))
-            Dm.append(ref aid_readable, copytext_char(aid, -1) == "s" ? aid : I18n.T("\\a []", aid));
+            Dm.append(ref aid_readable, copytext_char(aid, -1) == "s" ? aid : I18n.T(Tx.text, aid));
 
         // "They have surgial drapes and a bedsheet adorning their chest, arms, and legs."
-        return I18n.T("[] [] [] adorning [] [].", owner.p_They(), owner.p_have(), english_list(aid_readable), owner.p_their(), english_list(zones_readable));
+        return I18n.T(Tx.adorning, owner.p_They(), owner.p_have(), english_list(aid_readable), owner.p_their(), english_list(zones_readable));
     }
 
     // tg: code/datums/elements/surgery_aid.dm:109
@@ -161,7 +162,7 @@ public partial class datum_status_effect_surgery_prepped : datum_status_effect
         if (movement_counter < 4)
             return;
         // "The surgical drapes and bedsheets adorning John fall off!"
-        owner.visible_message(span_warning(I18n.T("The [] adorning [] fall off!", english_list(surgical_aids), owner)));
+        owner.visible_message(span_warning(I18n.T(Tx.the_adorning_fall_off, english_list(surgical_aids), owner)));
         qdel(this);
     }
 

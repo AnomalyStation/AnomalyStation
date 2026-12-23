@@ -1,0 +1,9 @@
+left-mouse-button-on-turf-obj-mob = { $a1 } -> Left Mouse Button on turf/obj/mob{"\u000A"}{ $a2 } -> Right Mouse Button on buildmode button
+select-corner = Select corner
+select-generator = Select generator
+select-generator-type = Select Generator Type
+type = Type
+select-generator-type-first = Select generator type first.
+you-are-already-reloading-an-area-please = You are already reloading an area! Please wait for it to fully finish loading before trying to load another!
+are-you-sure-you-want-to-run = Are you sure you want to run the map generator?
+run-generator = Run generator

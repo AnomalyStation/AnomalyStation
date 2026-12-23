@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_chem_synthesizer;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,7 +80,7 @@ public partial class obj_machinery_chem_dispenser_chem_synthesizer : obj_machine
                 if (beaker != null)
                     return null;
                 beaker = Dm.@new<obj_item_reagent_containers_cup_beaker_bluespace>(this);
-                visible_message(span_notice(I18n.T("[] dispenses a bluespace beaker.", this)));
+                visible_message(span_notice(I18n.T(Tx.dispenses_a_bluespace_beaker, this)));
                 return TRUE;
 
             case "amount":

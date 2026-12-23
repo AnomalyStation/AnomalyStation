@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_cups_organ_jar;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,9 +26,9 @@ public partial class obj_item_reagent_containers_cup_beaker_organ_jar : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_info(I18n.T("Any organ inside the jar will be preserved if it is entirely filled with formaldehyde.")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.any_organ_inside_the_jar_will_be)));
         if (held_organ != null && held_organ.GetComponent(typeof(datum_component_ghostrole_on_revive)) != null)
-            Dm.append(ref dot, span_smallnoticeital(I18n.T("The brain is twitching..."))); // Guaranteed to be a brain if it has that component
+            Dm.append(ref dot, span_smallnoticeital(I18n.T(Tx.the_brain_is_twitching))); // Guaranteed to be a brain if it has that component
         return dot;
     }
 
@@ -138,7 +139,7 @@ public partial class obj_item_reagent_containers_cup_beaker_organ_jar_brain_in_a
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("<i>You can see a note attached to the bottom..</i>")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_see_a_note_attached_to)));
         return dot;
     }
 
@@ -150,15 +151,15 @@ public partial class obj_item_reagent_containers_cup_beaker_organ_jar_brain_in_a
         switch (Dm.num(note_type))
         {
             case NOTE_STUCK_IN_MAIL:
-                Dm.append(ref dot, span_notice(I18n.T("According to the note, this jar must've been stuck in the mail for at least 50 years...")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.according_to_the_note_this_jar_mustve)));
                 break;
             case NOTE_MORBID_GIFT:
-                Dm.append(ref dot, span_notice(I18n.T("It reads...")));
-                Dm.append(ref dot, span_notice(I18n.T("Greetings, XXX. I stumbled upon a hermit in my travels, whose quirks immediately piqued my interest. I'm sure his brain will be as useful to your research as it has been to mine. Signed, YYY.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_reads)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.greetings_xxx_i_stumbled_upon_a_hermit)));
                 break;
             case NOTE_DISCARDED_LOST_CREW:
-                Dm.append(ref dot, span_notice(I18n.T("It reads...")));
-                Dm.append(ref dot, span_notice(I18n.T("Hey, XXX. Management wanted me to discard this poor schmuck's brain, claiming it's 'too damaged to viably recover', so I figured I might as well throw you a bone. I know you like these sorts of things. Signed, ZZZ.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_reads)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.hey_xxx_management_wanted_me_to_discard)));
                 break;
         }
         return dot;

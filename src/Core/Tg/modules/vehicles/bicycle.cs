@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_bicycle;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,8 +28,8 @@ public partial class obj_vehicle_ridden_bicycle : obj_vehicle_ridden
     public override async DmTask<object> zap_act(object power = null, object zap_flags = null) // :::^^^)))
     {
         //This didn't work for 3 years because none ever tested it I hate life
-        name = I18n.T("fried bicycle");
-        desc = I18n.T("Well spent.");
+        name = I18n.T(Tx.fried_bicycle);
+        desc = I18n.T(Tx.well_spent);
         color = rgb(63, 23, 4);
         can_buckle = FALSE;
         fried = TRUE;
@@ -44,21 +45,21 @@ public partial class obj_vehicle_ridden_bicycle : obj_vehicle_ridden
         if (Dm.truthy(user.combat_mode))
             return null;
         if (Dm.truthy(fried))
-            balloon_alert(user, I18n.T("it's fried!"));
+            balloon_alert(user, I18n.T(Tx.its_fried));
         if (Dm.truthy(DOING_INTERACTION(user, this)))
         {
-            balloon_alert(user, I18n.T("you're already repairing it!"));
+            balloon_alert(user, I18n.T(Tx.youre_already_repairing_it));
             return TRUE;
         }
         if (Dm.num(atom_integrity) >= max_integrity)
         {
-            balloon_alert(user, I18n.T("it's not damaged!"));
+            balloon_alert(user, I18n.T(Tx.its_not_damaged));
             return TRUE;
         }
         if (!Dm.truthy(W.tool_start_check(user, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return TRUE;
-        user.balloon_alert_to_viewers(I18n.T("started welding []", this), I18n.T("started repairing []", this));
-        audible_message(span_hear(I18n.T("You hear welding.")));
+        user.balloon_alert_to_viewers(I18n.T(Tx.started_welding, this), I18n.T(Tx.started_repairing, this));
+        audible_message(span_hear(I18n.T(Tx.you_hear_welding)));
         bool did_the_thing = false;
         while (Dm.num(atom_integrity) < max_integrity)
         {
@@ -66,15 +67,15 @@ public partial class obj_vehicle_ridden_bicycle : obj_vehicle_ridden
             {
                 did_the_thing = true;
                 atom_integrity = Dm.num(atom_integrity) + Dm.min(10, max_integrity - Dm.num(atom_integrity));
-                audible_message(span_hear(I18n.T("You hear welding.")));
+                audible_message(span_hear(I18n.T(Tx.you_hear_welding)));
             }
             else
                 break;
         }
         if (did_the_thing)
-            user.balloon_alert_to_viewers(I18n.T("[] repaired []", Dm.num(atom_integrity) >= max_integrity ? I18n.T("fully") : I18n.T("partially"), this));
+            user.balloon_alert_to_viewers(I18n.T(Tx.repaired, Dm.num(atom_integrity) >= max_integrity ? I18n.T(Tx.fully) : I18n.T(Tx.partially), this));
         else
-            user.balloon_alert_to_viewers(I18n.T("stopped welding []", this), I18n.T("interrupted the repair!"));
+            user.balloon_alert_to_viewers(I18n.T(Tx.stopped_welding, this), I18n.T(Tx.interrupted_the_repair));
         return TRUE;
     }
 

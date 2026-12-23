@@ -1,0 +1,10 @@
+it-can-be-apart = It can be { $a1 } apart.
+wrenched = wrenched
+attaches-to-the-wall = { $a1 } attaches { $a2 } to the wall.
+you-attach-to-the-wall = You attach { $a1 } to the wall.
+you-hear-clicking = You hear clicking.
+you-are-too-far = you are too far!
+stand-in-line-with-wall = stand in line with wall!
+cannot-place-here = cannot place here!
+already-something-here = already something here!
+you-dismantle = You dismantle { $a1 }.

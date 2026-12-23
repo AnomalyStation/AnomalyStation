@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_high_fiver;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,8 +45,8 @@ public partial class datum_element_high_fiver : datum_element
     public virtual object on_offer(obj_item source = null, mob_living offerer = null)
     {
         offerer.visible_message(
-            span_notice(I18n.T("[] raises [] arm, looking for a high-five!", offerer, offerer.p_their())),
-            span_notice(I18n.T("You post up, looking for a high-five!")),
+            span_notice(I18n.T(Tx.raises_arm_looking_for_a_high_five, offerer, offerer.p_their())),
+            span_notice(I18n.T(Tx.you_post_up_looking_for_a_high)),
             vision_distance: 2);
         Waiting.NoSleep(offerer.apply_status_effect(typeof(datum_status_effect_offering_no_item_received_high_five), source, typeof(atom_movable_screen_alert_give_highfive)));
 
@@ -78,7 +79,7 @@ public partial class datum_element_high_fiver : datum_element
 
         if (open_hands_taker <= 0)
         {
-            to_chat(taker, span_warning(I18n.T("You can't [] [] with no open hands!", descriptor, offerer)));
+            to_chat(taker, span_warning(I18n.T(Tx.you_cant_with_no_open_hands, descriptor, offerer)));
             Waiting.NoSleep(taker.add_mood_event(descriptor, typeof(datum_mood_event_high_five_full_hand))); // not so successful now!
             return COMPONENT_OFFER_INTERRUPT;
         }
@@ -89,11 +90,11 @@ public partial class datum_element_high_fiver : datum_element
 
         if (high_ten)
         {
-            to_chat(taker, span_nicegreen(I18n.T("You give high-tenning [] your all!", offerer)));
+            to_chat(taker, span_nicegreen(I18n.T(Tx.you_give_high_tenning_your_all, offerer)));
             offerer.visible_message(
-                span_notice(I18n.T("[] enthusiastically high-tens []!", taker, offerer)),
-                span_nicegreen(I18n.T("Wow! You're high-tenned []!", taker)),
-                span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+                span_notice(I18n.T(Tx.enthusiastically_high_tens, taker, offerer)),
+                span_nicegreen(I18n.T(Tx.wow_youre_high_tenned, taker)),
+                span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                 ignored_mobs: taker);
 
             Waiting.NoSleep(offerer.add_mood_event(descriptor, typeof(datum_mood_event_high_ten)));
@@ -101,11 +102,11 @@ public partial class datum_element_high_fiver : datum_element
         }
         else
         {
-            to_chat(taker, span_nicegreen(I18n.T("You high-five []!", offerer)));
+            to_chat(taker, span_nicegreen(I18n.T(Tx.you_high_five, offerer)));
             offerer.visible_message(
-                span_notice(I18n.T("[] high-fives []!", taker, offerer)),
-                span_nicegreen(I18n.T("All right! You're high-fived by []!", taker)),
-                span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")),
+                span_notice(I18n.T(Tx.high_fives, taker, offerer)),
+                span_nicegreen(I18n.T(Tx.all_right_youre_high_fived_by, taker)),
+                span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)),
                 ignored_mobs: taker);
 
             Waiting.NoSleep(offerer.add_mood_event(descriptor, typeof(datum_mood_event_high_five)));

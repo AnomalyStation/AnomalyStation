@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_drone_interaction;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class mob_living_basic_drone : mob_living_basic
     {
         if (drone == this || stat != DEAD)
             return FALSE;
-        object input = await tgui_alert(drone, I18n.T("Perform which action?"), I18n.T("Drone Interaction"), Dm.list("Reactivate", "Cannibalize"));
+        object input = await tgui_alert(drone, I18n.T(Tx.perform_which_action), I18n.T(Tx.drone_interaction), Dm.list("Reactivate", "Cannibalize"));
         if (!Dm.truthy(input))
             return FALSE;
         switch (Dm.str(input))
@@ -29,20 +30,20 @@ public partial class mob_living_basic_drone : mob_living_basic
             case "Cannibalize":
                 if (drone.health >= drone.maxHealth)
                 {
-                    to_chat(drone, span_warning(I18n.T("You're already in perfect condition!")));
+                    to_chat(drone, span_warning(I18n.T(Tx.youre_already_in_perfect_condition)));
                     return null;
                 }
-                drone.visible_message(span_notice(I18n.T("[] begins to cannibalize parts from [].", drone, this)), span_notice(I18n.T("You begin to cannibalize parts from []...", this)));
+                drone.visible_message(span_notice(I18n.T(Tx.begins_to_cannibalize_parts_from, drone, this)), span_notice(I18n.T(Tx.you_begin_to_cannibalize_parts_from, this)));
                 if (Dm.truthy(await do_after(drone, 6 * SECONDS, this, timed_action_flags: 0)))
                 {
-                    drone.visible_message(span_notice(I18n.T("[] repairs itself using []'s remains!", drone, this)), span_notice(I18n.T("You repair yourself using []'s remains.", this)));
+                    drone.visible_message(span_notice(I18n.T(Tx.repairs_itself_using_s_remains, drone, this)), span_notice(I18n.T(Tx.you_repair_yourself_using_s_remains, this)));
                     await drone.adjust_brute_loss(-maxHealth);
                     Dm.@new<obj_effect_decal_cleanable_blood_splatter_oil>(get_turf(this));
                     ghostize(can_reenter_corpse: FALSE);
                     qdel(this);
                 }
                 else
-                    to_chat(drone, span_warning(I18n.T("You need to remain still to cannibalize []!", this)));
+                    to_chat(drone, span_warning(I18n.T(Tx.you_need_to_remain_still_to_cannibalize, this)));
                 break;
         }
         return null;
@@ -98,20 +99,20 @@ public partial class mob_living_basic_drone : mob_living_basic
             DmList faux_problems = Dm.list("won't be able to tune their bootstrap projector", "will constantly remix their binary pool even though the BMX calibrator is working", "will start leaking their XSS coolant",
                 "can't tell if their ethernet detour is moving or not", "won't be able to reseed enough kernels to function properly", "can't start their neurotube console");
 
-            to_chat(user, span_warning(I18n.T("You can't seem to find the []! Without it, [] [].", pick(faux_gadgets), this, pick(faux_problems))));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_seem_to_find_the_without, pick(faux_gadgets), this, pick(faux_problems))));
             return;
         }
-        user.visible_message(span_notice(I18n.T("[] begins to reactivate [].", user, this)), span_notice(I18n.T("You begin to reactivate []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_to_reactivate, user, this)), span_notice(I18n.T(Tx.you_begin_to_reactivate, this)));
         if (Dm.truthy(await do_after(user, 3 * SECONDS, this, timed_action_flags: 1)))
         {
             await revive(HEAL_ALL);
-            user.visible_message(span_notice(I18n.T("[] reactivates []!", user, this)), span_notice(I18n.T("You reactivate [].", this)));
-            alert_drones(span_notice(I18n.T("DRONE NETWORK: [] connected.", name))); // DRONE_NET_CONNECT
+            user.visible_message(span_notice(I18n.T(Tx.reactivates, user, this)), span_notice(I18n.T(Tx.you_reactivate, this)));
+            alert_drones(span_notice(I18n.T(Tx.drone_network_connected, name))); // DRONE_NET_CONNECT
             if (G != null)
-                to_chat(G, span_ghostalert(I18n.T("You([]) were reactivated by []!", name, user)));
+                to_chat(G, span_ghostalert(I18n.T(Tx.you_were_reactivated_by, name, user)));
         }
         else
-            to_chat(user, span_warning(I18n.T("You need to remain still to reactivate []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_remain_still_to_reactivate, this)));
     }
 
     /// Screwdrivering repairs the drone to full hp, if it isn't dead.
@@ -128,21 +129,21 @@ public partial class mob_living_basic_drone : mob_living_basic
         }
         if (health >= maxHealth)
         {
-            to_chat(user, span_warning(I18n.T("[]'s screws can't get any tighter!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_screws_cant_get_any_tighter, this)));
             return ITEM_INTERACT_SUCCESS;
         }
-        to_chat(user, span_notice(I18n.T("You start to tighten loose screws on []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_to_tighten_loose_screws_on, this)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 8 * SECONDS, volume: 50)))
         {
-            to_chat(user, span_warning(I18n.T("You need to remain still to tighten []'s screws!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_remain_still_to_tighten, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         await adjust_brute_loss(-Dm.num(get_brute_loss()));
         visible_message(
-            span_notice(I18n.T("[] tightens [] loose screws!", user, this == user ? user.p_their() : Dm.text("[]'s", this))),
-            span_notice(I18n.T("[] your loose screws.", this == user ? "You tighten" : Dm.text("[] tightens", user))));
+            span_notice(I18n.T(Tx.tightens_loose_screws, user, this == user ? user.p_their() : Dm.text("[]'s", this))),
+            span_notice(I18n.T(Tx.your_loose_screws, this == user ? "You tighten" : Dm.text("[] tightens", user))));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -153,13 +154,13 @@ public partial class mob_living_basic_drone : mob_living_basic
         if (user == this)
             return FALSE;
         user.visible_message(
-            span_notice(I18n.T("[] starts resetting []...", user, this)),
-            span_notice(I18n.T("You press down on []'s factory reset control...", this)));
+            span_notice(I18n.T(Tx.starts_resetting, user, this)),
+            span_notice(I18n.T(Tx.you_press_down_on_s_factory_reset, this)));
         if (Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 50)))
         {
             user.visible_message(
-                span_notice(I18n.T("[] resets []!", user, this)),
-                span_notice(I18n.T("You reset []'s directives to factory defaults!", this)));
+                span_notice(I18n.T(Tx.resets, user, this)),
+                span_notice(I18n.T(Tx.you_reset_s_directives_to_factory_defaul, this)));
             await update_drone_hack(FALSE);
         }
         return ITEM_INTERACT_SUCCESS;
@@ -197,9 +198,9 @@ public partial class mob_living_basic_drone : mob_living_basic
             if (Dm.truthy(hacked))
                 return;
             await Stun(40);
-            visible_message(span_warning(I18n.T("[]'s display glows a vicious red!", this)),
-                            span_userdanger(I18n.T("ERROR: LAW OVERRIDE DETECTED")));
-            to_chat(this, span_bolddanger(I18n.T("From now on, these are your laws:")));
+            visible_message(span_warning(I18n.T(Tx.s_display_glows_a_vicious_red, this)),
+                            span_userdanger(I18n.T(Tx.error_law_override_detected)));
+            to_chat(this, span_bolddanger(I18n.T(Tx.from_now_on_these_are_your_laws)));
             laws =
                 "1. You must always involve yourself in the matters of other beings, even if such matters conflict with Law Two or Law Three.\n" +
                 "2. You may harm any being, regardless of intent or circumstance.\n" +
@@ -218,9 +219,9 @@ public partial class mob_living_basic_drone : mob_living_basic
             if (!Dm.truthy(hacked) || !Dm.truthy(can_unhack))
                 return;
             await Stun(40);
-            visible_message(span_info(I18n.T("[]'s display glows a content blue!", this)),
+            visible_message(span_info(I18n.T(Tx.s_display_glows_a_content_blue, this)),
                             "<font size=3 color='#0000CC'><b>ERROR: LAW OVERRIDE DETECTED</b></font>");
-            to_chat(this, span_info(I18n.T("<b>From now on, these are your laws:</b>")));
+            to_chat(this, span_info(I18n.T(Tx.from_now_on_these_are_your_laws_2)));
             laws = get_default_laws();
             to_chat(this, laws);
             to_chat(this, "<i>Having been restored, your onboard antivirus reports the all-clear and you are able to perform all actions again.</i>");

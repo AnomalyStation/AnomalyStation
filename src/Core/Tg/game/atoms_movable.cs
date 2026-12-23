@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_atoms_movable;
 
 namespace Anomaly.Core.Tg;
 
@@ -422,8 +423,8 @@ public partial class atom_movable : atom
         if (!Dm.truthy(Dm.bitand(impact_flags, ZIMPACT_NO_MESSAGE)))
         {
             visible_message(
-                span_danger(I18n.T("[] crashes into []!", this, impacted_turf)),
-                span_userdanger(I18n.T("You crash into []!", impacted_turf))
+                span_danger(I18n.T(Tx.crashes_into, this, impacted_turf)),
+                span_userdanger(I18n.T(Tx.you_crash_into, impacted_turf))
             );
         }
         if (!Dm.truthy(Dm.bitand(impact_flags, ZIMPACT_NO_SPIN)))
@@ -556,7 +557,7 @@ public partial class atom_movable : atom
             if (!Dm.truthy(destination))
             {
                 if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
-                    to_chat((rider is var or__1 && Dm.truthy(or__1) ? or__1 : (object)this), span_warning(I18n.T("There's nowhere to go in that direction!")));
+                    to_chat((rider is var or__1 && Dm.truthy(or__1) ? or__1 : (object)this), span_warning(I18n.T(Tx.theres_nowhere_to_go_in_that_direction)));
                 return FALSE;
             }
         }
@@ -569,16 +570,16 @@ public partial class atom_movable : atom
             if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
             {
                 if (Dm.truthy(rider))
-                    to_chat(rider, span_warning(I18n.T("[] [] incapable of flight.", this, p_are())));
+                    to_chat(rider, span_warning(I18n.T(Tx.incapable_of_flight, this, p_are())));
                 else
-                    to_chat(this, span_warning(I18n.T("You are not Superman.")));
+                    to_chat(this, span_warning(I18n.T(Tx.you_are_not_superman)));
             }
             return FALSE;
         }
         if ((!Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_IGNORE_OBSTACLES)) && !(Dm.truthy(start.zPassOut(direction)) && Dm.truthy(destination.zPassIn(direction)))) || (!Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_ALLOW_ANCHORED)) && Dm.truthy(anchored)))
         {
             if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
-                to_chat((rider is var or__2 && Dm.truthy(or__2) ? or__2 : (object)this), span_warning(I18n.T("You can't move there!")));
+                to_chat((rider is var or__2 && Dm.truthy(or__2) ? or__2 : (object)this), span_warning(I18n.T(Tx.you_cant_move_there)));
             return FALSE;
         }
         return destination; //used by some child types checks and zMove()
@@ -708,8 +709,8 @@ public partial class atom_movable : atom
             if (!Dm.truthy(supress_message))
             {
                 pulled_mob.visible_message(
-                    span_warning(I18n.T("[] grabs [] passively.", this, pulled_mob)),
-                    span_danger(I18n.T("[] grabs you passively.", this))
+                    span_warning(I18n.T(Tx.grabs_passively, this, pulled_mob)),
+                    span_danger(I18n.T(Tx.grabs_you_passively, this))
                 );
             }
         }
@@ -2102,7 +2103,7 @@ public partial class atom_movable : atom
         object dot = null;
         dot = await pushed_atom.force_pushed(this, Dm.num_or_null(force), direction);
         if (!Dm.truthy(silent) && Dm.truthy(dot))
-            visible_message(span_warning(I18n.T("[] forcefully pushes against []!", this, pushed_atom)), span_warning(I18n.T("You forcefully push against []!", pushed_atom)));
+            visible_message(span_warning(I18n.T(Tx.forcefully_pushes_against, this, pushed_atom)), span_warning(I18n.T(Tx.you_forcefully_push_against, pushed_atom)));
         return dot;
     }
 
@@ -2114,7 +2115,7 @@ public partial class atom_movable : atom
         object dot = null;
         dot = await crushed_atom.move_crushed(this, Dm.num_or_null(force), direction);
         if (!Dm.truthy(silent) && Dm.truthy(dot))
-            visible_message(span_danger(I18n.T("[] crushes past []!", this, crushed_atom)), span_danger(I18n.T("You crush []!", crushed_atom)));
+            visible_message(span_danger(I18n.T(Tx.crushes_past, this, crushed_atom)), span_danger(I18n.T(Tx.you_crush, crushed_atom)));
         return dot;
     }
 
@@ -2957,7 +2958,7 @@ public partial class atom_movable : atom
         DmList current_factions = LAZYLISTDUPLICATE(faction);
         if (!Dm.truthy(LAZYLEN(current_factions)))
         {
-            to_chat(user, span_warning(I18n.T("[] has no factions left to remove!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_no_factions_left_to_remove, this)));
             return FALSE;
         }
 

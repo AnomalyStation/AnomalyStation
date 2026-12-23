@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_medkit;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_storage_medkit : obj_item_storage
         //Making a medibot!
         if (contents.len >= 1)
         {
-            balloon_alert(user, I18n.T("items inside!"));
+            balloon_alert(user, I18n.T(Tx.items_inside));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -65,7 +66,7 @@ public partial class obj_item_storage_medkit_regular : obj_item_storage_medkit
     // tg: code/game/objects/items/storage/medkit.dm:38
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins giving []self aids with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_giving_self_aids_with_it_looks, user, user.p_them(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -206,7 +207,7 @@ public partial class obj_item_storage_medkit_fire : obj_item_storage_medkit
     // tg: code/game/objects/items/storage/medkit.dm:169
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins rubbing \\the [] against []self! It looks like [] trying to start a fire!", user, this, user.p_them(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_rubbing_against_self_it_looks_lik, user, this, user.p_them(), user.p_theyre())));
         return FIRELOSS;
     }
 
@@ -237,7 +238,7 @@ public partial class obj_item_storage_medkit_toxin : obj_item_storage_medkit
     // tg: code/game/objects/items/storage/medkit.dm:193
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins licking the lead paint off \\the []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_licking_the_lead_paint_off_it, user, this, user.p_theyre())));
         return TOXLOSS;
     }
 
@@ -269,7 +270,7 @@ public partial class obj_item_storage_medkit_o2 : obj_item_storage_medkit
     // tg: code/game/objects/items/storage/medkit.dm:220
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins hitting [] neck with \\the []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_hitting_neck_with_it_looks_like, user, user.p_their(), this, user.p_theyre())));
         return OXYLOSS;
     }
 
@@ -300,7 +301,7 @@ public partial class obj_item_storage_medkit_brute : obj_item_storage_medkit
     // tg: code/game/objects/items/storage/medkit.dm:244
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins beating []self over the head with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_beating_self_over_the_head_with, user, user.p_them(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -546,17 +547,17 @@ public partial class obj_item_storage_organbox : obj_item_storage
             object units = await ((datum_reagents)RC.reagents).trans_to(this, RC.amount_per_transfer_from_this, transferred_by: user);
             if (Dm.truthy(units))
             {
-                balloon_alert(user, I18n.T("[]u transferred", units));
+                balloon_alert(user, I18n.T(Tx.u_transferred, units));
                 return ITEM_INTERACT_SUCCESS;
             }
             return ITEM_INTERACT_BLOCKING;
         }
         if (istype(tool, typeof(obj_item_plunger)))
         {
-            balloon_alert(user, I18n.T("plunging..."));
+            balloon_alert(user, I18n.T(Tx.plunging));
             if (Dm.truthy(await do_after(user, 1 * SECONDS, target: this)))
             {
-                balloon_alert(user, I18n.T("plunged"));
+                balloon_alert(user, I18n.T(Tx.plunged));
                 await ((datum_reagents)reagents).clear_reagents();
             }
             return ITEM_INTERACT_SUCCESS;
@@ -572,16 +573,16 @@ public partial class obj_item_storage_organbox : obj_item_storage
             obj_item_bodypart_head myhead = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
             if (Dm.truthy(myhead))
             {
-                user.visible_message(span_suicide(I18n.T("[] puts [] head into \\the [] and begins closing it! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+                user.visible_message(span_suicide(I18n.T(Tx.puts_head_into_and_begins_closing_it, user, user.p_their(), this, user.p_theyre())));
                 if (Dm.truthy(await myhead.dismember()))
                     await myhead.forceMove(this); //force your enemies to kill themselves with your head collection box!
                 playsound(user, "desecration-01.ogg", 50, TRUE, -1);
                 return BRUTELOSS;
             }
-            user.visible_message(span_suicide(I18n.T("[] is beating []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_beating_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
             return BRUTELOSS;
         }
-        user.visible_message(span_suicide(I18n.T("[] is putting [] head inside the [], it looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_putting_head_inside_the_it_looks, user, user.p_their(), this, user.p_theyre())));
         user.adjust_bodytemperature(-300);
         await user.apply_status_effect(typeof(datum_status_effect_freon));
         return FIRELOSS;

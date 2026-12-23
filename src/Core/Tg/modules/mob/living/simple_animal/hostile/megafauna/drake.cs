@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_megafauna_drake;
 
 namespace Anomaly.Core.Tg;
 
@@ -162,7 +163,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_dragon : mob_liv
         await sleep(0);
         if (QDELETED(this) || stat == DEAD)
             return;
-        visible_message(span_boldwarning(I18n.T("[] starts to glow vibrantly as its wounds close up!", this)));
+        visible_message(span_boldwarning(I18n.T(Tx.starts_to_glow_vibrantly_as_its_wounds, this)));
         await adjust_brute_loss(-250); // yeah you're gonna pay for that, don't run nerd
         await add_atom_colour(rgb(255, 255, 0), TEMPORARY_COLOUR_PRIORITY);
         move_to_delay = move_to_delay / 2;
@@ -305,9 +306,9 @@ public partial class obj_effect_temp_visual_lava_warning : obj_effect_temp_visua
                 continue;
             await victim.adjust_fire_loss(10);
             if (can_transform_turf)
-                to_chat(victim, span_userdanger(I18n.T("You fall directly into the pool of lava!")));
+                to_chat(victim, span_userdanger(I18n.T(Tx.you_fall_directly_into_the_pool_of)));
             else
-                to_chat(victim, span_userdanger(I18n.T("You are set ablaze by a fireball from above!")));
+                to_chat(victim, span_userdanger(I18n.T(Tx.you_are_set_ablaze_by_a_fireball)));
         }
 
         // deals damage to mechs
@@ -378,7 +379,7 @@ public partial class obj_effect_temp_visual_target : obj_effect_temp_visual
             if (islist(flame_hit) && !Dm.truthy(flame_hit[L]))
             {
                 await L.adjust_fire_loss(40);
-                to_chat(L, span_userdanger(I18n.T("You're hit by the drake's fire breath!")));
+                to_chat(L, span_userdanger(I18n.T(Tx.youre_hit_by_the_drakes_fire_breath)));
                 flame_hit[L] = TRUE;
             }
             else

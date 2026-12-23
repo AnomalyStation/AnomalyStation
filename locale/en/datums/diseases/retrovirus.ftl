@@ -1,0 +1,9 @@
+your-head-hurts = Your head hurts.
+you-feel-a-tingling-sensation-in-your = You feel a tingling sensation in your chest.
+you-feel-angry = You feel angry.
+you-feel-better = You feel better.
+your-skin-feels-loose = Your skin feels loose.
+you-feel-very-strange = You feel very strange.
+you-feel-a-stabbing-pain-in-your = You feel a stabbing pain in your head!
+your-stomach-churns = Your stomach churns.
+your-entire-body-vibrates = Your entire body vibrates.

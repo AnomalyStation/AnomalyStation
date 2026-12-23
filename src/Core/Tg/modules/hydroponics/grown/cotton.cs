@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_cotton;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_grown_cotton : obj_item_grown
         if (seed != null)
             cotton_count += Dm.round(Dm.num(((obj_item_seeds)seed).potency) / 25);
 
-        user.balloon_alert(user, I18n.T("pulled [] piece[]", cotton_count, cotton_count == 1 ? "" : "s"));
+        user.balloon_alert(user, I18n.T(Tx.pulled_piece, cotton_count, cotton_count == 1 ? "" : "s"));
         Dm.@new(cotton_type, user.drop_location(), cotton_count);
         qdel(this);
         return null;

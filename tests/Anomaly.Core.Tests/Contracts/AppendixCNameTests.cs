@@ -159,7 +159,8 @@ public class AppendixCNameTests
             Assert.Contains(typeof(Dm).GetMethods(PublicStatic).Where(m => m.Name == name),
                 m => m.GetParameters().LastOrDefault()?.IsDefined(typeof(ParamArrayAttribute)) == true);
         }
-        Assert.True(typeof(I18n).GetMethod("T").GetParameters()[1].IsDefined(typeof(ParamArrayAttribute)));
+        // by key, and by text for what has no key
+        Assert.All(typeof(I18n).GetMethods(PublicStatic).Where(m => m.Name == "T"), m => Assert.True(m.GetParameters()[1].IsDefined(typeof(ParamArrayAttribute))));
     }
 
     private static MethodInfo DmMethod(string name, params Type[] parameters)

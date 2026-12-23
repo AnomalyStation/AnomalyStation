@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_cigarettes;
 
 namespace Anomaly.Core.Tg;
 
@@ -181,11 +182,11 @@ public partial class obj_item_match : obj_item
 
         if (Dm.truthy(cig.lit))
         {
-            to_chat(user, span_warning(I18n.T("[] is already lit!", cig)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_lit, cig)));
             return null;
         }
 
-        await cig.attempt_light(user, this, target_mob == user ? null : span_notice(I18n.T("[] holds [] out for [], and lights [].", user, this, target_mob, cig)));
+        await cig.attempt_light(user, this, target_mob == user ? null : span_notice(I18n.T(Tx.holds_out_for_and_lights, user, this, target_mob, cig)));
         return null;
     }
 
@@ -379,7 +380,7 @@ public partial class obj_item_cigarette : obj_item
     // tg: code/game/objects/items/cigarettes.dm:343
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is huffing [] as quickly as [] can! It looks like [] trying to give []self cancer.", user, this, user.p_they(), user.p_theyre(), user.p_them())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_huffing_as_quickly_as_can_it, user, this, user.p_they(), user.p_theyre(), user.p_them())));
         return Dm.bitor(TOXLOSS, OXYLOSS);
     }
 
@@ -405,13 +406,13 @@ public partial class obj_item_cigarette : obj_item
 
         if (!Dm.truthy(await check_oxygen(user))) //cigarettes need oxygen
         {
-            balloon_alert(user, I18n.T("no air!"));
+            balloon_alert(user, I18n.T(Tx.no_air));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(smoketime))
         {
-            to_chat(user, span_warning(I18n.T("There is nothing to smoke!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_nothing_to_smoke)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -446,12 +447,12 @@ public partial class obj_item_cigarette : obj_item
             return NONE;
         datum_reagents glass_reagents = (datum_reagents)glass.reagents;
         if (Dm.truthy(await glass_reagents.trans_to(this, chem_volume, transferred_by: user))) //if reagents were transferred, show the message
-            to_chat(user, span_notice(I18n.T("You dip \\the [] into \\the [].", this, glass)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dip_into, this, glass)));
         //if not, either the beaker was empty, or the cigarette was full
         else if (!Dm.truthy(glass_reagents.total_volume))
-            to_chat(user, span_warning(I18n.T("[] is empty!", glass)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, glass)));
         else
-            to_chat(user, span_warning(I18n.T("[] is full!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_full, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -517,12 +518,12 @@ public partial class obj_item_cigarette : obj_item
         {
             if (!isliving(loc))
             {
-                loc.visible_message(span_hear(I18n.T("\\The [] burns up!", this)));
+                loc.visible_message(span_hear(I18n.T(Tx.burns_up, this)));
                 qdel(this);
                 return;
             }
             mob_living user = (mob_living)loc;
-            loc.visible_message(span_hear(I18n.T("[]'s [] burns up as [] fall to the ground!", user, name, p_they(user))), span_danger(I18n.T("The solution violently explodes!")));
+            loc.visible_message(span_hear(I18n.T(Tx.s_burns_up_as_fall_to_the, user, name, p_they(user))), span_danger(I18n.T(Tx.the_solution_violently_explodes)));
             await user.flash_act(INFINITY, visual: TRUE, length: 5 * SECONDS);
             user.playsound_local(get_turf(user), SFX_EXPLOSION, 50, TRUE);
             await user.cause_hallucination(typeof(datum_hallucination_death), Dm.text("trick trick []", name));
@@ -573,7 +574,7 @@ public partial class obj_item_cigarette : obj_item
         update_appearance(UPDATE_ICON);
         await set_light_on(FALSE);
         if (ismob(loc))
-            to_chat(loc, span_notice(I18n.T("Your [] goes out.", name)));
+            to_chat(loc, span_notice(I18n.T(Tx.your_goes_out, name)));
         QDEL_NULL(ref cig_smoke);
         QDEL_NULL(ref mob_smoke);
         return dot;
@@ -601,23 +602,23 @@ public partial class obj_item_cigarette : obj_item
         if (guy_infront == null)
         {
             smoker.visible_message(
-                span_notice(I18n.T("[] exhales a large cloud of smoke from [].", smoker, this)),
-                span_notice(I18n.T("You exhale a large cloud of smoke from [].", this)));
+                span_notice(I18n.T(Tx.exhales_a_large_cloud_of_smoke_from, smoker, this)),
+                span_notice(I18n.T(Tx.you_exhale_a_large_cloud_of_smoke, this)));
         }
         else if (ishuman(guy_infront) && Dm.truthy(((mob_living_carbon)guy_infront).get_bodypart(BODY_ZONE_HEAD)) && !Dm.truthy(((mob_living_carbon)guy_infront).is_pepper_proof()))
         {
             smoker.visible_message(
-                span_notice(I18n.T("[] exhales a large cloud of smoke from [] directly at []'s face!", smoker, this, guy_infront)),
-                span_notice(I18n.T("You exhale a large cloud of smoke from [] directly at []'s face.", this, guy_infront)),
+                span_notice(I18n.T(Tx.exhales_a_large_cloud_of_smoke_from_2, smoker, this, guy_infront)),
+                span_notice(I18n.T(Tx.you_exhale_a_large_cloud_of_smoke_2, this, guy_infront)),
                 ignored_mobs: guy_infront);
-            to_chat(guy_infront, span_warning(I18n.T("You get a face full of smoke from []'s []!", smoker, name)));
+            to_chat(guy_infront, span_warning(I18n.T(Tx.you_get_a_face_full_of_smoke, smoker, name)));
             await smoke_in_face(guy_infront);
         }
         else
         {
             smoker.visible_message(
-                span_notice(I18n.T("[] exhales a large cloud of smoke from [] at [].", smoker, this, guy_infront)),
-                span_notice(I18n.T("You exhale a large cloud of smoke from [] at [].", this, guy_infront)));
+                span_notice(I18n.T(Tx.exhales_a_large_cloud_of_smoke_from_3, smoker, this, guy_infront)),
+                span_notice(I18n.T(Tx.you_exhale_a_large_cloud_of_smoke_3, this, guy_infront)));
         }
 
         if (!isturf(smoker.loc))
@@ -739,16 +740,16 @@ public partial class obj_item_cigarette : obj_item
             {
                 if (isfloorturf(location) && Dm.truthy(location.has_gravity()))
                 {
-                    user.visible_message(span_notice(I18n.T("[] calmly drops and treads on [], putting it out instantly.", user, this)));
+                    user.visible_message(span_notice(I18n.T(Tx.calmly_drops_and_treads_on_putting_it, user, this)));
                     Dm.@new<obj_effect_decal_cleanable_ash>(location);
                     await long_exhale(user as mob_living_carbon);
                 }
                 else
-                    user.visible_message(span_notice(I18n.T("[] pinches out [].", user, this)));
+                    user.visible_message(span_notice(I18n.T(Tx.pinches_out, user, this)));
                 how_long_have_we_been_smokin = 0 * SECONDS;
             }
             else
-                to_chat(user, span_notice(I18n.T("Your [] goes out.", name)));
+                to_chat(user, span_notice(I18n.T(Tx.your_goes_out, name)));
         }
         Dm.@new(type_butt, location);
         qdel(this);
@@ -763,7 +764,7 @@ public partial class obj_item_cigarette : obj_item
         mob_living_carbon fire_guy = (mob_living_carbon)target_mob;
         if (Dm.truthy(fire_guy.on_fire) && !Dm.truthy(lit))
         {
-            await light__proc(span_notice(I18n.T("[] lights [] with []'s burning body. What a cold-blooded badass.", user, this, fire_guy)));
+            await light__proc(span_notice(I18n.T(Tx.lights_with_s_burning_body_what_a, user, this, fire_guy)));
             return null;
         }
         obj_item_cigarette cig = help_light_cig(fire_guy) as obj_item_cigarette;
@@ -772,11 +773,11 @@ public partial class obj_item_cigarette : obj_item
 
         if (Dm.truthy(cig.lit))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is already lit!", cig)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_lit_2, cig)));
             return null;
         }
 
-        await cig.attempt_light(user, this, fire_guy == user ? null : span_notice(I18n.T("[] holds \\the [] out for [], and lights [] [].", user, this, fire_guy, fire_guy.p_their(), cig.name)));
+        await cig.attempt_light(user, this, fire_guy == user ? null : span_notice(I18n.T(Tx.holds_out_for_and_lights_2, user, this, fire_guy, fire_guy.p_their(), cig.name)));
         return null;
     }
 
@@ -989,11 +990,11 @@ public partial class obj_item_cigarette_pipe : obj_item_cigarette
         done_early ??= FALSE;
         lit = FALSE;
         if (Dm.truthy(done_early))
-            user.visible_message(span_notice(I18n.T("[] puts out [].", user, this)), span_notice(I18n.T("You put out [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.puts_out, user, this)), span_notice(I18n.T(Tx.you_put_out, this)));
         else
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("Your [] goes out.", name)));
+                to_chat(user, span_notice(I18n.T(Tx.your_goes_out, name)));
             packeditem = null;
         }
         update_appearance(UPDATE_ICON);
@@ -1010,18 +1011,18 @@ public partial class obj_item_cigarette_pipe : obj_item_cigarette
 
         if (Dm.truthy(packeditem))
         {
-            to_chat(user, span_warning(I18n.T("It is already packed!")));
+            to_chat(user, span_warning(I18n.T(Tx.it_is_already_packed)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         obj_item to_smoke = tool;
         if (istype(to_smoke, typeof(obj_item_food_grown)) && !HAS_TRAIT(to_smoke, TRAIT_DRIED))
         {
-            to_chat(user, span_warning(I18n.T("It has to be dried first!")));
+            to_chat(user, span_warning(I18n.T(Tx.it_has_to_be_dried_first)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You stuff [] into [].", to_smoke, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_stuff_into, to_smoke, this)));
         smoketime = 13 * MINUTES;
         packeditem = to_smoke.name;
         update_name();
@@ -1037,7 +1038,7 @@ public partial class obj_item_cigarette_pipe : obj_item_cigarette
         atom location = drop_location() as atom;
         if (Dm.truthy(packeditem) && !Dm.truthy(lit))
         {
-            to_chat(user, span_notice(I18n.T("You empty [] onto [].", this, location)));
+            to_chat(user, span_notice(I18n.T(Tx.you_empty_onto, this, location)));
             Dm.@new<obj_effect_decal_cleanable_ash>(location);
             packeditem = null;
             smoketime = 0;
@@ -1079,7 +1080,7 @@ public partial class obj_item_vape : obj_item
     // tg: code/game/objects/items/cigarettes.dm:1090
     public override DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is puffin hard on dat vape, [] trying to join the vape life on a whole notha plane!", user, user.p_they())));//it doesn't give you cancer, it is cancer
+        user.visible_message(span_suicide(I18n.T(Tx.is_puffin_hard_on_dat_vape_trying, user, user.p_they())));//it doesn't give you cancer, it is cancer
         return DmTask<object>.FromResult(Dm.bitor(TOXLOSS, OXYLOSS));
     }
 
@@ -1090,7 +1091,7 @@ public partial class obj_item_vape : obj_item
         if (!Dm.truthy(screw))
         {
             screw = TRUE;
-            to_chat(user, span_notice(I18n.T("You open the cap on [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_open_the_cap_on, this)));
             holder.flags = Dm.bitor(holder.flags, OPENCONTAINER);
             if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             {
@@ -1111,7 +1112,7 @@ public partial class obj_item_vape : obj_item
         else
         {
             screw = FALSE;
-            to_chat(user, span_notice(I18n.T("You close the cap on [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_close_the_cap_on, this)));
             holder.flags = Dm.bitand(holder.flags, ~(int)OPENCONTAINER);
             object initial_post_init = Dm.initial(this, nameof(post_init_icon_state));
             icon_state = Dm.str(Dm.truthy(initial_post_init) ? initial_post_init : Dm.initial(this, nameof(icon_state)));
@@ -1129,21 +1130,21 @@ public partial class obj_item_vape : obj_item
             if (!Dm.truthy(super))
             {
                 super = TRUE;
-                to_chat(user, span_notice(I18n.T("You increase the voltage of [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_increase_the_voltage_of, this)));
                 icon_state = "vapeopen_med";
                 await set_greyscale(new_config: typeof(datum_greyscale_config_vape_open_med));
             }
             else
             {
                 super = FALSE;
-                to_chat(user, span_notice(I18n.T("You decrease the voltage of [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_decrease_the_voltage_of, this)));
                 icon_state = "vapeopen_low";
                 await set_greyscale(new_config: typeof(datum_greyscale_config_vape_open_low));
             }
         }
 
         if (Dm.truthy(screw) && Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            to_chat(user, span_warning(I18n.T("[] can't be modified!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_be_modified, this)));
         return dot;
     }
 
@@ -1152,19 +1153,19 @@ public partial class obj_item_vape : obj_item
     {
         if (!Dm.truthy(screw))
         {
-            balloon_alert(user, I18n.T("open the cap first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_cap_first));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, I18n.T("already emagged!"));
+            balloon_alert(user, I18n.T(Tx.already_emagged));
             return FALSE;
         }
 
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         super = FALSE;
-        balloon_alert(user, I18n.T("voltage maximized"));
+        balloon_alert(user, I18n.T(Tx.voltage_maximized));
         icon_state = "vapeopen_high";
         await set_greyscale(new_config: typeof(datum_greyscale_config_vape_open_high));
         do_sparks(5, TRUE, this);
@@ -1176,13 +1177,13 @@ public partial class obj_item_vape : obj_item
     {
         if (!Dm.truthy(screw))
         {
-            balloon_alert(user, I18n.T("open the cap first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_cap_first));
             return null;
         }
         datum_reagents holder = (datum_reagents)reagents;
         if (holder.total_volume > 0)
         {
-            to_chat(user, span_notice(I18n.T("You empty [] of all reagents.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_empty_of_all_reagents, this)));
             await holder.clear_reagents();
         }
         return null;
@@ -1197,11 +1198,11 @@ public partial class obj_item_vape : obj_item
 
         if (Dm.truthy(screw))
         {
-            to_chat(user, span_warning(I18n.T("You need to close the cap first!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_close_the_cap_first)));
             return;
         }
 
-        to_chat(user, span_notice(I18n.T("You start puffing on the vape.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_puffing_on_the_vape)));
         datum_reagents holder = (datum_reagents)reagents;
         holder.flags = Dm.bitand(holder.flags, ~(int)NO_REACT);
         await holder.handle_reactions();
@@ -1270,7 +1271,7 @@ public partial class obj_item_vape : obj_item
         {
             if (ismob(loc))
             {
-                to_chat(M, span_warning(I18n.T("[] is empty!", this)));
+                to_chat(M, span_warning(I18n.T(Tx.is_empty, this)));
                 STOP_PROCESSING(SSobj, this);
                 //it's reusable so it won't unequip when empty
             }
@@ -1293,7 +1294,7 @@ public partial class obj_item_vape : obj_item
                 Waiting.NoSleep(M.apply_damage(20, BURN, BODY_ZONE_HEAD));
                 Waiting.NoSleep(M.Paralyze(300));
                 do_sparks(5, TRUE, this);
-                to_chat(M, span_userdanger(I18n.T("[] suddenly explodes in your mouth!", this)));
+                to_chat(M, span_userdanger(I18n.T(Tx.suddenly_explodes_in_your_mouth, this)));
                 qdel(this);
                 return null;
             }

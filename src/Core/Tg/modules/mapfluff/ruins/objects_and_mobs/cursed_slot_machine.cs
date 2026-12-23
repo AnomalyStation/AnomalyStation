@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_objects_and_mobs_cursed_slot_machine;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,8 +36,8 @@ public partial class obj_structure_cursed_slot_machine : obj_structure
             return null;
 
         user.visible_message(
-            span_warning(I18n.T("[] pulls []'s lever with a glint in [] eyes!", user, this, user.p_their())),
-            span_warning(I18n.T("You feel a draining as you pull the lever, but you know it'll be worth it.")));
+            span_warning(I18n.T(Tx.pulls_s_lever_with_a_glint_in, user, this, user.p_their())),
+            span_warning(I18n.T(Tx.you_feel_a_draining_as_you_pull)));
 
         icon_screen = "slots_screen_working";
         update_appearance();
@@ -61,7 +62,7 @@ public partial class obj_structure_cursed_slot_machine : obj_structure
     {
         if (Dm.truthy(in_use))
         {
-            balloon_alert_to_viewers(I18n.T("already spinning!"));
+            balloon_alert_to_viewers(I18n.T(Tx.already_spinning));
             return FALSE;
         }
 
@@ -69,13 +70,13 @@ public partial class obj_structure_cursed_slot_machine : obj_structure
 
         if (!(spin_cooldown <= world.time) || Dm.truthy(Dm.bitand(signal_value, SLOT_MACHINE_USE_POSTPONE))) // COOLDOWN_FINISHED(src, spin_cooldown)
         {
-            to_chat(user, span_danger(I18n.T("The machine doesn't engage. You get the compulsion to try again in a few seconds.")));
+            to_chat(user, span_danger(I18n.T(Tx.the_machine_doesnt_engage_you_get_the)));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(signal_value, SLOT_MACHINE_USE_CANCEL))) // failsafe in case we don't want to let the machine be used for some reason (like if we're maxed out on curses but not getting gibbed)
         {
-            Waiting.NoSleep(say(I18n.T("We're sorry, but we can no longer serve you at this establishment.")));
+            Waiting.NoSleep(say(I18n.T(Tx.were_sorry_but_we_can_no_longer)));
             return FALSE;
         }
 
@@ -100,14 +101,14 @@ public partial class obj_structure_cursed_slot_machine : obj_structure
             if (Dm.truthy(user._listen_lookup?[COMSIG_CURSED_SLOT_MACHINE_LOST]))
                 user._SendSignal(COMSIG_CURSED_SLOT_MACHINE_LOST, Dm.list(user));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
-            balloon_alert_to_viewers(I18n.T("you lost!"));
+            balloon_alert_to_viewers(I18n.T(Tx.you_lost));
             return;
         }
 
         playsound(this, Dm.resource("sound/machines/lavaland/cursed_slot_machine_jackpot.ogg"), 50, FALSE);
         Dm.@new(prize, get_turf(this));
         if (user != null)
-            to_chat(user, span_boldwarning(I18n.T("You've hit the jackpot!!! Laughter echoes around you as your reward appears in the machine's place.")));
+            to_chat(user, span_boldwarning(I18n.T(Tx.youve_hit_the_jackpot_laughter_echoes_ar)));
 
         if (Dm.truthy(SSdcs._listen_lookup?[COMSIG_GLOB_CURSED_SLOT_MACHINE_WON]))
             SSdcs._SendSignal(COMSIG_GLOB_CURSED_SLOT_MACHINE_WON, Dm.list(SSdcs));
@@ -132,7 +133,7 @@ public partial class obj_structure_cursed_money : obj_structure
     {
         if (QDELETED(this))
             return;
-        visible_message(span_warning(I18n.T("[] falls in on itself, with the canvas rotting away and contents vanishing.", this)));
+        visible_message(span_warning(I18n.T(Tx.falls_in_on_itself_with_the_canvas, this)));
         qdel(this);
     }
 
@@ -143,8 +144,8 @@ public partial class obj_structure_cursed_money : obj_structure
         if (Dm.truthy(dot))
             return dot;
         user.visible_message(
-            span_warning(I18n.T("[] opens the bag and removes a die.", user)),
-            span_warning(I18n.T("[] But all you see is a bag full of dice. Confused, you take one...", span_boldwarning(I18n.T("You open the bag...!")))));
+            span_warning(I18n.T(Tx.opens_the_bag_and_removes_a_die, user)),
+            span_warning(I18n.T(Tx.but_all_you_see_is_a_bag, span_boldwarning(I18n.T(Tx.you_open_the_bag)))));
         turf location = get_turf(user);
         var critical_fail = Dm.@new<obj_item_dice_d20_fate_one_use>(location);
         await user.put_in_hands(critical_fail);

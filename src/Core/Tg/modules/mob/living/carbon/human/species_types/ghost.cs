@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_ghost;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,20 +28,20 @@ public partial class datum_species_spirit : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/ghost.dm:49
     public override object get_physical_attributes()
     {
-        return I18n.T("Spirits are the spiritual remains of long-passed entities. They lack legs, can fly, but still eat, breathe, hear and see.");
+        return I18n.T(Tx.spirits_are_the_spiritual_remains_of_lon);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/ghost.dm:52
     public override object get_species_description()
     {
-        return I18n.T("Spirits are spirits of long-dead creatures whom, for one reason or another, still roam around.");
+        return I18n.T(Tx.spirits_are_spirits_of_long_dead_creatur);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/ghost.dm:55
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("Spirits are the non-physical remains that linger onto their mortal coil. They still need their protein and organs to keep themselves \"alive\", which leads to many of them still believing they are still part of the living, whether or not they are is a very open-ended debate between philosophers."));
+            I18n.T(Tx.spirits_are_the_non_physical_remains_tha));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/ghost.dm:63
@@ -51,14 +52,14 @@ public partial class datum_species_spirit : datum_species
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "body"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Leg-less")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Ghosts lack legs and float, preventing you from falling into holes in the ground.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.leg_less)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ghosts_lack_legs_and_float_preventing_yo)))));
 
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "shoe-prints"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("No Feet")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("You lack feet, therefore the ability to wear any shoes!")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.no_feet)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.you_lack_feet_therefore_the_ability_to)))));
 
         return to_add;
     }
@@ -76,14 +77,14 @@ public partial class datum_species_spirit_ghost : datum_species_spirit
     // tg: code/modules/mob/living/carbon/human/species_types/ghost.dm:118
     public override object get_physical_attributes()
     {
-        return I18n.T("Ghosts are the spiritual remains of long-passed entities. They lack legs, can fly, can choose at will to become incorporeal, but still eat, breathe, hear and see.");
+        return I18n.T(Tx.ghosts_are_the_spiritual_remains_of_long);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/ghost.dm:122
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("Ghosts are one of the spookiest creatures known in the galaxy. While they still need their protein to sustain themselves, they are able to control their own bodies, going through walls and getting rid of all their posessions at will. Most knowledge known about them is kept secret by Nanotrasen's top Chaplains, who are keen to keep it private."));
+            I18n.T(Tx.ghosts_are_one_of_the_spookiest_creature));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/ghost.dm:131
@@ -114,8 +115,8 @@ public partial class datum_species_spirit_ghost : datum_species_spirit
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "ghost"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Incorporeal")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Ghost are able to control their body to the extent where you can willingly make yourself able to phase through anything, including your own equipment.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.incorporeal)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.ghost_are_able_to_control_their_body)))));
 
         return to_add;
     }
@@ -248,7 +249,7 @@ public partial class datum_action_innate_toggle_passthrough : datum_action_innat
     {
         if (new_loc != null && HAS_TRAIT(new_loc, TRAIT_TURF_BLESSED))
         {
-            to_chat(source, span_warning(I18n.T("Holy energies block your path!")));
+            to_chat(source, span_warning(I18n.T(Tx.holy_energies_block_your_path)));
             return COMSIG_MOB_CLIENT_BLOCK_PRE_LIVING_MOVE;
         }
         return null;

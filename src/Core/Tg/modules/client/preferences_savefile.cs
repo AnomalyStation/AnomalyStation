@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_client_preferences_savefile;
 
 namespace Anomaly.Core.Tg;
 
@@ -181,9 +182,9 @@ public partial class datum_preferences : datum
     public virtual void announce_conflict(DmList notadded = null)
     {
         // DEVIATION(DV1324): tg links "keybindings" to its keybindings page; the port's key bindings are the client's Controls page
-        to_chat(parent, I18n.T("<span class='warningplain'><b><u>Keybinding Conflict</u></b></span>\n<span class='warningplain'><b>There are new keybindings that default to keys you've already bound. The new ones will be unbound.</b></span>"));
+        to_chat(parent, I18n.T(Tx.keybinding_conflict_there_are_new_keybin));
         foreach (datum_keybinding conflicted in Dm.each<datum_keybinding>(notadded))
-            to_chat(parent, span_danger(I18n.T("[]: [] needs updating", conflicted.category, conflicted.full_name)));
+            to_chat(parent, span_danger(I18n.T(Tx.needs_updating, conflicted.category, conflicted.full_name)));
     }
 
     // tg: code/modules/client/preferences_savefile.dm:308

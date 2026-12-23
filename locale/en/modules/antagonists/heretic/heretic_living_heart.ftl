@@ -1,0 +1,14 @@
+as-your-living-leaves-your-body-you = As your living { $a1 } leaves your body, you feel less connected to the Mansus!
+no-targets-visit-a-rune = no targets, visit a rune!
+is-dead-bring-them-to-a-transmutation = { $a1 } is dead. Bring them to a transmutation rune and invoke "{ $a2 }" to sacrifice them!
+on-another-plane = on another plane!
+below-you = below you!
+above-you = above you!
+on-station = on station!
+on-lavaland = on lavaland!
+beyond-the-gateway = beyond the gateway!
+very-near = very near, { $a1 }!
+near = near, { $a1 }!
+far = far, { $a1 }!
+very-far = very far!
+theyre-dead = they're dead,{" "}

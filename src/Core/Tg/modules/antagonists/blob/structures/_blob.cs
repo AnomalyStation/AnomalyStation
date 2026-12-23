@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_structures__blob;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,12 +51,12 @@ public partial class obj_structure_blob : obj_structure
             return dot;
 
         if (this is obj_structure_blob_normal)
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Create strong blob");
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.create_strong_blob);
         if (this is obj_structure_blob_shield && !(this is obj_structure_blob_shield_reflective))
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Create reflective blob");
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.create_reflective_blob);
 
         if (point_return >= 0)
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Remove blob");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.remove_blob);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -221,7 +222,7 @@ public partial class obj_structure_blob : obj_structure
         // If it's not supposed to end the round and it's at the win count, don't make more. (400 tiles is still a lot to fight through...)
         if (!Dm.truthy(controller.end_round_on_victory) && (controller.blobs_legit.len >= controller.blobwincount))
         {
-            balloon_alert(controller, I18n.T("max tiles reached!"));
+            balloon_alert(controller, I18n.T(Tx.max_tiles_reached));
             return FALSE;
         }
         // Otherwise, it's probably fine.
@@ -257,7 +258,7 @@ public partial class obj_structure_blob : obj_structure
         {
             make_blob = FALSE;
             playsound(this.loc, Dm.resource("sound/effects/splat.ogg"), 50, TRUE); //Let's give some feedback that we DID try to spawn in space, since players are used to it
-            balloon_alert(controller, I18n.T("failed to expand!"));
+            balloon_alert(controller, I18n.T(Tx.failed_to_expand));
         }
 
         await ConsumeTile(); //hit the tile we're in, making sure there are no border objects blocking us
@@ -292,7 +293,7 @@ public partial class obj_structure_blob : obj_structure
                 if (Dm.truthy(Dm.bitand(Ablob.area_flags, BLOBS_ALLOWED))) //Is this area allowed for winning as blob?
                     Dm.append(ref overmind.blobs_legit, B);
                 else if (controller != null)
-                    B.balloon_alert(overmind, I18n.T("off-station, won't count!"));
+                    B.balloon_alert(overmind, I18n.T(Tx.off_station_wont_count));
                 B.update_appearance();
                 if (B.overmind != null && Dm.truthy(expand_reaction))
                     await B.overmind.blobstrain.expand_reaction(this, B, T, controller);
@@ -361,15 +362,15 @@ public partial class obj_structure_blob : obj_structure
     public override object analyzer_act(mob_living user = null, obj_item tool = null)
     {
         user.changeNext_move(CLICK_CD_MELEE);
-        to_chat(user, I18n.T("<b>The analyzer beeps once, then reports:</b><br>"));
+        to_chat(user, I18n.T(Tx.the_analyzer_beeps_once_then_reports));
         Dm.output_to(user, sound(Dm.resource("sound/machines/ping.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
         if (overmind != null)
         {
-            to_chat(user, I18n.T("<b>Progress to Critical Mass:</b> []", span_notice(I18n.T("[]/[].", overmind.blobs_legit.len, overmind.blobwincount))));
+            to_chat(user, I18n.T(Tx.progress_to_critical_mass, span_notice(I18n.T(Tx.text, overmind.blobs_legit.len, overmind.blobwincount))));
             to_chat(user, ((DmList)chemeffectreport(user)).Join("\n"));
         }
         else
-            to_chat(user, I18n.T("<b>Blob core neutralized. Critical mass no longer attainable.</b>"));
+            to_chat(user, I18n.T(Tx.blob_core_neutralized_critical_mass_no_l));
         to_chat(user, ((DmList)typereport(user)).Join("\n"));
         return ITEM_INTERACT_SUCCESS;
     }
@@ -381,21 +382,21 @@ public partial class obj_structure_blob : obj_structure
         dot = Dm.list();
         if (overmind != null)
         {
-            Dm.append(ref dot, Dm.list(I18n.T("<b>Material: <font color=\"[]\">[]</font>[]</b>", overmind.blobstrain.color, overmind.blobstrain.name, span_notice(I18n.T("."))),
-                I18n.T("<b>Material Effects:</b> []", span_notice(I18n.T("[]", overmind.blobstrain.analyzerdescdamage))),
-                I18n.T("<b>Material Properties:</b> []", span_notice(I18n.T("[]", (overmind.blobstrain.analyzerdesceffect is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T("N/A")))))));
+            Dm.append(ref dot, Dm.list(I18n.T(Tx.material, overmind.blobstrain.color, overmind.blobstrain.name, span_notice(I18n.T(Tx.text_2))),
+                I18n.T(Tx.material_effects, span_notice(I18n.T(Tx.text_3, overmind.blobstrain.analyzerdescdamage))),
+                I18n.T(Tx.material_properties, span_notice(I18n.T(Tx.text_3, (overmind.blobstrain.analyzerdesceffect is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T(Tx.n_a)))))));
         }
         else
-            Dm.append(ref dot, I18n.T("<b>No Material Detected!</b>"));
+            Dm.append(ref dot, I18n.T(Tx.no_material_detected));
         return dot;
     }
 
     // tg: code/modules/antagonists/blob/structures/_blob.dm:282
     public virtual object typereport(mob user = null)
     {
-        return Dm.list(I18n.T("<b>Blob Type:</b> []", span_notice(I18n.T("[]", uppertext(Dm.initial(this, (obj_structure_blob p) => p.name))))),
-                            I18n.T("<b>Health:</b> []", span_notice(I18n.T("[]/[]", atom_integrity, max_integrity))),
-                            I18n.T("<b>Effects:</b> []", span_notice(I18n.T("[]", scannerreport()))));
+        return Dm.list(I18n.T(Tx.blob_type, span_notice(I18n.T(Tx.text_3, uppertext(Dm.initial(this, (obj_structure_blob p) => p.name))))),
+                            I18n.T(Tx.health, span_notice(I18n.T(Tx.text_4, atom_integrity, max_integrity))),
+                            I18n.T(Tx.effects, span_notice(I18n.T(Tx.text_3, scannerreport()))));
     }
 
     // tg: code/modules/antagonists/blob/structures/_blob.dm:289
@@ -493,11 +494,11 @@ public partial class obj_structure_blob : obj_structure
         datum_atom_hud hud_to_check = GLOB.huds[DATA_HUD_MEDICAL_ADVANCED] as datum_atom_hud;
         if (HAS_TRAIT(user, TRAIT_RESEARCH_SCANNER) || Dm.truthy(hud_to_check.hud_users[user]))
         {
-            Dm.append(ref dot, I18n.T("<b>Your HUD displays an extensive report...</b><br>"));
+            Dm.append(ref dot, I18n.T(Tx.your_hud_displays_an_extensive_report));
             if (overmind != null)
                 Dm.append(ref dot, overmind.blobstrain.examine(user));
             else
-                Dm.append(ref dot, I18n.T("<b>Core neutralized. Critical mass no longer attainable.</b>"));
+                Dm.append(ref dot, I18n.T(Tx.core_neutralized_critical_mass_no_longer));
             Dm.append(ref dot, chemeffectreport(user));
             Dm.append(ref dot, typereport(user));
         }
@@ -505,7 +506,7 @@ public partial class obj_structure_blob : obj_structure
         {
             if ((user == overmind || isobserver(user)) && overmind != null)
                 Dm.append(ref dot, overmind.blobstrain.examine(user));
-            Dm.append(ref dot, I18n.T("It seems to be made of [].", get_chem_name()));
+            Dm.append(ref dot, I18n.T(Tx.it_seems_to_be_made_of, get_chem_name()));
         }
         return dot;
     }
@@ -513,7 +514,7 @@ public partial class obj_structure_blob : obj_structure
     // tg: code/modules/antagonists/blob/structures/_blob.dm:356
     public virtual object scannerreport()
     {
-        return I18n.T("A generic blob. Looks like someone forgot to override this proc, adminhelp this.");
+        return I18n.T(Tx.a_generic_blob_looks_like_someone_forgot);
     }
 
     // tg: code/modules/antagonists/blob/structures/_blob.dm:359
@@ -521,7 +522,7 @@ public partial class obj_structure_blob : obj_structure
     {
         if (overmind != null)
             return overmind.blobstrain.name;
-        return I18n.T("some kind of organic tissue");
+        return I18n.T(Tx.some_kind_of_organic_tissue);
     }
 }
 
@@ -542,8 +543,8 @@ public partial class obj_structure_blob_normal : obj_structure_blob
     public override object scannerreport()
     {
         if (Dm.num(atom_integrity) <= 15)
-            return I18n.T("Currently weak to brute damage.");
-        return I18n.T("N/A");
+            return I18n.T(Tx.currently_weak_to_brute_damage);
+        return I18n.T(Tx.n_a);
     }
 
     // tg: code/modules/antagonists/blob/structures/_blob.dm:382
@@ -551,7 +552,7 @@ public partial class obj_structure_blob_normal : obj_structure_blob
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = I18n.T("[][]", (Dm.num(atom_integrity) <= 15) ? I18n.T("fragile ") : (overmind != null ? null : I18n.T("dead ")), Dm.initial(this, (obj_structure_blob_normal p) => p.name));
+        name = I18n.T(Tx.text_5, (Dm.num(atom_integrity) <= 15) ? I18n.T(Tx.fragile) : (overmind != null ? null : I18n.T(Tx.dead)), Dm.initial(this, (obj_structure_blob_normal p) => p.name));
         return dot;
     }
 
@@ -561,11 +562,11 @@ public partial class obj_structure_blob_normal : obj_structure_blob
     {
         object dot = base.update_desc(updates);
         if (Dm.num(atom_integrity) <= 15)
-            desc = I18n.T("A thin lattice of slightly twitching tendrils.");
+            desc = I18n.T(Tx.a_thin_lattice_of_slightly_twitching_ten);
         else if (overmind != null)
-            desc = I18n.T("A thick wall of writhing tendrils.");
+            desc = I18n.T(Tx.a_thick_wall_of_writhing_tendrils);
         else
-            desc = I18n.T("A thick wall of lifeless tendrils.");
+            desc = I18n.T(Tx.a_thick_wall_of_lifeless_tendrils);
         return dot;
     }
 

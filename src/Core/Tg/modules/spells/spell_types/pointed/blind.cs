@@ -5,6 +5,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_pointed_blind;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,12 +29,12 @@ public partial class datum_action_cooldown_spell_pointed_blind : datum_action_co
             return FALSE;
         if (Dm.truthy(living_target.can_block_magic(antimagic_flags)))
         {
-            to_chat(living_target, span_notice(I18n.T("Your eye itches, but it passes momentarily.")));
-            to_chat(owner, span_warning(I18n.T("The spell had no effect!")));
+            to_chat(living_target, span_notice(I18n.T(Tx.your_eye_itches_but_it_passes_momentaril)));
+            to_chat(owner, span_warning(I18n.T(Tx.the_spell_had_no_effect)));
             return FALSE;
         }
 
-        to_chat(living_target, span_warning(I18n.T("Your eyes cry out in pain!")));
+        to_chat(living_target, span_warning(I18n.T(Tx.your_eyes_cry_out_in_pain)));
         await living_target.adjust_temp_blindness(eye_blind_duration);
         await living_target.set_eye_blur_if_lower(eye_blur_duration);
         return TRUE;

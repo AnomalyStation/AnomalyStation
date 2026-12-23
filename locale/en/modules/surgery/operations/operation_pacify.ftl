@@ -1,0 +1,11 @@
+you-begin-to-pacify = You begin to pacify { $a1 }...
+begins-to-fix-s-brain = { $a1 } begins to fix { $a2 }'s brain.
+begins-to-perform-surgery-on-s-brain = { $a1 } begins to perform surgery on { $a2 }'s brain.
+your-head-pounds-with-unimaginable-pain = Your head pounds with unimaginable pain!
+you-succeed-in-pacifying = You succeed in pacifying { $a1 }.
+successfully-fixes = { $a1 } successfully fixes { $a2 }!
+completes-the-surgery-on-s-brain = { $a1 } completes the surgery on { $a2 }'s brain.
+your-head-pounds-the-concept-of-violence = Your head pounds... the concept of violence flashes in your head, and nearly makes you hurl!
+you-screw-up-rewiring-s-brain-the = You screw up, rewiring { $a1 }'s brain the wrong way around...
+screws-up-causing-brain-damage = { $a1 } screws up, causing brain damage!
+your-head-pounds-and-it-feels-like = Your head pounds, and it feels like it's getting worse!

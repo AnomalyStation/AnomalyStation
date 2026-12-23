@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_blood_worm_team;
 
 namespace Anomaly.Core.Tg;
 
@@ -99,7 +100,7 @@ public partial class datum_team_blood_worm : datum_team
 
         if (Dm.truthy(Dm.length(objectives)))
         {
-            Dm.append(ref report, span_header(I18n.T("Their collective goals:")));
+            Dm.append(ref report, span_header(I18n.T(Tx.their_collective_goals)));
             Dm.append(ref report, print_objective_list());
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_vision_blindness;
 
 namespace Anomaly.Core.Tg;
 
@@ -195,7 +196,7 @@ public partial class datum_status_effect_temporary_blindness : datum_status_effe
         mob_living stored_owner = owner;
         if (Dm.truthy(remove_duration(2 * SECONDS)))
         {
-            to_chat(stored_owner, span_green(I18n.T("Your eyes start to feel better!")));
+            to_chat(stored_owner, span_green(I18n.T(Tx.your_eyes_start_to_feel_better)));
             return null;
         }
 
@@ -204,7 +205,7 @@ public partial class datum_status_effect_temporary_blindness : datum_status_effe
         {
             obj_item thing_covering_eyes = owner.is_eyes_covered() as obj_item;
             // "Your blindfold soothes your eyes", for example
-            to_chat(owner, span_green(I18n.T("Your [] soothes your eyes.", (thing_covering_eyes?.name is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T("eye covering")))));
+            to_chat(owner, span_green(I18n.T(Tx.your_soothes_your_eyes, (thing_covering_eyes?.name is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T(Tx.eye_covering)))));
         }
         return null;
     }

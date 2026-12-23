@@ -1,0 +1,2 @@
+during-physical-examination-patient-was = During physical examination, patient was found to have a low-budget prosthetic { $a1 }. Removal of these organs is known to be dangerous to the patient as well as the practitioner.
+your-has-been-replaced-with-a-surplus = Your { $a1 } has been replaced with a surplus organ. It is weak and highly unstable. Additionally, any EMP will make it stop working entirely.

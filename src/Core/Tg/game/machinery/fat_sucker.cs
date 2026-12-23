@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_fat_sucker;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,12 +21,12 @@ public partial class obj_machinery_fat_sucker : obj_machinery
 {
     // tg: code/game/machinery/fat_sucker.dm:20  var/static/list/fat_facts (per world, rules 10.6)
     public static DmList fat_facts => TgState.Current.obj_machinery_fat_sucker__fat_facts ??= Dm.list(
-        I18n.T("Fats are triglycerides made up of a combination of different building blocks; glycerol and fatty acids."),
-        I18n.T("Adults should get a recommended 20-35% of their energy intake from fat."),
-        I18n.T("Being overweight or obese puts you at an increased risk of chronic diseases, such as cardiovascular diseases, metabolic syndrome, type 2 diabetes and some types of cancers."),
-        I18n.T("Not all fats are bad. A certain amount of fat is an essential part of a healthy balanced diet. "),
-        I18n.T("Saturated fat should form no more than 11% of your daily calories."),
-        I18n.T("Unsaturated fat, that is monounsaturated fats, polyunsaturated fats and omega-3 fatty acids, is found in plant foods and fish."));
+        I18n.T(Tx.fats_are_triglycerides_made_up_of_a),
+        I18n.T(Tx.adults_should_get_a_recommended_20_35),
+        I18n.T(Tx.being_overweight_or_obese_puts_you_at),
+        I18n.T(Tx.not_all_fats_are_bad_a_certain),
+        I18n.T(Tx.saturated_fat_should_form_no_more_than),
+        I18n.T(Tx.unsaturated_fat_that_is_monounsaturated));
 
     // tg: code/game/machinery/fat_sucker.dm:29
     public override object Initialize(object mapload = null, params object[] __extra)
@@ -60,9 +61,9 @@ public partial class obj_machinery_fat_sucker : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         Dm.append(ref dot, Dm.text("[]\n[]\n[]",
-            span_notice(I18n.T("Alt-Click to toggle the safety hatch.")),
-            span_notice(I18n.T("Removing [] nutritional units per operation.", bite_size)),
-            span_notice(I18n.T("Requires [] nutritional units per meat slab.", nutrient_to_meat))));
+            span_notice(I18n.T(Tx.alt_click_to_toggle_the_safety_hatch)),
+            span_notice(I18n.T(Tx.removing_nutritional_units_per_operation, bite_size)),
+            span_notice(I18n.T(Tx.requires_nutritional_units_per_meat_slab, nutrient_to_meat))));
         return dot;
     }
 
@@ -73,7 +74,7 @@ public partial class obj_machinery_fat_sucker : obj_machinery
         density_to_set ??= TRUE;
         if (Dm.truthy(panel_open))
         {
-            to_chat(target, span_warning(I18n.T("You need to close the maintenance hatch first!")));
+            to_chat(target, span_warning(I18n.T(Tx.you_need_to_close_the_maintenance_hatch)));
             return null;
         }
         await base.close_machine(target, density_to_set);
@@ -86,7 +87,7 @@ public partial class obj_machinery_fat_sucker : obj_machinery
                 set_occupant(null);
                 return null;
             }
-            to_chat(occupant, span_notice(I18n.T("You enter [].", this)));
+            to_chat(occupant, span_notice(I18n.T(Tx.you_enter, this)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(start_extracting)), 20, TIMER_OVERRIDE | TIMER_UNIQUE, file: "code/game/machinery/fat_sucker.dm", line: 64);
             update_appearance();
         }
@@ -109,18 +110,18 @@ public partial class obj_machinery_fat_sucker : obj_machinery
     {
         if (!Dm.truthy(free_exit) || Dm.truthy(state_open))
         {
-            to_chat(user, span_notice(I18n.T("The emergency release is not responding! You start pushing against the hull!")));
+            to_chat(user, span_notice(I18n.T(Tx.the_emergency_release_is_not_responding)));
             user.change_next_special_move(CLICK_CD_BREAKOUT);
-            user.visible_message(span_notice(I18n.T("You see [] kicking against the door of []!", user, this)),
-                span_notice(I18n.T("You lean on the back of [] and start pushing the door open... (this will take about [].)", this, DisplayTimeText(breakout_time))),
-                span_hear(I18n.T("You hear a metallic creaking from [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.you_see_kicking_against_the_door_of, user, this)),
+                span_notice(I18n.T(Tx.you_lean_on_the_back_of_and, this, DisplayTimeText(breakout_time))),
+                span_hear(I18n.T(Tx.you_hear_a_metallic_creaking_from, this)));
             if (Dm.truthy(await do_after(user, breakout_time, target: this, cog_icon: null)))
             {
                 if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || user.loc != this || Dm.truthy(state_open))
                     return null;
                 free_exit = TRUE;
-                user.visible_message(span_warning(I18n.T("[] successfully broke out of []!", user, this)),
-                    span_notice(I18n.T("You successfully break out of []!", this)));
+                user.visible_message(span_warning(I18n.T(Tx.successfully_broke_out_of, user, this)),
+                    span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
                 await open_machine();
             }
             return null;
@@ -137,7 +138,7 @@ public partial class obj_machinery_fat_sucker : obj_machinery
         else if (!Dm.truthy(processing) || Dm.truthy(free_exit))
             await open_machine();
         else
-            to_chat(user, span_warning(I18n.T("The safety hatch has been disabled!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_safety_hatch_has_been_disabled)));
         return null;
     }
 
@@ -146,16 +147,16 @@ public partial class obj_machinery_fat_sucker : obj_machinery
     {
         if (ReferenceEquals(user, occupant))
         {
-            to_chat(user, span_warning(I18n.T("You can't reach the controls from inside!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_reach_the_controls_from_inside)));
             return CLICK_ACTION_BLOCKING;
         }
         if (!Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) && !Dm.truthy(await allowed__proc(user)))
         {
-            to_chat(user, span_warning(I18n.T("You lack the required access.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_lack_the_required_access)));
             return CLICK_ACTION_BLOCKING;
         }
         free_exit = Dm.truthy(free_exit) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("Safety hatch [].", Dm.truthy(free_exit) ? I18n.T("unlocked") : I18n.T("locked"))));
+        to_chat(user, span_notice(I18n.T(Tx.safety_hatch, Dm.truthy(free_exit) ? I18n.T(Tx.unlocked) : I18n.T(Tx.locked))));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -245,7 +246,7 @@ public partial class obj_machinery_fat_sucker : obj_machinery
             }
             else
             {
-                await say(I18n.T("Subject not fat enough."));
+                await say(I18n.T(Tx.subject_not_fat_enough));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 40, FALSE);
                 Dm.append(overlays, Dm.text("[]_red", icon_state)); //throw a red light icon over it, to show that it won't work
             }
@@ -291,12 +292,12 @@ public partial class obj_machinery_fat_sucker : obj_machinery
         await DmTask.CompletedTask;
         if (occupant != null)
         {
-            to_chat(user, span_warning(I18n.T("[] is currently occupied!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_currently_occupied, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(state_open))
         {
-            to_chat(user, span_warning(I18n.T("[] must be closed to [] its maintenance hatch!", this, Dm.truthy(panel_open) ? I18n.T("close") : I18n.T("open"))));
+            to_chat(user, span_warning(I18n.T(Tx.must_be_closed_to_its_maintenance_hatch, this, Dm.truthy(panel_open) ? I18n.T(Tx.close) : I18n.T(Tx.open))));
             return ITEM_INTERACT_BLOCKING;
         }
         return default_deconstruction_screwdriver(user, tool);
@@ -314,7 +315,7 @@ public partial class obj_machinery_fat_sucker : obj_machinery
             return FALSE;
         start_at = 100;
         stop_at = 0;
-        to_chat(user, span_notice(I18n.T("You remove the access restrictions and lower the automatic ejection threshold!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_access_restrictions_and_l)));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         return TRUE;
     }

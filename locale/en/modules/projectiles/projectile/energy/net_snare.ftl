@@ -1,0 +1,12 @@
+wrench-the-beacon-first = wrench the beacon first!
+the-access-control-is-fried = the access control is fried!
+beacon = beacon { $a1 }
+locked = locked
+unlocked = unlocked
+no-access = no access!
+put-it-down-first = put it down first!
+must-be-unlocked-first = must be unlocked first!
+nothing-to-anchor-to = nothing to anchor to!
+anchored = anchored
+unanchored = unanchored
+beacon-unlocked = beacon unlocked

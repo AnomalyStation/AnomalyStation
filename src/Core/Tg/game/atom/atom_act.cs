@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_atom_atom_act;
 
 namespace Anomaly.Core.Tg;
 
@@ -132,7 +133,7 @@ public partial class atom : datum
             {
                 // avoid spamming messages for anything inside the holodeck directly
                 if (!istype(get_area(this), typeof(area_station_holodeck)))
-                    visible_message(span_warning(I18n.T("[] fades away!", this)));
+                    visible_message(span_warning(I18n.T(Tx.fades_away, this)));
                 // animate(alpha = 0, time = 1 SECONDS): the Object argument is left out, which animates src
                 animate(this, Dm.named("alpha", 0), Dm.named("time", 1 * SECONDS));
                 _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), 1 * SECONDS > GC_FILTER_QUEUE ? (object)WEAKREF(this) : this), 1 * SECONDS, file: "code/game/atom/atom_act.dm", line: 81); // QDEL_IN(src, 1 SECONDS), inline (rules 11.1 (f))

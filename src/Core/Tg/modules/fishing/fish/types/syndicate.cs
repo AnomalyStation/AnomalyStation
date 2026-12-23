@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_types_syndicate;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class obj_item_fish_donkfish : obj_item_fish
     // tg: code/modules/fishing/fish/types/syndicate.dm:35
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] swallows [] whole! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.swallows_whole_it_looks_like_trying_to, user, this, user.p_theyre())));
         if (!ishuman(user))
             return TOXLOSS;
         mob_living_carbon_human human_user = (mob_living_carbon_human)user;
@@ -57,7 +58,7 @@ public partial class obj_item_fish_jumpercable : obj_item_fish
     // tg: code/modules/fishing/fish/types/syndicate.dm:74
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] hooks both ends of [] to their chest! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.hooks_both_ends_of_to_their_chest, user, this, user.p_theyre())));
         await electrocute_mob(user as mob_living_carbon, power_source: get_area(this), source: this, siemens_coeff: 1, dist_check: FALSE);
         await tesla_zap(source: user, zap_range: 4, power: electrogenesis_power, cutoff: 1e3f, zap_flags: Dm.num(Dm.bitor(ZAP_LOW_POWER_GEN, ZAP_MOB_DAMAGE)));
         playsound(user, Dm.resource("sound/items/weapons/zapbang.ogg"), 75);
@@ -181,12 +182,12 @@ public partial class obj_item_fish_chainsawfish : obj_item_fish
     {
         if (status == FISH_DEAD)
         {
-            user.visible_message(span_suicide(I18n.T("[] smashes [] into [] neck, destroying [] esophagus! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.smashes_into_neck_destroying_esophagus_i, user, this, user.p_their(), user.p_their(), user.p_theyre())));
             playsound(this, Dm.resource("sound/items/weapons/genhit1.ogg"), 100, TRUE);
             return BRUTELOSS;
         }
 
-        user.visible_message(span_suicide(I18n.T("[] begins to tear [] head off with []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_tear_head_off_with_it, user, user.p_their(), this, user.p_theyre())));
         playsound(this, Dm.resource("sound/items/weapons/chainsawhit.ogg"), 100, TRUE);
         obj_item_bodypart_head myhead = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
         if (myhead != null)

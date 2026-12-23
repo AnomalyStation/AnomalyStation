@@ -1,0 +1,14 @@
+oof = oof.
+ouch = ouch.
+my-bones = my bones.
+oof-ouch = oof ouch.
+oof-ouch-my-bones = oof ouch my bones.
+oofs-silently = oofs silently.
+looks-like-bones-hurt = looks like { $a1 } bones hurt.
+grimaces-as-though-bones-hurt = grimaces, as though { $a1 } bones hurt.
+your-bones-hurt = Your bones hurt!
+rattles-loudly-and-flails-around = { $a1 } rattles loudly and flails around!!
+your-bones-hurt-so-much-that-your = Your bones hurt so much that your missing muscles spasm!!
+oof-2 = OOF!!
+your-missing-aches-from-wherever-you-lef = Your missing { $a1 } aches from wherever you left it.
+the-excess-milk-is-dripping-off-your = The excess milk is dripping off your bones!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_igniter;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_assembly_igniter : obj_item_assembly
     // tg: code/modules/assembly/igniter.dm:17
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is trying to ignite []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_trying_to_ignite_self_with_it, user, user.p_them(), this, user.p_theyre())));
         user.ignite_mob();
         return FIRELOSS;
     }
@@ -85,7 +86,7 @@ public partial class obj_item_assembly_igniter : obj_item_assembly
     // tg: code/modules/assembly/igniter.dm:50
     public override async DmTask<object> ignition_effect(atom A = null, mob user = null)
     {
-        object dot = span_notice(I18n.T("[] fiddles with [], and manages to light [].", user, this, A));
+        object dot = span_notice(I18n.T(Tx.fiddles_with_and_manages_to_light, user, this, A));
         await activate();
         // tg: code/modules/assembly/igniter.dm:53
         add_fingerprint(user);

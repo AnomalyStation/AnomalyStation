@@ -1,0 +1,9 @@
+call-elevator = Call Elevator
+safeties-overridden = safeties overridden
+safeties-reset = safeties reset
+no-elevator-connected = no elevator connected!
+elevator-is-moving = elevator is moving!
+elevator-is-here = elevator is here!
+elevator-called = elevator called
+elevator-out-of-service = elevator out of service!
+elevator-arrived = elevator arrived

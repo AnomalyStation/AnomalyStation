@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_madness_curse;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,19 +22,19 @@ public static partial class GlobalProcs
     {
         if (user != null)
         {
-            to_chat(user, span_warning(I18n.T("You sent a curse of madness with the message \"[]\"!", message)));
+            to_chat(user, span_warning(I18n.T(Tx.you_sent_a_curse_of_madness_with, message)));
             message_admins(Dm.text("[] sent a curse of madness with the message \"[]\"!", key_name(user), message));
             user.log_message(Dm.text("sent a curse of madness with the message \"[]\"!", message), LOG_GAME);
         }
         GLOB.curse_of_madness_triggered = message;
-        deadchat_broadcast(I18n.T("A [] has stricken the station, shattering their minds with the awful secret: \"<span class='big hypnophrase'>[]</span>\"", span_name(I18n.T("Curse of Madness")), message), message_type: DEADCHAT_ANNOUNCEMENT);
+        deadchat_broadcast(I18n.T(Tx.a_has_stricken_the_station_shattering_th, span_name(I18n.T(Tx.curse_of_madness)), message), message_type: DEADCHAT_ANNOUNCEMENT);
         foreach (var human in Dm.each<mob_living_carbon_human>(GLOB.player_list))
         {
             if (human.stat == DEAD) continue;
             var location = get_turf(human);
             if (location != null && !Dm.truthy(is_station_level(location.z))) continue;
             if (Dm.truthy(human.can_block_magic(MAGIC_RESISTANCE | MAGIC_RESISTANCE_MIND)))
-                to_chat(human, span_notice(I18n.T("You have a strange feeling for a moment, but then it passes.")));
+                to_chat(human, span_notice(I18n.T(Tx.you_have_a_strange_feeling_for_a)));
             else
                 await give_madness(human, message);
         }
@@ -44,7 +45,7 @@ public static partial class GlobalProcs
     {
         human.playsound_local(get_turf(human), Dm.resource("sound/effects/magic/curse.ogg"), 40, TRUE);
         to_chat(human, span_reallybig(span_hypnophrase(Dm.str(message))));
-        to_chat(human, span_warning(I18n.T("Your mind shatters!")));
+        to_chat(human, span_warning(I18n.T(Tx.your_mind_shatters)));
         var (group, count) = madness_trauma_roll(rand(1, 10));
         for (int i = 0; i < count; i++)
             await human.gain_trauma_type(group, TRAUMA_RESILIENCE_LOBOTOMY);

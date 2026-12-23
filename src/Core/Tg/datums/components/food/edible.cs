@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_food_edible;
 
 namespace Anomaly.Core.Tg;
 
@@ -275,23 +276,23 @@ public partial class datum_component_edible : datum_component
         if (Dm.truthy(foodtypes))
         {
             object types = bitfield_to_list(foodtypes, FOOD_FLAGS);
-            Dm.append(examine_list, span_notice(I18n.T("It is [].", LOWER_TEXT(english_list(types as DmList)))));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.it_is, LOWER_TEXT(english_list(types as DmList)))));
         }
 
         float quality = Dm.num(Waiting.NoSleep(get_perceived_food_quality(user as mob_living)));
         if (quality > 0)
         {
             object quality_label = GLOB.food_quality_description[quality];
-            Dm.append(examine_list, span_green(I18n.T("You find this meal [].", quality_label)));
+            Dm.append(examine_list, span_green(I18n.T(Tx.you_find_this_meal, quality_label)));
         }
         else if (quality == 0)
-            Dm.append(examine_list, span_notice(I18n.T("You find this meal edible.")));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.you_find_this_meal_edible)));
         else if (quality <= FOOD_QUALITY_DANGEROUS)
-            Dm.append(examine_list, span_warning(I18n.T("You may die from eating this meal.")));
+            Dm.append(examine_list, span_warning(I18n.T(Tx.you_may_die_from_eating_this_meal)));
         else if (quality <= TOXIC_FOOD_QUALITY_THRESHOLD)
-            Dm.append(examine_list, span_warning(I18n.T("You find this meal disgusting!")));
+            Dm.append(examine_list, span_warning(I18n.T(Tx.you_find_this_meal_disgusting)));
         else
-            Dm.append(examine_list, span_warning(I18n.T("You find this meal inedible.")));
+            Dm.append(examine_list, span_warning(I18n.T(Tx.you_find_this_meal_inedible)));
 
         datum_reagents holder = (datum_reagents)owner.reagents;
         if (holder.total_volume > 0)
@@ -299,20 +300,20 @@ public partial class datum_component_edible : datum_component
             float purity = Dm.num(holder.get_average_purity(typeof(datum_reagent_consumable)));
             // switch(purity): the first matching range runs
             if (purity >= 0 && purity <= 0.2f)
-                Dm.append(examine_list, span_warning(I18n.T("It is made of terrible ingredients shortening the effect...")));
+                Dm.append(examine_list, span_warning(I18n.T(Tx.it_is_made_of_terrible_ingredients_short)));
             else if (purity >= 0.2f && purity <= 0.4f)
-                Dm.append(examine_list, span_warning(I18n.T("It is made of synthetic ingredients shortening the effect.")));
+                Dm.append(examine_list, span_warning(I18n.T(Tx.it_is_made_of_synthetic_ingredients_shor)));
             else if (purity >= 0.4f && purity <= 0.6f)
-                Dm.append(examine_list, span_notice(I18n.T("It is made of average quality ingredients.")));
+                Dm.append(examine_list, span_notice(I18n.T(Tx.it_is_made_of_average_quality_ingredient)));
             else if (purity >= 0.6f && purity <= 0.8f)
-                Dm.append(examine_list, span_green(I18n.T("It is made of organic ingredients prolonging the effect.")));
+                Dm.append(examine_list, span_green(I18n.T(Tx.it_is_made_of_organic_ingredients_prolon)));
             else if (purity >= 0.8f && purity <= 1)
-                Dm.append(examine_list, span_green(I18n.T("It is made of finest ingredients prolonging the effect!")));
+                Dm.append(examine_list, span_green(I18n.T(Tx.it_is_made_of_finest_ingredients_prolong)));
         }
 
         datum_mind mind = user.mind;
         if (mind != null && HAS_TRAIT_FROM(owner, TRAIT_HANDMADE, REF(mind)))
-            Dm.append(examine_list, span_green(I18n.T("[] was made by you!", owner)));
+            Dm.append(examine_list, span_green(I18n.T(Tx.was_made_by_you, owner)));
 
         if (!Dm.truthy(Dm.bitand(food_flags, FOOD_IN_CONTAINER)))
         {
@@ -320,18 +321,18 @@ public partial class datum_component_edible : datum_component
             if (bitecount == 0)
                 pass();
             else if (bitecount == 1)
-                Dm.append(examine_list, span_notice(I18n.T("[] was bitten by someone!", owner)));
+                Dm.append(examine_list, span_notice(I18n.T(Tx.was_bitten_by_someone, owner)));
             else if (bitecount == 2 || bitecount == 3)
-                Dm.append(examine_list, span_notice(I18n.T("[] was bitten [] times!", owner, bitecount)));
+                Dm.append(examine_list, span_notice(I18n.T(Tx.was_bitten_times, owner, bitecount)));
             else
-                Dm.append(examine_list, span_notice(I18n.T("[] was bitten multiple times!", owner)));
+                Dm.append(examine_list, span_notice(I18n.T(Tx.was_bitten_multiple_times, owner)));
         }
 
         if (Dm.truthy(GLOB.debugging_enabled))
         {
-            Dm.append(examine_list, span_notice(I18n.T("Reagent purities:")));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.reagent_purities)));
             foreach (datum_reagent reagent in Dm.each_cast<datum_reagent>(holder.reagent_list))
-                Dm.append(examine_list, span_notice(I18n.T("- [] []u: []% pure", reagent.name, reagent.volume, round(reagent.purity * 100))));
+                Dm.append(examine_list, span_notice(I18n.T(Tx.u_pure, reagent.name, reagent.volume, round(reagent.purity * 100))));
         }
 
         if (!HAS_TRAIT(user, TRAIT_REMOTE_TASTING))
@@ -339,7 +340,7 @@ public partial class datum_component_edible : datum_component
         float fraction = min(Dm.num(bite_consumption) / holder.total_volume, 1);
         Waiting.NoSleep(checkLiked(fraction, user));
         if (!Dm.truthy(holder.get_reagent_amount(typeof(datum_reagent_consumable_salt))))
-            Dm.append(examine_list, span_notice(I18n.T("It could use a little more Sodium Chloride...")));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.it_could_use_a_little_more_sodium)));
         if (isliving(user))
         {
             mob_living living_user = (mob_living)user;
@@ -471,20 +472,20 @@ public partial class datum_component_edible : datum_component
 
             if (Dm.truthy(junkiness) && eater.satiety < -150 && eater.nutrition > NUTRITION_LEVEL_STARVING + 50 && !HAS_TRAIT(eater, TRAIT_VORACIOUS) && !HAS_TRAIT(eater, TRAIT_GLUTTON))
             {
-                to_chat(eater, span_warning(I18n.T("You don't feel like eating any more junk food at the moment!")));
+                to_chat(eater, span_warning(I18n.T(Tx.you_dont_feel_like_eating_any_more)));
                 return dot.Value;
             }
             else if (fullness > (600 * (1 + eater.overeatduration / (4000 * SECONDS)))) // The more you eat - the more you can eat
             {
                 if (HAS_TRAIT(eater, TRAIT_VORACIOUS) || HAS_TRAIT(eater, TRAIT_GLUTTON))
                 {
-                    message_to_nearby_audience = span_notice(I18n.T("[] voraciously forces \\the [] down [] throat.", eater, parent, eater.p_their()));
-                    message_to_consumer = span_notice(I18n.T("You voraciously force \\the [] down your throat.", parent));
+                    message_to_nearby_audience = span_notice(I18n.T(Tx.voraciously_forces_down_throat, eater, parent, eater.p_their()));
+                    message_to_consumer = span_notice(I18n.T(Tx.you_voraciously_force_down_your_throat, parent));
                 }
                 else
                 {
-                    message_to_nearby_audience = span_warning(I18n.T("[] cannot force any more of \\the [] to go down [] throat!", eater, parent, eater.p_their()));
-                    message_to_consumer = span_warning(I18n.T("You cannot force any more of \\the [] to go down your throat!", parent));
+                    message_to_nearby_audience = span_warning(I18n.T(Tx.cannot_force_any_more_of_to_go, eater, parent, eater.p_their()));
+                    message_to_consumer = span_warning(I18n.T(Tx.you_cannot_force_any_more_of_to, parent));
                     message_to_blind_consumer = message_to_consumer;
                     eater.show_message(message_to_consumer, MSG_VISUAL, message_to_blind_consumer);
                     eater.visible_message(message_to_nearby_audience, ignored_mobs: eater);
@@ -496,29 +497,29 @@ public partial class datum_component_edible : datum_component
             {
                 if (HAS_TRAIT(eater, TRAIT_VORACIOUS))
                 {
-                    message_to_nearby_audience = span_notice(I18n.T("[] []s \\the [].", eater, eatverb, parent));
-                    message_to_consumer = span_notice(I18n.T("You [] \\the [].", eatverb, parent));
+                    message_to_nearby_audience = span_notice(I18n.T(Tx.s, eater, eatverb, parent));
+                    message_to_consumer = span_notice(I18n.T(Tx.you, eatverb, parent));
                 }
                 else
                 {
-                    message_to_nearby_audience = span_notice(I18n.T("[] unwillingly []s a bit of \\the [].", eater, eatverb, parent));
-                    message_to_consumer = span_notice(I18n.T("You unwillingly [] a bit of \\the [].", eatverb, parent));
+                    message_to_nearby_audience = span_notice(I18n.T(Tx.unwillingly_s_a_bit_of, eater, eatverb, parent));
+                    message_to_consumer = span_notice(I18n.T(Tx.you_unwillingly_a_bit_of, eatverb, parent));
                 }
             }
             else if (fullness > 150)
             {
-                message_to_nearby_audience = span_notice(I18n.T("[] []s \\the [].", eater, eatverb, parent));
-                message_to_consumer = span_notice(I18n.T("You [] \\the [].", eatverb, parent));
+                message_to_nearby_audience = span_notice(I18n.T(Tx.s, eater, eatverb, parent));
+                message_to_consumer = span_notice(I18n.T(Tx.you, eatverb, parent));
             }
             else if (fullness > 50)
             {
-                message_to_nearby_audience = span_notice(I18n.T("[] hungrily []s \\the [].", eater, eatverb, parent));
-                message_to_consumer = span_notice(I18n.T("You hungrily [] \\the [].", eatverb, parent));
+                message_to_nearby_audience = span_notice(I18n.T(Tx.hungrily_s, eater, eatverb, parent));
+                message_to_consumer = span_notice(I18n.T(Tx.you_hungrily, eatverb, parent));
             }
             else
             {
-                message_to_nearby_audience = span_notice(I18n.T("[] hungrily []s \\the [], gobbling it down!", eater, eatverb, parent));
-                message_to_consumer = span_notice(I18n.T("You hungrily [] \\the [], gobbling it down!", eatverb, parent));
+                message_to_nearby_audience = span_notice(I18n.T(Tx.hungrily_s_gobbling_it_down, eater, eatverb, parent));
+                message_to_consumer = span_notice(I18n.T(Tx.you_hungrily_gobbling_it_down, eatverb, parent));
             }
 
             //if we're blind, we want to feel how hungrily we ate that food
@@ -530,28 +531,28 @@ public partial class datum_component_edible : datum_component
         {
             if (isbrain(eater))
             {
-                to_chat(feeder, span_warning(I18n.T("[] doesn't seem to have a mouth!", eater)));
+                to_chat(feeder, span_warning(I18n.T(Tx.doesnt_seem_to_have_a_mouth, eater)));
                 return dot.Value;
             }
             if (fullness <= (600 * (1 + eater.overeatduration / (2000 * SECONDS))) || HAS_TRAIT(eater, TRAIT_VORACIOUS))
             {
                 bool has_head = Dm.truthy(eater.get_bodypart(BODY_ZONE_HEAD));
                 eater.visible_message(
-                    span_danger(I18n.T("[] attempts to [].", feeder, has_head ? I18n.T("feed [] [].", eater, parent) : I18n.T("stuff [] down []'s throat hole! Gross.", parent, eater))),
-                    span_userdanger(I18n.T("[] attempts to [].", feeder, has_head ? I18n.T("feed you [].", parent) : I18n.T("stuff [] down your throat hole! Gross.", parent)))
+                    span_danger(I18n.T(Tx.attempts_to, feeder, has_head ? I18n.T(Tx.feed, eater, parent) : I18n.T(Tx.stuff_down_s_throat_hole_gross, parent, eater))),
+                    span_userdanger(I18n.T(Tx.attempts_to, feeder, has_head ? I18n.T(Tx.feed_you, parent) : I18n.T(Tx.stuff_down_your_throat_hole_gross, parent)))
                 );
                 if (Dm.truthy(eater.is_blind()))
-                    to_chat(eater, span_userdanger(I18n.T("You feel someone trying to feed you something!")));
+                    to_chat(eater, span_userdanger(I18n.T(Tx.you_feel_someone_trying_to_feed_you)));
             }
             else
             {
                 bool has_head = Dm.truthy(eater.get_bodypart(BODY_ZONE_HEAD));
                 eater.visible_message(
-                    span_danger(I18n.T("[] cannot force any more of [] down []'s []", feeder, parent, eater, has_head ? I18n.T("throat!") : I18n.T("throat hole! Eugh."))),
-                    span_userdanger(I18n.T("[] cannot force any more of [] down your []", feeder, parent, has_head ? I18n.T("throat!") : I18n.T("throat hole! Eugh.")))
+                    span_danger(I18n.T(Tx.cannot_force_any_more_of_down_s, feeder, parent, eater, has_head ? I18n.T(Tx.throat) : I18n.T(Tx.throat_hole_eugh))),
+                    span_userdanger(I18n.T(Tx.cannot_force_any_more_of_down_your, feeder, parent, has_head ? I18n.T(Tx.throat) : I18n.T(Tx.throat_hole_eugh)))
                 );
                 if (Dm.truthy(eater.is_blind()))
-                    to_chat(eater, span_userdanger(I18n.T("You're too full to eat what's being fed to you!")));
+                    to_chat(eater, span_userdanger(I18n.T(Tx.youre_too_full_to_eat_whats_being)));
                 return dot.Value;
             }
             if (!Dm.truthy(await do_after(feeder, delay: time_to_eat, target: eater))) //Wait 3-ish seconds before you can feed
@@ -560,11 +561,11 @@ public partial class datum_component_edible : datum_component
                 return dot.Value;
             log_combat(feeder, eater, "fed", ((datum_reagents)owner.reagents).get_reagent_log_string());
             eater.visible_message(
-                span_danger(I18n.T("[] forces [] to eat []!", feeder, eater, parent)),
-                span_userdanger(I18n.T("[] forces you to eat []!", feeder, parent))
+                span_danger(I18n.T(Tx.forces_to_eat, feeder, eater, parent)),
+                span_userdanger(I18n.T(Tx.forces_you_to_eat, feeder, parent))
             );
             if (Dm.truthy(eater.is_blind()))
-                to_chat(eater, span_userdanger(I18n.T("You're forced to eat something!")));
+                to_chat(eater, span_userdanger(I18n.T(Tx.youre_forced_to_eat_something)));
         }
 
         await TakeBite(eater, feeder);
@@ -673,7 +674,7 @@ public partial class datum_component_edible : datum_component
             return FALSE;
         if (Dm.truthy(eater.is_mouth_covered()))
         {
-            eater.balloon_alert(feeder, I18n.T("mouth is covered!"));
+            eater.balloon_alert(feeder, I18n.T(Tx.mouth_is_covered));
             return FALSE;
         }
 
@@ -682,9 +683,9 @@ public partial class datum_component_edible : datum_component
         if (Dm.truthy(Dm.bitand(food.flags_1, HOLOGRAM_1)))
         {
             if (eater == feeder)
-                to_chat(eater, span_notice(I18n.T("You try to take a bite out of [], but it fades away!", food)));
+                to_chat(eater, span_notice(I18n.T(Tx.you_try_to_take_a_bite_out, food)));
             else
-                to_chat(feeder, span_notice(I18n.T("You try to feed [] [], but it fades away!", eater, food)));
+                to_chat(feeder, span_notice(I18n.T(Tx.you_try_to_feed_but_it_fades, eater, food)));
 
             qdel(food);
             return FALSE;
@@ -746,7 +747,7 @@ public partial class datum_component_edible : datum_component
 
         if (food_quality <= TOXIC_FOOD_QUALITY_THRESHOLD)
         {
-            to_chat(gourmand, span_warning(I18n.T("What the hell was that thing?!")));
+            to_chat(gourmand, span_warning(I18n.T(Tx.what_the_hell_was_that_thing)));
             gourmand.adjust_disgust(25 + 30 * Dm.num(fraction));
             await gourmand.add_mood_event("toxic_food", typeof(datum_mood_event_disgusting_food));
             return null;
@@ -754,7 +755,7 @@ public partial class datum_component_edible : datum_component
 
         if (food_quality < 0)
         {
-            to_chat(gourmand, span_notice(I18n.T("That didn't taste very good...")));
+            to_chat(gourmand, span_notice(I18n.T(Tx.that_didnt_taste_very_good)));
             gourmand.adjust_disgust(11 + 15 * Dm.num(fraction));
             await gourmand.add_mood_event("gross_food", typeof(datum_mood_event_gross_food));
             return null;
@@ -768,7 +769,7 @@ public partial class datum_component_edible : datum_component
         await gourmand.add_mood_event("quality_food", typeof(datum_mood_event_food), food_quality, timeout_mod);
         gourmand.adjust_disgust(-5 + -2 * food_quality * Dm.num(fraction));
         object quality_label = GLOB.food_quality_description[food_quality];
-        to_chat(gourmand, span_notice(I18n.T("That's \\an [] meal.", quality_label)));
+        to_chat(gourmand, span_notice(I18n.T(Tx.thats_meal, quality_label)));
         return null;
     }
 
@@ -861,7 +862,7 @@ public partial class datum_component_edible : datum_component
         if (QDELETED(parent)) // might be destroyed by the callback
             return;
 
-        to_chat(feeder, span_warning(I18n.T("There is nothing left of [], oh no!", parent)));
+        to_chat(feeder, span_warning(I18n.T(Tx.there_is_nothing_left_of_oh_no, parent)));
         if (isturf(parent))
         {
             turf T = (turf)parent;
@@ -884,20 +885,20 @@ public partial class datum_component_edible : datum_component
 
         if (Dm.truthy(Dm.bitand(food.flags_1, HOLOGRAM_1)))
         {
-            to_chat(doggy, span_notice(I18n.T("You try to take a bite out of [], but it fades away!", food)));
+            to_chat(doggy, span_notice(I18n.T(Tx.you_try_to_take_a_bite_out, food)));
             qdel(food);
             return null;
         }
 
         if (bitecount == 0 || prob(50))
-            doggy.manual_emote(I18n.T("nibbles away at \\the [].", food));
+            doggy.manual_emote(I18n.T(Tx.nibbles_away_at, food));
         bitecount++;
         object dot = COMPONENT_CANCEL_ATTACK_CHAIN;
 
         doggy.taste_container((datum_reagents)food.reagents); // why should carbons get all the fun?
         if (bitecount >= 5)
         {
-            object satisfaction_text = pick(I18n.T("burps from enjoyment."), I18n.T("yaps for more!"), I18n.T("woofs twice."), I18n.T("looks at the area where \\the [] was.", food));
+            object satisfaction_text = pick(I18n.T(Tx.burps_from_enjoyment), I18n.T(Tx.yaps_for_more), I18n.T(Tx.woofs_twice), I18n.T(Tx.looks_at_the_area_where_was, food));
             doggy.manual_emote(satisfaction_text);
             qdel(food);
         }
@@ -941,7 +942,7 @@ public partial class datum_component_edible : datum_component
 
         if (Dm.truthy(Dm.bitand(food.flags_1, HOLOGRAM_1)))
         {
-            to_chat(eater, span_notice(I18n.T("You try to take a bite out of [], but it fades away!", food)));
+            to_chat(eater, span_notice(I18n.T(Tx.you_try_to_take_a_bite_out, food)));
             qdel(food);
             return COMPONENT_ATOM_EATEN;
         }
@@ -950,7 +951,7 @@ public partial class datum_component_edible : datum_component
         {
             datum_reagents holder = (datum_reagents)food.reagents;
             Waiting.NoSleep(holder.trans_to(eater, holder.total_volume, transferred_by: eater));
-            eater.visible_message(span_warning(I18n.T("[] eats []!", eater, food)), span_notice(I18n.T("You eat [].", food)));
+            eater.visible_message(span_warning(I18n.T(Tx.eats, eater, food)), span_notice(I18n.T(Tx.you_eat, food)));
             playsound(get_turf(eater), Dm.resource("sound/items/eatfood.ogg"), rand(30, 50), TRUE);
             qdel(food);
             return COMPONENT_ATOM_EATEN;

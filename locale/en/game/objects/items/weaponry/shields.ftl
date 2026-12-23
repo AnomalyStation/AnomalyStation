@@ -1,0 +1,16 @@
+it-looks-slightly-damaged = It looks slightly damaged.
+it-appears-heavily-damaged = It appears heavily damaged.
+its-falling-apart = It's falling apart!
+bashes-with = bashes { $a1 } with { $a2 }!
+shield-broken = shield broken!
+is-already-in-perfect-condition = { $a1 } is already in perfect condition.
+you-repair-with = You repair { $a1 } with { $a2 }.
+extended = extended
+collapsed = collapsed
+extend-it-first = extend it first!
+no-sense-replacing-it-with-a-broken = No sense replacing it with a broken bulb!
+you-begin-to-replace-the-bulb = You begin to replace the bulb...
+the-mounted-bulb-has-burnt-out-you = The mounted bulb has burnt out. You can try replacing it with a new <b>flash</b>.
+activated = activated
+deactivated = deactivated
+activate-it-first = activate it first!

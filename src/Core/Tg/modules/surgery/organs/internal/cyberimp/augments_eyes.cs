@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_cyberimp_augments_eyes;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_organ_cyberimp_eyes_hud : obj_item_organ_cyberimp_
             toggled_on = FALSE;
             foreach (object hud_trait in Dm.each(HUD_traits))
                 remove_organ_trait(hud_trait);
-            balloon_alert(eye_owner, I18n.T("hud disabled"));
+            balloon_alert(eye_owner, I18n.T(Tx.hud_disabled));
             if (Dm.truthy(hud_color))
                 await eye_owner.remove_eye_color(EYE_COLOR_HUD_PRIORITY);
             return;
@@ -42,7 +43,7 @@ public partial class obj_item_organ_cyberimp_eyes_hud : obj_item_organ_cyberimp_
         toggled_on = TRUE;
         foreach (object hud_trait in Dm.each(HUD_traits))
             add_organ_trait(hud_trait);
-        balloon_alert(eye_owner, I18n.T("hud enabled"));
+        balloon_alert(eye_owner, I18n.T(Tx.hud_enabled));
         if (Dm.truthy(hud_color))
             await eye_owner.add_eye_color_right(hud_color, EYE_COLOR_HUD_PRIORITY);
     }

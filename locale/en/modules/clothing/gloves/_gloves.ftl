@@ -1,0 +1,3 @@
+cutting-off-fingertips = cutting off fingertips...
+cut-fingertips-off = cut fingertips off
+are-forcing-s-hands-around-neck-it = \the { $a1 } are forcing { $a2 }'s hands around { $a3 } neck! It looks like the gloves are possessed!

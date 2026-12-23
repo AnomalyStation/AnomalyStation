@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_emote;
 
 namespace Anomaly.Core.Tg;
 
@@ -119,8 +120,8 @@ public partial class datum_emote_living_carbon_human_wag : datum_emote_living_ca
         object dot = base.select_message_type(user, msg, intentional);
         obj_item_organ_tail oranges_accessory = user.get_organ_slot(ORGAN_SLOT_EXTERNAL_TAIL) as obj_item_organ_tail;
         if (Dm.truthy(Dm.bitand(oranges_accessory.wag_flags, WAG_WAGGING)))
-            dot = I18n.T("stops wagging");
-        dot = Dm.add(dot, I18n.T(" [] tail.", user.p_their()));
+            dot = I18n.T(Tx.stops_wagging);
+        dot = Dm.add(dot, I18n.T(Tx.tail, user.p_their()));
         return dot;
     }
 
@@ -155,7 +156,7 @@ public partial class datum_emote_living_carbon_human_wing : datum_emote_living_c
     public override object select_message_type(mob user = null, object msg = null, object intentional = null)
     {
         var wings = user.get_organ_slot(ORGAN_SLOT_EXTERNAL_WINGS) as obj_item_organ_wings;
-        string emote_verb = Dm.truthy(wings.wings_open) ? I18n.T("closes") : I18n.T("opens");
+        string emote_verb = Dm.truthy(wings.wings_open) ? I18n.T(Tx.closes) : I18n.T(Tx.opens);
         return $"{emote_verb} {message}";
     }
 

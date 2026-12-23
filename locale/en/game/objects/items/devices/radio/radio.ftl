@@ -1,0 +1,16 @@
+it-is-set-to-broadcast-over-the = It is set to broadcast over the { $a1 } frequency.
+it-can-be-attached-and-modified = It can be attached and modified.
+it-cannot-be-modified-or-attached = It cannot be modified or attached.
+can-now-be-attached-and-modified = { $a1 } can now be attached and modified!
+can-no-longer-be-modified-or-attached = { $a1 } can no longer be modified or attached!
+the-screws-locking-s-keyslot-are-strippe = The screws locking { $a1 }'s keyslot are stripped, and can't be removed.
+the-screws-locking-s-keyslot-are-fastene = The screws locking { $a1 }'s keyslot are fastened tight, and likely can't be removed without some kind of magnet...
+you-remove-the-encryption-keys-from = You remove the encryption keys from { $a1 }.
+you-remove-from = You remove { $a1 } from { $a2 }.
+doesnt-have-any-unique-encryption-keys-h = { $a1 } doesn't have any unique encryption keys! How useless...
+cannot-hold-a-second-key = cannot hold a second key!
+keyslot-is-locked = keyslot is locked!
+cannot-install = cannot install!
+encryption-key-installed = encryption key installed
+overloads = \The { $a1 } overloads.
+starts-bouncing-off-head-it-looks-like = { $a1 } starts bouncing { $a2 } off { $a3 } head! It looks like { $a4 } trying to commit suicide!

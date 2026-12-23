@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_structures_core;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class obj_structure_blob_special_core : obj_structure_blob_specia
     // tg: code/modules/antagonists/blob/structures/core.dm:45
     public override object scannerreport()
     {
-        return I18n.T("Directs the blob's expansion, gradually expands, and sustains nearby blob spores and blobbernauts.");
+        return I18n.T(Tx.directs_the_blobs_expansion_gradually_ex);
     }
 
     // tg: code/modules/antagonists/blob/structures/core.dm:48

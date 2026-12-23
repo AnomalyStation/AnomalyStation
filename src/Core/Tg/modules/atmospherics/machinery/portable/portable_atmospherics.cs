@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_portable_portable_atmospherics;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,9 +63,9 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(nob_crystal_inserted))
-            Dm.append(ref dot, I18n.T("There is a hypernoblium crystal inside it that allows for reactions inside to be suppressed."));
+            Dm.append(ref dot, I18n.T(Tx.there_is_a_hypernoblium_crystal_inside_i));
         if (Dm.truthy(suppress_reactions))
-            Dm.append(ref dot, I18n.T("The hypernoblium crystal inside is glowing with a faint blue colour, indicating reactions inside are currently being suppressed."));
+            Dm.append(ref dot, I18n.T(Tx.the_hypernoblium_crystal_inside_is_glowi));
         return dot;
     }
 
@@ -94,16 +95,16 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
             return ITEM_INTERACT_SKIP_TO_ATTACK;
         if (Dm.num(atom_integrity) >= Dm.num(max_integrity) || Dm.truthy(Dm.bitand(machine_stat, BROKEN)) || !Dm.truthy(tool.tool_start_check(user, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("repairing..."));
+        balloon_alert(user, I18n.T(Tx.repairing));
         while (Dm.truthy(await tool.use_tool(this, user, 2.5f * SECONDS, volume: 40)))
         {
             atom_integrity = min(Dm.num(atom_integrity) + 25, max_integrity);
             if (Dm.num(atom_integrity) >= Dm.num(max_integrity))
             {
-                balloon_alert(user, I18n.T("repaired"));
+                balloon_alert(user, I18n.T(Tx.repaired));
                 return ITEM_INTERACT_SUCCESS;
             }
-            balloon_alert(user, I18n.T("partially repaired..."));
+            balloon_alert(user, I18n.T(Tx.partially_repaired));
         }
 
         return ITEM_INTERACT_SUCCESS;
@@ -231,7 +232,7 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
     {
         if (!Dm.truthy(holding))
             return CLICK_ACTION_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You remove [] from [].", holding, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from, holding, this)));
         await replace_tank(user as mob_living, TRUE);
         return CLICK_ACTION_SUCCESS;
     }
@@ -242,7 +243,7 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
         object dot = await examine__d0(user, __extra);
         if (holding == null)
             return dot;
-        Dm.append(ref dot, span_notice(I18n.T("\\The [] contains []. Alt-click [] to remove it.", this, holding, this)) + span_notice(I18n.T("Click [] with another gas tank to hot swap [].", this, holding)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.contains_alt_click_to_remove_it, this, holding, this)) + span_notice(I18n.T(Tx.click_with_another_gas_tank_to_hot, this, holding)));
         return dot;
     }
 
@@ -266,7 +267,7 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
         if (Dm.truthy(holding) && new_tank != null)//for when we are actually switching tanks
         {
             investigate_log(Dm.text("had its internal [] swapped with [] by [].", holding, new_tank, key_name(user)), INVESTIGATE_ATMOS);
-            to_chat(user, span_notice(I18n.T("In one smooth motion you pop [] out of []'s connector and replace it with [].", holding, this, new_tank)));
+            to_chat(user, span_notice(I18n.T(Tx.in_one_smooth_motion_you_pop_out, holding, this, new_tank)));
             await user.put_in_hands(holding);
             UnregisterSignal(holding, COMSIG_QDELETING);
             holding = new_tank;
@@ -277,7 +278,7 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
         else if (Dm.truthy(holding))//we remove a tank
         {
             investigate_log(Dm.text("had its internal [] removed by [].", holding, key_name(user)), INVESTIGATE_ATMOS);
-            to_chat(user, span_notice(I18n.T("You remove [] from [].", holding, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_from, holding, this)));
             if (Dm.truthy(await Adjacent(user)))
                 await user.put_in_hands(holding);
             else
@@ -289,7 +290,7 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
         else if (new_tank != null)//we insert the tank
         {
             investigate_log(Dm.text("had [] inserted into it by [].", new_tank, key_name(user)), INVESTIGATE_ATMOS);
-            to_chat(user, span_notice(I18n.T("You insert [] into [].", new_tank, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into, new_tank, this)));
             holding = new_tank;
             playsound(this, insert_sound, sound_vol);
             RegisterSignal(holding, COMSIG_QDELETING, nameof(unregister_holding));
@@ -324,28 +325,28 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
             await disconnect();
             wrench.play_tool_sound(this);
             user.visible_message(
-                I18n.T("[] disconnects [].", user, this),
-                span_notice(I18n.T("You unfasten [] from the port.", this)),
-                span_hear(I18n.T("You hear a ratchet.")));
+                I18n.T(Tx.disconnects, user, this),
+                span_notice(I18n.T(Tx.you_unfasten_from_the_port, this)),
+                span_hear(I18n.T(Tx.you_hear_a_ratchet)));
             update_appearance();
             return TRUE;
         }
         var possible_port = Dm.locate<obj_machinery_atmospherics_components_unary_portables_connector>(loc);
         if (possible_port == null)
         {
-            to_chat(user, span_notice(I18n.T("Nothing happens.")));
+            to_chat(user, span_notice(I18n.T(Tx.nothing_happens)));
             return FALSE;
         }
         if (!Dm.truthy(await connect(possible_port)))
         {
-            to_chat(user, span_notice(I18n.T("[] failed to connect to the port.", name)));
+            to_chat(user, span_notice(I18n.T(Tx.failed_to_connect_to_the_port, name)));
             return FALSE;
         }
         wrench.play_tool_sound(this);
         user.visible_message(
-            I18n.T("[] connects [].", user, this),
-            span_notice(I18n.T("You fasten [] to the port.", this)),
-            span_hear(I18n.T("You hear a ratchet.")));
+            I18n.T(Tx.connects, user, this),
+            span_notice(I18n.T(Tx.you_fasten_to_the_port, this)),
+            span_hear(I18n.T(Tx.you_hear_a_ratchet)));
         update_appearance();
         investigate_log(Dm.text("was connected to [] by [].", possible_port, key_name(user)), INVESTIGATE_ATMOS);
         return TRUE;

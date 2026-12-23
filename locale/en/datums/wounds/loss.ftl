@@ -1,0 +1,12 @@
+is-split-open-causing-internal-organs-to = is split open, causing { $a1 } internal organs to spill out!
+is-split-open-causing-your-internal-orga = is split open, causing your internal organs to spill out!
+s = { $a1 }'s { $a2 } { $a3 }
+your = Your { $a1 } { $a2 }
+is-outright-smashed-to-a-gross-pulp = is outright smashed to a gross pulp, severing it completely!
+is-outright-slashed-off-severing-it-comp = is outright slashed off, severing it completely!
+is-outright-blasted-apart-severing-it-co = is outright blasted apart, severing it completely!
+is-outright-incinerated-falling-to-dust = is outright incinerated, falling to dust!
+is-shattered-through-the-last-holding-it = is shattered through the last { $a1 } holding it together, severing it completely!
+is-slashed-through-the-last-holding-it = is slashed through the last { $a1 } holding it together, severing it completely!
+is-pierced-through-the-last-holding-it = is pierced through the last { $a1 } holding it together, severing it completely!
+is-completely-incinerated-falling-to-dus = is completely incinerated, falling to dust!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_fax;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,7 +87,7 @@ public partial class obj_machinery_fax : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(jammed))
-            Dm.append(ref dot, span_notice(I18n.T("Its output port is jammed and needs cleaning.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_output_port_is_jammed_and_needs)));
         return dot;
     }
 
@@ -129,15 +130,15 @@ public partial class obj_machinery_fax : obj_machinery
     {
         if (!Dm.truthy(panel_open) && !Dm.truthy(allow_exotic_faxes))
         {
-            balloon_alert(user, I18n.T("open panel first!"));
+            balloon_alert(user, I18n.T(Tx.open_panel_first));
             return FALSE;
         }
         if (!Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
             obj_flags = Dm.bitor(obj_flags, EMAGGED);
             playsound(this, Dm.resource("sound/mobs/non-humanoids/dog/growl2.ogg"), 50, FALSE);
-            balloon_alert(user, I18n.T("migrated to syndienet 2.0"));
-            to_chat(user, span_warning(I18n.T("An image appears on [] screen for a moment with Ian in the cap of a Syndicate officer.", this)));
+            balloon_alert(user, I18n.T(Tx.migrated_to_syndienet_2_0));
+            to_chat(user, span_warning(I18n.T(Tx.an_image_appears_on_screen_for_a, this)));
             return TRUE;
         }
         return FALSE;
@@ -168,7 +169,7 @@ public partial class obj_machinery_fax : obj_machinery
     {
         if (Dm.truthy(panel_open))
             return null;
-        object new_fax_name = await tgui_input_text(user, I18n.T("Enter a new name for the fax machine."), I18n.T("New Fax Name"), max_length: 128);
+        object new_fax_name = await tgui_input_text(user, I18n.T(Tx.enter_a_new_name_for_the_fax), I18n.T(Tx.new_fax_name), max_length: 128);
         if (!Dm.truthy(new_fax_name))
             return ITEM_INTERACT_SUCCESS;
         if (!Dm.eq(new_fax_name, fax_name))
@@ -178,7 +179,7 @@ public partial class obj_machinery_fax : obj_machinery
                 // Being able to set the same name as another fax machine will give a lot of gimmicks for the traitor.
                 if (syndicate_network != TRUE && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
                 {
-                    to_chat(user, span_warning(I18n.T("There is already a fax machine with this name on the network.")));
+                    to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_fax_machine_with)));
                     return ITEM_INTERACT_SUCCESS;
                 }
             }
@@ -204,7 +205,7 @@ public partial class obj_machinery_fax : obj_machinery
         {
             if (loaded_item_ref?.resolve() != null)
             {
-                balloon_alert(user, I18n.T("item already loaded!"));
+                balloon_alert(user, I18n.T(Tx.item_already_loaded));
                 return ITEM_INTERACT_BLOCKING;
             }
             loaded_item_ref = WEAKREF(tool) as datum_weakref;
@@ -230,7 +231,7 @@ public partial class obj_machinery_fax : obj_machinery
                 return FALSE;
             await spray_reagents.remove_reagent(typeof(datum_reagent_space_cleaner), clean_spray.amount_per_transfer_from_this);
             playsound(loc as atom, Dm.resource("sound/effects/spray3.ogg"), 50, TRUE, MEDIUM_RANGE_SOUND_EXTRARANGE);
-            user.visible_message(span_notice(I18n.T("[] cleans \\the [].", user, this)), span_notice(I18n.T("You clean \\the [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.cleans, user, this)), span_notice(I18n.T(Tx.you_clean, this)));
             jammed = FALSE;
             return TRUE;
         }
@@ -242,10 +243,10 @@ public partial class obj_machinery_fax : obj_machinery
                 obj_item_soap used_soap = (obj_item_soap)item;
                 cleanspeed = used_soap.cleanspeed;
             }
-            user.visible_message(span_notice(I18n.T("[] starts to clean \\the [].", user, this)), span_notice(I18n.T("You start to clean \\the []...", this)));
+            user.visible_message(span_notice(I18n.T(Tx.starts_to_clean, user, this)), span_notice(I18n.T(Tx.you_start_to_clean, this)));
             if (Dm.truthy(await do_after(user, cleanspeed, target: this)))
             {
-                user.visible_message(span_notice(I18n.T("[] cleans \\the [].", user, this)), span_notice(I18n.T("You clean \\the [].", this)));
+                user.visible_message(span_notice(I18n.T(Tx.cleans, user, this)), span_notice(I18n.T(Tx.you_clean, this)));
                 jammed = FALSE;
             }
             return TRUE;
@@ -379,7 +380,7 @@ public partial class obj_machinery_fax : obj_machinery
                 obj_item_paper fax_paper = loaded_item_ref?.resolve() as obj_item_paper;
                 if (fax_paper == null)
                 {
-                    to_chat(usr, Dm.text("[][]", icon2html(this.icon, usr), span_warning(I18n.T("Fax cannot send all above paper on this protected network, sorry."))));
+                    to_chat(usr, Dm.text("[][]", icon2html(this.icon, usr), span_warning(I18n.T(Tx.fax_cannot_send_all_above_paper_on))));
                     return dot;
                 }
 
@@ -469,7 +470,7 @@ public partial class obj_machinery_fax : obj_machinery
             if (Dm.truthy(FAX.jammed))
             {
                 do_sparks(5, TRUE, this);
-                balloon_alert(usr, I18n.T("destination port jammed"));
+                balloon_alert(usr, I18n.T(Tx.destination_port_jammed));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
                 return FALSE;
             }
@@ -495,7 +496,7 @@ public partial class obj_machinery_fax : obj_machinery
     {
         playsound(this, Dm.resource("sound/machines/printer.ogg"), 50, FALSE);
         Waiting.DetachSync(() => animate_object_travel(loaded, "fax_receive", find_overlay_state(loaded, "receive")));
-        await say(I18n.T("Received correspondence from [].", sender_name));
+        await say(I18n.T(Tx.received_correspondence_from, sender_name));
         history_add("Receive", sender_name);
         _addtimer(Dm.@new<datum_callback>(this, nameof(vend_item), loaded), 1.9f * SECONDS, file: "code/modules/paperwork/fax.dm", line: 444);
         if (Dm.truthy(this._listen_lookup?[COMSIG_FAX_MESSAGE_RECEIVED]))
@@ -755,7 +756,7 @@ public partial class obj_machinery_fax_auto_name : obj_machinery_fax
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         area current_area = get_area(this) as area;
-        name = I18n.T("[]'s Fax Machine", current_area.name);
+        name = I18n.T(Tx.s_fax_machine, current_area.name);
         fax_name = Dm.text("[]", current_area.name);
         return base.Initialize(mapload, __extra);
     }
@@ -791,7 +792,7 @@ public partial class obj_machinery_fax_admin : obj_machinery_fax
             fax_name = Dm.text("[]", GLOB.nt_fax_department);
         if (!Dm.truthy(fax_id))
             fax_id = (special_networks["nanotrasen"] as DmList)["fax_id"];
-        name = I18n.T("[] Fax Machine", fax_name);
+        name = I18n.T(Tx.fax_machine, fax_name);
         visible_to_network = FALSE;
         return base.Initialize(mapload, __extra);
     }

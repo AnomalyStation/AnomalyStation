@@ -1,0 +1,16 @@
+major-anomalous-fluctuations-to-local-sp = Major anomalous fluctuations to local spacetime detected in: { $a1 }.
+anomaly-alert = Anomaly Alert
+unusual-anomalous-energy-fluctuations-de = Unusual anomalous energy fluctuations detected in: { $a1 }.
+its-power-seems-to-have-been-expended = Its power seems to have been expended.
+invoke-this-rune-more-times-to-complete = Invoke this rune { $a1 } more times to complete the ritual.
+invoking-rune = invoking rune...
+interrupted = interrupted!
+begins-to-float-and-twirl-into-the = { $a1 } begins to float and twirl into the air as it becomes enveloped in otherworldly energies...
+makes-a-sad-whizzing-noise = { $a1 } makes a sad whizzing noise.
+your-released-magic-afflicts-the-crew = Your released magic afflicts the crew: { $a1 }!
+large-anomalous-energy-spike-detected-in = Large anomalous energy spike detected in: { $a1 }.
+automatic-causality-stabilisation-failed = Automatic causality stabilisation failed, recommend urgent intervention in: { $a1 }.
+imminent-local-reality-failure-in-all-cr = Imminent local reality failure in: { $a1 }. All crew please prepare to evacuate.
+the-chosen-grand-finale-will-only-be = The chosen grand finale will only be available in <b>{ $a1 }</b>!
+the-ultimate-use-of-your-gathered-power = The ultimate use of your gathered power! They will never expect you to continue to do exactly the same kind of thing you've been doing this whole time!
+be-patient-or-select-another-option = Be patient, or select another option.

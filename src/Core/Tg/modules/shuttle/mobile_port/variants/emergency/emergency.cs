@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_variants_emergency_emergency;
 
 namespace Anomaly.Core.Tg;
 
@@ -376,7 +377,7 @@ public partial class obj_docking_port_mobile_emergency : obj_docking_port_mobile
                     // just double check
                     await SSmapping.lazy_load_template(LAZY_TEMPLATE_KEY_NUKIEBASE);
                     destination_dock = "emergency_syndicate";
-                    minor_announce(I18n.T("Corruption detected in shuttle navigation protocols. Please contact your supervisor."), I18n.T("SYSTEM ERROR:"),
+                    minor_announce(I18n.T(Tx.corruption_detected_in_shuttle_navigatio), I18n.T(Tx.system_error),
                         sound_override: Dm.resource("sound/announcer/announcement/announce_syndi.ogg"));
                 }
 

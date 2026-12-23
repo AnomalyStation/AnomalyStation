@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_pinnable_accessory;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class datum_component_pinnable_accessory : datum_component
         obj_item_clothing_under distinguished_uniform = distinguished.w_uniform as obj_item_clothing_under;
         if (!(distinguished_uniform is obj_item_clothing_under))
         {
-            distinguished.balloon_alert(user, I18n.T("no uniform to pin on!"));
+            distinguished.balloon_alert(user, I18n.T(Tx.no_uniform_to_pin_on));
             return;
         }
 
@@ -77,8 +78,8 @@ public partial class datum_component_pinnable_accessory : datum_component
         if (!Dm.truthy(silent))
         {
             user.visible_message(
-                span_notice(I18n.T("[] tries to pin [] on []'s chest.", user, badge, distinguished)),
-                span_notice(I18n.T("You try to pin [] on []'s chest.", badge, distinguished))
+                span_notice(I18n.T(Tx.tries_to_pin_on_s_chest, user, badge, distinguished)),
+                span_notice(I18n.T(Tx.you_try_to_pin_on_s_chest, badge, distinguished))
             );
         }
 
@@ -94,15 +95,15 @@ public partial class datum_component_pinnable_accessory : datum_component
         if (Dm.truthy(pinned))
         {
             user.visible_message(
-                span_notice(I18n.T("[] pins [] on []'s chest.", user, badge, distinguished)),
-                span_notice(I18n.T("You pin [] on []'s chest.", badge, distinguished))
+                span_notice(I18n.T(Tx.pins_on_s_chest, user, badge, distinguished)),
+                span_notice(I18n.T(Tx.you_pin_on_s_chest, badge, distinguished))
             );
         }
         else
         {
             user.visible_message(
-                span_warning(I18n.T("[] fails to pin [] on []'s chest, seemingly unable to part with it.", user, badge, distinguished)),
-                span_warning(I18n.T("You fail to pin [] on []'s chest.", badge, distinguished))
+                span_warning(I18n.T(Tx.fails_to_pin_on_s_chest_seemingly, user, badge, distinguished)),
+                span_warning(I18n.T(Tx.you_fail_to_pin_on_s_chest, badge, distinguished))
             );
         }
     }

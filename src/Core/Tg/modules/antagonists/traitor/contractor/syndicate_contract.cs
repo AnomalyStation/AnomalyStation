@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_traitor_contractor_syndicate_contract;
 
 namespace Anomaly.Core.Tg;
 
@@ -169,7 +170,7 @@ public partial class datum_syndicate_contract : datum
         if (contractor_id == null || contractor_id.registered_account == null)
             return;
         contractor_id.registered_account.adjust_money(Dm.num(ransom) * 0.35f);
-        Waiting.Detach(contractor_id.registered_account.bank_card_talk(I18n.T("We've processed the ransom, agent. Here's your cut - your balance is now [] [].", contractor_id.registered_account.account_balance, MONEY_SYMBOL), TRUE));
+        Waiting.Detach(contractor_id.registered_account.bank_card_talk(I18n.T(Tx.weve_processed_the_ransom_agent_heres_yo, contractor_id.registered_account.account_balance, MONEY_SYMBOL), TRUE));
     }
 
     // tg: code/modules/antagonists/traitor/contractor/syndicate_contract.dm:146-150  #define VICTIM_EXPERIENCE_START 0 ... (file-local, #undef at :207-211)
@@ -208,29 +209,29 @@ public partial class datum_syndicate_contract : datum
                 await victim.flash_act();
                 await victim.adjust_confusion(1 * SECONDS);
                 await victim.adjust_eye_blur(5 * SECONDS);
-                to_chat(victim, span_warning(I18n.T("You feel strange...")));
+                to_chat(victim, span_warning(I18n.T(Tx.you_feel_strange)));
                 time_until_next = 6 * SECONDS;
                 break;
             case VICTIM_EXPERIENCE_FIRST_HIT:
-                to_chat(victim, span_warning(I18n.T("That pod did something to you...")));
+                to_chat(victim, span_warning(I18n.T(Tx.that_pod_did_something_to_you)));
                 await victim.adjust_dizzy(3.5f * SECONDS);
                 time_until_next = 6.5f * SECONDS;
                 break;
             case VICTIM_EXPERIENCE_SECOND_HIT:
-                to_chat(victim, span_warning(I18n.T("Your head pounds... It feels like it's going to burst out your skull!")));
+                to_chat(victim, span_warning(I18n.T(Tx.your_head_pounds_it_feels_like_its)));
                 await victim.flash_act();
                 await victim.adjust_confusion(2 * SECONDS);
                 await victim.adjust_eye_blur(3 * SECONDS);
                 time_until_next = 3 * SECONDS;
                 break;
             case VICTIM_EXPERIENCE_THIRD_HIT:
-                to_chat(victim, span_warning(I18n.T("Your head pounds...")));
+                to_chat(victim, span_warning(I18n.T(Tx.your_head_pounds)));
                 time_until_next = 10 * SECONDS;
                 break;
             case VICTIM_EXPERIENCE_LAST_HIT:
                 await victim.flash_act();
                 await victim.Unconscious(200);
-                to_chat(victim, span_hypnophrase(I18n.T("A million voices echo in your head... <i>\"Your mind held many valuable secrets - we thank you for providing them. Your value is expended, and you will be ransomed back to your station. We always get paid, so it's only a matter of time before we ship you back...\"</i>")));
+                to_chat(victim, span_hypnophrase(I18n.T(Tx.a_million_voices_echo_in_your_head)));
                 await victim.adjust_eye_blur(10 * SECONDS);
                 await victim.adjust_dizzy(1.5f * SECONDS);
                 await victim.adjust_confusion(2 * SECONDS);

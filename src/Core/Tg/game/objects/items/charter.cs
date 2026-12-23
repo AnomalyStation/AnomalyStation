@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_charter;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,25 +40,25 @@ public partial class obj_item_station_charter : obj_item
     {
         if (Dm.truthy(used))
         {
-            to_chat(user, span_warning(I18n.T("The [] has already been named!", name_type)));
+            to_chat(user, span_warning(I18n.T(Tx.the_has_already_been_named, name_type)));
             return null;
         }
         if (!Dm.truthy(ignores_timeout) && (Dm.num(world.time) - SSticker.round_start_time > STATION_RENAME_TIME_LIMIT)) //5 minutes
         {
-            to_chat(user, span_warning(I18n.T("The crew has already settled into the shift. It probably wouldn't be good to rename the [] right now.", name_type)));
+            to_chat(user, span_warning(I18n.T(Tx.the_crew_has_already_settled_into_the, name_type)));
             return null;
         }
         if (Dm.truthy(response_timer_id))
         {
-            to_chat(user, span_warning(I18n.T("You're still waiting for approval from your employers about your proposed name change, it'd be best to wait for now.")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_still_waiting_for_approval_from_yo)));
             return null;
         }
 
-        object new_name = await tgui_input_text(user, I18n.T("What do you want to name []? Keep in mind particularly terrible names may be rejected by your employers, while names using the standard format will be accepted automatically.", station_name()), I18n.T("Station Name"), max_length: MAX_CHARTER_LEN);
+        object new_name = await tgui_input_text(user, I18n.T(Tx.what_do_you_want_to_name_keep, station_name()), I18n.T(Tx.station_name), max_length: MAX_CHARTER_LEN);
 
         if (Dm.truthy(response_timer_id))
         {
-            to_chat(user, span_warning(I18n.T("You're still waiting for approval from your employers about your proposed name change, it'd be best to wait for now.")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_still_waiting_for_approval_from_yo)));
             return null;
         }
 
@@ -67,12 +68,12 @@ public partial class obj_item_station_charter : obj_item
 
         if (Dm.truthy(standard_station_regex.Find(new_name)))
         {
-            to_chat(user, span_notice(I18n.T("Your name has been automatically approved.")));
+            to_chat(user, span_notice(I18n.T(Tx.your_name_has_been_automatically_approve)));
             await rename_station(new_name, user.name, user.real_name, key_name(user));
             return null;
         }
 
-        to_chat(user, span_notice(I18n.T("Your name has been sent to your employers for approval.")));
+        to_chat(user, span_notice(I18n.T(Tx.your_name_has_been_sent_to_your)));
         // Autoapproves after a certain time
         response_timer_id = _addtimer(Dm.@new<datum_callback>(this, nameof(rename_station), new_name, user.name, user.real_name, key_name(user)), approval_time, TIMER_STOPPABLE, file: "code/game/objects/items/charter.dm", line: 59);
         to_chat(GLOB.admins,
@@ -97,7 +98,7 @@ public partial class obj_item_station_charter : obj_item
         if (!Dm.truthy(response_timer_id))
             return;
         turf T = get_turf(this);
-        T.visible_message(span_warning(I18n.T("The proposed changes disappear from []; it looks like they've been rejected.", this)));
+        T.visible_message(span_warning(I18n.T(Tx.the_proposed_changes_disappear_from_it_l, this)));
         string m = Dm.text("[] has rejected the proposed station name.", key_name(user));
 
         message_admins(m);
@@ -111,11 +112,11 @@ public partial class obj_item_station_charter : obj_item
     public virtual async DmTask rename_station(object designation = null, object uname = null, object ureal_name = null, object ukey = null)
     {
         set_station_name(designation);
-        minor_announce(I18n.T("[] has designated your station as []", ureal_name, html_decode(station_name())), I18n.T("Captain's Charter")); //decode station_name to avoid minor_announce double encode
+        minor_announce(I18n.T(Tx.has_designated_your_station_as, ureal_name, html_decode(station_name())), I18n.T(Tx.captains_charter)); //decode station_name to avoid minor_announce double encode
         log_game(Dm.text("[] has renamed the station as [].", ukey, station_name()));
 
-        name = I18n.T("station charter for []", station_name());
-        desc = I18n.T("An official document entrusting the governance of [] and surrounding space to Captain [].", station_name(), uname);
+        name = I18n.T(Tx.station_charter_for, station_name());
+        desc = I18n.T(Tx.an_official_document_entrusting_the_gove, station_name(), uname);
         SSblackbox.record_feedback("text", "station_renames", 1, Dm.text("[]", station_name()));
         if (!Dm.truthy(unlimited_uses))
             used = TRUE;
@@ -129,10 +130,10 @@ public partial class obj_item_station_charter_banner : obj_item_station_charter
     public override async DmTask rename_station(object designation = null, object uname = null, object ureal_name = null, object ukey = null)
     {
         set_station_name(designation);
-        minor_announce(I18n.T("[] has designated the [] as []", ureal_name, name_type, html_decode(station_name())), I18n.T("Captain's Banner")); //decode station_name to avoid minor_announce double encode
+        minor_announce(I18n.T(Tx.has_designated_the_as, ureal_name, name_type, html_decode(station_name())), I18n.T(Tx.captains_banner)); //decode station_name to avoid minor_announce double encode
         log_game(Dm.text("[] has renamed the [] as [].", ukey, name_type, station_name()));
-        name = I18n.T("banner of []", station_name());
-        desc = I18n.T("The banner bears the official coat of arms of Nanotrasen, signifying that [] has been claimed by Captain [] in the name of the company.", station_name(), uname);
+        name = I18n.T(Tx.banner_of, station_name());
+        desc = I18n.T(Tx.the_banner_bears_the_official_coat_of, station_name(), uname);
         SSblackbox.record_feedback("text", "station_renames", 1, Dm.text("[]", station_name()));
         if (!Dm.truthy(unlimited_uses))
             used = TRUE;

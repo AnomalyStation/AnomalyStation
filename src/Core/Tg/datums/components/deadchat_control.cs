@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_deadchat_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,9 +58,9 @@ public partial class datum_component_deadchat_control : datum_component
             parent_name = Dm.text("[]", mob_parent.real_name);
         }
         notify_ghosts(
-            I18n.T("[] is now deadchat controllable!", parent_name),
+            I18n.T(Tx.is_now_deadchat_controllable, parent_name),
             source: parent as atom,
-            header: I18n.T("Ghost Possession!"));
+            header: I18n.T(Tx.ghost_possession));
         return null;
     }
 
@@ -93,20 +94,20 @@ public partial class datum_component_deadchat_control : datum_component
             float cooldown = Dm.num(ckey_to_cooldown[source.ckey]) - Dm.num(world.time);
             if (cooldown > 0)
             {
-                to_chat(source, span_warning(I18n.T("Your deadchat control inputs are still on cooldown for another [] second\\s.", CEILING(cooldown * 0.1f, 1))));
+                to_chat(source, span_warning(I18n.T(Tx.your_deadchat_control_inputs_are_still_o, CEILING(cooldown * 0.1f, 1))));
                 return MOB_DEADSAY_SIGNAL_INTERCEPT;
             }
             ckey_to_cooldown[source.ckey] = Dm.num(world.time) + Dm.num(input_cooldown);
             _addtimer(Dm.@new<datum_callback>(this, nameof(end_cooldown), source.ckey), Dm.num(input_cooldown), file: "code/datums/components/deadchat_control.dm", line: 85);
             Waiting.NoSleep(((datum_callback)inputs[message]).Invoke());
-            to_chat(source, span_notice(I18n.T("\"[]\" input accepted. You are now on cooldown for [] second\\s.", message, Dm.num(input_cooldown) * 0.1f)));
+            to_chat(source, span_notice(I18n.T(Tx.input_accepted_you_are_now_on_cooldown, message, Dm.num(input_cooldown) * 0.1f)));
             return MOB_DEADSAY_SIGNAL_INTERCEPT;
         }
 
         if (Dm.truthy(Dm.bitand(deadchat_mode, DEMOCRACY_MODE)))
         {
             ckey_to_cooldown[source.ckey] = message;
-            to_chat(source, span_notice(I18n.T("You have voted for \"[]\".", message)));
+            to_chat(source, span_notice(I18n.T(Tx.you_have_voted_for, message)));
             return MOB_DEADSAY_SIGNAL_INTERCEPT;
         }
         return null;
@@ -126,14 +127,14 @@ public partial class datum_component_deadchat_control : datum_component
             Waiting.NoSleep(((datum_callback)inputs[result]).Invoke());
             if (!Dm.truthy(Dm.bitand(deadchat_mode, MUTE_DEMOCRACY_MESSAGES)))
             {
-                string message = I18n.T("<span class='deadsay italics bold'>[] has done action []!<br>New vote started. It will end in [] second\\s.</span>", parent, result, Dm.num(input_cooldown) * 0.1f);
+                string message = I18n.T(Tx.has_done_action_new_vote_started_it, parent, result, Dm.num(input_cooldown) * 0.1f);
                 foreach (object M in Dm.each(orbiters))
                     to_chat(M, message);
             }
         }
         else if (!Dm.truthy(Dm.bitand(deadchat_mode, MUTE_DEMOCRACY_MESSAGES)))
         {
-            string message = I18n.T("<span class='deadsay italics bold'>No votes were cast this cycle.</span>");
+            string message = I18n.T(Tx.no_votes_were_cast_this_cycle);
             foreach (object M in Dm.each(orbiters))
                 to_chat(M, message);
         }
@@ -262,12 +263,12 @@ public partial class datum_component_deadchat_control : datum_component
         if (!isobserver(user))
             return;
 
-        Dm.append(ref examine_list, span_notice(I18n.T("[] currently under deadchat control using the [] ruleset!", A.p_Theyre(), Dm.truthy(Dm.bitand(deadchat_mode, DEMOCRACY_MODE)) ? "democracy" : "anarchy")));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.currently_under_deadchat_control_using_t, A.p_Theyre(), Dm.truthy(Dm.bitand(deadchat_mode, DEMOCRACY_MODE)) ? "democracy" : "anarchy")));
 
         if (Dm.truthy(Dm.bitand(deadchat_mode, DEMOCRACY_MODE)))
-            Dm.append(ref examine_list, span_notice(I18n.T("Type a command into chat to vote on an action. This happens once every [] second\\s.", Dm.num(input_cooldown) * 0.1f)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.type_a_command_into_chat_to_vote, Dm.num(input_cooldown) * 0.1f)));
         else if (Dm.truthy(Dm.bitand(deadchat_mode, ANARCHY_MODE)))
-            Dm.append(ref examine_list, span_notice(I18n.T("Type a command into chat to perform. You may do this once every [] second\\s.", Dm.num(input_cooldown) * 0.1f)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.type_a_command_into_chat_to_perform, Dm.num(input_cooldown) * 0.1f)));
 
         string extended_examine = "<span class='notice'>Command list:";
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_reach;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class datum_mutation_elastic_arms : datum_mutation
     {
         if ((pick_item.w_class > WEIGHT_CLASS_BULKY) && !Dm.truthy(Dm.bitand(pick_item.item_flags, ABSTRACT | HAND_ITEM))) // cant decide if i should limit to huge or bulky.
         {
-            pick_item.balloon_alert(owner, I18n.T("arms too floppy to wield!"));
+            pick_item.balloon_alert(owner, I18n.T(Tx.arms_too_floppy_to_wield));
             return COMPONENT_LIVING_CANT_PUT_IN_HAND;
         }
         return null;
@@ -100,7 +101,7 @@ public partial class datum_mutation_elastic_arms : datum_mutation
             mob_living living_target = target as mob_living;
             if (Dm.num(living_target.mob_size) > MOB_SIZE_HUMAN)
             {
-                living_target.balloon_alert(owner, I18n.T("arms too floppy to pull this!"));
+                living_target.balloon_alert(owner, I18n.T(Tx.arms_too_floppy_to_pull_this));
                 return COMSIG_LIVING_CANCEL_PULL;
             }
         }
@@ -109,7 +110,7 @@ public partial class datum_mutation_elastic_arms : datum_mutation
             obj_item item_target = target as obj_item;
             if (item_target.w_class > WEIGHT_CLASS_BULKY)
             {
-                item_target.balloon_alert(owner, I18n.T("arms too floppy to pull this!"));
+                item_target.balloon_alert(owner, I18n.T(Tx.arms_too_floppy_to_pull_this));
                 return COMSIG_LIVING_CANCEL_PULL;
             }
         }

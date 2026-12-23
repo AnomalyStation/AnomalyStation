@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_grenades_festive;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,7 +79,7 @@ public partial class obj_item_sparkler : obj_item
     // tg: code/game/objects/items/grenades/festive.dm:54
     public override async DmTask<object> ignition_effect(atom A = null, mob user = null)
     {
-        return span_notice(I18n.T("[] gracefully lights [] with [].", user, A, this));
+        return span_notice(I18n.T(Tx.gracefully_lights_with, user, A, this));
     }
 
     // tg: code/game/objects/items/grenades/festive.dm:57
@@ -127,7 +128,7 @@ public partial class obj_item_grenade_firecracker : obj_item_grenade
         if (Dm.truthy(det_time))
         {
             det_time -= 10;
-            to_chat(user, span_notice(I18n.T("You shorten the fuse of [] with [].", this, tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_shorten_the_fuse_of_with, this, tool)));
             playsound(this, Dm.resource("sound/items/tools/wirecutter.ogg"), 20, TRUE);
             icon_state = Dm.text("[]_[]", Dm.initial(this, (obj_item_grenade_firecracker p) => p.icon_state), det_time);
             update_appearance();
@@ -147,7 +148,7 @@ public partial class obj_item_grenade_firecracker : obj_item_grenade
         {
             add_fingerprint(user);
             if (Dm.truthy(msg))
-                to_chat(user, span_warning(I18n.T("You prime []! []!", this, capitalize(DisplayTimeText(det_time)))));
+                to_chat(user, span_warning(I18n.T(Tx.you_prime, this, capitalize(DisplayTimeText(det_time)))));
         }
         playsound(this, Dm.resource("sound/effects/fuse.ogg"), volume, TRUE);
         active = TRUE;

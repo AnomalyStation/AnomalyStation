@@ -1,0 +1,10 @@
+need-more-glass = need more glass!
+repairing = repairing
+unwield-it = unwield it!
+already-repaired = already repaired!
+repairing-2 = repairing...
+repaired = repaired
+resetting-circuitry = Resetting circuitry...
+you-disable-the-locking-modules = You disable the locking modules.
+you-re-enable-the-locking-modules = You re-enable the locking modules.
+wont-budge = won't budge!

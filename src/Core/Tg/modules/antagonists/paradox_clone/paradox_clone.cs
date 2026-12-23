@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_paradox_clone_paradox_clone;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_antagonist_paradox_clone : datum_antagonist
 
         datum_objective_paradox_clone_replace replace = Dm.@new<datum_objective_paradox_clone_replace>();
         replace.owner = owner;
-        replace.name_and_job = I18n.T("[], the []", original_mind.name, original_mind.assigned_role.title);
+        replace.name_and_job = I18n.T(Tx.the, original_mind.name, original_mind.assigned_role.title);
         replace.update_explanation_text();
         Dm.append(ref objectives, replace);
 
@@ -78,7 +79,7 @@ public partial class datum_antagonist_paradox_clone : datum_antagonist
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:58
     public override object roundend_report_header()
     {
-        return span_header(I18n.T("A paradox clone appeared on the station!<br>"));
+        return span_header(I18n.T(Tx.a_paradox_clone_appeared_on_the_station));
     }
 }
 
@@ -88,7 +89,7 @@ public partial class datum_objective_paradox_clone_replace : datum_objective
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:66
     public override void update_explanation_text()
     {
-        explanation_text = I18n.T("Take []'s place. Avoid collateral damage - remember, your mission is to blend in!", Dm.truthy(name_and_job) ? name_and_job : I18n.T("someone's"));
+        explanation_text = I18n.T(Tx.take_s_place_avoid_collateral_damage_rem, Dm.truthy(name_and_job) ? name_and_job : I18n.T(Tx.someones));
     }
 
     // tg: code/modules/antagonists/paradox_clone/paradox_clone.dm:69

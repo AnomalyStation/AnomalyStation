@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_atmos_field_gen;
 
 namespace Anomaly.Core.Tg;
 
@@ -78,7 +79,7 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
                 return dot;
             if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
             {
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
                 return CONTEXTUAL_SCREENTIP_SET;
             }
             else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
@@ -103,17 +104,17 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
         if (!in_range(user, this) && !isobserver(user))
             return dot;
 
-        Dm.append(ref dot, span_notice(I18n.T("The status display reads:")));
-        Dm.append(ref dot, span_notice(I18n.T("Currently []active.", Dm.truthy(on) ? "" : I18n.T("in"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.currently_active, Dm.truthy(on) ? "" : I18n.T(Tx.@in))));
         if (Dm.truthy(locked))
         {
-            Dm.append(ref dot, span_boldwarning(I18n.T("LOCKED")));
+            Dm.append(ref dot, span_boldwarning(I18n.T(Tx.locked)));
             return dot;
         }
-        Dm.append(ref dot, span_notice(I18n.T("Maximum field length: [] tiles.", max_range)));
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT(I18n.T("screwed")), Dm.truthy(panel_open) ? I18n.T("close") : I18n.T("open"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.maximum_field_length_tiles, max_range)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT(I18n.T(Tx.screwed)), Dm.truthy(panel_open) ? I18n.T(Tx.close) : I18n.T(Tx.open))));
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT(I18n.T("pried")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT(I18n.T(Tx.pried)))));
         return dot;
     }
 
@@ -146,7 +147,7 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
     {
         if (!Dm.truthy(panel_open) && Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("locked!"));
+            balloon_alert(user, I18n.T(Tx.locked_2));
             return ITEM_INTERACT_FAILURE;
         }
         return default_deconstruction_screwdriver(user, tool);
@@ -157,7 +158,7 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
     {
         if (Dm.truthy(on))
         {
-            balloon_alert(user, I18n.T("turn off first!"));
+            balloon_alert(user, I18n.T(Tx.turn_off_first));
             return ITEM_INTERACT_FAILURE;
         }
         return await default_deconstruction_crowbar(user, tool);
@@ -168,12 +169,12 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
     {
         if (Dm.truthy(on))
         {
-            balloon_alert(user, I18n.T("turn off first!"));
+            balloon_alert(user, I18n.T(Tx.turn_off_first));
             return ITEM_INTERACT_FAILURE;
         }
         if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("unlock first!"));
+            balloon_alert(user, I18n.T(Tx.unlock_first));
             return ITEM_INTERACT_FAILURE;
         }
         if (Dm.truthy(await default_unfasten_wrench(user, tool)) && !Dm.truthy(anchored))
@@ -187,12 +188,12 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("not anchored!"));
+            balloon_alert(user, I18n.T(Tx.not_anchored));
             return dot;
         }
         if (Dm.truthy(locked) && !issilicon(user))
         {
-            balloon_alert(user, I18n.T("locked!"));
+            balloon_alert(user, I18n.T(Tx.locked_2));
             return dot;
         }
         toggle(user);
@@ -208,10 +209,10 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
         if (Dm.truthy(await allowed__proc(user)))
         {
             locked = Dm.truthy(locked) ? FALSE : TRUE;
-            balloon_alert(user, I18n.T("[]locked!", Dm.truthy(locked) ? "" : "un"));
+            balloon_alert(user, I18n.T(Tx.locked_3, Dm.truthy(locked) ? "" : "un"));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
-        balloon_alert(user, I18n.T("no access!"));
+        balloon_alert(user, I18n.T(Tx.no_access));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 
@@ -228,7 +229,7 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
         if (tool is obj_item_card_id && Dm.truthy(check_access(tool)))
         {
             locked = Dm.truthy(locked) ? FALSE : TRUE;
-            balloon_alert(user, I18n.T("[]locked!", Dm.truthy(locked) ? "" : "un"));
+            balloon_alert(user, I18n.T(Tx.locked_3, Dm.truthy(locked) ? "" : "un"));
             return ITEM_INTERACT_SUCCESS;
         }
         return dot;
@@ -310,7 +311,7 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
             update_appearance(UPDATE_OVERLAYS);
         }
         if (user != null)
-            balloon_alert(user, I18n.T("turned []", Dm.truthy(on) ? "on" : "off"));
+            balloon_alert(user, I18n.T(Tx.turned, Dm.truthy(on) ? "on" : "off"));
     }
 
     // tg: code/game/machinery/atmos_field_gen.dm:218
@@ -321,7 +322,7 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
             return;
         if (Dm.truthy(power_failure))
         {
-            balloon_alert_to_viewers(I18n.T("no power!"));
+            balloon_alert_to_viewers(I18n.T(Tx.no_power));
             playsound(this, Dm.resource("sound/machines/cryo_warning.ogg"), 65);
         }
         on = Dm.truthy(power_failure) ? GENERATOR_WANTPOWER : GENERATOR_INACTIVE;

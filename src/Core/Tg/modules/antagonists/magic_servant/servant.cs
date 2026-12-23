@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_magic_servant_servant;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class datum_antagonist_magic_servant : datum_antagonist
     // tg: code/modules/antagonists/magic_servant/servant.dm:7
     public virtual void setup_master(mob M = null)
     {
-        var O = Dm.@new<datum_objective>(I18n.T("Serve [].", M.real_name));
+        var O = Dm.@new<datum_objective>(I18n.T(Tx.serve, M.real_name));
         O.owner = owner;
         Dm.combine(ref objectives, O);
     }

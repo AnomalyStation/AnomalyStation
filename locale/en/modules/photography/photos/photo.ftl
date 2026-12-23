@@ -1,0 +1,9 @@
+is-taking-one-last-look-at-it = { $a1 } is taking one last look at \the { $a2 }! It looks like { $a3 } giving in to death!
+what-would-you-like-to-write-on = What would you like to write on the back?
+photo-writing = Photo Writing
+you-need-to-get-closer-to-get = You need to get closer to get a good look at this photo!
+seems-to-be-blank = { $a1 } seems to be blank...
+what-would-you-like-to-label-the = What would you like to label the photo?
+photo-labelling = Photo Labelling
+photo = photo{ $a1 }
+text = - '{ $a1 }'

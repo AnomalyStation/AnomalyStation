@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_boombox_music_tapes;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,10 +50,10 @@ public partial class obj_item_music_tape : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You could probably play this in a Nanotrasen Brand [] Nanomusic [] boombox, at least until they trademark the concept of a boombox, too.",
-            span_smallnoticeital(I18n.T("tm")), span_smallnoticeital(I18n.T("tm")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_probably_play_this_in_a,
+            span_smallnoticeital(I18n.T(Tx.tm)), span_smallnoticeital(I18n.T(Tx.tm)))));
         if (Dm.truthy(song_name) && Dm.truthy(song_inside))
-            Dm.append(ref dot, span_notice(I18n.T("The track is labled [].", span_boldnotice(song_name))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_track_is_labled, span_boldnotice(song_name))));
         return dot;
     }
 
@@ -82,8 +83,8 @@ public partial class obj_item_music_tape_jazz : obj_item_music_tape
     public virtual async DmTask add_deep_lore()
     {
         await AddElement(typeof(datum_element_examine_lore),
-            Dm.named("lore", I18n.T("Jazz is, by all definitions, completely legal in the spinward sector. After all, sounds tend not to be the sort of thing that a major corporation can effectively police. Freeform Jazz, on the other hand, had taken on a scandalous identity in the late 2590s, following the legendary crime spree left by freeform jazz musician and criminal mastermind []. In an attempt to prevent a repeat of what happened on Rhozz Alpha, which we ALL remember, TerraGov and a multinational coalition of planets deemed Freeform Jazz to be an active threat to public safety. The more free the jazz, the more serious the crime.",
-                span_bold(I18n.T("Rezz 'The Tips' C'thoni")))));
+            Dm.named("lore", I18n.T(Tx.jazz_is_by_all_definitions_completely_le,
+                span_bold(I18n.T(Tx.rezz_the_tips_cthoni)))));
     }
 }
 

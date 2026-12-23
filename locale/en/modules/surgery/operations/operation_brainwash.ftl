@@ -1,0 +1,16 @@
+choose-the-objective-to-imprint-on-your = Choose the objective to imprint on your patient's brain
+brainwashing = Brainwashing
+you-begin-to-brainwash = You begin to brainwash { $a1 }...
+begins-to-fix-s-brain = { $a1 } begins to fix { $a2 }'s brain.
+begins-to-perform-surgery-on-s-brain = { $a1 } begins to perform surgery on { $a2 }'s brain.
+your-head-pounds-with-unimaginable-pain = Your head pounds with unimaginable pain!
+doesnt-respond-to-the-brainwashing-as-if = { $a1 } doesn't respond to the brainwashing, as if { $a2 } lacked a mind...
+seems-resistant-to-the-brainwashing = { $a1 } seems resistant to the brainwashing...
+you-successfully-brainwash = You successfully brainwash { $a1 }!
+successfully-brainwashes = { $a1 } successfully brainwashes { $a2 }!
+finishes-performing-surgery-on-s-brain = { $a1 } finishes performing surgery on { $a2 }'s brain.
+a-new-thought-forms-in-your-mind = A new thought forms in your mind: '{ $a1 }'
+you-screw-up-bruising-the-brains-tissue = You screw up, bruising the brain's tissue!
+screws-up-causing-brain-damage = { $a1 } screws up, causing brain damage!
+completes-the-surgery-on-s-brain = { $a1 } completes the surgery on { $a2 }'s brain.
+your-head-throbs-with-horrible-pain = Your head throbs with horrible pain!

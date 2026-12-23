@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_valentines_heartbreaker;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class datum_antagonist_heartbreaker : datum_antagonist
     public override async DmTask greet()
     {
         await base.greet();
-        to_chat(owner, span_boldwarning(I18n.T("You didn't get a date! They're all having fun without you! You'll show them though...")));
+        to_chat(owner, span_boldwarning(I18n.T(Tx.you_didnt_get_a_date_theyre_all)));
         await owner.announce_objectives();
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_storage_subtypes_dufflebags;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,7 +88,7 @@ public partial class datum_storage_duffel_syndicate : datum_storage_duffel
         //...So we can run this without it generating a line for every subtype.
         DmList desc = Dm.list();
         foreach (object valid_item in Dm.each(exception_type_list))
-            Dm.append(desc, I18n.T("\\a []", Dm.initial(valid_item, "name")));
+            Dm.append(desc, I18n.T(Tx.text, Dm.initial(valid_item, "name")));
         can_hold_description = Dm.text("\n\t[]", span_notice(desc.Join("\n\t")));
     }
 }

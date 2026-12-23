@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding__status_effects;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,8 +25,8 @@ public partial class datum_status_effect_rainbow_protection : datum_status_effec
     public override async DmTask<object> on_apply(params object[] __extra)
     {
         owner.add_traits(Dm.list(TRAIT_GODMODE, TRAIT_PACIFISM), TRAIT_STATUS_EFFECT(id));
-        owner.visible_message(span_warning(I18n.T("[] shines with a brilliant rainbow light.", owner)),
-            span_notice(I18n.T("You feel protected by an unknown force!")));
+        owner.visible_message(span_warning(I18n.T(Tx.shines_with_a_brilliant_rainbow_light, owner)),
+            span_notice(I18n.T(Tx.you_feel_protected_by_an_unknown_force)));
         // okay, now time for the rainbow animation.
         owner.add_filter(Dm.text("rainbow_protection_[]", REF(this)), 2, color_matrix_filter(Dm.list(0, 0, 0, 0, 0.75f, 0, 0, 0, 1, 0, 0.25f, 0), COLORSPACE_HSL) as DmList);
         object color_filter = owner.get_filter(Dm.text("rainbow_protection_[]", REF(this)));
@@ -43,8 +44,8 @@ public partial class datum_status_effect_rainbow_protection : datum_status_effec
         await DmTask.CompletedTask;
         owner.remove_filter(Dm.text("rainbow_protection_[]", REF(this)));
         owner.remove_traits(Dm.list(TRAIT_GODMODE, TRAIT_PACIFISM), TRAIT_STATUS_EFFECT(id));
-        owner.visible_message(span_notice(I18n.T("[] stops glowing, the rainbow light fading away.", owner)),
-            span_warning(I18n.T("You no longer feel protected...")));
+        owner.visible_message(span_notice(I18n.T(Tx.stops_glowing_the_rainbow_light_fading_a, owner)),
+            span_warning(I18n.T(Tx.you_no_longer_feel_protected)));
         return null;
     }
 }
@@ -57,8 +58,8 @@ public partial class datum_status_effect_slimeskin : datum_status_effect
     {
         await owner.add_atom_colour(color_transition_filter("#3070CC", SATURATION_OVERRIDE), TEMPORARY_COLOUR_PRIORITY);
         owner.damage_resistance += 10;
-        owner.visible_message(span_warning(I18n.T("[] is suddenly covered in a strange, blue-ish gel!", owner)),
-            span_notice(I18n.T("You are covered in a thick, rubbery gel.")));
+        owner.visible_message(span_warning(I18n.T(Tx.is_suddenly_covered_in_a_strange_blue, owner)),
+            span_notice(I18n.T(Tx.you_are_covered_in_a_thick_rubbery)));
         return await base.on_apply(__extra);
     }
 
@@ -67,8 +68,8 @@ public partial class datum_status_effect_slimeskin : datum_status_effect
     {
         await owner.remove_atom_colour(TEMPORARY_COLOUR_PRIORITY);
         owner.damage_resistance -= 10;
-        owner.visible_message(span_warning(I18n.T("[]'s gel coating liquefies and dissolves away.", owner)),
-            span_notice(I18n.T("Your gel second-skin dissolves!")));
+        owner.visible_message(span_warning(I18n.T(Tx.s_gel_coating_liquefies_and_dissolves_aw, owner)),
+            span_notice(I18n.T(Tx.your_gel_second_skin_dissolves)));
         return null;
     }
 }
@@ -92,8 +93,8 @@ public partial class datum_status_effect_slimerecall : datum_status_effect
     public override async DmTask<object> on_apply(params object[] __extra)
     {
         RegisterSignal(owner, COMSIG_LIVING_RESIST, nameof(resistField));
-        to_chat(owner, span_danger(I18n.T("You feel a sudden tug from an unknown force, and feel a pull to bluespace!")));
-        to_chat(owner, span_notice(I18n.T("Resist if you wish avoid the force!")));
+        to_chat(owner, span_danger(I18n.T(Tx.you_feel_a_sudden_tug_from_an)));
+        to_chat(owner, span_notice(I18n.T(Tx.resist_if_you_wish_avoid_the_force)));
         bluespace = Dm.icon(Dm.resource("icons/effects/effects.dmi"), "chronofield");
         owner.add_overlay(bluespace);
         return await base.on_apply(__extra);
@@ -114,14 +115,14 @@ public partial class datum_status_effect_slimerecall : datum_status_effect
         owner.cut_overlay(bluespace);
         if (Dm.truthy(interrupted) || !ismob(target))
         {
-            to_chat(owner, span_warning(I18n.T("The bluespace tug fades away, and you feel that the force has passed you by.")));
+            to_chat(owner, span_warning(I18n.T(Tx.the_bluespace_tug_fades_away_and_you)));
             return null;
         }
         turf old_location = get_turf(owner);
         if (Dm.truthy(await do_teleport(owner, target.loc, channel: TELEPORT_CHANNEL_QUANTUM))) //despite being named a bluespace teleportation method the quantum channel is used to preserve precision teleporting with a bag of holding
         {
-            old_location.visible_message(span_warning(I18n.T("[] disappears in a flurry of sparks!", owner)));
-            to_chat(owner, span_warning(I18n.T("The unknown force snatches briefly you from reality, and deposits you next to []!", target)));
+            old_location.visible_message(span_warning(I18n.T(Tx.disappears_in_a_flurry_of_sparks, owner)));
+            to_chat(owner, span_warning(I18n.T(Tx.the_unknown_force_snatches_briefly_you_f, target)));
         }
         return null;
     }
@@ -475,7 +476,7 @@ public partial class datum_status_effect_lovecookie : datum_status_effect
         if (Dm.truthy(Dm.length(huggables)))
         {
             mob_living_carbon hugged = pick(huggables) as mob_living_carbon;
-            owner.visible_message(span_notice(I18n.T("[] hugs []!", owner, hugged)), span_notice(I18n.T("You hug []!", hugged)));
+            owner.visible_message(span_notice(I18n.T(Tx.hugs, owner, hugged)), span_notice(I18n.T(Tx.you_hug, hugged)));
         }
         return null;
     }
@@ -612,7 +613,7 @@ public partial class datum_status_effect_stabilized : datum_status_effect
         }
         if (linked_extract.get_held_mob() == owner)
             return null;
-        owner.balloon_alert(owner, I18n.T("[] extract faded!", colour));
+        owner.balloon_alert(owner, I18n.T(Tx.extract_faded, colour));
         if (!QDELETED(linked_extract))
         {
             linked_extract.linked_effect = null;
@@ -634,7 +635,7 @@ public partial class datum_status_effect_stabilized_grey : datum_status_effect_s
         {
             if (!Dm.truthy(slimes_in_range.has_ally(owner)))
             {
-                to_chat(owner, span_notice(I18n.T("[] pulses gently as it communicates with [].", linked_extract, slimes_in_range)));
+                to_chat(owner, span_notice(I18n.T(Tx.pulses_gently_as_it_communicates_with, linked_extract, slimes_in_range)));
                 await slimes_in_range.befriend(owner);
             }
         }
@@ -710,7 +711,7 @@ public partial class datum_status_effect_stabilized_purple : datum_status_effect
     public override object get_examine_text(mob examiner = null)
     {
         if (Dm.truthy(healed_last_tick))
-            return span_warning(I18n.T("[] [] regenerating slowly, purplish goo filling in small injuries!", owner.p_They(), owner.p_are()));
+            return span_warning(I18n.T(Tx.regenerating_slowly_purplish_goo_filling, owner.p_They(), owner.p_are()));
 
         return null;
     }
@@ -757,7 +758,7 @@ public partial class datum_status_effect_stabilized_metal : datum_status_effect_
             {
                 obj_item_stack_sheet S = pick(sheets) as obj_item_stack_sheet;
                 await S.add(1);
-                to_chat(owner, span_notice(I18n.T("[] adds a layer of slime to [], which metamorphosizes into another sheet of material!", linked_extract, S)));
+                to_chat(owner, span_notice(I18n.T(Tx.adds_a_layer_of_slime_to_which, linked_extract, S)));
             }
         }
         return await base.tick(seconds_between_ticks);
@@ -770,7 +771,7 @@ public partial class datum_status_effect_stabilized_yellow : datum_status_effect
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:590
     public override object get_examine_text(mob examiner = null)
     {
-        return span_warning(I18n.T("Nearby electronics seem just a little more charged wherever [] go[].", owner.p_they(), owner.p_es()));
+        return span_warning(I18n.T(Tx.nearby_electronics_seem_just_a_little_mo, owner.p_they(), owner.p_es()));
     }
 
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:593
@@ -825,7 +826,7 @@ public partial class datum_status_effect_stabilized_darkpurple : datum_status_ef
         if (item != null)
         {
             if (IS_EDIBLE(item) && Dm.truthy(Dm.bitand(item.microwave_act(microwaver: owner), COMPONENT_MICROWAVE_SUCCESS)))
-                to_chat(owner, span_warning(I18n.T("[] flares up brightly, and your hands alone are enough cook []!", linked_extract, item)));
+                to_chat(owner, span_warning(I18n.T(Tx.flares_up_brightly_and_your_hands_alone, linked_extract, item)));
             else
                 await item.attackby(fire, owner);
         }
@@ -844,7 +845,7 @@ public partial class datum_status_effect_stabilized_darkpurple : datum_status_ef
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:637
     public override object get_examine_text(mob examiner = null)
     {
-        return span_notice(I18n.T("[] fingertips burn brightly!", owner.p_Their()));
+        return span_notice(I18n.T(Tx.fingertips_burn_brightly, owner.p_Their()));
     }
 }
 
@@ -858,7 +859,7 @@ public partial class datum_status_effect_stabilized_darkblue : datum_status_effe
         {
             await owner.adjust_wet_stacks(1);
             if (Dm.num(owner.fire_stacks) <= 0)
-                to_chat(owner, span_notice(I18n.T("[] coats you in a watery goo, extinguishing the flames.", linked_extract)));
+                to_chat(owner, span_notice(I18n.T(Tx.coats_you_in_a_watery_goo_extinguishing, linked_extract)));
         }
         obj O = owner.get_active_held_item() as obj;
         if (O != null)
@@ -869,7 +870,7 @@ public partial class datum_status_effect_stabilized_darkblue : datum_status_effe
         // Monkey cube
         if (O is obj_item_food_monkeycube)
         {
-            to_chat(owner, span_warning(I18n.T("[] kept your hands wet! It makes [] expand!", linked_extract, O)));
+            to_chat(owner, span_warning(I18n.T(Tx.kept_your_hands_wet_it_makes_expand, linked_extract, O)));
             obj_item_food_monkeycube cube = (obj_item_food_monkeycube)O;
             await cube.Expand();
         }
@@ -877,14 +878,14 @@ public partial class datum_status_effect_stabilized_darkblue : datum_status_effe
         // Dehydrated carp
         else if (O is obj_item_toy_plush_carpplushie_dehy_carp)
         {
-            to_chat(owner, span_warning(I18n.T("[] kept your hands wet! It makes [] expand!", linked_extract, O)));
+            to_chat(owner, span_warning(I18n.T(Tx.kept_your_hands_wet_it_makes_expand, linked_extract, O)));
             obj_item_toy_plush_carpplushie_dehy_carp dehy = (obj_item_toy_plush_carpplushie_dehy_carp)O;
             dehy.Swell(); // Makes a carp
         }
 
         else if (O is obj_item_stack_sheet_hairlesshide)
         {
-            to_chat(owner, span_warning(I18n.T("[] kept your hands wet! It wets []!", linked_extract, O)));
+            to_chat(owner, span_warning(I18n.T(Tx.kept_your_hands_wet_it_wets, linked_extract, O)));
             obj_item_stack_sheet_hairlesshide HH = (obj_item_stack_sheet_hairlesshide)O;
             Dm.@new<obj_item_stack_sheet_wethide>(get_turf(HH), HH.amount);
             qdel(HH);
@@ -932,7 +933,7 @@ public partial class datum_status_effect_stabilized_bluespace : datum_status_eff
 
         if (Dm.truthy(healthcheck) && (Dm.num(healthcheck) - Dm.num(owner.health)) > 5)
         {
-            owner.visible_message(span_warning(I18n.T("[] notices the sudden change in []'s physical health, and activates!", linked_extract, owner)));
+            owner.visible_message(span_warning(I18n.T(Tx.notices_the_sudden_change_in_s_physical, linked_extract, owner)));
             do_sparks(5, FALSE, owner);
             turf emergency_turf = find_safe_turf(owner.z, extended_safety_checks: TRUE) as turf;
             float range = 0;
@@ -943,7 +944,7 @@ public partial class datum_status_effect_stabilized_bluespace : datum_status_eff
             }
             if (Dm.truthy(await do_teleport(owner, emergency_turf, range, channel: TELEPORT_CHANNEL_BLUESPACE)))
             {
-                to_chat(owner, span_notice(I18n.T("[] will take some time to re-align you on the bluespace axis.", linked_extract)));
+                to_chat(owner, span_notice(I18n.T(Tx.will_take_some_time_to_re_align, linked_extract)));
                 do_sparks(5, FALSE, owner);
                 await owner.apply_status_effect(typeof(datum_status_effect_bluespacestabilization));
             }
@@ -1014,8 +1015,8 @@ public partial class datum_status_effect_stabilized_cerulean : datum_status_effe
         {
             if (clone != null && clone.stat != DEAD)
             {
-                owner.visible_message(span_warning(I18n.T("[] blazes with brilliant light, [] whisking [] soul away.", owner, linked_extract, owner.p_their())),
-                    span_notice(I18n.T("You feel a warm glow from [], and you open your eyes... elsewhere.", linked_extract)));
+                owner.visible_message(span_warning(I18n.T(Tx.blazes_with_brilliant_light_whisking_sou, owner, linked_extract, owner.p_their())),
+                    span_notice(I18n.T(Tx.you_feel_a_warm_glow_from_and, linked_extract)));
                 if (owner.mind != null)
                     await owner.mind.transfer_to(clone);
                 clone = null;
@@ -1023,7 +1024,7 @@ public partial class datum_status_effect_stabilized_cerulean : datum_status_effe
             }
             if (clone == null || clone.stat == DEAD)
             {
-                to_chat(owner, span_notice(I18n.T("[] desperately tries to move your soul to a living body, but can't find one!", linked_extract)));
+                to_chat(owner, span_notice(I18n.T(Tx.desperately_tries_to_move_your_soul_to, linked_extract)));
                 qdel(linked_extract);
             }
         }
@@ -1036,7 +1037,7 @@ public partial class datum_status_effect_stabilized_cerulean : datum_status_effe
     {
         if (clone != null)
         {
-            clone.visible_message(span_warning(I18n.T("[] dissolves into a puddle of goo!", clone)));
+            clone.visible_message(span_warning(I18n.T(Tx.dissolves_into_a_puddle_of_goo, clone)));
             await clone.unequip_everything();
             qdel(clone);
         }
@@ -1088,7 +1089,7 @@ public partial class datum_status_effect_stabilized_green : datum_status_effect_
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:815
     public override async DmTask<object> on_apply(params object[] __extra)
     {
-        to_chat(owner, span_warning(I18n.T("You feel different...")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_different)));
         if (ishuman(owner))
         {
             mob_living_carbon_human H = (mob_living_carbon_human)owner;
@@ -1105,7 +1106,7 @@ public partial class datum_status_effect_stabilized_green : datum_status_effect_
     public override object get_examine_text(mob examiner = null)
     {
         if (prob(50))
-            return span_warning(I18n.T("[] look[] a bit green and gooey...", owner.p_They(), owner.p_s()));
+            return span_warning(I18n.T(Tx.look_a_bit_green_and_gooey, owner.p_They(), owner.p_s()));
 
         return null;
     }
@@ -1113,7 +1114,7 @@ public partial class datum_status_effect_stabilized_green : datum_status_effect_
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:832
     public override async DmTask<object> on_remove()
     {
-        to_chat(owner, span_notice(I18n.T("You feel more like yourself.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_feel_more_like_yourself)));
         if (ishuman(owner))
         {
             mob_living_carbon_human human = (mob_living_carbon_human)owner;
@@ -1148,7 +1149,7 @@ public partial class datum_status_effect_stabilized_pink : datum_status_effect_s
     {
         faction_name = Dm.text("pink_[]", owner); // FACTION_PINK_EXTRACT(owner)
         owner.add_ally(faction_name);
-        to_chat(owner, span_notice(I18n.T("[] pulses, generating a fragile aura of peace.", linked_extract)));
+        to_chat(owner, span_notice(I18n.T(Tx.pulses_generating_a_fragile_aura_of_peac, linked_extract)));
         return await base.on_apply(__extra);
     }
 
@@ -1162,12 +1163,12 @@ public partial class datum_status_effect_stabilized_pink : datum_status_effect_s
             if (Dm.truthy(owner.has_status_effect(typeof(datum_status_effect_brokenpeace))))
             {
                 owner.remove_ally(faction_name);
-                to_chat(owner, span_userdanger(I18n.T("The peace has been broken! Hostile creatures will now react to you!")));
+                to_chat(owner, span_userdanger(I18n.T(Tx.the_peace_has_been_broken_hostile_creatu)));
             }
         }
         else if (!Dm.truthy(owner.has_status_effect(typeof(datum_status_effect_brokenpeace))))
         {
-            to_chat(owner, span_notice(I18n.T("[] pulses, generating a fragile aura of peace.", linked_extract)));
+            to_chat(owner, span_notice(I18n.T(Tx.pulses_generating_a_fragile_aura_of_peac, linked_extract)));
             owner.add_ally(faction_name);
         }
         return await base.tick(seconds_between_ticks);
@@ -1249,7 +1250,7 @@ public partial class datum_status_effect_stabilized_oil : datum_status_effect_st
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:934
     public override object get_examine_text(mob examiner = null)
     {
-        return span_warning(I18n.T("[] smell[] of sulfur and oil!", owner.p_They(), owner.p_s()));
+        return span_warning(I18n.T(Tx.smell_of_sulfur_and_oil, owner.p_They(), owner.p_s()));
     }
 }
 
@@ -1290,8 +1291,8 @@ public partial class datum_status_effect_stabilized_black : datum_status_effect_
             return;
 
         draining_ref = WEAKREF(draining) as datum_weakref;
-        to_chat(owner, span_boldnotice(I18n.T("You feel your hands melt around []'s neck as you start to drain [] of [] life!", draining, draining.p_them(), draining.p_their())));
-        to_chat(draining, span_userdanger(I18n.T("[]'s hands melt around your neck as you can feel your life starting to drain away!", owner)));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.you_feel_your_hands_melt_around_s, draining, draining.p_them(), draining.p_their())));
+        to_chat(draining, span_userdanger(I18n.T(Tx.s_hands_melt_around_your_neck_as, owner)));
     }
 
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:973
@@ -1301,7 +1302,7 @@ public partial class datum_status_effect_stabilized_black : datum_status_effect_
         if (draining == null)
             return null;
 
-        return span_warning(I18n.T("[] [] draining health from []!", owner.p_They(), owner.p_are(), draining));
+        return span_warning(I18n.T(Tx.draining_health_from, owner.p_They(), owner.p_are(), draining));
     }
 
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:980
@@ -1313,7 +1314,7 @@ public partial class datum_status_effect_stabilized_black : datum_status_effect_
         mob_living drained = draining_ref.resolve() as mob_living;
         if (drained.stat == DEAD)
         {
-            to_chat(owner, span_warning(I18n.T("[] is dead, you cannot drain anymore life from them!", drained)));
+            to_chat(owner, span_warning(I18n.T(Tx.is_dead_you_cannot_drain_anymore_life, drained)));
             draining_ref = null;
             return null;
         }
@@ -1353,7 +1354,7 @@ public partial class datum_status_effect_stabilized_lightpink : datum_status_eff
         {
             if (H != owner && H.stat != DEAD && Dm.num(H.health) <= 0 && !Dm.truthy(((datum_reagents)H.reagents).has_reagent(typeof(datum_reagent_medicine_epinephrine))))
             {
-                to_chat(owner, I18n.T("[] pulses in sync with []'s heartbeat, trying to keep [] alive.", linked_extract, H, H.p_them()));
+                to_chat(owner, I18n.T(Tx.pulses_in_sync_with_s_heartbeat_trying, linked_extract, H, H.p_them()));
                 await ((datum_reagents)H.reagents).add_reagent(typeof(datum_reagent_medicine_epinephrine), 5);
             }
         }
@@ -1376,7 +1377,7 @@ public partial class datum_status_effect_stabilized_adamantine : datum_status_ef
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:1031
     public override object get_examine_text(mob examiner = null)
     {
-        return span_warning(I18n.T("[] [] strange metallic coating on [] skin.", owner.p_They(), owner.p_have(), owner.p_their()));
+        return span_warning(I18n.T(Tx.strange_metallic_coating_on_skin, owner.p_They(), owner.p_have(), owner.p_their()));
     }
 
     // tg: code/modules/research/xenobiology/crossbreeding/_status_effects.dm:1063
@@ -1464,7 +1465,7 @@ public partial class datum_status_effect_stabilized_rainbow : datum_status_effec
                 {
                     await X.regencore.interact_with_atom(owner, owner);
                     X.regencore = null;
-                    owner.visible_message(span_warning(I18n.T("[] flashes a rainbow of colors, and [] skin is coated in a milky regenerative goo!", owner, owner.p_their())));
+                    owner.visible_message(span_warning(I18n.T(Tx.flashes_a_rainbow_of_colors_and_skin, owner, owner.p_their())));
                     qdel(this);
                     qdel(linked_extract);
                 }

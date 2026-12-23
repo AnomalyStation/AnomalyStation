@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_computers_item_computer;
 
 namespace Anomaly.Core.Tg;
 
@@ -310,8 +311,8 @@ public partial class obj_item_modular_computer : obj_item
 
         if (user != null)
         {
-            to_chat(user, span_notice(I18n.T("You insert \\the [] into the card slot.", inserting_id)));
-            balloon_alert(user, I18n.T("inserted ID"));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into_the_card_slot, inserting_id)));
+            balloon_alert(user, I18n.T(Tx.inserted_id));
         }
 
         playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 50, FALSE);
@@ -348,8 +349,8 @@ public partial class obj_item_modular_computer : obj_item
         alt_stored_id = secondary_id;
         if (user != null)
         {
-            to_chat(user, span_notice(I18n.T("You insert \\the [] into the secondary card slot.", secondary_id)));
-            balloon_alert(user, I18n.T("inserted secondary ID"));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into_the_secondary_card_slot, secondary_id)));
+            balloon_alert(user, I18n.T(Tx.inserted_secondary_id));
         }
         playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 50, FALSE);
 
@@ -379,8 +380,8 @@ public partial class obj_item_modular_computer : obj_item
 
         if (!Dm.truthy(silent) && user != null)
         {
-            to_chat(user, span_notice(I18n.T("You remove \\the [] from the secondary card slot.", lost_id)));
-            balloon_alert(user, I18n.T("removed secondary ID"));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_from_the_secondary_card_slot, lost_id)));
+            balloon_alert(user, I18n.T(Tx.removed_secondary_id));
         }
         playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 50, FALSE);
 
@@ -414,8 +415,8 @@ public partial class obj_item_modular_computer : obj_item
 
         if (!Dm.truthy(silent) && user != null)
         {
-            to_chat(user, span_notice(I18n.T("You remove \\the [] from the card slot.", lost_id)));
-            balloon_alert(user, I18n.T("removed ID"));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_from_the_card_slot, lost_id)));
+            balloon_alert(user, I18n.T(Tx.removed_id));
         }
         playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 50, FALSE);
 
@@ -441,8 +442,8 @@ public partial class obj_item_modular_computer : obj_item
             await ui_interact(user);
         else if (isAdminGhostAI(user))
         {
-            object response = await tgui_alert(user, I18n.T("This computer is turned off. Would you like to turn it on?"), I18n.T("Admin Override"), Dm.list(I18n.T("Yes"), I18n.T("No")));
-            if (Dm.eq(response, I18n.T("Yes")))
+            object response = await tgui_alert(user, I18n.T(Tx.this_computer_is_turned_off_would_you), I18n.T(Tx.admin_override), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
+            if (Dm.eq(response, I18n.T(Tx.yes)))
                 await turn_on(user);
         }
         return dot;
@@ -477,7 +478,7 @@ public partial class obj_item_modular_computer : obj_item
         {
             balloon_alert(user, "already emagged!");
             if (emag_card != null)
-                to_chat(user, span_notice(I18n.T("You swipe \\the [] with []. A console window fills the screen, but it quickly closes itself after only a few lines are written to it.", this, emag_card)));
+                to_chat(user, span_notice(I18n.T(Tx.you_swipe_with_a_console_window_fills, this, emag_card)));
             return FALSE;
         }
 
@@ -490,7 +491,7 @@ public partial class obj_item_modular_computer : obj_item
         {
             balloon_alert(user, "syndieOS loaded");
             if (emag_card != null)
-                to_chat(user, span_notice(I18n.T("You swipe \\the [] with []. A console window momentarily fills the screen, with white text rapidly scrolling past.", this, emag_card)));
+                to_chat(user, span_notice(I18n.T(Tx.you_swipe_with_a_console_window_momentar, this, emag_card)));
         }
         return TRUE;
     }
@@ -501,34 +502,34 @@ public partial class obj_item_modular_computer : obj_item
         object dot = await base.examine(user, __extra);
         float healthpercent = Dm.round(Dm.num(atom_integrity) / Dm.num(max_integrity) * 100, 1);
         if (healthpercent >= 50 && healthpercent <= 99)
-            Dm.append(ref dot, span_info(I18n.T("It looks slightly damaged.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_looks_slightly_damaged)));
         else if (healthpercent >= 25 && healthpercent <= 50)
-            Dm.append(ref dot, span_info(I18n.T("It appears heavily damaged.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_appears_heavily_damaged)));
         else if (healthpercent >= 0 && healthpercent <= 25)
-            Dm.append(ref dot, span_warning(I18n.T("It's falling apart!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_falling_apart)));
 
         if (Dm.truthy(long_ranged))
-            Dm.append(ref dot, I18n.T("It is upgraded with an experimental long-ranged network capabilities, picking up NTNet frequencies while further away."));
-        Dm.append(ref dot, span_notice(I18n.T("It has [] GQ of storage capacity.", max_capacity)));
+            Dm.append(ref dot, I18n.T(Tx.it_is_upgraded_with_an_experimental_long));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_gq_of_storage_capacity, max_capacity)));
 
         if (stored_id != null)
         {
             if (Dm.truthy(await Adjacent(user)))
-                Dm.append(ref dot, I18n.T("It has \\the [] card inserted in its card slot.[]", stored_id, alt_stored_id != null ? "" : Dm.text(" []", span_info(I18n.T("Alt-click to eject it.")))));
+                Dm.append(ref dot, I18n.T(Tx.it_has_card_inserted_in_its_card, stored_id, alt_stored_id != null ? "" : Dm.text(" []", span_info(I18n.T(Tx.alt_click_to_eject_it)))));
             else
-                Dm.append(ref dot, I18n.T("Its identification card slot is currently occupied."));
+                Dm.append(ref dot, I18n.T(Tx.its_identification_card_slot_is_currentl));
         }
 
         if (alt_stored_id != null)
         {
             if (Dm.truthy(await Adjacent(user)))
-                Dm.append(ref dot, I18n.T("It has \\the [] card stored in its secondary card slot. []", alt_stored_id, span_info(I18n.T("Alt-click to eject it."))));
+                Dm.append(ref dot, I18n.T(Tx.it_has_card_stored_in_its_secondary, alt_stored_id, span_info(I18n.T(Tx.alt_click_to_eject_it))));
             else
-                Dm.append(ref dot, I18n.T("Its secondary identification card slot is currently occupied."));
+                Dm.append(ref dot, I18n.T(Tx.its_secondary_identification_card_slot_i));
         }
 
         if (cell != null)
-            Dm.append(ref dot, span_info(I18n.T("Right-click it with a screwdriver to eject the [].", cell)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.right_click_it_with_a_screwdriver_to, cell)));
         return dot;
     }
 
@@ -536,7 +537,7 @@ public partial class obj_item_modular_computer : obj_item
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        Dm.append(ref dot, I18n.T("Storage capacity: []/[]GQ", used_capacity, max_capacity));
+        Dm.append(ref dot, I18n.T(Tx.storage_capacity_gq, used_capacity, max_capacity));
 
         foreach (datum_computer_file app_examine in Dm.each<datum_computer_file>(stored_files))
         {
@@ -545,7 +546,7 @@ public partial class obj_item_modular_computer : obj_item
         }
 
         if (Dm.truthy(await Adjacent(user)))
-            Dm.append(ref dot, span_notice(I18n.T("Paper level: [] / [].", stored_paper, max_paper)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.paper_level, stored_paper, max_paper)));
         return dot;
     }
 
@@ -672,9 +673,9 @@ public partial class obj_item_modular_computer : obj_item
             if (user != null)
             {
                 if (issynth)
-                    to_chat(user, span_warning(I18n.T("You send an activation signal to \\the [], but it responds with an error code. It must be damaged.", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_send_an_activation_signal_to_but, this)));
                 else
-                    to_chat(user, span_warning(I18n.T("You press the power button, but the computer fails to boot up, displaying variety of errors before shutting down again.")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_press_the_power_button_but_the)));
             }
             return FALSE;
         }
@@ -688,9 +689,9 @@ public partial class obj_item_modular_computer : obj_item
             if (user != null)
             {
                 if (issynth)
-                    to_chat(user, span_notice(I18n.T("You send an activation signal to \\the [], turning it on.", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_send_an_activation_signal_to_turning, this)));
                 else
-                    to_chat(user, span_notice(I18n.T("You press the power button and start up \\the [].", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_press_the_power_button_and_start, this)));
                 if (Dm.truthy(open_ui))
                     await update_tablet_open_uis(user);
             }
@@ -703,9 +704,9 @@ public partial class obj_item_modular_computer : obj_item
             if (user != null)
             {
                 if (issynth)
-                    to_chat(user, span_warning(I18n.T("You send an activation signal to \\the [] but it does not respond.", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_send_an_activation_signal_to_but_2, this)));
                 else
-                    to_chat(user, span_warning(I18n.T("You press the power button but \\the [] does not respond.", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_press_the_power_button_but_does, this)));
             }
             return FALSE;
         }
@@ -764,7 +765,7 @@ public partial class obj_item_modular_computer : obj_item
         if (call_source == null || !Dm.truthy(call_source.alert_able) || Dm.truthy(call_source.alert_silenced) || !Dm.truthy(alerttext)) //Yeah, we're checking alert_able. No, you don't get to make alerts that the user can't silence.
             return FALSE;
         playsound(this, sound, 50, TRUE);
-        (physical.loc as atom)?.visible_message(span_notice(Dm.text("[] []", icon2html(physical, viewers(physical.loc)), I18n.T("\\The [] displays a [] notification: []", this, call_source.filedesc, alerttext))));
+        (physical.loc as atom)?.visible_message(span_notice(Dm.text("[] []", icon2html(physical, viewers(physical.loc)), I18n.T(Tx.displays_a_notification, this, call_source.filedesc, alerttext))));
         return null;
     }
 
@@ -866,7 +867,7 @@ public partial class obj_item_modular_computer : obj_item
         if (program == null) // Program not found or it's not executable program.
         {
             if (user != null)
-                to_chat(user, span_danger(I18n.T("\\The []'s screen shows \"I/O ERROR - Unable to run program\" warning.", this)));
+                to_chat(user, span_danger(I18n.T(Tx.s_screen_shows_i_o_error_unable, this)));
             return FALSE;
         }
 
@@ -893,14 +894,14 @@ public partial class obj_item_modular_computer : obj_item
         if (idle_threads.len > max_idle_programs)
         {
             if (user != null)
-                to_chat(user, span_danger(I18n.T("\\The [] displays a \"Maximal CPU load reached. Unable to run another program.\" error.", this)));
+                to_chat(user, span_danger(I18n.T(Tx.displays_a_maximal_cpu_load_reached_unab, this)));
             return FALSE;
         }
 
         if (Dm.truthy(Dm.bitand(program.program_flags, PROGRAM_REQUIRES_NTNET)) && !Dm.truthy(get_ntnet_status())) // The program requires NTNet connection, but we are not connected to NTNet.
         {
             if (user != null)
-                to_chat(user, span_danger(I18n.T("\\The []'s screen shows \"Unable to connect to NTNet. Please retry. If problem persists contact your system administrator.\" warning.", this)));
+                to_chat(user, span_danger(I18n.T(Tx.s_screen_shows_unable_to_connect_to, this)));
             return FALSE;
         }
 
@@ -974,7 +975,7 @@ public partial class obj_item_modular_computer : obj_item
         if (physical != null && Dm.truthy(loud))
         {
             playsound(this, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 25, FALSE);
-            physical.visible_message(span_notice(I18n.T("\\The [] shuts down.", this)));
+            physical.visible_message(span_notice(I18n.T(Tx.shuts_down, this)));
         }
         enabled = FALSE;
         update_appearance();
@@ -1033,7 +1034,7 @@ public partial class obj_item_modular_computer : obj_item
         if (!(disabled_time <= Dm.num(world.time))) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("disrupted!"));
+                balloon_alert(user, I18n.T(Tx.disrupted));
             return FALSE;
         }
         Waiting.NoSleep(set_light_on(!Dm.truthy(light_on) ? TRUE : FALSE));
@@ -1081,13 +1082,13 @@ public partial class obj_item_modular_computer : obj_item
         object dot = await base.screwdriver_act_secondary(user, tool);
         if (cell != null)
         {
-            user.balloon_alert(user, I18n.T("cell removed"));
+            user.balloon_alert(user, I18n.T(Tx.cell_removed));
             await cell.forceMove(drop_location() as atom);
             internal_cell = null;
             return ITEM_INTERACT_SUCCESS;
         }
         else
-            user.balloon_alert(user, I18n.T("no cell!"));
+            user.balloon_alert(user, I18n.T(Tx.no_cell));
         return dot;
     }
 
@@ -1100,7 +1101,7 @@ public partial class obj_item_modular_computer : obj_item
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: physical)))
             return ITEM_INTERACT_BLOCKING;
         await deconstruct(TRUE);
-        user.balloon_alert(user, I18n.T("disassembled"));
+        user.balloon_alert(user, I18n.T(Tx.disassembled));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -1110,18 +1111,18 @@ public partial class obj_item_modular_computer : obj_item
         await base.welder_act(user, tool);
         if (Dm.eq(atom_integrity, max_integrity))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] does not require repairs.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.does_not_require_repairs, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return ITEM_INTERACT_SUCCESS;
 
-        to_chat(user, span_notice(I18n.T("You begin repairing damage to \\the []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_repairing_damage_to, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 20, volume: 50)))
             return ITEM_INTERACT_SUCCESS;
         atom_integrity = max_integrity;
-        to_chat(user, span_notice(I18n.T("You repair \\the [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_repair, this)));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -1179,7 +1180,7 @@ public partial class obj_item_modular_computer : obj_item
         obj_item_card_id inserted_id = stored_id?.GetID() as obj_item_card_id;
         if (inserted_id == null)
         {
-            balloon_alert(user, I18n.T("no ID!"));
+            balloon_alert(user, I18n.T(Tx.no_id));
             return ITEM_INTERACT_BLOCKING;
         }
         return Dm.truthy(inserted_id.insert_money(money, user)) ? ITEM_INTERACT_SUCCESS : ITEM_INTERACT_BLOCKING;
@@ -1193,7 +1194,7 @@ public partial class obj_item_modular_computer : obj_item
         if (!Dm.truthy(await user.transferItemToLoc(card, this)))
             return ITEM_INTERACT_BLOCKING;
         inserted_pai = card;
-        balloon_alert(user, I18n.T("inserted pai"));
+        balloon_alert(user, I18n.T(Tx.inserted_pai));
         // if(inserted_pai.pai) inserted_pai.pai.give_messenger_ability(): the pAI mob (pAIs, a later milestone): a card holds none
         update_appearance(UPDATE_ICON);
         return ITEM_INTERACT_SUCCESS;
@@ -1206,13 +1207,13 @@ public partial class obj_item_modular_computer : obj_item
             return ITEM_INTERACT_BLOCKING;
         if (cell != null)
         {
-            to_chat(user, span_warning(I18n.T("You try to connect \\the [] to \\the [], but its connectors are occupied.", new_cell, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_connect_to_but_its, new_cell, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(new_cell, this)))
             return ITEM_INTERACT_BLOCKING;
         internal_cell = new_cell;
-        to_chat(user, span_notice(I18n.T("You plug \\the [] to \\the [].", new_cell, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_plug_to, new_cell, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -1225,10 +1226,10 @@ public partial class obj_item_modular_computer : obj_item
         datum_computer_file_image image_file = datum_computer_file_image.dm_of_picture(source_picture, source_picture);
         if (!Dm.truthy(store_file(image_file, user)))
         {
-            balloon_alert(user, I18n.T("no space!"));
+            balloon_alert(user, I18n.T(Tx.no_space));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("photo scanned"));
+        balloon_alert(user, I18n.T(Tx.photo_scanned));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -1240,10 +1241,10 @@ public partial class obj_item_modular_computer : obj_item
         if (inserted_disk is obj_item old_disk)
         {
             await user.put_in_hands(old_disk);
-            balloon_alert(user, I18n.T("disks swapped"));
+            balloon_alert(user, I18n.T(Tx.disks_swapped));
         }
         else
-            balloon_alert(user, I18n.T("disk inserted"));
+            balloon_alert(user, I18n.T(Tx.disk_inserted));
         inserted_disk = disk;
         playsound(this, Dm.resource("sound/machines/card_slide.ogg"), 50);
         return ITEM_INTERACT_SUCCESS;
@@ -1254,12 +1255,12 @@ public partial class obj_item_modular_computer : obj_item
     {
         if (Dm.num(stored_paper) >= max_paper)
         {
-            balloon_alert(user, I18n.T("no more room!"));
+            balloon_alert(user, I18n.T(Tx.no_more_room));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(new_paper)))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("inserted paper"));
+        balloon_alert(user, I18n.T(Tx.inserted_paper));
         qdel(new_paper);
         playsound(this, Dm.resource("sound/machines/computer/paper_insert.ogg"), 40, vary: TRUE);
         stored_paper = Dm.num(stored_paper) + 1;
@@ -1271,7 +1272,7 @@ public partial class obj_item_modular_computer : obj_item
     {
         if (bin.total_paper <= 0)
         {
-            balloon_alert(user, I18n.T("empty bin!"));
+            balloon_alert(user, I18n.T(Tx.empty_bin));
             return ITEM_INTERACT_BLOCKING;
         }
         float papers_added = 0; //just to keep track
@@ -1283,8 +1284,8 @@ public partial class obj_item_modular_computer : obj_item
         }
         if (papers_added == 0)
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("inserted paper"));
-        to_chat(user, span_notice(I18n.T("Added in [] new sheets. You now have [] / [] printing paper stored.", papers_added, stored_paper, max_paper)));
+        balloon_alert(user, I18n.T(Tx.inserted_paper));
+        to_chat(user, span_notice(I18n.T(Tx.added_in_new_sheets_you_now_have, papers_added, stored_paper, max_paper)));
         playsound(this, Dm.resource("sound/machines/computer/paper_insert.ogg"), 40, vary: TRUE);
         bin.update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -1306,7 +1307,7 @@ public partial class obj_item_modular_computer : obj_item
         if (inserted_disk is obj_item disk)
             await disk.forceMove(droploc);
         if (!Dm.truthy(disassembled))
-            physical.visible_message(span_notice(I18n.T("\\The [] breaks apart!", this)));
+            physical.visible_message(span_notice(I18n.T(Tx.breaks_apart, this)));
         Dm.@new<obj_item_stack_sheet_iron>(droploc, steel_sheet_cost * (Dm.truthy(disassembled) ? 1 : 0.5f));
         relay_qdel();
     }
@@ -1358,7 +1359,7 @@ public partial class obj_item_modular_computer : obj_item
         if (user != null)
         {
             Waiting.NoSleep(user.put_in_hands(inserted_pai));
-            balloon_alert(user, I18n.T("removed pAI"));
+            balloon_alert(user, I18n.T(Tx.removed_pai));
         }
         else
             Waiting.NoSleep(inserted_pai.forceMove(drop_location() as atom));

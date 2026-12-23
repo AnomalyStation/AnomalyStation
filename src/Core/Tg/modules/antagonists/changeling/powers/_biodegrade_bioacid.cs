@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers__biodegrade_bioacid;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_reagent_toxin_acid_bio_acid : datum_reagent_toxin_aci
         show_message ??= TRUE;
         if (Dm.truthy(IS_CHANGELING(exposed_mob)))
         {
-            to_chat(exposed_mob, span_changeling(I18n.T("We excrete a bio-agent to neutralize the bio-acid. It is routine and reflexive to do so.")));
+            to_chat(exposed_mob, span_changeling(I18n.T(Tx.we_excrete_a_bio_agent_to_neutralize)));
             volume = min(0.1f, Dm.num(volume));
             await holder.update_total();
             return;

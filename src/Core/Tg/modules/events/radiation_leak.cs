@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_radiation_leak;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,14 +78,14 @@ public partial class datum_round_event_radiation_leak : datum_round_event
         // The key of this assoc list is the "method" of how they're fixing the thing (just flavor for examine),
         // and the value is what tool they actually need to use on the thing to fix it
         var how_do_we_fix_it = Dm.list(
-            Dm.kv(I18n.T("wrenching a few valves"), TOOL_WRENCH),
-            Dm.kv(I18n.T("tightening its bolts"), TOOL_WRENCH),
-            Dm.kv(I18n.T("crowbaring its panel []", pick(I18n.T("down"), I18n.T("up"))), TOOL_CROWBAR),
-            Dm.kv(I18n.T("tightening some screws"), TOOL_SCREWDRIVER),
-            Dm.kv(I18n.T("checking its []", pick(I18n.T("wires"), I18n.T("circuits"))), TOOL_MULTITOOL),
-            Dm.kv(I18n.T("welding its panel []", pick(I18n.T("open"), I18n.T("shut"))), TOOL_WELDER),
-            Dm.kv(I18n.T("analyzing its readings"), TOOL_ANALYZER),
-            Dm.kv(I18n.T("cutting some excess wires"), TOOL_WIRECUTTER)
+            Dm.kv(I18n.T(Tx.wrenching_a_few_valves), TOOL_WRENCH),
+            Dm.kv(I18n.T(Tx.tightening_its_bolts), TOOL_WRENCH),
+            Dm.kv(I18n.T(Tx.crowbaring_its_panel, pick(I18n.T(Tx.down), I18n.T(Tx.up))), TOOL_CROWBAR),
+            Dm.kv(I18n.T(Tx.tightening_some_screws), TOOL_SCREWDRIVER),
+            Dm.kv(I18n.T(Tx.checking_its, pick(I18n.T(Tx.wires), I18n.T(Tx.circuits))), TOOL_MULTITOOL),
+            Dm.kv(I18n.T(Tx.welding_its_panel, pick(I18n.T(Tx.open), I18n.T(Tx.shut))), TOOL_WELDER),
+            Dm.kv(I18n.T(Tx.analyzing_its_readings), TOOL_ANALYZER),
+            Dm.kv(I18n.T(Tx.cutting_some_excess_wires), TOOL_WIRECUTTER)
         );
 
         var fix_it_keys = (DmList)assoc_to_keys(how_do_we_fix_it); // Returns a copy that we can pick and take from, fortunately
@@ -99,13 +100,13 @@ public partial class datum_round_event_radiation_leak : datum_round_event
         foreach (object tool_method in Dm.each(methods_to_fix))
             Dm.append(signals_to_add, COMSIG_ATOM_TOOL_ACT(how_do_we_fix_it[tool_method]));
 
-        the_source_of_our_problems.visible_message(span_danger(I18n.T("[] starts to emanate a horrible green gas!", the_source_of_our_problems)));
+        the_source_of_our_problems.visible_message(span_danger(I18n.T(Tx.starts_to_emanate_a_horrible_green_gas, the_source_of_our_problems)));
         // Add the component that makes the thing radioactive
         await the_source_of_our_problems.AddComponent(typeof(datum_component_radioactive_emitter),
             Dm.named("cooldown_time", 2 * SECONDS),
             Dm.named("range", 5),
             Dm.named("threshold", RAD_MEDIUM_INSULATION),
-            Dm.named("examine_text", span_green(I18n.T("<i>It's emanating a green gas... You could probably stop it by [].</i>", english_list(methods_to_fix, and_text: I18n.T(" or "))))));
+            Dm.named("examine_text", span_green(I18n.T(Tx.its_emanating_a_green_gas_you_could, english_list(methods_to_fix, and_text: I18n.T(Tx.or))))));
 
         // Register signals to make it fixable
         if (Dm.length(signals_to_add) > 0)
@@ -140,7 +141,7 @@ public partial class datum_round_event_radiation_leak : datum_round_event
         if (the_end_of_our_problems == null)
             return;
 
-        the_end_of_our_problems.visible_message(span_notice(I18n.T("The gas emanating from [] dissipates.", the_end_of_our_problems)));
+        the_end_of_our_problems.visible_message(span_notice(I18n.T(Tx.the_gas_emanating_from_dissipates, the_end_of_our_problems)));
         qdel(the_end_of_our_problems.GetComponent(typeof(datum_component_radioactive_emitter)));
         if (Dm.length(signals_to_add) > 0)
             UnregisterSignal(the_end_of_our_problems, signals_to_add);
@@ -176,18 +177,18 @@ public partial class datum_round_event_radiation_leak : datum_round_event
     // tg: code/modules/events/radiation_leak.dm:156
     public virtual async DmTask try_remove_radiation(obj_machinery source = null, mob_living user = null, obj_item tool = null)
     {
-        source.balloon_alert(user, I18n.T("fixing leak..."));
+        source.balloon_alert(user, I18n.T(Tx.fixing_leak));
 
         // Fairly long do after. It shouldn't be SUPER easy to just run in and stop it.
         // A tider can fix it if they want to soak a bunch of rads and inhale noxious fumes,
         // but only an equipped engineer should be able to handle it painlessly.
         if (!Dm.truthy(await tool.use_tool(source, user, 30 * SECONDS, amount: Dm.eq(tool.tool_behaviour, TOOL_WELDER) ? 2 : 0, volume: 50)))
         {
-            source.balloon_alert(user, I18n.T("interrupted!"));
+            source.balloon_alert(user, I18n.T(Tx.interrupted));
             return;
         }
 
-        source.balloon_alert(user, I18n.T("leak repaired"));
+        source.balloon_alert(user, I18n.T(Tx.leak_repaired));
         // Force end the event
         processing = FALSE;
         await end();

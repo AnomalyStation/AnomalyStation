@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_suits_wintercoats;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class obj_item_clothing_suit_hooded_wintercoat : obj_item_clothin
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(can_altclick_zip))
-            Dm.append(ref dot, span_notice(I18n.T("<b>Alt-click</b> to []zip.", Dm.truthy(zipped) ? I18n.T("un") : "")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_zip, Dm.truthy(zipped) ? I18n.T(Tx.un) : "")));
         return dot;
     }
 
@@ -72,7 +73,7 @@ public partial class obj_item_clothing_suit_hooded_wintercoat : obj_item_clothin
         playsound(this, Dm.resource("sound/items/zip/zip_up.ogg"), 30, TRUE, -3);
         object base_state = Dm.initial(this, (atom p) => p.post_init_icon_state);
         worn_icon_state = Dm.text("[][]", Dm.truthy(base_state) ? base_state : Dm.initial(this, (atom p) => p.icon_state), Dm.truthy(zipped) ? "_t" : "");
-        balloon_alert(user, Dm.truthy(zipped) ? I18n.T("zipped") : I18n.T("unzipped"));
+        balloon_alert(user, Dm.truthy(zipped) ? I18n.T(Tx.zipped) : I18n.T(Tx.unzipped));
 
         if (ishuman(loc))
         {

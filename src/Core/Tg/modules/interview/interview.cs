@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_interview_interview;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,8 +101,8 @@ public partial class datum_interview : datum
         if (owner != null)
         {
             Dm.output_to(owner, sound(Dm.resource("sound/effects/adminhelp.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-            to_chat(owner, "<font color='red' size='4'><b>" + I18n.T("-- Interview Update --") + "</b></font>"
-                + "\n" + span_adminsay(I18n.T("Your interview was approved, you will now be reconnected in 5 seconds.")), confidential: TRUE);
+            to_chat(owner, "<font color='red' size='4'><b>" + I18n.T(Tx.interview_update) + "</b></font>"
+                + "\n" + span_adminsay(I18n.T(Tx.your_interview_was_approved_you_will_now)), confidential: TRUE);
             _addtimer(Dm.@new<datum_callback>(this, nameof(reconnect_owner)), 5 * SECONDS, file: "code/modules/interview/interview.dm", line: 61);
         }
     }
@@ -127,9 +128,9 @@ public partial class datum_interview : datum
         if (owner != null)
         {
             Dm.output_to(owner, sound(Dm.resource("sound/effects/adminhelp.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-            to_chat(owner, "<font color='red' size='4'><b>" + I18n.T("-- Interview Update --") + "</b></font>"
-                + "\n<span class='adminsay'>" + I18n.T("Unfortunately your interview was denied. Please try submitting another questionnaire.")
-                + " " + I18n.T("You may do this in three minutes.") + "</span>", confidential: TRUE);
+            to_chat(owner, "<font color='red' size='4'><b>" + I18n.T(Tx.interview_update) + "</b></font>"
+                + "\n<span class='adminsay'>" + I18n.T(Tx.unfortunately_your_interview_was_denied)
+                + " " + I18n.T(Tx.you_may_do_this_in_three_minutes) + "</span>", confidential: TRUE);
         }
     }
 
@@ -278,7 +279,7 @@ public partial class mob_dead_new_player
             if (I != null) // we can be returned nothing if the user is on cooldown
                 await I.ui_interact(M);
             else
-                to_chat(usr, "<span class='adminsay'>" + I18n.T("You are on cooldown for interviews. Please wait at least 3 minutes before starting a new questionnaire.")
+                to_chat(usr, "<span class='adminsay'>" + I18n.T(Tx.you_are_on_cooldown_for_interviews_pleas)
                     + "</span>", confidential: TRUE);
         }
     }

@@ -1,0 +1,16 @@
+securing = { $a1 }securing...
+secured = { $a1 }secured
+it-doesnt-need-repairs = it doesn't need repairs!
+repairing-display = repairing display...
+repairing = repairing...
+repaired = repaired
+its-currently-broadcasting-you-can-see = <hr>It's currently broadcasting. You can see...
+text = &bull; { $a1 }
+nothing = &bull; Nothing.
+the-display-says = <hr>The display says:
+text-2 = {"\u0009"}<tt>{ $a1 }</tt>
+its-currently-broadcasting-click-it-to-c = It's currently { $a1 }broadcasting. <i>Click it to change that.</i>
+not = not{" "}
+no-backdrop-cant-broadcast = no backdrop, can't broadcast!
+feed-deactivated = feed deactivated
+feed-activated = feed activated

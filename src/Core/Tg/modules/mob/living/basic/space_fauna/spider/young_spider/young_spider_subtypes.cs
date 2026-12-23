@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_spider_young_spider_young_spider_subtypes;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,7 +119,7 @@ public partial class mob_living_basic_spider_growing_young_tangle : mob_living_b
     {
         if (Dm.truthy(on_fire))
         {
-            balloon_alert(this, I18n.T("on fire!"));
+            balloon_alert(this, I18n.T(Tx.on_fire));
             return FALSE;
         }
         return TRUE;
@@ -154,7 +155,7 @@ public partial class mob_living_basic_spider_growing_young_tank : mob_living_bas
     {
         if (Dm.truthy(on_fire))
         {
-            balloon_alert(this, I18n.T("on fire!"));
+            balloon_alert(this, I18n.T(Tx.on_fire));
             return FALSE;
         }
         return TRUE;

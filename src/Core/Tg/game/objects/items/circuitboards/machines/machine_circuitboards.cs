@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_circuitboards_machines_machine_circuitboards;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,9 +29,9 @@ public partial class obj_item_circuitboard_machine_pacman : obj_item_circuitboar
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        string message = Dm.truthy(high_production_profile) ? I18n.T("high-power uranium mode") : I18n.T("medium-power plasma mode");
-        Dm.append(ref dot, span_notice(I18n.T("It's set to [].", message)));
-        Dm.append(ref dot, span_notice(I18n.T("You can switch the mode by using a screwdriver on [].", this)));
+        string message = Dm.truthy(high_production_profile) ? I18n.T(Tx.high_power_uranium_mode) : I18n.T(Tx.medium_power_plasma_mode);
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_set_to, message)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_switch_the_mode_by_using, this)));
         return dot;
     }
 
@@ -38,8 +39,8 @@ public partial class obj_item_circuitboard_machine_pacman : obj_item_circuitboar
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
         high_production_profile = Dm.truthy(high_production_profile) ? FALSE : TRUE;
-        string message = Dm.truthy(high_production_profile) ? I18n.T("high-power uranium mode") : I18n.T("medium-power plasma mode");
-        to_chat(user, span_notice(I18n.T("You set the board for []", message)));
+        string message = Dm.truthy(high_production_profile) ? I18n.T(Tx.high_power_uranium_mode) : I18n.T(Tx.medium_power_plasma_mode);
+        to_chat(user, span_notice(I18n.T(Tx.you_set_the_board_for, message)));
         return null;
     }
 }
@@ -53,7 +54,7 @@ public partial class obj_item_circuitboard_machine_thermomachine : obj_item_circ
         object dot = null;
         dot = await base.multitool_act(user, tool);
         pipe_layer = (pipe_layer >= PIPING_LAYER_MAX) ? PIPING_LAYER_MIN : (pipe_layer + 1);
-        to_chat(user, span_notice(I18n.T("You change the circuitboard to layer [].", pipe_layer)));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_circuitboard_to_layer, pipe_layer)));
         return dot;
     }
 
@@ -62,7 +63,7 @@ public partial class obj_item_circuitboard_machine_thermomachine : obj_item_circ
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It is set to layer [].", pipe_layer)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_set_to_layer, pipe_layer)));
         return dot;
     }
 }
@@ -117,7 +118,7 @@ public partial class obj_item_circuitboard_machine_vendor : obj_item_circuitboar
     public virtual void set_type(Type typepath = null)
     {
         build_path = typepath;
-        name = I18n.T("[] Vendor", Dm.initial(typepath, (atom p) => p.name));
+        name = I18n.T(Tx.vendor, Dm.initial(typepath, (atom p) => p.name));
         req_components = Dm.list(Dm.kv(Dm.initial(typepath, (obj_machinery_vending p) => p.refill_canister), 1));
         flatpack_components = Dm.list(Dm.initial(typepath, (obj_machinery_vending p) => p.refill_canister));
     }
@@ -139,15 +140,15 @@ public partial class obj_item_circuitboard_machine_hydroponics : obj_item_circui
     {
         if (build_path == typeof(obj_machinery_hydroponics_constructable_oldstyle))
         {
-            name = I18n.T("Hydroponics Tray []", name_extension);
+            name = I18n.T(Tx.hydroponics_tray, name_extension);
             build_path = typeof(obj_machinery_hydroponics_constructable);
-            balloon_alert(user, I18n.T("defaulting indicator location"));
+            balloon_alert(user, I18n.T(Tx.defaulting_indicator_location));
         }
         else
         {
-            name = I18n.T("Hydroponics Tray (Alt) []", name_extension);
+            name = I18n.T(Tx.hydroponics_tray_alt, name_extension);
             build_path = typeof(obj_machinery_hydroponics_constructable_oldstyle);
-            balloon_alert(user, I18n.T("moved indicators location"));
+            balloon_alert(user, I18n.T(Tx.moved_indicators_location));
         }
     }
 
@@ -192,7 +193,7 @@ public partial class obj_item_circuitboard_machine_holopad : obj_item_circuitboa
             build_path = typeof(obj_machinery_holopad_secure);
             secure = TRUE;
         }
-        to_chat(user, span_notice(I18n.T("You []able the security on []", Dm.truthy(secure) ? "en" : "dis", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_able_the_security_on, Dm.truthy(secure) ? "en" : "dis", this)));
         await DmTask.CompletedTask;
         return TRUE;
     }
@@ -201,9 +202,9 @@ public partial class obj_item_circuitboard_machine_holopad : obj_item_circuitboa
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, I18n.T("There is a connection port on this board that could be <b>pulsed</b>"));
+        Dm.append(ref dot, I18n.T(Tx.there_is_a_connection_port_on_this));
         if (Dm.truthy(secure))
-            Dm.append(ref dot, I18n.T("There is a red light flashing next to the word \"secure\""));
+            Dm.append(ref dot, I18n.T(Tx.there_is_a_red_light_flashing_next));
         return dot;
     }
 }
@@ -244,7 +245,7 @@ public partial class obj_item_circuitboard_machine_smartfridge : obj_item_circui
         float position = fridges_name_paths.Find(build_path); // tg passes the list itself as Find's start, a non-number that BYOND reads as the default 1
         position = (position == Dm.length(fridges_name_paths)) ? 1 : (position + 1);
         build_path = fridges_name_paths[position] as Type;
-        to_chat(user, span_notice(I18n.T("You set the board to [].", fridges_name_paths[build_path])));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_the_board_to, fridges_name_paths[build_path])));
         return TRUE;
     }
 
@@ -254,7 +255,7 @@ public partial class obj_item_circuitboard_machine_smartfridge : obj_item_circui
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(is_special_type))
             return dot;
-        Dm.append(ref dot, span_info(I18n.T("[] is set to []. You can use a screwdriver to reconfigure it.", this, fridges_name_paths[build_path])));
+        Dm.append(ref dot, span_info(I18n.T(Tx.is_set_to_you_can_use_a, this, fridges_name_paths[build_path])));
         return dot;
     }
 }
@@ -276,7 +277,7 @@ public partial class obj_item_circuitboard_machine_chem_master : obj_item_circui
 
         build_path = new_path;
         name = Dm.text("[] 3000", new_name);
-        to_chat(user, span_notice(I18n.T("You change the circuit board setting to \"[]\".", new_name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_circuit_board_setting_to, new_name)));
         return null;
     }
 }
@@ -288,16 +289,16 @@ public partial class obj_item_circuitboard_machine_medical_kiosk : obj_item_circ
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
         object dot = await base.multitool_act(user, tool);
-        object new_cost = await tgui_input_number(user, I18n.T("New cost for using this medical kiosk"), I18n.T("Pricing"), custom_cost, 1000, 10);
+        object new_cost = await tgui_input_number(user, I18n.T(Tx.new_cost_for_using_this_medical_kiosk), I18n.T(Tx.pricing), custom_cost, 1000, 10);
         if (!Dm.truthy(new_cost) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return dot;
         if (!ReferenceEquals(loc, user))
         {
-            to_chat(user, span_warning(I18n.T("You must hold the circuitboard to change its cost!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_hold_the_circuitboard_to_change)));
             return dot;
         }
         custom_cost = Dm.num(new_cost);
-        to_chat(user, span_notice(I18n.T("The cost is now set to [].", custom_cost)));
+        to_chat(user, span_notice(I18n.T(Tx.the_cost_is_now_set_to, custom_cost)));
         return dot;
     }
 
@@ -305,7 +306,7 @@ public partial class obj_item_circuitboard_machine_medical_kiosk : obj_item_circ
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("The cost to use this kiosk is set to [].", custom_cost));
+        Dm.append(ref dot, I18n.T(Tx.the_cost_to_use_this_kiosk_is, custom_cost));
         return dot;
     }
 }
@@ -318,7 +319,7 @@ public partial class obj_item_circuitboard_machine_wall_healer : obj_item_circui
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            Dm.append(ref dot, span_warning(I18n.T("The safety chip looks fried.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.the_safety_chip_looks_fried)));
         return dot;
     }
 
@@ -329,8 +330,8 @@ public partial class obj_item_circuitboard_machine_wall_healer : obj_item_circui
             return FALSE;
 
         playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        visible_message(span_warning(I18n.T("Sparks fly out of []!", this)));
-        balloon_alert(user, I18n.T("safeties disabled"));
+        visible_message(span_warning(I18n.T(Tx.sparks_fly_out_of, this)));
+        balloon_alert(user, I18n.T(Tx.safeties_disabled));
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         await DmTask.CompletedTask;
         return TRUE;
@@ -342,14 +343,14 @@ public partial class obj_item_circuitboard_machine_wall_healer : obj_item_circui
     {
         if (Dm.locate<obj_machinery_wall_healer>(install_frame.loc) != null) // for subtypes support
         {
-            install_frame.balloon_alert(user, I18n.T("identical machine present!"));
+            install_frame.balloon_alert(user, I18n.T(Tx.identical_machine_present));
             return FALSE;
         }
 
         turf facing_wall = get_step(install_frame, user.dir);
         if (!Dm.truthy(is_mountable_turf(facing_wall)))
         {
-            install_frame.balloon_alert(user, I18n.T("no wall to install on!"));
+            install_frame.balloon_alert(user, I18n.T(Tx.no_wall_to_install_on));
             return FALSE;
         }
 
@@ -379,7 +380,7 @@ public partial class obj_item_circuitboard_machine_restaurant_portal : obj_item_
             return ITEM_INTERACT_BLOCKING;
 
         venue_type = radial_results[choice] as Type;
-        to_chat(user, span_notice(I18n.T("You change []'s linked venue.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_s_linked_venue, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -390,7 +391,7 @@ public partial class obj_item_circuitboard_machine_restaurant_portal : obj_item_
         if (venue_type != null)
         {
             Type as_venue = venue_type;
-            Dm.append(ref dot, span_notice(I18n.T("[] is linked to \\a [] venue.", this, Dm.initial(as_venue, (datum_venue v) => v.name))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_linked_to_venue, this, Dm.initial(as_venue, (datum_venue v) => v.name))));
         }
         return dot;
     }
@@ -425,13 +426,13 @@ public partial class obj_item_circuitboard_machine_processor : obj_item_circuitb
         {
             name = "Slime Processor";
             build_path = typeof(obj_machinery_processor_slime);
-            to_chat(user, span_notice(I18n.T("Name protocols successfully updated.")));
+            to_chat(user, span_notice(I18n.T(Tx.name_protocols_successfully_updated)));
         }
         else
         {
             name = "Food Processor";
             build_path = typeof(obj_machinery_processor);
-            to_chat(user, span_notice(I18n.T("Defaulting name protocols.")));
+            to_chat(user, span_notice(I18n.T(Tx.defaulting_name_protocols)));
         }
         return TRUE;
     }
@@ -455,7 +456,7 @@ public partial class obj_item_circuitboard_machine_dna_vault : obj_item_circuitb
         }
         if (blocked)
         {
-            balloon_alert_to_viewers(I18n.T("no room! (3x3)"));
+            balloon_alert_to_viewers(I18n.T(Tx.no_room_3x3));
             return FALSE;
         }
         return TRUE;
@@ -469,8 +470,8 @@ public partial class obj_item_circuitboard_machine_dish_drive : obj_item_circuit
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Its suction function is []. Use it in-hand to switch.", Dm.truthy(suction) ? I18n.T("enabled") : I18n.T("disabled"))));
-        Dm.append(ref dot, span_notice(I18n.T("Its disposal auto-transmit function is []. Alt-click it to switch.", Dm.truthy(transmit) ? I18n.T("enabled") : I18n.T("disabled"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_suction_function_is_use_it_in, Dm.truthy(suction) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_disposal_auto_transmit_function_is_a, Dm.truthy(transmit) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled))));
         return dot;
     }
 
@@ -478,7 +479,7 @@ public partial class obj_item_circuitboard_machine_dish_drive : obj_item_circuit
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         suction = Dm.truthy(suction) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("You [] the board's suction function.", Dm.truthy(suction) ? I18n.T("enable") : I18n.T("disable"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_boards_suction_function, Dm.truthy(suction) ? I18n.T(Tx.enable) : I18n.T(Tx.disable))));
         await DmTask.CompletedTask;
         return null;
     }
@@ -487,7 +488,7 @@ public partial class obj_item_circuitboard_machine_dish_drive : obj_item_circuit
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
         transmit = Dm.truthy(transmit) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("You [] the board's automatic disposal transmission.", Dm.truthy(transmit) ? I18n.T("enable") : I18n.T("disable"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_boards_automatic_disposal_transm, Dm.truthy(transmit) ? I18n.T(Tx.enable) : I18n.T(Tx.disable))));
         await DmTask.CompletedTask;
         return CLICK_ACTION_SUCCESS;
     }

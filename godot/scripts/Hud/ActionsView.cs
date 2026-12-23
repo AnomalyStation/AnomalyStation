@@ -279,7 +279,7 @@ public partial class ActionsView : Control
         _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * _unit)));
         DrawStyleBox(_back, R(l.Window));
         int titleSize = FontPx(UiTokens.StorageHeaderFont, _unit);
-        string title = _hovered != 0 ? NameOf(_hovered) ?? ActionsTitle : ActionsTitle;
+        string title = Loc.T(_hovered != 0 ? NameOf(_hovered) ?? ActionsTitle : ActionsTitle);
         title = LiveHud.HintName(title, l.Title.Width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, titleSize).X);
         float baseline = l.Title.Top + (l.Title.Height + font.GetAscent(titleSize) - font.GetDescent(titleSize)) / 2f;
         if (!string.IsNullOrEmpty(title))
@@ -301,7 +301,7 @@ public partial class ActionsView : Control
         if (_buttons.Count == 0)
         {
             float y = l.List.Top + (l.List.Height + font.GetAscent(nameSize)) / 2f;
-            DrawString(font, new Vector2(l.List.Left, y), NoActions, HorizontalAlignment.Center, l.List.Width, nameSize, ChatLines.Rgba(UiTokens.LocalText, 0.6f));
+            DrawString(font, new Vector2(l.List.Left, y), Loc.T(NoActions), HorizontalAlignment.Center, l.List.Width, nameSize, ChatLines.Rgba(UiTokens.LocalText, 0.6f));
             return;
         }
         for (int i = 0; i < _buttons.Count && i < l.Items.Length; i++)

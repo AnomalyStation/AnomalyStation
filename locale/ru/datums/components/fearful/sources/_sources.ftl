@@ -1,0 +1,6 @@
+# machine draft
+you-feel-trapped-must-escape-cant-breath = Вы чувствуете себя в ловушке! Нужно выбраться... нечем дышать...
+# machine draft
+santa-claus-is-here-i-gotta-get = Санта-Клаус здесь! Надо убираться отсюда!
+# machine draft
+you-feel-terribly-lonely = Вы чувствуете ужасное одиночество...

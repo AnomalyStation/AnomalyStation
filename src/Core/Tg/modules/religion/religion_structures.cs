@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_religion_structures;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,10 +50,10 @@ public partial class obj_structure_altar : obj_structure
         mob_living pushed_mob = user.pulling as mob_living;
         if (pushed_mob.buckled != null)
         {
-            to_chat(user, span_warning(I18n.T("[] is buckled to []!", pushed_mob, pushed_mob.buckled)));
+            to_chat(user, span_warning(I18n.T(Tx.is_buckled_to, pushed_mob, pushed_mob.buckled)));
             return await base.attack_hand(user, modifiers, __extra);
         }
-        to_chat(user, span_notice(I18n.T("You try to coax [] onto []...", pushed_mob, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_try_to_coax_onto, pushed_mob, this)));
         if (!Dm.truthy(await do_after(user, (5 * SECONDS), target: pushed_mob)))
             return await base.attack_hand(user, modifiers, __extra);
         await pushed_mob.forceMove(loc);
@@ -86,21 +87,21 @@ public partial class obj_structure_altar_of_gods : obj_structure_altar
     {
         if (!isobserver(user))
             return await base.examine_more(user);
-        DmList dot = Dm.list(span_notice(I18n.T("<i>You examine [] closer, and note the following...</i>", this)));
+        DmList dot = Dm.list(span_notice(I18n.T(Tx.you_examine_closer_and_note_the_followin, this)));
         if (Dm.truthy(GLOB.religion))
         {
-            Dm.append(ref dot, Dm.list(span_notice(I18n.T("Deity: [].", GLOB.deity))));
-            Dm.append(ref dot, Dm.list(span_notice(I18n.T("Religion: [].", GLOB.religion))));
-            Dm.append(ref dot, Dm.list(span_notice(I18n.T("Bible: [].", GLOB.bible_name))));
+            Dm.append(ref dot, Dm.list(span_notice(I18n.T(Tx.deity, GLOB.deity))));
+            Dm.append(ref dot, Dm.list(span_notice(I18n.T(Tx.religion, GLOB.religion))));
+            Dm.append(ref dot, Dm.list(span_notice(I18n.T(Tx.bible, GLOB.bible_name))));
         }
         if (GLOB.religious_sect != null)
         {
-            Dm.append(ref dot, Dm.list(span_notice(I18n.T("Sect: [].", GLOB.religious_sect))));
-            Dm.append(ref dot, Dm.list(span_notice(I18n.T("Favor: [].", GLOB.religious_sect.favor))));
+            Dm.append(ref dot, Dm.list(span_notice(I18n.T(Tx.sect, GLOB.religious_sect))));
+            Dm.append(ref dot, Dm.list(span_notice(I18n.T(Tx.favor, GLOB.religious_sect.favor))));
         }
         object chaplains = get_chaplains();
         if (Dm.truthy(isAdminObserver(user)) && Dm.truthy(chaplains))
-            Dm.append(ref dot, Dm.list(span_notice(I18n.T("Chaplains: [].", chaplains))));
+            Dm.append(ref dot, Dm.list(span_notice(I18n.T(Tx.chaplains, chaplains))));
         return dot;
     }
 
@@ -164,7 +165,7 @@ public partial class obj_item_ritual_totem : obj_item
     // tg: code/modules/religion/religion_structures.dm:126
     public virtual void expire(mob user = null)
     {
-        to_chat(user, span_warning(I18n.T("[] consumes the magic within itself and quickly decays into rot!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.consumes_the_magic_within_itself_and_qui, this)));
         Dm.@new<obj_effect_decal_cleanable_ash>(drop_location());
         qdel(this);
     }
@@ -182,7 +183,7 @@ public partial class obj_item_ritual_totem : obj_item
         object dot = await base.examine(user, __extra);
         object is_holy = user.mind?.holy_role;
         if (Dm.truthy(is_holy))
-            Dm.append(ref dot, span_notice(I18n.T("[] can only be moved by important followers of [].", this, GLOB.deity)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.can_only_be_moved_by_important_followers, this, GLOB.deity)));
         return dot;
     }
 
@@ -195,13 +196,13 @@ public partial class obj_item_ritual_totem : obj_item
         float no_take = FALSE;
         if (Dm.eq(holiness, NONE))
         {
-            to_chat(taker, span_warning(I18n.T("Try as you may, you're seemingly unable to pick [] up!", this)));
+            to_chat(taker, span_warning(I18n.T(Tx.try_as_you_may_youre_seemingly_unable, this)));
             no_take = TRUE;
         }
         else if (Dm.eq(holiness, HOLY_ROLE_DEACON)) //deacons cannot pick them up either
         {
             no_take = TRUE;
-            to_chat(taker, span_warning(I18n.T("You cannot pick [] up. It seems you aren't important enough to [] to do that.", this, GLOB.deity)));
+            to_chat(taker, span_warning(I18n.T(Tx.you_cannot_pick_up_it_seems_you, this, GLOB.deity)));
         }
         await base.pickup(user);
         if (Dm.truthy(no_take))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial__martial;
 
 namespace Anomaly.Core.Tg;
 
@@ -371,12 +372,12 @@ public partial class mob_living
 
         if (Dm.truthy(current.locked_to_use))
         {
-            to_chat(this, span_warning(I18n.T("You can't stop practicing []! It's too ingrained in your muscle memory.", current)));
+            to_chat(this, span_warning(I18n.T(Tx.you_cant_stop_practicing_its_too_ingrain, current)));
             return;
         }
 
         await switch_style(current, next);
-        to_chat(this, span_notice(I18n.T("You stop practicing [] and start practicing [].", current, next)));
+        to_chat(this, span_notice(I18n.T(Tx.you_stop_practicing_and_start_practicing, current, next)));
     }
 
     /// Deactivates the current martial art and activates the next one.

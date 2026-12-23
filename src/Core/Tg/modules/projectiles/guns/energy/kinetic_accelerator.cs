@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_energy_kinetic_accelerator;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,10 +78,10 @@ public partial class obj_item_gun_energy_recharge_kinetic_accelerator : obj_item
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(max_mod_capacity))
         {
-            Dm.append(ref dot, I18n.T("<b>[]%</b> mod capacity remaining.", get_remaining_mod_capacity()));
-            Dm.append(ref dot, span_info(I18n.T("You can use a <b>crowbar</b> to remove all modules or <b>right-click</b> with an empty hand to remove a specific one.")));
+            Dm.append(ref dot, I18n.T(Tx.mod_capacity_remaining, get_remaining_mod_capacity()));
+            Dm.append(ref dot, span_info(I18n.T(Tx.you_can_use_a_crowbar_to_remove)));
             foreach (obj_item_borg_upgrade_modkit modkit_upgrade in Dm.each<obj_item_borg_upgrade_modkit>(modkits))
-                Dm.append(ref dot, span_notice(I18n.T("There is \\a [] installed, using <b>[]%</b> capacity.", modkit_upgrade, modkit_upgrade.cost)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_installed_using_capacity, modkit_upgrade, modkit_upgrade.cost)));
         }
         return dot;
     }
@@ -90,7 +91,7 @@ public partial class obj_item_gun_energy_recharge_kinetic_accelerator : obj_item
     {
         if (Dm.length(modkits) > 0)
         {
-            to_chat(user, span_notice(I18n.T("You pry all the modifications out.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_pry_all_the_modifications_out)));
             tool.play_tool_sound(this, 100);
             foreach (obj_item_borg_upgrade_modkit modkit_upgrade in Dm.each<obj_item_borg_upgrade_modkit>(modkits.Copy()))
             {
@@ -99,7 +100,7 @@ public partial class obj_item_gun_energy_recharge_kinetic_accelerator : obj_item
             }
         }
         else
-            to_chat(user, span_notice(I18n.T("There are no modifications currently installed.")));
+            to_chat(user, span_notice(I18n.T(Tx.there_are_no_modifications_currently_ins)));
         return TRUE;
     }
 
@@ -359,7 +360,7 @@ public partial class obj_projectile_kinetic_mech : obj_projectile_kinetic
                 continue;
             object armor = living_mob.run_armor_check(def_zone, Dm.str(armor_flag), armour_penetration: armour_penetration);
             await living_mob.apply_damage(damage, Dm.str(damage_type), def_zone, Dm.num(armor));
-            to_chat(living_mob, span_userdanger(I18n.T("You're struck by a []!", name)));
+            to_chat(living_mob, span_userdanger(I18n.T(Tx.youre_struck_by_a, name)));
         }
     }
 }
@@ -372,7 +373,7 @@ public partial class obj_item_borg_upgrade_modkit : obj_item_borg_upgrade
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Occupies <b>[]%</b> of mod capacity.", cost)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.occupies_of_mod_capacity, cost)));
         return dot;
     }
 
@@ -394,14 +395,14 @@ public partial class obj_item_borg_upgrade_modkit : obj_item_borg_upgrade
             if (Dm.truthy(minebot_exclusive) && !istype(KA.loc, typeof(mob_living_basic_mining_drone)))
             {
                 if (user != null)
-                    to_chat(user, span_notice(I18n.T("The modkit you're trying to install is only rated for minebot use.")));
+                    to_chat(user, span_notice(I18n.T(Tx.the_modkit_youre_trying_to_install_is)));
                 return FALSE;
             }
         }
         else if (istype(KA.loc, typeof(mob_living_basic_mining_drone)))
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("The modkit you're trying to install is not rated for minebot use.")));
+                to_chat(user, span_notice(I18n.T(Tx.the_modkit_youre_trying_to_install_is_2)));
             return FALSE;
         }
 
@@ -421,7 +422,7 @@ public partial class obj_item_borg_upgrade_modkit : obj_item_borg_upgrade
                 if (Dm.truthy(maximum_of_type) && number_of_denied >= maximum_of_type || !Dm.truthy(maximum_of_type) && Dm.truthy(number_of_denied)) //if we denied a type, or we have a maximum to reach, break
                 {
                     if (user != null)
-                        to_chat(user, span_notice(I18n.T("The modkit you're trying to install would conflict with an already installed modkit. Remove existing modkits first.")));
+                        to_chat(user, span_notice(I18n.T(Tx.the_modkit_youre_trying_to_install_would)));
                     return FALSE;
                 }
             }
@@ -429,7 +430,7 @@ public partial class obj_item_borg_upgrade_modkit : obj_item_borg_upgrade
 
         if (KA.get_remaining_mod_capacity() < cost)
         {
-            to_chat(user, span_notice(I18n.T("You don't have room(<b>[]%</b> remaining, []% needed) to install this modkit. Use a crowbar or right click with an empty hand to remove existing modkits.", KA.get_remaining_mod_capacity(), cost)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dont_have_room_remaining_needed_to, KA.get_remaining_mod_capacity(), cost)));
             return FALSE;
         }
 
@@ -443,7 +444,7 @@ public partial class obj_item_borg_upgrade_modkit : obj_item_borg_upgrade
 
         if (user != null)
         {
-            to_chat(user, span_notice(I18n.T("You install the modkit.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_install_the_modkit)));
             playsound(loc, Dm.resource("sound/items/tools/screwdriver.ogg"), 100, TRUE);
         }
         Dm.combine(ref KA.modkits, this);
@@ -589,7 +590,7 @@ public partial class obj_item_borg_upgrade_modkit_cooldown_aoe : obj_item_borg_u
                 continue;
             object armor = living_mob.run_armor_check(kinetic_blast.def_zone, Dm.str(kinetic_blast.armor_flag), armour_penetration: kinetic_blast.armour_penetration);
             await living_mob.apply_damage(kinetic_blast.damage * damage_modifier, Dm.str(kinetic_blast.damage_type), kinetic_blast.def_zone, Dm.num(armor));
-            to_chat(living_mob, span_userdanger(I18n.T("You're struck by a []!", kinetic_blast.name)));
+            to_chat(living_mob, span_userdanger(I18n.T(Tx.youre_struck_by_a, kinetic_blast.name)));
         }
     }
 }
@@ -832,7 +833,7 @@ public partial class obj_item_borg_upgrade_modkit_tracer_adjustable : obj_item_b
     // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:749
     public virtual async DmTask choose_bolt_color(mob user = null)
     {
-        object new_color = await tgui_color_picker(user, "", I18n.T("Choose Color"), bolt_color);
+        object new_color = await tgui_color_picker(user, "", I18n.T(Tx.choose_color), bolt_color);
         bolt_color = Dm.truthy(new_color) ? Dm.str(new_color) : bolt_color;
     }
 }

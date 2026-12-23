@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_basic_mobs_basic_ai_behaviors_play_dead;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class datum_bt_node_ai_behavior_play_dead : datum_bt_node_ai_beha
         mob_living_basic pawn = controller.pawn as mob_living_basic;
         if (QDELETED(pawn) || Dm.truthy(pawn.stat))
             return;
-        pawn.visible_message(span_notice(I18n.T("[] miraculously springs back to life!", pawn)));
+        pawn.visible_message(span_notice(I18n.T(Tx.miraculously_springs_back_to_life, pawn)));
         REMOVE_TRAIT(pawn, TRAIT_FAKEDEATH, BASIC_MOB_DEATH_TRAIT);
         pawn.look_alive();
     }

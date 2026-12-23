@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_flufftext_dreaming;
 
 namespace Anomaly.Core.Tg;
 
@@ -174,7 +175,7 @@ public partial class datum_dream_random : datum_dream
         string fragment = "";
 
         DmList dot = Dm.list();
-        Dm.append(ref dot, I18n.T("you see"));
+        Dm.append(ref dot, I18n.T(Tx.you_see));
 
         //Subject
         if (Dm.truthy(custom_dream_nouns.len) && prob(90))
@@ -200,7 +201,7 @@ public partial class datum_dream_random : datum_dream
         }
         else
         {
-            fragment += I18n.T("will ");
+            fragment += I18n.T(Tx.will);
             fragment += Dm.text("[]", pick(GLOB.verbs));
         }
         Dm.append(ref dot, fragment);
@@ -246,9 +247,9 @@ public partial class datum_dream_hear_something : datum_dream
     public override object GenerateDream(mob_living_carbon dreamer = null)
     {
         DmList dot = base.GenerateDream(dreamer) as DmList;
-        Dm.append(ref dot, pick(I18n.T("you wind up a toy"), I18n.T("you hear something strange"), I18n.T("you pick out a record to play"), I18n.T("you hit shuffle on your music player")));
+        Dm.append(ref dot, pick(I18n.T(Tx.you_wind_up_a_toy), I18n.T(Tx.you_hear_something_strange), I18n.T(Tx.you_pick_out_a_record_to_play), I18n.T(Tx.you_hit_shuffle_on_your_music_player)));
         Dm.append(ref dot, Dm.@new<datum_callback>(this, nameof(PlayRandomSound)));
-        Dm.append(ref dot, I18n.T("it reminds you of something"));
+        Dm.append(ref dot, I18n.T(Tx.it_reminds_you_of_something));
         return dot;
     }
 
@@ -274,7 +275,7 @@ public partial class datum_dream_hear_something : datum_dream
         sound random_sound = sound(pick(SSsounds.all_sounds), channel: Dm.num(reserved_sound_channel));
         random_sound.status = SOUND_STREAM;
         Dm.output_to(dreamer, random_sound); // SEND_SOUND(dreamer, random_sound) (DIRECT_OUTPUT, rules 12)
-        return I18n.T("you hear something you weren't expecting!");
+        return I18n.T(Tx.you_hear_something_you_werent_expecting);
     }
 
     // tg: code/modules/flufftext/dreaming.dm:195

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_engineering;
 
 namespace Anomaly.Core.Tg;
 
@@ -145,7 +146,7 @@ public partial class obj_item_mod_module_tether : obj_item_mod_module
     {
         if (HAS_TRAIT_FROM(mod.wearer, TRAIT_TETHER_ATTACHED, REF(this)))
         {
-            balloon_alert(mod.wearer, I18n.T("already tethered!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.already_tethered));
             playsound(this, Dm.resource("sound/items/weapons/gun/general/dry_fire.ogg"), 25, TRUE);
             return FALSE;
         }
@@ -171,7 +172,7 @@ public partial class obj_item_mod_module_tether : obj_item_mod_module
     public override object get_configuration(mob user = null)
     {
         DmList dot = base.get_configuration(user) as DmList;
-        dot["cut_tethers"] = add_ui_configuration(I18n.T("Cut Tethers"), "button", "scissors");
+        dot["cut_tethers"] = add_ui_configuration(I18n.T(Tx.cut_tethers), "button", "scissors");
         return dot;
     }
 
@@ -311,8 +312,8 @@ public partial class obj_item_tether_anchor : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("It can be secured by using a wrench on it. Use right-click to tether yourself to [].", this)));
-        Dm.append(ref dot, span_info(I18n.T("LMB shortens the tether while RMB lengthens it. Ctrl-click to cut the tether.")));
+        Dm.append(ref dot, span_info(I18n.T(Tx.it_can_be_secured_by_using_a, this)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.lmb_shortens_the_tether_while_rmb_length)));
         return dot;
     }
 
@@ -338,17 +339,17 @@ public partial class obj_item_tether_anchor : obj_item
 
         if (HAS_TRAIT_FROM(user, TRAIT_TETHER_ATTACHED, REF(this)))
         {
-            balloon_alert(user, I18n.T("already tethered!"));
+            balloon_alert(user, I18n.T(Tx.already_tethered));
             return null;
         }
 
         if (parent_module != null && HAS_TRAIT_FROM(user, TRAIT_TETHER_ATTACHED, REF(parent_module)))
         {
-            balloon_alert(user, I18n.T("already tethered!"));
+            balloon_alert(user, I18n.T(Tx.already_tethered));
             return null;
         }
 
-        balloon_alert(user, I18n.T("attached tether"));
+        balloon_alert(user, I18n.T(Tx.attached_tether));
         await user.AddComponent(typeof(datum_component_tether), this, 7, "tether", Dm.named("tether_trait_source", REF(this)));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
@@ -378,42 +379,42 @@ public partial class obj_item_tether_anchor : obj_item
 
         if (HAS_TRAIT_FROM(target, TRAIT_TETHER_ATTACHED, REF(this)))
         {
-            balloon_alert(user, I18n.T("already tethered!"));
+            balloon_alert(user, I18n.T(Tx.already_tethered));
             return null;
         }
 
         if (parent_module != null && HAS_TRAIT_FROM(user, TRAIT_TETHER_ATTACHED, REF(parent_module)))
         {
-            balloon_alert(user, I18n.T("already tethered!"));
+            balloon_alert(user, I18n.T(Tx.already_tethered));
             return null;
         }
 
         if (target == user)
         {
-            balloon_alert(user, I18n.T("attached tether"));
+            balloon_alert(user, I18n.T(Tx.attached_tether));
             await user.AddComponent(typeof(datum_component_tether), this, 7, "tether", Dm.named("tether_trait_source", REF(this)), Dm.named("no_target_trait", TRUE));
             return null;
         }
 
-        balloon_alert(user, I18n.T("attaching tether..."));
-        to_chat(target, span_userdanger(I18n.T("[] is trying to attach a tether to you!", user)));
+        balloon_alert(user, I18n.T(Tx.attaching_tether));
+        to_chat(target, span_userdanger(I18n.T(Tx.is_trying_to_attach_a_tether_to, user)));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target)))
             return null;
 
         if (HAS_TRAIT_FROM(target, TRAIT_TETHER_ATTACHED, REF(this)))
         {
-            balloon_alert(user, I18n.T("already tethered!"));
+            balloon_alert(user, I18n.T(Tx.already_tethered));
             return null;
         }
 
         if (parent_module != null && HAS_TRAIT_FROM(user, TRAIT_TETHER_ATTACHED, REF(parent_module)))
         {
-            balloon_alert(user, I18n.T("already tethered!"));
+            balloon_alert(user, I18n.T(Tx.already_tethered));
             return null;
         }
 
-        balloon_alert(user, I18n.T("attached tether"));
-        to_chat(target, span_userdanger(I18n.T("[] attaches a tether to you!", user)));
+        balloon_alert(user, I18n.T(Tx.attached_tether));
+        to_chat(target, span_userdanger(I18n.T(Tx.attaches_a_tether_to_you, user)));
         await target.AddComponent(typeof(datum_component_tether), this, 7, "tether", Dm.named("tether_trait_source", REF(this)), Dm.named("no_target_trait", TRUE));
         return null;
     }

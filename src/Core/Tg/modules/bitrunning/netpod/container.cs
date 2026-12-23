@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_netpod_container;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,9 +36,9 @@ public partial class obj_machinery_netpod : obj_machinery
     // tg: code/modules/bitrunning/netpod/container.dm:12
     public override async DmTask<object> container_resist_act(mob_living user = null, params object[] __extra)
     {
-        user.visible_message(span_notice(I18n.T("[] emerges from []!", occupant, this)),
-            span_notice(I18n.T("You climb out of []!", this)),
-            span_notice(I18n.T("With a hiss, you hear a machine opening.")));
+        user.visible_message(span_notice(I18n.T(Tx.emerges_from, occupant, this)),
+            span_notice(I18n.T(Tx.you_climb_out_of, this)),
+            span_notice(I18n.T(Tx.with_a_hiss_you_hear_a_machine)));
         await open_machine();
         return null;
     }
@@ -93,9 +94,9 @@ public partial class obj_machinery_netpod : obj_machinery
         }
 
         user.visible_message(
-            span_danger(I18n.T("[] starts prying open []!", user, this)),
-            span_notice(I18n.T("You start to pry open [].", this)),
-            span_notice(I18n.T("You hear loud prying on metal.")));
+            span_danger(I18n.T(Tx.starts_prying_open, user, this)),
+            span_notice(I18n.T(Tx.you_start_to_pry_open, this)),
+            span_notice(I18n.T(Tx.you_hear_loud_prying_on_metal)));
         playsound(this, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 100, TRUE);
 
         SEND_SIGNAL(COMSIG_BITRUNNER_CROWBAR_ALERT, Dm.list(this, user));

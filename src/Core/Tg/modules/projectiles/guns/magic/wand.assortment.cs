@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wand_assortment;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,17 +20,17 @@ public partial class obj_item_gun_magic_wand_death : obj_item_gun_magic_wand
         charges--;
         if (Dm.truthy(user.can_block_magic()))
         {
-            user.visible_message(span_warning(I18n.T("[] has no effect on []!", this, user)));
+            user.visible_message(span_warning(I18n.T(Tx.has_no_effect_on, this, user)));
             return;
         }
         if (Dm.truthy(Dm.bitand(user.mob_biotypes, MOB_UNDEAD)))
         {
             await user.revive(ADMIN_HEAL_ALL, force_grab_ghost: TRUE);
             if (!Dm.truthy(suicide))
-                to_chat(user, span_notice(I18n.T("You feel great!")));
+                to_chat(user, span_notice(I18n.T(Tx.you_feel_great)));
             return;
         }
-        to_chat(user, span_warning(I18n.T("You irradiate yourself with pure negative energy! []", pick(I18n.T("Do not pass go. Do not collect 200 zorkmids."), I18n.T("You feel more confident in your spell casting skills."), I18n.T("You die..."), I18n.T("Do you want your possessions identified?")))));
+        to_chat(user, span_warning(I18n.T(Tx.you_irradiate_yourself_with_pure_negativ, pick(I18n.T(Tx.do_not_pass_go_do_not_collect), I18n.T(Tx.you_feel_more_confident_in_your_spell), I18n.T(Tx.you_die), I18n.T(Tx.do_you_want_your_possessions_identified)))));
         await user.death(FALSE);
     }
 
@@ -39,7 +40,7 @@ public partial class obj_item_gun_magic_wand_death : obj_item_gun_magic_wand
         await base.do_suicide(user);
         if (user.stat == DEAD)
             return MANUAL_SUICIDE;
-        user.visible_message(span_suicide(I18n.T("...but if anything [] look[] healthier than before.", user.p_they(), user.p_s())));
+        user.visible_message(span_suicide(I18n.T(Tx.but_if_anything_look_healthier_than_befo, user.p_they(), user.p_s())));
         return SHAME;
     }
 }
@@ -54,19 +55,19 @@ public partial class obj_item_gun_magic_wand_resurrection : obj_item_gun_magic_w
         charges--;
         if (Dm.truthy(user.can_block_magic()))
         {
-            user.visible_message(span_warning(I18n.T("[] has no effect on []!", this, user)));
+            user.visible_message(span_warning(I18n.T(Tx.has_no_effect_on, this, user)));
             return;
         }
         if (Dm.truthy(Dm.bitand(user.mob_biotypes, MOB_UNDEAD)))
         {
-            to_chat(user, span_warning(I18n.T("You irradiate yourself with pure positive energy! []", pick(I18n.T("Do not pass go. Do not collect 200 zorkmids."), I18n.T("You feel more confident in your spell casting skills."), I18n.T("You die..."), I18n.T("Do you want your possessions identified?")))));
+            to_chat(user, span_warning(I18n.T(Tx.you_irradiate_yourself_with_pure_positiv, pick(I18n.T(Tx.do_not_pass_go_do_not_collect), I18n.T(Tx.you_feel_more_confident_in_your_spell), I18n.T(Tx.you_die), I18n.T(Tx.do_you_want_your_possessions_identified)))));
             user.investigate_log("has been killed by a bolt of resurrection.", INVESTIGATE_DEATHS);
             await user.death(FALSE);
             return;
         }
         await user.revive(ADMIN_HEAL_ALL, force_grab_ghost: TRUE);
         if (!Dm.truthy(suicide))
-            to_chat(user, span_notice(I18n.T("You feel great!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_feel_great)));
     }
 
     // tg: code/modules/projectiles/guns/magic/wand.dm:140
@@ -75,7 +76,7 @@ public partial class obj_item_gun_magic_wand_resurrection : obj_item_gun_magic_w
         await base.do_suicide(user);
         if (user.stat == DEAD)
             return MANUAL_SUICIDE;
-        user.visible_message(span_suicide(I18n.T("...but if anything [] look[] healthier than before.", user.p_they(), user.p_s())));
+        user.visible_message(span_suicide(I18n.T(Tx.but_if_anything_look_healthier_than_befo, user.p_they(), user.p_s())));
         return SHAME;
     }
 }
@@ -162,7 +163,7 @@ public partial class obj_item_gun_magic_wand_door : obj_item_gun_magic_wand
     // tg: code/modules/projectiles/guns/magic/wand.dm:278
     public override async DmTask zap_self(mob_living user = null, float? suicide = null)
     {
-        to_chat(user, span_notice(I18n.T("You feel vaguely more open with your feelings.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_feel_vaguely_more_open_with_your)));
         charges--;
         await base.zap_self(user, suicide);
     }
@@ -173,14 +174,14 @@ public partial class obj_item_gun_magic_wand_door : obj_item_gun_magic_wand
         if (!iscarbon(user))
         {
             await base.do_suicide(user);
-            object[] shared_feelings = { I18n.T("I can't take it any more!!"), I18n.T("I can't do this any more!!"), I18n.T("I don't want to live in this world!!"), I18n.T("I wish I was dead!!"), I18n.T("Nothing matters to me any more!!"), I18n.T("Someone please kill me!!"), I18n.T("The pain is unbearable!!") }; // var/static/list, never changed
+            object[] shared_feelings = { I18n.T(Tx.i_cant_take_it_any_more), I18n.T(Tx.i_cant_do_this_any_more), I18n.T(Tx.i_dont_want_to_live_in_this), I18n.T(Tx.i_wish_i_was_dead), I18n.T(Tx.nothing_matters_to_me_any_more), I18n.T(Tx.someone_please_kill_me), I18n.T(Tx.the_pain_is_unbearable) }; // var/static/list, never changed
             await user.say((string)pick(shared_feelings), forced: "failed wand suicide");
             return SHAME;
         }
         playsound(loc as atom, fire_sound, 50, TRUE, -1);
         var suicider = (mob_living_carbon)user;
         var chest = suicider.get_bodypart(BODY_ZONE_CHEST) as obj_item_bodypart; // I think it's impossible not to have a chest so we'll just assume they have one
-        user.visible_message(span_suicide(I18n.T("[]'s chest swings open like a door!", user)));
+        user.visible_message(span_suicide(I18n.T(Tx.s_chest_swings_open_like_a_door, user)));
         await chest.dismember(BRUTE, silent: FALSE, wounding_type: WOUND_SLASH);
         return BRUTELOSS;
     }
@@ -204,7 +205,7 @@ public partial class obj_item_gun_magic_wand_shrink : obj_item_gun_magic_wand
     // tg: code/modules/projectiles/guns/magic/wand.dm:393
     public override async DmTask zap_self(mob_living user = null, float? suicide = null)
     {
-        to_chat(user, span_notice(I18n.T("The world grows large...")));
+        to_chat(user, span_notice(I18n.T(Tx.the_world_grows_large)));
         charges--;
         await user.AddComponent(typeof(datum_component_shrink), -1);
         await base.zap_self(user, suicide);
@@ -215,7 +216,7 @@ public partial class obj_item_gun_magic_wand_shrink : obj_item_gun_magic_wand
     {
         playsound(user, fire_sound, 50, TRUE);
         await user.unequip_everything();
-        user.visible_message(span_suicide(I18n.T("[] shrinks into nothing!", user)), span_suicide(I18n.T("You shrink into nothing!")));
+        user.visible_message(span_suicide(I18n.T(Tx.shrinks_into_nothing, user)), span_suicide(I18n.T(Tx.you_shrink_into_nothing)));
         await user.Stun(20 * SECONDS, ignore_canstun: TRUE);
         user.set_suicide(TRUE);
         user.ghostize();

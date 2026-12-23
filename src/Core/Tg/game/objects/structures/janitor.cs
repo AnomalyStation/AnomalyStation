@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_janitor;
 
 namespace Anomaly.Core.Tg;
 
@@ -156,7 +157,7 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(contents.len))
         {
-            Dm.append(ref dot, span_bold(span_info(I18n.T("\nIt is carrying:"))));
+            Dm.append(ref dot, span_bold(span_info(I18n.T(Tx.it_is_carrying))));
             foreach (object thing in Dm.each<object>(sort_names(contents)))
             {
                 if (Dm.@in(thing, held_signs))
@@ -172,17 +173,17 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
                     Dm.append(ref dot, Dm.text("\t[] \\a []", icon2html(sign_obj, user), sign_obj));
             }
             Dm.append(ref dot, span_notice(contents.len > 1
-                ? I18n.T("\n<b>Left-click</b> to search [].", this)
-                : I18n.T("\n<b>Left-click</b> to remove [].", contents[1])));
+                ? I18n.T(Tx.left_click_to_search, this)
+                : I18n.T(Tx.left_click_to_remove, contents[1])));
             if (mybag != null)
-                Dm.append(ref dot, span_notice(I18n.T("<b>Right-click</b> with a <b>[] item</b> to put it in [].", weight_class_to_text(mybag.atom_storage.max_specific_storage), mybag)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_with_a_item_to_put, weight_class_to_text(mybag.atom_storage.max_specific_storage), mybag)));
             if (mymop != null)
-                Dm.append(ref dot, span_notice(I18n.T("<b>Right-click</b> to quickly remove [].", mymop)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_quickly_remove, mymop)));
         }
         if (CART_HAS_MINIMUM_REAGENT_VOLUME)
         {
-            Dm.append(ref dot, span_notice(I18n.T("<b>Right-click</b> with a <b>mop</b> to wet it.")));
-            Dm.append(ref dot, span_info(I18n.T("<b>Crowbar</b> it to dump its mop bucket onto [].", get_turf(this))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_with_a_mop_to_wet)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.crowbar_it_to_dump_its_mop_bucket, get_turf(this))));
         }
         return dot;
     }
@@ -363,16 +364,16 @@ public partial class obj_structure_mop_bucket_janitorialcart : obj_structure_mop
             return ITEM_INTERACT_SUCCESS;
         }
         user.balloon_alert_to_viewers(Dm.text("starts dumping []...", this), Dm.text("started dumping []...", this));
-        user.visible_message(span_notice(I18n.T("[] begins to dumping the contents of []'s mop bucket.", user, this)), span_notice(I18n.T("You begin to dump the contents of []'s mop bucket...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_to_dumping_the_contents_of_s, user, this)), span_notice(I18n.T(Tx.you_begin_to_dump_the_contents_of, this)));
         if (Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 50)))
         {
             balloon_alert(user, Dm.text("dumped []", this));
             // DEVIATION(DV954): over a custodial floor drain the load goes down the drain: no exposure and no puddle.
             obj_structure_fluff_shower_drain_custodial drain = FloorPuddle.DrainUnder(this);
             if (drain != null)
-                to_chat(user, span_notice(I18n.T("You dumped the contents of []'s mop bucket down [].", this, drain)));
+                to_chat(user, span_notice(I18n.T(Tx.you_dumped_the_contents_of_s_mop, this, drain)));
             else
-                to_chat(user, span_notice(I18n.T("You dumped the contents of []'s mop bucket onto the floor.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_dumped_the_contents_of_s_mop_2, this)));
             var holder = (datum_reagents)reagents;
             if (drain == null)
             {

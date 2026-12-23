@@ -256,7 +256,7 @@ public partial class ContainerWindow : Control, IHudSurface
         Font font = MenuStyle.FontOf(FontRole.Hotbar);
         DrawRect(_frame, new Color(0.04f, 0.05f, 0.08f, 0.82f));
         DrawRect(_frame, new Color(0.7f, 0.78f, 0.9f, 0.9f), false, 2f);
-        DrawString(font, _frame.Position + new Vector2(10, 17), Title, HorizontalAlignment.Left, -1, 14, new Color(0.85f, 0.92f, 1f));
+        DrawString(font, _frame.Position + new Vector2(10, 17), Loc.T(Title), HorizontalAlignment.Left, -1, 14, new Color(0.85f, 0.92f, 1f));
         bool storage = _layout.Group == HudGroup.Storage;
         // The storage's background cell (the whole grid) first, as Collect orders the pick: drawn in layout order it sorts at row 0,
         // column 0 and covered an item there (a lower id than the storage interface tg makes on the first open) with its boxes.
@@ -283,7 +283,7 @@ public partial class ContainerWindow : Control, IHudSurface
                 DrawRect(r, new Color(1f, 0.7f, 0.7f), false, 2f);
                 DrawLine(r.Position + r.Size * 0.28f, r.Position + r.Size * 0.72f, Colors.White, 3f);
                 DrawLine(r.Position + new Vector2(r.Size.X * 0.72f, r.Size.Y * 0.28f), r.Position + new Vector2(r.Size.X * 0.28f, r.Size.Y * 0.72f), Colors.White, 3f);
-                DrawString(font, r.Position + new Vector2(0, r.Size.Y + 12), "Close", HorizontalAlignment.Left, -1, 11, Colors.White);
+                DrawString(font, r.Position + new Vector2(0, r.Size.Y + 12), Loc.T("Close"), HorizontalAlignment.Left, -1, 11, Colors.White);
                 continue;
             }
             if (!storage)
@@ -310,7 +310,8 @@ public partial class ContainerWindow : Control, IHudSurface
             // D70: every cell keeps its text label.
             if (cell.Label.Length > 0)
             {
-                string label = cell.Label.Length > 8 ? cell.Label.Substring(0, 7) + "." : cell.Label;
+                string shown = Loc.T(cell.Label);
+                string label = shown.Length > 8 ? shown.Substring(0, 7) + "." : shown;
                 DrawString(font, r.Position + new Vector2(1, r.Size.Y + (storage ? 12 : 11)), label, HorizontalAlignment.Left, r.Size.X + 6, 10, cell.Role == ContainerCellRole.Item ? new Color(1f, 0.95f, 0.7f) : new Color(0.75f, 0.82f, 0.92f));
             }
         }

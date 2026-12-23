@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mech_melee_attack;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class turf_closed_wall : turf_closed
             playsound(this, mecha_attacker.burn_attack_sound, 50, TRUE);
         else
             return null;
-        mecha_attacker.visible_message(span_danger(I18n.T("[] hits []!", mecha_attacker, this)), span_danger(I18n.T("You hit []!", this)), null, COMBAT_MESSAGE_RANGE);
+        mecha_attacker.visible_message(span_danger(I18n.T(Tx.hits, mecha_attacker, this)), span_danger(I18n.T(Tx.you_hit, this)), null, COMBAT_MESSAGE_RANGE);
         if (prob(Dm.num(hardness) + Dm.num(mecha_attacker.force)) && Dm.num(mecha_attacker.force) > 20)
         {
             await dismantle_wall(1);
@@ -72,7 +73,7 @@ public partial class obj_structure : obj
             playsound(this, Dm.resource("sound/items/tools/welder.ogg"), 50, TRUE);
         else
             return null;
-        mecha_attacker.visible_message(span_danger(I18n.T("[] hits []!", mecha_attacker, this)), span_danger(I18n.T("You hit []!", this)), null, COMBAT_MESSAGE_RANGE);
+        mecha_attacker.visible_message(span_danger(I18n.T(Tx.hits, mecha_attacker, this)), span_danger(I18n.T(Tx.you_hit, this)), null, COMBAT_MESSAGE_RANGE);
         await base.mech_melee_attack(mecha_attacker, user);
         return await take_damage(Dm.num(mecha_attacker.force) * 3, mecha_attacker.damtype as string, "melee", FALSE, get_dir(this, mecha_attacker)); // multiplied by 3 so we can hit objs hard but not be overpowered against mobs.
     }
@@ -93,7 +94,7 @@ public partial class obj_machinery : obj
             playsound(this, mecha_attacker.burn_attack_sound, 50, TRUE);
         else
             return null;
-        mecha_attacker.visible_message(span_danger(I18n.T("[] hits []!", mecha_attacker, this)), span_danger(I18n.T("You hit []!", this)), null, COMBAT_MESSAGE_RANGE);
+        mecha_attacker.visible_message(span_danger(I18n.T(Tx.hits, mecha_attacker, this)), span_danger(I18n.T(Tx.you_hit, this)), null, COMBAT_MESSAGE_RANGE);
         await base.mech_melee_attack(mecha_attacker, user);
         return await take_damage(Dm.num(mecha_attacker.force) * 3, mecha_attacker.damtype as string, "melee", FALSE, get_dir(this, mecha_attacker)); // multiplied by 3 so we can hit objs hard but not be overpowered against mobs.
     }
@@ -116,7 +117,7 @@ public partial class obj_structure_window : obj_structure
             playsound(this, mecha_attacker.burn_attack_sound, 50, TRUE);
         else
             return null;
-        mecha_attacker.visible_message(span_danger(I18n.T("[] smashes []!", mecha_attacker, this)), span_danger(I18n.T("You smash []!", this)), null, COMBAT_MESSAGE_RANGE);
+        mecha_attacker.visible_message(span_danger(I18n.T(Tx.smashes, mecha_attacker, this)), span_danger(I18n.T(Tx.you_smash, this)), null, COMBAT_MESSAGE_RANGE);
         // Additionally destroy any grilles
         foreach (obj_structure_grille grille in Dm.each<obj_structure_grille>(loc))
         {
@@ -143,7 +144,7 @@ public partial class obj_vehicle : obj
             playsound(this, Dm.resource("sound/items/tools/welder.ogg"), 50, TRUE);
         else
             return null;
-        mecha_attacker.visible_message(span_danger(I18n.T("[] hits []!", mecha_attacker, this)), span_danger(I18n.T("You hit []!", this)), null, COMBAT_MESSAGE_RANGE);
+        mecha_attacker.visible_message(span_danger(I18n.T(Tx.hits, mecha_attacker, this)), span_danger(I18n.T(Tx.you_hit, this)), null, COMBAT_MESSAGE_RANGE);
         await base.mech_melee_attack(mecha_attacker, user);
         return await take_damage(mecha_attacker.force, mecha_attacker.damtype as string, "melee", FALSE, get_dir(this, mecha_attacker));
     }
@@ -158,15 +159,15 @@ public partial class mob_living : mob
         {
             await step_away(this, mecha_attacker);
             log_combat(user, this, "pushed", mecha_attacker);
-            visible_message(span_warning(I18n.T("[] pushes [] out of the way.", mecha_attacker, this)),
-                span_warning(I18n.T("[] pushes you out of the way.", mecha_attacker)), span_hear(I18n.T("You hear aggressive shuffling!")), 5, Dm.list(mecha_attacker));
-            to_chat(mecha_attacker, span_danger(I18n.T("You push [] out of the way.", this)));
+            visible_message(span_warning(I18n.T(Tx.pushes_out_of_the_way, mecha_attacker, this)),
+                span_warning(I18n.T(Tx.pushes_you_out_of_the_way, mecha_attacker)), span_hear(I18n.T(Tx.you_hear_aggressive_shuffling)), 5, Dm.list(mecha_attacker));
+            to_chat(mecha_attacker, span_danger(I18n.T(Tx.you_push_out_of_the_way, this)));
             return null;
         }
 
         if (user != null && HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            to_chat(user, span_warning(I18n.T("You don't want to harm other living beings!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_want_to_harm_other_living)));
             return null;
         }
         if (aimed_limb_missing(user, this)) // DEVIATION(DV592)
@@ -212,13 +213,13 @@ public partial class mob_living : mob
             await apply_damage(Dm.num(damage), mecha_attacker.damtype as string, def_zone, Dm.num(run_armor_check(
                 def_zone: def_zone,
                 attack_flag: MELEE,
-                absorb_text: span_notice(I18n.T("Your armor has protected your []!", zone_readable)),
-                soften_text: span_warning(I18n.T("Your armor has softened a hit to your []!", zone_readable)))));
+                absorb_text: span_notice(I18n.T(Tx.your_armor_has_protected_your, zone_readable)),
+                soften_text: span_warning(I18n.T(Tx.your_armor_has_softened_a_hit_to, zone_readable)))));
         }
 
-        visible_message(span_danger(I18n.T("[] [] []!", mecha_attacker.name, mecha_attacker.attack_verbs[1], this)),
-            span_userdanger(I18n.T("[] [] you!", mecha_attacker.name, mecha_attacker.attack_verbs[2])), span_hear(I18n.T("You hear a sickening sound of flesh [] flesh!", mecha_attacker.attack_verbs[3])), COMBAT_MESSAGE_RANGE, Dm.list(mecha_attacker));
-        to_chat(mecha_attacker, span_danger(I18n.T("You [] []!", mecha_attacker.attack_verbs[1], this)));
+        visible_message(span_danger(I18n.T(Tx.text, mecha_attacker.name, mecha_attacker.attack_verbs[1], this)),
+            span_userdanger(I18n.T(Tx.you, mecha_attacker.name, mecha_attacker.attack_verbs[2])), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh, mecha_attacker.attack_verbs[3])), COMBAT_MESSAGE_RANGE, Dm.list(mecha_attacker));
+        to_chat(mecha_attacker, span_danger(I18n.T(Tx.you_2, mecha_attacker.attack_verbs[1], this)));
         await base.mech_melee_attack(mecha_attacker, user);
         return damage;
     }

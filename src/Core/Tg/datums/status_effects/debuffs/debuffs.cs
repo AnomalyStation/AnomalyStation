@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_debuffs;
 
 namespace Anomaly.Core.Tg;
 
@@ -573,7 +574,7 @@ public partial class datum_status_effect_incapacitating_sleeping : datum_status_
                         carbon_owner.mind.adjust_experience(typeof(datum_skill_athletics), Dm.num(seconds_between_ticks) * sleep_quality * SLEEP_QUALITY_WORKOUT_MULTIPLER);
                         await carbon_owner.adjust_timed_status_effect(-1 * Dm.num(seconds_between_ticks) * sleep_quality * SLEEP_QUALITY_WORKOUT_MULTIPLER, typeof(datum_status_effect_exercised));
                         if (prob(2))
-                            to_chat(carbon_owner, span_notice(I18n.T("You feel your fitness improving!")));
+                            to_chat(carbon_owner, span_notice(I18n.T(Tx.you_feel_your_fitness_improving)));
                     }
                 }
 
@@ -693,7 +694,7 @@ public partial class datum_status_effect_spasms : datum_status_effect
             case 1:
                 if (Dm.truthy(Dm.bitand(owner.mobility_flags, MOBILITY_MOVE)) && isturf(owner.loc))
                 {
-                    to_chat(owner, span_warning(I18n.T("Your leg spasms!")));
+                    to_chat(owner, span_warning(I18n.T(Tx.your_leg_spasms)));
                     await LocomotionSeam.Stumble(owner); // DEVIATION(DV1710): tg's step(owner, pick(GLOB.cardinals))
                 }
                 break;
@@ -702,7 +703,7 @@ public partial class datum_status_effect_spasms : datum_status_effect
                 obj_item held_item = owner.get_active_held_item() as obj_item;
                 if (held_item == null)
                     return null;
-                to_chat(owner, span_warning(I18n.T("Your fingers spasm!")));
+                to_chat(owner, span_warning(I18n.T(Tx.your_fingers_spasm)));
                 owner.log_message(Dm.text("used [] due to a Muscle Spasm", held_item), LOG_ATTACK);
                 await held_item.attack_self(owner);
                 break;
@@ -720,7 +721,7 @@ public partial class datum_status_effect_spasms : datum_status_effect
                     Dm.append(ref targets, nearby_mobs);
                 if (Dm.truthy(LAZYLEN(targets)))
                 {
-                    to_chat(owner, span_warning(I18n.T("Your arm spasms!")));
+                    to_chat(owner, span_warning(I18n.T(Tx.your_arm_spasms)));
                     owner.log_message(" attacked someone due to a Muscle Spasm", LOG_ATTACK); //the following attack will log itself
                     await owner.ClickOn(pick(targets) as atom);
                 }
@@ -729,7 +730,7 @@ public partial class datum_status_effect_spasms : datum_status_effect
             }
             case 4:
                 owner.set_combat_mode(TRUE);
-                to_chat(owner, span_warning(I18n.T("Your arm spasms!")));
+                to_chat(owner, span_warning(I18n.T(Tx.your_arm_spasms)));
                 owner.log_message(Dm.text("attacked []self to a Muscle Spasm", owner.p_them()), LOG_ATTACK);
                 await owner.ClickOn(owner);
                 owner.set_combat_mode(FALSE);
@@ -742,7 +743,7 @@ public partial class datum_status_effect_spasms : datum_status_effect
                     Dm.append(ref targets, nearby_turfs);
                 if (Dm.truthy(LAZYLEN(targets)) && held_item != null)
                 {
-                    to_chat(owner, span_warning(I18n.T("Your arm spasms!")));
+                    to_chat(owner, span_warning(I18n.T(Tx.your_arm_spasms)));
                     owner.log_message(Dm.text("threw [] due to a Muscle Spasm", held_item), LOG_ATTACK);
                     await owner.throw_item(pick(targets) as atom);
                 }
@@ -762,7 +763,7 @@ public partial class datum_status_effect_convulsing : datum_status_effect
     {
         mob_living zappy_boy = new_owner;
         object dot = await base.on_creation(zappy_boy, __extra);
-        to_chat(zappy_boy, span_boldwarning(I18n.T("You feel a shock moving through your body! Your hands start shaking!")));
+        to_chat(zappy_boy, span_boldwarning(I18n.T(Tx.you_feel_a_shock_moving_through_your)));
         return dot;
     }
 
@@ -776,8 +777,8 @@ public partial class datum_status_effect_convulsing : datum_status_effect
             if (I != null && Dm.truthy(await H.dropItemToGround(I)))
             {
                 H.visible_message(
-                    span_notice(I18n.T("[]'s hand convulses, and they drop their []!", H, I.name)),
-                    span_userdanger(I18n.T("Your hand convulses violently, and you drop what you were holding!")));
+                    span_notice(I18n.T(Tx.s_hand_convulses_and_they_drop_their, H, I.name)),
+                    span_userdanger(I18n.T(Tx.your_hand_convulses_violently_and_you_dr)));
                 await H.adjust_jitter(10 * SECONDS);
             }
         }
@@ -826,8 +827,8 @@ public partial class datum_status_effect_trance : datum_status_effect
         RegisterSignal(owner, COMSIG_MOVABLE_HEAR, nameof(hypnotize));
         ADD_TRAIT(owner, TRAIT_MUTE, TRAIT_STATUS_EFFECT(id));
         owner.add_client_colour(typeof(datum_client_colour_monochrome), REF(this));
-        owner.visible_message(Dm.text("[]", Dm.truthy(stun) ? span_warning(I18n.T("[] stands still as [] eyes seem to focus on a distant point.", owner, owner.p_their())) : ""),
-            span_warning((string)pick(I18n.T("You feel your thoughts slow down..."), I18n.T("You suddenly feel extremely dizzy..."), I18n.T("You feel like you're in the middle of a dream..."), I18n.T("You feel incredibly relaxed...")) as string));
+        owner.visible_message(Dm.text("[]", Dm.truthy(stun) ? span_warning(I18n.T(Tx.stands_still_as_eyes_seem_to_focus, owner, owner.p_their())) : ""),
+            span_warning((string)pick(I18n.T(Tx.you_feel_your_thoughts_slow_down), I18n.T(Tx.you_suddenly_feel_extremely_dizzy), I18n.T(Tx.you_feel_like_youre_in_the_middle), I18n.T(Tx.you_feel_incredibly_relaxed)) as string));
         return TRUE;
     }
 
@@ -849,14 +850,14 @@ public partial class datum_status_effect_trance : datum_status_effect
         REMOVE_TRAIT(owner, TRAIT_MUTE, TRAIT_STATUS_EFFECT(id));
         owner.remove_status_effect(typeof(datum_status_effect_dizziness));
         owner.remove_client_colour(REF(this));
-        to_chat(owner, span_warning(I18n.T("You snap out of your trance!")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_snap_out_of_your_trance)));
         return null;
     }
 
     // tg: code/datums/status_effects/debuffs/debuffs.dm:721
     public override object get_examine_text(mob examiner = null)
     {
-        return span_warning(I18n.T("[] seem[] slow and unfocused.", owner.p_They(), owner.p_s()));
+        return span_warning(I18n.T(Tx.seem_slow_and_unfocused, owner.p_They(), owner.p_s()));
     }
 
     // tg: code/datums/status_effects/debuffs/debuffs.dm:724
@@ -948,7 +949,7 @@ public partial class datum_status_effect_dna_melt : datum_status_effect
     public override async DmTask<object> on_creation(mob_living new_owner = null, params object[] __extra)
     {
         object dot = await base.on_creation(new_owner, __extra);
-        to_chat(new_owner, span_boldwarning(I18n.T("My body can't handle the mutations! I need to get my mutations removed fast!")));
+        to_chat(new_owner, span_boldwarning(I18n.T(Tx.my_body_cant_handle_the_mutations_i)));
         return dot;
     }
 
@@ -1142,22 +1143,22 @@ public partial class datum_status_effect_fake_virus : datum_status_effect
         {
             if (prob(1))
                 fake_msg = pick(
-                    span_warning((string)pick(I18n.T("Your head hurts."), I18n.T("Your head pounds."))),
-                    span_warning((string)pick(I18n.T("You're having difficulty breathing."), I18n.T("Your breathing becomes heavy."))),
-                    span_warning((string)pick(I18n.T("You feel dizzy."), I18n.T("Your head spins."))),
-                    span_warning((string)pick(I18n.T("You swallow excess mucus."), I18n.T("You lightly cough."))),
-                    span_warning((string)pick(I18n.T("Your head hurts."), I18n.T("Your mind blanks for a moment."))),
-                    span_warning((string)pick(I18n.T("Your throat hurts."), I18n.T("You clear your throat."))));
+                    span_warning((string)pick(I18n.T(Tx.your_head_hurts), I18n.T(Tx.your_head_pounds))),
+                    span_warning((string)pick(I18n.T(Tx.youre_having_difficulty_breathing), I18n.T(Tx.your_breathing_becomes_heavy))),
+                    span_warning((string)pick(I18n.T(Tx.you_feel_dizzy), I18n.T(Tx.your_head_spins))),
+                    span_warning((string)pick(I18n.T(Tx.you_swallow_excess_mucus), I18n.T(Tx.you_lightly_cough))),
+                    span_warning((string)pick(I18n.T(Tx.your_head_hurts), I18n.T(Tx.your_mind_blanks_for_a_moment))),
+                    span_warning((string)pick(I18n.T(Tx.your_throat_hurts), I18n.T(Tx.you_clear_your_throat))));
         }
         else if (msg_stage >= 301 && msg_stage <= 600)
         {
             if (prob(2))
                 fake_msg = pick(
-                    span_warning((string)pick(I18n.T("Your head hurts a lot."), I18n.T("Your head pounds incessantly."))),
-                    span_warning((string)pick(I18n.T("Your windpipe feels like a straw."), I18n.T("Your breathing becomes tremendously difficult."))),
-                    span_warning(I18n.T("You feel very [].", pick(I18n.T("dizzy"), I18n.T("woozy"), I18n.T("faint")))),
-                    span_warning((string)pick(I18n.T("You hear a ringing in your ear."), I18n.T("Your ears pop."))),
-                    span_warning(I18n.T("You nod off for a moment.")));
+                    span_warning((string)pick(I18n.T(Tx.your_head_hurts_a_lot), I18n.T(Tx.your_head_pounds_incessantly))),
+                    span_warning((string)pick(I18n.T(Tx.your_windpipe_feels_like_a_straw), I18n.T(Tx.your_breathing_becomes_tremendously_diff))),
+                    span_warning(I18n.T(Tx.you_feel_very, pick(I18n.T(Tx.dizzy), I18n.T(Tx.woozy), I18n.T(Tx.faint)))),
+                    span_warning((string)pick(I18n.T(Tx.you_hear_a_ringing_in_your_ear), I18n.T(Tx.your_ears_pop))),
+                    span_warning(I18n.T(Tx.you_nod_off_for_a_moment)));
         }
         else
         {
@@ -1165,9 +1166,9 @@ public partial class datum_status_effect_fake_virus : datum_status_effect
             {
                 if (prob(50))// coin flip to throw a message or an emote
                     fake_msg = pick(
-                        span_userdanger((string)pick(I18n.T("Your head hurts!"), I18n.T("You feel a burning knife inside your brain!"), I18n.T("A wave of pain fills your head!"))),
-                        span_userdanger((string)pick(I18n.T("Your lungs hurt!"), I18n.T("It hurts to breathe!"))),
-                        span_warning((string)pick(I18n.T("You feel nauseated."), I18n.T("You feel like you're going to throw up!"))));
+                        span_userdanger((string)pick(I18n.T(Tx.your_head_hurts_2), I18n.T(Tx.you_feel_a_burning_knife_inside_your), I18n.T(Tx.a_wave_of_pain_fills_your_head))),
+                        span_userdanger((string)pick(I18n.T(Tx.your_lungs_hurt), I18n.T(Tx.it_hurts_to_breathe))),
+                        span_warning((string)pick(I18n.T(Tx.you_feel_nauseated), I18n.T(Tx.you_feel_like_youre_going_to_throw))));
                 else
                 {
                     if (prob(40))
@@ -1318,7 +1319,7 @@ public partial class datum_status_effect_ants : datum_status_effect
         if (isnum(amount_left) && new_owner.stat < HARD_CRIT)
         {
             if (!IS_UNCONSCIOUS(new_owner)) // Unconscious people won't get messages
-                to_chat(new_owner, span_userdanger(I18n.T("You're covered in ants!")));
+                to_chat(new_owner, span_userdanger(I18n.T(Tx.youre_covered_in_ants)));
             ants_remaining = Dm.num(ants_remaining) + Dm.num(amount_left);
             RegisterSignal(new_owner, COMSIG_COMPONENT_CLEAN_ACT, nameof(ants_washed));
         }
@@ -1336,9 +1337,9 @@ public partial class datum_status_effect_ants : datum_status_effect
             if (!IS_UNCONSCIOUS(victim)) // Unconscious people won't get messages
             {
                 if (prob(99))
-                    to_chat(victim, span_userdanger(I18n.T("You're covered in MORE ants!")));
+                    to_chat(victim, span_userdanger(I18n.T(Tx.youre_covered_in_more_ants)));
                 else
-                    Waiting.Detach(victim.say(I18n.T("AAHH! THIS SITUATION HAS ONLY BEEN MADE WORSE WITH THE ADDITION OF YET MORE ANTS!!"), forced: typeof(datum_status_effect_ants))); // INVOKE_ASYNC
+                    Waiting.Detach(victim.say(I18n.T(Tx.aahh_this_situation_has_only_been_made), forced: typeof(datum_status_effect_ants))); // INVOKE_ASYNC
             }
             ants_remaining = Dm.num(ants_remaining) + Dm.num(amount_left);
         }
@@ -1349,7 +1350,7 @@ public partial class datum_status_effect_ants : datum_status_effect
     public override async DmTask<object> on_remove()
     {
         ants_remaining = 0;
-        to_chat(owner, span_notice(I18n.T("All of the ants are off of your body!")));
+        to_chat(owner, span_notice(I18n.T(Tx.all_of_the_ants_are_off_of)));
         UnregisterSignal(owner, COMSIG_COMPONENT_CLEAN_ACT);
         return await base.on_remove();
     }
@@ -1368,7 +1369,7 @@ public partial class datum_status_effect_ants : datum_status_effect
     // tg: code/datums/status_effects/debuffs/debuffs.dm:1011
     public override object get_examine_text(mob examiner = null)
     {
-        return span_warning(I18n.T("[] [] covered in ants!", owner.p_They(), owner.p_are()));
+        return span_warning(I18n.T(Tx.covered_in_ants, owner.p_They(), owner.p_are()));
     }
 
     // tg: code/datums/status_effects/debuffs/debuffs.dm:1014
@@ -1392,22 +1393,22 @@ public partial class datum_status_effect_ants : datum_status_effect
                 float sw__2 = rand(1, 50);
                 if (sw__2 >= 1 && sw__2 <= 8) //16% Chance
                 {
-                    to_chat(victim, span_danger(I18n.T("You scratch at the ants on your scalp!.")));
+                    to_chat(victim, span_danger(I18n.T(Tx.you_scratch_at_the_ants_on_your)));
                     await owner.apply_damage(0.4f * spt, BRUTE, BODY_ZONE_HEAD);
                 }
                 else if (sw__2 >= 9 && sw__2 <= 29) //40% chance
                 {
-                    to_chat(victim, span_danger(I18n.T("You scratch at the ants on your arms!")));
+                    to_chat(victim, span_danger(I18n.T(Tx.you_scratch_at_the_ants_on_your_2)));
                     await owner.apply_damage(1.2f * spt, BRUTE, pick(GLOB.arm_zones));
                 }
                 else if (sw__2 >= 30 && sw__2 <= 49) //38% chance
                 {
-                    to_chat(victim, span_danger(I18n.T("You scratch at the ants on your leg!")));
+                    to_chat(victim, span_danger(I18n.T(Tx.you_scratch_at_the_ants_on_your_3)));
                     await owner.apply_damage(1.2f * spt, BRUTE, pick(GLOB.leg_zones));
                 }
                 else if (sw__2 == 50) // 2% chance
                 {
-                    to_chat(victim, span_danger(I18n.T("You rub some ants away from your eyes!")));
+                    to_chat(victim, span_danger(I18n.T(Tx.you_rub_some_ants_away_from_your)));
                     await victim.set_eye_blur_if_lower(6 * SECONDS);
                     ants_remaining = Dm.num(ants_remaining) - 5; // To balance out the blindness, it'll be a little shorter.
                 }
@@ -1441,7 +1442,7 @@ public partial class datum_status_effect_gonbola_pacify : datum_status_effect
         object dot = await base.on_apply(__extra);
         owner.add_traits(Dm.list(TRAIT_PACIFISM, TRAIT_MUTE), REF(this));
         await owner.add_mood_event(REF(this), typeof(datum_mood_event_gondola));
-        to_chat(owner, span_notice(I18n.T("You suddenly feel at peace and feel no need to make any sudden or rash actions...")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_suddenly_feel_at_peace_and_feel)));
         return dot;
     }
 
@@ -1466,12 +1467,12 @@ public partial class atom_movable_screen_alert_status_effect_ants : atom_movable
         var living = owner as mob_living;
         if (!istype(living, typeof(mob_living)) || !Dm.truthy(living.can_resist()) || living != owner)
             return dot;
-        to_chat(living, span_notice(I18n.T("You start to shake the ants off!")));
+        to_chat(living, span_notice(I18n.T(Tx.you_start_to_shake_the_ants_off)));
         if (!Dm.truthy(await do_after(living, 2 * SECONDS, target: living)))
             return dot;
         foreach (datum_status_effect_ants ant_covered in Dm.each<datum_status_effect_ants>(living.status_effects))
         {
-            to_chat(living, span_notice(I18n.T("You manage to get some of the ants off!")));
+            to_chat(living, span_notice(I18n.T(Tx.you_manage_to_get_some_of_the)));
             ant_covered.ants_remaining = Dm.num(ant_covered.ants_remaining) - 10; // 5 Times more ants removed per second than just waiting in place
         }
         return dot;
@@ -1652,7 +1653,7 @@ public partial class datum_status_effect_neck_slice : datum_status_effect
     // tg: code/datums/status_effects/debuffs/debuffs.dm:579
     public override object get_examine_text(mob examiner = null)
     {
-        return span_warning(I18n.T("[] neck is cut and is bleeding profusely!", owner.p_Their()));
+        return span_warning(I18n.T(Tx.neck_is_cut_and_is_bleeding_profusely, owner.p_Their()));
     }
 }
 

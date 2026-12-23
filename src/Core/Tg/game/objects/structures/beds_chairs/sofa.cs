@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_beds_chairs_sofa;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class obj_structure_chair_sofa_middle_brown : obj_structure_chair
     {
         object dot = base.Initialize(mapload, __extra);
         if (!Dm.truthy(mapload))
-            name = I18n.T("retro sofa");
+            name = I18n.T(Tx.retro_sofa);
         return dot;
     }
 }
@@ -67,7 +68,7 @@ public partial class obj_structure_chair_sofa_left_brown : obj_structure_chair_s
     {
         object dot = base.Initialize(mapload, __extra);
         if (!Dm.truthy(mapload))
-            name = I18n.T("retro sofa");
+            name = I18n.T(Tx.retro_sofa);
         return dot;
     }
 }
@@ -80,7 +81,7 @@ public partial class obj_structure_chair_sofa_right_brown : obj_structure_chair_
     {
         object dot = base.Initialize(mapload, __extra);
         if (!Dm.truthy(mapload))
-            name = I18n.T("retro sofa");
+            name = I18n.T(Tx.retro_sofa);
         return dot;
     }
 }
@@ -93,7 +94,7 @@ public partial class obj_structure_chair_sofa_corner_brown : obj_structure_chair
     {
         object dot = base.Initialize(mapload, __extra);
         if (!Dm.truthy(mapload))
-            name = I18n.T("retro sofa");
+            name = I18n.T(Tx.retro_sofa);
         return dot;
     }
 }

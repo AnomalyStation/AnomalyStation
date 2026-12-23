@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_hivebot;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class obj_structure_hivebot_beacon : obj_structure
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.Detach(do_smoke(2, this, loc));
-        visible_message(span_bolddanger(I18n.T("[] warps in!", this)));
+        visible_message(span_bolddanger(I18n.T(Tx.warps_in, this)));
         playsound(loc, Dm.resource("sound/effects/empulse.ogg"), 25, TRUE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(warpbots)), rand(1 * SECONDS, 1 * MINUTES), file: "code/game/objects/structures/hivebot.dm", line: 16);
         return dot;
@@ -27,7 +28,7 @@ public partial class obj_structure_hivebot_beacon : obj_structure
     public virtual async DmTask warpbots()
     {
         icon_state = "def_radar";
-        visible_message(span_danger(I18n.T("[] turns on!", this)));
+        visible_message(span_danger(I18n.T(Tx.turns_on, this)));
         while (bot_amt > 0)
         {
             bot_amt--;
@@ -45,7 +46,7 @@ public partial class obj_structure_hivebot_beacon : obj_structure
             }
         }
         await sleep(10 * SECONDS);
-        visible_message(span_bolddanger(I18n.T("[] warps out!", this)));
+        visible_message(span_bolddanger(I18n.T(Tx.warps_out, this)));
         playsound(loc, Dm.resource("sound/effects/empulse.ogg"), 25, TRUE);
         qdel(this);
     }

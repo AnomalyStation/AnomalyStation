@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vending_vendor_interaction;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class obj_machinery_vending
 
         if (Dm.truthy(tilted) && !Dm.truthy(user.buckled))
         {
-            to_chat(user, span_notice(I18n.T("You begin righting [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_righting, this)));
             if (Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
                 await untilt(user);
             return null;
@@ -64,7 +65,7 @@ public partial class obj_machinery_vending
     {
         if (Dm.truthy(anchored))
             return default_deconstruction_screwdriver(user, tool);
-        to_chat(user, span_warning(I18n.T("You must first secure [].", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_must_first_secure, this)));
         return ITEM_INTERACT_FAILURE;
     }
 
@@ -104,7 +105,7 @@ public partial class obj_machinery_vending
         if (!Dm.truthy(length(loaded_item.contents)) && (Dm.truthy(products[loaded_type]) || Dm.truthy(premium[loaded_type]) || Dm.truthy(contraband[loaded_type])))
             return TRUE;
         if (Dm.truthy(send_message))
-            to_chat(user, span_warning(I18n.T("[] does not accept []!", this, loaded_item)));
+            to_chat(user, span_warning(I18n.T(Tx.does_not_accept, this, loaded_item)));
         return FALSE;
     }
 
@@ -130,19 +131,19 @@ public partial class obj_machinery_vending
 
             if (Dm.num(product_datum.amount) == product_datum.max_amount)
             {
-                to_chat(user, span_warning(I18n.T("[] can't accept any more [][]!", this, inserted_item.name, inserted_item.p_s())));
+                to_chat(user, span_warning(I18n.T(Tx.cant_accept_any_more, this, inserted_item.name, inserted_item.p_s())));
                 return FALSE;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(inserted_item, this)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck in your hand!", inserted_item)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_in_your_hand, inserted_item)));
                 return FALSE;
             }
 
             product_datum.amount++;
             LAZYADD(ref product_datum.returned_products, inserted_item);
-            to_chat(user, span_notice(I18n.T("You insert [] into []'s input compartment.", inserted_item, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into_s_input_compartment, inserted_item, this)));
             break;
         }
         return dot;
@@ -168,12 +169,12 @@ public partial class obj_machinery_vending
             if (!Dm.truthy(panel_open))
                 to_chat(user, span_warning("You should probably unscrew the service panel first!"));
             else if (!Dm.truthy(is_operational))
-                to_chat(user, span_warning(I18n.T("[] does not respond.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.does_not_respond, this)));
             else
             {
                 obj_item_vending_refill canister = (obj_item_vending_refill)attack_item;
                 if (Dm.num(canister.get_part_rating()) == 0)
-                    to_chat(user, span_warning(I18n.T("[] is empty!", canister)));
+                    to_chat(user, span_warning(I18n.T(Tx.is_empty, canister)));
                 else
                 {
                     await post_restock(user, restock(canister));
@@ -186,7 +187,7 @@ public partial class obj_machinery_vending
         {
             dot = ITEM_INTERACT_FAILURE;
             if (!Dm.truthy(is_operational))
-                to_chat(user, span_warning(I18n.T("[] does not respond.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.does_not_respond, this)));
             else if (istype(attack_item, typeof(obj_item_storage_bag))) //trays USUALLY
             {
                 obj_item storage_item = attack_item;
@@ -200,10 +201,10 @@ public partial class obj_machinery_vending
                         denied_items++;
                 }
                 if (denied_items != 0)
-                    to_chat(user, span_warning(I18n.T("[] refuses some items!", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.refuses_some_items, this)));
                 if (loaded != 0)
                 {
-                    to_chat(user, span_notice(I18n.T("You insert [] dishes into []'s compartment.", loaded, this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_insert_dishes_into_s_compartment, loaded, this)));
                     return ITEM_INTERACT_SUCCESS;
                 }
             }
@@ -233,9 +234,9 @@ public partial class obj_machinery_vending
             return;
         }
 
-        to_chat(user, span_notice(I18n.T("You loaded [] items in [][]", restocked, this, credits_contained > 0 ? I18n.T(", and are rewarded [] [].", credits_contained, MONEY_NAME) : ".")));
+        to_chat(user, span_notice(I18n.T(Tx.you_loaded_items_in, restocked, this, credits_contained > 0 ? I18n.T(Tx.and_are_rewarded, credits_contained, MONEY_NAME) : ".")));
         datum_bank_account cargo_account = SSeconomy.get_dep_account(ACCOUNT_CAR);
-        cargo_account.adjust_money(round(credits_contained * 0.5f), I18n.T("Vending: Restock"));
+        cargo_account.adjust_money(round(credits_contained * 0.5f), I18n.T(Tx.vending_restock));
         if (credits_contained >= 1)
         {
             obj_item_holochip payday = Dm.@new<obj_item_holochip>(this, credits_contained);
@@ -282,7 +283,7 @@ public partial class obj_machinery_vending
     [DmPrivate]
     public virtual async DmTask freebie(float freebies = 0)
     {
-        visible_message(span_notice(I18n.T("[] yields [][]!", this, freebies > 1 ? "several free goodies" : "a free goody", credits_contained > 0 ? I18n.T(" and some []", MONEY_NAME) : "")));
+        visible_message(span_notice(I18n.T(Tx.yields, this, freebies > 1 ? "several free goodies" : "a free goody", credits_contained > 0 ? I18n.T(Tx.and_some, MONEY_NAME) : "")));
 
         for (float i = 1, i__end = freebies; i <= i__end; i++)
         {
@@ -339,7 +340,7 @@ public partial class obj_machinery_vending
     // tg: code/modules/vending/vendor/interaction.dm:237
     public override async DmTask<object> attack_tk_grab(mob user = null) // the /obj root is not declared (telekinesis): this is the slot's first declaration
     {
-        to_chat(user, span_warning(I18n.T("[] seems to resist your mental grasp!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.seems_to_resist_your_mental_grasp, this)));
         return null;
     }
 }

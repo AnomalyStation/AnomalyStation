@@ -1,0 +1,9 @@
+hits-but-it-bounces-back-then-vanishes = { $a1 } hits { $a2 }, but it bounces back, then vanishes!
+hits-you-but-it-bounces-back-then = { $a1 } hits you... but it bounces back, then vanishes!
+you-hear-a-weak-sad-clang = You hear a weak, sad, CLANG.
+is-penetrated-by-an-immovable-rod = { $a1 } is penetrated by an immovable rod!
+the-penetrates-you = The { $a1 } penetrates you!
+you-hear-a-clang = You hear a CLANG!
+transforms-into-as-suplexes-them = { $a1 } transforms into { $a2 } as { $a3 } suplexes them!
+as-you-grab-it-suddenly-turns-into = As you grab { $a1 }, it suddenly turns into { $a2 } as you suplex them!
+youre-suddenly-jolted-out-of-rod-form = You're suddenly jolted out of rod-form as { $a1 } somehow manages to grab you, slamming you into the ground!

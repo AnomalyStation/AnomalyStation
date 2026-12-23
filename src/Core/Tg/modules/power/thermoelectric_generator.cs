@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_thermoelectric_generator;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class obj_machinery_power_thermoelectric_generator : obj_machiner
     {
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open the panel!"));
+            balloon_alert(user, I18n.T(Tx.open_the_panel));
             return null;
         }
         await set_anchored(Dm.truthy(anchored) ? FALSE : TRUE);
@@ -78,7 +79,7 @@ public partial class obj_machinery_power_thermoelectric_generator : obj_machiner
             connect_to_network();
         else
             null_circulators();
-        balloon_alert(user, Dm.truthy(anchored) ? I18n.T("secure") : I18n.T("unsecure"));
+        balloon_alert(user, Dm.truthy(anchored) ? I18n.T(Tx.secure) : I18n.T(Tx.unsecure));
         return TRUE;
     }
 
@@ -89,7 +90,7 @@ public partial class obj_machinery_power_thermoelectric_generator : obj_machiner
         if (!Dm.truthy(anchored))
             return dot;
         find_circulators();
-        balloon_alert(user, I18n.T("circulators updated"));
+        balloon_alert(user, I18n.T(Tx.circulators_updated));
         return TRUE;
     }
 
@@ -98,12 +99,12 @@ public partial class obj_machinery_power_thermoelectric_generator : obj_machiner
     {
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("anchor it down!"));
+            balloon_alert(user, I18n.T(Tx.anchor_it_down));
             return null;
         }
         toggle_panel_open();
         tool.play_tool_sound(this);
-        balloon_alert(user, I18n.T("panel []", Dm.truthy(panel_open) ? I18n.T("open") : I18n.T("closed")));
+        balloon_alert(user, I18n.T(Tx.panel, Dm.truthy(panel_open) ? I18n.T(Tx.open) : I18n.T(Tx.closed)));
         return TRUE;
     }
 
@@ -192,22 +193,22 @@ public partial class obj_machinery_power_thermoelectric_generator : obj_machiner
         data["error_message"] = null;
         if (powernet == null)
         {
-            data["error_message"] = I18n.T("Unable to connect to the power network!");
+            data["error_message"] = I18n.T(Tx.unable_to_connect_to_the_power_network);
             return data;
         }
         if (cold_circ == null && hot_circ == null)
         {
-            data["error_message"] = I18n.T("Unable to locate any parts! Multitool the machine to sync to nearby parts.");
+            data["error_message"] = I18n.T(Tx.unable_to_locate_any_parts_multitool_the);
             return data;
         }
         if (cold_circ == null)
         {
-            data["error_message"] = I18n.T("Unable to locate cold circulator!");
+            data["error_message"] = I18n.T(Tx.unable_to_locate_cold_circulator);
             return data;
         }
         if (hot_circ == null)
         {
-            data["error_message"] = I18n.T("Unable to locate hot circulator!");
+            data["error_message"] = I18n.T(Tx.unable_to_locate_hot_circulator);
             return data;
         }
 

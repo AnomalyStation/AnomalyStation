@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_heretic_knowledge;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,8 +40,8 @@ public partial class datum_heretic_knowledge : datum
         // consider moving this check to a type instead
         if (Dm.truthy(is_final_knowledge) && !Dm.truthy(our_heretic.unlimited_blades))
         {
-            object choice = await tgui_alert(user, I18n.T("THIS WILL DISABLE BLADE BREAKING, Are you ready to research this? The blade cap will also be removed."), I18n.T("Get Final Spell?"), Dm.list(I18n.T("Yes"), I18n.T("No")));
-            if (!Dm.eq(choice, I18n.T("Yes")))
+            object choice = await tgui_alert(user, I18n.T(Tx.this_will_disable_blade_breaking_are_you), I18n.T(Tx.get_final_spell), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
+            if (!Dm.eq(choice, I18n.T(Tx.yes)))
                 return FALSE;
         }
         return TRUE;
@@ -233,7 +234,7 @@ public partial class datum_heretic_knowledge : datum
         var chosen_one = await SSpolling.poll_ghosts_for_target(check_jobban: ROLE_HERETIC, poll_time: 10 * SECONDS, checked_target: summoned, ignore_category: poll_ignore_define, alert_pic: summoned, role_name_text: summoned.name) as mob;
         if (chosen_one == null)
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, no ghosts!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_ghosts));
             animate(summoned, Dm.named("time", 0.5f * SECONDS), Dm.named("alpha", 0));
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), summoned), 0.6f * SECONDS, file: "code/modules/antagonists/heretic/heretic_knowledge.dm", line: 640); // QDEL_IN
             return FALSE;
@@ -403,7 +404,7 @@ public partial class datum_heretic_knowledge_spell : datum_heretic_knowledge
             return NONE;
 
         if (Dm.truthy(feedback))
-            to_chat(the_spell.owner, span_mansus(I18n.T("You don't have enough charges to cast this spell!")));
+            to_chat(the_spell.owner, span_mansus(I18n.T(Tx.you_dont_have_enough_charges_to_cast)));
         return SPELL_CANCEL_CAST;
     }
 
@@ -417,7 +418,7 @@ public partial class datum_heretic_knowledge_spell : datum_heretic_knowledge
         if (Dm.truthy(GET_HERETIC(source)?.ascended))
             return NONE;
 
-        to_chat(source, span_mansus(I18n.T("You don't have enough charges to cast this spell! []", transmute_text)));
+        to_chat(source, span_mansus(I18n.T(Tx.you_dont_have_enough_charges_to_cast_2, transmute_text)));
         return SPELL_CANCEL_CAST;
     }
 
@@ -531,7 +532,7 @@ public partial class datum_heretic_knowledge_limited_amount : datum_heretic_know
 
         if (LAZYLEN(created_items) >= limit)
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, at limit!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_at_limit));
             return DmTask<object>.FromResult(FALSE);
         }
 
@@ -582,7 +583,7 @@ public partial class datum_heretic_knowledge_limited_amount_starting : datum_her
         if (our_heretic.heretic_path == null)
         {
             // If we don't have a path, we can't continue.
-            to_chat(user, span_warning(I18n.T("Oh shit, something broke, no path found!")));
+            to_chat(user, span_warning(I18n.T(Tx.oh_shit_something_broke_no_path_found)));
             stack_trace(Dm.text("failed to find valid path [] from researching []", ((our_heretic.heretic_shops[HERETIC_KNOWLEDGE_TREE] as DmList)?[type] as DmList)?[HKT_ROUTE], this), "code/modules/antagonists/heretic/heretic_knowledge.dm", 469);
             return;
         }
@@ -678,7 +679,7 @@ public partial class datum_heretic_knowledge_limited_amount_starting : datum_her
     // tg kept: void_lore.dm declares this on the base starting knowledge, not on the void's, so every path's starting knowledge
     // names it in the codex and the research window.
     // tg: code/modules/antagonists/heretic/knowledge/void_lore.dm:65
-    public override object get_extra_requirements() => I18n.T("a sub-zero environment");
+    public override object get_extra_requirements() => I18n.T(Tx.a_sub_zero_environment);
 }
 
 /**
@@ -814,7 +815,7 @@ public partial class datum_heretic_knowledge_knowledge_ritual : datum_heretic_kn
 
         DmList requirements_string = Dm.list();
 
-        to_chat(user, span_mansus(I18n.T("The [] requires the following:", name)));
+        to_chat(user, span_mansus(I18n.T(Tx.the_requires_the_following, name)));
         foreach (Type path in Dm.each<Type>(required_atoms))
         {
             float amount_needed = Dm.num(required_atoms[path]);
@@ -823,10 +824,10 @@ public partial class datum_heretic_knowledge_knowledge_ritual : datum_heretic_kn
             Dm.append(requirements_string, Dm.text("[][]\\s", amount_needed == 1 ? "" : Dm.text("[] ", amount_needed), path_name));
         }
 
-        to_chat(user, span_mansus(I18n.T("Completing it will reward you [] knowledge points. You can check the knowledge in your Researched Knowledge to be reminded.", KNOWLEDGE_RITUAL_POINTS)));
+        to_chat(user, span_mansus(I18n.T(Tx.completing_it_will_reward_you_knowledge, KNOWLEDGE_RITUAL_POINTS)));
 
-        transmute_text = I18n.T("Transmute [].", english_list(requirements_string));
-        desc = I18n.T("Rewards you with [] bonus knowledge points.", KNOWLEDGE_RITUAL_POINTS);
+        transmute_text = I18n.T(Tx.transmute, english_list(requirements_string));
+        desc = I18n.T(Tx.rewards_you_with_bonus_knowledge_points, KNOWLEDGE_RITUAL_POINTS);
     }
 
     // tg: code/modules/antagonists/heretic/heretic_knowledge.dm:736
@@ -843,9 +844,9 @@ public partial class datum_heretic_knowledge_knowledge_ritual : datum_heretic_kn
         await our_heretic.adjust_knowledge_points(KNOWLEDGE_RITUAL_POINTS);
         was_completed = TRUE;
 
-        to_chat(user, span_boldnotice(I18n.T("[] completed!", name)));
+        to_chat(user, span_boldnotice(I18n.T(Tx.completed, name)));
         to_chat(user, span_hypnophrase(span_big(Dm.text("[]", pick_list(HERETIC_INFLUENCE_FILE, "drain_message")))));
-        desc += I18n.T(" (Completed!)");
+        desc += I18n.T(Tx.completed_2);
         log_heretic_knowledge(Dm.text("[] completed a [] at [].", key_name(user), name, round_timestamp()));
         user.add_mob_memory(typeof(datum_memory_heretic_knowledge_ritual));
         our_heretic.SEND_SIGNAL(COMSIG_HERETIC_PASSIVE_UPGRADE_FINAL, Dm.list(our_heretic));
@@ -927,9 +928,9 @@ public partial class datum_heretic_knowledge_ultimate : datum_heretic_knowledge
         SSblackbox.record_feedback("tally", "heretic_ascended", 1, heretic_datum.heretic_path.route);
         log_heretic_knowledge(Dm.text("[] completed their final ritual at [].", key_name(user), round_timestamp()));
         notify_ghosts(
-            I18n.T("[] has completed an ascension ritual!", user.real_name),
+            I18n.T(Tx.has_completed_an_ascension_ritual, user.real_name),
             source: user,
-            header: I18n.T("A Heretic is Ascending!"));
+            header: I18n.T(Tx.a_heretic_is_ascending));
         priority_announce(
             text: replacetext(replacetext(announcement_text, "%NAME%", user.real_name), "%SPOOKY%", "/proc/" + nameof(GlobalProcs.generate_heretic_text)),
             title: generate_heretic_text(),

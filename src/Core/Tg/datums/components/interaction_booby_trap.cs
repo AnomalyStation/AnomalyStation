@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_interaction_booby_trap;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,7 +76,7 @@ public partial class datum_component_interaction_booby_trap : datum_component
         if (explode_timer != null)
             return;
         explode_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(explode), source), 0.5f * SECONDS, file: "code/datums/components/interaction_booby_trap.dm", line: 77);
-        source.balloon_alert_to_hearers(I18n.T("*beep*"));
+        source.balloon_alert_to_hearers(I18n.T(Tx.beep));
         playsound((atom)parent, triggered_sound, 50, FALSE);
     }
 
@@ -108,7 +109,7 @@ public partial class datum_component_interaction_booby_trap : datum_component
     [SignalHandler]
     public virtual void on_examine(atom source = null, mob examiner = null, DmList examine_list = null)
     {
-        string defuse_hint = Dm.truthy(defuse_tool) ? I18n.T("Perhaps [] could help...", tool_behaviour_name(defuse_tool)) : "";
-        Dm.append(ref examine_list, span_warning(I18n.T("There's a light flashing red inside the maintenance panel. []", defuse_hint)));
+        string defuse_hint = Dm.truthy(defuse_tool) ? I18n.T(Tx.perhaps_could_help, tool_behaviour_name(defuse_tool)) : "";
+        Dm.append(ref examine_list, span_warning(I18n.T(Tx.theres_a_light_flashing_red_inside_the, defuse_hint)));
     }
 }

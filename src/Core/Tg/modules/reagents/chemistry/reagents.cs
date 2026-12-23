@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -288,7 +289,7 @@ public partial class datum_reagent : datum
     // tg: code/modules/reagents/chemistry/reagents.dm:278
     public virtual async DmTask overdose_start(mob_living affected_mob = null, object metabolization_ratio = null)
     {
-        to_chat(affected_mob, span_userdanger(I18n.T("You feel like you took too much of []!", name)));
+        to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_feel_like_you_took_too_much, name)));
         await affected_mob.add_mood_event(Dm.text("[]_overdose", type), typeof(datum_mood_event_overdose), name);
         return;
     }

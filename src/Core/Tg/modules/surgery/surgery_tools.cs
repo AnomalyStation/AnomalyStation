@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_surgery_tools;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_cautery : obj_item
 
     // tg: code/modules/surgery/surgery_tools.dm:90
     public override async DmTask<object> ignition_effect(atom ignitable_atom = null, mob user = null)
-        => span_rose(I18n.T("[] touches the end of [] to \\the [], igniting it with a puff of smoke.", user, this, ignitable_atom));
+        => span_rose(I18n.T(Tx.touches_the_end_of_to_igniting_it, user, this, ignitable_atom));
 }
 
 // tg: code/modules/surgery/surgery_tools.dm:102
@@ -77,7 +78,7 @@ public partial class obj_item_cautery_advanced : obj_item_cautery
             set_light_color(LIGHT_COLOR_ORANGE);
         }
 
-        balloon_alert(user, I18n.T("lenses set to []", Dm.truthy(active) ? "drill" : "mend"));
+        balloon_alert(user, I18n.T(Tx.lenses_set_to, Dm.truthy(active) ? "drill" : "mend"));
         playsound(user != null ? user : this, Dm.resource("sound/items/weapons/tap.ogg"), 50, TRUE);
         return COMPONENT_NO_DEFAULT_MESSAGE;
     }
@@ -86,7 +87,7 @@ public partial class obj_item_cautery_advanced : obj_item_cautery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("It's set to [] mode.", Dm.eq(tool_behaviour, TOOL_CAUTERY) ? "mending" : "drilling")));
+        dot.Add(span_notice(I18n.T(Tx.its_set_to_mode, Dm.eq(tool_behaviour, TOOL_CAUTERY) ? "mending" : "drilling")));
         return dot;
     }
 }
@@ -108,7 +109,7 @@ public partial class obj_item_surgicaldrill : obj_item
     // tg: code/modules/surgery/surgery_tools.dm:191
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] rams [] into [] chest! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.rams_into_chest_it_looks_like_trying, user, this, user.p_their(), user.p_theyre())));
         _addtimer(Dm.@new<datum_callback>(user, nameof(mob_living_carbon.gib), DROP_ALL_REMAINS), 2.5f * SECONDS, file: "code/modules/surgery/surgery_tools.dm", line: 193);
         user.SpinAnimation(3, 10);
         playsound(user, Dm.resource("sound/machines/juicer.ogg"), 20, TRUE);
@@ -140,7 +141,7 @@ public partial class obj_item_scalpel : obj_item
     // tg: code/modules/surgery/surgery_tools.dm:255
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is slitting [] [] with []! It looks like [] trying to commit suicide!", user, user.p_their(), pick("wrists", "throat", "stomach"), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_slitting_with_it_looks_like_trying, user, user.p_their(), pick("wrists", "throat", "stomach"), this, user.p_theyre())));
         return BRUTELOSS;
     }
 }
@@ -193,8 +194,8 @@ public partial class obj_item_surgical_processor : obj_item //allows medical cyb
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Equip the processor in one of your active modules to access downloaded advanced surgeries.")));
-        Dm.append(ref dot, span_boldnotice(I18n.T("Advanced surgeries available:")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.equip_the_processor_in_one_of_your)));
+        Dm.append(ref dot, span_boldnotice(I18n.T(Tx.advanced_surgeries_available)));
         //list of downloaded surgeries' names
         DmList surgeries_names = Dm.list();
         foreach (datum_surgery_operation downloaded_surgery in Dm.each_cast<datum_surgery_operation>(GLOB.operations.get_instances_from(loaded_surgeries)))
@@ -229,7 +230,7 @@ public partial class obj_item_surgical_processor : obj_item //allows medical cyb
         atom design_holder = interacting_with;
         if (!istype(design_holder, typeof(obj_item_disk_surgery)) && !istype(design_holder, typeof(obj_machinery_computer_operating)))
             return NONE;
-        balloon_alert(user, I18n.T("copying designs..."));
+        balloon_alert(user, I18n.T(Tx.copying_designs));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_processing.ogg"), 25, TRUE);
         if (Dm.truthy(await do_after(user, 1 * SECONDS, target: design_holder)))
         {
@@ -310,7 +311,7 @@ public partial class obj_item_scalpel_advanced : obj_item_scalpel
             set_light_color(LIGHT_COLOR_BLUE);
         }
 
-        balloon_alert(user, I18n.T("[] bone-cutting mode", Dm.truthy(active) ? "enabled" : "disabled"));
+        balloon_alert(user, I18n.T(Tx.bone_cutting_mode, Dm.truthy(active) ? "enabled" : "disabled"));
         playsound(user != null ? user : this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         return COMPONENT_NO_DEFAULT_MESSAGE;
     }
@@ -319,7 +320,7 @@ public partial class obj_item_scalpel_advanced : obj_item_scalpel
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("It's set to [] mode.", Dm.eq(tool_behaviour, TOOL_SCALPEL) ? "scalpel" : "saw")));
+        dot.Add(span_notice(I18n.T(Tx.its_set_to_mode, Dm.eq(tool_behaviour, TOOL_SCALPEL) ? "scalpel" : "saw")));
         return dot;
     }
 }
@@ -354,7 +355,7 @@ public partial class obj_item_retractor_advanced : obj_item_retractor
     public virtual object on_transform(obj_item source = null, mob user = null, object active = null)
     {
         tool_behaviour = Dm.truthy(active) ? TOOL_HEMOSTAT : TOOL_RETRACTOR;
-        balloon_alert(user, I18n.T("gears set to []", Dm.truthy(active) ? "clamp" : "retract"));
+        balloon_alert(user, I18n.T(Tx.gears_set_to, Dm.truthy(active) ? "clamp" : "retract"));
         playsound(user != null ? user : this, Dm.resource("sound/items/tools/change_drill.ogg"), 50, TRUE);
         return COMPONENT_NO_DEFAULT_MESSAGE;
     }
@@ -363,7 +364,7 @@ public partial class obj_item_retractor_advanced : obj_item_retractor
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("It resembles a [].", Dm.eq(tool_behaviour, TOOL_RETRACTOR) ? "retractor" : "hemostat")));
+        dot.Add(span_notice(I18n.T(Tx.it_resembles_a, Dm.eq(tool_behaviour, TOOL_RETRACTOR) ? "retractor" : "hemostat")));
         return dot;
     }
 }
@@ -384,7 +385,7 @@ public partial class obj_item_shears : obj_item
 
         if (HAS_TRAIT(patient, TRAIT_NODISMEMBER))
         {
-            to_chat(user, span_warning(I18n.T("The patient's limbs look too sturdy to amputate.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_patients_limbs_look_too_sturdy_to)));
             return null;
         }
 
@@ -397,7 +398,7 @@ public partial class obj_item_shears : obj_item
             tail_snip_candidate = patient.get_organ_slot(ORGAN_SLOT_EXTERNAL_TAIL) as obj_item_organ;
             if (tail_snip_candidate == null)
             {
-                to_chat(user, span_warning(I18n.T("[] does not have a tail.", patient)));
+                to_chat(user, span_warning(I18n.T(Tx.does_not_have_a_tail, patient)));
                 return null;
             }
             candidate_name = tail_snip_candidate.name;
@@ -407,7 +408,7 @@ public partial class obj_item_shears : obj_item
             limb_snip_candidate = patient.get_bodypart(check_zone(user.zone_selected) as string) as obj_item_bodypart;
             if (limb_snip_candidate == null)
             {
-                to_chat(user, span_warning(I18n.T("[] is already missing that limb, what more do you want?", patient)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_missing_that_limb_what_more, patient)));
                 return null;
             }
             candidate_name = limb_snip_candidate.name;
@@ -415,7 +416,7 @@ public partial class obj_item_shears : obj_item
 
         float amputation_speed_mod = 1;
 
-        patient.visible_message(span_danger(I18n.T("[] begins to secure [] around []'s [].", user, this, patient, candidate_name)), span_userdanger(I18n.T("[] begins to secure [] around your []!", user, this, candidate_name)));
+        patient.visible_message(span_danger(I18n.T(Tx.begins_to_secure_around_s, user, this, patient, candidate_name)), span_userdanger(I18n.T(Tx.begins_to_secure_around_your, user, this, candidate_name)));
         playsound(get_turf(patient), Dm.resource("sound/items/tools/ratchet.ogg"), 20, TRUE);
         if (Dm.truthy(IS_UNCONSCIOUS(patient)) || HAS_TRAIT(patient, TRAIT_INCAPACITATED)) //if you're incapacitated (due to paralysis, a stun, being in staminacrit, etc.), critted, unconscious, or dead, it's much easier to properly line up a snip
             amputation_speed_mod *= 0.5f;
@@ -434,7 +435,7 @@ public partial class obj_item_shears : obj_item
             }
             else
                 await limb_snip_candidate.dismember();
-            user.visible_message(span_danger(I18n.T("[] violently slams shut, amputating []'s [].", this, patient, candidate_name)), span_notice(I18n.T("You amputate []'s [] with [].", patient, candidate_name, this)));
+            user.visible_message(span_danger(I18n.T(Tx.violently_slams_shut_amputating_s, this, patient, candidate_name)), span_notice(I18n.T(Tx.you_amputate_s_with, patient, candidate_name, this)));
             user.log_message(Dm.text("[] has amputated []'s [] with []", user, patient, candidate_name, this), LOG_GAME);
             patient.log_message(Dm.text("[]'s [] has been amputated by [] with []", patient, candidate_name, user, this), LOG_GAME);
         }
@@ -447,7 +448,7 @@ public partial class obj_item_shears : obj_item
     // tg: code/modules/surgery/surgery_tools.dm:598
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is pinching []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_pinching_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         float timer = 1 * SECONDS;
         foreach (obj_item_bodypart thing in Dm.each<obj_item_bodypart>((user as mob_living_carbon)?.get_bodyparts() as DmList))
         {
@@ -509,7 +510,7 @@ public partial class obj_item_blood_filter : obj_item
         switch (action)
         {
             case "add":
-                object selected_reagent = await tgui_input_list(usr, I18n.T("Select reagent to filter"), I18n.T("Whitelist reagent"), GLOB.name2reagent);
+                object selected_reagent = await tgui_input_list(usr, I18n.T(Tx.select_reagent_to_filter), I18n.T(Tx.whitelist_reagent), GLOB.name2reagent);
                 if (!Dm.truthy(selected_reagent))
                     return FALSE;
 

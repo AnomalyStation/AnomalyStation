@@ -10,6 +10,10 @@
     <AssemblyName>Anomaly.Core.DmShim</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
+    <!-- The Fluent parser: the English texts are read from locale/en (TextGroup, docs/ai/specs/localization.md 3.3). -->
+    <PackageReference Include="Linguini.Syntax" Version="0.10.2" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Kernel\Anomaly.Core.Kernel.csproj" />
   </ItemGroup>
 </Project>

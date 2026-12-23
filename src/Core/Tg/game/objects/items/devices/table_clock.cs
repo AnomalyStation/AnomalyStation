@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_table_clock;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,12 +41,12 @@ public partial class obj_item_table_clock : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(broken))
-            Dm.append(ref dot, span_info(I18n.T("It appears to be currently broken. You can use it in-hand to repair it.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_appears_to_be_currently_broken_you)));
         else
         {
-            Dm.append(ref dot, span_info(I18n.T("The current NST (local) time is: [].", server_timestamp(ic_time: TRUE, twelve_hour_clock: user.client?.prefs?.read_preference(typeof(datum_preference_toggle_twelve_hour))))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.the_current_nst_local_time_is, server_timestamp(ic_time: TRUE, twelve_hour_clock: user.client?.prefs?.read_preference(typeof(datum_preference_toggle_twelve_hour))))));
             if (Dm.truthy(user.is_literate()))
-                Dm.append(ref dot, span_info(I18n.T("That means it is currently [] into the shift.", round_timestamp())));
+                Dm.append(ref dot, span_info(I18n.T(Tx.that_means_it_is_currently_into_the, round_timestamp())));
         }
         return dot;
     }
@@ -59,9 +60,9 @@ public partial class obj_item_table_clock : obj_item
         if (Dm.truthy(break_clock(break_sound: Dm.resource("sound/effects/magic/clockwork/ark_activation.ogg"))))
         {
             user.visible_message(
-                span_warning(I18n.T("[] smashes \\the [] so hard it stops breaking!", user, this)),
-                span_bolddanger(I18n.T("I can't stand this stupid machine anymore! Shut up already!")),
-                span_notice(I18n.T("You hear repeated smashing!")));
+                span_warning(I18n.T(Tx.smashes_so_hard_it_stops_breaking, user, this)),
+                span_bolddanger(I18n.T(Tx.i_cant_stand_this_stupid_machine_anymore)),
+                span_notice(I18n.T(Tx.you_hear_repeated_smashing)));
         }
         return dot;
     }
@@ -83,18 +84,18 @@ public partial class obj_item_table_clock : obj_item
         object dot = await base.interact(user, __extra);
         if (!Dm.truthy(broken))
         {
-            to_chat(user, span_warning(I18n.T("Touch the clock? And risk breaking it? Are you crazy??")));
+            to_chat(user, span_warning(I18n.T(Tx.touch_the_clock_and_risk_breaking_it)));
             return dot;
         }
         if (Dm.num(times_broken) > MAX_CLOCK_REPAIRS)
         {
-            user.balloon_alert(user, I18n.T("clock unrepairable!"));
+            user.balloon_alert(user, I18n.T(Tx.clock_unrepairable));
             return dot;
         }
-        user.balloon_alert(user, I18n.T("fixing clock..."));
+        user.balloon_alert(user, I18n.T(Tx.fixing_clock));
         if (!Dm.truthy(await do_after(user, 10 * SECONDS, this)))
             return dot;
-        user.balloon_alert(user, I18n.T("clock repaired!"));
+        user.balloon_alert(user, I18n.T(Tx.clock_repaired));
         broken = FALSE;
         soundloop.start();
         update_appearance(UPDATE_ICON);

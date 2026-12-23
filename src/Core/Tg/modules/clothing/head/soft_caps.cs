@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_soft_caps;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,12 +58,12 @@ public partial class obj_item_clothing_head_soft : obj_item_clothing_head
             if (Dm.truthy(flipped))
             {
                 icon_state = Dm.text("[][]_flipped", soft_type, soft_suffix);
-                to_chat(user, span_notice(I18n.T("You flip the hat backwards.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_flip_the_hat_backwards)));
             }
             else
             {
                 icon_state = Dm.text("[][]", soft_type, soft_suffix);
-                to_chat(user, span_notice(I18n.T("You flip the hat back in normal position.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_flip_the_hat_back_in_normal)));
             }
             await update_icon();
             // DEVIATION(DV1485): tg updates usr's worn head, and an outfit that flips the cap as its wearer spawns (the Siren
@@ -75,7 +76,7 @@ public partial class obj_item_clothing_head_soft : obj_item_clothing_head
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click the cap to flip it [].", Dm.truthy(flipped) ? I18n.T("forwards") : I18n.T("backwards"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_the_cap_to_flip_it, Dm.truthy(flipped) ? I18n.T(Tx.forwards) : I18n.T(Tx.backwards))));
         return dot;
     }
 }
@@ -115,7 +116,7 @@ public partial class obj_item_clothing_head_soft_propeller_hat : obj_item_clothi
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         active = Dm.num(!Dm.truthy(active));
-        balloon_alert(user, Dm.truthy(active) ? I18n.T("started propeller") : I18n.T("stopped propeller"));
+        balloon_alert(user, Dm.truthy(active) ? I18n.T(Tx.started_propeller) : I18n.T(Tx.stopped_propeller));
         await update_icon();
         await user.update_worn_head();
         add_fingerprint(user);
@@ -161,7 +162,7 @@ public partial class obj_item_clothing_head_soft_propeller_hat : obj_item_clothi
     {
         if (!isturf(user.loc))
         {
-            user.visible_message(span_suicide(I18n.T("[] starts spinning [] as fast as possible! It looks like [] trying to fly off into the sunset... yet the sky is out of reach for []...", user, this, user.p_theyre(), user.p_them())));
+            user.visible_message(span_suicide(I18n.T(Tx.starts_spinning_as_fast_as_possible_it, user, this, user.p_theyre(), user.p_them())));
             return SHAME;
         }
 
@@ -170,7 +171,7 @@ public partial class obj_item_clothing_head_soft_propeller_hat : obj_item_clothi
         user.move_resist = INFINITY;
         user.mouse_opacity = MOUSE_OPACITY_TRANSPARENT;
         user.set_suicide(TRUE);
-        user.visible_message(span_suicide(I18n.T("[] starts spinning [] as fast as possible! It looks like [] trying to fly off into the sunset!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.starts_spinning_as_fast_as_possible_it_2, user, this, user.p_theyre())));
         playsound(this, Dm.resource("sound/effects/whirthunk.ogg"), 75);
         animate(user, PROPHAT_SUICIDE_TIME, Dm.named("pixel_z", 256), Dm.named("alpha", 0));
         // QDEL_IN(user, PROPHAT_SUICIDE_TIME), inline (rules 11.1 (f))

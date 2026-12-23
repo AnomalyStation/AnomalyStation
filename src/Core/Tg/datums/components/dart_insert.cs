@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_dart_insert;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,12 +67,12 @@ public partial class datum_component_dart_insert : datum_component
             return null;
         if (!Dm.truthy(dart.modified))
         {
-            to_chat(user, span_warning(I18n.T("The safety cap prevents you from inserting [] into [].", parent, dart)));
+            to_chat(user, span_warning(I18n.T(Tx.the_safety_cap_prevents_you_from_inserti, parent, dart)));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
         if (HAS_TRAIT(dart, TRAIT_DART_HAS_INSERT))
         {
-            to_chat(user, span_warning(I18n.T("There's already something in [].", dart)));
+            to_chat(user, span_warning(I18n.T(Tx.theres_already_something_in, dart)));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
         Waiting.NoSleep(add_to_dart(dart, user));
@@ -95,7 +96,7 @@ public partial class datum_component_dart_insert : datum_component
         {
             if (!Dm.truthy(await user.transferItemToLoc(parent_item, dart_projectile)))
                 return;
-            to_chat(user, span_notice(I18n.T("You insert [] into [].", parent_item, dart)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into, parent_item, dart)));
         }
         else
             await parent_item.forceMove(dart_projectile);
@@ -141,7 +142,7 @@ public partial class datum_component_dart_insert : datum_component
         if (user != null)
         {
             Waiting.Detach(user.put_in_hands(parent as obj_item));
-            to_chat(user, span_notice(I18n.T("You remove [] from [].", parent, dart)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_from, parent, dart)));
         }
     }
 
@@ -156,7 +157,7 @@ public partial class datum_component_dart_insert : datum_component
     public virtual void on_dart_examine_more(datum source = null, mob user = null, DmList examine_list = null)
     {
         obj_item parent_item = (obj_item)parent;
-        Dm.append(examine_list, span_notice(I18n.T("You can see a [] inserted into it.", parent_item.name)));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.you_can_see_a_inserted_into_it, parent_item.name)));
     }
 
     // tg: code/datums/components/dart_insert.dm:123

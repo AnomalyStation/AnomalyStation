@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_ignites_matches;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,22 +44,22 @@ public partial class datum_element_ignites_matches : datum_element
         if (prob(10))
         {
             user.visible_message(
-                span_warning(I18n.T("[] swipes [] over [], but nothing happens.", user, match, over_what_tp)),
-                span_warning(I18n.T("You swipe [] over [], but it fails to ignite.", match, over_what_fp)));
+                span_warning(I18n.T(Tx.swipes_over_but_nothing_happens, user, match, over_what_tp)),
+                span_warning(I18n.T(Tx.you_swipe_over_but_it_fails_to, match, over_what_fp)));
             return ITEM_INTERACT_SUCCESS;
         }
         if (prob((HAS_TRAIT(user, TRAIT_CLUMSY) || HAS_TRAIT(user, TRAIT_HULK)) ? 33 : 2))
         {
             user.visible_message(
-                span_warning(I18n.T("[] swipes [] over [], accidentally snapping it.", user, match, over_what_tp)),
-                span_warning(I18n.T("You swipe [] over [] too fast, snapping it in half.", match, over_what_fp)));
+                span_warning(I18n.T(Tx.swipes_over_accidentally_snapping_it, user, match, over_what_tp)),
+                span_warning(I18n.T(Tx.you_swipe_over_too_fast_snapping_it, match, over_what_fp)));
             match.snap();
             return ITEM_INTERACT_SUCCESS;
         }
 
         user.visible_message(
-            span_rose(I18n.T("[] swipes [] over [], igniting it.", user, match, over_what_tp)),
-            span_rose(I18n.T("You swipe [] over [], igniting it.", match, over_what_fp)));
+            span_rose(I18n.T(Tx.swipes_over_igniting_it, user, match, over_what_tp)),
+            span_rose(I18n.T(Tx.you_swipe_over_igniting_it, match, over_what_fp)));
         match.matchignite();
         return ITEM_INTERACT_SUCCESS;
     }

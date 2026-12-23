@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_curse_of_hunger;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,9 +72,9 @@ public partial class datum_component_curse_of_hunger : datum_component
         if (!Dm.truthy(awakened))
             return; //we should not reveal we are cursed until equipped
         if (current_health < max_health)
-            examine_list.Add(span_notice(I18n.T("[] looks sick from something it ate.", parent)));
+            examine_list.Add(span_notice(I18n.T(Tx.looks_sick_from_something_it_ate, parent)));
         if (hunger > HUNGER_THRESHOLD_WARNING)
-            examine_list.Add(span_danger(I18n.T("[] hungers for something to eat...", parent)));
+            examine_list.Add(span_danger(I18n.T(Tx.hungers_for_something_to_eat, parent)));
     }
 
     ///signal called from equipping parent
@@ -142,7 +143,7 @@ public partial class datum_component_curse_of_hunger : datum_component
         // tg reads the item's slot_equipment_priority, which most items leave null; only a curse that is not dropdel (the
         // fantasy affix's) gets here, the living duffel bag is deleted when it lets go.
         await cursed_item.AddElement(typeof(datum_element_cursed), cursed_item.slot_equipment_priority[1]);
-        cursed_item.visible_message(span_warning(I18n.T("[] begins to move on [] own...", cursed_item, cursed_item.p_their())));
+        cursed_item.visible_message(span_warning(I18n.T(Tx.begins_to_move_on_own, cursed_item, cursed_item.p_their())));
     }
 
     // tg: code/datums/components/curse_of_hunger.dm:109
@@ -175,15 +176,15 @@ public partial class datum_component_curse_of_hunger : datum_component
             {
                 object sick_word = pick("queasy", "sick", "iffy", "unwell");
                 cursed.visible_message(
-                    span_notice(I18n.T("[] eats something from [], and looks [] afterwards!", cursed_item, cursed, sick_word)),
-                    span_notice(I18n.T("[] eats your [] to sate [] hunger, and looks [] afterwards!", cursed_item, food.name, cursed_item.p_their(), sick_word)));
+                    span_notice(I18n.T(Tx.eats_something_from_and_looks_afterwards, cursed_item, cursed, sick_word)),
+                    span_notice(I18n.T(Tx.eats_your_to_sate_hunger_and_looks, cursed_item, food.name, cursed_item.p_their(), sick_word)));
                 current_health--;
             }
             else
             {
                 cursed.visible_message(
-                    span_warning(I18n.T("[] eats something from [] to sate [] hunger.", cursed_item, cursed, cursed_item.p_their())),
-                    span_warning(I18n.T("[] eats your [] to sate [] hunger.", cursed_item, food.name, cursed_item.p_their())));
+                    span_warning(I18n.T(Tx.eats_something_from_to_sate_hunger, cursed_item, cursed, cursed_item.p_their())),
+                    span_warning(I18n.T(Tx.eats_your_to_sate_hunger, cursed_item, food.name, cursed_item.p_their())));
             }
             Waiting.NoSleep(cursed.temporarilyRemoveItemFromInventory(food, force: TRUE));
             qdel(food);
@@ -193,13 +194,13 @@ public partial class datum_component_curse_of_hunger : datum_component
         ///no food found, but you're dead: it bites you slightly, and doesn't regain health.
         if (Dm.eq(cursed.stat, DEAD))
         {
-            cursed.visible_message(span_danger(I18n.T("[] nibbles on [].", cursed_item, cursed)), span_userdanger(I18n.T("[] nibbles on you!", cursed_item)));
+            cursed.visible_message(span_danger(I18n.T(Tx.nibbles_on, cursed_item, cursed)), span_userdanger(I18n.T(Tx.nibbles_on_you, cursed_item)));
             Waiting.NoSleep(cursed.apply_damage(10, BRUTE, BODY_ZONE_CHEST));
             return null;
         }
 
         ///no food found: it bites you and regains some health.
-        cursed.visible_message(span_danger(I18n.T("[] bites []!", cursed_item, cursed)), span_userdanger(I18n.T("[] bites you to sate [] hunger!", cursed_item, cursed_item.p_their())));
+        cursed.visible_message(span_danger(I18n.T(Tx.bites, cursed_item, cursed)), span_userdanger(I18n.T(Tx.bites_you_to_sate_hunger, cursed_item, cursed_item.p_their())));
         Waiting.NoSleep(cursed.apply_damage(60, BRUTE, BODY_ZONE_CHEST, wound_bonus: -20, exposed_wound_bonus: 20));
         current_health = min(current_health + 1, max_health);
         return null;

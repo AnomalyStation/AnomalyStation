@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_part_replacer;
 
 namespace Anomaly.Core.Tg;
 
@@ -139,7 +140,7 @@ public partial class obj_item_storage_part_replacer_bluespace : obj_item_storage
             {
                 Waiting.NoSleep(target_holder.force_stop_reacting());
                 Waiting.NoSleep(target_holder.clear_reagents());
-                to_chat(usr, span_notice(I18n.T("[] churns as [] has its reagents emptied into bluespace.", this, inserted_component)));
+                to_chat(usr, span_notice(I18n.T(Tx.churns_as_has_its_reagents_emptied_into, this, inserted_component)));
             }
             RegisterSignal(target_holder, COMSIG_REAGENTS_PRE_ADD_REAGENT, nameof(on_insered_component_reagent_pre_add));
         }

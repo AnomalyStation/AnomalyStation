@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_tendril_tendril_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -200,7 +201,7 @@ public partial class obj_projectile_tentacle_lash : obj_projectile
         if (HAS_TRAIT(victim, TRAIT_TENTACLE_IMMUNE) || Dm.truthy(Dm.bitand(victim.SEND_SIGNAL(COMSIG_TENDRIL_TENTACLED_GRABBED, Dm.list(victim)), COMPONENT_TENDRIL_CANCEL_TENTACLE_GRAB)))
             return;
 
-        to_chat(victim, span_userdanger(I18n.T("You're snatched by []'s tentacles!", firer)));
+        to_chat(victim, span_userdanger(I18n.T(Tx.youre_snatched_by_s_tentacles, firer)));
         await victim.apply_damage(snatch_damage, BRUTE, BODY_ZONE_CHEST, wound_bonus: CANT_WOUND);
         if (QDELETED(victim))
         {

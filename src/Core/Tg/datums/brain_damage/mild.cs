@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_brain_damage_mild;
 
 namespace Anomaly.Core.Tg;
 
@@ -141,11 +142,11 @@ public partial class datum_brain_trauma_mild_concussion : datum_brain_trauma_mil
                     await owner.adjust_slurring(1 * MINUTES);
                     break;
                 case 10:
-                    to_chat(owner, span_notice(I18n.T("You forget for a moment what you were doing.")));
+                    to_chat(owner, span_notice(I18n.T(Tx.you_forget_for_a_moment_what_you)));
                     await owner.Stun(20);
                     break;
                 case 11:
-                    to_chat(owner, span_warning(I18n.T("You faint.")));
+                    to_chat(owner, span_warning(I18n.T(Tx.you_faint)));
                     await owner.Unconscious(80);
                     break;
             }
@@ -190,7 +191,7 @@ public partial class datum_brain_trauma_mild_muscle_weakness : datum_brain_traum
             fall_chance += 2;
         if (SPT_PROB(0.5f * fall_chance, seconds_per_tick) && owner.body_position == STANDING_UP)
         {
-            to_chat(owner, span_warning(I18n.T("Your leg gives out!")));
+            to_chat(owner, span_warning(I18n.T(Tx.your_leg_gives_out)));
             await owner.Paralyze(35);
         }
 
@@ -200,12 +201,12 @@ public partial class datum_brain_trauma_mild_muscle_weakness : datum_brain_traum
             obj_item I = owner.get_active_held_item() as obj_item;
             drop_chance += Dm.num(I.w_class);
             if (SPT_PROB(0.5f * drop_chance, seconds_per_tick) && Dm.truthy(await owner.dropItemToGround(I)))
-                to_chat(owner, span_warning(I18n.T("You drop []!", I)));
+                to_chat(owner, span_warning(I18n.T(Tx.you_drop, I)));
         }
 
         else if (SPT_PROB(1.5f, seconds_per_tick))
         {
-            to_chat(owner, span_warning(I18n.T("You feel a sudden weakness in your muscles!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_sudden_weakness_in_your)));
             await owner.adjust_stamina_loss(50);
         }
         await base.on_life(seconds_per_tick);
@@ -240,7 +241,7 @@ public partial class datum_brain_trauma_mild_nervous_cough : datum_brain_trauma_
         {
             if (prob(5))
             {
-                to_chat(owner, span_warning(Dm.text("[]", pick(I18n.T("You have a coughing fit!"), I18n.T("You can't stop coughing!")))));
+                to_chat(owner, span_warning(Dm.text("[]", pick(I18n.T(Tx.you_have_a_coughing_fit), I18n.T(Tx.you_cant_stop_coughing)))));
                 await owner.Immobilize(20);
                 await owner.emote("cough");
                 _addtimer(Dm.@new<datum_callback>(owner, nameof(mob.emote), "cough"), 0.6f * SECONDS, file: "code/datums/brain_damage/mild.dm", line: 200);
@@ -409,7 +410,7 @@ public partial class datum_brain_trauma_mild_possessive : datum_brain_trauma_mil
 
         ADD_TRAIT(my_thing, TRAIT_NODROP, TRAUMA_TRAIT);
         RegisterSignals(my_thing, Dm.list(COMSIG_ITEM_DROPPED, COMSIG_MOVABLE_MOVED), nameof(clear_trait));
-        to_chat(owner, span_warning(I18n.T("You feel a need to keep [] close...", my_thing)));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_need_to_keep_close, my_thing)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(relax), my_thing), rand(30 * SECONDS, 3 * MINUTES), TIMER_DELETE_ME, file: "code/datums/brain_damage/mild.dm", line: 329);
         await DmTask.CompletedTask;
     }
@@ -420,7 +421,7 @@ public partial class datum_brain_trauma_mild_possessive : datum_brain_trauma_mil
         if (QDELETED(my_thing))
             return;
         if (HAS_TRAIT_FROM_ONLY(my_thing, TRAIT_NODROP, TRAUMA_TRAIT)) // in case something else adds nodrop, somehow?
-            to_chat(owner, span_notice(I18n.T("You feel more comfortable letting go of [].", my_thing)));
+            to_chat(owner, span_notice(I18n.T(Tx.you_feel_more_comfortable_letting_go_of, my_thing)));
         clear_trait(my_thing);
     }
 

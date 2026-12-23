@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_experimental_cloner_experimental_cloner_pod;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,7 +67,7 @@ public partial class obj_machinery_experimental_cloner : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(running))
-            Dm.append(ref dot, span_notice(I18n.T("You can see a shape forming in the murky liquid.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_see_a_shape_forming_in)));
         return dot;
     }
 
@@ -95,11 +96,11 @@ public partial class obj_machinery_experimental_cloner : obj_machinery
 
         if (!Dm.truthy(tool.tool_start_check(user, amount: 5)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You start slicing \\the [] apart.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_slicing_apart, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS, amount: 5, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
         await deconstruct(disassembled: TRUE);
-        to_chat(user, span_notice(I18n.T("You slice \\the [] apart.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_slice_apart, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -108,7 +109,7 @@ public partial class obj_machinery_experimental_cloner : obj_machinery
     {
         await DmTask.CompletedTask;
         (tool as obj_item_multitool).set_buffer(this);
-        balloon_alert(user, I18n.T("frequency stored"));
+        balloon_alert(user, I18n.T(Tx.frequency_stored));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -168,7 +169,7 @@ public partial class obj_machinery_experimental_cloner : obj_machinery
             checked_target: result,
             ignore_category: POLL_IGNORE_EXPERIMENTAL_CLONER,
             alert_pic: result,
-            role_name_text: I18n.T("Clone of []", loaded_record.name),
+            role_name_text: I18n.T(Tx.clone_of, loaded_record.name),
             announce_chosen: TRUE) as mob;
 
         awaiting_ghost = FALSE;
@@ -184,7 +185,7 @@ public partial class obj_machinery_experimental_cloner : obj_machinery
 
         chosen_one.log_message(Dm.text("took control of experimental clone of [].", result), LOG_GAME);
         result.PossessByPlayer(chosen_one.ckey);
-        to_chat(result, span_boldnotice(I18n.T("You are []! You aren't quite sure where you are or how you got here, though.", loaded_record.name)));
+        to_chat(result, span_boldnotice(I18n.T(Tx.you_are_you_arent_quite_sure_where, loaded_record.name)));
         object policy = get_policy(ROLE_EXPERIMENTAL_CLONER);
         if (Dm.truthy(policy))
             to_chat(result, span_notice(Dm.str(policy)));

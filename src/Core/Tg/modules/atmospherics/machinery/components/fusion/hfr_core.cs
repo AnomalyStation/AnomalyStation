@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_fusion_hfr_core;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,7 +106,7 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus_core
     {
         internal_pressure = max(Dm.num(internal_fusion.return_pressure()), Dm.num(moderator_internal.return_pressure()));
         if (Dm.truthy(internal_pressure))
-            await say(I18n.T("WARNING - Core can contain hazardous gases, deconstruct with caution!"));
+            await say(I18n.T(Tx.warning_core_can_contain_hazardous_gases));
         return await base.crowbar_deconstruction_act(user, tool, internal_pressure);
     }
 }

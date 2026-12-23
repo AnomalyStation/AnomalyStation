@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_radio_intercom;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,30 +42,30 @@ public partial class obj_item_radio_intercom : obj_item_radio
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use [] when nearby to speak into it.", MODE_TOKEN_INTERCOM)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_when_nearby_to_speak_into_it, MODE_TOKEN_INTERCOM)));
         if (!Dm.truthy(unscrewed))
-            Dm.append(ref dot, span_notice(I18n.T("It's <b>screwed</b> and secured to the wall.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_screwed_and_secured_to_the_wall)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It's <i>unscrewed</i> from the wall, and can be <b>detached</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_unscrewed_from_the_wall_and_can)));
 
         if (Dm.truthy(anonymize))
-            Dm.append(ref dot, span_notice(I18n.T("Speaking through this intercom will anonymize your voice.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.speaking_through_this_intercom_will_anon)));
 
         if (Dm.eq(freqlock, RADIO_FREQENCY_UNLOCKED))
         {
             if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) && Dm.eq(Dm.initial(this, (obj_item_radio_intercom p) => p.freqlock), RADIO_FREQENCY_EMAGGABLE_LOCK))
-                Dm.append(ref dot, span_warning(I18n.T("Its frequency lock has been shorted...")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_frequency_lock_has_been_shorted)));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("It has a frequency lock set to [].", Dm.num(frequency) / 10)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_a_frequency_lock_set_to, Dm.num(frequency) / 10)));
 
         if (Dm.eq(keylock, RADIO_KEYSLOT_UNLOCKED))
         {
             if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) && Dm.eq(Dm.initial(this, (obj_item_radio_intercom p) => p.keylock), RADIO_KEYSLOT_EMAGGABLE_LOCK))
-                Dm.append(ref dot, span_warning(I18n.T("Its keyslot's security screws have been uplifted...")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_keyslots_security_screws_have_been_u)));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("The screws in its keyslot are [], preventing the removal of its encryption key[].", Dm.eq(keylock, RADIO_KEYSLOT_LOCKED) ? "stripped" : "fastened tight", Dm.eq(keylock, RADIO_KEYSLOT_LOCKED) ? "" : " without some kind of magnet")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_screws_in_its_keyslot_are_preventing, Dm.eq(keylock, RADIO_KEYSLOT_LOCKED) ? "stripped" : "fastened tight", Dm.eq(keylock, RADIO_KEYSLOT_LOCKED) ? "" : " without some kind of magnet")));
         return dot;
     }
 
@@ -93,20 +94,20 @@ public partial class obj_item_radio_intercom : obj_item_radio
     {
         if (Dm.truthy(unscrewed))
         {
-            user.visible_message(span_notice(I18n.T("[] starts tightening []'s screws...", user, this)), span_notice(I18n.T("You start screwing in []...", this)));
+            user.visible_message(span_notice(I18n.T(Tx.starts_tightening_s_screws, user, this)), span_notice(I18n.T(Tx.you_start_screwing_in, this)));
             if (Dm.truthy(await tool.use_tool(this, user, 30, volume: 50)))
             {
-                user.visible_message(span_notice(I18n.T("[] tightens []'s screws!", user, this)), span_notice(I18n.T("You tighten []'s screws.", this)));
+                user.visible_message(span_notice(I18n.T(Tx.tightens_s_screws, user, this)), span_notice(I18n.T(Tx.you_tighten_s_screws, this)));
                 unscrewed = FALSE;
                 update_appearance(UPDATE_OVERLAYS);
             }
         }
         else
         {
-            user.visible_message(span_notice(I18n.T("[] starts loosening []'s screws...", user, this)), span_notice(I18n.T("You start unscrewing []...", this)));
+            user.visible_message(span_notice(I18n.T(Tx.starts_loosening_s_screws, user, this)), span_notice(I18n.T(Tx.you_start_unscrewing, this)));
             if (Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
             {
-                user.visible_message(span_notice(I18n.T("[] loosens []'s screws!", user, this)), span_notice(I18n.T("You unscrew [], loosening it from the wall.", this)));
+                user.visible_message(span_notice(I18n.T(Tx.loosens_s_screws, user, this)), span_notice(I18n.T(Tx.you_unscrew_loosening_it_from_the_wall, this)));
                 unscrewed = TRUE;
                 update_appearance(UPDATE_OVERLAYS);
             }
@@ -127,14 +128,14 @@ public partial class obj_item_radio_intercom : obj_item_radio
     {
         if (!Dm.truthy(unscrewed))
         {
-            to_chat(user, span_warning(I18n.T("You need to unscrew [] from the wall first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_unscrew_from_the_wall, this)));
             return ITEM_INTERACT_BLOCKING;
         }
-        user.visible_message(span_notice(I18n.T("[] starts unsecuring []...", user, this)), span_notice(I18n.T("You start unsecuring []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_unsecuring, user, this)), span_notice(I18n.T(Tx.you_start_unsecuring, this)));
         tool.play_tool_sound(this);
         if (Dm.truthy(await tool.use_tool(this, user, 80)))
         {
-            user.visible_message(span_notice(I18n.T("[] unsecures []!", user, this)), span_notice(I18n.T("You detach [] from the wall.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.unsecures, user, this)), span_notice(I18n.T(Tx.you_detach_from_the_wall, this)));
             playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
             await deconstruct(TRUE);
         }

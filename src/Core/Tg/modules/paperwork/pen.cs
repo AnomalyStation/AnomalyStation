@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_pen;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_item_pen : obj_item
     public virtual object on_transform(obj_item source = null, mob user = null, object active = null)
     {
         if (user != null)
-            balloon_alert(user, I18n.T("clicked"));
+            balloon_alert(user, I18n.T(Tx.clicked));
         playsound(this, Dm.resource("sound/items/pen_click.ogg"), 30, TRUE, -3);
         icon_state = Dm.text("[][]", Dm.initial(this, nameof(icon_state)), Dm.truthy(active) ? "_retracted" : "");
         update_appearance(UPDATE_ICON);
@@ -106,7 +107,7 @@ public partial class obj_item_pen : obj_item
     // tg: code/modules/paperwork/pen.dm:105
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is scribbling numbers all over []self with []! It looks like [] trying to commit sudoku...", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_scribbling_numbers_all_over_self_with, user, user.p_them(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -115,14 +116,14 @@ public partial class obj_item_pen : obj_item
     {
         if (loc != user)
         {
-            to_chat(user, span_warning(I18n.T("You must be holding the pen to continue!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_holding_the_pen_to)));
             return CLICK_ACTION_BLOCKING;
         }
-        object deg = await tgui_input_number(user, I18n.T("What angle would you like to rotate the pen head to? (0-360)"), I18n.T("Rotate Pen Head"), max_value: 360);
+        object deg = await tgui_input_number(user, I18n.T(Tx.what_angle_would_you_like_to_rotate), I18n.T(Tx.rotate_pen_head), max_value: 360);
         if (deg == null || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)) || loc != user)
             return CLICK_ACTION_BLOCKING;
         degrees = Dm.num(deg);
-        to_chat(user, span_notice(I18n.T("You rotate the top of the pen to [] degrees.", deg)));
+        to_chat(user, span_notice(I18n.T(Tx.you_rotate_the_top_of_the_pen, deg)));
         if (Dm.truthy(this._listen_lookup?[COMSIG_PEN_ROTATED]))
             this._SendSignal(COMSIG_PEN_ROTATED, Dm.list(this, deg, user));
         return CLICK_ACTION_SUCCESS;
@@ -135,8 +136,8 @@ public partial class obj_item_pen : obj_item
             return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
         if (!Dm.truthy(target_mob.try_inject(user, injection_flags: INJECT_TRY_SHOW_ERROR_MESSAGE)))
             return FALSE;
-        to_chat(user, span_warning(I18n.T("You stab [] with the pen.", target_mob)));
-        to_chat(target_mob, span_danger(I18n.T("You feel a tiny prick!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_stab_with_the_pen, target_mob)));
+        to_chat(target_mob, span_danger(I18n.T(Tx.you_feel_a_tiny_prick)));
         log_combat(user, target_mob, "stabbed", this);
         return TRUE;
     }
@@ -182,9 +183,9 @@ public partial class obj_item_pen_fourcolor : obj_item_pen
                 colour = COLOR_BLACK;
                 break;
         }
-        to_chat(user, span_notice(I18n.T("\\The [] will now write in [].", this, chosen_color)));
-        desc = I18n.T("It's a fancy four-color ink pen, set to [].", chosen_color);
-        balloon_alert(user, I18n.T("clicked"));
+        to_chat(user, span_notice(I18n.T(Tx.will_now_write_in, this, chosen_color)));
+        desc = I18n.T(Tx.its_a_fancy_four_color_ink_pen, chosen_color);
+        balloon_alert(user, I18n.T(Tx.clicked));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 30, TRUE, -3);
         return dot;
     }
@@ -395,9 +396,9 @@ public partial class obj_item_pen_edagger : obj_item_pen
         playsound(source, Dm.resource("sound/items/weapons/saberoff.ogg"), 5, TRUE);
         UnregisterSignal(source, Dm.list(COMSIG_ITEM_UNEMBEDDED, COMSIG_ITEM_FAILED_EMBED));
         victim.visible_message(
-            message: span_warning(I18n.T("The blade of the [] retracts as \\the [] is removed from []!", hidden_name, source, victim)),
-            self_message: span_warning(I18n.T("The blade of the [] retracts as \\the [] is removed from you!", hidden_name, source)),
-            blind_message: span_warning(I18n.T("You hear an energy blade retract!")),
+            message: span_warning(I18n.T(Tx.the_blade_of_the_retracts_as_is, hidden_name, source, victim)),
+            self_message: span_warning(I18n.T(Tx.the_blade_of_the_retracts_as_is_2, hidden_name, source)),
+            blind_message: span_warning(I18n.T(Tx.you_hear_an_energy_blade_retract)),
             vision_distance: 1);
     }
 
@@ -405,10 +406,10 @@ public partial class obj_item_pen_edagger : obj_item_pen
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         if (HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE))
-            user.visible_message(span_suicide(I18n.T("[] forcefully rams the pen into their mouth!", user)));
+            user.visible_message(span_suicide(I18n.T(Tx.forcefully_rams_the_pen_into_their_mouth, user)));
         else
         {
-            user.visible_message(span_suicide(I18n.T("[] is holding a pen up to their mouth! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_holding_a_pen_up_to_their, user, user.p_theyre())));
             await attack_self(user);
         }
         return BRUTELOSS;
@@ -445,7 +446,7 @@ public partial class obj_item_pen_edagger : obj_item_pen
         }
 
         if (user != null)
-            balloon_alert(user, I18n.T("[] []", hidden_name, Dm.truthy(active) ? I18n.T("active") : I18n.T("concealed")));
+            balloon_alert(user, I18n.T(Tx.text, hidden_name, Dm.truthy(active) ? I18n.T(Tx.active) : I18n.T(Tx.concealed)));
         playsound(this, Dm.truthy(active) ? Dm.resource("sound/items/weapons/saberon.ogg") : Dm.resource("sound/items/weapons/saberoff.ogg"), 5, TRUE);
         Waiting.NoSleep(set_light_on(active));
         return COMPONENT_NO_DEFAULT_MESSAGE;
@@ -529,7 +530,7 @@ public partial class obj_item_pen_screwdriver : obj_item_pen
     public override object on_transform(obj_item source = null, mob user = null, object active = null)
     {
         if (user != null)
-            balloon_alert(user, Dm.truthy(active) ? I18n.T("extended") : I18n.T("retracted"));
+            balloon_alert(user, Dm.truthy(active) ? I18n.T(Tx.extended) : I18n.T(Tx.retracted));
         playsound(this, Dm.resource("sound/items/weapons/batonextend.ogg"), 50, TRUE);
 
         if (!Dm.truthy(active))
@@ -565,7 +566,7 @@ public partial class obj_item_pen_red_security : obj_item_pen_red
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("To initiate the surrender prompt, simply click on an individual within your proximity.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.to_initiate_the_surrender_prompt_simply)));
         return dot;
     }
 
@@ -575,7 +576,7 @@ public partial class obj_item_pen_red_security : obj_item_pen_red
     {
         if (!(holosign_cooldown <= world.time)) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline
         {
-            balloon_alert(user, I18n.T("not ready!"));
+            balloon_alert(user, I18n.T(Tx.not_ready));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -586,7 +587,7 @@ public partial class obj_item_pen_red_security : obj_item_pen_red
             return ITEM_INTERACT_BLOCKING;
 
         await living_target.apply_status_effect(typeof(datum_status_effect_surrender_timed));
-        to_chat(living_target, span_userdanger(I18n.T("[] requests your immediate surrender! You are given 30 seconds to comply!", user)));
+        to_chat(living_target, span_userdanger(I18n.T(Tx.requests_your_immediate_surrender_you_ar, user)));
         Dm.@new<obj_effect_temp_visual_security_holosign>(target_turf, user); //produce a holographic glow
         holosign_cooldown = world.time + 30 * SECONDS; // COOLDOWN_START
         return ITEM_INTERACT_SUCCESS;
@@ -604,7 +605,7 @@ public partial class obj_effect_temp_visual_security_holosign : obj_effect_temp_
         object dot = base.Initialize(mapload, __extra);
         playsound(loc as atom, Dm.resource("sound/machines/chime.ogg"), 50, FALSE); //make some noise!
         if (Dm.truthy(creator))
-            visible_message(span_danger(I18n.T("[] created a security hologram!", creator)));
+            visible_message(span_danger(I18n.T(Tx.created_a_security_hologram, creator)));
         return dot;
     }
 }
@@ -617,7 +618,7 @@ public partial class datum_atom_skin_cap_pen : datum_atom_skin
     public override void apply(atom apply_to = null, mob user = null)
     {
         base.apply(apply_to, user);
-        apply_to.desc = I18n.T("It's an expensive [] fountain pen. The nib is quite sharp.", preview_name);
+        apply_to.desc = I18n.T(Tx.its_an_expensive_fountain_pen_the_nib, preview_name);
         apply_to.update_desc();
     }
 

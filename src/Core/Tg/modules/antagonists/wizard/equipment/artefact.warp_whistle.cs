@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_artefact_warp_whistle;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_item_warp_whistle : obj_item
     {
         if (whistler != null)
         {
-            to_chat(user, span_warning(I18n.T("[] is on cooldown.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_on_cooldown, this)));
             return DmTask<object>.FromResult(null);
         }
         whistler = user as mob_living;

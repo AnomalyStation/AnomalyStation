@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_orbiter;
 
 namespace Anomaly.Core.Tg;
 
@@ -168,7 +169,7 @@ public partial class datum_component_orbiter : datum_component
         }
 
         await orbiter.abstract_move(get_turf(parent));
-        to_chat(orbiter, span_notice(I18n.T("Now orbiting [].", parent)));
+        to_chat(orbiter, span_notice(I18n.T(Tx.now_orbiting, parent)));
     }
 
     // tg: code/datums/components/orbiter.dm:118
@@ -300,7 +301,7 @@ public partial class atom_movable : atom
         if (HAS_TRAIT(A, TRAIT_ORBITING_FORBIDDEN))
         {
             // Stealth-mins have an empty name, don't want "You cannot orbit   at this time."
-            to_chat(this, span_notice(I18n.T("You cannot orbit [] at this time.", Dm.truthy(Dm.text("[]", A)) ? Dm.text("[]", A) : "them")));
+            to_chat(this, span_notice(I18n.T(Tx.you_cannot_orbit_at_this_time, Dm.truthy(Dm.text("[]", A)) ? Dm.text("[]", A) : "them")));
             return null;
         }
         orbit_target = A;

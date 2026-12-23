@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_mobs_meteors;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_action_cooldown_mob_cooldown_meteors : datum_action_c
     {
         if (target == null)
             return;
-        target.visible_message(span_boldwarning(I18n.T("Fire rains from the sky!")));
+        target.visible_message(span_boldwarning(I18n.T(Tx.fire_rains_from_the_sky)));
         turf targetturf = get_turf(target);
         foreach (object turf__it in Dm.each(RANGE_TURFS(9, targetturf)))
         {

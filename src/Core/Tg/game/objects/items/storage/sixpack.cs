@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_sixpack;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_storage_cans : obj_item_storage
     // tg: code/game/objects/items/storage/sixpack.dm:13
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins popping open a final cold one with the boys! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_popping_open_a_final_cold_one, user, user.p_theyre())));
         return BRUTELOSS;
     }
 

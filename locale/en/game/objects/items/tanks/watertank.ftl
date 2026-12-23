@@ -1,0 +1,15 @@
+the-watertank-must-be-worn-properly-to = The watertank must be worn properly to use!
+you-need-a-free-hand-to-hold = You need a free hand to hold the mister!
+nozzle-snaps-back = nozzle snaps back
+you-the-nozzle-youll-now-use-units = You { $a1 } the nozzle. You'll now use { $a2 } units per spray.
+switched-to-resin-launcher = switched to resin launcher
+switched-to-resin-foam = switched to resin foam
+switched-to-fire-extinguisher = switched to fire extinguisher
+not-enough-water = not enough water!
+still-recharging = still recharging!
+too-far = too far!
+already-has-resin = already has resin!
+still-being-synthesized = still being synthesized!
+the-chemtank-needs-to-be-on-your = The chemtank needs to be on your back before you can activate it!
+turns-on = { $a1 } turns on.
+turns-off = { $a1 } turns off.

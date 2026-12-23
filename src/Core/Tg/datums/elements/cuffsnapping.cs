@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_cuffsnapping;
 
 namespace Anomaly.Core.Tg;
 
@@ -117,7 +118,7 @@ public partial class datum_element_cuffsnapping : datum_element
         if (cuffs == null)
             return NONE;
 
-        if (Dm.truthy(check_cuffs_strength(cutter, target, cutter_user, cuffs, span_notice(I18n.T("[] tries to cut through []'s restraints with [], but fails!", cutter_user, target, cutter)))))
+        if (Dm.truthy(check_cuffs_strength(cutter, target, cutter_user, cuffs, span_notice(I18n.T(Tx.tries_to_cut_through_s_restraints_with, cutter_user, target, cutter)))))
             Waiting.Detach(do_cuffsnap_target(cutter, carbon_target, cutter_user, cuffs));
 
         return COMPONENT_SKIP_ATTACK;
@@ -139,12 +140,12 @@ public partial class datum_element_cuffsnapping : datum_element
     // tg: code/datums/elements/cuffsnapping.dm:126
     public virtual async DmTask try_cuffsnap_item(obj_item cutter = null, mob_living target = null, mob_living cutter_user = null, obj_item cuffed = null, obj_item_restraints_handcuffs cuffs = null)
     {
-        if (!Dm.truthy(check_cuffs_strength(cutter, target, cutter_user, cuffs, span_notice(I18n.T("[] tries to cut through the restraints binding [] to [], but fails!", cutter_user, cuffed, target)))))
+        if (!Dm.truthy(check_cuffs_strength(cutter, target, cutter_user, cuffs, span_notice(I18n.T(Tx.tries_to_cut_through_the_restraints_bind, cutter_user, cuffed, target)))))
             return;
 
         log_combat(cutter_user, target, Dm.text("cut or tried to cut restraints binding [] to", cuffed));
 
-        await do_snip_snap(cutter, target, cutter_user, cuffs, span_notice(I18n.T("[] cuts the restraints binding [] to [] with []!", cutter_user, cuffed, target, cutter)));
+        await do_snip_snap(cutter, target, cutter_user, cuffs, span_notice(I18n.T(Tx.cuts_the_restraints_binding_to_with, cutter_user, cuffed, target, cutter)));
     }
 
     ///Called when a player tries to remove the cuffs restraining another mob.
@@ -155,7 +156,7 @@ public partial class datum_element_cuffsnapping : datum_element
             return;
         log_combat(cutter_user, target, Dm.text("cut or tried to cut []'s cuffs", target), cutter);
 
-        await do_snip_snap(cutter, target, cutter_user, cuffs, span_notice(I18n.T("[] cuts []'s restraints with []!", cutter_user, target, cutter)));
+        await do_snip_snap(cutter, target, cutter_user, cuffs, span_notice(I18n.T(Tx.cuts_s_restraints_with, cutter_user, target, cutter)));
     }
 
     ///The proc responsible for the very timed action that deletes the cuffs

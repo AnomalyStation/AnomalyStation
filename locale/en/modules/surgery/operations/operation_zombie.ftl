@@ -1,0 +1,11 @@
+the-limb-must-have-a-brain-present = the limb must have a brain present
+the-patient-or-tool-must-contain-1u = the patient or tool must contain >1u { $a1 }
+the-limb-must-not-already-have-a = the limb must not already have a Romerol tumor
+you-begin-to-grow-a-romerol-tumor = You begin to grow a romerol tumor in { $a1 }'s brain...
+begins-to-tinker-with-s-brain = { $a1 } begins to tinker with { $a2 }'s brain...
+begins-to-perform-surgery-on-s-brain = { $a1 } begins to perform surgery on { $a2 }'s brain.
+your-head-pounds-with-unimaginable-pain = Your head pounds with unimaginable pain!
+you-succeed-in-growing-a-romerol-tumor = You succeed in growing a romerol tumor in { $a1 }'s brain.
+successfully-grows-a-romerol-tumor-in-s = { $a1 } successfully grows a romerol tumor in { $a2 }'s brain!
+completes-the-surgery-on-s-brain = { $a1 } completes the surgery on { $a2 }'s brain.
+your-head-goes-totally-numb-for-a = Your head goes totally numb for a moment, the pain is overwhelming!

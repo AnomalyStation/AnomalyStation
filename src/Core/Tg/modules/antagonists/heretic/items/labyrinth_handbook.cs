@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_labyrinth_handbook;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_effect_forcefield_wizard_heretic : obj_effect_forcefiel
             return dot;
         var throwtarget = get_edge_target_turf(loc as atom, get_dir(loc as atom, get_step_away(living, loc)));
         Waiting.NoSleep(living.safe_throw_at(throwtarget as atom, 10, 10, this, force: MOVE_FORCE_EXTREMELY_STRONG));
-        visible_message(span_danger(I18n.T("[] repulses [] in a storm of paper!", this, living)));
+        visible_message(span_danger(I18n.T(Tx.repulses_in_a_storm_of_paper, this, living)));
         return dot;
     }
 }
@@ -44,8 +45,8 @@ public partial class obj_item_heretic_labyrinth_handbook : obj_item
         var result = await base.examine(user, __extra) as DmList;
         if (!IS_HERETIC_OR_MONSTER(user))
             return result;
-        Dm.append(result, span_hypnophrase(I18n.T("Materializes a barrier upon any tile in sight, which only you can pass through. Lasts 8 seconds.")));
-        Dm.append(result, span_notice(I18n.T("It has <b>[]</b> charge\\s remaining.", charges)));
+        Dm.append(result, span_hypnophrase(I18n.T(Tx.materializes_a_barrier_upon_any_tile_in)));
+        Dm.append(result, span_notice(I18n.T(Tx.it_has_charge_remaining, charges)));
         return result;
     }
 
@@ -64,7 +65,7 @@ public partial class obj_item_heretic_labyrinth_handbook : obj_item
         {
             if (user is mob_living_carbon_human human_user)
             {
-                to_chat(human_user, span_userdanger(I18n.T("Your mind burns as you stare deep into the book, a headache setting in like your brain is on fire!")));
+                to_chat(human_user, span_userdanger(I18n.T(Tx.your_mind_burns_as_you_stare_deep)));
                 await human_user.adjust_organ_loss(ORGAN_SLOT_BRAIN, 30, 190);
                 await human_user.add_mood_event("gates_of_mansus", typeof(datum_mood_event_gates_of_mansus));
                 await human_user.dropItemToGround(this);
@@ -74,17 +75,17 @@ public partial class obj_item_heretic_labyrinth_handbook : obj_item
 
         if (charges <= 0)
         {
-            balloon_alert(user, I18n.T("no charges!"));
+            balloon_alert(user, I18n.T(Tx.no_charges));
             return ITEM_INTERACT_BLOCKING;
         }
 
         var turf_target = get_turf(interacting_with);
         if (Dm.locate_type(barrier_type, turf_target.contents) != null)
         {
-            user.balloon_alert(user, I18n.T("already occupied!"));
+            user.balloon_alert(user, I18n.T(Tx.already_occupied));
             return ITEM_INTERACT_BLOCKING;
         }
-        turf_target.visible_message(span_warning(I18n.T("A storm of paper materializes!")));
+        turf_target.visible_message(span_warning(I18n.T(Tx.a_storm_of_paper_materializes)));
         Dm.@new<obj_effect_temp_visual_paper_scatter>(turf_target);
         playsound(turf_target, Dm.resource("sound/effects/magic/smoke.ogg"), 30);
         Dm.@new(barrier_type, turf_target, user);

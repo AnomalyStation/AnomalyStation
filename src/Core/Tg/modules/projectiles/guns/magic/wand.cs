@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wand;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_gun_magic_wand : obj_item_gun_magic
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         var result = await base.examine(user, __extra);
-        Dm.append(ref result, Dm.eq(charges, 1) ? I18n.T("Has one charge remaining.") : I18n.T("Has [] charges remaining.", charges));
+        Dm.append(ref result, Dm.eq(charges, 1) ? I18n.T(Tx.has_one_charge_remaining) : I18n.T(Tx.has_charges_remaining, charges));
         return result;
     }
 
@@ -55,7 +56,7 @@ public partial class obj_item_gun_magic_wand : obj_item_gun_magic
         {
             if (Dm.truthy(no_den_usage) && get_area(user) is area_centcom_wizard_station)
             {
-                to_chat(user, span_warning(I18n.T("You know better than to violate the security of The Den, best wait until you leave to use [].", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_know_better_than_to_violate_the, this)));
                 return FALSE;
             }
             await zap_self(user);
@@ -71,7 +72,7 @@ public partial class obj_item_gun_magic_wand : obj_item_gun_magic
     // tg: code/modules/projectiles/guns/magic/wand.dm:60
     public virtual async DmTask zap_self(mob_living user = null, float? suicide = null)
     {
-        user.visible_message(span_danger(I18n.T("[] zaps []self with [].", user, user.p_them(), this)));
+        user.visible_message(span_danger(I18n.T(Tx.zaps_self_with, user, user.p_them(), this)));
         playsound(user, fire_sound, 50, TRUE);
         user.log_message(Dm.text("zapped []self with a <b>[]</b>", user.p_them(), this), LOG_ATTACK);
     }

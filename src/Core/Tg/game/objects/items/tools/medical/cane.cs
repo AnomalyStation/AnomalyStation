@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_medical_cane;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,7 +82,7 @@ public partial class obj_item_cane_white : obj_item_cane
     public virtual object on_transform(obj_item source = null, mob_living user = null, object active = null)
     {
         if (user != null)
-            balloon_alert(user, Dm.truthy(active) ? I18n.T("extended") : I18n.T("collapsed"));
+            balloon_alert(user, Dm.truthy(active) ? I18n.T(Tx.extended) : I18n.T(Tx.collapsed));
 
         if (!HAS_TRAIT(this, TRAIT_BLIND_TOOL))
             ADD_TRAIT(this, TRAIT_BLIND_TOOL, INNATE_TRAIT);

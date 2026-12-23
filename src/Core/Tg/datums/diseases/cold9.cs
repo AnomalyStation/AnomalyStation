@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_cold9;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,12 +40,12 @@ public partial class datum_disease_cold9 : datum_disease
             if (SPT_PROB(0.5f, seconds_per_tick))
                 await affected_mob.emote("cough");
             if (SPT_PROB(0.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your throat feels sore.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_throat_feels_sore)));
             if (SPT_PROB(2.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel stiff.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_stiff)));
             if (SPT_PROB(0.05f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_notice(I18n.T("You feel better.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_better)));
                 await cure();
                 return FALSE;
             }
@@ -57,9 +58,9 @@ public partial class datum_disease_cold9 : datum_disease
             if (SPT_PROB(0.5f, seconds_per_tick))
                 await affected_mob.emote("cough");
             if (SPT_PROB(0.5f, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("Your throat feels sore.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.your_throat_feels_sore)));
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel stiff.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_stiff)));
         }
         return dot;
     }

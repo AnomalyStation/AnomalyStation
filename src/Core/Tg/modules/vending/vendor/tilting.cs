@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vending_vendor_tilting;
 
 namespace Anomaly.Core.Tg;
 
@@ -137,7 +138,7 @@ public partial class atom_movable
 
                 if (crushed)
                 {
-                    atom_target.visible_message(span_danger(I18n.T("[] is crushed by []!", atom_target, this)), span_userdanger(I18n.T("You are crushed by []!", this)));
+                    atom_target.visible_message(span_danger(I18n.T(Tx.is_crushed_by, atom_target, this)), span_userdanger(I18n.T(Tx.you_are_crushed_by, this)));
                     // SEND_SIGNAL(atom_target, COMSIG_POST_TILT_AND_CRUSH, src), expanded inline (rules 11.1 (e))
                     if (Dm.truthy(atom_target._listen_lookup?[COMSIG_POST_TILT_AND_CRUSH]))
                         atom_target._SendSignal(COMSIG_POST_TILT_AND_CRUSH, Dm.list(atom_target, this));
@@ -148,12 +149,12 @@ public partial class atom_movable
             animate(this, Dm.named("transform", to_turn), Dm.named("time", 0.2f * SECONDS));
             playsound(this, Dm.resource("sound/effects/bang.ogg"), 40);
 
-            visible_message(span_danger(I18n.T("[] tips over, slamming hard onto []!", this, target)));
+            visible_message(span_danger(I18n.T(Tx.tips_over_slamming_hard_onto, this, target)));
             flags_to_return = Dm.bitor(flags_to_return, SUCCESSFULLY_FELL_OVER);
             post_tilt();
         }
         else
-            visible_message(span_danger(I18n.T("[] rebounds comically as it fails to slam onto []!", this, target)));
+            visible_message(span_danger(I18n.T(Tx.rebounds_comically_as_it_fails_to_slam, this, target)));
 
         await Move(target, crush_dir); // we still TRY to move onto it for shit like teleporters
         return flags_to_return;
@@ -218,7 +219,7 @@ public partial class atom_movable
                 if (right_leg != null)
                     await right_leg.receive_damage(brute: 200);
                 if (left_leg != null || right_leg != null)
-                    carbon_target.visible_message(span_danger(I18n.T("[]'s legs shatter with a sickening crunch!", carbon_target)), span_userdanger("Your legs shatter with a sickening crunch!"));
+                    carbon_target.visible_message(span_danger(I18n.T(Tx.s_legs_shatter_with_a_sickening_crunch, carbon_target)), span_userdanger("Your legs shatter with a sickening crunch!"));
                 return TRUE;
             }
             case CRUSH_CRIT_PARAPLEGIC: // paralyze this binch
@@ -227,7 +228,7 @@ public partial class atom_movable
                 if (!iscarbon(atom_target))
                     return FALSE;
                 mob_living_carbon carbon_target = (mob_living_carbon)atom_target;
-                visible_message(span_danger(I18n.T("[]'s spinal cord is obliterated with a sickening crunch!", carbon_target)), ignored_mobs: Dm.list(carbon_target));
+                visible_message(span_danger(I18n.T(Tx.s_spinal_cord_is_obliterated_with_a, carbon_target)), ignored_mobs: Dm.list(carbon_target));
                 await carbon_target.gain_trauma(typeof(datum_brain_trauma_severe_paralysis_paraplegic));
                 return TRUE;
             }
@@ -239,10 +240,10 @@ public partial class atom_movable
                 foreach (obj_item_bodypart squish_part in Dm.each<obj_item_bodypart>(carbon_target.get_bodyparts()))
                 {
                     object severity = pick(WOUND_SEVERITY_MODERATE, WOUND_SEVERITY_SEVERE, WOUND_SEVERITY_CRITICAL);
-                    if (!Dm.truthy(await carbon_target.cause_wound_of_type_and_severity(WOUND_BLUNT, squish_part, severity, wound_source: I18n.T("crushed by []", this))))
+                    if (!Dm.truthy(await carbon_target.cause_wound_of_type_and_severity(WOUND_BLUNT, squish_part, severity, wound_source: I18n.T(Tx.crushed_by, this))))
                         await squish_part.receive_damage(brute: 30);
                 }
-                carbon_target.visible_message(span_danger(I18n.T("[]'s body is maimed underneath the mass of []!", carbon_target, this)), span_userdanger(I18n.T("Your body is maimed underneath the mass of []!", this)));
+                carbon_target.visible_message(span_danger(I18n.T(Tx.s_body_is_maimed_underneath_the_mass, carbon_target, this)), span_userdanger(I18n.T(Tx.your_body_is_maimed_underneath_the_mass, this)));
                 return TRUE;
             }
             case CRUSH_CRIT_HEADGIB: // skull squish!
@@ -255,7 +256,7 @@ public partial class atom_movable
                 {
                     if (Dm.truthy(await carbon_head.dismember()))
                     {
-                        carbon_target.visible_message(span_danger(I18n.T("[] explodes in a shower of gore beneath []!", carbon_head, this)), span_userdanger("Oh f-"));
+                        carbon_target.visible_message(span_danger(I18n.T(Tx.explodes_in_a_shower_of_gore_beneath, carbon_head, this)), span_userdanger("Oh f-"));
                         await carbon_head.drop_organs();
                         qdel(carbon_head);
                         Dm.@new<obj_effect_gibspawner_human_bodypartless>(get_turf(carbon_target), carbon_target);
@@ -316,7 +317,7 @@ public partial class obj_machinery_vending
 
             if (Dm.truthy(Dm.bitand(dot, SUCCESSFULLY_FELL_OVER)))
             {
-                visible_message(span_danger(I18n.T("[] tips over!", this)));
+                visible_message(span_danger(I18n.T(Tx.tips_over, this)));
                 tilted = TRUE;
                 tilted_rotation = Dm.num(picked_rotation);
                 layer = ABOVE_MOB_LAYER;
@@ -389,7 +390,7 @@ public partial class obj_machinery_vending
                 mob_living living_target = (mob_living)atom_target;
                 await forceMove(get_turf(living_target));
                 await buckle_mob(living_target, force: TRUE);
-                living_target.visible_message(span_danger(I18n.T("[] is pinned underneath []!", living_target, this)), span_userdanger(I18n.T("You are pinned down by []!", this)));
+                living_target.visible_message(span_danger(I18n.T(Tx.is_pinned_underneath, living_target, this)), span_userdanger(I18n.T(Tx.you_are_pinned_down_by, this)));
                 return TRUE;
             }
         }
@@ -406,8 +407,8 @@ public partial class obj_machinery_vending
     public virtual async DmTask untilt(mob user = null)
     {
         if (user != null)
-            user.visible_message(span_notice(I18n.T("[] rights [].", user, this)),
-                span_notice(I18n.T("You right [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.rights, user, this)),
+                span_notice(I18n.T(Tx.you_right, this)));
 
         unbuckle_all_mobs(TRUE);
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_recharger;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,13 +35,13 @@ public partial class obj_machinery_recharger : obj_machinery
         object dot = await base.examine(user, __extra);
         if (!in_range(user, this) && !issilicon(user) && !isobserver(user))
         {
-            Dm.append(ref dot, span_warning(I18n.T("You're too far away to examine []'s contents and display!", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.youre_too_far_away_to_examine_s, this)));
             return dot;
         }
 
         if (charging != null)
         {
-            Dm.append(ref dot, Dm.text("[]\n- [].", span_notice(I18n.T("\\The [] contains:", this)), span_notice(I18n.T("\\A [].", charging))));
+            Dm.append(ref dot, Dm.text("[]\n- [].", span_notice(I18n.T(Tx.contains, this)), span_notice(I18n.T(Tx.text, charging))));
         }
 
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(NOPOWER, BROKEN))))
@@ -49,35 +50,35 @@ public partial class obj_machinery_recharger : obj_machinery
         if (Dm.truthy(using_power))
         {
             status_display_message_shown = true;
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads:")));
-            Dm.append(ref dot, span_notice(I18n.T("- Recharging efficiency: <b>[]%</b>.", recharge_coeff * 100)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.recharging_efficiency, recharge_coeff * 100)));
         }
 
         if (charging == null)
             return dot;
         if (!status_display_message_shown)
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads:")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads)));
 
         obj_item_stock_parts_power_store charging_cell = charging.get_cell() as obj_item_stock_parts_power_store;
         if (charging_cell != null)
         {
-            Dm.append(ref dot, span_notice(I18n.T("- \\The []'s cell is at <b>[]%</b>.", charging, charging_cell.percent())));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.s_cell_is_at, charging, charging_cell.percent())));
             return dot;
         }
         if (istype(charging, typeof(obj_item_ammo_box_magazine_recharge)))
         {
             obj_item_ammo_box_magazine_recharge power_pack = charging as obj_item_ammo_box_magazine_recharge;
-            Dm.append(ref dot, span_notice(I18n.T("- \\The []'s cell is at <b>[]%</b>.", charging, 100 * power_pack.stored_ammo.Count / power_pack.max_ammo))); // PERCENT(x)
+            Dm.append(ref dot, span_notice(I18n.T(Tx.s_cell_is_at, charging, 100 * power_pack.stored_ammo.Count / power_pack.max_ammo))); // PERCENT(x)
             return dot;
         }
         if (istype(charging, typeof(obj_item_gun_ballistic_automatic_battle_rifle)))
         {
             obj_item_gun_ballistic_automatic_battle_rifle recalibrating_gun = charging as obj_item_gun_ballistic_automatic_battle_rifle;
-            Dm.append(ref dot, span_notice(I18n.T("- \\The []'s system degradation is at stage [] of []</b>.", charging, recalibrating_gun.degradation_stage, recalibrating_gun.degradation_stage_max)));
-            Dm.append(ref dot, span_notice(I18n.T("- \\The []'s degradation buffer is at <b>[]%</b>.", charging, 100 * recalibrating_gun.shots_before_degradation / recalibrating_gun.max_shots_before_degradation))); // PERCENT(x)
+            Dm.append(ref dot, span_notice(I18n.T(Tx.s_system_degradation_is_at_stage_of, charging, recalibrating_gun.degradation_stage, recalibrating_gun.degradation_stage_max)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.s_degradation_buffer_is_at, charging, 100 * recalibrating_gun.shots_before_degradation / recalibrating_gun.max_shots_before_degradation))); // PERCENT(x)
             return dot;
         }
-        Dm.append(ref dot, span_notice(I18n.T("- \\The [] is not reporting a power level.", charging)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_not_reporting_a_power_level, charging)));
         return dot;
     }
 
@@ -120,7 +121,7 @@ public partial class obj_machinery_recharger : obj_machinery
 
         if (!Dm.truthy(anchored))
         {
-            to_chat(user, span_notice(I18n.T("[] isn't connected to anything!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.isnt_connected_to_anything, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (charging != null || Dm.truthy(panel_open))
@@ -129,7 +130,7 @@ public partial class obj_machinery_recharger : obj_machinery
         area our_area = get_area(this) as area; //Check to make sure user's not in space doing it, and that the area got proper power.
         if (!isarea(our_area) || our_area.power_equip == 0)
         {
-            to_chat(user, span_notice(I18n.T("[] blinks red as you try to insert [].", this, tool)));
+            to_chat(user, span_notice(I18n.T(Tx.blinks_red_as_you_try_to_insert, this, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -138,7 +139,7 @@ public partial class obj_machinery_recharger : obj_machinery
             obj_item_gun_energy energy_gun = tool as obj_item_gun_energy;
             if (!Dm.truthy(energy_gun.can_charge))
             {
-                to_chat(user, span_notice(I18n.T("Your gun has no external power connector.")));
+                to_chat(user, span_notice(I18n.T(Tx.your_gun_has_no_external_power_connector)));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -151,12 +152,12 @@ public partial class obj_machinery_recharger : obj_machinery
     {
         if (charging != null)
         {
-            to_chat(user, span_notice(I18n.T("Remove the charging item first!")));
+            to_chat(user, span_notice(I18n.T(Tx.remove_the_charging_item_first)));
             return ITEM_INTERACT_BLOCKING;
         }
         await set_anchored(!Dm.truthy(anchored) ? TRUE : FALSE);
         power_change();
-        to_chat(user, span_notice(I18n.T("You [] [].", Dm.truthy(anchored) ? "attached" : "detached", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you, Dm.truthy(anchored) ? "attached" : "detached", this)));
         tool.play_tool_sound(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -220,7 +221,7 @@ public partial class obj_machinery_recharger : obj_machinery
                 if (charging_cell.charge >= charging_cell.maxcharge) //Inserted thing is at max charge/ammo, notify those around us
                 {
                     playsound(this, Dm.resource("sound/machines/ping.ogg"), 30, TRUE);
-                    Waiting.NoSleep(say(I18n.T("[] has finished recharging!", charging)));
+                    Waiting.NoSleep(say(I18n.T(Tx.has_finished_recharging, charging)));
                     // Modular computers (mainly PDAs) can remain on and drain their cell while charging.
                     // Unless we stop, the computer will constantly spam the finished recharging message.
                     if (istype(charging, typeof(obj_item_modular_computer)))
@@ -250,7 +251,7 @@ public partial class obj_machinery_recharger : obj_machinery
                     if (power_pack.stored_ammo.Count >= power_pack.max_ammo)
                     {
                         playsound(this, Dm.resource("sound/machines/ping.ogg"), 30, TRUE);
-                        Waiting.NoSleep(say(I18n.T("[] has finished recharging!", charging)));
+                        Waiting.NoSleep(say(I18n.T(Tx.has_finished_recharging, charging)));
                     }
                     else
                     {
@@ -280,7 +281,7 @@ public partial class obj_machinery_recharger : obj_machinery
                 if (recalibrating_gun.shots_before_degradation == recalibrating_gun.max_shots_before_degradation)
                 {
                     playsound(this, Dm.resource("sound/machines/ping.ogg"), 30, TRUE);
-                    Waiting.NoSleep(say(I18n.T("[] has finished recalibrating!", charging)));
+                    Waiting.NoSleep(say(I18n.T(Tx.has_finished_recalibrating, charging)));
                 }
                 else
                 {

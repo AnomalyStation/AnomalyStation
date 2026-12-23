@@ -1,0 +1,16 @@
+your-queen-has-been-struck-down = Your Queen has been struck down!
+you-are-struck-with-overwhelming-agony-y = You are struck with overwhelming agony! You feel confused, and your connection to the hivemind is severed.
+you-feel-a-splitting-pain-in-your = You feel a splitting pain in your head, and are struck with a wave of nausea. You cannot hear the hivemind anymore!
+the-pain-of-the-queens-death-is = The pain of the queen's death is easing. You begin to hear the hivemind again.
+s-stomach = \the { $a1 }'s stomach
+text = \the { $a1 }
+you-hear-something-rumbling-inside = You hear something rumbling inside { $a1 }...
+you-hear-something-rumbling = You hear something rumbling.
+something-is-rumbling-inside-your-stomac = Something is rumbling inside your stomach!
+attacks = attacks
+wall-with-the = { $a1 } { $a2 } { $a3 } wall with the { $a4 }!
+your-stomach-wall-with-the = { $a1 } { $a2 } your stomach wall with the { $a3 }!
+blows-a-hole-in-and-escapes = { $a1 } blows a hole in { $a2 } and escapes!
+as-your-hives-food-bursts-out-of = As your hive's food bursts out of your stomach, one thought fills your mind. "Oh, so this is how the other side feels"
+escapes-from-your-hell-that-hurts = { $a1 } escapes from your { $a2 }. Hell, that hurts.
+has-been-gibbed-by-something-inside-stom = has been gibbed by something inside { $a1 } stomach.

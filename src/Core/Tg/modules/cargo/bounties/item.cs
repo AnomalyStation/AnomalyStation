@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_bounties_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,10 +72,10 @@ public partial class obj_item_bounty_voucher : obj_item
         var id = living_user.get_idcard() as obj_item_card_id;
         if (id?.registered_account == null)
             return dot;
-        object choice = await tgui_input_list(living_user, I18n.T("Choose a bounty."), I18n.T("New Bounty"), subtypesof(typeof(datum_bounty)) as DmList);
+        object choice = await tgui_input_list(living_user, I18n.T(Tx.choose_a_bounty), I18n.T(Tx.new_bounty), subtypesof(typeof(datum_bounty)) as DmList);
         Type new_chore = text2path(Dm.text("[]", choice));
         id.registered_account.set_bounty(Dm.@new(new_chore) as datum_bounty, id);
-        balloon_alert(user, I18n.T("new bounty acquired!"));
+        balloon_alert(user, I18n.T(Tx.new_bounty_acquired));
         playsound(this, Dm.resource("sound/effects/coin2.ogg"), 30, TRUE);
         qdel(this);
         return dot;
@@ -91,15 +92,15 @@ public partial class obj_item_bounty_voucher_stationwide : obj_item_bounty_vouch
         object dot = await base.attack_self(user, modifiers, __extra);
         if (user is not mob_living living_user)
             return dot;
-        object choice = await tgui_input_list(living_user, I18n.T("Choose a bounty."), I18n.T("New Bounty"), subtypesof(typeof(datum_bounty)) as DmList);
+        object choice = await tgui_input_list(living_user, I18n.T(Tx.choose_a_bounty), I18n.T(Tx.new_bounty), subtypesof(typeof(datum_bounty)) as DmList);
         Type new_chore = text2path(Dm.text("[]", choice));
         if (Dm.truthy(Dm.initial(new_chore, (datum_bounty p) => p.global_exempt)))
         {
-            to_chat(user, span_warning(I18n.T("Can't use that one, try another!")));
+            to_chat(user, span_warning(I18n.T(Tx.cant_use_that_one_try_another)));
             return dot;
         }
         Dm.append(ref GLOB.shared_crew_bounties, new_chore);
-        balloon_alert(user, I18n.T("new bounty provided to the crew!"));
+        balloon_alert(user, I18n.T(Tx.new_bounty_provided_to_the_crew));
         playsound(this, Dm.resource("sound/effects/coin2.ogg"), 30, TRUE);
         qdel(this);
         return dot;

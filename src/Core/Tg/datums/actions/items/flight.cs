@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_items_flight;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,7 +66,7 @@ public partial class datum_action_item_action_toggle_flight : datum_action_item_
     {
         if (!ishuman(owner))
         {
-            to_chat(owner, span_warning(I18n.T("Your shoes aren't built with you in mind, unfortunately.")));
+            to_chat(owner, span_warning(I18n.T(Tx.your_shoes_arent_built_with_you_in)));
             return FALSE;
         }
         if (!Dm.truthy(target))
@@ -90,7 +91,7 @@ public partial class datum_action_item_action_toggle_flight : datum_action_item_
             if (human_owner._listen_lookup?[COMSIG_JETBOOTS_ACTIVE] != null) // SEND_SIGNAL(human_owner, COMSIG_JETBOOTS_ACTIVE, human_owner) (rules 11.1 (e), a statement)
                 human_owner._SendSignal(COMSIG_JETBOOTS_ACTIVE, Dm.list(human_owner, human_owner));
             ADD_TRAIT(human_owner, TRAIT_PASSTABLE, SHOES_TRAIT);
-            to_chat(human_owner, span_notice(I18n.T("You click your jet boots together and begin to hover gently above the ground...")));
+            to_chat(human_owner, span_notice(I18n.T(Tx.you_click_your_jet_boots_together_and)));
             await human_owner.set_resting(FALSE, TRUE);
             await human_owner.refresh_gravity();
             RegisterSignals(human_owner, Dm.list(COMSIG_LIVING_STATUS_STUN, COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE), nameof(switch_flight));
@@ -110,7 +111,7 @@ public partial class datum_action_item_action_toggle_flight : datum_action_item_
         if (human_owner._listen_lookup?[COMSIG_JETBOOTS_INACTIVE] != null) // SEND_SIGNAL(human_owner, COMSIG_JETBOOTS_INACTIVE, human_owner) (rules 11.1 (e), a statement)
             human_owner._SendSignal(COMSIG_JETBOOTS_INACTIVE, Dm.list(human_owner, human_owner));
         REMOVE_TRAIT(human_owner, TRAIT_PASSTABLE, SHOES_TRAIT);
-        to_chat(human_owner, span_notice(I18n.T("You're lowered back onto the ground...")));
+        to_chat(human_owner, span_notice(I18n.T(Tx.youre_lowered_back_onto_the_ground)));
         await human_owner.refresh_gravity();
         UnregisterSignal(human_owner, Dm.list(COMSIG_LIVING_STATUS_STUN, COMSIG_LIVING_STATUS_KNOCKDOWN, COMSIG_LIVING_STATUS_PARALYZE));
         //visuals
@@ -134,13 +135,13 @@ public partial class datum_action_item_action_toggle_flight : datum_action_item_
             return FALSE;
         if (human.get_item_by_slot(ITEM_SLOT_LEGCUFFED) != null)
         {
-            to_chat(human, span_warning(I18n.T("Your legs are bound! Free yourself first!")));
+            to_chat(human, span_warning(I18n.T(Tx.your_legs_are_bound_free_yourself_first)));
             return FALSE;
         }
         var environment = Waiting.NoSleep(location.return_air()) as datum_gas_mixture;
         if (Dm.num(environment?.return_pressure()) < HAZARD_LOW_PRESSURE + 10)
         {
-            to_chat(human, span_warning(I18n.T("The atmosphere is too thin for you to fly!")));
+            to_chat(human, span_warning(I18n.T(Tx.the_atmosphere_is_too_thin_for_you)));
             return FALSE;
         }
         return TRUE;

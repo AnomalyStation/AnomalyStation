@@ -57,10 +57,25 @@ public sealed class MaptextFonts : IMaptextMetrics
         return face;
     }
 
-    /// <summary>A fresh copy of a pixel face's file with its own settings (the menus' and the HUD's sizes snap apart), its data changed by <paramref name="fit"/>; null when it is not there.</summary>
-    public FontFile Copy(MaptextFont font, Func<byte[], byte[]> fit = null) => Face(font) is FontFile shared
-        ? new FontFile { Data = fit?.Invoke(shared.Data) ?? shared.Data, Antialiasing = shared.Antialiasing, SubpixelPositioning = shared.SubpixelPositioning, Hinting = shared.Hinting, GenerateMipmaps = false }
-        : null;
+    /// <summary>A fresh copy of a pixel face's file and of its fallbacks with their own settings (the menus' and the HUD's sizes snap apart), their data changed by <paramref name="fit"/>; null when it is not there.</summary>
+    public FontFile Copy(MaptextFont font, Func<byte[], byte[]> fit = null) => Face(font) is FontFile shared ? CopyOf(shared, fit) : null;
+
+    private static FontFile CopyOf(FontFile font, Func<byte[], byte[]> fit)
+    {
+        var fallbacks = new Godot.Collections.Array<Font>();
+        foreach (Font fallback in font.Fallbacks)
+            fallbacks.Add(CopyOf((FontFile)fallback, fit));
+        return new FontFile
+        {
+            Data = fit?.Invoke(font.Data) ?? font.Data,
+            Antialiasing = font.Antialiasing,
+            SubpixelPositioning = font.SubpixelPositioning,
+            Hinting = font.Hinting,
+            GenerateMipmaps = false,
+            Oversampling = font.Oversampling,
+            Fallbacks = fallbacks,
+        };
+    }
 
     private Font Face(MaptextFont font)
     {
@@ -83,6 +98,19 @@ public sealed class MaptextFonts : IMaptextMetrics
                     GenerateMipmaps = false,
                     Oversampling = 1f, // drawn 1:1, whatever the viewport's oversampling (which follows the chat's scale); a scaled window takes a copy (MenuStyle)
                 };
+                // tg's pixel fonts are Latin only: letters they lack come from the fallback files, drawn the same way
+                var fallbacks = new Godot.Collections.Array<Font>();
+                foreach (string fallback in LocaleSetup.FontFallbacks(Files[index]))
+                    fallbacks.Add(new FontFile
+                    {
+                        Data = File.ReadAllBytes(fallback),
+                        Antialiasing = TextServer.FontAntialiasing.None,
+                        SubpixelPositioning = TextServer.SubpixelPositioning.Disabled,
+                        Hinting = TextServer.Hinting.None,
+                        GenerateMipmaps = false,
+                        Oversampling = 1f,
+                    });
+                file.Fallbacks = fallbacks;
                 face = file;
                 Loaded++;
             }

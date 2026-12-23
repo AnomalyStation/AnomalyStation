@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_ai_core__core;
 
 namespace Anomaly.Core.Tg;
 
@@ -122,31 +123,31 @@ public partial class obj_structure_ai_core : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("It has some <b>bolts</b> that look [].", Dm.truthy(anchored) ? "tightened" : "loosened")));
-        Dm.append(ref dot, span_notice(I18n.T("Save this core to a multitool's buffer and upload it to a module rack to automatically link it on first boot. Otherwise, it will link[] to the first rack found.", Dm.truthy(is_station_level(z)) ? " to the station's core rack or" : "")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_some_bolts_that_look, Dm.truthy(anchored) ? "tightened" : "loosened")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.save_this_core_to_a_multitools_buffer, Dm.truthy(is_station_level(z)) ? " to the station's core rack or" : "")));
 
         switch ((int)state)
         {
             case CORE_STATE_EMPTY:
-                Dm.append(ref dot, span_notice(I18n.T("There is a <b>slot</b> for a circuit board, the frame can be <b>melted</b> down.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_a_slot_for_a_circuit)));
                 break;
             case CORE_STATE_CIRCUIT:
-                Dm.append(ref dot, span_notice(I18n.T("The circuit board can be <b>screwed</b> into place or <b>pried</b> out.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_circuit_board_can_be_screwed_into)));
                 break;
             case CORE_STATE_SCREWED:
-                Dm.append(ref dot, span_notice(I18n.T("The frame can be <b>wired</b>, the circuit board can be <b>unfastened</b>.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_frame_can_be_wired_the_circuit)));
                 break;
             case CORE_STATE_CABLED:
                 if (core_mmi != null)
-                    Dm.append(ref dot, span_notice(I18n.T("There is a <b>slot</b> for a reinforced glass panel, the [] could be <b>pried</b> out.", AI_CORE_BRAIN(core_mmi))));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_a_slot_for_a_reinforced, AI_CORE_BRAIN(core_mmi))));
                 else
-                    Dm.append(ref dot, span_notice(I18n.T("There are wires which could be hooked up to an <b>MMI or positronic brain</b>, or <b>cut</b>.")));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.there_are_wires_which_could_be_hooked)));
                 break;
             case CORE_STATE_GLASSED:
-                Dm.append(ref dot, span_notice(I18n.T("The monitor []can be <b>screwed</b> in, the panel can be <b>pried</b> out.", (core_mmi?.brainmob?.mind != null && !suicide_check()) ? "and neural interface " : "")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_monitor_can_be_screwed_in_the, (core_mmi?.brainmob?.mind != null && !suicide_check()) ? "and neural interface " : "")));
                 break;
             case CORE_STATE_FINISHED:
-                Dm.append(ref dot, span_notice(I18n.T("The monitor's connection can be <b>cut</b>[]", (core_mmi?.brainmob?.mind != null && !suicide_check()) ? " the neural interface can be <b>screwed</b> in." : ".")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_monitors_connection_can_be_cut, (core_mmi?.brainmob?.mind != null && !suicide_check()) ? " the neural interface can be <b>screwed</b> in." : ".")));
                 break;
         }
         return dot;
@@ -214,12 +215,12 @@ public partial class obj_structure_ai_core : obj_structure
         {
             if (core_mmi.brainmob.mind != null)
             {
-                to_chat(user, span_warning(I18n.T("[] already contains an active mind!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.already_contains_an_active_mind, this)));
                 return null;
             }
             else if (suicide_check())
             {
-                to_chat(user, span_warning(I18n.T("[] installed in [] is completely useless!", AI_CORE_BRAIN(core_mmi), this)));
+                to_chat(user, span_warning(I18n.T(Tx.installed_in_is_completely_useless, AI_CORE_BRAIN(core_mmi), this)));
                 return null;
             }
         }
@@ -229,15 +230,15 @@ public partial class obj_structure_ai_core : obj_structure
             AI.set_control_disabled(FALSE);
             AI.radio_enabled = TRUE;
             await AI.forceMove(loc); // to replace the terminal.
-            to_chat(AI, span_notice(I18n.T("You have been uploaded to a stationary terminal. Remote device connection restored.")));
-            to_chat(user, Dm.text("[]: ", span_boldnotice(I18n.T("Transfer successful"))) + I18n.T("[] ([].exe) installed and executed successfully. Local copy has been removed.", AI.name, rand(1000, 9999)));
+            to_chat(AI, span_notice(I18n.T(Tx.you_have_been_uploaded_to_a_stationary)));
+            to_chat(user, Dm.text("[]: ", span_boldnotice(I18n.T(Tx.transfer_successful))) + I18n.T(Tx.exe_installed_and_executed_successfully, AI.name, rand(1000, 9999)));
             card.AI = null;
             AI.battery = circuit.battery;
             AI.posibrain_inside = (core_mmi == null || Dm.eq(core_mmi.braintype, "Android")) ? TRUE : FALSE;
             qdel(this);
         }
         else //If for some reason you use an empty card on an empty AI terminal.
-            to_chat(user, span_alert(I18n.T("There is no AI loaded on this terminal.")));
+            to_chat(user, span_alert(I18n.T(Tx.there_is_no_ai_loaded_on_this)));
         return null;
     }
 }
@@ -264,8 +265,8 @@ public partial class obj_structure_ai_core_latejoin_inactive : obj_structure_ai_
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_info(I18n.T("Its transmitter seems to be <b>[]</b>.", Dm.truthy(active) ? "on" : "off")));
-        Dm.append(ref dot, span_notice(I18n.T("You could [] it by [] with a multitool.", Dm.truthy(active) ? "deactivate" : "activate", EXAMINE_HINT("right clicking"))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.its_transmitter_seems_to_be, Dm.truthy(active) ? "on" : "off")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_it_by_with_a_multitool, Dm.truthy(active) ? "deactivate" : "activate", EXAMINE_HINT("right clicking"))));
         return dot;
     }
 
@@ -323,7 +324,7 @@ public partial class atom : datum
         await DmTask.CompletedTask;
         if (card is obj_item_aicard && Dm.truthy(card.flush))
         {
-            to_chat(user, span_alert(I18n.T("ERROR: AI flush is in progress, cannot execute transfer protocol.")));
+            to_chat(user, span_alert(I18n.T(Tx.error_ai_flush_is_in_progress_cannot)));
             return FALSE;
         }
         return TRUE;

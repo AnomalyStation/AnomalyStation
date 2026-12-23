@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dance_machine;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_machinery_jukebox : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (music_player.active_song_sound != null)
-            Dm.append(ref dot, I18n.T("Now playing: []", music_player.selection.song_name));
+            Dm.append(ref dot, I18n.T(Tx.now_playing, music_player.selection.song_name));
         return dot;
     }
 
@@ -104,7 +105,7 @@ public partial class obj_machinery_jukebox : obj_machinery
         }
         if (!Dm.truthy(length(music_player.songs)))
         {
-            to_chat(user, span_warning(I18n.T("Error: No music tracks have been authorized for your station. Petition Central Command to resolve this issue.")));
+            to_chat(user, span_warning(I18n.T(Tx.error_no_music_tracks_have_been_authoriz)));
             user.playsound_local(this, Dm.resource("sound/machines/compiler/compiler-failure.ogg"), 25, TRUE);
             return UI_CLOSE;
         }
@@ -148,7 +149,7 @@ public partial class obj_machinery_jukebox : obj_machinery
             {
                 if (music_player.active_song_sound != null)
                 {
-                    to_chat(user, span_warning(I18n.T("Error: You cannot change the song until the current one is over.")));
+                    to_chat(user, span_warning(I18n.T(Tx.error_you_cannot_change_the_song_until)));
                     return TRUE;
                 }
 

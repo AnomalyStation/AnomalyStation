@@ -1,0 +1,3 @@
+unlocks-the-surgical-operation = Unlocks the <b>{ $a1 }</b> surgical operation.
+performing-this-before-a-upgrades-the-op = Performing this before a <i>{ $a1 }</i> upgrades the operation, allowing you to copy the appearance of any individual - provided you have a photo of them in your offhand during the surgery.
+most-forms-of-plastic-surgery-became-obs = Most forms of plastic surgery became obsolete due in no small part to advances in genetics technology. Very basic methods still remain in use, but scarcely, and primarily to reverse a patient's disfigurements. As a consequence, this item became an antique to many collectors - though some back alley surgeons still seek one out for its now uncommon knowledge.

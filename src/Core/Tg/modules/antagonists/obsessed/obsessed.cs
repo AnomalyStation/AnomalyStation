@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_obsessed_obsessed;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,12 +43,12 @@ public partial class datum_antagonist_obsessed : datum_antagonist
         mob_living_carbon C = new_owner.current as mob_living_carbon;
         if (!istype(C, typeof(mob_living_carbon)))
         {
-            to_chat(admin, I18n.T("[] come from a brain trauma, so they need to at least be a carbon!", roundend_category));
+            to_chat(admin, I18n.T(Tx.come_from_a_brain_trauma_so_they, roundend_category));
             return;
         }
         if (C.get_organ_by_type(typeof(obj_item_organ_brain)) == null) // If only I had a brain
         {
-            to_chat(admin, I18n.T("[] come from a brain trauma, so they need to HAVE A BRAIN.", roundend_category));
+            to_chat(admin, I18n.T(Tx.come_from_a_brain_trauma_so_they_2, roundend_category));
             return;
         }
         message_admins(Dm.text("[] made [] into [].", key_name_admin(admin), key_name_admin(new_owner), name));
@@ -165,7 +166,7 @@ public partial class datum_antagonist_obsessed : datum_antagonist
     // tg: code/modules/antagonists/obsessed/obsessed.dm:145
     public override object roundend_report_header()
     {
-        return span_header(I18n.T("Someone became obsessed!<br>"));
+        return span_header(I18n.T(Tx.someone_became_obsessed));
     }
 
     // tg: code/modules/antagonists/obsessed/obsessed.dm:148
@@ -194,17 +195,17 @@ public partial class datum_antagonist_obsessed : datum_antagonist
         if (trauma != null)
         {
             if (trauma.total_time_creeping > 0)
-                Dm.append(report, span_greentext(I18n.T("The [] spent a total of [] being near []!", name, DisplayTimeText(trauma.total_time_creeping), trauma.obsession)));
+                Dm.append(report, span_greentext(I18n.T(Tx.the_spent_a_total_of_being_near, name, DisplayTimeText(trauma.total_time_creeping), trauma.obsession)));
             else
-                Dm.append(report, span_redtext(I18n.T("The [] did not go near their obsession the entire round! That's extremely impressive!", name)));
+                Dm.append(report, span_redtext(I18n.T(Tx.the_did_not_go_near_their_obsession, name)));
         }
         else
-            Dm.append(report, span_redtext(I18n.T("The [] had no trauma attached to their antagonist ways! Either it bugged out or an admin incorrectly gave this good samaritan antag and it broke! You might as well show yourself!!", name)));
+            Dm.append(report, span_redtext(I18n.T(Tx.the_had_no_trauma_attached_to_their, name)));
 
         if (objectives.len == 0 || objectives_complete)
-            Dm.append(report, I18n.T("<span class='greentext big'>The [] was successful!</span>", name));
+            Dm.append(report, I18n.T(Tx.the_was_successful, name));
         else
-            Dm.append(report, I18n.T("<span class='redtext big'>The [] has failed!</span>", name));
+            Dm.append(report, I18n.T(Tx.the_has_failed, name));
 
         return report.Join("<br>");
     }
@@ -234,11 +235,11 @@ public partial class datum_objective_assassinate_obsessed : datum_objective_assa
     public override void update_explanation_text()
     {
         if (target?.current != null)
-            explanation_text = I18n.T("Murder [], the [].", target.name, Dm.truthy(target_role_type) ? english_list(target.get_special_roles() as DmList) : target.assigned_role.title);
+            explanation_text = I18n.T(Tx.murder_the, target.name, Dm.truthy(target_role_type) ? english_list(target.get_special_roles() as DmList) : target.assigned_role.title);
         else
         {
             message_admins(Dm.text("WARNING! [] obsessed objectives forged without an obsession!", ADMIN_LOOKUPFLW(owner)));
-            explanation_text = I18n.T("Free Objective");
+            explanation_text = I18n.T(Tx.free_objective);
             completed = TRUE;
         }
     }
@@ -251,10 +252,10 @@ public partial class datum_objective_assassinate_jealous : datum_objective_assas
     public override void update_explanation_text()
     {
         if (target?.current != null && obsessed_target != null)
-            explanation_text = I18n.T("Murder [], []'s coworker.", target.name, obsessed_target);
+            explanation_text = I18n.T(Tx.murder_s_coworker, target.name, obsessed_target);
         else
         {
-            explanation_text = I18n.T("Free Objective");
+            explanation_text = I18n.T(Tx.free_objective);
             completed = TRUE;
         }
     }
@@ -297,10 +298,10 @@ public partial class datum_objective_spendtime : datum_objective //spend some ti
             timer = 5 * MINUTES + Dm.num(pick(-60 * SECONDS, 0));
 
         if (target?.current != null)
-            explanation_text = I18n.T("Spend [] around [] while they're alive.", DisplayTimeText(timer), target.name);
+            explanation_text = I18n.T(Tx.spend_around_while_theyre_alive, DisplayTimeText(timer), target.name);
         else
         {
-            explanation_text = I18n.T("Free Objective");
+            explanation_text = I18n.T(Tx.free_objective);
             completed = TRUE;
         }
     }
@@ -322,11 +323,11 @@ public partial class datum_objective_hug : datum_objective//this objective isn't
             hugs_needed = rand(4, 6);
 
         if (target?.current != null)
-            explanation_text = I18n.T("Hug [] [] times while they're alive.", target.name, hugs_needed);
+            explanation_text = I18n.T(Tx.hug_times_while_theyre_alive, target.name, hugs_needed);
 
         else
         {
-            explanation_text = I18n.T("Free Objective");
+            explanation_text = I18n.T(Tx.free_objective);
             completed = TRUE;
         }
     }
@@ -345,10 +346,10 @@ public partial class datum_objective_polaroid : datum_objective //take a picture
     public override void update_explanation_text()
     {
         if (target?.current != null)
-            explanation_text = I18n.T("Take a photo of [] while they're alive, and keep it in your bag.", target.name);
+            explanation_text = I18n.T(Tx.take_a_photo_of_while_theyre_alive, target.name);
         else
         {
-            explanation_text = I18n.T("Free Objective");
+            explanation_text = I18n.T(Tx.free_objective);
             completed = TRUE;
         }
     }
@@ -372,10 +373,10 @@ public partial class datum_objective_steal_heirloom_thief : datum_objective_stea
     public override void update_explanation_text()
     {
         if (steal_target != null)
-            explanation_text = I18n.T("Steal []'s family heirloom, [] they cherish.", target, steal_target);
+            explanation_text = I18n.T(Tx.steal_s_family_heirloom_they_cherish, target, steal_target);
         else
         {
-            explanation_text = I18n.T("Free Objective");
+            explanation_text = I18n.T(Tx.free_objective);
             completed = TRUE;
         }
     }

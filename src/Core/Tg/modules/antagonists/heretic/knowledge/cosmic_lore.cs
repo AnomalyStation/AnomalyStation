@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_cosmic_lore;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_cosmic
     public override object on_mansus_grasp(mob_living source = null, mob_living target = null)
     {
         object dot = base.on_mansus_grasp(source, target);
-        to_chat(target, span_danger(I18n.T("A cosmic ring appeared above your head!")));
+        to_chat(target, span_danger(I18n.T(Tx.a_cosmic_ring_appeared_above_your_head)));
         Waiting.NoSleep(target.apply_status_effect(typeof(datum_status_effect_star_mark), source));
         create_cosmic_field(get_turf(source), source);
         return dot;
@@ -206,18 +207,18 @@ public partial class datum_action_cooldown_mob_cooldown_replace_star_gazer : dat
     {
         StartCooldown(5 * MINUTES);
         var to_reset = bad_dog?.resolve() as mob_living;
-        to_chat(owner, span_mansus(I18n.T("You prompt [] to shift it's personality...", to_reset)));
+        to_chat(owner, span_mansus(I18n.T(Tx.you_prompt_to_shift_its_personality, to_reset)));
         var chosen_one = await SSpolling.poll_ghost_candidates(
-            I18n.T("Do you want to play as []'s []?", span_danger(Dm.text("[]", (owner as mob).real_name)), span_notice(Dm.str(to_reset.name))),
+            I18n.T(Tx.do_you_want_to_play_as_s, span_danger(Dm.text("[]", (owner as mob).real_name)), span_notice(Dm.str(to_reset.name))),
             check_jobban: ROLE_PAI, poll_time: 10 * SECONDS, alert_pic: to_reset, jump_target: owner, role_name_text: to_reset.name, amount_to_pick: 1) as mob;
         if (chosen_one == null)
         {
-            to_chat(owner, span_mansus(I18n.T("Your request to shift []'s personality appears to have been denied... Looks like you're stuck with it for now.", to_reset)));
+            to_chat(owner, span_mansus(I18n.T(Tx.your_request_to_shift_s_personality_appe, to_reset)));
             StartCooldown();
             return FALSE;
         }
-        to_chat(to_reset, span_mansus(I18n.T("Your summoner reset you, and your body was taken over by a ghost. Looks like they weren't happy with your performance.")));
-        to_chat(owner, span_mansus(I18n.T("The mind of [] has twisted itself to suit you better.", to_reset)));
+        to_chat(to_reset, span_mansus(I18n.T(Tx.your_summoner_reset_you_and_your_body)));
+        to_chat(owner, span_mansus(I18n.T(Tx.the_mind_of_has_twisted_itself_to, to_reset)));
         message_admins(Dm.text("[] has taken control of ([])", key_name_admin(chosen_one), ADMIN_LOOKUPFLW(to_reset)));
         to_reset.ghostize(FALSE);
         to_reset.PossessByPlayer(chosen_one.key);

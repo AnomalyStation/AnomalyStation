@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mech_bay;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_machinery_mech_bay_recharge_port : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Recharge power <b>[]</b>.", siunit(recharge_power, "W", 1))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_recharge_power, siunit(recharge_power, "W", 1))));
         return dot;
     }
 

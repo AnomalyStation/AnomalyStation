@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_dna_infuser;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,21 +46,21 @@ public partial class obj_machinery_dna_infuser : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (occupant == null)
-            Dm.append(ref dot, span_notice(I18n.T("Requires []." , span_bold(I18n.T("a subject")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.requires , span_bold(I18n.T(Tx.a_subject)))));
         else
-            Dm.append(ref dot, span_notice(I18n.T("\"[]\" is inside the infusion chamber.", span_bold(occupant.name))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_inside_the_infusion_chamber, span_bold(occupant.name))));
         if (infusing_from == null)
-            Dm.append(ref dot, span_notice(I18n.T("Missing [].", span_bold(I18n.T("an infusion source")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.missing, span_bold(I18n.T(Tx.an_infusion_source)))));
         else
-            Dm.append(ref dot, span_notice(I18n.T("[] is in the infusion slot.", span_bold(infusing_from.name))));
-        Dm.append(ref dot, span_notice(I18n.T("To operate: Obtain dead creature. Depending on size, drag or drop into the infuser slot.")));
-        Dm.append(ref dot, span_notice(I18n.T("Subject enters the chamber, someone activates the machine. Voila! One of your organs has... changed!")));
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click to eject the infusion source, if one is inside.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_in_the_infusion_slot, span_bold(infusing_from.name))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.to_operate_obtain_dead_creature_dependin)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.subject_enters_the_chamber_someone_activ)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_eject_the_infusion_source)));
         if (max_tier_allowed < DNA_INFUSER_MAX_TIER)
-            Dm.append(ref dot, span_boldnotice(I18n.T("Right now, the DNA Infuser can only infuse Tier [] entries.", max_tier_allowed)));
+            Dm.append(ref dot, span_boldnotice(I18n.T(Tx.right_now_the_dna_infuser_can_only, max_tier_allowed)));
         else
-            Dm.append(ref dot, span_boldnotice(I18n.T("Maximum tier unlocked. All DNA entries are possible.")));
-        Dm.append(ref dot, span_notice(I18n.T("Examine further for more information.")));
+            Dm.append(ref dot, span_boldnotice(I18n.T(Tx.maximum_tier_unlocked_all_dna_entries_ar)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.examine_further_for_more_information)));
         return dot;
     }
 
@@ -67,8 +68,8 @@ public partial class obj_machinery_dna_infuser : obj_machinery
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        Dm.append(ref dot, span_notice(I18n.T("If you infuse a Tier [] entry until it unlocks the bonus, it will upgrade the maximum tier and allow more complicated infusions.", DNA_MUTANT_TIER_ONE)));
-        Dm.append(ref dot, span_notice(I18n.T("The maximum level it can reach is Tier [].", DNA_INFUSER_MAX_TIER)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.if_you_infuse_a_tier_entry_until, DNA_MUTANT_TIER_ONE)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_maximum_level_it_can_reach_is, DNA_INFUSER_MAX_TIER)));
         return dot;
     }
 
@@ -82,7 +83,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
         }
         if (Dm.truthy(infusing))
         {
-            balloon_alert(user, I18n.T("not while it's on!"));
+            balloon_alert(user, I18n.T(Tx.not_while_its_on));
             return null;
         }
         if (occupant != null && infusing_from != null)
@@ -92,7 +93,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
                 playsound(this, "sound/machines/scanner/scanbuzz.ogg", 35, vary: TRUE);
                 return null;
             }
-            balloon_alert(user, I18n.T("starting DNA infusion..."));
+            balloon_alert(user, I18n.T(Tx.starting_dna_infusion));
             await start_infuse();
             return null;
         }
@@ -105,24 +106,24 @@ public partial class obj_machinery_dna_infuser : obj_machinery
     {
         mob_living_carbon_human human_occupant = occupant as mob_living_carbon_human;
         infusing = TRUE;
-        visible_message(span_notice(I18n.T("[] hums to life, beginning the infusion process!", this)));
+        visible_message(span_notice(I18n.T(Tx.hums_to_life_beginning_the_infusion_proc, this)));
 
         infusing_into = infusing_from.get_infusion_entry();
         string fail_title = "";
         string fail_explanation = "";
         if (infusing_into is datum_infuser_entry_fly)
         {
-            fail_title = I18n.T("Unknown DNA");
-            fail_explanation = I18n.T("Unknown DNA. Consult the \"DNA infusion book\".");
+            fail_title = I18n.T(Tx.unknown_dna);
+            fail_explanation = I18n.T(Tx.unknown_dna_consult_the_dna_infusion_boo);
         }
         if (Dm.num(infusing_into.tier) > max_tier_allowed)
         {
             infusing_into = GLOB.infuser_entries[typeof(datum_infuser_entry_fly)] as datum_infuser_entry;
-            fail_title = I18n.T("Overcomplexity");
-            fail_explanation = I18n.T("DNA too complicated to infuse. The machine needs to infuse simpler DNA first.");
+            fail_title = I18n.T(Tx.overcomplexity);
+            fail_explanation = I18n.T(Tx.dna_too_complicated_to_infuse_the_machin);
         }
         playsound(this, "sound/machines/blender.ogg", 50, vary: TRUE);
-        to_chat(human_occupant, span_danger(I18n.T("Little needles repeatedly prick you!")));
+        to_chat(human_occupant, span_danger(I18n.T(Tx.little_needles_repeatedly_prick_you)));
         await human_occupant.take_overall_damage(10);
         human_occupant.add_mob_memory(typeof(datum_memory_dna_infusion), Dm.named("protagonist", human_occupant), Dm.named("deuteragonist", infusing_from), Dm.named("mutantlike", infusing_into.infusion_desc));
         Shake(duration: INFUSING_TIME);
@@ -138,7 +139,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
         if (Dm.truthy(await human_occupant.infuse_organ(infusing_into, infusing_from)))
         {
             check_tier_progression(human_occupant);
-            to_chat(occupant, span_danger(I18n.T("You feel yourself becoming more... []?", infusing_into.infusion_desc)));
+            to_chat(occupant, span_danger(I18n.T(Tx.you_feel_yourself_becoming_more, infusing_into.infusion_desc)));
         }
         infusing = FALSE;
         infusing_into = null;
@@ -147,9 +148,9 @@ public partial class obj_machinery_dna_infuser : obj_machinery
         if (Dm.truthy(fail_explanation))
         {
             playsound(this, "sound/machines/printer.ogg", 100, TRUE);
-            visible_message(span_notice(I18n.T("[] prints an error report.", this)));
+            visible_message(span_notice(I18n.T(Tx.prints_an_error_report, this)));
             obj_item_paper printed_paper = Dm.@new<obj_item_paper>(loc);
-            printed_paper.name = I18n.T("error report - '[]'", fail_title);
+            printed_paper.name = I18n.T(Tx.error_report, fail_title);
             printed_paper.add_raw_text(fail_explanation);
             printed_paper.update_appearance();
         }
@@ -167,7 +168,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
         {
             max_tier_allowed++;
             playsound(this, "sound/machines/ding.ogg", 50, TRUE);
-            visible_message(span_notice(I18n.T("[] dings as it records the results of the full infusion.", this)));
+            visible_message(span_notice(I18n.T(Tx.dings_as_it_records_the_results_of, this)));
         }
     }
 
@@ -203,7 +204,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
         if (Dm.truthy(panel_open))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("close panel first!"));
+                balloon_alert(user, I18n.T(Tx.close_panel_first));
             return;
         }
         if (Dm.truthy(state_open))
@@ -214,7 +215,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
         else if (Dm.truthy(infusing))
         {
             if (user != null)
-                balloon_alert(user, I18n.T("not while it's on!"));
+                balloon_alert(user, I18n.T(Tx.not_while_its_on));
             return;
         }
         await open_machine(drop: FALSE);
@@ -245,7 +246,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
             return await base.item_interaction(user, tool, modifiers, __extra); //research scanning is so back
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
         infusing_from = tool;
@@ -260,7 +261,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
             if (message_cooldown <= world.time) // COOLDOWN_FINISHED, inline (rules 11.1 (a))
             {
                 message_cooldown = world.time + 4 * SECONDS; // COOLDOWN_START, inline
-                to_chat(user, span_warning(I18n.T("[]'s door won't budge!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_door_wont_budge, this)));
             }
             return null;
         }
@@ -269,7 +270,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
             if (message_cooldown <= world.time) // COOLDOWN_FINISHED, inline (rules 11.1 (a))
             {
                 message_cooldown = world.time + 4 * SECONDS; // COOLDOWN_START, inline
-                to_chat(user, span_danger(I18n.T("[]'s door won't budge while all the needles are infusing you!", this)));
+                to_chat(user, span_danger(I18n.T(Tx.s_door_wont_budge_while_all_the, this)));
             }
             return null;
         }
@@ -297,7 +298,7 @@ public partial class obj_machinery_dna_infuser : obj_machinery
     {
         if (infusing_from != null)
         {
-            balloon_alert(user, I18n.T("empty the machine first!"));
+            balloon_alert(user, I18n.T(Tx.empty_the_machine_first));
             return false;
         }
         if (isliving(target))
@@ -305,13 +306,13 @@ public partial class obj_machinery_dna_infuser : obj_machinery
             mob_living living_target = target as mob_living;
             if (!Dm.eq(living_target.stat, DEAD))
             {
-                balloon_alert(user, I18n.T("only dead creatures!"));
+                balloon_alert(user, I18n.T(Tx.only_dead_creatures));
                 return false;
             }
         }
         else if (!HAS_TRAIT(target, TRAIT_VALID_DNA_INFUSION))
         {
-            balloon_alert(user, I18n.T("only creatures!"));
+            balloon_alert(user, I18n.T(Tx.only_creatures));
             return false;
         }
         return true;
@@ -322,15 +323,15 @@ public partial class obj_machinery_dna_infuser : obj_machinery
     {
         if (Dm.truthy(infusing))
         {
-            balloon_alert(user, I18n.T("not while it's on!"));
+            balloon_alert(user, I18n.T(Tx.not_while_its_on));
             return CLICK_ACTION_BLOCKING;
         }
         if (infusing_from == null)
         {
-            balloon_alert(user, I18n.T("no sample to eject!"));
+            balloon_alert(user, I18n.T(Tx.no_sample_to_eject));
             return CLICK_ACTION_BLOCKING;
         }
-        balloon_alert(user, I18n.T("ejected sample"));
+        balloon_alert(user, I18n.T(Tx.ejected_sample));
         await infusing_from.forceMove(get_turf(this));
         infusing_from = null;
         return CLICK_ACTION_SUCCESS;

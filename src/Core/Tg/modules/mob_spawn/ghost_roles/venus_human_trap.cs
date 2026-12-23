@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_spawn_ghost_roles_venus_human_trap;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class obj_effect_mob_spawn_ghost_role_venus_human_trap : obj_effe
         if (flower_bud != null && Dm.truthy(length(flower_bud.mutations)))
         {
             DmList flavour_mutation_list = Dm.list();
-            Dm.append(ref flavour_mutation_list, I18n.T(" You have the following vine mutations:"));
+            Dm.append(ref flavour_mutation_list, I18n.T(Tx.you_have_the_following_vine_mutations));
             foreach (datum_spacevine_mutation mutation in Dm.each<datum_spacevine_mutation>(flower_bud.mutations))
                 Dm.append(ref flavour_mutation_list, span_notice(mutation.venus_flavor_text));
             flavour_text += flavour_mutation_list.Join("\n");
@@ -61,7 +62,7 @@ public partial class obj_effect_mob_spawn_ghost_role_venus_human_trap : obj_effe
     {
         ready = TRUE;
         notify_ghosts(
-            I18n.T("[] has borne fruit!", this),
+            I18n.T(Tx.has_borne_fruit, this),
             source: this,
             header: "Venus Human Trap",
             click_interact: TRUE,
@@ -78,7 +79,7 @@ public partial class obj_effect_mob_spawn_ghost_role_venus_human_trap : obj_effe
         if (!Dm.truthy(ready))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("\\The [] has not borne fruit yet!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.has_not_borne_fruit_yet, this)));
             return FALSE;
         }
         return TRUE;

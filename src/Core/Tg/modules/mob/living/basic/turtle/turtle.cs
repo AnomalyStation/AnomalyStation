@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_turtle_turtle;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,10 +68,10 @@ public partial class mob_living_basic_turtle : mob_living_basic
         object dot = base.Initialize(mapload, __extra);
 
         desc = (string)pick(
-            I18n.T("Likely Dog..."),
-            I18n.T("Praise the Dog!"),
-            I18n.T("Dog ahead."),
-            I18n.T("Could this be a Dog?"));
+            I18n.T(Tx.likely_dog),
+            I18n.T(Tx.praise_the_dog),
+            I18n.T(Tx.dog_ahead),
+            I18n.T(Tx.could_this_be_a_dog));
 
         add_traits(Dm.list(TRAIT_NODROWN, TRAIT_SWIMMER), INNATE_TRAIT);
         datum_ai_controller controller = ai_controller as datum_ai_controller;
@@ -162,7 +163,7 @@ public partial class mob_living_basic_turtle : mob_living_basic
 
         if (stat == DEAD)
         {
-            Dm.append(ref dot, span_notice(I18n.T("Its tree seems to be all withered...")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_tree_seems_to_be_all_withered)));
             return dot;
         }
 
@@ -171,14 +172,14 @@ public partial class mob_living_basic_turtle : mob_living_basic
 
         string properties = destined_path switch
         {
-            PATH_PEST_KILLER => I18n.T("pest killing"),
-            PATH_PLANT_HEALER => I18n.T("plant healing"),
-            PATH_PLANT_MUTATOR => I18n.T("plant mutating"),
+            PATH_PEST_KILLER => I18n.T(Tx.pest_killing),
+            PATH_PLANT_HEALER => I18n.T(Tx.plant_healing),
+            PATH_PLANT_MUTATOR => I18n.T(Tx.plant_mutating),
             _ => "",
         };
 
-        Dm.append(ref dot, span_notice(I18n.T("Its tree seems to be exuding [] properties... which [].", properties,
-            current_max_growth >= REQUIRED_TREE_GROWTH ? I18n.T("seems to be fully grown") : I18n.T("is yet to develop"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_tree_seems_to_be_exuding_properties, properties,
+            current_max_growth >= REQUIRED_TREE_GROWTH ? I18n.T(Tx.seems_to_be_fully_grown) : I18n.T(Tx.is_yet_to_develop))));
         return dot;
     }
 
@@ -245,13 +246,13 @@ public partial class mob_living_basic_turtle : mob_living_basic
         datum_reagents tool_reagents = tool.reagents as datum_reagents;
         if (tool_reagents == null)
         {
-            balloon_alert(user, I18n.T("empty!"));
+            balloon_alert(user, I18n.T(Tx.empty));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (stat == DEAD)
         {
-            balloon_alert(user, I18n.T("its dead!"));
+            balloon_alert(user, I18n.T(Tx.its_dead));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -267,7 +268,7 @@ public partial class mob_living_basic_turtle : mob_living_basic
 
         if (!should_transfer)
         {
-            balloon_alert(user, I18n.T("refuses to drink!"));
+            balloon_alert(user, I18n.T(Tx.refuses_to_drink));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -275,7 +276,7 @@ public partial class mob_living_basic_turtle : mob_living_basic
             return ITEM_INTERACT_SUCCESS;
 
         await tool_reagents.trans_to(reagents, 5);
-        balloon_alert(user, I18n.T("drinks happily"));
+        balloon_alert(user, I18n.T(Tx.drinks_happily));
         playsound(this, Dm.resource("sound/items/drink.ogg"), 25, TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -320,7 +321,7 @@ public partial class mob_living_basic_turtle : mob_living_basic
             Waiting.NoSleep(movable_food.forceMove(drop_location() as atom));
         }
 
-        balloon_alert_to_viewers(I18n.T("spits out some food"));
+        balloon_alert_to_viewers(I18n.T(Tx.spits_out_some_food));
     }
 
     // tg: code/modules/mob/living/basic/turtle/turtle.dm:266

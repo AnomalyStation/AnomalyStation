@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_crank_recharge;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,14 +71,14 @@ public partial class datum_component_crank_recharge : datum_component
     {
         if (charging_cell.charge >= charging_cell.maxcharge)
         {
-            source.balloon_alert(user, I18n.T("already charged!"));
+            source.balloon_alert(user, I18n.T(Tx.already_charged));
             return;
         }
         if (Dm.truthy(is_charging))
             return;
         if (Dm.truthy(spin_to_win) && !HAS_TRAIT(user, TRAIT_GUNFLIP))
         {
-            source.balloon_alert(user, I18n.T("need holster to spin!"));
+            source.balloon_alert(user, I18n.T(Tx.need_holster_to_spin));
             return;
         }
 
@@ -87,7 +88,7 @@ public partial class datum_component_crank_recharge : datum_component
             charge_sound_cooldown = world.time + Dm.num(charge_sound_cooldown_time); // COOLDOWN_START(src, charge_sound_cooldown, charge_sound_cooldown_time)
             playsound(source, charge_sound, 40);
         }
-        source.balloon_alert(user, I18n.T("charging..."));
+        source.balloon_alert(user, I18n.T(Tx.charging));
         if (!Dm.truthy(await do_after(user, cooldown_time, source, interaction_key: DOAFTER_SOURCE_CHARGE_CRANKRECHARGE, timed_action_flags: charge_move)))
         {
             is_charging = FALSE;
@@ -98,6 +99,6 @@ public partial class datum_component_crank_recharge : datum_component
         is_charging = FALSE;
         if (Dm.truthy(spin_to_win))
             source.SpinAnimation(4, 2); //What a badass
-        source.balloon_alert(user, I18n.T("charged"));
+        source.balloon_alert(user, I18n.T(Tx.charged));
     }
 }

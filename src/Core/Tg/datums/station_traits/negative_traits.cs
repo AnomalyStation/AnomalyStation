@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_station_traits_negative_traits;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class datum_station_trait_mail_blocked : datum_station_trait
         if (Dm.truthy(SSeconomy.mail_blocked))
         {
             name = "Postal system overtime";
-            report_message = I18n.T("Despite being a day off, the postal system is working overtime today. Mail will be delivered this shift.");
+            report_message = I18n.T(Tx.despite_being_a_day_off_the_postal);
         }
         else
         {
@@ -123,7 +124,7 @@ public partial class datum_station_trait_overflow_job_bureaucracy : datum_statio
     // tg: code/datums/station_traits/negative_traits.dm:136
     public override object get_report()
     {
-        return I18n.T("[] - It seems for some reason we put out the wrong job-listing for the overflow role this shift...I hope you like []s.", name, chosen_job_name);
+        return I18n.T(Tx.it_seems_for_some_reason_we_put, name, chosen_job_name);
     }
 
     // tg: code/datums/station_traits/negative_traits.dm:139  SIGNAL_HANDLER
@@ -144,8 +145,8 @@ public partial class datum_station_trait_bot_languages : datum_station_trait
     {
         await base.New(__extra);
         // What "caused" our robots to go haywire (fluff)
-        object event_source = pick(I18n.T("an ion storm"), I18n.T("a syndicate hacking attempt"), I18n.T("a malfunction"), I18n.T("issues with your onboard AI"), I18n.T("an intern's mistakes"), I18n.T("budget cuts"));
-        report_message = I18n.T("Your station's friendly bots have had their language matrix fried due to [], resulting in some strange and unfamiliar speech patterns.", event_source);
+        object event_source = pick(I18n.T(Tx.an_ion_storm), I18n.T(Tx.a_syndicate_hacking_attempt), I18n.T(Tx.a_malfunction), I18n.T(Tx.issues_with_your_onboard_ai), I18n.T(Tx.an_interns_mistakes), I18n.T(Tx.budget_cuts));
+        report_message = I18n.T(Tx.your_stations_friendly_bots_have_had_the, event_source);
     }
 
     // tg: code/datums/station_traits/negative_traits.dm:170
@@ -166,8 +167,8 @@ public partial class datum_station_trait_machine_languages : datum_station_trait
     {
         await base.New(__extra);
         // What "caused" our machines to go haywire (fluff)
-        object event_source = pick(I18n.T("an ion storm"), I18n.T("a malfunction"), I18n.T("a software update"), I18n.T("a power surge"), I18n.T("a computer virus"), I18n.T("a subdued machine uprising"), I18n.T("a clown's prank"));
-        report_message = I18n.T("Your station's machinery have had their language matrix fried due to [], resulting in some strange and unfamiliar speech patterns.", event_source);
+        object event_source = pick(I18n.T(Tx.an_ion_storm), I18n.T(Tx.a_malfunction), I18n.T(Tx.a_software_update), I18n.T(Tx.a_power_surge), I18n.T(Tx.a_computer_virus), I18n.T(Tx.a_subdued_machine_uprising), I18n.T(Tx.a_clowns_prank));
+        report_message = I18n.T(Tx.your_stations_machinery_have_had_their_l, event_source);
     }
 }
 
@@ -339,8 +340,8 @@ public partial class datum_station_trait_random_event_weight_modifier_ion_storms
     // tg: code/datums/station_traits/negative_traits.dm:318
     public override object get_pulsar_message()
     {
-        object advisory_string = I18n.T("Advisory Level: <b>ERROR</b></center><BR>");
-        advisory_string = Dm.add(advisory_string, scramble_message_replace_chars(I18n.T("Your sector's advisory level is ERROR. An electromagnetic field has stormed through nearby surveillance equipment, causing major data loss. Partial data was recovered and showed no credible threats to Nanotrasen assets within the Spinward Sector; however, the Department of Intelligence advises maintaining high alert against potential threats due to the lack of complete data."), 35));
+        object advisory_string = I18n.T(Tx.advisory_level_error);
+        advisory_string = Dm.add(advisory_string, scramble_message_replace_chars(I18n.T(Tx.your_sectors_advisory_level_is_error_an), 35));
         return advisory_string;
     }
 }
@@ -621,7 +622,7 @@ public partial class datum_station_trait_nebula_hostile_radiation : datum_statio
             Waiting.NoSleep(send_fax_to_area(
                 Dm.@new<obj_item_paper_fluff_radiation_nebula_virologist>(),
                 typeof(area_station_medical_virology),
-                I18n.T("NT Virology Department"),
+                I18n.T(Tx.nt_virology_department),
                 force: TRUE,
                 force_pod_type: typeof(obj_structure_closet_supplypod_centcompod)));
         }
@@ -685,7 +686,7 @@ public partial class datum_station_trait_nebula_hostile_radiation : datum_statio
                 Type rad_shield = typeof(obj_machinery_nebula_shielding_emergency_radiation);
 
                 priority_announce(
-                    I18n.T("Is everything okay there? We're getting high radiation readings from inside the station. We're sending an emergency shielding unit for now, it will last [] minutes. \n\nSet up the nebula shielding. You can order construction kits at cargo if yours have been lost.\n",
+                    I18n.T(Tx.is_everything_okay_there_were_getting_hi,
                         Dm.initial(rad_shield, (obj_machinery_nebula_shielding_emergency p) => p.detonate_in) / (1 * MINUTES)));
 
                 _addtimer(Dm.@new<datum_callback>(this, nameof(send_care_package)), 10 * SECONDS, file: "code/datums/station_traits/negative_traits.dm", line: 671);
@@ -712,13 +713,13 @@ public partial class datum_station_trait_nebula_hostile_radiation : datum_statio
         Type shielder = typeof(obj_machinery_nebula_shielding_radiation);
         Type innate_shielding = typeof(obj_machinery_gravity_generator_main);
         //How long do we have until the first shielding unit needs to be up?
-        object deadline = I18n.T("[] minute\\s", (Dm.initial(innate_shielding, (obj_machinery_gravity_generator_main p) => p.radioactive_nebula_shielding) * intensity_increment_time) / (1 * MINUTES));
+        object deadline = I18n.T(Tx.minute, (Dm.initial(innate_shielding, (obj_machinery_gravity_generator_main p) => p.radioactive_nebula_shielding) * intensity_increment_time) / (1 * MINUTES));
         //For how long each shielding unit will protect for
-        object shielder_time = I18n.T("[] minute\\s", (Dm.num(Dm.initial(shielder, (obj_machinery_nebula_shielding p) => p.shielding_strength)) * intensity_increment_time) / (1 * MINUTES));
+        object shielder_time = I18n.T(Tx.minute, (Dm.num(Dm.initial(shielder, (obj_machinery_nebula_shielding p) => p.shielding_strength)) * intensity_increment_time) / (1 * MINUTES));
         //Max shielders, excluding the grav-gen to avoid confusion when that goes down
         float max_shielders = ((maximum_nebula_intensity / intensity_increment_time)) / Dm.num(Dm.initial(shielder, (obj_machinery_nebula_shielding p) => p.shielding_strength));
 
-        object announcement = I18n.T("Your station has been constructed inside a radioactive nebula. Standard spacesuits will not protect against the nebula and using them is strongly discouraged. \n\nEXTREME IMPORTANCE: The station is falling deeper into the nebula, and the gravity generator's innate radiation shielding will not hold very long. Your engineering department has been supplied with all the necessary supplies to set up shields to protect against the nebula. Additional supply crates can be ordered at cargo. \n\nYou have [] before the nebula enters the station. Every shielding unit will provide an additional [] of protection, fully protecting the station with [] shielding units.\n",
+        object announcement = I18n.T(Tx.your_station_has_been_constructed_inside,
             deadline, shielder_time, max_shielders);
 
         priority_announce(announcement, sound: Dm.resource("sound/announcer/notice/notice1.ogg"));
@@ -766,8 +767,8 @@ public partial class datum_station_trait_storm_foreverstorm : datum_station_trai
     // tg: code/datums/station_traits/negative_traits.dm:741
     public override object get_pulsar_message()
     {
-        object advisory_string = I18n.T("Advisory Level: <b>Ice Giant</b></center><BR>");
-        advisory_string = Dm.add(advisory_string, I18n.T("The ongoing blizzard has interfered with our surveillance equipment, and we cannot provide an accurate threat summary at this time. We advise you to stay safe and avoid traversing the area around the station."));
+        object advisory_string = I18n.T(Tx.advisory_level_ice_giant);
+        advisory_string = Dm.add(advisory_string, I18n.T(Tx.the_ongoing_blizzard_has_interfered_with));
         return advisory_string;
     }
 }

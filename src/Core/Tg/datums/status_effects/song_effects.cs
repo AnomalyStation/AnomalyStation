@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_song_effects;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_status_effect_song : datum_status_effect
     // tg: code/datums/status_effects/song_effects.dm:7
     public override async DmTask<object> on_apply(params object[] __extra)
     {
-        owner.visible_message(span_notice(I18n.T("[] is coated with a [] aura!", owner, aura_desc)));
+        owner.visible_message(span_notice(I18n.T(Tx.is_coated_with_a_aura, owner, aura_desc)));
         //removes every other song subtype except itself
         foreach (object overridden_song_type in Dm.each(Dm.sub(subtypesof(typeof(datum_status_effect_song)), type)))
             owner.remove_status_effect(overridden_song_type);
@@ -28,7 +29,7 @@ public partial class datum_status_effect_song : datum_status_effect
     // tg: code/datums/status_effects/song_effects.dm:14
     public override async DmTask<object> on_remove()
     {
-        owner.visible_message(span_warning(I18n.T("[]'s [] aura fades away...", owner, aura_desc)));
+        owner.visible_message(span_warning(I18n.T(Tx.s_aura_fades_away, owner, aura_desc)));
         await DmTask.CompletedTask;
         return null;
     }
@@ -62,7 +63,7 @@ public partial class datum_status_effect_song_antimagic : datum_status_effect_so
     // tg: code/datums/status_effects/song_effects.dm:35
     public override object get_examine_text(mob examiner = null)
     {
-        return span_notice(I18n.T("[] seem[] to be covered in a dull, grey aura.", owner.p_They(), owner.p_s()));
+        return span_notice(I18n.T(Tx.seem_to_be_covered_in_a_dull, owner.p_They(), owner.p_s()));
     }
 }
 
@@ -93,6 +94,6 @@ public partial class datum_status_effect_song_light_song : datum_status_effect_s
     // tg: code/datums/status_effects/song_effects.dm:54  (tg's own path: the light song's examine text was declared on a new type)
     public override object get_examine_text(mob examiner = null)
     {
-        return span_notice(I18n.T("[] seem[] to be covered in a glowing aura.", owner.p_They(), owner.p_s()));
+        return span_notice(I18n.T(Tx.seem_to_be_covered_in_a_glowing, owner.p_They(), owner.p_s()));
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_supermatter_supermatter_delamination_cascade_delam;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,15 +44,15 @@ public partial class datum_sm_delam_cascade : datum_sm_delam
 
         sm.radio.talk_into(
             sm,
-            I18n.T("DANGER: HYPERSTRUCTURE OSCILLATION FREQUENCY OUT OF BOUNDS."),
+            I18n.T(Tx.danger_hyperstructure_oscillation_freque),
             Dm.ge(sm.damage, sm.emergency_point) ? sm.emergency_channel : sm.warning_channel
         );
         DmList messages = Dm.list(
-            I18n.T("Space seems to be shifting around you..."),
-            I18n.T("You hear a high-pitched ringing sound."),
-            I18n.T("You feel tingling going down your back."),
-            I18n.T("Something feels very off."),
-            I18n.T("A drowning sense of dread washes over you.")
+            I18n.T(Tx.space_seems_to_be_shifting_around_you),
+            I18n.T(Tx.you_hear_a_high_pitched_ringing_sound),
+            I18n.T(Tx.you_feel_tingling_going_down_your_back),
+            I18n.T(Tx.something_feels_very_off),
+            I18n.T(Tx.a_drowning_sense_of_dread_washes_over)
         );
         dispatch_announcement_to_players(span_danger(Dm.str(Dm.pick(messages))), should_play_sound: FALSE);
 
@@ -84,7 +85,7 @@ public partial class datum_sm_delam_cascade : datum_sm_delam
         await effect_explosion(sm);
         await effect_emergency_state();
         await effect_cascade_demoralize();
-        priority_announce(I18n.T("A Type-C resonance shift event has occurred in your sector. Scans indicate local oscillation flux affecting spatial and gravitational substructure. Multiple resonance hotspots have formed. Please standby."), I18n.T("Nanotrasen Star Observation Association"), ANNOUNCER_SPANOMALIES);
+        priority_announce(I18n.T(Tx.a_type_c_resonance_shift_event_has), I18n.T(Tx.nanotrasen_star_observation_association), ANNOUNCER_SPANOMALIES);
         await sleep(2 * SECONDS);
         Waiting.Detach(effect_strand_shuttle());
         await sleep(5 * SECONDS);
@@ -99,7 +100,7 @@ public partial class datum_sm_delam_cascade : datum_sm_delam
     // tg: code/modules/power/supermatter/supermatter_delamination/cascade_delam.dm:69
     public override object examine(obj_machinery_power_supermatter_crystal sm = null)
     {
-        return Dm.list(span_bolddanger(I18n.T("The crystal is vibrating at immense speeds, warping space around it!")));
+        return Dm.list(span_bolddanger(I18n.T(Tx.the_crystal_is_vibrating_at_immense_spee)));
     }
 
     // tg: code/modules/power/supermatter/supermatter_delamination/cascade_delam.dm:72
@@ -112,9 +113,9 @@ public partial class datum_sm_delam_cascade : datum_sm_delam
     public override object count_down_messages(obj_machinery_power_supermatter_crystal sm = null)
     {
         DmList messages = Dm.list();
-        Dm.append(messages, I18n.T("CRYSTAL DELAMINATION IMMINENT. The supermatter has reached critical integrity failure. Harmonic frequency limits exceeded. Causality destabilization field could not be engaged."));
-        Dm.append(messages, I18n.T("Crystalline hyperstructure returning to safe operating parameters. Harmonic frequency restored within emergency bounds. Anti-resonance filter initiated."));
-        Dm.append(messages, I18n.T("remain before resonance-induced stabilization."));
+        Dm.append(messages, I18n.T(Tx.crystal_delamination_imminent_the_superm));
+        Dm.append(messages, I18n.T(Tx.crystalline_hyperstructure_returning_to));
+        Dm.append(messages, I18n.T(Tx.remain_before_resonance_induced_stabiliz));
         return messages;
     }
 
@@ -128,8 +129,8 @@ public partial class datum_sm_delam_cascade : datum_sm_delam
         if (!Dm.truthy(sm.should_alert_common()))
             return FALSE;
 
-        priority_announce(I18n.T("Attention: Long range anomaly scans indicate abnormal quantities of harmonic flux originating from a subject within [], a resonance collapse may occur.", station_name()),
-            I18n.T("Nanotrasen Star Observation Association"), Dm.resource("sound/announcer/alarm/airraid.ogg"));
+        priority_announce(I18n.T(Tx.attention_long_range_anomaly_scans_indic, station_name()),
+            I18n.T(Tx.nanotrasen_star_observation_association), Dm.resource("sound/announcer/alarm/airraid.ogg"));
         announcement_triggered = TRUE;
         return TRUE;
     }

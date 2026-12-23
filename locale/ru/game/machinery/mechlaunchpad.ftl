@@ -1,0 +1,6 @@
+# machine draft
+use-a-multitool-with-the-panel-open = Используйте мультитул с открытой панелью, чтобы сохранить ID в буфер.
+# BandaStation: code/modules/antagonists/pirate/pirate_shuttle_equipment.dm
+saved-to-multitool-buffer = сохранён в буффер мультитула
+# machine draft
+you-the-lifeform-restriction-wire = Вы { $a1 } провод ограничения форм жизни.

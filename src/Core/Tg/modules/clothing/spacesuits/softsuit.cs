@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_spacesuits_softsuit;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_clothing_head_helmet_space_eva : obj_item_clothing
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You can start constructing a critter sized mecha with a [].", span_bold(I18n.T("cyborg leg")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_start_constructing_a_critter_siz, span_bold(I18n.T(Tx.cyborg_leg)))));
         return dot;
     }
 
@@ -33,11 +34,11 @@ public partial class obj_item_clothing_head_helmet_space_eva : obj_item_clothing
 
         if (ismob(loc))
         {
-            user.balloon_alert(user, I18n.T("drop the helmet first!"));
+            user.balloon_alert(user, I18n.T(Tx.drop_the_helmet_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.balloon_alert(user, I18n.T("leg attached"));
+        user.balloon_alert(user, I18n.T(Tx.leg_attached));
         Dm.@new<obj_item_bot_assembly_vim>(loc);
         qdel(tool);
         qdel(this);
@@ -53,10 +54,10 @@ public partial class obj_item_clothing_suit_space_fragile : obj_item_clothing_su
     {
         if (!Dm.truthy(torn) && prob(50))
         {
-            to_chat(owner, span_warning(I18n.T("[] tears from the damage, breaking the airtight seal!", this)));
+            to_chat(owner, span_warning(I18n.T(Tx.tears_from_the_damage_breaking_the_airti, this)));
             clothing_flags = Dm.bitand(clothing_flags, Dm.bitnot(STOPSPRESSUREDAMAGE));
-            name = I18n.T("torn [].", this);
-            desc = I18n.T("A bulky suit meant to protect the user during emergency situations, at least until someone tore a hole in the suit.");
+            name = I18n.T(Tx.torn, this);
+            desc = I18n.T(Tx.a_bulky_suit_meant_to_protect_the);
             torn = TRUE;
             playsound(loc, Dm.resource("sound/items/weapons/slashmiss.ogg"), 50, TRUE);
             playsound(loc, Dm.resource("sound/effects/refill.ogg"), 50, TRUE);

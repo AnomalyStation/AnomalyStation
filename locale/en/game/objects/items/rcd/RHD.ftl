@@ -1,0 +1,14 @@
+it-currently-holds-matter-units = It currently holds { $a1 }/{ $a2 } matter-units.
+remote-storage-link-state = Remote storage link state: { $a1 }.
+remote-connection-has-iron-in-equivalent = Remote connection has iron in equivalent to { $a1 } RCD unit\s.
+already-installed = already installed!
+cannot-install-upgrade = cannot install upgrade!
+storage-full = storage full!
+invalid-sheets = invalid sheets!
+not-enough-matter = not enough matter!
+permission-denied = permission denied!
+not-enough-silo-material = not enough silo material!
+no-remote-storage-connection = no remote storage connection.
+no-silo-link-detected = no silo link detected.
+silo-link-state = silo link state: { $a1 }
+out-of-range = out of range!

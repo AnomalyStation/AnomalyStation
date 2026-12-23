@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_mothmen;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,22 +27,22 @@ public partial class datum_species_moth : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/mothmen.dm:40
     public override object get_physical_attributes()
     {
-        return I18n.T("Moths have large and fluffy wings, which help them navigate the station if gravity is offline by pushing the air around them. Due to that, it isn't of much use out in space. Their eyes are very sensitive.");
+        return I18n.T(Tx.moths_have_large_and_fluffy_wings_which);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/mothmen.dm:44
     public override object get_species_description()
     {
-        return I18n.T("Hailing from a planet that was lost long ago, the moths travel the galaxy as a nomadic people aboard a colossal fleet of ships, seeking a new homeland.");
+        return I18n.T(Tx.hailing_from_a_planet_that_was_lost);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/mothmen.dm:48
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("Their homeworld lost to the ages, the moths live aboard the Grand Nomad Fleet. Made up of what could be found, bartered, repaired, or stolen the armada is a colossal patchwork built on a history of politely flagging travelers down and taking their things. Occasionally a moth will decide to leave the fleet, usually to strike out for fortunes to send back home."),
-            I18n.T("Nomadic life produces a tight-knit culture, with moths valuing their friends, family, and vessels highly. Moths are gregarious by nature and do best in communal spaces. This has served them well on the galactic stage, maintaining a friendly and personable reputation even in the face of hostile encounters. It seems that the galaxy has come to accept these former pirates."),
-            I18n.T("Surprisingly, living together in a giant fleet hasn't flattened variance in dialect and culture. These differences are welcomed and encouraged within the fleet for the variety that they bring."));
+            I18n.T(Tx.their_homeworld_lost_to_the_ages_the),
+            I18n.T(Tx.nomadic_life_produces_a_tight_knit_cultu),
+            I18n.T(Tx.surprisingly_living_together_in_a_giant));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/mothmen.dm:64
@@ -53,23 +54,23 @@ public partial class datum_species_moth : datum_species
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "feather-alt"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Precious Wings")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Moths can fly in pressurized, zero-g environments and safely land short falls using their wings."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.precious_wings)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.moths_can_fly_in_pressurized_zero_g))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "tshirt"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Meal Plan")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Moths can eat clothes for temporary nourishment."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.meal_plan)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.moths_can_eat_clothes_for_temporary_nour))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "fire"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Ablazed Wings")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Moth wings are fragile, and can be easily burnt off."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.ablazed_wings)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.moth_wings_are_fragile_and_can_be))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "sun"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Bright Lights")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Moths need an extra layer of flash protection to protect themselves, such as against security officers or when welding. Welding masks will work.")))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.bright_lights)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.moths_need_an_extra_layer_of_flash)))));
 
         return to_add;
     }

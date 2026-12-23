@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wizard_rpgtitles;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,8 +85,8 @@ public partial class datum_rpgtitle_controller : datum
         new_crewmember.maptext = MAPTEXT_TINY_UNICODE(Dm.text("<span style='text-align: center; vertical-align: top; -dm-text-outline: 1px #0005'><span style='color: []'>Level [] []</span></span>", color, rand(1,100), title));
         if (!Dm.truthy(Dm.bitand(job?.job_flags, JOB_CREW_MEMBER)) || new_crewmember.get_idcard() is not obj_item_card_id card)
             return;
-        card.name = I18n.T("adventuring license");
-        card.desc = I18n.T("A written license from the adventuring guild. You're good to go!");
+        card.name = I18n.T(Tx.adventuring_license);
+        card.desc = I18n.T(Tx.a_written_license_from_the_adventuring_g);
         card.icon_state = "card_rpg";
         card.assignment = job.rpg_title;
         if (card is obj_item_card_id_advanced advanced)

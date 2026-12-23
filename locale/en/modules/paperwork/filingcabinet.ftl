@@ -1,0 +1,9 @@
+you-put-in = You put { $a1 } in { $a2 }.
+you-cant-put-in = You can't put { $a1 } in { $a2 }!
+you-begin-to = You begin to { $a1 } { $a2 }.
+unwrench = unwrench
+wrench = wrench
+you-successfully = You successfully { $a1 } { $a2 }.
+you-pull-out-of-at-random = You pull \a { $a1 } out of { $a2 } at random.
+you-find-nothing-in = You find nothing in { $a1 }.
+paper = paper - '{ $a1 }'

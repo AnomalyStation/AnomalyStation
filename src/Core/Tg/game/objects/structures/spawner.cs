@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_spawner;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,9 +26,9 @@ public partial class obj_structure_spawner : obj_structure
         if (!Dm.truthy(scanner_taggable))
             return dot;
         if (Dm.truthy(gps_tagged))
-            Dm.append(ref dot, span_notice(I18n.T("A holotag's been attached, projecting \"<b>[]</b>\".", assigned_tag)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_holotags_been_attached_projecting, assigned_tag)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It looks like you could probably scan and tag it with a <b>[]</b>.", scanner_descriptor)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_you_could_probably_scan, scanner_descriptor)));
         return dot;
     }
 
@@ -49,10 +50,10 @@ public partial class obj_structure_spawner : obj_structure
     {
         if (Dm.truthy(gps_tagged))
         {
-            to_chat(user, span_warning(I18n.T("[] already has a holotag attached!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_a_holotag_attached, this)));
             return;
         }
-        to_chat(user, span_notice(I18n.T("You affix a holotag to [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_affix_a_holotag_to, this)));
         playsound(this, Dm.resource("sound/machines/beep/twobeep.ogg"), 100);
         gps_tagged = TRUE;
         assigned_tag = Dm.text("\\[[]-[]\\] ", mob_gps_id, rand(100, 999)) + spawner_gps_id;
@@ -111,7 +112,7 @@ public partial class obj_structure_spawner_nether : obj_structure_spawner
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, I18n.T("A direct link to another dimension full of creatures not very happy to see you. []", span_warning(I18n.T("Entering the link would be a very bad idea."))));
+        Dm.append(ref dot, I18n.T(Tx.a_direct_link_to_another_dimension_full, span_warning(I18n.T(Tx.entering_the_link_would_be_a_very))));
         return dot;
     }
 
@@ -120,8 +121,8 @@ public partial class obj_structure_spawner_nether : obj_structure_spawner
     {
         object dot = await base.attack_hand(user, modifiers, __extra);
         user.visible_message(
-            span_warning(I18n.T("[] is violently pulled into the link!", user)),
-            span_userdanger(I18n.T("Touching the portal, you are quickly pulled through into a world of unimaginable horror!")));
+            span_warning(I18n.T(Tx.is_violently_pulled_into_the_link, user)),
+            span_userdanger(I18n.T(Tx.touching_the_portal_you_are_quickly_pull)));
         contents.Add(user);
         return dot;
     }
@@ -138,8 +139,8 @@ public partial class obj_structure_spawner_nether : obj_structure_spawner
             {
                 mob_living_basic_blankbody newmob = Dm.@new<mob_living_basic_blankbody>(loc);
                 newmob.name = Dm.text("[]", living_mob);
-                newmob.desc = I18n.T("It's [], but [] flesh has an ashy texture, and [] face is featureless save an eerie smile.", living_mob, living_mob.p_their(), living_mob.p_their());
-                visible_message(span_warning(I18n.T("[] reemerges from the link!", living_mob)));
+                newmob.desc = I18n.T(Tx.its_but_flesh_has_an_ashy_texture, living_mob, living_mob.p_their(), living_mob.p_their());
+                visible_message(span_warning(I18n.T(Tx.reemerges_from_the_link, living_mob)));
                 qdel(living_mob);
             }
         }
@@ -155,7 +156,7 @@ public partial class obj_structure_spawner_sentient : obj_structure_spawner
     {
         object dot = base.Initialize(mapload, __extra);
         notify_ghosts(
-            I18n.T("A [] has been created in \\the []!", name, get_area(this)),
+            I18n.T(Tx.a_has_been_created_in, name, get_area(this)),
             source: this,
             header: "Sentient Spawner Created",
             notify_flags: NOTIFY_CATEGORY_NOFLASH);
@@ -187,7 +188,7 @@ public partial class obj_structure_spawner_sentient_proteon_spawner : obj_struct
     public override object examine_status(mob user = null)
     {
         if (Dm.truthy(IS_CULTIST(user)) || !isliving(user))
-            return span_cult(I18n.T("It's at <b>[]%</b> stability.", Dm.round(Dm.num(atom_integrity) * 100 / Dm.num(max_integrity))));
+            return span_cult(I18n.T(Tx.its_at_stability, Dm.round(Dm.num(atom_integrity) * 100 / Dm.num(max_integrity))));
         return base.examine_status(user);
     }
 
@@ -198,10 +199,10 @@ public partial class obj_structure_spawner_sentient_proteon_spawner : obj_struct
         if (!Dm.truthy(IS_CULTIST(user)) && user is mob_living living_user)
         {
             await living_user.adjust_organ_loss(ORGAN_SLOT_BRAIN, 15);
-            Dm.append(ref dot, span_danger(I18n.T("The voices of the damned echo relentlessly in your mind, continously rebounding on the walls of your self the more you focus on []. Your head pounds, better keep away...", this)));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.the_voices_of_the_damned_echo_relentless, this)));
         }
         else
-            Dm.append(ref dot, span_cult(I18n.T("The gateway will create one weak proteon construct every [] seconds, up to a total of [], that may be controlled by the spirits of the dead.", spawn_time * 0.1f, max_mobs)));
+            Dm.append(ref dot, span_cult(I18n.T(Tx.the_gateway_will_create_one_weak_proteon, spawn_time * 0.1f, max_mobs)));
         return dot;
     }
 
@@ -210,9 +211,9 @@ public partial class obj_structure_spawner_sentient_proteon_spawner : obj_struct
     {
         Waiting.NoSleep(proteon.mind.add_antag_datum(typeof(datum_antagonist_cult)));
         proteon.add_filter("awoken_proteon", 3, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", COLOR_CULT_RED), Dm.kv("size", 2)));
-        visible_message(span_cult_bold(I18n.T("[] awakens, glowing an eerie red as it stirs from its stupor!", proteon)));
+        visible_message(span_cult_bold(I18n.T(Tx.awakens_glowing_an_eerie_red_as_it, proteon)));
         playsound(proteon, Dm.resource("sound/items/haunted/ghostitemattack.ogg"), 100, TRUE);
-        proteon.balloon_alert_to_viewers(I18n.T("awoken!"));
+        proteon.balloon_alert_to_viewers(I18n.T(Tx.awoken));
         _addtimer(Dm.@new<datum_callback>(this, nameof(remove_wake_outline), proteon), 8 * SECONDS, file: "code/game/objects/structures/spawner.dm", line: 289);
     }
 
@@ -227,7 +228,7 @@ public partial class obj_structure_spawner_sentient_proteon_spawner : obj_struct
     public override async DmTask handle_deconstruct(float? disassembled = null)
     {
         playsound(this, Dm.resource("sound/effects/hallucinations/veryfar_noise.ogg"), 75);
-        visible_message(span_cult_bold(I18n.T("[] completely falls apart, the screams of the damned reaching a feverous pitch before slowly fading away into nothing.", this)));
+        visible_message(span_cult_bold(I18n.T(Tx.completely_falls_apart_the_screams_of_th, this)));
         await base.handle_deconstruct(disassembled);
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_lavalandruin_code_puzzle;
 
 namespace Anomaly.Core.Tg;
 
@@ -397,7 +398,7 @@ public partial class obj_effect_sliding_puzzle_prison : obj_effect_sliding_puzzl
     {
         if (prisoner != null)
         {
-            to_chat(prisoner, span_userdanger(I18n.T("With the cube broken by force, you can feel your body falling apart.")));
+            to_chat(prisoner, span_userdanger(I18n.T(Tx.with_the_cube_broken_by_force_you)));
             prisoner.investigate_log("has died from their prison puzzle being destroyed.", INVESTIGATE_DEATHS);
             Waiting.NoSleep(prisoner.death());
             qdel(prisoner);
@@ -441,15 +442,15 @@ public partial class obj_item_prisoncube : obj_item
             await user.do_attack_animation(carbon_victim);
             if (!Dm.truthy(await puzzle_imprison(carbon_victim)))
             {
-                to_chat(user, span_warning(I18n.T("[] does nothing.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.does_nothing, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(user, span_warning(I18n.T("You trap [] in the prison cube!", carbon_victim)));
+            to_chat(user, span_warning(I18n.T(Tx.you_trap_in_the_prison_cube, carbon_victim)));
             qdel(this);
             return ITEM_INTERACT_SUCCESS;
         }
 
-        to_chat(user, span_notice(I18n.T("[] only accepts restrained or unconscious prisoners.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.only_accepts_restrained_or_unconscious_p, this)));
         return ITEM_INTERACT_BLOCKING;
     }
 }
@@ -484,7 +485,7 @@ public static partial class GlobalProcs
         //First grab the prisoner and move them temporarily into the generator so they won't get thrown around.
         ADD_TRAIT(prisoner, TRAIT_NO_TRANSFORM, cube.element_type);
         await prisoner.forceMove(cube);
-        to_chat(prisoner, span_userdanger(I18n.T("You're trapped by the prison cube! You will remain trapped until someone solves it.")));
+        to_chat(prisoner, span_userdanger(I18n.T(Tx.youre_trapped_by_the_prison_cube_you)));
 
         //Clear the area from objects (and cube user)
         DmList things_to_throw = Dm.list();

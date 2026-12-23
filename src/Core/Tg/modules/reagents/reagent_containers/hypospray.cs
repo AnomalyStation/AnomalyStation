@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_hypospray;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,29 +38,29 @@ public partial class obj_item_reagent_containers_hypospray : obj_item_reagent_co
             return NONE;
         if (isliving(target))
         {
-            to_chat(user, span_warning(I18n.T("[] can't be used to draw blood!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.cant_be_used_to_draw_blood, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         datum_reagents holder = (datum_reagents)reagents;
         if (Dm.truthy(holder.holder_full()))
         {
-            to_chat(user, span_notice(I18n.T("[] is full.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_full, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         datum_reagents target_holder = (datum_reagents)target.reagents;
         if (!Dm.truthy(target_holder.total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, target)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(target.is_drawable(user)))
         {
-            to_chat(user, span_warning(I18n.T("You cannot directly remove reagents from []!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_directly_remove_reagents_from, target)));
             return ITEM_INTERACT_BLOCKING;
         }
         object trans = await target_holder.trans_to(this, amount_per_transfer_from_this, transferred_by: user);
         if (Dm.truthy(trans))
-            to_chat(user, span_notice(I18n.T("You fill [] with [] units of the solution. It now contains [] units.", this, trans, holder.total_volume)));
+            to_chat(user, span_notice(I18n.T(Tx.you_fill_with_units_of_the_solution, this, trans, holder.total_volume)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -69,7 +70,7 @@ public partial class obj_item_reagent_containers_hypospray : obj_item_reagent_co
     {
         if (Dm.truthy(used_up))
         {
-            to_chat(user, span_warning(I18n.T("[] tip is broken and is now unusable!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.tip_is_broken_and_is_now_unusable, this)));
             return FALSE;
         }
         if (!iscarbon(affected_mob))
@@ -86,8 +87,8 @@ public partial class obj_item_reagent_containers_hypospray : obj_item_reagent_co
         user.changeNext_move(CLICK_CD_MELEE);
         if (!Dm.truthy(used_up) && (Dm.truthy(ignore_flags) || Dm.truthy(affected_mob.try_inject(user, injection_flags: INJECT_TRY_SHOW_ERROR_MESSAGE)))) // Ignore flag should be checked first or there will be an error message.
         {
-            to_chat(affected_mob, span_warning(I18n.T("You feel a tiny prick!")));
-            to_chat(user, span_notice(I18n.T("You inject [] with [].", affected_mob, this)));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_a_tiny_prick)));
+            to_chat(user, span_notice(I18n.T(Tx.you_inject_with, affected_mob, this)));
             if (!Dm.truthy(stealthy))
                 playsound(affected_mob, Dm.resource("sound/items/hypospray.ogg"), 50, TRUE);
             float fraction = min(amount_per_transfer_from_this / holder.total_volume, 1);
@@ -102,7 +103,7 @@ public partial class obj_item_reagent_containers_hypospray : obj_item_reagent_co
                     await holder.expose(affected_mob, INJECT, fraction);
                     trans = await holder.trans_to(affected_mob, amount_per_transfer_from_this, methods: INJECT, copy_only: TRUE);
                 }
-                to_chat(user, span_notice(I18n.T("[] unit\\s injected. [] unit\\s remaining in [].", trans, holder.total_volume, this)));
+                to_chat(user, span_notice(I18n.T(Tx.unit_injected_unit_remaining_in, trans, holder.total_volume, this)));
                 log_combat(user, affected_mob, "injected", this, Dm.text("([])", contained));
             }
             return TRUE;
@@ -129,7 +130,7 @@ public partial class obj_item_reagent_containers_hypospray_medipen : obj_item_re
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:161
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to choke on \\the []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_choke_on_it_looks_like, user, this, user.p_theyre())));
         return OXYLOSS; //ironic. he could save others from oxyloss, but not himself.
     }
 
@@ -166,7 +167,7 @@ public partial class obj_item_reagent_containers_hypospray_medipen : obj_item_re
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        label_text = span_notice(I18n.T("There is a sticker pasted onto the side which reads, 'WARNING: This medipen contains [], do not use if allergic to any listed chemicals.", pretty_string_from_reagent_list(((datum_reagents)reagents).reagent_list, names_only: TRUE, join_text: ", ", final_and: TRUE, capitalize_names: TRUE)));
+        label_text = span_notice(I18n.T(Tx.there_is_a_sticker_pasted_onto_the, pretty_string_from_reagent_list(((datum_reagents)reagents).reagent_list, names_only: TRUE, join_text: ", ", final_and: TRUE, capitalize_names: TRUE)));
         return dot;
     }
 
@@ -177,9 +178,9 @@ public partial class obj_item_reagent_containers_hypospray_medipen : obj_item_re
         if (Dm.truthy(label_examine))
             Dm.append(ref dot, label_text);
         if (Dm.truthy(Dm.length((reagents as datum_reagents)?.reagent_list)))
-            Dm.append(ref dot, span_notice(I18n.T("It is loaded.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_loaded)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It is spent.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_spent)));
         return dot;
     }
 }
@@ -216,11 +217,11 @@ public partial class obj_item_reagent_containers_hypospray_medipen_survival : ob
 
         if (Dm.truthy(DOING_INTERACTION(user, DOAFTER_SOURCE_SURVIVALPEN)))
         {
-            to_chat(user, span_notice(I18n.T("You are too busy to use \\the []!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_are_too_busy_to_use, this)));
             return null;
         }
 
-        to_chat(user, span_notice(I18n.T("You start manually releasing the low-pressure gauge...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_manually_releasing_the_low_pre)));
         if (!Dm.truthy(await do_after(user, 10 * SECONDS, affected_mob, interaction_key: DOAFTER_SOURCE_SURVIVALPEN)))
             return null;
 
@@ -238,7 +239,7 @@ public partial class obj_item_reagent_containers_hypospray_medipen_survival_luxu
         object dot = base.Initialize(mapload, __extra);
         if (prob(0.1f)) // idea by melbert
         {
-            name = I18n.T("luxury ourple medipen");
+            name = I18n.T(Tx.luxury_ourple_medipen);
             desc = replacetext(desc, "purple", "ourple") as string; // i do not feel like copy-pasting the entire desc for a one-word change
         }
         return dot;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_maintenance;
 
 namespace Anomaly.Core.Tg;
 
@@ -97,17 +98,17 @@ public partial class obj_structure_moisture_trap : obj_structure
             return dot;
         if (!Dm.truthy(CanReachInside(user)))
         {
-            to_chat(user, span_warning(I18n.T("You need to lie down to reach into [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_lie_down_to_reach, this)));
             return dot;
         }
-        to_chat(user, span_notice(I18n.T("You reach down into the cold water of the basin.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_reach_down_into_the_cold_water)));
         playsound(this, Dm.resource("sound/effects/submerge.ogg"), 25, TRUE);
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             return dot;
         if (hidden_item != null)
         {
             await user.put_in_hands(hidden_item);
-            to_chat(user, span_notice(I18n.T("As you poke around inside [] you feel the contours of something hidden below the murky waters.</span>\n<span class='nicegreen'>You retrieve [] from [].", this, hidden_item, this)));
+            to_chat(user, span_notice(I18n.T(Tx.as_you_poke_around_inside_you_feel, this, hidden_item, this)));
             hidden_item = null;
             return dot;
         }
@@ -115,12 +116,12 @@ public partial class obj_structure_moisture_trap : obj_structure
         {
             mob_living_carbon bite_victim = (mob_living_carbon)user;
             obj_item_bodypart affecting = bite_victim.get_active_hand() as obj_item_bodypart;
-            to_chat(user, span_danger(I18n.T("You feel a sharp pain as an unseen creature sinks its [] into your []!", pick(I18n.T("fangs"), I18n.T("beak"), I18n.T("proboscis")), affecting.plaintext_zone)));
+            to_chat(user, span_danger(I18n.T(Tx.you_feel_a_sharp_pain_as_an, pick(I18n.T(Tx.fangs), I18n.T(Tx.beak), I18n.T(Tx.proboscis)), affecting.plaintext_zone)));
             await bite_victim.apply_damage(30, BRUTE, affecting);
             playsound(this, Dm.resource("sound/items/weapons/bite.ogg"), 70, TRUE);
             return dot;
         }
-        to_chat(user, span_warning(I18n.T("You find nothing of value...")));
+        to_chat(user, span_warning(I18n.T(Tx.you_find_nothing_of_value)));
         return dot;
     }
 
@@ -144,25 +145,25 @@ public partial class obj_structure_moisture_trap : obj_structure
             {
                 datum_reagents container_reagents = reagent_container.reagents as datum_reagents;
                 await container_reagents.add_reagent(typeof(datum_reagent_water), min(Dm.num(reagent_container.volume) - Dm.num(container_reagents.total_volume), Dm.num(reagent_container.amount_per_transfer_from_this)));
-                to_chat(user, span_notice(I18n.T("You fill [] from [].", reagent_container, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_fill_from, reagent_container, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
         }
 
         if (hidden_item != null)
         {
-            to_chat(user, span_warning(I18n.T("There is already something inside [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_something_inside, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is stuck to your hand, you cannot put it in []!", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         hidden_item = tool;
-        to_chat(user, span_notice(I18n.T("You hide [] inside the basin.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_hide_inside_the_basin, tool)));
         playsound(this, Dm.resource("sound/effects/splash.ogg"), 55, TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -186,7 +187,7 @@ public partial class obj_structure_destructible_cult_pants_altar : obj_structure
     {
         if (tool is not obj_item_melee_cultblade_dagger || !Dm.truthy(IS_CULTIST(user)) || !Dm.truthy(status))
             return NONE;
-        to_chat(user, span_notice(I18n.T("[] is creating something, you can't move it!", this)));
+        to_chat(user, span_notice(I18n.T(Tx.is_creating_something_you_cant_move_it, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -197,20 +198,20 @@ public partial class obj_structure_destructible_cult_pants_altar : obj_structure
         if (Dm.truthy(dot))
             return dot;
         DmList altar_options = Dm.list(
-            Dm.kv(I18n.T("Change Color"), image(icon: Dm.resource("icons/hud/radial.dmi"), icon_state: "radial_recolor")),
-            Dm.kv(I18n.T("Create Artefact"), image(icon: Dm.resource("icons/hud/radial.dmi"), icon_state: "radial_create")));
+            Dm.kv(I18n.T(Tx.change_color), image(icon: Dm.resource("icons/hud/radial.dmi"), icon_state: "radial_recolor")),
+            Dm.kv(I18n.T(Tx.create_artefact), image(icon: Dm.resource("icons/hud/radial.dmi"), icon_state: "radial_create")));
         object altar_result = await show_radial_menu(user, this, altar_options, custom_check: Dm.@new<datum_callback>(this, nameof(check_menu), user), require_near: TRUE, tooltips: TRUE);
-        if (Dm.eq(altar_result, I18n.T("Change Color")))
+        if (Dm.eq(altar_result, I18n.T(Tx.change_color)))
         {
-            object chosen_color = await tgui_color_picker(user, "", I18n.T("Choose Color"), pants_color);
+            object chosen_color = await tgui_color_picker(user, "", I18n.T(Tx.choose_color), pants_color);
             if (chosen_color != null && Dm.truthy(await user.can_perform_action(this)))
                 pants_color = Dm.str(chosen_color);
         }
-        else if (Dm.eq(altar_result, I18n.T("Create Artefact")))
+        else if (Dm.eq(altar_result, I18n.T(Tx.create_artefact)))
         {
             if (!(use_cooldown <= world.time) || status != ALTAR_INACTIVE) // COOLDOWN_FINISHED(src, use_cooldown), inline (rules 11.1 (a))
             {
-                to_chat(user, span_warning(I18n.T("[] is not ready to create something new yet...", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_not_ready_to_create_something_new, this)));
                 return dot;
             }
             await pants_stageone();
@@ -254,7 +255,7 @@ public partial class obj_structure_destructible_cult_pants_altar : obj_structure
     {
         status = ALTAR_STAGEONE;
         await update_icon();
-        visible_message(span_warning(I18n.T("[] starts creating something...", this)));
+        visible_message(span_warning(I18n.T(Tx.starts_creating_something, this)));
         playsound(this, Dm.resource("sound/effects/magic/pantsaltar.ogg"), 60);
         _addtimer(Dm.@new<datum_callback>(this, nameof(pants_stagetwo)), ALTAR_TIME, file: "code/game/objects/structures/maintenance.dm", line: 203);
     }
@@ -265,7 +266,7 @@ public partial class obj_structure_destructible_cult_pants_altar : obj_structure
     {
         status = ALTAR_STAGETWO;
         await update_icon();
-        visible_message(span_warning(I18n.T("You start feeling nauseous...")));
+        visible_message(span_warning(I18n.T(Tx.you_start_feeling_nauseous)));
         foreach (mob_living viewing_mob in Dm.each<mob_living>(viewers(7, this)))
         {
             await viewing_mob.set_eye_blur_if_lower(20 * SECONDS);
@@ -280,7 +281,7 @@ public partial class obj_structure_destructible_cult_pants_altar : obj_structure
     {
         status = ALTAR_STAGETHREE;
         await update_icon();
-        visible_message(span_warning(I18n.T("You start feeling horrible...")));
+        visible_message(span_warning(I18n.T(Tx.you_start_feeling_horrible)));
         foreach (mob_living viewing_mob in Dm.each<mob_living>(viewers(7, this)))
             await viewing_mob.set_dizzy_if_lower(20 * SECONDS);
         _addtimer(Dm.@new<datum_callback>(this, nameof(pants_create)), ALTAR_TIME, file: "code/game/objects/structures/maintenance.dm", line: 222);
@@ -292,7 +293,7 @@ public partial class obj_structure_destructible_cult_pants_altar : obj_structure
     {
         status = ALTAR_INACTIVE;
         await update_icon();
-        visible_message(span_danger(I18n.T("[] emits a flash of light and creates... pants?", this)));
+        visible_message(span_danger(I18n.T(Tx.emits_a_flash_of_light_and_creates, this)));
         foreach (mob_living viewing_mob in Dm.each<mob_living>(viewers(7, this)))
             await viewing_mob.flash_act();
         obj_item_clothing_under_pants_slacks_altar pants = Dm.@new<obj_item_clothing_under_pants_slacks_altar>(get_turf(this));
@@ -339,16 +340,16 @@ public partial class obj_structure_steam_vent : obj_structure
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (!(steam_vent_interact <= world.time)) // COOLDOWN_FINISHED(src, steam_vent_interact)
         {
-            balloon_alert(user, I18n.T("not ready to adjust!"));
+            balloon_alert(user, I18n.T(Tx.not_ready_to_adjust));
             return dot;
         }
         vent_active = Dm.not(vent_active);
         await update_icon_state();
         if (Dm.truthy(vent_active))
-            balloon_alert(user, I18n.T("vent on"));
+            balloon_alert(user, I18n.T(Tx.vent_on));
         else
         {
-            balloon_alert(user, I18n.T("vent off"));
+            balloon_alert(user, I18n.T(Tx.vent_off));
             return dot;
         }
         blow_steam();
@@ -378,7 +379,7 @@ public partial class obj_structure_steam_vent : obj_structure
         object dot = await base.wrench_act_secondary(user, tool);
         if (Dm.truthy(vent_active))
         {
-            balloon_alert(user, I18n.T("must be off!"));
+            balloon_alert(user, I18n.T(Tx.must_be_off));
             return dot;
         }
         if (Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS)))

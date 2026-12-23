@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_pimpin_ride;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_vehicle_ridden_janicart : obj_vehicle_ridden
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (installed_upgrade != null)
-            Dm.append(ref dot, I18n.T("It has been upgraded with [], which can be removed with a screwdriver.", installed_upgrade));
+            Dm.append(ref dot, I18n.T(Tx.it_has_been_upgraded_with_which_can, installed_upgrade));
         return dot;
     }
 
@@ -62,13 +63,13 @@ public partial class obj_vehicle_ridden_janicart : obj_vehicle_ridden
         {
             if (trash_bag != null)
             {
-                to_chat(user, span_warning(I18n.T("[] already has a trashbag hooked!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_a_trashbag_hooked, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
 
-            to_chat(user, span_notice(I18n.T("You hook the trashbag onto [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_hook_the_trashbag_onto, this)));
             trash_bag = (obj_item_storage_bag_trash)tool;
             RegisterSignal(trash_bag, COMSIG_QDELETING, nameof(bag_deleted));
             SEND_SIGNAL(COMSIG_VACUUM_BAG_ATTACH, Dm.list(this, tool));
@@ -80,13 +81,13 @@ public partial class obj_vehicle_ridden_janicart : obj_vehicle_ridden
         {
             if (installed_upgrade != null)
             {
-                to_chat(user, span_warning(I18n.T("[] already has an upgrade installed! Use a screwdriver to remove it.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_an_upgrade_installed_use_a, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             await new_upgrade.forceMove(this);
             await new_upgrade.install(this);
             installed_upgrade = new_upgrade;
-            to_chat(user, span_notice(I18n.T("You upgrade [] with [].", this, new_upgrade)));
+            to_chat(user, span_notice(I18n.T(Tx.you_upgrade_with, this, new_upgrade)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -108,7 +109,7 @@ public partial class obj_vehicle_ridden_janicart : obj_vehicle_ridden
         installed_upgrade.uninstall(this);
         await installed_upgrade.forceMove(get_turf(user));
         await user.put_in_hands(installed_upgrade);
-        to_chat(user, span_notice(I18n.T("You remove [] from []", installed_upgrade, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from, installed_upgrade, this)));
         installed_upgrade = null;
         update_appearance();
         return ITEM_INTERACT_SUCCESS;

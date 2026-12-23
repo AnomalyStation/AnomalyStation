@@ -1,0 +1,9 @@
+podpeople-are-in-many-ways-the-inverse = Podpeople are in many ways the inverse of shadows, healing in light and starving with the dark. Their bodies are like tinder and easy to char.
+podpeople-are-largely-peaceful-plant-bas = Podpeople are largely peaceful plant based lifeforms, resembling a humanoid figure made of leaves, flowers, and vines.
+not-much-is-known-about-the-origins = Not much is known about the origins of the Podpeople. Many assume them to be the result of a long forgotten botanical experiment, slowly mutating for years on years until they became the beings they are today. Ever since they were uncovered long ago, their kind have been found on board stations and planets across the galaxy, often working in hydroponics bays, kitchens, or science departments, working with plants and other botanical lifeforms.
+photosynthetic = Photosynthetic
+as-long-as-you-are-conscious-and = As long as you are conscious, and within a well-lit area, you will slowly heal brute, burn, toxin and oxygen damage and gain nutrition - and never get fat! However, if you are LOW on nutrition, you will progressively take brute damage until you die or enter the light once more.
+weedkiller-susceptability = Weedkiller Susceptability
+being-a-floral-life-form-you-are = Being a floral life form, you are susceptable to anti-florals and will take extra toxin damage from it!
+semi-complex-biology = Semi-Complex Biology
+your-biology-is-extremely-complex-making = Your biology is extremely complex, making ordinary health scanners unable to scan you. Make sure the doctor treating you either has a plant analyzer or a advanced health scanner!

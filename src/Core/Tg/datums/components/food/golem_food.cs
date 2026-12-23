@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_food_golem_food;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,12 +71,12 @@ public partial class datum_component_golem_food : datum_component
             return null;
         if (extra_validation != null && !Dm.truthy(Waiting.NoSleep(extra_validation.Invoke())))
         {
-            source.balloon_alert(user, I18n.T("not edible!"));
+            source.balloon_alert(user, I18n.T(Tx.not_edible));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
         if (!Dm.truthy(snack_type.can_consume(target)))
         {
-            source.balloon_alert(user, I18n.T("can't consume!"));
+            source.balloon_alert(user, I18n.T(Tx.cant_consume));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
         if (golem_snack == null)

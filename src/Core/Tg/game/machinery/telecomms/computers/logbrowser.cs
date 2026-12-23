@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_telecomms_computers_logbrowser;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,27 +68,27 @@ public partial class obj_machinery_computer_telecomms_server : obj_machinery_com
                     message_out = Dm.text("\"[]\"", language_instance.scramble_paragraph(message_in, user.get_partially_understood_languages() as DmList));
                 }
                 else
-                    message_out = I18n.T("(Unintelligible)");
+                    message_out = I18n.T(Tx.unintelligible);
                 packet_out["message"] = message_out;
 
                 object mobtype = packet.parameters["mobtype"];
-                string race = I18n.T("Unidentifiable");
+                string race = I18n.T(Tx.unidentifiable);
                 if (ispath(mobtype, typeof(mob_living_carbon_human)) || ispath(mobtype, typeof(mob_living_brain)))
-                    race = I18n.T("Humanoid");
+                    race = I18n.T(Tx.humanoid);
 
                 // NT knows a lot about slimes, but not aliens. Can identify slimes
                 else if (ispath(mobtype, typeof(mob_living_basic_slime)))
-                    race = I18n.T("Slime");
+                    race = I18n.T(Tx.slime);
 
                 // sometimes M gets deleted prematurely for AIs... just check the job
                 else if (ispath(mobtype, typeof(mob_living_silicon)) || Dm.eq(packet.parameters["job"], JOB_AI))
-                    race = I18n.T("Artificial Life");
+                    race = I18n.T(Tx.artificial_life);
 
                 else if (isobj(mobtype))
-                    race = I18n.T("Machinery");
+                    race = I18n.T(Tx.machinery);
 
                 else if (ispath(mobtype, typeof(mob_living_simple_animal)))
-                    race = I18n.T("Domestic Animal");
+                    race = I18n.T(Tx.domestic_animal);
 
                 packet_out["race"] = race;
                 packet_out["source"] = packet.parameters["name"];
@@ -120,13 +121,13 @@ public partial class obj_machinery_computer_telecomms_server : obj_machinery_com
 
             if (Dm.length(new_network) > MAX_NETWORK_ID_LENGTH)
             {
-                error_message = I18n.T("OPERATION FAILED: NETWORK ID TOO LONG.");
+                error_message = I18n.T(Tx.operation_failed_network_id_too_long);
                 return dot;
             }
 
             if (servers.len > 0)
             {
-                error_message = I18n.T("OPERATION FAILED: BUFFER ALREADY POPULATED. PLEASE CLEAR THE BUFFER.");
+                error_message = I18n.T(Tx.operation_failed_buffer_already_populate);
                 return dot;
             }
 
@@ -139,7 +140,7 @@ public partial class obj_machinery_computer_telecomms_server : obj_machinery_com
             }
             if (servers.len == 0)
             {
-                error_message = I18n.T("OPERATION FAILED: UNABLE TO LOCATE ANY SERVERS IN NETWORK [].", network);
+                error_message = I18n.T(Tx.operation_failed_unable_to_locate_any_se, network);
                 return dot;
             }
             return dot;
@@ -155,7 +156,7 @@ public partial class obj_machinery_computer_telecomms_server : obj_machinery_com
             SelectedServer = Dm.locate_ref(@params["server"]) as obj_machinery_telecomms_server;
             if (SelectedServer == null)
             {
-                error_message = I18n.T("OPERATION FAILED: UNABLE TO LOCATE SERVER.");
+                error_message = I18n.T(Tx.operation_failed_unable_to_locate_server);
                 return dot;
             }
             screen = SERVER_VIEW;
@@ -175,16 +176,16 @@ public partial class obj_machinery_computer_telecomms_server : obj_machinery_com
             datum_comm_log_entry packet = Dm.locate_ref(@params["ref"]) as datum_comm_log_entry;
             if (!Dm.@in(packet, SelectedServer.log_entries))
             {
-                error_message = I18n.T("OPERATION FAILED: PACKET NOT FOUND.");
+                error_message = I18n.T(Tx.operation_failed_packet_not_found);
                 return dot;
             }
             if (!Dm.truthy(await allowed__proc(usr)) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             {
-                error_message = I18n.T("OPERATION FAILED: ACCESS DENIED.");
+                error_message = I18n.T(Tx.operation_failed_access_denied);
                 return dot;
             }
             SelectedServer.log_entries.Remove(packet);
-            error_message = I18n.T("SUCCESSFULLY DELETED [].", packet.name);
+            error_message = I18n.T(Tx.successfully_deleted, packet.name);
             qdel(packet);
             return dot;
         }

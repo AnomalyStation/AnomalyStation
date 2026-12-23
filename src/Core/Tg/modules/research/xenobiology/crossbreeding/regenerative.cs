@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_regenerative;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,15 +42,15 @@ public partial class obj_item_slimecross_regenerative : obj_item_slimecross
         mob_living H = (mob_living)interacting_with;
         if (H.stat == DEAD)
         {
-            to_chat(user, span_warning(I18n.T("[] will not work on the dead!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.will_not_work_on_the_dead, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (H != user)
-            user.visible_message(span_notice(I18n.T("[] crushes [] over [], the milky goo quickly regenerating all of [] injuries!", user, this, H, H.p_their())),
-                span_notice(I18n.T("You squeeze [], and it bursts over [], the milky goo regenerating [] injuries.", this, H, H.p_their())));
+            user.visible_message(span_notice(I18n.T(Tx.crushes_over_the_milky_goo_quickly_regen, user, this, H, H.p_their())),
+                span_notice(I18n.T(Tx.you_squeeze_and_it_bursts_over_the, this, H, H.p_their())));
         else
-            user.visible_message(span_notice(I18n.T("[] crushes [] over []self, the milky goo quickly regenerating all of [] injuries!", user, this, user.p_them(), user.p_their())),
-                span_notice(I18n.T("You squeeze [], and it bursts in your hand, splashing you with milky goo which quickly regenerates your injuries!", this)));
+            user.visible_message(span_notice(I18n.T(Tx.crushes_over_self_the_milky_goo_quickly, user, this, user.p_them(), user.p_their())),
+                span_notice(I18n.T(Tx.you_squeeze_and_it_bursts_in_your, this)));
         await core_effect_before(H, user);
         await user.do_attack_animation(interacting_with);
         await H.revive(Dm.bitand(HEAL_ALL, Dm.bitnot(HEAL_REFRESH_ORGANS)));
@@ -67,7 +68,7 @@ public partial class obj_item_slimecross_regenerative_orange : obj_item_slimecro
     public override async DmTask core_effect_before(mob_living target = null, mob user = null)
     {
         await DmTask.CompletedTask;
-        target.visible_message(span_warning(I18n.T("The [] boils over!", this)));
+        target.visible_message(span_warning(I18n.T(Tx.the_boils_over, this)));
         foreach (turf targetturf in Dm.each<turf>(RANGE_TURFS(1, target)))
         {
             if (Dm.locate<obj_effect_hotspot>(targetturf) == null)
@@ -97,7 +98,7 @@ public partial class obj_item_slimecross_regenerative_blue : obj_item_slimecross
         {
             turf_open T = get_turf(living) as turf_open;
             await T.MakeSlippery(TURF_WET_WATER, min_wet_time: 10, wet_time_to_add: 5);
-            living.visible_message(span_warning(I18n.T("The milky goo in the extract gets all over the floor!")));
+            living.visible_message(span_warning(I18n.T(Tx.the_milky_goo_in_the_extract_gets)));
         }
     }
 }
@@ -109,14 +110,14 @@ public partial class obj_item_slimecross_regenerative_metal : obj_item_slimecros
     public override async DmTask core_effect(object target = null, mob user = null)
     {
         mob_living living = (mob_living)target;
-        living.visible_message(span_warning(I18n.T("The milky goo hardens and reshapes itself, encasing []!", living)));
+        living.visible_message(span_warning(I18n.T(Tx.the_milky_goo_hardens_and_reshapes_itsel, living)));
         obj_structure_closet C = Dm.@new<obj_structure_closet>(living.loc);
         C.name = "slimy closet";
         C.desc = "Looking closer, it seems to be made of a sort of solid, opaque, metal-like goo.";
         if (Dm.num(living.mob_size) > C.max_mob_size) //Prevents capturing megafauna or other large mobs in the closets
         {
             C.bust_open();
-            C.visible_message(span_warning(I18n.T("[] is too big, and immediately breaks \\the [] open!", living, C.name)));
+            C.visible_message(span_warning(I18n.T(Tx.is_too_big_and_immediately_breaks_open, living, C.name)));
         }
         else //This can't be allowed to actually happen to the too-big mobs or it breaks some actions
             await living.forceMove(C);
@@ -141,7 +142,7 @@ public partial class obj_item_slimecross_regenerative_yellow : obj_item_slimecro
         {
             obj_item_stock_parts_power_store ToCharge = pick(batteries) as obj_item_stock_parts_power_store;
             ToCharge.charge = ToCharge.maxcharge;
-            to_chat(living, span_notice(I18n.T("You feel a strange electrical pulse, and one of your electrical items was recharged.")));
+            to_chat(living, span_notice(I18n.T(Tx.you_feel_a_strange_electrical_pulse_and)));
         }
     }
 }
@@ -159,7 +160,7 @@ public partial class obj_item_slimecross_regenerative_darkpurple : obj_item_slim
         equipped += Dm.num(await living.equip_to_slot_or_del(Dm.@new<obj_item_clothing_gloves_color_purple>((object)null), ITEM_SLOT_GLOVES));
         equipped += Dm.num(await living.equip_to_slot_or_del(Dm.@new<obj_item_clothing_head_soft_purple>((object)null), ITEM_SLOT_HEAD));
         if (equipped > 0)
-            living.visible_message(span_notice(I18n.T("The milky goo congeals into clothing!")));
+            living.visible_message(span_notice(I18n.T(Tx.the_milky_goo_congeals_into_clothing)));
     }
 }
 
@@ -186,7 +187,7 @@ public partial class obj_item_slimecross_regenerative_darkblue : obj_item_slimec
             await fireproof(C);
         }
         if (fireproofed)
-            H.visible_message(span_notice(I18n.T("Some of []'s clothing gets coated in the goo, and turns blue!", H)));
+            H.visible_message(span_notice(I18n.T(Tx.some_of_s_clothing_gets_coated_in, H)));
     }
 
     // tg: code/modules/research/xenobiology/crossbreeding/regenerative.dm:131
@@ -209,7 +210,7 @@ public partial class obj_item_slimecross_regenerative_silver : obj_item_slimecro
     {
         mob_living living = (mob_living)target;
         await living.set_nutrition(NUTRITION_LEVEL_FULL - 1);
-        to_chat(living, span_notice(I18n.T("You feel satiated.")));
+        to_chat(living, span_notice(I18n.T(Tx.you_feel_satiated)));
     }
 }
 
@@ -223,12 +224,12 @@ public partial class obj_item_slimecross_regenerative_bluespace : obj_item_slime
         turf old_location = get_turf(living);
         if (Dm.truthy(await do_teleport(living, T, channel: TELEPORT_CHANNEL_QUANTUM))) //despite being named a bluespace teleportation method the quantum channel is used to preserve precision teleporting with a bag of holding
         {
-            old_location.visible_message(span_warning(I18n.T("[] disappears in a shower of sparks!", living)));
-            to_chat(living, span_danger(I18n.T("The milky goo teleports you somewhere it remembers!")));
+            old_location.visible_message(span_warning(I18n.T(Tx.disappears_in_a_shower_of_sparks, living)));
+            to_chat(living, span_danger(I18n.T(Tx.the_milky_goo_teleports_you_somewhere_it)));
         }
 
         if (HAS_TRAIT(living, TRAIT_NO_TELEPORT))
-            old_location.visible_message(span_warning(I18n.T("[] sparks briefly, but is prevented from teleporting!", living)));
+            old_location.visible_message(span_warning(I18n.T(Tx.sparks_briefly_but_is_prevented_from_tel, living)));
     }
 
     // tg: code/modules/research/xenobiology/crossbreeding/regenerative.dm:161
@@ -246,7 +247,7 @@ public partial class obj_item_slimecross_regenerative_sepia : obj_item_slimecros
     // tg: code/modules/research/xenobiology/crossbreeding/regenerative.dm:169
     public override async DmTask core_effect_before(mob_living target = null, mob user = null)
     {
-        to_chat(target, span_notice(I18n.T("You try to forget how you feel.")));
+        to_chat(target, span_notice(I18n.T(Tx.you_try_to_forget_how_you_feel)));
         await target.AddComponent(typeof(datum_component_dejavu));
     }
 }
@@ -262,7 +263,7 @@ public partial class obj_item_slimecross_regenerative_cerulean : obj_item_slimec
         X.name = name;
         X.desc = desc;
         await user.put_in_active_hand(X);
-        to_chat(user, span_notice(I18n.T("Some of the milky goo congeals in your hand!")));
+        to_chat(user, span_notice(I18n.T(Tx.some_of_the_milky_goo_congeals_in)));
     }
 }
 
@@ -273,7 +274,7 @@ public partial class obj_item_slimecross_regenerative_pyrite : obj_item_slimecro
     public override async DmTask core_effect(object target = null, mob user = null)
     {
         mob_living living = (mob_living)target;
-        living.visible_message(span_warning(I18n.T("The milky goo coating [] leaves [] a different color!", living, living.p_them())));
+        living.visible_message(span_warning(I18n.T(Tx.the_milky_goo_coating_leaves_a_different, living, living.p_them())));
         await living.add_atom_colour(color_transition_filter(rgb(rand(0, 255), rand(0, 255), rand(0, 255)), SATURATION_OVERRIDE), WASHABLE_COLOUR_PRIORITY);
     }
 }
@@ -285,7 +286,7 @@ public partial class obj_item_slimecross_regenerative_red : obj_item_slimecross_
     public override async DmTask core_effect(object target = null, mob user = null)
     {
         mob_living living = (mob_living)target;
-        to_chat(living, span_notice(I18n.T("You feel... <i>faster.</i>")));
+        to_chat(living, span_notice(I18n.T(Tx.you_feel_faster)));
         await ((datum_reagents)living.reagents).add_reagent(typeof(datum_reagent_medicine_ephedrine), 3);
     }
 }
@@ -299,7 +300,7 @@ public partial class obj_item_slimecross_regenerative_green : obj_item_slimecros
         mob_living living = (mob_living)target;
         if (isslime(living))
         {
-            living.visible_message(span_warning(I18n.T("The [] suddenly changes color!", living)));
+            living.visible_message(span_warning(I18n.T(Tx.the_suddenly_changes_color, living)));
             mob_living_basic_slime target_slime = (mob_living_basic_slime)living;
             target_slime.set_slime_type();
         }
@@ -315,7 +316,7 @@ public partial class obj_item_slimecross_regenerative_pink : obj_item_slimecross
     public override async DmTask core_effect(object target = null, mob user = null)
     {
         mob_living living = (mob_living)target;
-        to_chat(living, span_notice(I18n.T("You feel more calm.")));
+        to_chat(living, span_notice(I18n.T(Tx.you_feel_more_calm)));
         await ((datum_reagents)living.reagents).add_reagent(typeof(datum_reagent_drug_krokodil), 4);
     }
 }
@@ -356,10 +357,10 @@ public partial class obj_item_slimecross_regenerative_black : obj_item_slimecros
         if (Dm.truthy(Dm.bitand(target.mob_biotypes, MOB_SPECIAL))) //Prevents megafauna and voidwalker duping in a lame way
         {
             dummytype = typeof(mob_living_basic_slime);
-            to_chat(user, span_warning(I18n.T("The milky goo flows over [], falling into a weak puddle.", target)));
+            to_chat(user, span_warning(I18n.T(Tx.the_milky_goo_flows_over_falling_into, target)));
         }
         mob_living dummy = Dm.@new(dummytype, target.loc) as mob_living;
-        to_chat(target, span_notice(I18n.T("The milky goo flows from your skin, forming an imperfect copy of you.")));
+        to_chat(target, span_notice(I18n.T(Tx.the_milky_goo_flows_from_your_skin)));
         if (iscarbon(target) && iscarbon(dummy))
         {
             mob_living_carbon carbon_target = (mob_living_carbon)target;
@@ -387,7 +388,7 @@ public partial class obj_item_slimecross_regenerative_lightpink : obj_item_slime
             return;
         mob_living U = (mob_living)user;
         await U.revive(Dm.bitand(HEAL_ALL, Dm.bitnot(HEAL_REFRESH_ORGANS)));
-        to_chat(U, span_notice(I18n.T("Some of the milky goo sprays onto you, as well!")));
+        to_chat(U, span_notice(I18n.T(Tx.some_of_the_milky_goo_sprays_onto)));
     }
 }
 

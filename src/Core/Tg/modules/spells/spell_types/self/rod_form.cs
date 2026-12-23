@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_rod_form;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,14 +87,14 @@ public partial class obj_effect_immovablerod_wizard : obj_effect_immovablerod
         if (Dm.truthy(smeared_mob.can_block_magic()))
         {
             smeared_mob.visible_message(
-                span_danger(I18n.T("[] hits [], but it bounces back, then vanishes!", this, smeared_mob)),
-                span_userdanger(I18n.T("[] hits you... but it bounces back, then vanishes!", this)),
-                span_danger(I18n.T("You hear a weak, sad, CLANG.")));
+                span_danger(I18n.T(Tx.hits_but_it_bounces_back_then_vanishes, this, smeared_mob)),
+                span_userdanger(I18n.T(Tx.hits_you_but_it_bounces_back_then, this)),
+                span_danger(I18n.T(Tx.you_hear_a_weak_sad_clang)));
             await stop_travel();
             return;
         }
-        smeared_mob.visible_message(span_danger(I18n.T("[] is penetrated by an immovable rod!", smeared_mob)),
-            span_userdanger(I18n.T("The [] penetrates you!", this)), span_danger(I18n.T("You hear a CLANG!")));
+        smeared_mob.visible_message(span_danger(I18n.T(Tx.is_penetrated_by_an_immovable_rod, smeared_mob)),
+            span_userdanger(I18n.T(Tx.the_penetrates_you, this)), span_danger(I18n.T(Tx.you_hear_a_clang)));
         await smeared_mob.adjust_brute_loss(70 + damage_bonus);
     }
 
@@ -104,9 +105,9 @@ public partial class obj_effect_immovablerod_wizard : obj_effect_immovablerod
         if (QDELETED(wizard))
             return await base.suplex_rod(strongman);
 
-        strongman.visible_message(span_boldwarning(I18n.T("[] transforms into [] as [] suplexes them!", this, wizard, strongman)),
-            span_warning(I18n.T("As you grab [], it suddenly turns into [] as you suplex them!", this, wizard)));
-        to_chat(wizard, span_boldwarning(I18n.T("You're suddenly jolted out of rod-form as [] somehow manages to grab you, slamming you into the ground!", strongman)));
+        strongman.visible_message(span_boldwarning(I18n.T(Tx.transforms_into_as_suplexes_them, this, wizard, strongman)),
+            span_warning(I18n.T(Tx.as_you_grab_it_suddenly_turns_into, this, wizard)));
+        to_chat(wizard, span_boldwarning(I18n.T(Tx.youre_suddenly_jolted_out_of_rod_form, strongman)));
         await stop_travel();
         await wizard.Stun(6 * SECONDS);
         await wizard.apply_damage(25, BRUTE);

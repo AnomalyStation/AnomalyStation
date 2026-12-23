@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_summoning;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class datum_component_summoning : datum_component
         object spawn_chance = Dm.arg(__extra, 1) ?? 100;
         object max_mobs = Dm.arg(__extra, 2) ?? 3;
         object spawn_delay = Dm.arg(__extra, 3) ?? 10 * SECONDS;
-        object spawn_text = Dm.arg(__extra, 4) ?? I18n.T("appears out of nowhere");
+        object spawn_text = Dm.arg(__extra, 4) ?? I18n.T(Tx.appears_out_of_nowhere);
         object spawn_sound = Dm.arg(__extra, 5) ?? Dm.resource("sound/effects/magic/summon_magic.ogg");
         DmList faction = Dm.arg<DmList>(__extra, 6);
         if (!isitem(parent) && !ishostile(parent) && !isgun(parent) && !ismachinery(parent) && !isstructure(parent) && !isprojectilespell(parent))
@@ -97,7 +98,7 @@ public partial class datum_component_summoning : datum_component
         if (Dm.truthy(faction))
             summoned.set_faction(faction);
         RegisterSignals(summoned, Dm.list(COMSIG_LIVING_DEATH, COMSIG_QDELETING), nameof(on_spawned_death));
-        spawn_location.visible_message(span_danger(I18n.T("[] []!", summoned, spawn_text)));
+        spawn_location.visible_message(span_danger(I18n.T(Tx.text, summoned, spawn_text)));
     }
 
     /// When a spawned thing dies, remove it from our list

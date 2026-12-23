@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_brain_brain_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -129,7 +130,7 @@ public partial class obj_item_organ_brain : obj_item_organ
         if (Dm.truthy(IS_CHANGELING(brain_owner)) && !Dm.truthy(Dm.bitand(movement_flags, NO_ID_TRANSFER)))
         {
             if (brainmob != null && !IS_DEAD_OR_FAKING(brain_owner))
-                to_chat(brainmob, span_danger(I18n.T("You can't feel your body! You're still just a brain!")));
+                to_chat(brainmob, span_danger(I18n.T(Tx.you_cant_feel_your_body_youre_still)));
             await forceMove(brain_owner);
             await brain_owner.update_body_parts();
             return dot;
@@ -200,7 +201,7 @@ public partial class obj_item_organ_brain : obj_item_organ
         {
             if (!Dm.truthy(special))
             {
-                to_chat(organ_owner__carbon, span_notice(I18n.T("You feel your skillchips enable emergency power saving mode, deactivating as your brain leaves your body...")));
+                to_chat(organ_owner__carbon, span_notice(I18n.T(Tx.you_feel_your_skillchips_enable_emergenc)));
                 foreach (object chip in Dm.each(skillchips))
                 {
                     obj_item_skillchip skillchip = (obj_item_skillchip)chip;
@@ -233,7 +234,7 @@ public partial class obj_item_organ_brain : obj_item_organ
     // tg: code/modules/mob/living/brain/brain_item.dm:140
     public virtual async DmTask transfer_identity(mob_living L = null)
     {
-        name = I18n.T("[]'s []", L.name, Dm.initial(this, (obj_item_organ_brain p) => p.name));
+        name = I18n.T(Tx.s, L.name, Dm.initial(this, (obj_item_organ_brain p) => p.name));
         if (brainmob != null)
         {
             if (!Dm.truthy(decoy_override))
@@ -268,7 +269,7 @@ public partial class obj_item_organ_brain : obj_item_organ
         if (L.mind != null && L.mind.current != null && !Dm.truthy(decoy_override))
         {
             await L.mind.transfer_to(brainmob);
-            to_chat(brainmob, span_notice(I18n.T("You feel slightly disoriented. That's normal when you're just a brain.")));
+            to_chat(brainmob, span_notice(I18n.T(Tx.you_feel_slightly_disoriented_thats_norm)));
         }
     }
 
@@ -287,8 +288,8 @@ public partial class obj_item_organ_brain : obj_item_organ
             await user.do_attack_animation(this);
             playsound(loc, Dm.resource("sound/effects/meatslap.ogg"), 50);
             await set_organ_damage(maxHealth); //fails the brain as the brain was attacked, they're pretty fragile.
-            visible_message(span_danger(I18n.T("[] hits [] with []!", user, this, item)));
-            to_chat(user, span_danger(I18n.T("You hit [] with []!", this, item)));
+            visible_message(span_danger(I18n.T(Tx.hits_with, user, this, item)));
+            to_chat(user, span_danger(I18n.T(Tx.you_hit_with, this, item)));
         }
         return null;
     }
@@ -300,18 +301,18 @@ public partial class obj_item_organ_brain : obj_item_organ
         {
             if (brainmob != null && brainmob.health <= brainmob.dead_threshold) //if the brain is fucked anyway, do nothing
             {
-                to_chat(user, span_warning(I18n.T("[] is far too damaged, there's nothing else we can do for it!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_far_too_damaged_theres_nothing_else, this)));
                 return TRUE;
             }
 
-            user.visible_message(span_notice(I18n.T("[] starts to slowly pour the contents of [] onto [].", user, item, this)), span_notice(I18n.T("You start to slowly pour the contents of [] onto [].", item, this)));
+            user.visible_message(span_notice(I18n.T(Tx.starts_to_slowly_pour_the_contents_of, user, item, this)), span_notice(I18n.T(Tx.you_start_to_slowly_pour_the_contents, item, this)));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
             {
-                to_chat(user, span_warning(I18n.T("You failed to pour the contents of [] onto []!", item, this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_failed_to_pour_the_contents_of, item, this)));
                 return TRUE;
             }
             string and_bright_shade = !Dm.truthy(shade_color) ? "" : Dm.text(" and turn a slightly brighter shade of []", shade_color);
-            user.visible_message(span_notice(I18n.T("[] pours the contents of [] onto [], causing it to reform its original shape[].", user, item, this, and_bright_shade)), span_notice(I18n.T("You pour the contents of [] onto [], causing it to reform its original shape[].", item, this, and_bright_shade)));
+            user.visible_message(span_notice(I18n.T(Tx.pours_the_contents_of_onto_causing_it, user, item, this, and_bright_shade)), span_notice(I18n.T(Tx.you_pour_the_contents_of_onto_causing, item, this, and_bright_shade)));
             float amount = Dm.num(((datum_reagents)item.reagents).get_reagent_amount(typeof(datum_reagent_medicine_mannitol)));
             float healto = Dm.num(Dm.max(0, Dm.num(damage) - amount * 2));
             await ((datum_reagents)item.reagents).remove_all(ROUND_UP(Dm.num(((datum_reagents)item.reagents).total_volume) / amount * (Dm.num(damage) - healto) * 0.5f)); //only removes however much solution is needed while also taking into account how much of the solution is mannitol
@@ -334,7 +335,7 @@ public partial class obj_item_organ_brain : obj_item_organ
         if (!Dm.truthy(length(skillchips)) || !Dm.eq(tool.get_sharpness(), SHARP_EDGED))
             return NONE;
 
-        to_chat(user, span_notice(I18n.T("You begin to excise skillchips from [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_excise_skillchips_from, this)));
         if (!Dm.truthy(await do_after(user, 15 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
 
@@ -414,14 +415,14 @@ public partial class obj_item_organ_brain : obj_item_organ
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(Dm.length(skillchips)))
-            Dm.append(ref dot, span_info(I18n.T("It has a skillchip embedded in it.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_a_skillchip_embedded_in_it)));
         Dm.append(ref dot, brain_damage_examine());
         if (Dm.truthy(smooth_brain))
-            Dm.append(ref dot, span_notice(I18n.T("All the pesky wrinkles are gone. Now it just needs a good drying...")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.all_the_pesky_wrinkles_are_gone_now)));
         if (brain_size < 1)
-            Dm.append(ref dot, span_notice(I18n.T("It is a bit on the smaller side...")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_a_bit_on_the_smaller)));
         if (brain_size > 1)
-            Dm.append(ref dot, span_notice(I18n.T("It is bigger than average...")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_bigger_than_average)));
         return dot;
     }
 
@@ -430,18 +431,18 @@ public partial class obj_item_organ_brain : obj_item_organ
     public virtual object brain_damage_examine()
     {
         if (Dm.truthy(suicided))
-            return span_info(I18n.T("It's started turning slightly grey. They must not have been able to handle the stress of it all."));
+            return span_info(I18n.T(Tx.its_started_turning_slightly_grey_they_m));
         if (brainmob != null && (Dm.truthy(decoy_override) || brainmob.client != null || Dm.truthy(brainmob.get_ghost())))
         {
             if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)))
-                return span_info(I18n.T("It seems to still have a bit of energy within it, but it's rather damaged... You may be able to restore it with some <b>mannitol</b>."));
+                return span_info(I18n.T(Tx.it_seems_to_still_have_a_bit));
             else if (damage >= BRAIN_DAMAGE_DEATH * 0.5f)
-                return span_info(I18n.T("You can feel the small spark of life still left in this one, but it's got some bruises. You may be able to restore it with some <b>mannitol</b>."));
+                return span_info(I18n.T(Tx.you_can_feel_the_small_spark_of));
             else
-                return span_info(I18n.T("You can feel the small spark of life still left in this one."));
+                return span_info(I18n.T(Tx.you_can_feel_the_small_spark_of_2));
         }
         else
-            return span_info(I18n.T("This one is completely devoid of life."));
+            return span_info(I18n.T(Tx.this_one_is_completely_devoid_of_life));
     }
 
     // tg: code/modules/mob/living/brain/brain_item.dm:284
@@ -452,12 +453,12 @@ public partial class obj_item_organ_brain : obj_item_organ
         if (Dm.truthy(self_aware))
         {
             if (Dm.num(damage) < high_threshold)
-                return span_warning(I18n.T("Your brain hurts a bit."));
-            return span_warning(I18n.T("Your brain hurts a lot."));
+                return span_warning(I18n.T(Tx.your_brain_hurts_a_bit));
+            return span_warning(I18n.T(Tx.your_brain_hurts_a_lot));
         }
         if (Dm.num(damage) < high_threshold)
-            return span_warning(I18n.T("It feels a bit fuzzy."));
-        return span_warning(I18n.T("It aches incessantly."));
+            return span_warning(I18n.T(Tx.it_feels_a_bit_fuzzy));
+        return span_warning(I18n.T(Tx.it_aches_incessantly));
     }
 
     // tg: code/modules/mob/living/brain/brain_item.dm:295
@@ -475,7 +476,7 @@ public partial class obj_item_organ_brain : obj_item_organ
 
         if (!Dm.truthy(target_has_brain) && Dm.truthy(C.is_eyes_covered()))
         {
-            to_chat(user, span_warning(I18n.T("You're going to need to remove [] head cover first!", C.p_their())));
+            to_chat(user, span_warning(I18n.T(Tx.youre_going_to_need_to_remove_head, C.p_their())));
             return null;
         }
 
@@ -485,19 +486,19 @@ public partial class obj_item_organ_brain : obj_item_organ
         {
             if (!Dm.truthy(C.get_bodypart(BODY_ZONE_HEAD)) || !Dm.truthy(await user.temporarilyRemoveItemFromInventory(this)))
                 return null;
-            string msg = I18n.T("[] has [] inserted into [] head by [].", C, this, C.p_their(), user);
+            string msg = I18n.T(Tx.has_inserted_into_head_by, C, this, C.p_their(), user);
             if (C == user)
-                msg = I18n.T("[] inserts [] into [] head!", user, this, user.p_their());
+                msg = I18n.T(Tx.inserts_into_head, user, this, user.p_their());
 
             C.visible_message(span_danger(msg), span_userdanger(msg));
 
             if (C != user)
             {
-                to_chat(C, span_notice(I18n.T("[] inserts [] into your head.", user, this)));
-                to_chat(user, span_notice(I18n.T("You insert [] into []'s head.", this, C)));
+                to_chat(C, span_notice(I18n.T(Tx.inserts_into_your_head, user, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_insert_into_s_head, this, C)));
             }
             else
-                to_chat(user, span_notice(I18n.T("You insert [] into your head.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_insert_into_your_head, this)));
 
             await Insert(C);
         }
@@ -809,7 +810,7 @@ public partial class obj_item_organ_brain : obj_item_organ
             return;
         if (Dm.num(damage) >= BRAIN_DAMAGE_DEATH) //rip
         {
-            to_chat(owner, span_userdanger(I18n.T("The last spark of life in your brain fizzles out...")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.the_last_spark_of_life_in_your)));
             owner.investigate_log("has been killed by brain damage.", INVESTIGATE_DEATHS);
             await owner.death();
         }
@@ -878,11 +879,11 @@ public partial class obj_item_organ_brain : obj_item_organ
         // Conscious or soft-crit
         object brain_message = null;
         if (prev_damage < BRAIN_DAMAGE_MILD && Dm.num(damage) >= BRAIN_DAMAGE_MILD)
-            brain_message = span_warning(I18n.T("You feel lightheaded."));
+            brain_message = span_warning(I18n.T(Tx.you_feel_lightheaded));
         else if (prev_damage < BRAIN_DAMAGE_SEVERE && Dm.num(damage) >= BRAIN_DAMAGE_SEVERE)
-            brain_message = span_warning(I18n.T("You feel less in control of your thoughts."));
+            brain_message = span_warning(I18n.T(Tx.you_feel_less_in_control_of_your));
         else if (prev_damage < (BRAIN_DAMAGE_DEATH - 20) && Dm.num(damage) >= (BRAIN_DAMAGE_DEATH - 20))
-            brain_message = span_warning(I18n.T("You can feel your mind flickering on and off..."));
+            brain_message = span_warning(I18n.T(Tx.you_can_feel_your_mind_flickering_on));
 
         if (Dm.truthy(dot))
             Dm.append(ref dot, Dm.text("\n[]", brain_message));
@@ -1005,21 +1006,21 @@ public partial class obj_item_organ_brain : obj_item_organ
         {
             string trauma_desc = "";
             if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_BASIC))
-                trauma_desc = conditional_tooltip(I18n.T("Mild "), I18n.T("Repair via brain surgery or medication such as [].", Dm.initial(typeof(datum_reagent_medicine_neurine), "name")), add_tooltips);
+                trauma_desc = conditional_tooltip(I18n.T(Tx.mild), I18n.T(Tx.repair_via_brain_surgery_or_medication_s, Dm.initial(typeof(datum_reagent_medicine_neurine), "name")), add_tooltips);
             else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_SURGERY))
-                trauma_desc = conditional_tooltip(I18n.T("Severe "), I18n.T("Repair via brain surgery."), add_tooltips);
+                trauma_desc = conditional_tooltip(I18n.T(Tx.severe), I18n.T(Tx.repair_via_brain_surgery), add_tooltips);
             else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_LOBOTOMY))
-                trauma_desc = conditional_tooltip(I18n.T("Deep-rooted "), I18n.T("Repair via Lobotomy."), add_tooltips);
+                trauma_desc = conditional_tooltip(I18n.T(Tx.deep_rooted), I18n.T(Tx.repair_via_lobotomy), add_tooltips);
             else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_WOUND))
-                trauma_desc = conditional_tooltip(I18n.T("Fracture-derived "), I18n.T("Repair via treatment of wounds afflicting the head."), add_tooltips);
+                trauma_desc = conditional_tooltip(I18n.T(Tx.fracture_derived), I18n.T(Tx.repair_via_treatment_of_wounds_afflictin), add_tooltips);
             else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_MAGIC))
-                trauma_desc = conditional_tooltip(I18n.T("Persistent "), I18n.T("Only repairable via magic."), add_tooltips);
+                trauma_desc = conditional_tooltip(I18n.T(Tx.persistent), I18n.T(Tx.only_repairable_via_magic), add_tooltips);
             else if (Dm.eq(trauma.resilience, TRAUMA_RESILIENCE_ABSOLUTE))
-                trauma_desc = conditional_tooltip(I18n.T("Permanent "), I18n.T("Irreparable under normal circumstances."), add_tooltips);
+                trauma_desc = conditional_tooltip(I18n.T(Tx.permanent), I18n.T(Tx.irreparable_under_normal_circumstances), add_tooltips);
             trauma_desc += Dm.str(capitalize(trauma.scan_desc));
             LAZYADD(ref trauma_text, trauma_desc);
         }
-        return LAZYLEN(trauma_text) != 0 ? I18n.T("Mental trauma: [].", english_list(trauma_text, and_text: ", and ")) : null;
+        return LAZYLEN(trauma_text) != 0 ? I18n.T(Tx.mental_trauma, english_list(trauma_text, and_text: ", and ")) : null;
     }
 
     // tg: code/modules/mob/living/brain/brain_item.dm:484

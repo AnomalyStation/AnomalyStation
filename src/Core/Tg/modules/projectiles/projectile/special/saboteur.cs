@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_special_saboteur;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_projectile_energy_fisher : obj_projectile_energy
         }
 
         if (Dm.truthy(success) && ismob(firer))
-            target.balloon_alert(firer as mob, I18n.T("disrupted"));
+            target.balloon_alert(firer as mob, I18n.T(Tx.disrupted));
         return dot;
     }
 }

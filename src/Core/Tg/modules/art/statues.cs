@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_art_statues;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_structure_statue : obj_structure
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return ITEM_INTERACT_BLOCKING;
 
-        user.balloon_alert(user, I18n.T("slicing apart..."));
+        user.balloon_alert(user, I18n.T(Tx.slicing_apart));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
@@ -88,7 +89,7 @@ public partial class obj_structure_statue_drake : obj_structure_statue
         if (prob(25))
         {
             icon_state = "drake_headless";
-            desc = I18n.T("Statue of a lesser drake. Time has not been kind.");
+            desc = I18n.T(Tx.statue_of_a_lesser_drake_time_has);
         }
         update_appearance(UPDATE_OVERLAYS);
         return dot;
@@ -211,7 +212,7 @@ public partial class obj_item_chisel : obj_item
     // tg: code/modules/art/statues.dm:392
     public virtual async DmTask start_sculpting(mob_living user = null)
     {
-        user.balloon_alert(user, I18n.T("sculpting block..."));
+        user.balloon_alert(user, I18n.T(Tx.sculpting_block));
         playsound(this, pick(usesound), 75, TRUE);
         sculpting = TRUE;
         //How long whole process takes
@@ -240,7 +241,7 @@ public partial class obj_item_chisel : obj_item
         if (!interrupted && !QDELETED(prepared_block))
         {
             prepared_block.create_statue();
-            user.balloon_alert(user, I18n.T("statue finished"));
+            user.balloon_alert(user, I18n.T(Tx.statue_finished));
             if (Dm.truthy(HAS_PERSONALITY(user, typeof(datum_personality_creative))))
                 await user.add_mood_event("creative_sculpting", typeof(datum_mood_event_creative_sculpting));
             if (Dm.truthy(HAS_PERSONALITY(user, typeof(datum_personality_unimaginative))))
@@ -258,7 +259,7 @@ public partial class obj_item_chisel : obj_item
         tracked_user = user;
         RegisterSignal(tracked_user, COMSIG_MOVABLE_MOVED, nameof(on_moved));
         if (!Dm.truthy(silent))
-            user.balloon_alert(user, I18n.T("select sculpt target"));
+            user.balloon_alert(user, I18n.T(Tx.select_sculpt_target));
     }
 
     // tg: code/modules/art/statues.dm:432
@@ -280,7 +281,7 @@ public partial class obj_item_chisel : obj_item
         prepared_block = null;
 
         if (!Dm.truthy(silent) && tracked_user != null)
-            tracked_user.balloon_alert(tracked_user, I18n.T("sculpting cancelled!"));
+            tracked_user.balloon_alert(tracked_user, I18n.T(Tx.sculpting_cancelled));
 
         if (tracked_user != null)
         {
@@ -304,7 +305,7 @@ public partial class obj_item_chisel : obj_item
             choices[statue_path] = image(icon: Dm.initial(statue_path, (obj_structure_statue p) => p.icon), icon_state: Dm.initial(statue_path, (obj_structure_statue p) => p.icon_state));
 
         if (!Dm.truthy(choices.len))
-            user.balloon_alert(user, I18n.T("no statues for material!"));
+            user.balloon_alert(user, I18n.T(Tx.no_statues_for_material));
 
         object choice = await show_radial_menu(user, prepared_block, choices, require_near: TRUE);
         if (Dm.truthy(choice))
@@ -312,7 +313,7 @@ public partial class obj_item_chisel : obj_item
             prepared_block.current_preset_type = choice;
             image chosen_looks = choices[choice] as image;
             prepared_block.current_target = chosen_looks.appearance;
-            user.balloon_alert(user, I18n.T("statue selected"));
+            user.balloon_alert(user, I18n.T(Tx.statue_selected));
         }
     }
 }
@@ -349,7 +350,7 @@ public partial class obj_structure_carving_block : obj_structure
             current_target = original.content_ma;
         else
             current_target = target.appearance;
-        user.balloon_alert(user, I18n.T("sculpt target is []", appearance_name(current_target)));
+        user.balloon_alert(user, I18n.T(Tx.sculpt_target_is, appearance_name(current_target)));
     }
 
     // the name of an appearance read through a mutable appearance var (tg's `var/mutable_appearance/ma = current_target`): the target is
@@ -382,14 +383,14 @@ public partial class obj_structure_carving_block : obj_structure
         //Only things on turfs
         if (!isturf(target.loc))
         {
-            user.balloon_alert(user, I18n.T("no sculpt target!"));
+            user.balloon_alert(user, I18n.T(Tx.no_sculpt_target));
             return FALSE;
         }
         //No big icon things
         DmList icon_dimensions = get_icon_dimensions(target.icon);
         if (Dm.num(icon_dimensions["width"]) != ICON_SIZE_X || Dm.num(icon_dimensions["height"]) != ICON_SIZE_Y)
         {
-            user.balloon_alert(user, I18n.T("sculpt target is too big!"));
+            user.balloon_alert(user, I18n.T(Tx.sculpt_target_is_too_big));
             return FALSE;
         }
         return TRUE;
@@ -410,8 +411,8 @@ public partial class obj_structure_carving_block : obj_structure
             new_statue.set_visuals(current_target);
             Waiting.NoSleep(new_statue.set_custom_materials(custom_materials));
             // var/mutable_appearance/ma = current_target: an appearance's name
-            new_statue.name = I18n.T("statue of []", appearance_name(current_target));
-            new_statue.desc = I18n.T("A carved statue depicting [].", appearance_name(current_target));
+            new_statue.name = I18n.T(Tx.statue_of, appearance_name(current_target));
+            new_statue.desc = I18n.T(Tx.a_carved_statue_depicting, appearance_name(current_target));
             qdel(this);
         }
     }

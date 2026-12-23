@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_lag_switch;
 
 namespace Anomaly.Core.Tg;
 
@@ -109,7 +110,7 @@ public partial class datum_controller_subsystem_lag_switch : datum_controller_su
 
         slowmode_cooldown = length_secs;
         if (measure(SLOWMODE_SAY))
-            to_chat(Dm.world, span_boldannounce(I18n.T("Slowmode timer has been changed to [] seconds by an admin.", length)));
+            to_chat(Dm.world, span_boldannounce(I18n.T(Tx.slowmode_timer_has_been_changed_to_secon, length)));
         return TRUE;
     }
 
@@ -146,12 +147,12 @@ public partial class datum_controller_subsystem_lag_switch : datum_controller_su
                             continue;
                         Dm.remove(ref GLOB.keyloop_list, observer);
                     }
-                    deadchat_broadcast(span_big(I18n.T("To increase performance Observer freelook is now disabled. Please use Orbit, Teleport, and Jump to look around.")), message_type: DEADCHAT_ANNOUNCEMENT);
+                    deadchat_broadcast(span_big(I18n.T(Tx.to_increase_performance_observer_freeloo)), message_type: DEADCHAT_ANNOUNCEMENT);
                 }
                 else
                 {
                     Dm.combine(ref GLOB.keyloop_list, GLOB.player_list);
-                    deadchat_broadcast(I18n.T("Observer freelook has been re-enabled. Enjoy your wooshing."), message_type: DEADCHAT_ANNOUNCEMENT);
+                    deadchat_broadcast(I18n.T(Tx.observer_freelook_has_been_re_enabled_en), message_type: DEADCHAT_ANNOUNCEMENT);
                 }
                 break;
             case DISABLE_GHOST_ZOOM_TRAY:
@@ -159,12 +160,12 @@ public partial class datum_controller_subsystem_lag_switch : datum_controller_su
                 break;
             case SLOWMODE_SAY:
                 if (Dm.truthy(state))
-                    to_chat(Dm.world, span_boldannounce(I18n.T("Slowmode for IC/dead chat has been enabled with [] seconds between messages.", slowmode_cooldown / 10)));
+                    to_chat(Dm.world, span_boldannounce(I18n.T(Tx.slowmode_for_ic_dead_chat_has_been, slowmode_cooldown / 10)));
                 else
                 {
                     foreach (client C in Dm.each_cast<client>(GLOB.clients))
                         C.say_slowmode = 0; // COOLDOWN_RESET(C, say_slowmode)
-                    to_chat(Dm.world, span_boldannounce(I18n.T("Slowmode for IC/dead chat has been disabled by an admin.")));
+                    to_chat(Dm.world, span_boldannounce(I18n.T(Tx.slowmode_for_ic_dead_chat_has_been_2)));
                 }
                 break;
             case DISABLE_NON_OBSJOBS:
@@ -172,17 +173,17 @@ public partial class datum_controller_subsystem_lag_switch : datum_controller_su
                 break;
             case DISABLE_PARALLAX:
                 if (Dm.truthy(state))
-                    to_chat(Dm.world, span_boldannounce(I18n.T("Parallax has been disabled for performance concerns.")));
+                    to_chat(Dm.world, span_boldannounce(I18n.T(Tx.parallax_has_been_disabled_for_performan)));
                 else
-                    to_chat(Dm.world, span_boldannounce(I18n.T("Parallax has been re-enabled.")));
+                    to_chat(Dm.world, span_boldannounce(I18n.T(Tx.parallax_has_been_re_enabled)));
                 // mob.client?.update_parallax_prefs(): the 3D client has no parallax layers
                 Dm.Deferred("code/controllers/subsystem/lag_switch.dm:117", "set_measure: DISABLE_PARALLAX's update_parallax_prefs (the 3D client has no parallax)");
                 break;
             case DISABLE_FOOTSTEPS:
                 if (Dm.truthy(state))
-                    to_chat(Dm.world, span_boldannounce(I18n.T("Footstep sounds have been disabled for performance concerns.")));
+                    to_chat(Dm.world, span_boldannounce(I18n.T(Tx.footstep_sounds_have_been_disabled_for_p)));
                 else
-                    to_chat(Dm.world, span_boldannounce(I18n.T("Footstep sounds have been re-enabled.")));
+                    to_chat(Dm.world, span_boldannounce(I18n.T(Tx.footstep_sounds_have_been_re_enabled)));
                 break;
         }
 

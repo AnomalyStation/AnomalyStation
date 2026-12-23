@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_modules_supply;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,14 +68,14 @@ public partial class obj_item_mod_module_clamp : obj_item_mod_module
             playsound(this, Dm.resource("sound/vehicles/mecha/hydraulic.ogg"), 25, TRUE);
             if (!Dm.truthy(await do_after(mod.wearer, load_time, target)))
             {
-                balloon_alert(mod.wearer, I18n.T("interrupted!"));
+                balloon_alert(mod.wearer, I18n.T(Tx.interrupted));
                 return dot;
             }
             if (!Dm.truthy(check_crate_pickup(picked_crate)))
                 return dot;
             Dm.append(ref stored_crates, picked_crate);
             await picked_crate.forceMove(this);
-            balloon_alert(mod.wearer, I18n.T("picked up crate"));
+            balloon_alert(mod.wearer, I18n.T(Tx.picked_up_crate));
             await drain_power(use_energy_cost);
             return dot;
         }
@@ -87,7 +88,7 @@ public partial class obj_item_mod_module_clamp : obj_item_mod_module
             playsound(this, Dm.resource("sound/vehicles/mecha/hydraulic.ogg"), 25, TRUE);
             if (!Dm.truthy(await do_after(mod.wearer, load_time, target)))
             {
-                balloon_alert(mod.wearer, I18n.T("interrupted!"));
+                balloon_alert(mod.wearer, I18n.T(Tx.interrupted));
                 return dot;
             }
             if (Dm.truthy(await target_turf.is_blocked_turf()))
@@ -96,12 +97,12 @@ public partial class obj_item_mod_module_clamp : obj_item_mod_module
             if (dropped_crate == null)
                 return dot;
             await dropped_crate.forceMove(target_turf);
-            balloon_alert(mod.wearer, I18n.T("dropped []", dropped_crate));
+            balloon_alert(mod.wearer, I18n.T(Tx.dropped, dropped_crate));
             await drain_power(use_energy_cost);
             return dot;
         }
 
-        balloon_alert(mod.wearer, I18n.T("invalid target!"));
+        balloon_alert(mod.wearer, I18n.T(Tx.invalid_target));
         return dot;
     }
 
@@ -123,14 +124,14 @@ public partial class obj_item_mod_module_clamp : obj_item_mod_module
     {
         if (length(stored_crates) >= max_crates)
         {
-            balloon_alert(mod.wearer, I18n.T("too many crates!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.too_many_crates));
             return FALSE;
         }
         foreach (mob_living mob in Dm.each<mob_living>(target.get_all_contents()))
         {
             if (mob.mob_size <= max_mob_size)
                 continue;
-            balloon_alert(mod.wearer, I18n.T("crate too heavy!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.crate_too_heavy));
             return FALSE;
         }
         return TRUE;
@@ -217,7 +218,7 @@ public partial class obj_item_mod_module_drill : obj_item_mod_module
 
         gibtonite_warning_cd = world.time + 3 * SECONDS; // COOLDOWN_START(src, gibtonite_warning_cd, 3 SECONDS)
         playsound(bumper, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
-        to_chat(bumper, span_warning(Dm.text("[] []", icon2html(this, bumper), I18n.T("Unstable gibtonite ore deposit detected!"))));
+        to_chat(bumper, span_warning(Dm.text("[] []", icon2html(this, bumper), I18n.T(Tx.unstable_gibtonite_ore_deposit_detected))));
     }
 
     // tg: code/modules/mod/modules/modules_supply.dm:215
@@ -375,12 +376,12 @@ public partial class obj_item_mod_module_hydraulic : obj_item_mod_module
         render_matrix.Scale(1.25f, 1.25f);
         animate(game_renderer, Dm.named("time", launch_time), Dm.named("transform", render_matrix));
         float current_time = world.time;
-        mod.wearer.visible_message(span_warning(I18n.T("[] starts whirring!", mod.wearer)),
-            blind_message: span_hear(I18n.T("You hear a whirring sound.")));
+        mod.wearer.visible_message(span_warning(I18n.T(Tx.starts_whirring, mod.wearer)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_a_whirring_sound)));
         playsound(this, Dm.resource("sound/items/modsuit/loader_charge.ogg"), 75, TRUE);
         lightning = mutable_appearance(Dm.resource("icons/effects/effects.dmi"), "electricity3", layer: LOW_MOB_LAYER) as mutable_appearance;
         mod.wearer.add_overlay(lightning);
-        balloon_alert(mod.wearer, I18n.T("you start charging..."));
+        balloon_alert(mod.wearer, I18n.T(Tx.you_start_charging));
         float power = launch_time;
         if (!Dm.truthy(await do_after(mod.wearer, launch_time, target: mod)))
         {
@@ -439,7 +440,7 @@ public partial class obj_item_mod_module_disposal_connector : obj_item_mod_modul
     public override object get_configuration(mob user = null)
     {
         DmList dot = base.get_configuration(user) as DmList;
-        dot["disposal_tag"] = add_ui_configuration(I18n.T("Disposal Tag"), "list", disposal_tag >= 1 ? GLOB.TAGGERLOCATIONS[disposal_tag] : null, GLOB.TAGGERLOCATIONS); // tg's text index reads null
+        dot["disposal_tag"] = add_ui_configuration(I18n.T(Tx.disposal_tag), "list", disposal_tag >= 1 ? GLOB.TAGGERLOCATIONS[disposal_tag] : null, GLOB.TAGGERLOCATIONS); // tg's text index reads null
         return dot;
     }
 
@@ -488,13 +489,13 @@ public partial class obj_item_mod_module_magnet : obj_item_mod_module
         }
         if (!istype(target, typeof(obj_structure_closet)) || !Dm.@in(target, view(null, mod.wearer)))
         {
-            balloon_alert(mod.wearer, I18n.T("invalid target!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.invalid_target));
             return dot;
         }
         obj_structure_closet locker = target as obj_structure_closet;
         if (Dm.truthy(locker.anchored) || locker.move_resist >= MOVE_FORCE_OVERPOWERING)
         {
-            balloon_alert(mod.wearer, I18n.T("target anchored!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.target_anchored));
             return dot;
         }
         Dm.@new<obj_effect_temp_visual_mook_dust>(get_turf(locker));
@@ -629,7 +630,7 @@ public partial class obj_item_mod_module_ash_accretion : obj_item_mod_module
             if (traveled_tiles < max_traveled_tiles)
                 return;
 
-            balloon_alert(mod.wearer, I18n.T("fully ash covered"));
+            balloon_alert(mod.wearer, I18n.T(Tx.fully_ash_covered));
             object cur_color = mod.wearer.color;
             mod.wearer.color = Dm.list(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 3); // Make them super light
             animate(mod.wearer, Dm.named("time", 1 * SECONDS), Dm.named("color", cur_color), Dm.named("flags", ANIMATION_PARALLEL));
@@ -655,7 +656,7 @@ public partial class obj_item_mod_module_ash_accretion : obj_item_mod_module
             part.set_armor(part.get_armor().subtract_other_armor(armor_mod));
 
         if (traveled_tiles <= 0)
-            balloon_alert(mod.wearer, I18n.T("ran out of ash!"));
+            balloon_alert(mod.wearer, I18n.T(Tx.ran_out_of_ash));
     }
 }
 
@@ -687,21 +688,21 @@ public partial class obj_item_mod_module_sphere_transform : obj_item_mod_module
 
         if (Dm.truthy(hide_upgrade))
         {
-            to_chat(user, span_warning(I18n.T("[] is already reinforced with bileworm skin!", mod)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_reinforced_with_bileworm_skin, mod)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         obj_item_stack_sheet_animalhide_bileworm hide = item as obj_item_stack_sheet_animalhide_bileworm;
         if (!Dm.truthy(Waiting.NoSleep(hide.use(hide_amount))))
         {
-            to_chat(user, span_warning(I18n.T("You need more hide to fully reinforce []!", mod)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_more_hide_to_fully_reinforce, mod)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         hide_upgrade = TRUE;
         overlay_state_inactive = "module_bileworm_bracing";
         Dm.append(ref user_traits, TRAIT_LAVA_IMMUNE);
-        mod.balloon_alert(user, I18n.T("plating reinforced!"));
+        mod.balloon_alert(user, I18n.T(Tx.plating_reinforced));
         if (Dm.truthy(active))
             ADD_TRAIT(mod.wearer, TRAIT_LAVA_IMMUNE, REF(this));
         Waiting.NoSleep(update_clothing_slots());
@@ -713,7 +714,7 @@ public partial class obj_item_mod_module_sphere_transform : obj_item_mod_module
     {
         if (!Dm.truthy(mod.wearer.has_gravity()))
         {
-            balloon_alert(activator, I18n.T("no gravity!"));
+            balloon_alert(activator, I18n.T(Tx.no_gravity));
             return FALSE;
         }
         return await base.activate(activator);
@@ -779,7 +780,7 @@ public partial class obj_item_mod_module_sphere_transform : obj_item_mod_module
     {
         if (!Dm.truthy(lavaland_equipment_pressure_check(get_turf(this))))
         {
-            balloon_alert(activator, I18n.T("too much pressure!"));
+            balloon_alert(activator, I18n.T(Tx.too_much_pressure));
             playsound(this, Dm.resource("sound/items/weapons/gun/general/dry_fire.ogg"), 25, TRUE);
             return FALSE;
         }
@@ -962,7 +963,7 @@ public partial class obj_item_mod_module_candela_spool : obj_item_mod_module
         obj_item_stack_candela_beacon beacons = locate<obj_item_stack_candela_beacon>(mod.atom_storage.real_location);
         if (beacons == null)
         {
-            balloon_alert(activator, I18n.T("no beacons!"));
+            balloon_alert(activator, I18n.T(Tx.no_beacons));
             return FALSE;
         }
 

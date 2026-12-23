@@ -1,0 +1,46 @@
+# machine draft
+the-syndicate = Синдикат
+# BandaStation: code/__DEFINES/radio.dm
+centcom = ЦК
+# machine draft
+has-messaged-at = {" "}отправил сообщение { CASE($a1, "dat") }: «{ $a2 }» в { CASE($a3, "pre") }.
+# machine draft
+this-shuttle-can-be-buyed-only-if = Этот шаттл можно купить только если в этом отделе больше всего сотрудников.
+# machine draft
+you-have-not-met-the-requirements-for = Вы не выполнили требования для покупки этого шаттла.
+# BandaStation: code/game/machinery/computer/communications.dm
+has-purchased-for = { $a1 } купил { $a2 } за { $a3 }{ $a4 }.{ $a5 }
+# BandaStation: code/game/machinery/computer/communications.dm
+shuttle-purchase = Покупка шаттла
+# machine draft
+request-sent = Запрос отправлен.
+# machine draft
+the-codes-for-the-on-station-nuclear = Коды ядерного самоуничтожения станции запрошены { CASE($a1, "ins") }. Подтверждение или отказ будет отправлен в ближайшее время.
+# machine draft
+nuclear-self-destruct-codes-requested = Запрошены коды ядерного самоуничтожения
+# machine draft
+disabled-emergency-maintenance-access-at = {" "}отключил(а) аварийный доступ к техтоннелям в { CASE($a1, "pre") }.
+# machine draft
+enabled-emergency-maintenance-access-at = {" "}включил(а) аварийный доступ к техтоннелям в { CASE($a1, "pre") }.
+# machine draft
+there-is-already-an-assigned-captain-or = На борту уже есть назначенный Капитан или исполняющий обязанности Капитана!
+# machine draft
+there-is-no-safe-code-to-deliver = Нет кода сейфа для доставки на вашу станцию!
+# BandaStation: code/game/machinery/computer/communications.dm
+due-to-staff-shortages-your-station-has = Из-за нехватки персонала вашей станции была одобрена доставка кодов доступа к запасной ID карте капитана. Доставка с помощью портала произойдёт в { $a1 }. Время ожидания: 120 секунд.
+# machine draft
+the-shuttle-is-already-in-transit = Шаттл уже в пути.
+# machine draft
+a-replacement-shuttle-has-already-been-p = Сменный шаттл уже куплен.
+# machine draft
+made-a-priority-announcement-from = {" "}делает приоритетное объявление из { CASE($a1, "gen") }.
+# machine draft
+cant-hack = не взломать!
+# machine draft
+signal-too-weak = сигнал слишком слабый!
+# BandaStation: code/game/machinery/computer/communications.dm
+attention-crew-sector-monitoring-reports = Внимание экипажу, система секторного мониторинга сообщает о массивном прыжковом следе неизвестного космического судна, направляющегося в вашу систему. Приготовьтесь к возможному контакту.
+# BandaStation: code/game/machinery/computer/communications.dm
+high-priority-update = { $a1 }: Высокоприоритетное оповещение
+# BandaStation: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm
+attention-crew-it-appears-that-someone-o = Внимание, экипаж! Похоже, кто‑то на вашей станции захватил системы связи и транслирует неизвестный сигнал.

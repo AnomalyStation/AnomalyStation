@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_blood_worm_host_mob;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class mob_living_blood_worm_host : mob_living
             return dot;
         if (Dm.truthy(IS_CHANGELING(this)))
         {
-            to_chat(this, span_good(I18n.T("The blood worm in your body is vulnerable to your genetic prowess!")));
+            to_chat(this, span_good(I18n.T(Tx.the_blood_worm_in_your_body_is)));
             if (expel_worm_action == null)
             {
                 expel_worm_action = Dm.@new<datum_action_changeling_expel_worm>(this);

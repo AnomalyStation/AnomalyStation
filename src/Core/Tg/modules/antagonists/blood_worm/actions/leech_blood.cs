@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_actions_leech_blood;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,12 +49,12 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
             return FALSE;
         if (!Dm.truthy(await owner.Adjacent(target)))
         {
-            target.balloon_alert(owner, I18n.T("too far away!"));
+            target.balloon_alert(owner, I18n.T(Tx.too_far_away));
             return FALSE;
         }
         if (!Dm.truthy(await target.IsReachableBy(owner as atom_movable)))
         {
-            target.balloon_alert(owner, I18n.T("can't reach!"));
+            target.balloon_alert(owner, I18n.T(Tx.cant_reach));
             return FALSE;
         }
 
@@ -65,7 +66,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
         else if (is_reagent_container(target))
             await leech_container(owner as mob_living_basic_blood_worm, target as obj_item_reagent_containers);
         else
-            target.balloon_alert(owner, I18n.T("can't leech from this!"));
+            target.balloon_alert(owner, I18n.T(Tx.cant_leech_from_this));
 
         return TRUE; // Prevents biting.
     }
@@ -77,12 +78,12 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
             return;
 
         leech.visible_message(
-            message: span_danger(I18n.T("\\The [] start[] trying to bite into \\the []!", leech, leech.p_s(), target)),
-            self_message: span_danger(I18n.T("You start trying to bite into \\the []!", target)),
+            message: span_danger(I18n.T(Tx.start_trying_to_bite_into, leech, leech.p_s(), target)),
+            self_message: span_danger(I18n.T(Tx.you_start_trying_to_bite_into, target)),
             ignored_mobs: Dm.list(target));
 
         target.show_message(
-            msg: span_userdanger(I18n.T("\\The [] start[] trying to bite into you!", leech, leech.p_s())),
+            msg: span_userdanger(I18n.T(Tx.start_trying_to_bite_into_you, leech, leech.p_s())),
             type: MSG_VISUAL);
 
         leech.changeNext_move(CLICK_CD_CLICK_ABILITY);
@@ -92,7 +93,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
 
         if (leech.pulling != target && !Dm.eq(await leech.grab(target), GRAB_SUCCESS))
         {
-            target.balloon_alert(leech, I18n.T("unable to grab!"));
+            target.balloon_alert(leech, I18n.T(Tx.unable_to_grab));
             return;
         }
 
@@ -112,15 +113,15 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
         RegisterSignal(target, COMSIG_MOB_LOGOUT, nameof(incapacitate_leech_living_target));
 
         leech.visible_message(
-            message: span_danger(I18n.T("\\The [] bite[] into \\the []!", leech, leech.p_s(), target)),
-            self_message: span_danger(I18n.T("You bite into \\the []!", target)),
-            blind_message: span_hear(I18n.T("You hear a bite, followed by a sickening crunch!")),
+            message: span_danger(I18n.T(Tx.bite_into, leech, leech.p_s(), target)),
+            self_message: span_danger(I18n.T(Tx.you_bite_into, target)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_a_bite_followed_by_a)),
             ignored_mobs: Dm.list(target));
 
         target.show_message(
-            msg: span_userdanger(I18n.T("\\The [] bite[] into you!", leech, leech.p_s())),
+            msg: span_userdanger(I18n.T(Tx.bite_into_you, leech, leech.p_s())),
             type: MSG_VISUAL,
-            alt_msg: span_userdanger(I18n.T("You feel something bite into you!")),
+            alt_msg: span_userdanger(I18n.T(Tx.you_feel_something_bite_into_you)),
             alt_type: MSG_AUDIBLE);
 
         playsound(target, Dm.resource("sound/items/weapons/bite.ogg"), 80, TRUE, ignore_walls: FALSE);
@@ -128,9 +129,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
 
         float synth_content = Dm.num(target.get_blood_synth_content());
         if (synth_content >= 1)
-            target.balloon_alert(leech, I18n.T("fully synthetic"));
+            target.balloon_alert(leech, I18n.T(Tx.fully_synthetic));
         else if (synth_content > 0)
-            target.balloon_alert(leech, I18n.T("[]% synthetic", Dm.ceil(synth_content * 100)));
+            target.balloon_alert(leech, I18n.T(Tx.synthetic, Dm.ceil(synth_content * 100)));
 
         // Because of DO_AFTER_CHECK_NEXT_MOVE
         leech.next_move = 0;
@@ -160,12 +161,12 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
     {
         if (Dm.num(target.get_blood_volume()) <= 0)
         {
-            target.balloon_alert(leech, I18n.T("no blood!"));
+            target.balloon_alert(leech, I18n.T(Tx.no_blood));
             return false;
         }
         if (HAS_TRAIT(target, TRAIT_BLOOD_WORM_HOST))
         {
-            target.balloon_alert(leech, I18n.T("occupied by our kin!"));
+            target.balloon_alert(leech, I18n.T(Tx.occupied_by_our_kin));
             return false;
         }
         return true;
@@ -176,17 +177,17 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
     {
         if (Dm.num(target.get_blood_volume()) <= 0)
         {
-            target.balloon_alert(leech, I18n.T("no more blood!"));
+            target.balloon_alert(leech, I18n.T(Tx.no_more_blood));
             return false;
         }
         if (HAS_TRAIT(target, TRAIT_BLOOD_WORM_HOST))
         {
-            target.balloon_alert(leech, I18n.T("occupied by our kin!"));
+            target.balloon_alert(leech, I18n.T(Tx.occupied_by_our_kin));
             return false;
         }
         if (!Dm.truthy(Waiting.NoSleep(leech.Adjacent(target))) || leech.pulling != target || Dm.num(leech.grab_state) < GRAB_AGGRESSIVE)
         {
-            target.balloon_alert(leech, I18n.T("grab lost!"));
+            target.balloon_alert(leech, I18n.T(Tx.grab_lost));
             return false;
         }
         return true;
@@ -213,8 +214,8 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
             return;
 
         leech.visible_message(
-            message: span_danger(I18n.T("\\The [] start[] trying to bite into \\the []!", leech, leech.p_s(), target)),
-            self_message: span_danger(I18n.T("You start trying to bite into \\the []!", target)));
+            message: span_danger(I18n.T(Tx.start_trying_to_bite_into, leech, leech.p_s(), target)),
+            self_message: span_danger(I18n.T(Tx.you_start_trying_to_bite_into, target)));
 
         leech.changeNext_move(CLICK_CD_CLICK_ABILITY);
 
@@ -222,9 +223,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
             return;
 
         leech.visible_message(
-            message: span_danger(I18n.T("\\The [] bite[] into \\the []!", leech, leech.p_s(), target)),
-            self_message: span_danger(I18n.T("You bite into \\the []!", target)),
-            blind_message: span_hear(I18n.T("You hear a bite!")),
+            message: span_danger(I18n.T(Tx.bite_into, leech, leech.p_s(), target)),
+            self_message: span_danger(I18n.T(Tx.you_bite_into, target)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_a_bite)),
             ignored_mobs: Dm.list(target));
 
         playsound(target, Dm.resource("sound/items/weapons/bite.ogg"), 80, TRUE, ignore_walls: FALSE);
@@ -273,9 +274,9 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
         synth_content /= total_volume;
 
         if (synth_content >= 1)
-            target.balloon_alert(leech, I18n.T("fully synthetic"));
+            target.balloon_alert(leech, I18n.T(Tx.fully_synthetic));
         else if (synth_content > 0)
-            target.balloon_alert(leech, I18n.T("[]% synthetic", Dm.ceil(synth_content * 100)));
+            target.balloon_alert(leech, I18n.T(Tx.synthetic, Dm.ceil(synth_content * 100)));
     }
 
     // tg: code/modules/antagonists/blood_worm/actions/leech_blood.dm:227
@@ -284,7 +285,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
         if (Dm.num(length(get_blood_in_container(target))) == 0)
         {
             if (Dm.truthy(feedback))
-                target.balloon_alert(leech, I18n.T("no blood!"));
+                target.balloon_alert(leech, I18n.T(Tx.no_blood));
             return false;
         }
         return true;
@@ -295,7 +296,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_leech : datum
     {
         if (Dm.num(length(get_blood_in_container(target))) == 0)
         {
-            target.balloon_alert(leech, I18n.T("no more blood!"));
+            target.balloon_alert(leech, I18n.T(Tx.no_more_blood));
             return false;
         }
         return true;

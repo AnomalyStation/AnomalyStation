@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_garlands;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,16 +47,16 @@ public partial class obj_item_clothing_head_costume_garland_rainbowbunch : obj_i
         switch (crown_type)
         {
             case 1:
-                desc += I18n.T(" This one has red, yellow, and white flowers.");
+                desc += I18n.T(Tx.this_one_has_red_yellow_and_white);
                 break;
             case 2:
-                desc += I18n.T(" This one has blue, yellow, green, and white flowers.");
+                desc += I18n.T(Tx.this_one_has_blue_yellow_green_and);
                 break;
             case 3:
-                desc += I18n.T(" This one has red, blue, purple, and pink flowers.");
+                desc += I18n.T(Tx.this_one_has_red_blue_purple_and);
                 break;
             case 4:
-                desc += I18n.T(" This one has yellow, green, and white flowers.");
+                desc += I18n.T(Tx.this_one_has_yellow_green_and_white);
                 break;
         }
         return dot;

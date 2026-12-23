@@ -1,0 +1,9 @@
+illegal-limb-production-enabled = illegal limb production enabled
+begins-to-load-in = { $a1 } begins to load \the { $a2 } in \the { $a3 }...
+you-begin-to-load-designs-from = You begin to load designs from \the { $a1 }...
+you-hear-the-clatter-of-a-floppy = You hear the clatter of a floppy drive.
+buzzes = { $a1 } buzzes.
+the-buzzes = The { $a1 } buzzes.
+synthetic = \improper synthetic { $a1 } { $a2 }
+the-status-display-reads-storing-up-to = The status display reads: Storing up to <b>{ $a1 }u</b> of reagents.<br>Reagent consumption rate at <b>{ $a2 }%</b>.
+the-limb-grower-is-busy-please-wait = The limb grower is busy. Please wait for completion of previous operation.

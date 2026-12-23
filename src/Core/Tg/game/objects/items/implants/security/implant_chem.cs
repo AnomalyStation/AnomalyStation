@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_security_implant_chem;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,10 +119,10 @@ public partial class obj_item_implant_chem : obj_item_implant
         else
             injectamount = cause;
         await ((datum_reagents)reagents).trans_to(victim, Dm.num(injectamount), methods: INJECT);
-        to_chat(victim, span_hear(I18n.T("You hear a faint beep.")));
+        to_chat(victim, span_hear(I18n.T(Tx.you_hear_a_faint_beep)));
         if (!Dm.truthy(((datum_reagents)reagents).total_volume))
         {
-            to_chat(victim, span_hear(I18n.T("You hear a faint click from your chest.")));
+            to_chat(victim, span_hear(I18n.T(Tx.you_hear_a_faint_click_from_your)));
             qdel(this);
         }
         return dot;
@@ -141,7 +142,7 @@ public partial class obj_item_implant_chem : obj_item_implant
     // tg: code/game/objects/items/implants/security/implant_chem.dm:101
     public virtual void signaler_sync(obj_item_assembly_signaler syncing_signaler = null, mob_living user = null)
     {
-        to_chat(user, I18n.T("You sync \\the [] to \\the []'s code & frequency[].", this, syncing_signaler, Dm.truthy(frequency) ? "" : ", disabling other methods of activation"));
+        to_chat(user, I18n.T(Tx.you_sync_to_s_code_frequency, this, syncing_signaler, Dm.truthy(frequency) ? "" : ", disabling other methods of activation"));
         code = syncing_signaler.code;
         SSradio.remove_object(this, frequency);
         frequency = syncing_signaler.frequency;

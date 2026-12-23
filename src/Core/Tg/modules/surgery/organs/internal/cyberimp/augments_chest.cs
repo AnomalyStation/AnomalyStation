@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_cyberimp_augments_chest;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,9 +27,9 @@ public partial class obj_item_organ_cyberimp_chest_nutriment : obj_item_organ_cy
         if (owner.nutrition <= hunger_threshold)
         {
             synthesizing = TRUE;
-            string feed_text = I18n.T("You feel less hungry...");
+            string feed_text = I18n.T(Tx.you_feel_less_hungry);
             if (owner.nutrition >= NUTRITION_LEVEL_FED)
-                feed_text = I18n.T("You feel very full...");
+                feed_text = I18n.T(Tx.you_feel_very_full);
             to_chat(owner, span_notice(feed_text));
             await owner.adjust_nutrition(25 * Dm.num(seconds_per_tick));
             _addtimer(Dm.@new<datum_callback>(this, nameof(synth_cool)), 5 * SECONDS, file: "code/modules/surgery/organs/internal/cyberimp/augments_chest.dm", line: 31);
@@ -48,7 +49,7 @@ public partial class obj_item_organ_cyberimp_chest_nutriment : obj_item_organ_cy
         if (owner == null || Dm.truthy(Dm.bitand(dot, EMP_PROTECT_SELF)))
             return dot;
         await ((datum_reagents)owner.reagents).add_reagent(typeof(datum_reagent_toxin_bad_food), poison_amount / Dm.num(severity));
-        to_chat(owner, span_warning(I18n.T("You feel like your insides are burning.")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_like_your_insides_are_burning)));
         return dot;
     }
 }
@@ -93,7 +94,7 @@ public partial class obj_item_organ_cyberimp_chest_reviver : obj_item_organ_cybe
             {
                 reviver_cooldown = world.time + revive_cost; // COOLDOWN_START (__DEFINES/cooldowns.dm:111), inline
                 reviving = FALSE;
-                to_chat(owner, span_notice(I18n.T("Your reviver implant shuts down and starts recharging. It will be ready again in [].", DisplayTimeText(revive_cost))));
+                to_chat(owner, span_notice(I18n.T(Tx.your_reviver_implant_shuts_down_and_star, DisplayTimeText(revive_cost))));
             }
             else
             {
@@ -109,7 +110,7 @@ public partial class obj_item_organ_cyberimp_chest_reviver : obj_item_organ_cybe
         {
             revive_cost = 0;
             reviving = TRUE;
-            to_chat(owner, span_notice(I18n.T("You feel a faint buzzing as your reviver implant starts patching your wounds...")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_feel_a_faint_buzzing_as_your)));
             defib_cooldown = world.time + 8 * SECONDS; // 5 seconds after heal proc delay (COOLDOWN_START, inline)
         }
     }
@@ -151,7 +152,7 @@ public partial class obj_item_organ_cyberimp_chest_reviver : obj_item_organ_cybe
             await owner.updatehealth();
 
         if (body_damage_patched && prob(35)) // healing is called every few seconds, not every tick
-            owner.visible_message(span_warning(I18n.T("[]'s body twitches a bit.", owner)), span_notice(I18n.T("You feel like something is patching your injured body.")));
+            owner.visible_message(span_warning(I18n.T(Tx.s_body_twitches_a_bit, owner)), span_notice(I18n.T(Tx.you_feel_like_something_is_patching_your)));
     }
 
     // tg: code/modules/surgery/organs/internal/cyberimp/augments_chest.dm:137
@@ -159,13 +160,13 @@ public partial class obj_item_organ_cyberimp_chest_reviver : obj_item_organ_cybe
     {
         if (!(defib_cooldown <= world.time) || owner.stat != DEAD || !Dm.eq(owner.can_defib(), DEFIB_POSSIBLE))
             return;
-        owner.notify_revival(I18n.T("You are being revived by []!", this));
+        owner.notify_revival(I18n.T(Tx.you_are_being_revived_by, this));
         revive_cost += 10 * MINUTES; // Additional 10 minutes cooldown after revival.
         owner.grab_ghost();
 
         defib_cooldown += 16 * SECONDS; // delay so it doesn't spam
 
-        owner.visible_message(span_warning(I18n.T("[]'s body convulses a bit.", owner)));
+        owner.visible_message(span_warning(I18n.T(Tx.s_body_convulses_a_bit, owner)));
         playsound(owner, SFX_BODYFALL, 50, TRUE);
         playsound(owner, Dm.resource("sound/machines/defib/defib_zap.ogg"), 75, TRUE, -1);
         owner.set_heartattack(FALSE);
@@ -195,7 +196,7 @@ public partial class obj_item_organ_cyberimp_chest_reviver : obj_item_organ_cybe
             if (human_owner.stat != DEAD && prob(50 / Dm.num(severity)) && Dm.truthy(human_owner.can_heartattack()))
             {
                 human_owner.set_heartattack(TRUE);
-                to_chat(human_owner, span_userdanger(I18n.T("You feel a horrible agony in your chest!")));
+                to_chat(human_owner, span_userdanger(I18n.T(Tx.you_feel_a_horrible_agony_in_your)));
                 _addtimer(Dm.@new<datum_callback>(this, nameof(undo_heart_attack)), 50 * SECONDS / Dm.num(severity), file: "code/modules/surgery/organs/internal/cyberimp/augments_chest.dm", line: 172);
             }
         }
@@ -210,7 +211,7 @@ public partial class obj_item_organ_cyberimp_chest_reviver : obj_item_organ_cybe
             return;
         human_owner.set_heartattack(FALSE);
         if (!IS_UNCONSCIOUS_OR_CRIT(human_owner))
-            to_chat(human_owner, span_notice(I18n.T("You feel your heart beating again!")));
+            to_chat(human_owner, span_notice(I18n.T(Tx.you_feel_your_heart_beating_again)));
     }
 }
 
@@ -268,7 +269,7 @@ public partial class obj_item_organ_cyberimp_chest_thrusters : obj_item_organ_cy
         if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)))
         {
             if (!Dm.truthy(silent))
-                to_chat(owner, span_warning(I18n.T("Your thrusters set seems to be broken!")));
+                to_chat(owner, span_warning(I18n.T(Tx.your_thrusters_set_seems_to_be_broken)));
             return;
         }
         if (Dm.truthy(Dm.bitand(!Dm.truthy(_listen_lookup?[COMSIG_THRUSTER_ACTIVATED]) ? (object)NONE : _SendSignal(COMSIG_THRUSTER_ACTIVATED, Dm.list(this, owner)), THRUSTER_ACTIVATION_FAILED)))
@@ -277,7 +278,7 @@ public partial class obj_item_organ_cyberimp_chest_thrusters : obj_item_organ_cy
         on = TRUE;
         await owner.add_movespeed_modifier(typeof(datum_movespeed_modifier_jetpack_cybernetic));
         if (!Dm.truthy(silent))
-            to_chat(owner, span_notice(I18n.T("You turn your thrusters set on.")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_turn_your_thrusters_set_on)));
         update_appearance();
     }
 
@@ -291,7 +292,7 @@ public partial class obj_item_organ_cyberimp_chest_thrusters : obj_item_organ_cy
             _SendSignal(COMSIG_THRUSTER_DEACTIVATED, Dm.list(this, owner));
         owner.remove_movespeed_modifier(typeof(datum_movespeed_modifier_jetpack_cybernetic));
         if (!Dm.truthy(silent))
-            to_chat(owner, span_notice(I18n.T("You turn your thrusters set off.")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_turn_your_thrusters_set_off)));
         on = FALSE;
         update_appearance();
     }
@@ -387,7 +388,7 @@ public partial class obj_item_organ_cyberimp_chest_spine : obj_item_organ_cyberi
         object dot = await base.emp_act(severity, __extra);
         if (owner == null || Dm.truthy(Dm.bitand(dot, EMP_PROTECT_SELF)))
             return dot;
-        to_chat(owner, span_warning(I18n.T("You feel shearing pain as your body is crushed like a soda can!")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_feel_shearing_pain_as_your_body)));
         await owner.apply_damage(20 / Dm.num(severity), BRUTE, def_zone: BODY_ZONE_CHEST);
         return dot;
     }
@@ -433,11 +434,11 @@ public partial class obj_item_organ_cyberimp_chest_spine : obj_item_organ_cyberi
 
         if (Dm.truthy(core_applied))
         {
-            user.balloon_alert(user, I18n.T("core already installed!"));
+            user.balloon_alert(user, I18n.T(Tx.core_already_installed));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.balloon_alert(user, I18n.T("core installed"));
+        user.balloon_alert(user, I18n.T(Tx.core_installed));
         name = Dm.initial(typeof(obj_item_organ_cyberimp_chest_spine_atlas), (obj_item_organ_cyberimp_chest_spine_atlas p) => p.name);
         desc = Dm.initial(typeof(obj_item_organ_cyberimp_chest_spine_atlas), (obj_item_organ_cyberimp_chest_spine_atlas p) => p.desc);
         athletics_boost_multiplier = Dm.initial(typeof(obj_item_organ_cyberimp_chest_spine_atlas), (obj_item_organ_cyberimp_chest_spine_atlas p) => p.athletics_boost_multiplier);

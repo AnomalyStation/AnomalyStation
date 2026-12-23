@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_netpod__netpod;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,27 +52,27 @@ public partial class obj_machinery_netpod : obj_machinery
         base.add_context(source, context, held_item, user);
 
         if (held_item == null)
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Select Outfit");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.select_outfit);
         else
         {
             if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER) && occupant == null && !Dm.truthy(state_open))
-                context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? I18n.T("Close Panel") : I18n.T("Open Panel");
+                context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? I18n.T(Tx.close_panel) : I18n.T(Tx.open_panel);
 
             if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
             {
                 if (occupant == null)
                 {
                     if (Dm.truthy(panel_open))
-                        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Deconstruct");
+                        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deconstruct);
                     else
-                        context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(state_open) ? I18n.T("Close Cover") : I18n.T("Open Cover");
+                        context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(state_open) ? I18n.T(Tx.close_cover) : I18n.T(Tx.open_cover);
                 }
                 else
-                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Break out");
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.break_out);
             }
         }
 
-        context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.truthy(copy_body) ? I18n.T("Disable Scan") : I18n.T("Enable Scan");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.truthy(copy_body) ? I18n.T(Tx.disable_scan) : I18n.T(Tx.enable_scan);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -80,47 +81,47 @@ public partial class obj_machinery_netpod : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
 
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT(I18n.T("screwed")), Dm.truthy(panel_open) ? I18n.T("close") : I18n.T("open"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT(I18n.T(Tx.screwed)), Dm.truthy(panel_open) ? I18n.T(Tx.close) : I18n.T(Tx.open))));
         if (occupant == null)
         {
             if (Dm.truthy(panel_open))
-                Dm.append(ref dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT(I18n.T("pried")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT(I18n.T(Tx.pried)))));
             else
-                Dm.append(ref dot, span_notice(I18n.T("Its hatch can be [] [].", EXAMINE_HINT(I18n.T("pried")), Dm.truthy(state_open) ? I18n.T("closed") : I18n.T("open"))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.its_hatch_can_be, EXAMINE_HINT(I18n.T(Tx.pried)), Dm.truthy(state_open) ? I18n.T(Tx.closed) : I18n.T(Tx.open))));
         }
 
         if (server_ref?.resolve() == null)
         {
-            Dm.append(ref dot, span_infoplain(I18n.T("It's not connected to anything.")));
-            Dm.append(ref dot, span_infoplain(I18n.T("Netpods must be built within 4 tiles of a server.")));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.its_not_connected_to_anything)));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.netpods_must_be_built_within_4_tiles)));
             return dot;
         }
 
         if (!isobserver(user))
         {
-            Dm.append(ref dot, span_infoplain(I18n.T("Drag yourself into the pod to engage the link.")));
-            Dm.append(ref dot, span_infoplain(I18n.T("It has limited resuscitation capabilities. Remaining in the pod can heal some injuries.")));
-            Dm.append(ref dot, span_infoplain(I18n.T("It has a security system that will alert the occupant if it is tampered with.")));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.drag_yourself_into_the_pod_to_engage)));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.it_has_limited_resuscitation_capabilitie)));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.it_has_a_security_system_that_will)));
             if (Dm.truthy(copy_body))
-                Dm.append(ref dot, span_infoplain(I18n.T("Occupant scanning is currently enabled, which will cause bit avatars to look like the occupant when first created.")));
-            Dm.append(ref dot, span_infoplain(I18n.T("Alt-click to [] occupant scanning.", Dm.truthy(copy_body) ? I18n.T("disable") : I18n.T("enable"))));
+                Dm.append(ref dot, span_infoplain(I18n.T(Tx.occupant_scanning_is_currently_enabled_w)));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.alt_click_to_occupant_scanning, Dm.truthy(copy_body) ? I18n.T(Tx.disable) : I18n.T(Tx.enable))));
         }
 
         if (occupant == null)
         {
-            Dm.append(ref dot, span_infoplain(I18n.T("It's currently unoccupied.")));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.its_currently_unoccupied)));
             return dot;
         }
 
-        Dm.append(ref dot, span_infoplain(I18n.T("It's currently occupied by [].", occupant)));
+        Dm.append(ref dot, span_infoplain(I18n.T(Tx.its_currently_occupied_by, occupant)));
 
         if (isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("As an observer, you can click this netpod to jump to its avatar.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.as_an_observer_you_can_click_this)));
             return dot;
         }
 
-        Dm.append(ref dot, span_notice(I18n.T("It can be pried open with a crowbar, but its safety mechanisms will alert the occupant.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_pried_open_with_a)));
         return dot;
     }
 
@@ -202,7 +203,7 @@ public partial class obj_machinery_netpod : obj_machinery
         scanning_can_toggle = world.time + SCANNING_TOGGLE_COOLDOWN;
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         // As tg: the user is passed as the viewers' message, the text is the user's own (balloon_alert.dm's message, self_message)
-        user.balloon_alert_to_viewers(user, I18n.T("scanning []", Dm.truthy(copy_body) ? I18n.T("enabled") : I18n.T("disabled")));
+        user.balloon_alert_to_viewers(user, I18n.T(Tx.scanning, Dm.truthy(copy_body) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled)));
         return CLICK_ACTION_SUCCESS;
     }
 }

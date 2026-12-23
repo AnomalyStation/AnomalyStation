@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_AI_modules_ion;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,10 +44,10 @@ public partial class obj_item_ai_module_law_core_full_damaged : obj_item_ai_modu
     // tg: code/game/objects/items/AI_modules/ion.dm:23
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
-        balloon_alert(user, I18n.T("repairing ion damage..?"));
+        balloon_alert(user, I18n.T(Tx.repairing_ion_damage));
         if (!Dm.truthy(await tool.use_tool(ismachinery(loc) ? loc : this, user, 4 * SECONDS, volume: 25, extra_checks: Dm.@new<datum_callback>(this, nameof(multitool_cb), loc, user, tool))))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("module repaired..?"));
+        balloon_alert(user, I18n.T(Tx.module_repaired));
         if (ismachinery(loc))
         {
             gen_laws();
@@ -71,7 +72,7 @@ public partial class obj_item_ai_module_law_toy_ai : obj_item_ai_module_law // -
         object dot = TRUE;
         laws.Cut();
         laws[generate_ion_law()] = TRUE;
-        to_chat(user, span_notice(I18n.T("You press the button on [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_press_the_button_on, this)));
         playsound(user, Dm.resource("sound/machines/click.ogg"), 20, TRUE);
         this.loc.visible_message(span_warning(Dm.text("[] []", icon2html(this, viewers(loc)), laws[1])));
         return dot;

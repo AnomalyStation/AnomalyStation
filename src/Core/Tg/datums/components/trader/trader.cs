@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_trader_trader;
 
 namespace Anomaly.Core.Tg;
 
@@ -210,11 +211,11 @@ public partial class datum_component_trader : datum_component
 
         if (!Dm.truthy(product_info[TRADER_PRODUCT_INFO_QUANTITY]))
         {
-            await trader.say(I18n.T("[] appears to be out of stock.", Dm.initial(item_to_buy, (obj_item p) => p.name)));
+            await trader.say(I18n.T(Tx.appears_to_be_out_of_stock, Dm.initial(item_to_buy, (obj_item p) => p.name)));
             return;
         }
 
-        await trader.say(I18n.T("It will cost you [] [] to buy \\the []. Are you sure you want to buy it?", product_info[TRADER_PRODUCT_INFO_PRICE], trader_data.currency_name, Dm.initial(item_to_buy, (obj_item p) => p.name)));
+        await trader.say(I18n.T(Tx.it_will_cost_you_to_buy_are, product_info[TRADER_PRODUCT_INFO_PRICE], trader_data.currency_name, Dm.initial(item_to_buy, (obj_item p) => p.name)));
         DmList npc_options = Dm.list(
             Dm.kv(TRADER_OPTION_YES, radial_icons_cache[TRADER_RADIAL_YES]),
             Dm.kv(TRADER_OPTION_NO, radial_icons_cache[TRADER_RADIAL_NO]));
@@ -333,7 +334,7 @@ public partial class datum_component_trader : datum_component
         }
 
         await trader.say(trader_data.return_trader_phrase(INTERESTED_PHRASE));
-        await trader.say(I18n.T("You will receive [] [] for the [].", cost, trader_data.currency_name, selling));
+        await trader.say(I18n.T(Tx.you_will_receive_for_the, cost, trader_data.currency_name, selling));
         DmList npc_options = Dm.list(
             Dm.kv(TRADER_OPTION_YES, radial_icons_cache[TRADER_RADIAL_YES]),
             Dm.kv(TRADER_OPTION_NO, radial_icons_cache[TRADER_RADIAL_NO]));
@@ -449,7 +450,7 @@ public partial class datum_component_trader : datum_component
             return;
         }
 
-        DmList buy_info = Dm.list(span_green(I18n.T("I'm willing to buy the following:")));
+        DmList buy_info = Dm.list(span_green(I18n.T(Tx.im_willing_to_buy_the_following)));
 
         DmList product_info;
         foreach (Type thing in Dm.each_cast<Type>(wanted_items))
@@ -457,11 +458,11 @@ public partial class datum_component_trader : datum_component
             product_info = wanted_items[thing] as DmList;
             object thing_name = Dm.initial(thing, (obj_item p) => p.name);
             bool infinite = Dm.eq(product_info[TRADER_PRODUCT_INFO_QUANTITY], INFINITY);
-            string tern_op_result = infinite ? I18n.T("as many as I can.") : Dm.text("[]", product_info[TRADER_PRODUCT_INFO_QUANTITY]); //Coder friendly string concat
+            string tern_op_result = infinite ? I18n.T(Tx.as_many_as_i_can) : Dm.text("[]", product_info[TRADER_PRODUCT_INFO_QUANTITY]); //Coder friendly string concat
             if (Dm.num(product_info[TRADER_PRODUCT_INFO_QUANTITY]) <= 0) //Zero demand
-                Dm.append(ref buy_info, span_notice(I18n.T("&bull; [] [] for [] [][]; willing to buy [] more.", span_red(I18n.T("(DOESN'T WANT MORE)")), thing_name, product_info[TRADER_PRODUCT_INFO_PRICE], trader_data.currency_name, product_info[TRADER_PRODUCT_INFO_PRICE_MOD_DESCRIPTION], span_red(tern_op_result))));
+                Dm.append(ref buy_info, span_notice(I18n.T(Tx.for_willing_to_buy_more, span_red(I18n.T(Tx.doesnt_want_more)), thing_name, product_info[TRADER_PRODUCT_INFO_PRICE], trader_data.currency_name, product_info[TRADER_PRODUCT_INFO_PRICE_MOD_DESCRIPTION], span_red(tern_op_result))));
             else
-                Dm.append(ref buy_info, span_notice(I18n.T("&bull; [] for [] [][]; willing to buy []", thing_name, product_info[TRADER_PRODUCT_INFO_PRICE], trader_data.currency_name, product_info[TRADER_PRODUCT_INFO_PRICE_MOD_DESCRIPTION], span_green(tern_op_result))));
+                Dm.append(ref buy_info, span_notice(I18n.T(Tx.for_willing_to_buy, thing_name, product_info[TRADER_PRODUCT_INFO_PRICE], trader_data.currency_name, product_info[TRADER_PRODUCT_INFO_PRICE_MOD_DESCRIPTION], span_green(tern_op_result))));
         }
 
         to_chat(customer, boxed_message(buy_info.Join("\n")));
@@ -479,18 +480,18 @@ public partial class datum_component_trader : datum_component
             await trader.say(trader_data.return_trader_phrase(TRADER_NOT_SELLING_ANYTHING));
             return;
         }
-        DmList sell_info = Dm.list(span_green(I18n.T("I'm currently selling the following:")));
+        DmList sell_info = Dm.list(span_green(I18n.T(Tx.im_currently_selling_the_following)));
         DmList product_info;
         foreach (Type thing in Dm.each_cast<Type>(products))
         {
             product_info = products[thing] as DmList;
             object thing_name = Dm.initial(thing, (obj_item p) => p.name);
             bool infinite = Dm.eq(product_info[TRADER_PRODUCT_INFO_QUANTITY], INFINITY);
-            string tern_op_result = infinite ? I18n.T("an infinite amount") : Dm.text("[]", product_info[TRADER_PRODUCT_INFO_QUANTITY]); //Coder friendly string concat
+            string tern_op_result = infinite ? I18n.T(Tx.an_infinite_amount) : Dm.text("[]", product_info[TRADER_PRODUCT_INFO_QUANTITY]); //Coder friendly string concat
             if (Dm.num(product_info[TRADER_PRODUCT_INFO_QUANTITY]) <= 0) //Out of stock
-                Dm.append(ref sell_info, span_notice(I18n.T("&bull; [] [] for [] []; [] left in stock", span_red(I18n.T("(OUT OF STOCK)")), thing_name, product_info[TRADER_PRODUCT_INFO_PRICE], trader_data.currency_name, span_red(tern_op_result))));
+                Dm.append(ref sell_info, span_notice(I18n.T(Tx.for_left_in_stock, span_red(I18n.T(Tx.out_of_stock)), thing_name, product_info[TRADER_PRODUCT_INFO_PRICE], trader_data.currency_name, span_red(tern_op_result))));
             else
-                Dm.append(ref sell_info, span_notice(I18n.T("&bull; [] for [] []; [] left in stock", thing_name, product_info[TRADER_PRODUCT_INFO_PRICE], trader_data.currency_name, span_green(tern_op_result))));
+                Dm.append(ref sell_info, span_notice(I18n.T(Tx.for_left_in_stock_2, thing_name, product_info[TRADER_PRODUCT_INFO_PRICE], trader_data.currency_name, span_green(tern_op_result))));
         }
         to_chat(customer, boxed_message(sell_info.Join("\n")));
     }

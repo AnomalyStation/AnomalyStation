@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_anomaly_anomaly_refinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -65,7 +66,7 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
     {
         object dot = await base.examine_more(user);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            Dm.append(ref dot, span_notice(I18n.T("A small panel on [] side is dislaying a notice. Something about firmware?", p_their())));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_small_panel_on_side_is_dislaying, p_their())));
         return dot;
     }
 
@@ -106,7 +107,7 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
     {
         if (Dm.truthy(active))
         {
-            to_chat(user, span_warning(I18n.T("You can't insert [] into [] while [] currently active.", tool, this, p_theyre())));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_insert_into_while_currently_act, tool, this, p_theyre())));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -114,25 +115,25 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
         {
             if (inserted_core != null)
             {
-                to_chat(user, span_warning(I18n.T("There is already a core in [].", this)));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_core_in, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck to your hand.", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             obj_item_raw_anomaly_core raw_core = tool as obj_item_raw_anomaly_core;
             if (!Dm.truthy(get_required_radius(raw_core.anomaly_type)))
             {
-                await say(I18n.T("Unfortunately, due to diminishing supplies of condensed anomalous matter, [] and any cores of its type are no longer of a sufficient quality level to be compressed into a working core.", raw_core));
+                await say(I18n.T(Tx.unfortunately_due_to_diminishing_supplie, raw_core));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             inserted_core = raw_core;
-            to_chat(user, span_notice(I18n.T("You insert [] into [].", raw_core, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into, raw_core, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -141,26 +142,26 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
 
         if (inserted_bomb != null)
         {
-            to_chat(user, span_warning(I18n.T("There is already a bomb in [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_bomb_in, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         obj_item_transfer_valve valve = tool as obj_item_transfer_valve;
         if (!Dm.truthy(valve.ready()))
         {
-            to_chat(user, span_warning(I18n.T("[] is incomplete.", valve)));
+            to_chat(user, span_warning(I18n.T(Tx.is_incomplete, valve)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand.", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         inserted_bomb = tool as obj_item_transfer_valve;
         tank_to_target = inserted_bomb.tank_two;
-        to_chat(user, span_notice(I18n.T("You insert [] into []", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_insert_into_2, tool, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -199,13 +200,13 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
         await base.emag_act(user, emag_card, __extra);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            balloon_alert(user, I18n.T("already hacked!"));
+            balloon_alert(user, I18n.T(Tx.already_hacked));
             return null;
         }
 
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         playsound(this, "sound/machines/buzz/buzz-sigh.ogg", 50, vary: FALSE);
-        await say(I18n.T("ERROR: Unauthorized firmware access."));
+        await say(I18n.T(Tx.error_unauthorized_firmware_access));
         return TRUE;
     }
 
@@ -217,29 +218,29 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
     {
         if (Dm.truthy(active))
         {
-            await say(I18n.T("ERROR: Already running a compression test."));
+            await say(I18n.T(Tx.error_already_running_a_compression_test));
             return;
         }
 
         if (!istype(inserted_core, typeof(obj_item_raw_anomaly_core)) || !istype(inserted_bomb, typeof(obj_item_transfer_valve)))
         {
-            await end_test(I18n.T("ERROR: Missing equipment. Items ejected."));
+            await end_test(I18n.T(Tx.error_missing_equipment_items_ejected));
             return;
         }
 
         if (inserted_bomb?.tank_one == null || inserted_bomb?.tank_two == null || !(tank_to_target == inserted_bomb?.tank_one || tank_to_target == inserted_bomb?.tank_two))
         {
-            await end_test(I18n.T("ERROR: Transfer valve malfunctioning. Items ejected."));
+            await end_test(I18n.T(Tx.error_transfer_valve_malfunctioning_item));
             return;
         }
 
-        await say(I18n.T("Beginning compression test. Opening transfer valve."));
+        await say(I18n.T(Tx.beginning_compression_test_opening_trans));
         active = TRUE;
         test_status = null;
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            await say(I18n.T("ERROR: An firmware issue was detected while starting a process. Running autopatcher."));
+            await say(I18n.T(Tx.error_an_firmware_issue_was_detected_whi));
             playsound(this, "sound/machines/ding.ogg", 50, vary: TRUE);
             _addtimer(Dm.@new<datum_callback>(this, nameof(error_test)), 2 * SECONDS, Dm.bitor(Dm.bitor(TIMER_STOPPABLE, TIMER_UNIQUE), TIMER_NO_HASH_WAIT), file: "code/modules/research/anomaly/anomaly_refinery.dm", line: 169); // Synced with the sound.
             return;
@@ -263,7 +264,7 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
         investigate_log("was emagged and ejected a TTV.", INVESTIGATE_RESEARCH);
         obj_flags = Dm.bitand(obj_flags, ~EMAGGED);
 
-        await say(I18n.T("Issue resolved. Have a nice day!"));
+        await say(I18n.T(Tx.issue_resolved_have_a_nice_day));
         await inserted_bomb.toggle_valve(tank_to_target);
         await eject_bomb(force: TRUE);
         // GAP(types): as in start_test
@@ -302,7 +303,7 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
     {
         if (inserted_core == null)
         {
-            test_status = I18n.T("ERROR: No core present during detonation.");
+            test_status = I18n.T(Tx.error_no_core_present_during_detonation);
             return COMSIG_CANCEL_EXPLOSION;
         }
 
@@ -322,14 +323,14 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
 
         if (explosion_range < Dm.num(required_range))
         {
-            test_status = I18n.T("Resultant detonation failed to produce enough implosive power to compress []. Items ejected.", inserted_core);
+            test_status = I18n.T(Tx.resultant_detonation_failed_to_produce_e, inserted_core);
             return COMSIG_CANCEL_EXPLOSION;
         }
 
         if (Dm.truthy(test_status))
             return COMSIG_CANCEL_EXPLOSION;
         inserted_core = ((obj_item_raw_anomaly_core)inserted_core).create_core(this, TRUE, TRUE);
-        test_status = I18n.T("Success. Resultant detonation has theoretical range of []. Required radius was []. Core production complete.", explosion_range, required_range);
+        test_status = I18n.T(Tx.success_resultant_detonation_has_theoret, explosion_range, required_range);
         return COMSIG_CANCEL_EXPLOSION;
     }
 
@@ -341,7 +342,7 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
     {
         timeout_timer = null;
         if (!Dm.truthy(test_status))
-            test_status = I18n.T("Transfer valve resulted in negligible explosive power. Items ejected.");
+            test_status = I18n.T(Tx.transfer_valve_resulted_in_negligible_ex);
         await end_test(test_status);
     }
 
@@ -382,7 +383,7 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
         if (user != null)
         {
             await user.put_in_hands(inserted_bomb);
-            to_chat(user, span_notice(I18n.T("You remove [] from [].", inserted_bomb, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_from, inserted_bomb, this)));
         }
         else
             await inserted_bomb.forceMove(drop_location() as atom);
@@ -398,7 +399,7 @@ public partial class obj_machinery_research_anomaly_refinery : obj_machinery_res
         if (user != null)
         {
             await user.put_in_hands((obj_item)inserted_core);
-            to_chat(user, span_notice(I18n.T("You remove [] from [].", inserted_core, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_from, inserted_core, this)));
         }
         else
             await ((atom_movable)inserted_core).forceMove(drop_location() as atom);

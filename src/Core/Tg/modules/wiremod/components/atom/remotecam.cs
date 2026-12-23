@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_atom_remotecam;
 
 namespace Anomaly.Core.Tg;
 
@@ -275,7 +276,7 @@ public partial class obj_item_circuit_component_remotecam : obj_item_circuit_com
             if (M.client?.eye == shell_camera)
             {
                 Waiting.NoSleep(M.reset_perspective(null));
-                to_chat(M, span_warning(I18n.T("The screen bursts into static!")));
+                to_chat(M, span_warning(I18n.T(Tx.the_screen_bursts_into_static)));
             }
         }
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_aquarium_aquarium_upgrades;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,17 +25,17 @@ public partial class obj_item_aquarium_upgrade : obj_item
             return NONE;
         if (upgrade_from_type != interacting_with.type)
         {
-            interacting_with.balloon_alert(user, I18n.T("wrong kind of aquarium!"));
+            interacting_with.balloon_alert(user, I18n.T(Tx.wrong_kind_of_aquarium));
             return ITEM_INTERACT_BLOCKING;
         }
-        interacting_with.balloon_alert(user, I18n.T("upgrading..."));
+        interacting_with.balloon_alert(user, I18n.T(Tx.upgrading));
         // PERFORM_ALL_TESTS(aquarium_upgrade) is FALSE in production (rules 1.7)
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, interacting_with)))
             return ITEM_INTERACT_BLOCKING;
         atom_movable upgraded_aquarium = await Dm.new_async(upgrade_to_type, ((atom_movable)interacting_with).drop_location()) as atom_movable;
         //This should transfer all the fish, reagents and settings from the aquarium component
         await interacting_with.TransferComponents(upgraded_aquarium);
-        upgraded_aquarium.balloon_alert(user, I18n.T("upgraded"));
+        upgraded_aquarium.balloon_alert(user, I18n.T(Tx.upgraded));
         qdel(this);
         qdel(interacting_with);
         return ITEM_INTERACT_SUCCESS;
@@ -66,9 +67,9 @@ public partial class obj_structure_aquarium_bioelec_gen : obj_structure_aquarium
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_boldwarning(I18n.T("WARNING! WARNING! WARNING!")));
-        Dm.append(ref dot, span_warning(I18n.T("The bioelectric potential of the fish inside is magnified to dangerous levels by the generator.")));
-        Dm.append(ref dot, span_notice(I18n.T("Tesla coils are required to collect this magnified energy... and you'll want a grounding rod to protect yourself as well.")));
+        Dm.append(ref dot, span_boldwarning(I18n.T(Tx.warning_warning_warning)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.the_bioelectric_potential_of_the_fish_in)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.tesla_coils_are_required_to_collect_this)));
         return dot;
     }
 }

@@ -1,0 +1,10 @@
+you-the-access-panel = You { $a1 } the access panel.
+open = open
+close = close
+you-secure-the-generator-to-the-floor = You secure the generator to the floor.
+you-unsecure-the-generator-from-the-floo = You unsecure the generator from the floor.
+the-generator-has-units-of-fuel-left = The generator has { $a1 } units of { $a2 } fuel left, producing { $a3 }.
+it-is-anchored-to-the-ground = It is anchored to the ground.
+is-full = \The { $a1 } is full!
+you-add-sheets-to = You add { $a1 } sheets to \the { $a2 }.
+maximum-power-output-unlocked = maximum power output unlocked

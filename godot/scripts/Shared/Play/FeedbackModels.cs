@@ -19,6 +19,7 @@ public sealed class BalloonModel
 
     public void Add(string plain, double now)
     {
+        plain = Loc.T(plain); // the client's own lines; a server line is already translated and is no key
         if (string.IsNullOrWhiteSpace(plain))
             return;
         _text = plain;

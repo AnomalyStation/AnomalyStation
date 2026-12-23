@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_valentines_valentine;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,8 +37,8 @@ public partial class datum_antagonist_valentine : datum_antagonist
         {
             var ai_lover = (mob_living_silicon_ai)owner.current;
             ai_lover.laws.set_zeroth_law(
-                I18n.T("Protect your date, []. All other laws still apply in situations not pertaining to your date.", date),
-                I18n.T("Be a good wingman for your master AI. Assist them in protecting [] date, [].", ai_lover.p_their(), date));
+                I18n.T(Tx.protect_your_date_all_other_laws_still, date),
+                I18n.T(Tx.be_a_good_wingman_for_your_master, ai_lover.p_their(), date));
             ai_lover.laws.show_laws();
             await ai_lover.try_sync_laws();
         }
@@ -49,7 +50,7 @@ public partial class datum_antagonist_valentine : datum_antagonist
             {
                 await borg_lover.set_connected_ai(null);
                 borg_lover.lawupdate = FALSE;
-                borg_lover.laws.set_zeroth_law(I18n.T("Protect your date, []. All other laws still apply in situations not relating to your date.", date));
+                borg_lover.laws.set_zeroth_law(I18n.T(Tx.protect_your_date_all_other_laws_still_2, date));
                 borg_lover.laws.show_laws();
             }
         }
@@ -75,7 +76,7 @@ public partial class datum_antagonist_valentine : datum_antagonist
     // tg: code/modules/antagonists/valentines/valentine.dm:48
     public override async DmTask greet()
     {
-        to_chat(owner, span_boldwarning(I18n.T("You're on a date with []! Protect [] at all costs. This takes priority over all other loyalties.", date.name, date.p_them())));
+        to_chat(owner, span_boldwarning(I18n.T(Tx.youre_on_a_date_with_protect_at, date.name, date.p_them())));
         await DmTask.CompletedTask;
     }
 
@@ -85,7 +86,7 @@ public partial class datum_antagonist_valentine : datum_antagonist
     {
         var dates_valentine = date?.has_antag_datum(GetType()) as datum_antagonist_valentine;
         if (dates_valentine == null)
-            return span_redtext(I18n.T("[] had no date!", owner.name));
+            return span_redtext(I18n.T(Tx.had_no_date, owner.name));
 
         dates_valentine.show_in_roundend = FALSE; // We show up for them instead
         var our_objective = Dm.locate<datum_objective_protect_valentine>(objectives);
@@ -94,12 +95,12 @@ public partial class datum_antagonist_valentine : datum_antagonist
         object dates_survived = our_objective?.check_completion();
 
         if (Dm.truthy(we_survived) && Dm.truthy(dates_survived))
-            return span_greentext(I18n.T("[] and [] had a successful date!", owner.name, date.name));
+            return span_greentext(I18n.T(Tx.and_had_a_successful_date, owner.name, date.name));
         else if (Dm.truthy(we_survived))
-            return span_redtext(I18n.T("[] failed to protect [], [] date!", owner.name, date.name, owner.p_their()));
+            return span_redtext(I18n.T(Tx.failed_to_protect_date, owner.name, date.name, owner.p_their()));
         else if (Dm.truthy(dates_survived))
-            return span_redtext(I18n.T("[] failed to protect [], [] date!", date.name, owner.name, date.p_their()));
-        return span_redtext(I18n.T("[] and [] both failed to protect each other on their date!", owner.name, date.name));
+            return span_redtext(I18n.T(Tx.failed_to_protect_date, date.name, owner.name, date.p_their()));
+        return span_redtext(I18n.T(Tx.and_both_failed_to_protect_each_other, owner.name, date.name));
     }
 }
 
@@ -111,9 +112,9 @@ public partial class datum_antagonist_valentine_third_wheel : datum_antagonist_v
     {
         var our_objective = Dm.locate<datum_objective_protect_valentine>(objectives);
         if (Dm.truthy(our_objective?.check_completion()))
-            return span_greentext(I18n.T("[] was a third wheel, but protected []!", owner.name, date.name));
+            return span_greentext(I18n.T(Tx.was_a_third_wheel_but_protected, owner.name, date.name));
 
-        return span_redtext(I18n.T("[] was a third wheel, but failed to protect []!", owner.name, date.name));
+        return span_redtext(I18n.T(Tx.was_a_third_wheel_but_failed_to, owner.name, date.name));
     }
 }
 
@@ -123,6 +124,6 @@ public partial class datum_objective_protect_valentine : datum_objective_protect
     // tg: code/modules/antagonists/valentines/valentine.dm:88
     public override void update_explanation_text()
     {
-        explanation_text = I18n.T("Protect [], your date.", target.name);
+        explanation_text = I18n.T(Tx.protect_your_date, target.name);
     }
 }

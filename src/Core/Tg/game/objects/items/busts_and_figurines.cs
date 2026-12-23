@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_busts_and_figurines;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,8 +38,8 @@ public partial class obj_item_statuebust_hippocratic : obj_item_statuebust
         object dot = base.Initialize(mapload, __extra);
         if (prob(reference_chance))
         {
-            name = I18n.T("Solemn Vow");
-            desc = I18n.T("Art lovers will cherish the bust of Hippocrates, commemorating a time when medics still thought doing no harm was a good idea.");
+            name = I18n.T(Tx.solemn_vow);
+            desc = I18n.T(Tx.art_lovers_will_cherish_the_bust_of);
             attack_speed = CLICK_CD_SLOW;
             reference = TRUE;
         }
@@ -51,10 +52,10 @@ public partial class obj_item_statuebust_hippocratic : obj_item_statuebust
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(reference))
         {
-            Dm.append(ref dot, span_notice(I18n.T("You could activate the bust in-hand to swear or forswear a Hippocratic Oath... but it seems like somebody decided it was more of a Hippocratic Suggestion. This thing is caked with bits of blood and gore.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_activate_the_bust_in_hand)));
             return dot;
         }
-        Dm.append(ref dot, span_notice(I18n.T("You can activate the bust in-hand to swear or forswear a Hippocratic Oath! This has no effects except pacifism or bragging rights. Does not remove other sources of pacifism. Do not eat.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_activate_the_bust_in_hand)));
         return dot;
     }
 
@@ -84,19 +85,19 @@ public partial class obj_item_statuebust_hippocratic : obj_item_statuebust
     {
         if (!iscarbon(user))
         {
-            to_chat(user, span_warning(I18n.T("You remember how the Hippocratic Oath specifies 'my fellow human beings' and realize that it's completely meaningless to you.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_remember_how_the_hippocratic_oath_sp)));
             return null;
         }
 
         if (Dm.truthy(reference))
         {
-            to_chat(user, span_warning(I18n.T("As you prepare yourself to swear the Oath, you realize that doing so on a blood-caked bust is probably not a good idea.")));
+            to_chat(user, span_warning(I18n.T(Tx.as_you_prepare_yourself_to_swear_the)));
             return null;
         }
 
         if (!(oath_cd <= world.time)) // COOLDOWN_FINISHED
         {
-            to_chat(user, span_warning(I18n.T("You've sworn or forsworn an oath too recently to undo your decisions. The bust looks at you with disgust.")));
+            to_chat(user, span_warning(I18n.T(Tx.youve_sworn_or_forsworn_an_oath_too)));
             return null;
         }
 
@@ -104,36 +105,36 @@ public partial class obj_item_statuebust_hippocratic : obj_item_statuebust
 
         if (HAS_TRAIT_FROM(user, TRAIT_PACIFISM, type))
         {
-            to_chat(user, span_warning(I18n.T("You've already sworn a vow. You start preparing to rescind it...")));
+            to_chat(user, span_warning(I18n.T(Tx.youve_already_sworn_a_vow_you_start)));
             if (Dm.truthy(await do_after(user, 5 * SECONDS, target: user)))
             {
-                await user.say(I18n.T("Yeah this Hippopotamus thing isn't working out. I quit!"), forced: "hippocratic hippocrisy");
+                await user.say(I18n.T(Tx.yeah_this_hippopotamus_thing_isnt_workin), forced: "hippocratic hippocrisy");
                 REMOVE_TRAIT(user, TRAIT_PACIFISM, type);
             }
         }
 
         // they can still do it for rp purposes
         if (HAS_TRAIT_NOT_FROM(user, TRAIT_PACIFISM, type))
-            to_chat(user, span_warning(I18n.T("You already don't want to harm people, this isn't going to do anything!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_already_dont_want_to_harm_people)));
 
 
-        to_chat(user, span_notice(I18n.T("You remind yourself of the Hippocratic Oath's contents and prepare to swear yourself to it...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_remind_yourself_of_the_hippocratic_o)));
         if (Dm.truthy(await do_after(user, 4 * SECONDS, target: user)))
-            await user.say(I18n.T("I swear to fulfill, to the best of my ability and judgment, this covenant:"), forced: "hippocratic oath");
+            await user.say(I18n.T(Tx.i_swear_to_fulfill_to_the_best), forced: "hippocratic oath");
         else
         {
             await fuck_it_up(user as mob_living_carbon);
             return null;
         }
         if (Dm.truthy(await do_after(user, 2 * SECONDS, target: user)))
-            await user.say(I18n.T("I will apply, for the benefit of the sick, all measures that are required, avoiding those twin traps of overtreatment and therapeutic nihilism."), forced: "hippocratic oath");
+            await user.say(I18n.T(Tx.i_will_apply_for_the_benefit_of), forced: "hippocratic oath");
         else
         {
             await fuck_it_up(user as mob_living_carbon);
             return null;
         }
         if (Dm.truthy(await do_after(user, 3 * SECONDS, target: user)))
-            await user.say(I18n.T("I will remember that I remain a member of society, with special obligations to all my fellow human beings, those sound of mind and body as well as the infirm."), forced: "hippocratic oath");
+            await user.say(I18n.T(Tx.i_will_remember_that_i_remain_a), forced: "hippocratic oath");
         else
         {
 
@@ -141,14 +142,14 @@ public partial class obj_item_statuebust_hippocratic : obj_item_statuebust
             return null;
         }
         if (Dm.truthy(await do_after(user, 3 * SECONDS, target: user)))
-            await user.say(I18n.T("If I do not violate this oath, may I enjoy life and art, respected while I live and remembered with affection thereafter. May I always act so as to preserve the finest traditions of my calling and may I long experience the joy of healing those who seek my help."), forced: "hippocratic oath");
+            await user.say(I18n.T(Tx.if_i_do_not_violate_this_oath), forced: "hippocratic oath");
         else
         {
             await fuck_it_up(user as mob_living_carbon);
             return null;
         }
 
-        to_chat(user, span_notice(I18n.T("Contentment, understanding, and purpose washes over you as you finish the oath. You consider for a second the concept of harm and shudder.")));
+        to_chat(user, span_notice(I18n.T(Tx.contentment_understanding_and_purpose_wa)));
         ADD_TRAIT(user, TRAIT_PACIFISM, type);
         return null;
     }
@@ -157,7 +158,7 @@ public partial class obj_item_statuebust_hippocratic : obj_item_statuebust
     // tg: code/game/objects/items/busts_and_figurines.dm:110
     public virtual async DmTask fuck_it_up(mob_living_carbon user = null)
     {
-        to_chat(user, span_warning(I18n.T("You forget what comes next like a dumbass. The Hippocrates bust looks down on you, disappointed.")));
+        to_chat(user, span_warning(I18n.T(Tx.you_forget_what_comes_next_like_a)));
         await user.adjust_organ_loss(ORGAN_SLOT_BRAIN, 2);
         oath_cd = 0; // COOLDOWN_RESET
     }

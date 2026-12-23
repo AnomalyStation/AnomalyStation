@@ -1,0 +1,9 @@
+you-feel-tired = You feel tired.
+you-feel-very-tired = You feel very tired.
+you-try-to-focus-on-staying-awake = You try to focus on staying awake.
+you-try-and-fail-to-suppress-a = You try and fail to suppress a yawn.
+you-nod-off-for-a-moment = You nod off for a moment.
+so-tired = So tired...
+you-feel-very-sleepy = You feel very sleepy.
+you-have-a-hard-time-keeping-your = You have a hard time keeping your eyes open.
+you-try-to-stay-awake = You try to stay awake.

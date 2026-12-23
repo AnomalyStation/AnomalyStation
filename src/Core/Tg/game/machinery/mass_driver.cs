@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_mass_driver;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class obj_machinery_mass_driver : obj_machinery
                 O_limit++;
                 if (O_limit >= 20)
                 {
-                    audible_message(span_notice(I18n.T("[] lets out a screech, it doesn't seem to be able to handle the load.", this)));
+                    audible_message(span_notice(I18n.T(Tx.lets_out_a_screech_it_doesnt_seem, this)));
                     break;
                 }
                 await use_energy(power_per_obj);

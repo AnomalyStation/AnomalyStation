@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_fearful_effects;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class datum_terror_handler_jittering : datum_terror_handler
         // COOLDOWN_FINISHED(src, message_cd), inline (rules 11.1 (a))
         if (message_cd <= world.time && !Dm.truthy(owner.has_status_effect(typeof(datum_status_effect_jitter)))) // Don't display the message if we're already shaking
         {
-            to_chat(owner, span_warning(I18n.T("You can't stop shaking...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cant_stop_shaking)));
             message_cd = world.time + TERROR_MESSAGE_CD; // COOLDOWN_START(src, message_cd, TERROR_MESSAGE_CD)
         }
 
@@ -107,16 +108,16 @@ public partial class datum_terror_handler_heart_problems : datum_terror_handler
                 return dot;
             message_cd = world.time + TERROR_MESSAGE_CD; // COOLDOWN_START(src, message_cd, TERROR_MESSAGE_CD)
             if (buildup < TERROR_BUILDUP_FEAR)
-                to_chat(owner, span_warning(I18n.T("Your heart skips a beat.")));
+                to_chat(owner, span_warning(I18n.T(Tx.your_heart_skips_a_beat)));
             else
-                to_chat(owner, span_userdanger(I18n.T("You feel your heart lurching in your chest...")));
+                to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_your_heart_lurching_in_your)));
             return dot;
         }
 
         owner.visible_message(
-            span_warning(I18n.T("[] clutches [] chest for a moment, then collapses to the floor.", owner, owner.p_their())),
-            span_alert(I18n.T("The shadows begin to creep up from the corners of your vision, and then there is nothing...")),
-            span_hear(I18n.T("You hear something heavy collide with the ground.")));
+            span_warning(I18n.T(Tx.clutches_chest_for_a_moment_then_collaps, owner, owner.p_their())),
+            span_alert(I18n.T(Tx.the_shadows_begin_to_creep_up_from)),
+            span_hear(I18n.T(Tx.you_hear_something_heavy_collide_with_th)));
         await owner.apply_status_effect(typeof(datum_status_effect_heart_attack));
         await owner.Unconscious(20 * SECONDS);
         return dot;
@@ -140,7 +141,7 @@ public partial class datum_terror_handler_vomiting : datum_terror_handler
 
         if (SPT_PROB((buildup >= TERROR_BUILDUP_PANIC) ? 3 : 1, seconds_per_tick))
         {
-            to_chat(owner, span_warning(I18n.T("You feel sick...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_sick)));
             // Vomit blood if we're *really* freaking out
             _addtimer(Dm.@new<datum_callback>(owner, nameof(mob_living_carbon.vomit), buildup >= TERROR_BUILDUP_PASSIVE_MAXIMUM ? TRUE : FALSE), 5 * SECONDS,
                 file: "code/datums/components/fearful/effects.dm", line: 104);
@@ -194,7 +195,7 @@ public partial class datum_terror_handler_panic : datum_terror_handler
         if (!Dm.truthy(active))
         {
             active = TRUE;
-            to_chat(owner, span_userdanger(I18n.T("You feel your heart racing!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_your_heart_racing)));
             Dm.Deferred("code/datums/components/fearful/effects.dm:146", "tick: owner.add_fov_trait(type, FOV_270_DEGREES), the terror induced tunnel vision (the 2D field of view, living_fov.dm)");
         }
 
@@ -222,7 +223,7 @@ public partial class datum_terror_handler_panic : datum_terror_handler
         breath_loop.start();
         panic_end_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(stop_panic_attack)), rand(3 * SECONDS, 5 * SECONDS), TIMER_UNIQUE | TIMER_STOPPABLE,
             file: "code/datums/components/fearful/effects.dm", line: 164);
-        owner.visible_message(span_warning(I18n.T("[] drops to the floor for a moment, clutching their chest.", owner)), span_alert(I18n.T("Your heart lurches in your chest. You can't take much more of this!")));
+        owner.visible_message(span_warning(I18n.T(Tx.drops_to_the_floor_for_a_moment, owner)), span_alert(I18n.T(Tx.your_heart_lurches_in_your_chest_you)));
         return PANIC_ATTACK_TERROR_AMOUNT;
     }
 
@@ -259,7 +260,7 @@ public partial class datum_terror_handler_startle : datum_terror_handler
         var sw__1 = rand(1, 3);
         if (sw__1 == 1)
         {
-            to_chat(owner, span_warning(I18n.T("You are startled!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_are_startled)));
             await owner.emote("jump");
             await owner.Immobilize(0.1f * SECONDS * (buildup / TERROR_BUILDUP_FEAR));
         }
@@ -273,13 +274,13 @@ public partial class datum_terror_handler_startle : datum_terror_handler
             if (Dm.truthy(await owner.dropItemToGround(held_item)))
             {
                 owner.visible_message(
-                    span_danger(I18n.T("[] drops \\the []!", owner.name, held_item)),
-                    span_warning(I18n.T("You drop \\the []!", held_item)), null, COMBAT_MESSAGE_RANGE);
+                    span_danger(I18n.T(Tx.drops, owner.name, held_item)),
+                    span_warning(I18n.T(Tx.you_drop, held_item)), null, COMBAT_MESSAGE_RANGE);
             }
         }
         else if (sw__1 == 3)
         {
-            to_chat(owner, span_warning(I18n.T("You lose your balance!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_lose_your_balance)));
             await owner.adjust_staggered_up_to(2 * SECONDS * (buildup / TERROR_BUILDUP_FEAR), 20 * SECONDS);
             await owner.add_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_spooked));
             _addtimer(Dm.@new<datum_callback>(this, nameof(speed_up)), 3 * SECONDS, TIMER_STOPPABLE | TIMER_DELETE_ME,
@@ -314,10 +315,10 @@ public partial class datum_terror_handler_force_stop_drop_roll : datum_terror_ha
         await owner.Immobilize(forced_roll_duration);
         await owner.Knockdown(forced_roll_duration);
         if (Dm.truthy(owner.has_status_effect(typeof(datum_status_effect_stop_drop_roll))))
-            to_chat(owner, span_warning(I18n.T("You panic, and focus everything into rolling the fire out!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_panic_and_focus_everything_into_roll)));
         else
         {
-            to_chat(owner, span_warning(I18n.T("You panic and immediately drop to the ground, trying to roll the fire out!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_panic_and_immediately_drop_to_the)));
             await owner.apply_status_effect(typeof(datum_status_effect_stop_drop_roll), TRUE);
         }
 

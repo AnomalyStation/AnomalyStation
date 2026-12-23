@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_bullets_dnainjector;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,8 +35,8 @@ public partial class obj_projectile_bullet_dnainjector : obj_projectile_bullet
                 else
                 {
                     blocked = 100;
-                    target.visible_message(span_danger(I18n.T("\\The [] is deflected!", this)),
-                        span_userdanger(I18n.T("You are protected against \\the []!", this)));
+                    target.visible_message(span_danger(I18n.T(Tx.is_deflected, this)),
+                        span_userdanger(I18n.T(Tx.you_are_protected_against, this)));
                 }
             }
         }

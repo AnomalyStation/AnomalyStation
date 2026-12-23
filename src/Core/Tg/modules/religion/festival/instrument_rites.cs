@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_festival_instrument_rites;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_religion_rites_holy_violin : datum_religion_rites
         dot = await base.invoke_effect(user, religious_tool);
         turf tool_turf = get_turf(religious_tool);
         obj_item_instrument_violin fidis = Dm.@new<obj_item_instrument_violin_festival>(get_turf(religious_tool));
-        fidis.visible_message(span_notice(I18n.T("[] appears!", fidis)));
+        fidis.visible_message(span_notice(I18n.T(Tx.appears, fidis)));
         playsound(tool_turf, Dm.resource("sound/effects/pray.ogg"), 50, TRUE);
         return dot;
     }
@@ -39,7 +40,7 @@ public partial class datum_religion_rites_portable_song_tuning : datum_religion_
             instrument_target = could_empower;
             return await base.perform_rite(user, religious_tool);
         }
-        to_chat(user, span_warning(I18n.T("You need to place an instrument on [] to do this!", religious_tool)));
+        to_chat(user, span_warning(I18n.T(Tx.you_need_to_place_an_instrument_on, religious_tool)));
         return FALSE;
     }
 
@@ -52,10 +53,10 @@ public partial class datum_religion_rites_portable_song_tuning : datum_religion_
         instrument_target = null;
         if (QDELETED(empower_target) || !(tool_turf == empower_target.loc)) //check if the instrument is still there
         {
-            to_chat(user, span_warning(I18n.T("Your target left the altar!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_target_left_the_altar)));
             return FALSE;
         }
-        empower_target.visible_message(span_notice(I18n.T("[] glows for a moment.", empower_target)));
+        empower_target.visible_message(span_notice(I18n.T(Tx.glows_for_a_moment, empower_target)));
         playsound(tool_turf, Dm.resource("sound/effects/pray.ogg"), 50, TRUE);
         DmList allowed_rites_from_bible = subtypesof(typeof(datum_religion_rites_song_tuner));
         await empower_target.AddComponent(
@@ -79,7 +80,7 @@ public partial class datum_religion_rites_song_tuner : datum_religion_rites
     {
         object dot = null;
         dot = await base.invoke_effect(user, religious_tool);
-        to_chat(user, span_notice(I18n.T("[]", song_invocation_message)));
+        to_chat(user, span_notice(I18n.T(Tx.text, song_invocation_message)));
         await user.AddComponent(typeof(datum_component_smooth_tunes), this, repeats_okay, particles_path, glow_color);
         return dot;
     }
@@ -224,7 +225,7 @@ public partial class datum_religion_rites_song_tuner_lullaby : datum_religion_ri
 
         if (prob(20))
         {
-            to_chat(listener, span_warning(I18n.T("[]", pick(song_effect__sleepy_messages))));
+            to_chat(listener, span_warning(I18n.T(Tx.text, pick(song_effect__sleepy_messages))));
             await listener.emote("yawn");
         }
         await listener.set_eye_blur_if_lower(4 * SECONDS);
@@ -233,7 +234,7 @@ public partial class datum_religion_rites_song_tuner_lullaby : datum_religion_ri
     // tg: code/modules/religion/festival/instrument_rites.dm:213
     public override async DmTask finish_effect(mob_living_carbon_human listener = null, atom song_source = null)
     {
-        to_chat(listener, span_danger(I18n.T("Wow, the ending of that song was... pretty...")));
+        to_chat(listener, span_danger(I18n.T(Tx.wow_the_ending_of_that_song_was)));
         await listener.AdjustSleeping(5 * SECONDS);
     }
 }

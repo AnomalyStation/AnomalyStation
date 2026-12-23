@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_blobstrains_reactive_spines;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_blobstrain_reagent_reactive_spines : datum_blobstrain
         if (Dm.truthy(damage) && ((Dm.eq(damage_type, BRUTE)) || (Dm.eq(damage_type, BURN))) && Dm.num(B.get_integrity()) - Dm.num(damage) > 0 && retaliate_cooldown <= world.time) // Is there any damage, is it burn or brute, will we be alive, and has the cooldown finished?
         {
             retaliate_cooldown = world.time + 2.5f * SECONDS; // COOLDOWN_START(src, retaliate_cooldown, 2.5 SECONDS): 2.5 seconds before auto-retaliate can whack everything within 1 tile again
-            B.visible_message(span_boldwarning(I18n.T("The blob retaliates, lashing out!")));
+            B.visible_message(span_boldwarning(I18n.T(Tx.the_blob_retaliates_lashing_out)));
             foreach (atom thing in Dm.each<atom>(range(1, B)))
             {
                 if (!Dm.truthy(thing.can_blob_attack()))

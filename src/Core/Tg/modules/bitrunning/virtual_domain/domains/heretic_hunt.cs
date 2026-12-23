@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_virtual_domain_domains_heretic_hunt;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,9 +71,9 @@ public partial class datum_lazy_template_virtual_domain_heretic_hunt : datum_laz
 
         // mimic a ritual effect
         if (Dm.locate<obj_structure_closet_crate_secure_bitrunning_encrypted>(range(1, rune)) != null)
-            rune.balloon_alert_to_viewers(I18n.T("ritual completed"));
+            rune.balloon_alert_to_viewers(I18n.T(Tx.ritual_completed));
         else
-            rune.balloon_alert_to_viewers(I18n.T("sacrifice accepted"));
+            rune.balloon_alert_to_viewers(I18n.T(Tx.sacrifice_accepted));
         flick(Dm.text("[]_active", rune.icon_state), rune);
         playsound(rune, Dm.resource("sound/effects/magic/castsummon.ogg"), 50, TRUE, extrarange: SILENCED_SOUND_EXTRARANGE, falloff_exponent: 10, ignore_walls: FALSE);
     }

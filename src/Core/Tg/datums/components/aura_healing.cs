@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_aura_healing;
 
 namespace Anomaly.Core.Tg;
 
@@ -146,7 +147,7 @@ public partial class atom_movable_screen_alert_aura_healing : atom_movable_scree
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = I18n.T("You are being healed by [].", master_ref?.resolve());
+        desc = I18n.T(Tx.you_are_being_healed_by, master_ref?.resolve());
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_energy_special;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class obj_item_gun_energy_plasmacutter : obj_item_gun_energy
     {
         object dot = await base.examine(user, __extra);
         if (cell != null)
-            Dm.append(ref dot, span_notice(I18n.T("[] is []% charged.", this, round(Dm.num(cell.percent())))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.is_charged, this, round(Dm.num(cell.percent())))));
         return dot;
     }
 
@@ -90,7 +91,7 @@ public partial class obj_item_gun_energy_plasmacutter : obj_item_gun_energy
 
         if (cell.charge == cell.maxcharge)
         {
-            balloon_alert(user, I18n.T("already fully charged!"));
+            balloon_alert(user, I18n.T(Tx.already_fully_charged));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -99,7 +100,7 @@ public partial class obj_item_gun_energy_plasmacutter : obj_item_gun_energy
             return ITEM_INTERACT_BLOCKING;
 
         await cell.give(0.2f * STANDARD_CELL_CHARGE * charge_multiplier);
-        balloon_alert(user, I18n.T("cell recharged"));
+        balloon_alert(user, I18n.T(Tx.cell_recharged));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -114,7 +115,7 @@ public partial class obj_item_gun_energy_plasmacutter : obj_item_gun_energy
             return dot;
 
         mob_living user = loc as mob_living;
-        user.visible_message(span_danger(I18n.T("Concentrated plasma discharges from [] onto [], burning them!", this, user)), span_userdanger(I18n.T("[] malfunctions, spewing concentrated plasma onto you! It burns!", this)));
+        user.visible_message(span_danger(I18n.T(Tx.concentrated_plasma_discharges_from_onto, this, user)), span_userdanger(I18n.T(Tx.malfunctions_spewing_concentrated_plasma, this)));
         await user.adjust_fire_stacks(4);
         user.ignite_mob();
         return dot;
@@ -127,7 +128,7 @@ public partial class obj_item_gun_energy_plasmacutter : obj_item_gun_energy
     {
         if (QDELETED(cell))
         {
-            balloon_alert(user, I18n.T("no cell inserted!"));
+            balloon_alert(user, I18n.T(Tx.no_cell_inserted));
             return FALSE;
         }
         // Amount cannot be used if drain is made continuous, e.g. amount = 5, charge_weld = 25
@@ -135,12 +136,12 @@ public partial class obj_item_gun_energy_plasmacutter : obj_item_gun_energy
         // Alternately it'll need to drain amount*charge_weld every period, which is either obscene or makes it free for other uses
         if (Dm.truthy(amount) ? cell.charge < PLASMA_CUTTER_CHARGE_WELD * Dm.num(amount) : cell.charge < PLASMA_CUTTER_CHARGE_WELD)
         {
-            balloon_alert(user, I18n.T("not enough charge!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_charge));
             return FALSE;
         }
         if (Dm.lt(heat, heat_required))
         {
-            to_chat(user, span_warning(I18n.T("[] is not hot enough to complete this task!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_hot_enough_to_complete_this, this)));
             return FALSE;
         }
 
@@ -196,7 +197,7 @@ public partial class obj_item_gun_energy_wormhole_projector : obj_item_gun_energ
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("<b>Left-click</b> to fire blue wormholes and <b><font color=orange>right-click</font></b> to fire orange wormholes.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.left_click_to_fire_blue_wormholes_and)));
         return dot;
     }
 
@@ -207,10 +208,10 @@ public partial class obj_item_gun_energy_wormhole_projector : obj_item_gun_energ
             return NONE;
         if (Dm.truthy(firing_core))
         {
-            user.balloon_alert(user, I18n.T("already has a core!"));
+            user.balloon_alert(user, I18n.T(Tx.already_has_a_core));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You insert [] into the wormhole projector and the weapon gently hums to life.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_insert_into_the_wormhole_projector_a, tool)));
         firing_core = TRUE;
         playsound(loc, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         qdel(tool);
@@ -229,7 +230,7 @@ public partial class obj_item_gun_energy_wormhole_projector : obj_item_gun_energ
     public override async DmTask shoot_with_empty_chamber(mob_living user = null)
     {
         await base.shoot_with_empty_chamber(user);
-        to_chat(user, span_danger(I18n.T("The display says, 'NO CORE INSTALLED'.")));
+        to_chat(user, span_danger(I18n.T(Tx.the_display_says_no_core_installed)));
     }
 
     // tg: code/modules/projectiles/guns/energy/special.dm:247
@@ -368,10 +369,10 @@ public partial class obj_item_gun_energy_gravity_gun : obj_item_gun_energy
             return NONE;
         if (Dm.truthy(firing_core))
         {
-            user.balloon_alert(user, I18n.T("already has a core!"));
+            user.balloon_alert(user, I18n.T(Tx.already_has_a_core));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You insert [] into the gravitational manipulator and the weapon gently hums to life.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_insert_into_the_gravitational_manipu, tool)));
         firing_core = TRUE;
         playsound(loc, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         qdel(tool);
@@ -417,7 +418,7 @@ public partial class obj_item_gun_energy_tesla_cannon : obj_item_gun_energy
         //If we have charge, but the stock is folded, do sparks.
         if (Dm.truthy(can_shoot()))
         {
-            balloon_alert(user, I18n.T("electricity arcing to stock!"));
+            balloon_alert(user, I18n.T(Tx.electricity_arcing_to_stock));
 
             if (prob(75)) //fake sparks to cut on spark spam
                 playsound(user, Dm.resource("sound/effects/sparks/sparks1.ogg"), 50, TRUE);
@@ -450,7 +451,7 @@ public partial class obj_item_gun_energy_tesla_cannon : obj_item_gun_energy
         }
 
         update_appearance();
-        balloon_alert_to_viewers(I18n.T("[] stock", Dm.truthy(ready_to_fire) ? I18n.T("unfolded") : I18n.T("folded")));
+        balloon_alert_to_viewers(I18n.T(Tx.stock, Dm.truthy(ready_to_fire) ? I18n.T(Tx.unfolded) : I18n.T(Tx.folded)));
         return dot;
     }
 }
@@ -474,9 +475,9 @@ public partial class obj_item_gun_energy_marksman_revolver : obj_item_gun_energy
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(max_coins))
-            Dm.append(ref dot, I18n.T("It currently has [] out of [] coins, and takes [] seconds to recharge each one.", coin_count, max_coins, coin_regen_rate / 10));
+            Dm.append(ref dot, I18n.T(Tx.it_currently_has_out_of_coins_and, coin_count, max_coins, coin_regen_rate / 10));
         else
-            Dm.append(ref dot, I18n.T("It has infinite coins available for use."));
+            Dm.append(ref dot, I18n.T(Tx.it_has_infinite_coins_available_for_use));
         return dot;
     }
 
@@ -512,7 +513,7 @@ public partial class obj_item_gun_energy_marksman_revolver : obj_item_gun_energy
 
         if (Dm.truthy(max_coins) && coin_count <= 0)
         {
-            to_chat(user, span_warning(I18n.T("You don't have any coins right now!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_any_coins_right_now)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -525,7 +526,7 @@ public partial class obj_item_gun_energy_marksman_revolver : obj_item_gun_energy
         float dx__1 = rand(-1, 1), dy__1 = rand(-1, 1); // the two offsets in tg's argument order
         turf target_turf = get_offset_target_turf(target, dx__1, dy__1) as turf; // choose a random tile adjacent to the clicked one
         playsound(user.loc, Dm.resource("sound/effects/coin2.ogg"), 50, TRUE);
-        user.visible_message(span_warning(I18n.T("[] flips a coin towards []!", user, target)), span_danger(I18n.T("You flip a coin towards []!", target)));
+        user.visible_message(span_warning(I18n.T(Tx.flips_a_coin_towards, user, target)), span_danger(I18n.T(Tx.you_flip_a_coin_towards, target)));
         obj_projectile_bullet_coin new_coin = Dm.@new<obj_projectile_bullet_coin>(get_turf(user), target_turf, user);
         await new_coin.aim_projectile(target_turf, user);
         await new_coin.fire();

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_snail;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,20 +26,20 @@ public partial class datum_species_snail : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/snail.dm:34
     public override object get_physical_attributes()
     {
-        return I18n.T("Snailpeople emit a viscous, slippery ooze when crawling along the ground, which they are somewhat faster at than other species. They are almost purely made of water, making them extremely susceptible to shocks, and salt will scour them heavily.");
+        return I18n.T(Tx.snailpeople_emit_a_viscous_slippery_ooze);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/snail.dm:38
     public override object get_species_description()
     {
-        return I18n.T("Snailpeople are viscous, slimy beings with a shell on their back.");
+        return I18n.T(Tx.snailpeople_are_viscous_slimy_beings_wit);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/snail.dm:41
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("Normally, Snailpeople are a result of a genetic experiment gone wrong, but they have since become recognized species in their own right, similar to the Felinid."));
+            I18n.T(Tx.normally_snailpeople_are_a_result_of_a));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/snail.dm:47
@@ -48,23 +49,23 @@ public partial class datum_species_snail : datum_species
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
             Dm.kv(SPECIES_PERK_ICON, FA_ICON_RUNNING),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Turbo")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Snailpeople walk and run very slow, but crawl around very fast. While crawling, they leave a trail of slippery slime behind them.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.turbo)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.snailpeople_walk_and_run_very_slow_but)))));
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
             Dm.kv(SPECIES_PERK_ICON, FA_ICON_SHRIMP),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Shelled")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("The back of a Snailperson is covered in an armored shell, which is effectively an unremovable backpack. Good for keeping your things from being stolen, but bad for needing to wear a MODsuit, or disguising.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.shelled)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.the_back_of_a_snailperson_is_covered)))));
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, FA_ICON_SKULL_CROSSBONES),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Salty")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Being evolved from Snails, Snailpeople are extremely susceptible to salt, which burns them.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.salty)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.being_evolved_from_snails_snailpeople_ar)))));
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, FA_ICON_HAND_FIST),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Squishy")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Snailpeople are squishy and slimy, making their punches and kicks far less effective than other species.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.squishy)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.snailpeople_are_squishy_and_slimy_making)))));
         return to_add;
     }
 

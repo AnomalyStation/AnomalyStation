@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wounds_loss;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,15 +35,15 @@ public partial class datum_wound_loss : datum_wound
 
         if (Dm.eq(dismembered_part.body_zone, BODY_ZONE_CHEST))
         {
-            occur_text = I18n.T("is split open, causing [] internal organs to spill out!", victim.p_their());
-            self_msg = I18n.T("is split open, causing your internal organs to spill out!");
+            occur_text = I18n.T(Tx.is_split_open_causing_internal_organs_to, victim.p_their());
+            self_msg = I18n.T(Tx.is_split_open_causing_your_internal_orga);
         }
         else
             occur_text = Dm.text("[]", dismembered_part.get_dismember_message(wounding_type, outright));
 
-        string msg = span_bolddanger(I18n.T("[]'s [] []", victim, dismembered_part.plaintext_zone, occur_text));
+        string msg = span_bolddanger(I18n.T(Tx.s, victim, dismembered_part.plaintext_zone, occur_text));
 
-        victim.visible_message(msg, span_userdanger(I18n.T("Your [] []", dismembered_part.plaintext_zone, Dm.truthy(self_msg) ? self_msg : occur_text)));
+        victim.visible_message(msg, span_userdanger(I18n.T(Tx.your, dismembered_part.plaintext_zone, Dm.truthy(self_msg) ? self_msg : occur_text)));
 
         loss_wounding_type = wounding_type;
 
@@ -71,16 +72,16 @@ public partial class obj_item_bodypart : obj_item
             switch (wounding_type)
             {
                 case WOUND_BLUNT:
-                    occur_text = I18n.T("is outright smashed to a gross pulp, severing it completely!");
+                    occur_text = I18n.T(Tx.is_outright_smashed_to_a_gross_pulp);
                     break;
                 case WOUND_SLASH:
-                    occur_text = I18n.T("is outright slashed off, severing it completely!");
+                    occur_text = I18n.T(Tx.is_outright_slashed_off_severing_it_comp);
                     break;
                 case WOUND_PIERCE:
-                    occur_text = I18n.T("is outright blasted apart, severing it completely!");
+                    occur_text = I18n.T(Tx.is_outright_blasted_apart_severing_it_co);
                     break;
                 case WOUND_BURN:
-                    occur_text = I18n.T("is outright incinerated, falling to dust!");
+                    occur_text = I18n.T(Tx.is_outright_incinerated_falling_to_dust);
                     break;
             }
         }
@@ -92,16 +93,16 @@ public partial class obj_item_bodypart : obj_item
             switch (wounding_type)
             {
                 case WOUND_BLUNT:
-                    occur_text = I18n.T("is shattered through the last [] holding it together, severing it completely!", bone_text);
+                    occur_text = I18n.T(Tx.is_shattered_through_the_last_holding_it, bone_text);
                     break;
                 case WOUND_SLASH:
-                    occur_text = I18n.T("is slashed through the last [] holding it together, severing it completely!", tissue_text);
+                    occur_text = I18n.T(Tx.is_slashed_through_the_last_holding_it, tissue_text);
                     break;
                 case WOUND_PIERCE:
-                    occur_text = I18n.T("is pierced through the last [] holding it together, severing it completely!", tissue_text);
+                    occur_text = I18n.T(Tx.is_pierced_through_the_last_holding_it, tissue_text);
                     break;
                 case WOUND_BURN:
-                    occur_text = I18n.T("is completely incinerated, falling to dust!");
+                    occur_text = I18n.T(Tx.is_completely_incinerated_falling_to_dus);
                     break;
             }
         }

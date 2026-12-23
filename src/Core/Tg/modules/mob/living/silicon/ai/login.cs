@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_login;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         if (stat != DEAD)
         {
             if (lacks_power() && apc_override != null) //Placing this in Login() in case the AI doesn't have this link for whatever reason.
-                to_chat(usr, Dm.text("[] <A href='byond://?src=[];emergencyAPC=[]'>", span_warning(I18n.T("Main power is unavailable, backup power in use. Diagnostics scan complete.")), REF(this), TRUE) + I18n.T("Local APC ready for connection.") + "</A>");
+                to_chat(usr, Dm.text("[] <A href='byond://?src=[];emergencyAPC=[]'>", span_warning(I18n.T(Tx.main_power_is_unavailable_backup_power_i)), REF(this), TRUE) + I18n.T(Tx.local_apc_ready_for_connection) + "</A>");
         }
         set_eyeobj_visible(TRUE);
         if (Dm.truthy(multicam_on))

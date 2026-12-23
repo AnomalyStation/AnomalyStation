@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_voidballd;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_item_void_prison : obj_item
         playsound(this, Dm.resource("sound/effects/magic/voidblink.ogg"), 50, FALSE);
         if (IS_HERETIC_OR_MONSTER(living_user))
         {
-            to_chat(living_user, span_mansus(I18n.T("You smash [], releasing its power around you!", this)));
+            to_chat(living_user, span_mansus(I18n.T(Tx.you_smash_releasing_its_power_around_you, this)));
             foreach (mob_living nearby_mob in Dm.each<mob_living>(view(3, living_user)))
             {
                 if (IS_HERETIC_OR_MONSTER(nearby_mob))
@@ -42,29 +43,29 @@ public partial class obj_item_void_prison : obj_item
                 if (Dm.truthy(nearby_mob.can_block_magic(MAGIC_RESISTANCE)))
                 {
                     nearby_mob.visible_message(
-                        span_danger(I18n.T("A swirling, cold void wraps around [], but they burst free in a wave of heat!", nearby_mob)),
-                        span_userdanger(I18n.T("A yawning void begins to open before you, but a great wave of heat bursts it apart! You are protected!!")));
+                        span_danger(I18n.T(Tx.a_swirling_cold_void_wraps_around_but, nearby_mob)),
+                        span_userdanger(I18n.T(Tx.a_yawning_void_begins_to_open_before)));
                     continue;
                 }
                 nearby_mob.visible_message(
-                    span_danger(I18n.T("A swirling, cold void wraps around []!", nearby_mob)),
-                    span_userdanger(I18n.T("A yawning void opens before you! You are swallowed by the darkness, and find yourself in complete nothingness...")));
+                    span_danger(I18n.T(Tx.a_swirling_cold_void_wraps_around, nearby_mob)),
+                    span_userdanger(I18n.T(Tx.a_yawning_void_opens_before_you_you)));
                 await nearby_mob.apply_status_effect(typeof(datum_status_effect_void_prison));
             }
         }
         else if (Dm.truthy(living_user.can_block_magic(MAGIC_RESISTANCE)))
         {
-            to_chat(living_user, span_hypnophrase(I18n.T("You smash [], but its power begins to encompass you!", this)));
+            to_chat(living_user, span_hypnophrase(I18n.T(Tx.you_smash_but_its_power_begins_to, this)));
             living_user.visible_message(
-                span_danger(I18n.T("A swirling, cold void wraps around [], but they burst free in a wave of heat!", living_user)),
-                span_userdanger(I18n.T("A yawning void begins to open before you, but a great wave of heat bursts it apart! You are protected!!")));
+                span_danger(I18n.T(Tx.a_swirling_cold_void_wraps_around_but, living_user)),
+                span_userdanger(I18n.T(Tx.a_yawning_void_begins_to_open_before)));
         }
         else
         {
-            to_chat(living_user, span_hypnophrase(I18n.T("You smash [], but its power begins to encompass you!", this)));
+            to_chat(living_user, span_hypnophrase(I18n.T(Tx.you_smash_but_its_power_begins_to, this)));
             living_user.visible_message(
-                span_danger(I18n.T("A swirling, cold void wraps around []!", living_user)),
-                span_userdanger(I18n.T("A yawning void opens before you! You are swallowed by the darkness, and find yourself in complete nothingness...")));
+                span_danger(I18n.T(Tx.a_swirling_cold_void_wraps_around, living_user)),
+                span_userdanger(I18n.T(Tx.a_yawning_void_opens_before_you_you)));
             await living_user.apply_status_effect(typeof(datum_status_effect_void_prison));
         }
 

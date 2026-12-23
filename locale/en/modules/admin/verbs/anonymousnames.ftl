@@ -1,0 +1,12 @@
+a-recent-bureaucratic-error-in-the-organ = A recent bureaucratic error in the Organic Resources Department has resulted in a necessary full recall of all identities and names until further notice.
+identity-loss = Identity Loss
+names-and-identities-have-been-restored = Names and Identities have been restored.
+identity-restoration = Identity Restoration
+your-station-has-been-caught-by-a = Your station has been caught by a Wizard Federation Memetic Hazard. You are not y0urself, and yo% a2E 34!NOT4--- Welcome to the Academy, apprentices!
+memetic-hazard = Memetic Hazard
+as-punishment-for-this-stations-poor-pro = As punishment for this station's poor productivity when compared to neighbor stations, names and identities will be restricted until further notice.
+finance-report = Finance Report
+your-station-has-been-sold-out-to = Your station has been sold out to the Spider Clan. Your new designations will be applied now.
+new-management = New Management
+confirmed-level-9-reality-error-event-ne = Confirmed level 9 reality error event near { $a1 }. All personnel must try their best to carry on, as to not trigger more reality events by accident.
+central-command-higher-dimensional-affai = Central Command Higher Dimensional Affairs

@@ -1,0 +1,16 @@
+the-status-display-reads = The status display reads:
+capable-of-packing-up-to-tier = Capable of packing up to <b>Tier { $a1 }</b>.
+storing-up-to-material-units = Storing up to <b>{ $a1 }</b> material units.
+material-consumption-at = Material consumption at <b>{ $a1 }%</b>.
+its-maintenance-panel-can-be = Its maintenance panel can be { $a1 } { $a2 }.
+it-can-be-apart = It can be { $a1 } apart.
+the-board-can-be-ejected-via = The board can be ejected via { $a1 }.
+the-following-components-must-be-inserte = The following components must be inserted by hand before packaging:
+text = { $a1 }: { $a2 }.
+busy = busy!
+max-count-reached = max count reached!
+is-stuck-in-hand = { $a1 } is stuck in hand!
+design-too-complex = Design too complex.
+not-enough = Not enough { $a1 }.
+not-enough-materials-to-begin-production = Not enough materials to begin production.
+no-power-to-dispense-sheets = No power to dispense sheets

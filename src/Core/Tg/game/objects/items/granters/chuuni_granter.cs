@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_chuuni_granter;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_book_granter_chuunibyou : obj_item_book_granter
             return null;
         if (Dm.truthy(user.GetComponent(typeof(datum_component_chuunibyou))))
         {
-            to_chat(user, span_warning(I18n.T("You're already a chuunibyou!")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_already_a_chuunibyou)));
             return null;
         }
         return TRUE;
@@ -31,7 +32,7 @@ public partial class obj_item_book_granter_chuunibyou : obj_item_book_granter
     // tg: code/game/objects/items/granters/chuuni_granter.dm:25
     public override async DmTask recoil(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("You just can't bring yourself to read it... it's just not worth the cringe...")));
+        to_chat(user, span_warning(I18n.T(Tx.you_just_cant_bring_yourself_to_read)));
         await DmTask.CompletedTask;
     }
 
@@ -39,7 +40,7 @@ public partial class obj_item_book_granter_chuunibyou : obj_item_book_granter
     public override async DmTask on_reading_finished(mob_living user = null)
     {
         await base.on_reading_finished(user);
-        to_chat(user, span_notice(I18n.T("You've learned how to cast spells in a more chuunibyou-like style!")));
+        to_chat(user, span_notice(I18n.T(Tx.youve_learned_how_to_cast_spells_in)));
         await user.AddComponent(typeof(datum_component_chuunibyou_no_healing));
     }
 }

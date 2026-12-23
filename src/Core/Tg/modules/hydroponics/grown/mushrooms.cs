@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_mushrooms;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_food_grown_mushroom_chanterelle : obj_item_food_gr
         if (Dm.num(our_seed.potency) < 95)
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You hollow out the chanterelle with [].", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_hollow_out_the_chanterelle_with, tool)));
         await remove_item_from_storage(user);
         if (Dm.truthy(Dm.bitand(our_seed.resistance_flags, FIRE_PROOF)))
             await user.put_in_hands(Dm.@new<obj_item_clothing_head_wizard_chanterelle_fireproof>());
@@ -45,7 +46,7 @@ public partial class obj_item_food_grown_mushroom_glowshroom : obj_item_food_gro
             return FALSE;
         if (!isturf(user.loc))
         {
-            to_chat(user, span_warning(I18n.T("You need more space to plant [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_more_space_to_plant, this)));
             return FALSE;
         }
         float count = 0;
@@ -59,11 +60,11 @@ public partial class obj_item_food_grown_mushroom_glowshroom : obj_item_food_gro
             count++;
         if (count >= maxcount)
         {
-            to_chat(user, span_warning(I18n.T("There are too many shrooms here to plant [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_too_many_shrooms_here_to, this)));
             return FALSE;
         }
         Dm.@new(effect_path, user.loc, seed);
-        to_chat(user, span_notice(I18n.T("You plant [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_plant, this)));
         seed = null; // We pass our seed to our planted shroom, null it here
         qdel(this);
         return TRUE;

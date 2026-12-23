@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_spy_spy;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,7 +59,7 @@ public partial class datum_antagonist_spy : datum_antagonist
         datum_component_spy_uplink uplink = uplink_weakref?.resolve() as datum_component_spy_uplink;
         if (uplink == null)
         {
-            await tgui_alert(usr, I18n.T("No spy uplink!"), I18n.T("Mission Failed"));
+            await tgui_alert(usr, I18n.T(Tx.no_spy_uplink), I18n.T(Tx.mission_failed));
             return;
         }
 
@@ -74,12 +75,12 @@ public partial class datum_antagonist_spy : datum_antagonist
         datum_component_spy_uplink uplink = uplink_weakref?.resolve() as datum_component_spy_uplink;
         if (uplink == null)
         {
-            await tgui_alert(usr, I18n.T("No spy uplink!"), I18n.T("Mission Failed"));
+            await tgui_alert(usr, I18n.T(Tx.no_spy_uplink), I18n.T(Tx.mission_failed));
             return;
         }
 
         await datum_component_spy_uplink.handler.force_refresh();
-        await tgui_alert(usr, I18n.T("Bounties refreshed."), I18n.T("Mission Success"));
+        await tgui_alert(usr, I18n.T(Tx.bounties_refreshed), I18n.T(Tx.mission_success));
     }
 
     // tg: code/modules/antagonists/spy/spy.dm:71
@@ -89,7 +90,7 @@ public partial class datum_antagonist_spy : datum_antagonist
             return;
 
         if (!Dm.truthy(await auto_create_spy_uplink(owner.current as mob_living_carbon, give_backup: FALSE)))
-            await tgui_alert(usr, I18n.T("Failed to give [] a spy uplink - likely don't have a valid item to host it.", owner.current), I18n.T("Mission Failed"));
+            await tgui_alert(usr, I18n.T(Tx.failed_to_give_a_spy_uplink_likely, owner.current), I18n.T(Tx.mission_failed));
     }
 
     // tg: code/modules/antagonists/spy/spy.dm:78
@@ -101,7 +102,7 @@ public partial class datum_antagonist_spy : datum_antagonist
         datum_component_spy_uplink uplink = uplink_weakref?.resolve() as datum_component_spy_uplink;
         if (uplink == null)
         {
-            await tgui_alert(usr, I18n.T("No spy uplink!"), I18n.T("Mission Failed"));
+            await tgui_alert(usr, I18n.T(Tx.no_spy_uplink), I18n.T(Tx.mission_failed));
             return;
         }
 
@@ -127,7 +128,7 @@ public partial class datum_antagonist_spy : datum_antagonist
             {
                 datum_action_backup_uplink backup = await Dm.new_async<datum_action_backup_uplink>(this);
                 await backup.Grant(spy);
-                to_chat(spy, span_boldnotice(I18n.T("You were unable to be supplied with an uplink, so you have been given the ability to create one yourself.")));
+                to_chat(spy, span_boldnotice(I18n.T(Tx.you_were_unable_to_be_supplied_with)));
             }
             return FALSE;
         }
@@ -146,18 +147,18 @@ public partial class datum_antagonist_spy : datum_antagonist
         uplink_created = TRUE;
 
         if (spy_uplink is obj_item_modular_computer_pda)
-            uplink_location = I18n.T("your PDA");
+            uplink_location = I18n.T(Tx.your_pda);
 
         else if (spy_uplink is obj_item_pen)
         {
             if (spy_uplink.loc is obj_item_modular_computer_pda)
-                uplink_location = I18n.T("your PDA's pen");
+                uplink_location = I18n.T(Tx.your_pdas_pen);
             else
-                uplink_location = I18n.T("a pen");
+                uplink_location = I18n.T(Tx.a_pen);
         }
 
         else if (spy_uplink is obj_item_radio)
-            uplink_location = I18n.T("your radio headset");
+            uplink_location = I18n.T(Tx.your_radio_headset);
 
         return TRUE;
     }
@@ -257,9 +258,9 @@ public partial class datum_antagonist_spy : datum_antagonist
     {
         DmList report = Dm.list();
         Dm.append(ref report, printplayer(owner));
-        Dm.append(ref report, I18n.T(" - They completed <b>[]</b> bounties.", bounties_claimed));
+        Dm.append(ref report, I18n.T(Tx.they_completed_bounties, bounties_claimed));
         if (bounties_claimed > 0)
-            Dm.append(ref report, I18n.T(" - They received the following rewards: []", english_list(all_loot)));
+            Dm.append(ref report, I18n.T(Tx.they_received_the_following_rewards, english_list(all_loot)));
         Dm.append(ref report, printobjectives(objectives));
         return report.Join("<br>");
     }
@@ -304,19 +305,19 @@ public partial class datum_action_backup_uplink : datum_action
         obj_item held_thing = spy.get_active_held_item() as obj_item;
         if (held_thing == null)
         {
-            spy.balloon_alert(spy, I18n.T("you need to hold something!"));
+            spy.balloon_alert(spy, I18n.T(Tx.you_need_to_hold_something));
             return dot;
         }
 
         if (!Dm.truthy(is_type_in_list(held_thing, valid_types)))
         {
-            held_thing.balloon_alert(spy, I18n.T("invalid item!"));
+            held_thing.balloon_alert(spy, I18n.T(Tx.invalid_item));
             return dot;
         }
 
         datum_antagonist_spy spy_datum = target as datum_antagonist_spy;
         await spy_datum.create_spy_uplink(spy as mob_living_carbon, held_thing);
-        held_thing.balloon_alert(spy, I18n.T("uplink created"));
+        held_thing.balloon_alert(spy, I18n.T(Tx.uplink_created));
 
         qdel(this);
         return dot;

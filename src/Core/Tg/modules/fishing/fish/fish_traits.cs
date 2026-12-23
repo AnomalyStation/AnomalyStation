@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_fish_traits;
 
 namespace Anomaly.Core.Tg;
 
@@ -152,7 +153,7 @@ public partial class datum_fish_trait : datum
     // tg: code/modules/fishing/fish/fish_traits.dm:96
     public virtual async DmTask eat_fish(obj_item_fish predator = null, obj_item_fish prey = null)
     {
-        string message = prey.status == FISH_DEAD ? I18n.T("[] eats []'s carcass.", predator, prey) : I18n.T("[] hunts down and eats [].", predator, prey);
+        string message = prey.status == FISH_DEAD ? I18n.T(Tx.eats_s_carcass, predator, prey) : I18n.T(Tx.hunts_down_and_eats, predator, prey);
         predator.loc.visible_message(span_warning(message));
         if (Dm.truthy(prey._listen_lookup?[COMSIG_FISH_EATEN_BY_OTHER_FISH]))
             prey._SendSignal(COMSIG_FISH_EATEN_BY_OTHER_FISH, Dm.list(prey, predator));
@@ -575,7 +576,7 @@ public partial class datum_fish_trait_revival : datum_fish_trait
         if (QDELETED(source) || source.status != FISH_DEAD || !Dm.@in(type, source.fish_traits))
             return;
         await source.set_status(FISH_ALIVE);
-        object message = span_nicegreen(I18n.T("[] twitches. It's alive!", source));
+        object message = span_nicegreen(I18n.T(Tx.twitches_its_alive, source));
         if (source.loc != null && HAS_TRAIT(source.loc, TRAIT_IS_AQUARIUM))
             source.loc.visible_message(message);
         else
@@ -740,7 +741,7 @@ public partial class datum_fish_trait_territorial : datum_fish_trait
         {
             if (victim.status != FISH_ALIVE)
                 continue;
-            source.loc.visible_message(span_warning(I18n.T("[] violently [] []", source, pick("whips", "bites", "attacks", "slams"), victim)));
+            source.loc.visible_message(span_warning(I18n.T(Tx.violently, source, pick("whips", "bites", "attacks", "slams"), victim)));
             float damage = round(rand(4, 20) * (Dm.num(source.size) / Dm.num(victim.size))); //smaller fishes take extra damage.
             Waiting.NoSleep(victim.damage_fish(damage));
             return;
@@ -893,7 +894,7 @@ public partial class datum_fish_trait_anxiety : datum_fish_trait
         {
             if (fish_tolerance <= 0)
             {
-                fish.loc.visible_message(span_warning(I18n.T("[] seems to freak out for a moment, then it stops moving...", fish)));
+                fish.loc.visible_message(span_warning(I18n.T(Tx.seems_to_freak_out_for_a_moment, fish)));
                 Waiting.NoSleep(fish.set_status(FISH_DEAD));
                 return;
             }
@@ -1151,7 +1152,7 @@ public partial class datum_fish_trait_ink : datum_fish_trait
                 Dm.named("memory_type", typeof(datum_memory_witnessed_inking)),
                 Dm.named("mood_event_type", typeof(datum_mood_event_inked))));
         }
-        target.visible_message(span_warning(I18n.T("[] is inked by []!", target, source)), span_userdanger(I18n.T("You've been inked by []!", source)));
+        target.visible_message(span_warning(I18n.T(Tx.is_inked_by, target, source)), span_userdanger(I18n.T(Tx.youve_been_inked_by, source)));
         playsound(target, SFX_DESECRATION, 50, TRUE);
         ADD_TRAIT(source, TRAIT_FISH_INK_ON_COOLDOWN, FISH_TRAIT_DATUM);
         _addtimer(TRAIT_CALLBACK_REMOVE(source, TRAIT_FISH_INK_ON_COOLDOWN, FISH_TRAIT_DATUM), 9 * SECONDS, file: "code/modules/fishing/fish/fish_traits.dm", line: 881);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs__organ;
 
 namespace Anomaly.Core.Tg;
 
@@ -343,12 +344,12 @@ public partial class obj_item_organ : obj_item
         if (HAS_MIND_TRAIT(user, TRAIT_ENTRAILS_READER) || isobserver(user))
         {
             if (HAS_TRAIT(this, TRAIT_CLIENT_STARTING_ORGAN))
-                Dm.append(ref dot, span_info(I18n.T("Lived in and homely. Proven to work. This should fetch a high price on the market.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.lived_in_and_homely_proven_to_work)));
         }
 
         if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)))
         {
-            Dm.append(ref dot, span_warning(I18n.T("[] []", this, failing_desc)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.text, this, failing_desc)));
             return dot;
         }
 
@@ -356,10 +357,10 @@ public partial class obj_item_organ : obj_item
         {
             if (Dm.truthy(IS_ROBOTIC_ORGAN(this)))
             {
-                Dm.append(ref dot, span_warning(I18n.T("[] seems to be malfunctioning.", this)));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.seems_to_be_malfunctioning, this)));
                 return dot;
             }
-            Dm.append(ref dot, span_warning(I18n.T("[] is starting to look discolored.", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.is_starting_to_look_discolored, this)));
         }
         return dot;
     }
@@ -369,12 +370,12 @@ public partial class obj_item_organ : obj_item
     public virtual object zones_tip()
     {
         if (!Dm.truthy(valid_zones))
-            return span_notice(I18n.T("It should be inserted in the [].", parse_zone(zone)));
+            return span_notice(I18n.T(Tx.it_should_be_inserted_in_the, parse_zone(zone)));
 
         DmList fit_zones = Dm.list();
         foreach (object valid_zone in Dm.each(valid_zones))
             Dm.append(ref fit_zones, parse_zone(valid_zone));
-        return span_notice(I18n.T("It should be inserted in the [].", english_list(fit_zones, and_text: " or ")));
+        return span_notice(I18n.T(Tx.it_should_be_inserted_in_the, english_list(fit_zones, and_text: " or ")));
     }
 
     // tg: code/modules/surgery/organs/_organ.dm:230
@@ -587,23 +588,23 @@ public partial class obj_item_organ : obj_item
         colored ??= TRUE;
         bool c = Dm.truthy(colored);
         if (Dm.num(scanpower) >= SCANPOWER_ADVANCED && Dm.truthy(Dm.bitand(organ_flags, ORGAN_HAZARDOUS)))
-            return conditional_tooltip(Dm.text("[]Harmful Foreign Body[]", c ? "<font color='#cc3333'>" : "", c ? "</font>" : ""), I18n.T("Remove surgically."), add_tooltips);
+            return conditional_tooltip(Dm.text("[]Harmful Foreign Body[]", c ? "<font color='#cc3333'>" : "", c ? "</font>" : ""), I18n.T(Tx.remove_surgically), add_tooltips);
 
         if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_EMP)))
-            return conditional_tooltip(Dm.text("[]EMP-Derived Failure[]", c ? "<font color='#cc3333'>" : "", c ? "</font>" : ""), I18n.T("Repair or replace surgically."), add_tooltips);
+            return conditional_tooltip(Dm.text("[]EMP-Derived Failure[]", c ? "<font color='#cc3333'>" : "", c ? "</font>" : ""), I18n.T(Tx.repair_or_replace_surgically), add_tooltips);
 
         string tech_text = "";
         if (Dm.truthy(owner.has_reagent(typeof(datum_reagent_inverse_technetium))))
-            tech_text = I18n.T("[]% damaged", round((Dm.num(damage) / maxHealth) * 100, 1));
+            tech_text = I18n.T(Tx.damaged, round((Dm.num(damage) / maxHealth) * 100, 1));
 
         if (Dm.truthy(Dm.bitand(organ_flags, ORGAN_FAILING)))
-            return conditional_tooltip(Dm.text("[][][]", c ? "<font color='#cc3333'>" : "", tech_text != "" ? tech_text : I18n.T("Non-Functional"), c ? "</font>" : ""), I18n.T("Repair or replace surgically."), add_tooltips);
+            return conditional_tooltip(Dm.text("[][][]", c ? "<font color='#cc3333'>" : "", tech_text != "" ? tech_text : I18n.T(Tx.non_functional), c ? "</font>" : ""), I18n.T(Tx.repair_or_replace_surgically), add_tooltips);
 
         if (Dm.num(damage) > high_threshold)
-            return conditional_tooltip(Dm.text("[][][]", c ? "<font color='#ff9933'>" : "", tech_text != "" ? tech_text : I18n.T("Severely Damaged"), c ? "</font>" : ""), healing_factor != 0 ? I18n.T("Treat with rest or use specialty medication.") : I18n.T("Repair surgically or use specialty medication."), Dm.truthy(add_tooltips) && owner.stat != DEAD);
+            return conditional_tooltip(Dm.text("[][][]", c ? "<font color='#ff9933'>" : "", tech_text != "" ? tech_text : I18n.T(Tx.severely_damaged), c ? "</font>" : ""), healing_factor != 0 ? I18n.T(Tx.treat_with_rest_or_use_specialty_medicat) : I18n.T(Tx.repair_surgically_or_use_specialty_medic), Dm.truthy(add_tooltips) && owner.stat != DEAD);
 
         if (Dm.num(damage) > low_threshold)
-            return conditional_tooltip(Dm.text("[][][]", c ? "<font color='#ffcc33'>" : "", tech_text != "" ? tech_text : I18n.T("Mildly Damaged"), c ? "</font>" : ""), healing_factor != 0 ? I18n.T("Treat with rest.") : I18n.T("Use specialty medication."), Dm.truthy(add_tooltips) && owner.stat != DEAD);
+            return conditional_tooltip(Dm.text("[][][]", c ? "<font color='#ffcc33'>" : "", tech_text != "" ? tech_text : I18n.T(Tx.mildly_damaged), c ? "</font>" : ""), healing_factor != 0 ? I18n.T(Tx.treat_with_rest) : I18n.T(Tx.use_specialty_medication), Dm.truthy(add_tooltips) && owner.stat != DEAD);
 
         if (tech_text != "")
             return Dm.text("[][][]", c ? "<font color='#33cc33'>" : "", tech_text, c ? "</font>" : "");
@@ -634,8 +635,8 @@ public partial class obj_item_organ : obj_item
         if (Dm.num(damage) < low_threshold)
             return "";
         if (Dm.num(damage) < high_threshold)
-            return span_warning(I18n.T("[] feels a bit off.", Dm.truthy(self_aware) ? Dm.text("[]", capitalize(slot)) : I18n.T("It")));
-        return span_boldwarning(I18n.T("[] feels terrible!", Dm.truthy(self_aware) ? Dm.text("[]", capitalize(slot)) : I18n.T("It")));
+            return span_warning(I18n.T(Tx.feels_a_bit_off, Dm.truthy(self_aware) ? Dm.text("[]", capitalize(slot)) : I18n.T(Tx.it)));
+        return span_boldwarning(I18n.T(Tx.feels_terrible, Dm.truthy(self_aware) ? Dm.text("[]", capitalize(slot)) : I18n.T(Tx.it)));
     }
 
     // tg: code/modules/surgery/organs/_organ.dm:523
@@ -652,9 +653,9 @@ public partial class obj_item_organ : obj_item
         if (!HAS_TRAIT(eater, TRAIT_READY_TO_OPERATE))
             return NONE;
         if (eater == feeder)
-            to_chat(feeder, span_warning(I18n.T("You feel it unwise to eat [] while you're undergoing surgery.", source)));
+            to_chat(feeder, span_warning(I18n.T(Tx.you_feel_it_unwise_to_eat_while, source)));
         else
-            to_chat(feeder, span_warning(I18n.T("The only thing you could think of doing with [] right now is feeding it to [], but that doesn't seem right.", source, eater)));
+            to_chat(feeder, span_warning(I18n.T(Tx.the_only_thing_you_could_think_of, source, eater)));
         return BLOCK_EAT_ATTEMPT;
     }
 }

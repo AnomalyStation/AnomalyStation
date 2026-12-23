@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_atom_atom_materials;
 
 namespace Anomaly.Core.Tg;
 
@@ -388,7 +389,7 @@ public partial class atom : datum
         if (Dm.truthy(Dm.bitand(material_flags, MATERIAL_ADD_PREFIX)))
         {
             object prefixes = await get_material_prefixes(materials);
-            name = I18n.T("[] []", prefixes, name);
+            name = I18n.T(Tx.text, prefixes, name);
         }
 
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_FINALIZE_MATERIAL_EFFECTS]))

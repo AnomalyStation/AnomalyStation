@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_neutral_quirks_thanatorenasia;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,9 +36,9 @@ public partial class datum_quirk_death_dnr_poll : datum_quirk
         string whomst = Dm.str(source.real_name);
         bool workable_job = source.mind != null && !is_unassigned_job(source.mind.assigned_role);
         if (workable_job)
-            whomst += I18n.T("? Job: []", span_notice(Dm.str(source.mind.assigned_role.title)));
+            whomst += I18n.T(Tx.job, span_notice(Dm.str(source.mind.assigned_role.title)));
         if (Dm.truthy(length(source.mind?.get_special_roles())))
-            whomst += I18n.T("[] Status: []", workable_job ? "," : "?", span_boldnotice(Dm.str(english_list(source.mind?.get_special_roles() as DmList))));
+            whomst += I18n.T(Tx.status, workable_job ? "," : "?", span_boldnotice(Dm.str(english_list(source.mind?.get_special_roles() as DmList))));
 
         Waiting.NoSleep(source.AddComponent(typeof(datum_component_ghostrole_on_revive),
             Dm.named("refuse_revival_if_failed", TRUE),
@@ -54,7 +55,7 @@ public partial class datum_quirk_death_dnr_poll : datum_quirk
     public virtual void on_successful_revive()
     {
         quirk_holder.log_message(Dm.text("has had their body taken over by a ghost due to the [] quirk.", name), LOG_GAME, color: COLOR_PURPLE);
-        string welcome_msg = boxed_message(span_notice(I18n.T("<b>[]</b> has <i>[]</i> - you are [] new owner.<br>If you choose to <b>\"Do Not Resuscitate\"</b> upon death, another ghost will take over the body once again.", quirk_holder.real_name, name, quirk_holder.p_their())));
+        string welcome_msg = boxed_message(span_notice(I18n.T(Tx.has_you_are_new_owner_if_you, quirk_holder.real_name, name, quirk_holder.p_their())));
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), quirk_holder, welcome_msg), 2 * SECONDS, file: "code/datums/quirks/neutral_quirks/thanatorenasia.dm", line: 56);
     }
 }

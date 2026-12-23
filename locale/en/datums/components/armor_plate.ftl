@@ -1,0 +1,9 @@
+its-armor-is-enhanced-with = Its armor is enhanced with { $a1 } { $a2 }.
+its-wearing-a-fearsome-carapace-entirely = It's wearing a fearsome carapace entirely composed of { $a1 } - its pilot must be an experienced monster hunter.
+it-has-attachment-points-for-strapping-m = It has attachment points for strapping monster hide on for added protection.
+it-has-been-strengthened-with = It has been strengthened with { $a1 }/{ $a2 } { $a3 }.
+it-can-be-strengthened-with-up-to = It can be strengthened with up to { $a1 } { $a2 }.
+you-cant-improve-any-further = You can't improve { $a1 } any further!
+doesnt-have-any-availible-armor-slots = { $a1 } doesn't have any availible armor slots!
+cannot-be-used-for-armoring-while-theres = { $a1 } cannot be used for armoring while there's something inside!
+you-strengthen-improving-its-resistance = You strengthen { $a1 }, improving its resistance against attacks.

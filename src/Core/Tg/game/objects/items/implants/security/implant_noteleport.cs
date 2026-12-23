@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_security_implant_noteleport;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_item_implant_teleport_blocker : obj_item_implant
     [SignalHandler]
     public virtual object on_teleport(mob_living teleportee = null, atom destination = null, object channel = null)
     {
-        to_chat(teleportee, span_holoparasite(I18n.T("You feel yourself teleporting, but are suddenly flung back to where you just were!")));
+        to_chat(teleportee, span_holoparasite(I18n.T(Tx.you_feel_yourself_teleporting_but_are_su)));
 
         Waiting.NoSleep(teleportee.apply_status_effect(typeof(datum_status_effect_incapacitating_paralyzed), 5 * SECONDS));
         do_sparks(5, TRUE, teleportee, spark_type: typeof(datum_effect_system_basic_spark_spread_quantum));
@@ -60,7 +61,7 @@ public partial class obj_item_implant_teleport_blocker : obj_item_implant
     [SignalHandler]
     public virtual object on_jaunt(mob_living jaunter = null)
     {
-        to_chat(jaunter, span_holoparasite(I18n.T("As you attempt to jaunt, you slam directly into the barrier between realities and are sent crashing back into corporeality!")));
+        to_chat(jaunter, span_holoparasite(I18n.T(Tx.as_you_attempt_to_jaunt_you_slam)));
 
         Waiting.NoSleep(jaunter.apply_status_effect(typeof(datum_status_effect_incapacitating_paralyzed), 5 * SECONDS));
         do_sparks(5, TRUE, jaunter, spark_type: typeof(datum_effect_system_basic_spark_spread_quantum));

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_storage_subtypes_bags;
 
 namespace Anomaly.Core.Tg;
 
@@ -195,7 +196,7 @@ public partial class datum_storage_bag_garment : datum_storage_bag
         if (istype(to_insert, typeof(obj_item_storage_backpack)) && Dm.truthy(Dm.length(to_insert.contents)))
         {
             if (Dm.truthy(messages) && Dm.truthy(user))
-                parent.balloon_alert(user, I18n.T("can't store filled backpacks!"));
+                parent.balloon_alert(user, I18n.T(Tx.cant_store_filled_backpacks));
             return FALSE;
         }
 
@@ -232,7 +233,7 @@ public partial class datum_storage_bag_garment : datum_storage_bag
     public virtual object block_inner_storage(obj_item backpack = null, object to_insert = null, object user = null, object force = null, object messages = null, params object[] __extra)
     {
         if (Dm.truthy(user) && Dm.truthy(messages))
-            parent.balloon_alert(user as mob, I18n.T("garment bag is in the way!"));
+            parent.balloon_alert(user as mob, I18n.T(Tx.garment_bag_is_in_the_way));
         return BLOCK_STORAGE_INSERT;
     }
 }

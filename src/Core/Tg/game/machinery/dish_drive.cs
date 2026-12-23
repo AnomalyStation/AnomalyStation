@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dish_drive;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,10 +41,10 @@ public partial class obj_machinery_dish_drive : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(await user.Adjacent(this)))
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click it to beam its contents to any nearby disposal bins.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_it_to_beam_its_contents)));
         if (!Dm.truthy(LAZYLEN(dish_drive_contents)))
         {
-            Dm.append(ref dot, I18n.T("[] is empty!", this));
+            Dm.append(ref dot, I18n.T(Tx.is_empty, this));
             return dot;
         }
         // Makes a list of all dishes in the drive, as well as what dish will be taken out next.
@@ -59,10 +60,10 @@ public partial class obj_machinery_dish_drive : obj_machinery
             // Handles plurals
             object initial_name = Dm.initial(dish_path, "name");
             object dish_name = Dm.eq(dish_amount, 1) ? initial_name : Dm.text("[][]", initial_name, plural_s(initial_name));
-            Dm.append(ref dish_list, Dm.list(I18n.T("[] []", dish_amount, dish_name)));
+            Dm.append(ref dish_list, Dm.list(I18n.T(Tx.text, dish_amount, dish_name)));
         }
 
-        Dm.append(ref dot, span_info(I18n.T("It contains [].\n[] is at the top of the pile.", english_list(dish_list), peek(dish_drive_contents))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.it_contains_is_at_the_top_of, english_list(dish_list), peek(dish_drive_contents))));
         return dot;
     }
 
@@ -72,13 +73,13 @@ public partial class obj_machinery_dish_drive : obj_machinery
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (!Dm.truthy(LAZYLEN(dish_drive_contents)))
         {
-            balloon_alert(user, I18n.T("drive empty"));
+            balloon_alert(user, I18n.T(Tx.drive_empty));
             return dot;
         }
         obj_item dish = LAZYACCESS(dish_drive_contents, LAZYLEN(dish_drive_contents)) as obj_item; //the most recently-added item
         LAZYREMOVE(ref dish_drive_contents, dish);
         await user.put_in_hands(dish);
-        balloon_alert(user, I18n.T("[] taken", dish));
+        balloon_alert(user, I18n.T(Tx.taken, dish));
         playsound(this, Dm.resource("sound/items/pshoom/pshoom.ogg"), 50, TRUE);
         flick("synthesizer_beam", this);
         return dot;
@@ -113,7 +114,7 @@ public partial class obj_machinery_dish_drive : obj_machinery
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             LAZYADD(ref dish_drive_contents, tool);
-            balloon_alert(user, I18n.T("[] placed in drive", tool));
+            balloon_alert(user, I18n.T(Tx.placed_in_drive, tool));
             playsound(this, Dm.resource("sound/items/pshoom/pshoom.ogg"), 50, TRUE);
             flick("synthesizer_beam", this);
             return ITEM_INTERACT_SUCCESS;
@@ -171,7 +172,7 @@ public partial class obj_machinery_dish_drive : obj_machinery
                 if (Dm.truthy(Waiting.NoSleep(dish.Adjacent(this))))
                 {
                     LAZYADD(ref dish_drive_contents, dish);
-                    visible_message(span_notice(I18n.T("[] beams up []!", this, dish)));
+                    visible_message(span_notice(I18n.T(Tx.beams_up, this, dish)));
                     Waiting.NoSleep(dish.forceMove(this));
                     playsound(this, Dm.resource("sound/items/pshoom/pshoom.ogg"), 50, TRUE);
                     flick("synthesizer_beam", this);
@@ -188,7 +189,7 @@ public partial class obj_machinery_dish_drive : obj_machinery
     {
         if (Dm.truthy(machine_stat))
             return null;
-        balloon_alert(user, I18n.T("disposal signal sent"));
+        balloon_alert(user, I18n.T(Tx.disposal_signal_sent));
         await do_the_dishes(TRUE);
         return null;
     }
@@ -206,7 +207,7 @@ public partial class obj_machinery_dish_drive : obj_machinery
         if (!Dm.truthy(LAZYLEN(dish_drive_contents)))
         {
             if (Dm.truthy(manual))
-                visible_message(span_notice(I18n.T("[] is empty!", this)));
+                visible_message(span_notice(I18n.T(Tx.is_empty, this)));
             return;
         }
         obj_machinery_disposal_bin bin = Dm.locate<obj_machinery_disposal_bin>(view(7, this));
@@ -214,7 +215,7 @@ public partial class obj_machinery_dish_drive : obj_machinery
         {
             if (Dm.truthy(manual))
             {
-                visible_message(span_warning(I18n.T("[] buzzes. There are no disposal bins in range!", this)));
+                visible_message(span_warning(I18n.T(Tx.buzzes_there_are_no_disposal_bins_in, this)));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, TRUE);
             }
             return;
@@ -226,7 +227,7 @@ public partial class obj_machinery_dish_drive : obj_machinery
             {
                 if (!Dm.truthy(await use_energy(active_power_usage, force: FALSE)))
                 {
-                    await say(I18n.T("Not enough energy to continue!"));
+                    await say(I18n.T(Tx.not_enough_energy_to_continue));
                     break;
                 }
                 LAZYREMOVE(ref dish_drive_contents, dish);
@@ -236,7 +237,7 @@ public partial class obj_machinery_dish_drive : obj_machinery
         }
         if (Dm.truthy(disposed))
         {
-            visible_message(span_notice(I18n.T("[] [] and beams [] stored item\\s into the nearby [].", this, Dm.pick(I18n.T("whooshes"), I18n.T("bwooms"), I18n.T("fwooms"), I18n.T("pshooms")), disposed, bin.name)));
+            visible_message(span_notice(I18n.T(Tx.and_beams_stored_item_into_the_nearby, this, Dm.pick(I18n.T(Tx.whooshes), I18n.T(Tx.bwooms), I18n.T(Tx.fwooms), I18n.T(Tx.pshooms)), disposed, bin.name)));
             playsound(this, Dm.resource("sound/items/pshoom/pshoom.ogg"), 50, TRUE);
             playsound(bin, Dm.resource("sound/items/pshoom/pshoom.ogg"), 50, TRUE);
             Beam(bin, icon_state: "rped_upgrade", time: 5);
@@ -246,7 +247,7 @@ public partial class obj_machinery_dish_drive : obj_machinery
         else
         {
             if (Dm.truthy(manual))
-                visible_message(span_notice(I18n.T("There are no disposable items in []!", this)));
+                visible_message(span_notice(I18n.T(Tx.there_are_no_disposable_items_in, this)));
             return;
         }
         time_since_dishes = world.time + 1 * MINUTES; // COOLDOWN_START(src, time_since_dishes, 1 MINUTES)

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_mirror_walk;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,8 +46,8 @@ public partial class datum_action_cooldown_spell_jaunt_mirror_walk : datum_actio
         {
             if (Dm.truthy(feedback))
                 to_chat(owner, span_warning(we_are_phasing
-                    ? I18n.T("There are no reflective surfaces nearby to exit the mirror's realm here!")
-                    : I18n.T("There are no reflective surfaces nearby to enter the mirror's realm here!")));
+                    ? I18n.T(Tx.there_are_no_reflective_surfaces_nearby)
+                    : I18n.T(Tx.there_are_no_reflective_surfaces_nearby_2)));
             return FALSE;
         }
 
@@ -54,8 +55,8 @@ public partial class datum_action_cooldown_spell_jaunt_mirror_walk : datum_actio
         {
             if (Dm.truthy(feedback))
                 to_chat(owner, span_warning(we_are_phasing
-                    ? I18n.T("Something is blocking you from exiting the mirror's realm here!")
-                    : I18n.T("Something is blocking you from entering the mirror's realm here!")));
+                    ? I18n.T(Tx.something_is_blocking_you_from_exiting_t)
+                    : I18n.T(Tx.something_is_blocking_you_from_entering)));
             return FALSE;
         }
 
@@ -78,19 +79,19 @@ public partial class datum_action_cooldown_spell_jaunt_mirror_walk : datum_actio
         atom nearby_reflection = is_reflection_nearby(jaunter);
         if (nearby_reflection == null)
         {
-            to_chat(jaunter, span_warning(I18n.T("There are no reflective surfaces nearby to enter the mirror's realm!")));
+            to_chat(jaunter, span_warning(I18n.T(Tx.there_are_no_reflective_surfaces_nearby_3)));
             return null;
         }
 
         jaunter.Beam(nearby_reflection, "light_beam", time: phase_out_time);
-        nearby_reflection.visible_message(span_warning(I18n.T("[] begins to shimmer and shake slightly!", nearby_reflection)));
+        nearby_reflection.visible_message(span_warning(I18n.T(Tx.begins_to_shimmer_and_shake_slightly, nearby_reflection)));
         if (!Dm.truthy(await do_after(jaunter, phase_out_time, nearby_reflection, IGNORE_USER_LOC_CHANGE | IGNORE_INCAPACITATED, cog_icon: null)))
             return null;
 
         playsound(jaunter, Dm.resource("sound/effects/magic/ethereal_enter.ogg"), 50, TRUE, -1);
         jaunter.visible_message(
-            span_boldwarning(I18n.T("[] phases out of reality, vanishing before your very eyes!", jaunter)),
-            span_notice(I18n.T("You jump into the reflection coming off of [], entering the mirror's realm.", nearby_reflection)));
+            span_boldwarning(I18n.T(Tx.phases_out_of_reality_vanishing_before_y, jaunter)),
+            span_notice(I18n.T(Tx.you_jump_into_the_reflection_coming_off, nearby_reflection)));
 
         // the turf of the nearby reflection is the location actually jaunted into
         var jaunt = await base.enter_jaunt(jaunter, get_turf(nearby_reflection)) as obj_effect_dummy_phased_mob;
@@ -107,19 +108,19 @@ public partial class datum_action_cooldown_spell_jaunt_mirror_walk : datum_actio
         atom nearby_reflection = is_reflection_nearby(phase_turf);
         if (nearby_reflection == null)
         {
-            to_chat(unjaunter, span_warning(I18n.T("There are no reflective surfaces nearby to exit from the mirror's realm!")));
+            to_chat(unjaunter, span_warning(I18n.T(Tx.there_are_no_reflective_surfaces_nearby_4)));
             return FALSE;
         }
 
         // It would likely be a bad idea to teleport into an ai monitored area (ai sat)
         if (Dm.truthy(((area)get_area(phase_turf)).motion_monitored))
         {
-            to_chat(unjaunter, span_warning(I18n.T("It's probably not a very wise idea to exit the mirror's realm here.")));
+            to_chat(unjaunter, span_warning(I18n.T(Tx.its_probably_not_a_very_wise_idea)));
             return FALSE;
         }
 
         nearby_reflection.Beam(phase_turf, "light_beam", time: phase_in_time);
-        nearby_reflection.visible_message(span_warning(I18n.T("[] begins to shimmer and shake slightly!", nearby_reflection)));
+        nearby_reflection.visible_message(span_warning(I18n.T(Tx.begins_to_shimmer_and_shake_slightly, nearby_reflection)));
         if (!Dm.truthy(await do_after(unjaunter, phase_in_time, nearby_reflection, cog_icon: null)))
             return FALSE;
 
@@ -143,8 +144,8 @@ public partial class datum_action_cooldown_spell_jaunt_mirror_walk : datum_actio
         if (nearby_reflection == null) // Should only be true if you're forced out somehow, like by having the spell removed
             return;
         unjaunter.visible_message(
-            span_boldwarning(I18n.T("[] phases into reality before your very eyes!", unjaunter)),
-            span_notice(I18n.T("You jump out of the reflection coming off of [], exiting the mirror's realm.", nearby_reflection)));
+            span_boldwarning(I18n.T(Tx.phases_into_reality_before_your_very_eye, unjaunter)),
+            span_notice(I18n.T(Tx.you_jump_out_of_the_reflection_coming, nearby_reflection)));
     }
 
     /**

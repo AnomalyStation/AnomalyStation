@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_keybinding_client;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class datum_keybinding_client_screenshot : datum_keybinding_clien
         object dot = await base.down(user, target, mousepos_x, mousepos_y);
         if (Dm.truthy(dot))
             return dot;
-        to_chat(user, span_notice(I18n.T("Screenshot saved in 'BYOND/screenshots' folder.")));
+        to_chat(user, span_notice(I18n.T(Tx.screenshot_saved_in_byond_screenshots_fo)));
         //This is dealt by BYOND. Keeping this here in case that ever changes, though this command doesn't actually work when manually called.
         //winset(user, null, "command=.screenshot auto")
         return TRUE;
@@ -85,10 +86,10 @@ public partial class datum_keybinding_client_minimal_hud : datum_keybinding_clie
         if (Dm.truthy(user.mob.hud_used))
         {
             await user.mob.hud_used.show_hud(); //Shows the next hud preset
-            to_chat(user, span_info(I18n.T("Switched HUD mode. Press F12 to toggle.")));
+            to_chat(user, span_info(I18n.T(Tx.switched_hud_mode_press_f12_to_toggle)));
         }
         else
-            to_chat(user, span_warning(I18n.T("This mob type does not use a HUD.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_mob_type_does_not_use_a)));
 
         return TRUE;
     }

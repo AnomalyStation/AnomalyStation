@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_rune_spawn_action;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,17 +28,17 @@ public partial class datum_action_innate_cult_create_rune : datum_action_innate_
             return false;
         if (isspaceturf(T))
         {
-            to_chat(owner, span_warning(I18n.T("You cannot scribe runes in space!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cannot_scribe_runes_in_space)));
             return false;
         }
         if (Dm.locate<obj_effect_rune>(T) != null)
         {
-            to_chat(owner, span_cult(I18n.T("There is already a rune here.")));
+            to_chat(owner, span_cult(I18n.T(Tx.there_is_already_a_rune_here)));
             return false;
         }
         if (!Dm.truthy(is_station_level(T.z)) && !Dm.truthy(is_mining_level(T.z)))
         {
-            to_chat(owner, span_warning(I18n.T("The veil is not weak enough here.")));
+            to_chat(owner, span_warning(I18n.T(Tx.the_veil_is_not_weak_enough_here)));
             return false;
         }
         return true;

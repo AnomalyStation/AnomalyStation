@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_tiles_tile_iron;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,15 +32,15 @@ public partial class obj_item_stack_tile_iron : obj_item_stack_tile
     {
         if (Dm.num(get_amount()) < 4)
         {
-            balloon_alert(user, I18n.T("not enough tiles!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_tiles));
             return null;
         }
         if (Dm.truthy(await tool.use_tool(this, user, delay: 0, volume: 40)))
         {
             obj_item_stack_sheet_iron new_item = Dm.@new<obj_item_stack_sheet_iron>(user.loc);
             user.visible_message(
-                span_notice(I18n.T("[] shaped [] into sheets with [].", user.name, this, tool)),
-                blind_message: span_hear(I18n.T("You hear welding.")),
+                span_notice(I18n.T(Tx.shaped_into_sheets_with, user.name, this, tool)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_welding)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 ignored_mobs: user
             );
@@ -55,15 +56,15 @@ public partial class obj_item_stack_tile_iron : obj_item_stack_tile
     {
         if (Dm.num(get_amount()) < 2)
         {
-            balloon_alert(user, I18n.T("not enough tiles!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_tiles));
             return null;
         }
         if (Dm.truthy(await tool.use_tool(this, user, delay: 0, volume: 40)))
         {
             obj_item_stack_rods new_item = Dm.@new<obj_item_stack_rods>(user.loc);
             user.visible_message(
-                span_notice(I18n.T("[] shaped [] into rods with [].", user.name, this, tool)),
-                blind_message: span_hear(I18n.T("You hear welding.")),
+                span_notice(I18n.T(Tx.shaped_into_rods_with, user.name, this, tool)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_welding)),
                 vision_distance: COMBAT_MESSAGE_RANGE,
                 ignored_mobs: user
             );
@@ -80,6 +81,6 @@ public sealed partial class TgState
     // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:105  Initialize's var/static/list/tool_behaviors
     internal DmList obj_item_stack_tile_iron__tool_behaviors = Dm.list(
         Dm.kv(TOOL_WELDER, Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Craft iron sheets")),
-            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T("Craft iron rods")))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.craft_iron_sheets)),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.craft_iron_rods)))));
 }

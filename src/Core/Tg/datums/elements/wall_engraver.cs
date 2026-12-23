@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_wall_engraver;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_element_wall_engraver : datum_element
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("You can engrave some walls with your secondary attack if you can think of something interesting to engrave.")));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_can_engrave_some_walls_with_your)));
     }
 
     ///signal called on parent being used to right click attack something
@@ -62,17 +63,17 @@ public partial class datum_element_wall_engraver : datum_element
             return;
         if (HAS_TRAIT_FROM(wall, TRAIT_NOT_ENGRAVABLE, ENGRAVED_TRAIT))
         {
-            user.balloon_alert(user, I18n.T("wall has already been engraved!"));
+            user.balloon_alert(user, I18n.T(Tx.wall_has_already_been_engraved));
             return;
         }
         if (HAS_TRAIT(wall, TRAIT_NOT_ENGRAVABLE))
         {
-            user.balloon_alert(user, I18n.T("wall cannot be engraved!"));
+            user.balloon_alert(user, I18n.T(Tx.wall_cannot_be_engraved));
             return;
         }
         if (!Dm.truthy(Dm.length(user.mind?.memories)))
         {
-            user.balloon_alert(user, I18n.T("nothing memorable to engrave!"));
+            user.balloon_alert(user, I18n.T(Tx.nothing_memorable_to_engrave));
             return;
         }
         datum_memory memory_to_engrave = await user.mind.select_memory("engrave") as datum_memory;
@@ -83,10 +84,10 @@ public partial class datum_element_wall_engraver : datum_element
         item.add_fingerprint(user);
         playsound(item, item.hitsound, 30, TRUE, -1);
         await user.do_attack_animation(wall);
-        user.balloon_alert(user, I18n.T("engraving wall..."));
+        user.balloon_alert(user, I18n.T(Tx.engraving_wall));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: wall)))
             return;
-        user.balloon_alert(user, I18n.T("wall engraved"));
+        user.balloon_alert(user, I18n.T(Tx.wall_engraved));
         await user.do_attack_animation(wall);
 
         bool do_persistent_save = !Dm.truthy(Dm.bitand(memory_to_engrave.memory_flags, MEMORY_FLAG_NOPERSISTENCE));

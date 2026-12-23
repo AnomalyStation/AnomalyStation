@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_computers_machinery_modular_computer;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,12 +68,12 @@ public partial class obj_machinery_modular_computer : obj_machinery
         if (HAS_TRAIT_FROM(this, TRAIT_MODPC_INTERACTING_WITH_FRAME, REF(user)))
         {
             REMOVE_TRAIT(this, TRAIT_MODPC_INTERACTING_WITH_FRAME, REF(user));
-            balloon_alert(user, I18n.T("now interacting with computer"));
+            balloon_alert(user, I18n.T(Tx.now_interacting_with_computer));
         }
         else
         {
             ADD_TRAIT(this, TRAIT_MODPC_INTERACTING_WITH_FRAME, REF(user));
-            balloon_alert(user, I18n.T("now interacting with frame"));
+            balloon_alert(user, I18n.T(Tx.now_interacting_with_frame));
         }
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
@@ -83,9 +84,9 @@ public partial class obj_machinery_modular_computer : obj_machinery
         object dot = cpu != null ? await cpu.examine(user) : null;
         if (!Dm.truthy(dot))
             dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("You can toggle interaction between computer and its machinery frame with [] while empty-handed.", EXAMINE_HINT("Right-Click"))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.you_can_toggle_interaction_between_compu, EXAMINE_HINT("Right-Click"))));
         string frame_or_pc = HAS_TRAIT_FROM(this, TRAIT_MODPC_INTERACTING_WITH_FRAME, REF(user)) ? "frame" : "computer";
-        Dm.append(ref dot, span_info(I18n.T("Currently interacting with [].", EXAMINE_HINT(frame_or_pc))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.currently_interacting_with, EXAMINE_HINT(frame_or_pc))));
         return dot;
     }
 

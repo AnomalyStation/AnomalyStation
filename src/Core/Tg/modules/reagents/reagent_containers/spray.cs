@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_spray;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,24 +58,24 @@ public partial class obj_item_reagent_containers_spray : obj_item_reagent_contai
             datum_reagents target_holder = (datum_reagents)target.reagents;
             if (!Dm.truthy(target_holder.total_volume))
             {
-                to_chat(user, span_warning(I18n.T("[] is empty.", target)));
+                to_chat(user, span_warning(I18n.T(Tx.is_empty, target)));
                 return FALSE;
             }
 
             if (Dm.truthy(holder.holder_full()))
             {
-                to_chat(user, span_warning(I18n.T("[] is full.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_full, this)));
                 return FALSE;
             }
 
             object trans = await target_holder.trans_to(this, 50, transferred_by: user); //transfer 50u , using the spray's transfer amount would take too long to refill
-            to_chat(user, span_notice(I18n.T("You fill \\the [] with [] units of the contents of \\the [].", this, trans, target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_fill_with_units_of_the_contents, this, trans, target)));
             return FALSE;
         }
 
         if (holder.total_volume < amount_per_transfer_from_this)
         {
-            to_chat(user, span_warning(I18n.T("Not enough left!")));
+            to_chat(user, span_warning(I18n.T(Tx.not_enough_left)));
             return FALSE;
         }
 
@@ -173,7 +174,7 @@ public partial class obj_item_reagent_containers_spray : obj_item_reagent_contai
             current_range = stream_range;
         else
             current_range = spray_range;
-        to_chat(user, span_notice(I18n.T("You switch the nozzle setting to [].", Dm.truthy(stream_mode) ? "\"stream\"" : "\"spray\"")));
+        to_chat(user, span_notice(I18n.T(Tx.you_switch_the_nozzle_setting_to, Dm.truthy(stream_mode) ? "\"stream\"" : "\"spray\"")));
     }
 
     // tg: code/modules/reagents/reagent_containers/spray.dm:144  GAME_VERB_SRC(/obj/item/reagent_containers/spray, empty, usr, "Empty Spray Bottle", null)
@@ -190,11 +191,11 @@ public partial class obj_item_reagent_containers_spray : obj_item_reagent_contai
     {
         if (Dm.truthy(usr.incapacitated))
             return;
-        if (!Dm.eq(await tgui_alert(usr, I18n.T("Are you sure you want to empty that?"), I18n.T("Empty Bottle:"), Dm.list("Yes", "No")), "Yes"))
+        if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.are_you_sure_you_want_to_empty), I18n.T(Tx.empty_bottle), Dm.list("Yes", "No")), "Yes"))
             return;
         if (isturf(usr.loc) && loc == usr)
         {
-            to_chat(usr, span_notice(I18n.T("You empty \\the [] onto the floor.", this)));
+            to_chat(usr, span_notice(I18n.T(Tx.you_empty_onto_the_floor, this)));
             await ((datum_reagents)reagents).expose(usr.loc);
             log_combat(usr, usr.loc, "emptied onto", this, addition: Dm.text("which had []", ((datum_reagents)reagents).get_reagent_log_string()));
             await ((datum_reagents)reagents).clear_reagents();
@@ -207,7 +208,7 @@ public partial class obj_item_reagent_containers_spray : obj_item_reagent_contai
     {
         if (((datum_reagents)reagents).total_volume < amount_per_transfer_from_this)
             return null;
-        to_chat(user, span_danger(I18n.T("As you open [], a mist spritzes out from inside!", letter)));
+        to_chat(user, span_danger(I18n.T(Tx.as_you_open_a_mist_spritzes_out, letter)));
         Waiting.NoSleep(spray(user, user));
         playsound(user, spray_sound, 50, TRUE, -6);
         Waiting.NoSleep(forceMove(user.loc));
@@ -247,24 +248,24 @@ public partial class obj_item_reagent_containers_spray_cleaner : obj_item_reagen
     // tg: code/modules/reagents/reagent_containers/spray.dm:193
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is putting the nozzle of \\the [] in [] mouth. It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_putting_the_nozzle_of_in_mouth, user, this, user.p_their(), user.p_theyre())));
         if (Dm.truthy(await do_after(user, 3 * SECONDS, user)))
         {
             if (Dm.num(((datum_reagents)reagents).total_volume) >= Dm.num(amount_per_transfer_from_this)) //if not empty
             {
-                user.visible_message(span_suicide(I18n.T("[] pulls the trigger!", user)));
+                user.visible_message(span_suicide(I18n.T(Tx.pulls_the_trigger, user)));
                 await spray(user, user);
                 return BRUTELOSS;
             }
             else
             {
-                user.visible_message(span_suicide(I18n.T("[] pulls the trigger...but \\the [] is empty!", user, this)));
+                user.visible_message(span_suicide(I18n.T(Tx.pulls_the_trigger_but_is_empty, user, this)));
                 return SHAME;
             }
         }
         else
         {
-            user.visible_message(span_suicide(I18n.T("[] decided life was worth living.", user)));
+            user.visible_message(span_suicide(I18n.T(Tx.decided_life_was_worth_living, user)));
             return MANUAL_SUICIDE_NONLETHAL;
         }
     }
@@ -276,7 +277,7 @@ public partial class obj_item_reagent_containers_spray_pepper : obj_item_reagent
     // tg: code/modules/reagents/reagent_containers/spray.dm:235
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins huffing \\the []! It looks like [] getting a dirty high!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_huffing_it_looks_like_getting_a, user, this, user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -322,7 +323,7 @@ public partial class obj_item_reagent_containers_spray_waterflower_cyborg : obj_
     // tg: code/modules/reagents/reagent_containers/spray.dm:301
     public override void empty(params object[] __extra)
     {
-        to_chat(usr, span_warning(I18n.T("You can not empty this!")));
+        to_chat(usr, span_warning(I18n.T(Tx.you_can_not_empty_this)));
     }
 
     // tg: code/modules/reagents/reagent_containers/spray.dm:305

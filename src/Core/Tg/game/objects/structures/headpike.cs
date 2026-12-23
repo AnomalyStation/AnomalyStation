@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_headpike;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,7 +74,7 @@ public partial class obj_structure_headpike : obj_structure
     // tg: code/game/objects/structures/headpike.dm:46
     public override object update_name(float? updates = null)
     {
-        name = I18n.T("[] on a []", victim.get_face_name(), spear.name);
+        name = I18n.T(Tx.on_a, victim.get_face_name(), spear.name);
         return base.update_name(updates);
     }
 
@@ -130,7 +131,7 @@ public partial class obj_structure_headpike : obj_structure
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (Dm.truthy(dot))
             return dot;
-        to_chat(user, span_notice(I18n.T("You take down [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_take_down, this)));
         await deconstruct(TRUE);
         return dot;
     }

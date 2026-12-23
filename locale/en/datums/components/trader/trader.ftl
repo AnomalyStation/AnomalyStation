@@ -1,0 +1,13 @@
+appears-to-be-out-of-stock = { $a1 } appears to be out of stock.
+it-will-cost-you-to-buy-are = It will cost you { $a1 } { $a2 } to buy \the { $a3 }. Are you sure you want to buy it?
+you-will-receive-for-the = You will receive { $a1 } { $a2 } for the { $a3 }.
+im-willing-to-buy-the-following = I'm willing to buy the following:
+as-many-as-i-can = as many as I can.
+for-willing-to-buy-more = &bull; { $a1 } { $a2 } for { $a3 } { $a4 }{ $a5 }; willing to buy { $a6 } more.
+doesnt-want-more = (DOESN'T WANT MORE)
+for-willing-to-buy = &bull; { $a1 } for { $a2 } { $a3 }{ $a4 }; willing to buy { $a5 }
+im-currently-selling-the-following = I'm currently selling the following:
+an-infinite-amount = an infinite amount
+for-left-in-stock = &bull; { $a1 } { $a2 } for { $a3 } { $a4 }; { $a5 } left in stock
+out-of-stock = (OUT OF STOCK)
+for-left-in-stock-2 = &bull; { $a1 } for { $a2 } { $a3 }; { $a4 } left in stock

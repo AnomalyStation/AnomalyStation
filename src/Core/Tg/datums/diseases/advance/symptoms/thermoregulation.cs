@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_thermoregulation;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class datum_symptom_thermoregulation : datum_symptom
             float difference = Dm.num(((datum_species)carbon_host.dna.species).bodytemp_normal) - carbon_host.bodytemperature;
             // tg's chained comparison: (cold_limit < bodytemperature) < heat_limit, kept as it is
             if (!(Dm.num(Dm.num(((datum_species)carbon_host.dna.species).bodytemp_cold_damage_limit) < carbon_host.bodytemperature) < Dm.num(((datum_species)carbon_host.dna.species).bodytemp_heat_damage_limit))) // No need to spam chat
-                to_chat(carbon_host, span_notice(I18n.T("You feel a [] spread through your body.", difference < 0 ? I18n.T("warmth") : I18n.T("chill"))));
+                to_chat(carbon_host, span_notice(I18n.T(Tx.you_feel_a_spread_through_your_body, difference < 0 ? I18n.T(Tx.warmth) : I18n.T(Tx.chill))));
             float stage_power = (A.stage == 3) ? Dm.num(power) * 5 : Dm.num(power) * 10; // Half as strong at stage 3
             carbon_host.adjust_bodytemperature(clamp(difference, -stage_power, stage_power));
         }

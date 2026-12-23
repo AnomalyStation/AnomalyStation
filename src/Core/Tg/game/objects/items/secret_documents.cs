@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_secret_documents;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,15 +53,15 @@ public partial class obj_item_documents_photocopy : obj_item_documents
             return NONE;
         if (Dm.truthy(forgedseal))
         {
-            to_chat(user, span_warning(I18n.T("You have already forged a seal on []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_have_already_forged_a_seal_on, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         obj_item_toy_crayon C = (obj_item_toy_crayon)tool;
-        name = I18n.T("[] secret documents", C.crayon_color);
+        name = I18n.T(Tx.secret_documents, C.crayon_color);
         icon_state = Dm.text("docs_[]", C.crayon_color);
         forgedseal = C.crayon_color;
-        to_chat(user, span_notice(I18n.T("You forge the official seal with a [] crayon. No one will notice... right?", C.crayon_color)));
+        to_chat(user, span_notice(I18n.T(Tx.you_forge_the_official_seal_with_a, C.crayon_color)));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }

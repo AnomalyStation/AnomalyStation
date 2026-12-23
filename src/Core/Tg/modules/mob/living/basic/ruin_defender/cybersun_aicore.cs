@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_ruin_defender_cybersun_aicore;
 
 namespace Anomaly.Core.Tg;
 
@@ -167,7 +168,7 @@ public partial class obj_effect_temp_visual_lightning_strike : obj_effect_temp_v
         {
             if (Dm.truthy(is_type_in_typecache(victim, damage_blacklist_typecache)))
                 continue;
-            to_chat(victim, span_warning(I18n.T("You are struck by a large bolt of electricity!")));
+            to_chat(victim, span_warning(I18n.T(Tx.you_are_struck_by_a_large_bolt)));
             Waiting.NoSleep(victim.electrocute_act(zap_damage, this, flags: Dm.bitor(SHOCK_NOGLOVES, SHOCK_NOSTUN)));
         }
     }

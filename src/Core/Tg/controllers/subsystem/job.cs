@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_job;
 
 namespace Anomaly.Core.Tg;
 
@@ -148,7 +149,7 @@ public partial class datum_controller_subsystem_job : datum_controller_subsystem
             joinable_departments = Dm.list();
             joinable_departments_by_type = Dm.list();
             experience_jobs_map = Dm.list();
-            to_chat(world, span_boldannounce(I18n.T("Error setting up jobs, no job datums found")));
+            to_chat(world, span_boldannounce(I18n.T(Tx.error_setting_up_jobs_no_job_datums)));
             return FALSE;
         }
 
@@ -1057,13 +1058,13 @@ public partial class datum_controller_subsystem_job : datum_controller_subsystem
             LOCATION_RPOCKET,
             LOCATION_BACKPACK,
             LOCATION_HANDS);
-        object where = await new_captain.equip_in_one_of_slots(paper as obj_item, slots, FALSE, indirect_action: TRUE) is var slot && Dm.truthy(slot) ? slot : I18n.T("at your feet");
+        object where = await new_captain.equip_in_one_of_slots(paper as obj_item, slots, FALSE, indirect_action: TRUE) is var slot && Dm.truthy(slot) ? slot : I18n.T(Tx.at_your_feet);
 
         if (Dm.truthy(acting_captain))
-            to_chat(new_captain, span_notice(I18n.T("Due to your position in the chain of command, you have been promoted to Acting Captain. You can find in important note about this [].", where)));
+            to_chat(new_captain, span_notice(I18n.T(Tx.due_to_your_position_in_the_chain, where)));
         else
         {
-            to_chat(new_captain, span_notice(I18n.T("You can find the code to obtain your spare ID from the secure safe on the Bridge [].", where)));
+            to_chat(new_captain, span_notice(I18n.T(Tx.you_can_find_the_code_to_obtain, where)));
             new_captain.add_mob_memory(typeof(datum_memory_key_captains_spare_code), Dm.named("safe_code", SSid_access.spare_id_safe_code));
         }
 

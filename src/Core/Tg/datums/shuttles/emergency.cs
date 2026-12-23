@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_shuttles_emergency;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class datum_map_template_shuttle_emergency : datum_map_template_s
         if (HAS_TRAIT(SSstation, STATION_TRAIT_SHUTTLE_SALE) && credit_cost > 0 && prob(15))
         {
             float discount_amount = round(rand(25, 80), 5);
-            name += I18n.T(" ([]% Discount!)", discount_amount);
+            name += I18n.T(Tx.discount, discount_amount);
             float discount_multiplier = 100 - discount_amount;
             credit_cost = ((credit_cost * discount_multiplier) / 100);
         }

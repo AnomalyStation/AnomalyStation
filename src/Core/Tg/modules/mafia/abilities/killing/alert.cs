@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_killing_alert;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,8 +39,8 @@ public partial class datum_mafia_ability_attack_visitors : datum_mafia_ability
     {
         if (attacker == host_role)
             return null;
-        host_role.send_message_to_player(span_userdanger(I18n.T("You have shot a visitor!")));
-        attacker.send_message_to_player(span_userdanger(I18n.T("You have visited the warden!")));
+        host_role.send_message_to_player(span_userdanger(I18n.T(Tx.you_have_shot_a_visitor)));
+        attacker.send_message_to_player(span_userdanger(I18n.T(Tx.you_have_visited_the_warden)));
         Waiting.NoSleep(attacker.kill(game, host_role, lynch: FALSE));
         return MAFIA_VISIT_INTERRUPTED;
     }

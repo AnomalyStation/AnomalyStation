@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wounds__wounds;
 
 namespace Anomaly.Core.Tg;
 
@@ -175,16 +176,16 @@ public partial class datum_wound : datum
 
         if (!Dm.truthy(silent) && !Dm.truthy(demoted))
         {
-            string msg = span_danger(I18n.T("[]'s [] []!", victim, limb.plaintext_zone, occur_text));
+            string msg = span_danger(I18n.T(Tx.s, victim, limb.plaintext_zone, occur_text));
             float vis_dist = COMBAT_MESSAGE_RANGE;
 
             if (severity > WOUND_SEVERITY_SEVERE)
             {
-                msg = I18n.T("<b>[]</b>", msg);
+                msg = I18n.T(Tx.text, msg);
                 vis_dist = DEFAULT_MESSAGE_RANGE;
             }
 
-            victim.visible_message(msg, span_userdanger(I18n.T("Your [] []!", limb.plaintext_zone, occur_text)), vision_distance: vis_dist);
+            victim.visible_message(msg, span_userdanger(I18n.T(Tx.your, limb.plaintext_zone, occur_text)), vision_distance: vis_dist);
             if (Dm.truthy(sound_effect))
                 playsound(limb.owner, sound_effect, sound_volume + (20 * severity), TRUE, falloff_exponent: SOUND_FALLOFF_EXPONENT + 2, ignore_walls: FALSE, falloff_distance: 0);
         }
@@ -600,7 +601,7 @@ public partial class datum_wound : datum
         // we can stomp on their dreams if we're already interacting with the patient or if their part is obscured
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, victim)))
         {
-            to_chat(user, span_warning(I18n.T("You're already interacting with []!", victim)));
+            to_chat(user, span_warning(I18n.T(Tx.youre_already_interacting_with, victim)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -777,7 +778,7 @@ public partial class datum_wound : datum
         object dot = null;
         dot = get_wound_description(user);
         if (HAS_TRAIT(this, TRAIT_WOUND_SCANNED))
-            dot = I18n.T("[][]", dot, span_notice(I18n.T("<br>There is a holo-image next to the wound that seems to contain indications for treatment.")));
+            dot = I18n.T(Tx.text_2, dot, span_notice(I18n.T(Tx.there_is_a_holo_image_next_to)));
 
         return dot;
     }
@@ -791,10 +792,10 @@ public partial class datum_wound : datum
         if (Dm.truthy(Dm.bitand(wound_flags, ACCEPTS_GAUZE)) && current_gauze != null)
         {
             object sling_condition = get_gauze_condition();
-            desc = I18n.T("[] [] is []fastened in a sling of []", victim.p_Their(), limb.plaintext_zone, sling_condition, current_gauze.name);
+            desc = I18n.T(Tx.is_fastened_in_a_sling_of, victim.p_Their(), limb.plaintext_zone, sling_condition, current_gauze.name);
         }
         else
-            desc = I18n.T("[] [] []", victim.p_Their(), limb.plaintext_zone, examine_desc);
+            desc = I18n.T(Tx.text_3, victim.p_Their(), limb.plaintext_zone, examine_desc);
 
         desc = Dm.text("[]", modify_desc_before_span(desc, user));
 
@@ -820,13 +821,13 @@ public partial class datum_wound : datum
         switch (severity)
         {
             case WOUND_SEVERITY_TRIVIAL:
-                return span_danger(I18n.T("It's suffering [] [].", a_or_from, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_danger(I18n.T(Tx.its_suffering, a_or_from, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
             case WOUND_SEVERITY_MODERATE:
-                return span_warning(I18n.T("It's suffering [] [].", a_or_from, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_warning(I18n.T(Tx.its_suffering, a_or_from, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
             case WOUND_SEVERITY_SEVERE:
-                return span_boldwarning(I18n.T("It's suffering [] []!", a_or_from, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_boldwarning(I18n.T(Tx.its_suffering_2, a_or_from, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
             case WOUND_SEVERITY_CRITICAL:
-                return span_boldwarning(I18n.T("It's suffering [] []!!", a_or_from, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
+                return span_boldwarning(I18n.T(Tx.its_suffering_3, a_or_from, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name)));
         }
         return null;
     }
@@ -847,13 +848,13 @@ public partial class datum_wound : datum
 
         float sw__1 = Dm.num(current_gauze.absorption_capacity);
         if (0 <= sw__1 && sw__1 <= 1.25f)
-            return I18n.T("just barely ");
+            return I18n.T(Tx.just_barely);
         if (1.25f <= sw__1 && sw__1 <= 2.75f)
-            return I18n.T("loosely ");
+            return I18n.T(Tx.loosely);
         if (2.75f <= sw__1 && sw__1 <= 4)
-            return I18n.T("mostly ");
+            return I18n.T(Tx.mostly);
         if (4 <= sw__1)
-            return I18n.T("tightly ");
+            return I18n.T(Tx.tightly);
         return null;
     }
 
@@ -862,8 +863,8 @@ public partial class datum_wound : datum
     public virtual object get_desc_intensity(object desc = null)
     {
         if (severity > WOUND_SEVERITY_MODERATE)
-            return span_bold(I18n.T("[]!", desc));
-        return I18n.T("[].", desc);
+            return span_bold(I18n.T(Tx.text_4, desc));
+        return I18n.T(Tx.text_5, desc);
     }
 
     /**
@@ -872,7 +873,7 @@ public partial class datum_wound : datum
     // tg: code/datums/wounds/_wounds.dm:717
     public virtual object get_scanner_description(mob user = null)
     {
-        return I18n.T("Type: []<br>Severity: []<br>Description: []<br>Recommended Treatment: []", name, severity_text(), desc, treat_text);
+        return I18n.T(Tx.type_severity_description_recommended_tr, name, severity_text(), desc, treat_text);
     }
 
     /**
@@ -885,11 +886,11 @@ public partial class datum_wound : datum
         for (float i = 1; i <= severity; i++)
             severity_text_formatted += "!";
 
-        string scanner_text = I18n.T("[] detected!<br>Risk: []<br>Description: []<br>", name, severity_text_formatted, Dm.truthy(simple_desc) ? simple_desc : desc);
+        string scanner_text = I18n.T(Tx.detected_risk_description, name, severity_text_formatted, Dm.truthy(simple_desc) ? simple_desc : desc);
         if (Dm.truthy(simple_treat_text))
-            scanner_text += I18n.T("<i>Treatment Guide: []</i><br>", simple_treat_text);
+            scanner_text += I18n.T(Tx.treatment_guide, simple_treat_text);
         if (Dm.truthy(homemade_treat_text))
-            scanner_text += I18n.T("<i>Homemade Remedies: []</i>", homemade_treat_text);
+            scanner_text += I18n.T(Tx.homemade_remedies, homemade_treat_text);
 
         return scanner_text;
     }
@@ -903,13 +904,13 @@ public partial class datum_wound : datum
         switch (severity)
         {
             case WOUND_SEVERITY_TRIVIAL:
-                return I18n.T("Trivial");
+                return I18n.T(Tx.trivial);
             case WOUND_SEVERITY_MODERATE:
-                return I18n.T("Moderate");
+                return I18n.T(Tx.moderate);
             case WOUND_SEVERITY_SEVERE:
-                return I18n.T("<b>Severe</b>");
+                return I18n.T(Tx.severe);
             case WOUND_SEVERITY_CRITICAL:
-                return I18n.T("<b>Critical</b>");
+                return I18n.T(Tx.critical);
         }
         return null;
     }

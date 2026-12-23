@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_charged_tesla_blast;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,8 +26,8 @@ public partial class datum_action_cooldown_spell_charged_beam_tesla : datum_acti
             if (Dm.truthy(target.can_block_magic(antimagic_flags)))
             {
                 target.visible_message(
-                    span_warning(I18n.T("[] absorbs the spell, remaining unharmed!", target)),
-                    span_userdanger(I18n.T("You absorb the spell, remaining unharmed!")));
+                    span_warning(I18n.T(Tx.absorbs_the_spell_remaining_unharmed, target)),
+                    span_userdanger(I18n.T(Tx.you_absorb_the_spell_remaining_unharmed)));
             }
             else
                 await target.electrocute_act(energy, "Lightning Bolt", flags: SHOCK_NOGLOVES);

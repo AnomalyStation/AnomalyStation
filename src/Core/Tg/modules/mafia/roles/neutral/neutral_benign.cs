@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_roles_neutral_neutral_benign;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_mafia_role_fugitive : datum_mafia_role
         if (game_status == MAFIA_ALIVE)
         {
             game.award_role(winner_award, this);
-            game.send_message(I18n.T("<span class='big comradio'>!! FUGITIVE VICTORY !!</span>"));
+            game.send_message(I18n.T(Tx.fugitive_victory));
         }
     }
 }

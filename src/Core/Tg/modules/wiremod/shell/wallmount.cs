@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_wallmount;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,13 +29,13 @@ public partial class obj_structure_wallmount_circuit : obj_structure
         datum_component_shell shell_comp = GetComponent(typeof(datum_component_shell)) as datum_component_shell;
         if (Dm.truthy(shell_comp.locked))
         {
-            balloon_alert(user, I18n.T("locked!"));
+            balloon_alert(user, I18n.T(Tx.locked));
             return ITEM_INTERACT_FAILURE;
         }
-        to_chat(user, span_notice(I18n.T("You start unsecuring the circuit box...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_unsecuring_the_circuit_box)));
         if (Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
         {
-            to_chat(user, span_notice(I18n.T("You unsecure the circuit box.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_unsecure_the_circuit_box)));
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
             await deconstruct(TRUE);
         }

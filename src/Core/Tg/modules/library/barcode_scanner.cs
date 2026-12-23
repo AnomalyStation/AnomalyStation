@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_barcode_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,13 +38,13 @@ public partial class obj_item_barcodescanner : obj_item
         switch (scan_mode)
         {
             case BARCODE_SCANNER_CHECKIN:
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Check in");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.check_in);
                 break;
             case BARCODE_SCANNER_CHECKOUT:
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Check out");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.check_out);
                 break;
             case BARCODE_SCANNER_INVENTORY:
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Add to inventory");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.add_to_inventory);
                 break;
         }
         return CONTEXTUAL_SCREENTIP_SET;
@@ -54,7 +55,7 @@ public partial class obj_item_barcodescanner : obj_item
     {
         if (held_item == this)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Toggle scanning mode");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.toggle_scanning_mode);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -74,7 +75,7 @@ public partial class obj_item_barcodescanner : obj_item
         obj_machinery_computer_libraryconsole_bookmanagement linked_computer = computer_ref?.resolve() as obj_machinery_computer_libraryconsole_bookmanagement;
         if (linked_computer == null)
         {
-            user.balloon_alert(user, I18n.T("not connected to computer!"));
+            user.balloon_alert(user, I18n.T(Tx.not_connected_to_computer));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -90,12 +91,12 @@ public partial class obj_item_barcodescanner : obj_item
                         continue;
                     Dm.remove(ref checkouts, checkout_ref);
                     linked_computer.checkout_update();
-                    balloon_alert(user, I18n.T("checked in"));
+                    balloon_alert(user, I18n.T(Tx.checked_in));
                     playsound(this, Dm.resource("sound/items/barcodebeep.ogg"), 20, FALSE);
                     return ITEM_INTERACT_SUCCESS;
                 }
 
-                user.balloon_alert(user, I18n.T("isn't checked out!"));
+                user.balloon_alert(user, I18n.T(Tx.isnt_checked_out));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -107,7 +108,7 @@ public partial class obj_item_barcodescanner : obj_item
                     datum_borrowbook maybe_ours = checkouts[checkout_ref] as datum_borrowbook;
                     if (Dm.truthy(target_book.book_data.compare(maybe_ours.book_data)))
                     {
-                        user.balloon_alert(user, I18n.T("already checked out!"));
+                        user.balloon_alert(user, I18n.T(Tx.already_checked_out));
                         return ITEM_INTERACT_BLOCKING;
                     }
                 }
@@ -116,11 +117,11 @@ public partial class obj_item_barcodescanner : obj_item
                     if (!Dm.truthy(target_book.book_data.compare(linked_computer.inventory[copy_ref] as datum_book_info)))
                         continue;
                     linked_computer.checking_out_book = target_book.book_data;
-                    balloon_alert(user, I18n.T("set for check out"));
+                    balloon_alert(user, I18n.T(Tx.set_for_check_out));
                     playsound(this, Dm.resource("sound/items/barcodebeep.ogg"), 20, FALSE);
                     return ITEM_INTERACT_SUCCESS;
                 }
-                user.balloon_alert(user, I18n.T("not in inventory!"));
+                user.balloon_alert(user, I18n.T(Tx.not_in_inventory));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -129,7 +130,7 @@ public partial class obj_item_barcodescanner : obj_item
                 datum_book_info our_copy = target_book.book_data.return_copy() as datum_book_info;
                 linked_computer.inventory[@ref(our_copy)] = our_copy;
                 linked_computer.inventory_update();
-                balloon_alert(user, I18n.T("added to inventory"));
+                balloon_alert(user, I18n.T(Tx.added_to_inventory));
                 playsound(this, Dm.resource("sound/items/barcodebeep.ogg"), 20, FALSE);
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -146,22 +147,22 @@ public partial class obj_item_barcodescanner : obj_item
             return dot;
         if (!Dm.truthy(computer_ref?.resolve()))
         {
-            balloon_alert(user, I18n.T("connect to computer!"));
+            balloon_alert(user, I18n.T(Tx.connect_to_computer));
             return dot;
         }
         switch (scan_mode)
         {
             case BARCODE_SCANNER_CHECKIN:
                 scan_mode = BARCODE_SCANNER_CHECKOUT;
-                balloon_alert(user, I18n.T("check-out mode"));
+                balloon_alert(user, I18n.T(Tx.check_out_mode));
                 break;
             case BARCODE_SCANNER_CHECKOUT:
                 scan_mode = BARCODE_SCANNER_INVENTORY;
-                balloon_alert(user, I18n.T("inventory adding mode"));
+                balloon_alert(user, I18n.T(Tx.inventory_adding_mode));
                 break;
             case BARCODE_SCANNER_INVENTORY:
                 scan_mode = BARCODE_SCANNER_CHECKIN;
-                balloon_alert(user, I18n.T("check-in mode"));
+                balloon_alert(user, I18n.T(Tx.check_in_mode));
                 break;
         }
         playsound(loc, Dm.resource("sound/items/click.ogg"), 20, TRUE);

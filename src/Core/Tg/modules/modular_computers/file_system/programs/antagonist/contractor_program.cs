@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_antagonist_contractor_program;
 
 namespace Anomaly.Core.Tg;
 
@@ -120,9 +121,9 @@ public partial class datum_computer_file_program_contract_uplink : datum_compute
                     if (user is mob_living_carbon_human H)
                     {
                         if (Dm.truthy(await H.put_in_hands(crystals)))
-                            to_chat(H, span_notice(I18n.T("Your payment materializes into your hands!")));
+                            to_chat(H, span_notice(I18n.T(Tx.your_payment_materializes_into_your_hand)));
                         else
-                            to_chat(user, span_notice(I18n.T("Your payment materializes onto the floor.")));
+                            to_chat(user, span_notice(I18n.T(Tx.your_payment_materializes_onto_the_floor)));
                     }
 
                     hub.contract_TC_payed_out += hub.contract_TC_to_redeem;

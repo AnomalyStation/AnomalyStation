@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_kheiral_cuffs;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_clothing_accessory_kheiral_cuffs : obj_item_clothi
     {
         var dot = (DmList)await base.examine(user, __extra);
         if (Dm.truthy(gps_enabled))
-            Dm.append(ref dot, span_notice(I18n.T("The cuff's GPS signal is on.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_cuffs_gps_signal_is_on)));
         return dot;
     }
 
@@ -141,22 +142,22 @@ public partial class obj_item_clothing_accessory_kheiral_cuffs : obj_item_clothi
     {
         if (!ishuman(user))
         {
-            user.visible_message(span_suicide(I18n.T("[] locks [] around their neck, wrinkles forming across their face. It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.locks_around_their_neck_wrinkles_forming, user, this, user.p_theyre())));
             return OXYLOSS;
         }
 
         var victim = (mob_living_carbon_human)user;
-        victim.visible_message(span_suicide(I18n.T("[] locks [] around their neck, wrinkles forming across their face. It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        victim.visible_message(span_suicide(I18n.T(Tx.locks_around_their_neck_wrinkles_forming, user, this, user.p_theyre())));
         for (float mult = 1; mult <= 5; mult++) // Rapidly age
         {
             if (!Dm.truthy(await do_after(victim, 0.5f * SECONDS))) // just to space out the aging, either way you still dust.
                 break;
             float before_age = Dm.num(victim.age);
             victim.age = Dm.round(Dm.num(victim.age) * 1.5f, 1);
-            to_chat(victim, span_danger(I18n.T("You age [] years!", Dm.num(victim.age) - before_age)));
+            to_chat(victim, span_danger(I18n.T(Tx.you_age_years, Dm.num(victim.age) - before_age)));
         }
 
-        to_chat(victim, span_danger(I18n.T("At the ripe age of [], your cells fail their cycle of mitosis, allowing the sands of time to wash over you.", victim.age)));
+        to_chat(victim, span_danger(I18n.T(Tx.at_the_ripe_age_of_your_cells, victim.age)));
         await victim.dust(TRUE, TRUE, TRUE);
         return MANUAL_SUICIDE;
     }

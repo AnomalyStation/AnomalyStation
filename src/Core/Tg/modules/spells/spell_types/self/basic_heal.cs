@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_basic_heal;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,8 +26,8 @@ public partial class datum_action_cooldown_spell_basic_heal : datum_action_coold
         object dot = await base.cast(cast_on);
         var living = (mob_living)cast_on;
         living.visible_message(
-            span_warning(I18n.T("A wreath of gentle light passes over []!", living)),
-            span_notice(I18n.T("You wreath yourself in healing light!")));
+            span_warning(I18n.T(Tx.a_wreath_of_gentle_light_passes_over, living)),
+            span_notice(I18n.T(Tx.you_wreath_yourself_in_healing_light)));
         float need_mob_update = FALSE;
         need_mob_update += Dm.num(await living.adjust_brute_loss(-brute_to_heal, updating_health: FALSE));
         need_mob_update += Dm.num(await living.adjust_fire_loss(-burn_to_heal, updating_health: FALSE));

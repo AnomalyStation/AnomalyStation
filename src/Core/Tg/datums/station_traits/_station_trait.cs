@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_station_traits__station_trait;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class datum_station_trait : datum
     // tg: code/datums/station_traits/_station_trait.dm:60
     public virtual object get_report()
     {
-        return I18n.T("<i>[]</i> - []", name, report_message);
+        return I18n.T(Tx.text, name, report_message);
     }
 
     /// Will attempt to revert the station trait, used by admins.

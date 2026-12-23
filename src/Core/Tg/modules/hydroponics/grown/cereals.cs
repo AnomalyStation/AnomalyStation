@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_cereals;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_item_food_grown_meatwheat : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/cereals.dm:111
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        user.visible_message(span_notice(I18n.T("[] crushes [] into meat.", user, this)), span_notice(I18n.T("You crush [] into something that resembles meat.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.crushes_into_meat, user, this)), span_notice(I18n.T(Tx.you_crush_into_something_that_resembles, this)));
         playsound(user, Dm.resource("sound/effects/blob/blobattack.ogg"), 50, TRUE);
         obj_item_food_meat_slab_meatwheat meaties = Dm.@new<obj_item_food_meat_slab_meatwheat>((object)null);
         (meaties.reagents as datum_reagents)?.set_all_reagents_purity(Dm.num(((obj_item_seeds)seed).get_reagent_purity()));

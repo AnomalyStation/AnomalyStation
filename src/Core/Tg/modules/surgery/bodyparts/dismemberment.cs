@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_bodyparts_dismemberment;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_item_bodypart : obj_item
         obj_item_bodypart affecting = limb_owner.get_bodypart(BODY_ZONE_CHEST) as obj_item_bodypart;
         await affecting.receive_damage(clamp(brute_dam / 2 * affecting.body_damage_coeff, 15, 50), clamp(burn_dam / 2 * affecting.body_damage_coeff, 0, 50), wound_bonus: CANT_WOUND); //Damage the chest based on limb's existing damage
         if (!Dm.truthy(silent))
-            limb_owner.visible_message(span_danger(I18n.T("<B>[]'s [] is violently dismembered!</B>", limb_owner, name)));
+            limb_owner.visible_message(span_danger(I18n.T(Tx.s_is_violently_dismembered, limb_owner, name)));
         Waiting.Detach(limb_owner.emote("scream")); // INVOKE_ASYNC
         playsound(limb_owner, Dm.resource("sound/effects/dismember.ogg"), 80, TRUE);
         await limb_owner.add_mood_event(Dm.text("dismembered_[]", body_zone), typeof(datum_mood_event_dismembered), this);
@@ -171,7 +172,7 @@ public partial class obj_item_bodypart : obj_item
                 {
                     if (Dm.truthy(mutation.limb_req) && Dm.eq(mutation.limb_req, body_zone))
                     {
-                        to_chat(phantom_owner, span_warning(I18n.T("You feel your [] deactivating from the loss of your []!", mutation, body_zone)));
+                        to_chat(phantom_owner, span_warning(I18n.T(Tx.you_feel_your_deactivating_from_the_loss, mutation, body_zone)));
                         await phantom_owner.dna.remove_mutation(mutation, mutation.sources);
                     }
                 }
@@ -332,7 +333,7 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
                 await pill.forceMove(this);
         }
 
-        name = I18n.T("[]'s head", owner.real_name);
+        name = I18n.T(Tx.s_head, owner.real_name);
 
         /// If our owner loses their head, update their name as their face ~cannot be seen~ does not exist anymore
         if (ishuman(owner))

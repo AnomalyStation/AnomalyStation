@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tcg_tcg;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,12 +73,12 @@ public partial class obj_item_tcgcard : obj_item
             return base.get_name_chaser(user, name_chaser);
         var data_holder = extract_datum() as datum_card;
 
-        Dm.append(ref name_chaser, I18n.T("Faction: []", data_holder.faction));
-        Dm.append(ref name_chaser, I18n.T("Cost: []", data_holder.summoncost));
-        Dm.append(ref name_chaser, I18n.T("Type: [] - []", data_holder.cardtype, data_holder.cardsubtype));
-        Dm.append(ref name_chaser, I18n.T("Power/Resolve: []/[]", data_holder.power, data_holder.resolve));
+        Dm.append(ref name_chaser, I18n.T(Tx.faction, data_holder.faction));
+        Dm.append(ref name_chaser, I18n.T(Tx.cost, data_holder.summoncost));
+        Dm.append(ref name_chaser, I18n.T(Tx.type, data_holder.cardtype, data_holder.cardsubtype));
+        Dm.append(ref name_chaser, I18n.T(Tx.power_resolve, data_holder.power, data_holder.resolve));
         if (Dm.truthy(data_holder.rules)) //This can sometimes be empty
-            Dm.append(ref name_chaser, I18n.T("Ruleset: []", data_holder.rules));
+            Dm.append(ref name_chaser, I18n.T(Tx.ruleset, data_holder.rules));
         Dm.append(ref name_chaser, Dm.list(Dm.text("[]", icon2html(get_cached_flat_icon(), user, extra_classes: "hugeicon"))));
 
         return name_chaser;
@@ -142,7 +143,7 @@ public partial class obj_item_tcgcard : obj_item
             name = template.name;
         }
         else
-            name = I18n.T("Trading Card");
+            name = I18n.T(Tx.trading_card);
         return dot;
     }
 
@@ -156,7 +157,7 @@ public partial class obj_item_tcgcard : obj_item
             desc = Dm.text("<i>[]</i>", template.desc);
         }
         else
-            desc = I18n.T("It's the back of a trading card... no peeking!");
+            desc = I18n.T(Tx.its_the_back_of_a_trading_card);
         return dot;
     }
 
@@ -196,7 +197,7 @@ public partial class obj_item_tcgcard : obj_item
             var old_deck = (obj_item_tcgcard_deck)tool;
             if (length(old_deck.contents) >= 30)
             {
-                to_chat(user, span_notice(I18n.T("This pile has too many cards for a regular deck!")));
+                to_chat(user, span_notice(I18n.T(Tx.this_pile_has_too_many_cards_for)));
                 return ITEM_INTERACT_BLOCKING;
             }
             await user.transferItemToLoc(this, old_deck);
@@ -234,11 +235,11 @@ public partial class obj_item_tcgcard : obj_item
     // tg: code/game/objects/items/tcg/tcg.dm:170
     public virtual void flip_card(mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("You turn the card over.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_turn_the_card_over)));
         if (!Dm.truthy(flipped))
         {
-            name = I18n.T("Trading Card");
-            desc = I18n.T("It's the back of a trading card... no peeking!");
+            name = I18n.T(Tx.trading_card);
+            desc = I18n.T(Tx.its_the_back_of_a_trading_card);
             icon_state = "cardback";
         }
         else
@@ -311,7 +312,7 @@ public partial class obj_item_tcgcard_deck : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("\\The [] has [] cards inside.", this, contents.len)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.has_cards_inside, this, contents.len)));
         return dot;
     }
 
@@ -374,7 +375,7 @@ public partial class obj_item_tcgcard_deck : obj_item
             return NONE;
         if (contents.len >= 30)
         {
-            to_chat(user, span_notice(I18n.T("This pile has too many cards for a regular deck!")));
+            to_chat(user, span_notice(I18n.T(Tx.this_pile_has_too_many_cards_for)));
             return ITEM_INTERACT_BLOCKING;
         }
         var new_card = (obj_item_tcgcard)tool;
@@ -402,8 +403,8 @@ public partial class obj_item_tcgcard_deck : obj_item
         await user.put_in_hands(drawn_card);
         drawn_card.flipped = flipped; //If it's a face down deck, it'll be drawn face down, if it's a face up pile you'll draw it face up.
         await drawn_card.update_icon_state();
-        user.visible_message(span_notice(I18n.T("[] draws a card from \\the []!", user, this)),
-            span_notice(I18n.T("You draw a card from \\the []!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.draws_a_card_from, user, this)),
+            span_notice(I18n.T(Tx.you_draw_a_card_from, this)));
         if (contents.len <= 1)
         {
             var final_card = contents[1] as obj_item_tcgcard;
@@ -427,8 +428,8 @@ public partial class obj_item_tcgcard_deck : obj_item
         if (user.active_storage != null)
             user.active_storage.hide_contents(user);
         if (Dm.truthy(visable))
-            user.visible_message(span_notice(I18n.T("[] shuffles \\the []!", user, this)),
-                span_notice(I18n.T("You shuffle \\the []!", this)));
+            user.visible_message(span_notice(I18n.T(Tx.shuffles, user, this)),
+                span_notice(I18n.T(Tx.you_shuffle, this)));
     }
 
     /**
@@ -495,12 +496,12 @@ public partial class obj_item_cardpack : obj_item
             //Makes a new card based of the series of the pack.
             Dm.@new<obj_item_tcgcard>(get_turf(user), series, template);
         }
-        to_chat(user, span_notice(I18n.T("Wow! Check out these cards!")));
+        to_chat(user, span_notice(I18n.T(Tx.wow_check_out_these_cards)));
         Dm.@new<obj_effect_decal_cleanable_wrapping>(get_turf(user));
         playsound(loc as atom, Dm.resource("sound/items/poster/poster_ripped.ogg"), 20, TRUE);
         if (prob(contains_coin))
         {
-            to_chat(user, span_notice(I18n.T("...and it came with a flipper, too!")));
+            to_chat(user, span_notice(I18n.T(Tx.and_it_came_with_a_flipper_too)));
             Dm.@new<obj_item_coin_thunderdome>(get_turf(user));
         }
         qdel(this);

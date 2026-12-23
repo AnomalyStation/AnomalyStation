@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_botlaunchpad;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,7 +57,7 @@ public partial class obj_machinery_botpad : obj_machinery
             return DmTask<object>.FromResult(NONE);
         obj_item_multitool multitool = tool as obj_item_multitool;
         multitool.set_buffer(this);
-        balloon_alert(user, I18n.T("saved to multitool buffer"));
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return DmTask<object>.FromResult(ITEM_INTERACT_SUCCESS);
     }
 
@@ -70,12 +71,12 @@ public partial class obj_machinery_botpad : obj_machinery
         {
             if (!isbot(robot))
             {
-                user.balloon_alert(user, I18n.T("unidentified life form on the pad!"));
+                user.balloon_alert(user, I18n.T(Tx.unidentified_life_form_on_the_pad));
                 return;
             }
             if (possible_bot != null)
             {
-                user.balloon_alert(user, I18n.T("too many bots on the pad!"));
+                user.balloon_alert(user, I18n.T(Tx.too_many_bots_on_the_pad));
                 return;
             }
             possible_bot = robot; // We don't change the launched_bot var here because we are not sure if there is another bot on the pad.
@@ -83,7 +84,7 @@ public partial class obj_machinery_botpad : obj_machinery
 
         if (!Dm.truthy(await use_energy(active_power_usage, force: FALSE)))
         {
-            balloon_alert(user, I18n.T("not enough energy!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_energy));
             return;
         }
         launched_bot = WEAKREF(possible_bot) as datum_weakref;
@@ -101,10 +102,10 @@ public partial class obj_machinery_botpad : obj_machinery
         atom our_bot = launched_bot?.resolve() as atom;
         if (our_bot == null)
         {
-            user.balloon_alert(user, I18n.T("no bots sent from the pad!"));
+            user.balloon_alert(user, I18n.T(Tx.no_bots_sent_from_the_pad));
             return;
         }
-        user.balloon_alert(user, I18n.T("bot sent back to pad"));
+        user.balloon_alert(user, I18n.T(Tx.bot_sent_back_to_pad));
         mob_living_basic_bot basic_bot = our_bot as mob_living_basic_bot;
         await basic_bot.summon_bot(this);
     }

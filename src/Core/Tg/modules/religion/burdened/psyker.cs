@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_burdened_psyker;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class obj_item_organ_brain_psyker : obj_item_organ_brain
             return;
         if (!SPT_PROB(2, seconds_per_tick))
             return;
-        to_chat(owner, span_userdanger(I18n.T("Your head hurts... It can't fit your brain!")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.your_head_hurts_it_cant_fit_your)));
         owner.adjust_disgust(33 * Dm.num(seconds_per_tick));
         await apply_organ_damage(5 * Dm.num(seconds_per_tick), 199);
     }
@@ -70,21 +71,21 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         if (Dm.eq(stat, DEAD) || get_bodypart(BODY_ZONE_HEAD) == null || get_bodypart(BODY_ZONE_HEAD) is obj_item_bodypart_head_psyker)
             return;
-        to_chat(this, span_userdanger(I18n.T("You feel unwell...")));
+        to_chat(this, span_userdanger(I18n.T(Tx.you_feel_unwell)));
         await sleep(5 * SECONDS);
         if (Dm.eq(stat, DEAD) || get_bodypart(BODY_ZONE_HEAD) == null)
             return;
-        to_chat(this, span_userdanger(I18n.T("You feel your skin ripping off!")));
+        to_chat(this, span_userdanger(I18n.T(Tx.you_feel_your_skin_ripping_off)));
         await emote("scream");
         await apply_damage(30, BRUTE, BODY_ZONE_HEAD);
         await sleep(5 * SECONDS);
         if (!Dm.truthy(await psykerize()))
         {
-            to_chat(this, span_warning(I18n.T("The transformation subsides...")));
+            to_chat(this, span_warning(I18n.T(Tx.the_transformation_subsides)));
             return;
         }
         await apply_damage(50, BRUTE, BODY_ZONE_HEAD);
-        to_chat(this, span_userdanger(I18n.T("Your head splits open! Your brain mutates!")));
+        to_chat(this, span_userdanger(I18n.T(Tx.your_head_splits_open_your_brain_mutates)));
         Dm.@new<obj_effect_gibspawner_generic>(drop_location(), this, get_blood_dna_list());
         await emote("scream");
     }
@@ -126,7 +127,7 @@ public partial class datum_religion_rites_nullrod_transformation : datum_religio
         datum_brain_trauma_special_burdened burden = human_user.has_trauma_type(typeof(datum_brain_trauma_special_burdened)) as datum_brain_trauma_special_burdened;
         if (burden == null || burden.burden_level < 9)
         {
-            to_chat(human_user, span_warning(I18n.T("You aren't burdened enough.")));
+            to_chat(human_user, span_warning(I18n.T(Tx.you_arent_burdened_enough)));
             return FALSE;
         }
         foreach (obj_item possible_rod in Dm.each<obj_item>(get_turf(religious_tool)))
@@ -137,7 +138,7 @@ public partial class datum_religion_rites_nullrod_transformation : datum_religio
                 return await base.perform_rite(user, religious_tool);
             }
         }
-        to_chat(human_user, span_warning(I18n.T("You need to place a null rod on [] to do this!", religious_tool)));
+        to_chat(human_user, span_warning(I18n.T(Tx.you_need_to_place_a_null_rod, religious_tool)));
         return FALSE;
     }
 
@@ -149,10 +150,10 @@ public partial class datum_religion_rites_nullrod_transformation : datum_religio
         transformation_target = null;
         if (QDELETED(null_rod) || null_rod.loc != get_turf(religious_tool))
         {
-            to_chat(user, span_warning(I18n.T("Your target left the altar!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_target_left_the_altar)));
             return FALSE;
         }
-        to_chat(user, span_warning(I18n.T("[] turns into a gun!", null_rod)));
+        to_chat(user, span_warning(I18n.T(Tx.turns_into_a_gun, null_rod)));
         await user.emote("smile");
         qdel(null_rod);
         Dm.@new<obj_item_gun_ballistic_revolver_chaplain>(get_turf(religious_tool));
@@ -214,8 +215,8 @@ public partial class obj_item_gun_ballistic_revolver_chaplain : obj_item_gun_bal
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         object dot = await base.suicide_act(user);
-        name = I18n.T("Habemus Papam");
-        desc = I18n.T("I announce to you a great joy.");
+        name = I18n.T(Tx.habemus_papam);
+        desc = I18n.T(Tx.i_announce_to_you_a_great_joy);
         return dot;
     }
 
@@ -231,7 +232,7 @@ public partial class obj_item_gun_ballistic_revolver_chaplain : obj_item_gun_bal
     {
         if (isammocasing(tool) || tool is obj_item_ammo_box)
         {
-            user.balloon_alert(user, I18n.T("no manual reloads!"));
+            user.balloon_alert(user, I18n.T(Tx.no_manual_reloads));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -246,16 +247,16 @@ public partial class obj_item_gun_ballistic_revolver_chaplain : obj_item_gun_bal
         datum_brain_trauma_special_burdened burden = user.has_trauma_type(typeof(datum_brain_trauma_special_burdened)) as datum_brain_trauma_special_burdened;
         if (Dm.truthy(needs_burden) && (burden == null || burden.burden_level < 9))
         {
-            to_chat(user, span_warning(I18n.T("You aren't burdened enough.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_arent_burdened_enough)));
             return;
         }
-        user.manual_emote(I18n.T("presses [] palms together...", user.p_their()));
+        user.manual_emote(I18n.T(Tx.presses_palms_together, user.p_their()));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return;
         }
-        await user.say(I18n.T("#Oh great [], give me the ammunition I need!", GLOB.deity), forced: "ammo prayer");
+        await user.say(I18n.T(Tx.oh_great_give_me_the_ammunition_i, GLOB.deity), forced: "ammo prayer");
         magazine.top_off();
         user.playsound_local(get_turf(this), Dm.resource("sound/effects/magic/magic_block_holy.ogg"), 50, TRUE);
         chamber_round();
@@ -304,11 +305,11 @@ public partial class datum_action_cooldown_spell_pointed_psychic_projection : da
         mob_living cast_on_living = cast_on as mob_living;
         if (Dm.truthy(cast_on_living.can_block_magic(antimagic_flags)))
         {
-            to_chat(cast_on_living, span_notice(I18n.T("Your mind feels weird, but it passes momentarily.")));
-            to_chat(owner, span_warning(I18n.T("The spell had no effect!")));
+            to_chat(cast_on_living, span_notice(I18n.T(Tx.your_mind_feels_weird_but_it_passes)));
+            to_chat(owner, span_warning(I18n.T(Tx.the_spell_had_no_effect)));
             return FALSE;
         }
-        to_chat(cast_on_living, span_userdanger(I18n.T("Your mind gets twisted!")));
+        to_chat(cast_on_living, span_userdanger(I18n.T(Tx.your_mind_gets_twisted)));
         await cast_on_living.emote("scream");
         await cast_on_living.apply_status_effect(typeof(datum_status_effect_psychic_projection), projection_duration);
         return TRUE;
@@ -405,7 +406,7 @@ public partial class datum_action_cooldown_spell_charged_psychic_booster : datum
         if (Dm.truthy(boosted))
             return dot;
         boosted = TRUE;
-        to_chat(owner, span_boldnotice(I18n.T("Your trigger fingers feel stronger.")));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.your_trigger_fingers_feel_stronger)));
         ADD_TRAIT(cast_on, TRAIT_DOUBLE_TAP, type);
         RegisterSignal(cast_on, COMSIG_PROJECTILE_FIRER_BEFORE_FIRE, nameof(modify_projectile));
         _addtimer(Dm.@new<datum_callback>(this, nameof(stop_effects)), effect_time, file: "code/modules/religion/burdened/psyker.dm", line: 367);
@@ -416,7 +417,7 @@ public partial class datum_action_cooldown_spell_charged_psychic_booster : datum
     public virtual void stop_effects()
     {
         boosted = FALSE;
-        to_chat(owner, span_danger(I18n.T("Your trigger fingers feel weaker.")));
+        to_chat(owner, span_danger(I18n.T(Tx.your_trigger_fingers_feel_weaker)));
         REMOVE_TRAIT(owner, TRAIT_DOUBLE_TAP, type);
         UnregisterSignal(owner, COMSIG_PROJECTILE_FIRER_BEFORE_FIRE);
     }

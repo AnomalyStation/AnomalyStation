@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_wizard_imposter;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,10 +33,10 @@ public partial class datum_antagonist_wizard_apprentice_imposter : datum_antagon
     // tg: code/modules/antagonists/wizard/wizard.dm:351
     public override async DmTask greet()
     {
-        to_chat(owner, I18n.T("<B>You are []'s apprentice! You are bound by magic contract to follow [] orders and help [] in accomplishing [] goals.",
+        to_chat(owner, I18n.T(Tx.you_are_s_apprentice_you_are_bound,
             master.current.real_name, master.p_their(), master.p_them(), master.p_their()));
         await owner.announce_objectives();
-        to_chat(owner, I18n.T("<B>Trick and confuse the crew to misdirect malice from your handsome original!</B>"));
+        to_chat(owner, I18n.T(Tx.trick_and_confuse_the_crew_to_misdirect));
         await owner.announce_objectives();
     }
 
@@ -67,7 +68,7 @@ public partial class datum_antagonist_wizard_apprentice_imposter : datum_antagon
         var objective = Dm.@new<datum_objective_protect>();
         objective.owner = owner;
         objective.target = master;
-        objective.explanation_text = I18n.T("Protect [], the wizard.", master.current.real_name);
+        objective.explanation_text = I18n.T(Tx.protect_the_wizard, master.current.real_name);
         objectives.Add(objective);
     }
 }

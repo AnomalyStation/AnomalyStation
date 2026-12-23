@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mecha_wreckage;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class obj_structure_mecha_wreckage : obj_structure
         if (ai_pilot != null)
             QDEL_NULL(ref ai_pilot);
         QDEL_LIST(crowbar_salvage);
-        visible_message(span_danger(I18n.T("[]'s superstructure folds in on itself, collapsing into a heap of unsalvageable scrap!", this)));
+        visible_message(span_danger(I18n.T(Tx.s_superstructure_folds_in_on_itself_coll, this)));
         playsound(this, Dm.resource("sound/effects/meteorimpact.ogg"), 100, TRUE);
         foreach (mob_living witness in Dm.each<mob_living>(range(2, this)))
             shake_camera(witness, 2, 1);
@@ -66,7 +67,7 @@ public partial class obj_structure_mecha_wreckage : obj_structure
         object dot = await base.examine(user, __extra);
         if (ai_pilot == null)
             return dot;
-        Dm.append(ref dot, span_notice(I18n.T("The AI recovery beacon is active.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_ai_recovery_beacon_is_active)));
         return dot;
     }
 
@@ -76,19 +77,19 @@ public partial class obj_structure_mecha_wreckage : obj_structure
         await base.welder_act(user, I);
         if (salvage_num <= 0 || !Dm.truthy(length(welder_salvage)))
         {
-            to_chat(user, span_notice(I18n.T("You don't see anything that can be cut with []!", I)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dont_see_anything_that_can_be, I)));
             return TRUE;
         }
         if (!Dm.truthy(await I.use_tool(this, user, 0, volume: 50)))
             return TRUE;
         if (prob(30))
         {
-            to_chat(user, span_notice(I18n.T("You fail to salvage anything valuable from []!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_fail_to_salvage_anything_valuable_fr, this)));
             return TRUE;
         }
         Type salvage_type = pick(welder_salvage) as Type;
         object N = Dm.@new(salvage_type, get_turf(user));
-        user.visible_message(span_notice(I18n.T("[] cuts [] from [].", user, N, this)), span_notice(I18n.T("You cut [] from [].", N, this)));
+        user.visible_message(span_notice(I18n.T(Tx.cuts_from, user, N, this)), span_notice(I18n.T(Tx.you_cut_from, N, this)));
         if (!isstack(N))
             Dm.remove(welder_salvage, salvage_type);
         salvage_num--;
@@ -101,11 +102,11 @@ public partial class obj_structure_mecha_wreckage : obj_structure
         await base.wirecutter_act(user, I);
         if (Dm.truthy(wires_removed))
         {
-            to_chat(user, span_notice(I18n.T("You don't see anything that can be cut with []!", I)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dont_see_anything_that_can_be, I)));
             return TRUE;
         }
         object N = Dm.@new<obj_item_stack_cable_coil>(get_turf(user), rand(1, 3));
-        user.visible_message(span_notice(I18n.T("[] cuts [] from [].", user, N, this)), span_notice(I18n.T("You cut [] from [].", N, this)));
+        user.visible_message(span_notice(I18n.T(Tx.cuts_from, user, N, this)), span_notice(I18n.T(Tx.you_cut_from, N, this)));
         wires_removed = TRUE;
         return TRUE;
     }
@@ -118,11 +119,11 @@ public partial class obj_structure_mecha_wreckage : obj_structure
         {
             obj S = pick(crowbar_salvage) as obj;
             await S.forceMove(user.drop_location() as atom);
-            user.visible_message(span_notice(I18n.T("[] pries [] from [].", user, S, this)), span_notice(I18n.T("You pry [] from [].", S, this)));
+            user.visible_message(span_notice(I18n.T(Tx.pries_from, user, S, this)), span_notice(I18n.T(Tx.you_pry_from, S, this)));
             Dm.remove(crowbar_salvage, S);
             return TRUE;
         }
-        to_chat(user, span_notice(I18n.T("You don't see anything that can be pried with []!", I)));
+        to_chat(user, span_notice(I18n.T(Tx.you_dont_see_anything_that_can_be_2, I)));
         return TRUE;
     }
 
@@ -137,17 +138,17 @@ public partial class obj_structure_mecha_wreckage : obj_structure
             return null;
         if (ai_pilot == null) //No AI in the wreck
         {
-            to_chat(user, span_warning(I18n.T("No AI backups found.")));
+            to_chat(user, span_warning(I18n.T(Tx.no_ai_backups_found)));
             return null;
         }
         cut_overlays(); //Remove the recovery beacon overlay
         await ai_pilot.forceMove(card); //Move the dead AI to the card.
         card.AI = ai_pilot;
         if (ai_pilot.client != null) //AI player is still in the dead AI and is connected
-            to_chat(ai_pilot, span_notice(I18n.T("The remains of your file system have been recovered on a mobile storage device.")));
+            to_chat(ai_pilot, span_notice(I18n.T(Tx.the_remains_of_your_file_system_have)));
         else //Give the AI a heads-up that it is probably going to get fixed.
-            ai_pilot.notify_revival(I18n.T("You have been recovered from the wreckage!"), source: card);
-        to_chat(user, Dm.text("[]: [] ([].exe) salvaged from [] and stored within local memory.", span_boldnotice(I18n.T("Backup files recovered")), ai_pilot.name, rand(1000, 9999), name));
+            ai_pilot.notify_revival(I18n.T(Tx.you_have_been_recovered_from_the_wreckag), source: card);
+        to_chat(user, Dm.text("[]: [] ([].exe) salvaged from [] and stored within local memory.", span_boldnotice(I18n.T(Tx.backup_files_recovered)), ai_pilot.name, rand(1000, 9999), name));
         ai_pilot = null;
         return null;
     }

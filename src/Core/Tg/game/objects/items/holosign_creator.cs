@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_holosign_creator;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class obj_item_holosign_creator : obj_item
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(signs))
             return dot;
-        Dm.append(ref dot, span_notice(I18n.T("It is currently maintaining <b>[]/[]</b> projections.", signs.len, max_signs)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_maintaining_projections, signs.len, max_signs)));
         return dot;
     }
 
@@ -62,12 +63,12 @@ public partial class obj_item_holosign_creator : obj_item
             return ITEM_INTERACT_BLOCKING;
         if (Dm.truthy(holocreator_busy))
         {
-            balloon_alert(user, I18n.T("busy making a hologram!"));
+            balloon_alert(user, I18n.T(Tx.busy_making_a_hologram));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.num(LAZYLEN(signs)) >= max_signs)
         {
-            balloon_alert(user, I18n.T("max capacity!"));
+            balloon_alert(user, I18n.T(Tx.max_capacity));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -116,7 +117,7 @@ public partial class obj_item_holosign_creator : obj_item
         {
             foreach (obj_structure_holosign hologram in Dm.each_cast<obj_structure_holosign>(signs.Copy()))
                 qdel(hologram);
-            balloon_alert(user, I18n.T("holograms cleared"));
+            balloon_alert(user, I18n.T(Tx.holograms_cleared));
         }
         return null;
     }
@@ -200,7 +201,7 @@ public partial class obj_item_holosign_creator_atmos : obj_item_holosign_creator
         if (Dm.truthy(clearview))
         {
             reset_hologram_transparency();
-            balloon_alert(user, I18n.T("turned off clearview"));
+            balloon_alert(user, I18n.T(Tx.turned_off_clearview));
             return null;
         }
         if (Dm.truthy(LAZYLEN(signs)))
@@ -208,7 +209,7 @@ public partial class obj_item_holosign_creator_atmos : obj_item_holosign_creator
             foreach (obj_structure_holosign_barrier_atmos hologram in Dm.each_cast<obj_structure_holosign_barrier_atmos>(signs.Copy()))
                 hologram.clearview_transparency();
             clearview = TRUE;
-            balloon_alert(user, I18n.T("turned on clearview"));
+            balloon_alert(user, I18n.T(Tx.turned_on_clearview));
             clearview_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(reset_hologram_transparency)), 40 * SECONDS, TIMER_STOPPABLE, file: "code/game/objects/items/holosign_creator.dm", line: 197);
         }
         return await base.attack_self_secondary(user, modifiers);
@@ -241,7 +242,7 @@ public partial class obj_item_holosign_creator_cyborg : obj_item_holosign_creato
 
             if (Dm.truthy(shock))
             {
-                to_chat(user, span_notice(I18n.T("You clear all active holograms, and reset your projector to normal.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_clear_all_active_holograms_and_reset)));
                 holosign_type = typeof(obj_structure_holosign_barrier_cyborg);
                 creation_time = 0.5f * SECONDS;
                 foreach (obj_structure_holosign hologram in Dm.each_cast<obj_structure_holosign>(signs?.Copy()))
@@ -251,7 +252,7 @@ public partial class obj_item_holosign_creator_cyborg : obj_item_holosign_creato
             }
             if (Dm.truthy(borg.emagged) && !Dm.truthy(shock))
             {
-                to_chat(user, span_warning(I18n.T("You clear all active holograms, and overload your energy projector!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_clear_all_active_holograms_and_overl)));
                 holosign_type = typeof(obj_structure_holosign_barrier_cyborg_hacked);
                 creation_time = 3 * SECONDS;
                 foreach (obj_structure_holosign hologram in Dm.each_cast<obj_structure_holosign>(signs?.Copy()))
@@ -262,7 +263,7 @@ public partial class obj_item_holosign_creator_cyborg : obj_item_holosign_creato
         }
         foreach (obj_structure_holosign hologram in Dm.each_cast<obj_structure_holosign>(signs?.Copy()))
             qdel(hologram);
-        balloon_alert(user, I18n.T("holograms cleared"));
+        balloon_alert(user, I18n.T(Tx.holograms_cleared));
         return null;
     }
 }

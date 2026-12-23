@@ -1,0 +1,12 @@
+# BandaStation: code/modules/food_and_drinks/machinery/coffeemaker.dm
+s-maintenance-hatch-is-open = Панель для обслуживания { CASE($a1, "gen") } открыта!
+# machine draft
+use-rmb-to-eject-a-stored-beaker = Используйте <b>ПКМ</b>, чтобы извлечь вставленную мензурку.
+# BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
+buzzes = { CAPITALIZE(CASE($a1, "nom")) } жужжит.
+# machine draft
+you-hear-a-faint-buzz = Вы слышите слабое жужжание.
+# machine draft
+cannot-find = { CAPITALIZE(CASE($a1, "nom")) } не может найти <b>{ $a2 }</b>!
+# machine draft
+malfunctions-spraying-chemicals-everywhe = { CAPITALIZE(CASE($a1, "nom")) } даёт сбой и разбрызгивает химикаты повсюду!

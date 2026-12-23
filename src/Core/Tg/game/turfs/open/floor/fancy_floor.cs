@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_floor_fancy_floor;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class turf_open_floor_wood : turf_open_floor
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("There's a few <b>screws</b> and a <b>small crack</b> visible.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_few_screws_and_a_small)));
         return dot;
     }
 
@@ -83,20 +84,20 @@ public partial class turf_open_floor_wood : turf_open_floor
             broken = FALSE;
             burnt = FALSE;
             if (Dm.truthy(user) && !Dm.truthy(silent))
-                to_chat(user, span_notice(I18n.T("You remove the broken planks.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_broken_planks)));
         }
         else
         {
             if (Dm.truthy(make_tile))
             {
                 if (Dm.truthy(user) && !Dm.truthy(silent))
-                    to_chat(user, span_notice(I18n.T("You unscrew the planks.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_unscrew_the_planks)));
                 await spawn_tile();
             }
             else
             {
                 if (Dm.truthy(user) && !Dm.truthy(silent))
-                    to_chat(user, span_notice(I18n.T("You forcefully pry off the planks, destroying them in the process.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_forcefully_pry_off_the_planks_destro)));
             }
         }
         return await make_plating(force_plating == null ? null : Dm.num(force_plating));
@@ -169,7 +170,7 @@ public partial class turf_open_floor_grass : turf_open_floor
         object dot = base.Initialize(mapload, __extra);
         spawniconchange();
         Waiting.NoSleep(AddElement(typeof(datum_element_diggable), typeof(obj_item_stack_ore_glass), 2, Dm.named("worm_chance", 50),
-            Dm.named("action_text", I18n.T("uproot")), Dm.named("action_text_third_person", I18n.T("uproots"))));
+            Dm.named("action_text", I18n.T(Tx.uproot)), Dm.named("action_text_third_person", I18n.T(Tx.uproots))));
         return dot;
     }
 
@@ -292,7 +293,7 @@ public partial class turf_open_floor_carpet : turf_open_floor
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("There's a <b>small crack</b> on the edge of it.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_small_crack_on_the_edge)));
         return dot;
     }
 

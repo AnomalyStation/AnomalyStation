@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_farm_animals_bee__bee;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class mob_living_basic_bee : mob_living_basic
         await holder.AddComponentFrom(SOURCE_EDIBLE_INNATE, typeof(datum_component_edible), reee, null, BEE_FOODGROUPS, 10, 0, Dm.list("bee"), null, 10);
         if (Dm.truthy(_listen_lookup?[COMSIG_LIVING_SCOOPED_UP]))
             _SendSignal(COMSIG_LIVING_SCOOPED_UP, Dm.list(this, picker, holder));
-        picker.visible_message(span_warning(I18n.T("[] scoops up []!", picker, this)));
+        picker.visible_message(span_warning(I18n.T(Tx.scoops_up, picker, this)));
         await picker.put_in_hands(holder);
     }
 
@@ -76,7 +77,7 @@ public partial class mob_living_basic_bee : mob_living_basic
         object dot = await base.examine(user, __extra);
 
         if (beehome == null)
-            Dm.append(ref dot, span_warning(I18n.T("This bee is homeless!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_bee_is_homeless)));
         return dot;
     }
 
@@ -332,7 +333,7 @@ public partial class obj_item_queen_bee : obj_item
             if (queen?.beegent != null)
                 Waiting.NoSleep(new_bee.queen.assign_reagent(queen.beegent)); //Bees use the global singleton instances of reagents, so we don't need to worry about one bee being deleted and her copies losing their reagents.
             Waiting.NoSleep(user.put_in_active_hand(new_bee));
-            user.visible_message(span_notice(I18n.T("[] injects [] with royal bee jelly, causing it to split into two bees, MORE BEES!", user, this)), span_warning(I18n.T("You inject [] with royal bee jelly, causing it to split into two bees, MORE BEES!", this)));
+            user.visible_message(span_notice(I18n.T(Tx.injects_with_royal_bee_jelly_causing_it, user, this)), span_warning(I18n.T(Tx.you_inject_with_royal_bee_jelly_causing, this)));
             return;
         }
         datum_reagent chemical = needle_reagents.get_master_reagent() as datum_reagent;
@@ -340,31 +341,31 @@ public partial class obj_item_queen_bee : obj_item
             return;
         if (!Dm.truthy(Dm.bitand(chemical.chemical_flags, REAGENT_CAN_BE_SYNTHESIZED)))
         {
-            to_chat(user, span_warning(I18n.T("[] cannot be inserted into a bee's genome!", chemical.name)));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_be_inserted_into_a_bees_genome, chemical.name)));
             return;
         }
         if (chemical.type == queen.beegent?.type)
         {
-            to_chat(user, span_warning(I18n.T("[] already has this chemical!", queen)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_this_chemical, queen)));
             return;
         }
         if (!Dm.truthy(needle_reagents.has_reagent(chemical.type, 5)))
         {
-            to_chat(user, span_warning(I18n.T("You don't have enough units of that chemical to modify the bee's DNA!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_enough_units_of_that)));
             return;
         }
         Waiting.NoSleep(needle_reagents.remove_reagent(chemical.type, 5));
         // GLOB.chemical_reagents_list[chemical.type]: the reagent type's prototype stands in for the entry (the header's GAP)
         datum_reagent bee_chem = Dm.initial(chemical.type, (datum_reagent p) => p);
         Waiting.NoSleep(queen.assign_reagent(bee_chem));
-        user.visible_message(span_warning(I18n.T("[] injects []'s genome with [], mutating its DNA!", user, this, chemical.name)), span_warning(I18n.T("You inject []'s genome with [], mutating its DNA!", this, chemical.name)));
+        user.visible_message(span_warning(I18n.T(Tx.injects_s_genome_with_mutating_its_dna, user, this, chemical.name)), span_warning(I18n.T(Tx.you_inject_s_genome_with_mutating_its, this, chemical.name)));
         name = queen.name;
     }
 
     // tg: code/modules/mob/living/basic/farm_animals/bee/_bee.dm:302
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] eats []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.eats_it_looks_like_trying_to_commit, user, this, user.p_theyre())));
         await user.say("IT'S HIP TO EAT BEES!");
         qdel(this);
         return TOXLOSS;
@@ -433,7 +434,7 @@ public partial class obj_item_trash_bee : obj_item_trash
     {
         if (!Dm.eq(injector.revive_type, SENTIENCE_ORGANIC))
         {
-            balloon_alert(user, I18n.T("invalid creature!"));
+            balloon_alert(user, I18n.T(Tx.invalid_creature));
             return null;
         }
         mob_living_basic_bee revived_bee = Dm.@new(bee_type, drop_location()) as mob_living_basic_bee;

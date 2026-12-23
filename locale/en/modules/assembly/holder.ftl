@@ -1,0 +1,9 @@
+assembly = { $a1 }-{ $a2 } assembly
+not-attachable = not attachable!
+too-many-assemblies = too many assemblies!
+cant-attach-another-of-that = can't attach another of that!
+part-attached = part attached
+text = { $a1 }-
+assembly-2 = {" "}assembly
+disassembled = disassembled
+part-missing = part missing!

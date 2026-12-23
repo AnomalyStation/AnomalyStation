@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_cursed;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class datum_status_effect_slot_machine_curse : datum_status_effec
 
         if (Dm.truthy(monologuing))
         {
-            to_chat(owner, span_warning(I18n.T("Your arm is resisting your attempts to pull the lever!"))); // listening to kitschy monologues to postpone your powergaming is the true curse here.
+            to_chat(owner, span_warning(I18n.T(Tx.your_arm_is_resisting_your_attempts_to))); // listening to kitschy monologues to postpone your powergaming is the true curse here.
             return SLOT_MACHINE_USE_POSTPONE;
         }
         return null;
@@ -90,45 +91,45 @@ public partial class datum_status_effect_slot_machine_curse : datum_status_effec
                 await affecting.force_wound_upwards(typeof(datum_wound_burn_flesh_severe_cursed_brand), wound_source: "curse of the slot machine");
             }
 
-            Dm.append(ref messages, span_boldwarning(I18n.T("Your hand burns, and you quickly let go of the lever! You feel a little sick as the nerves deaden in your hand...")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("Some smoke appears to be coming out of your hand now, but it's not too bad...")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("Fucking stupid machine.")));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.your_hand_burns_and_you_quickly_let)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.some_smoke_appears_to_be_coming_out)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.fucking_stupid_machine)));
         }
         else if (curse_count == 2)
         {
-            Dm.append(ref messages, span_boldwarning(I18n.T("The machine didn't burn you this time, it must be some arcane work of the brand recognizing a source...")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("Blisters and boils start to appear over your skin. Each one hissing searing hot steam out of its own pocket...")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("You understand that the machine tortures you with its simplistic allure. It can kill you at any moment, but it derives a sick satisfaction at forcing you to keep going.")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("If you could get away from here, you might be able to live with some medical supplies. Is it too late to stop now?")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("As you shut your eyes to dwell on this conundrum, the brand surges in pain. You shudder to think what might happen if you go unconscious.")));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.the_machine_didnt_burn_you_this_time)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.blisters_and_boils_start_to_appear_over)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.you_understand_that_the_machine_tortures)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.if_you_could_get_away_from_here)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.as_you_shut_your_eyes_to_dwell)));
         }
         else if (curse_count == 3)
         {
             await owner.emote("cough");
-            Dm.append(ref messages, span_boldwarning(I18n.T("Your throat becomes to feel like it's slowly caking up with sand and dust. You eject the contents of the back of your throat onto your sleeve.")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("It is sand. Crimson red. You've never felt so thirsty in your life, yet you don't trust your own hand to carry the glass to your lips.")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("You get the sneaking feeling that if someone else were to win, that it might clear your curse too. Saving your life is a noble cause.")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("Of course, you might have to not speak on the nature of this machine, in case they scamper off to leave you to die.")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("Is it truly worth it to condemn someone to this fate to cure the manifestation of your own hedonistic urges? You'll have to decide quickly.")));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.your_throat_becomes_to_feel_like_its)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.it_is_sand_crimson_red_youve_never)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.you_get_the_sneaking_feeling_that_if)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.of_course_you_might_have_to_not)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.is_it_truly_worth_it_to_condemn)));
         }
         else if (curse_count == 4)
         {
-            Dm.append(ref messages, span_boldwarning(I18n.T("A migraine swells over your head as your thoughts become hazy. Your hand desperately inches closer towards the slot machine for one final pull...")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("The ultimate test of mind over matter. You can jerk your own muscle back in order to prevent a terrible fate, but your life already is worth so little now.")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("This is what they want, is it not? To witness your failure against itself? The compulsion carries you forward as a sinking feeling of dread fills your stomach.")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("Paradoxically, where there is hopelessness, there is elation. Elation at the fact that there's still enough power in you for one more pull.")));
-            Dm.append(ref messages, span_boldwarning(I18n.T("Your legs desperate wish to jolt away on the thought of running away from this wretched machination, but your own arm remains complacent in the thought of seeing spinning wheels.")));
-            Dm.append(ref messages, span_userdanger(I18n.T("The toll has already been exacted. There is no longer death on 'your' terms. Is your dignity worth more than your life?")));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.a_migraine_swells_over_your_head_as)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.the_ultimate_test_of_mind_over_matter)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.this_is_what_they_want_is_it)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.paradoxically_where_there_is_hopelessnes)));
+            Dm.append(ref messages, span_boldwarning(I18n.T(Tx.your_legs_desperate_wish_to_jolt_away)));
+            Dm.append(ref messages, span_userdanger(I18n.T(Tx.the_toll_has_already_been_exacted_there)));
         }
         else if (curse_count >= 5)
         {
             if (max_curse_count != DEFAULT_MAX_CURSE_COUNT) // this probably will only happen through admin schenanigans letting people stack up infinite curses or something
             {
-                to_chat(owner, span_boldwarning(I18n.T("Do you <i>still</i> think you're in control?")));
+                to_chat(owner, span_boldwarning(I18n.T(Tx.do_you_still_think_youre_in_control)));
                 return;
             }
 
-            to_chat(owner, span_userdanger(I18n.T("Why couldn't I get one more try?!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.why_couldnt_i_get_one_more_try)));
             owner.investigate_log(Dm.text("has been gibbed by the cursed status effect after accumulating [] curses.", curse_count), INVESTIGATE_DEATHS);
             await owner.gib(DROP_ALL_REMAINS);
             qdel(this);
@@ -156,8 +157,8 @@ public partial class datum_status_effect_slot_machine_curse : datum_status_effec
         }
 
         owner.visible_message(
-            span_notice(I18n.T("The smoke slowly clears from []...", owner.name)),
-            span_notice(I18n.T("Your skin finally settles down and your throat no longer feels as dry... The brand disappearing confirms that the curse has been lifted.")));
+            span_notice(I18n.T(Tx.the_smoke_slowly_clears_from, owner.name)),
+            span_notice(I18n.T(Tx.your_skin_finally_settles_down_and_your)));
         qdel(this);
     }
 
@@ -172,7 +173,7 @@ public partial class datum_status_effect_slot_machine_curse : datum_status_effec
             return;
         }
 
-        to_chat(owner, span_userdanger(I18n.T("As your body crumbles, you feel the curse of the slot machine surge through your body!")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.as_your_body_crumbles_you_feel_the)));
         damage_chance += 75; //ruh roh raggy
     }
 

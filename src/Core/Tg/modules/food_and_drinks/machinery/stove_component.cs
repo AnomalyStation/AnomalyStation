@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_stove_component;
 
 namespace Anomaly.Core.Tg;
 
@@ -156,13 +157,13 @@ public partial class datum_component_stove : datum_component
             turn_off();
         else if (Dm.truthy(Dm.bitand(real_parent.machine_stat, BROKEN | NOPOWER)))
         {
-            real_parent.balloon_alert_to_viewers(I18n.T("no power!"));
+            real_parent.balloon_alert_to_viewers(I18n.T(Tx.no_power));
             return;
         }
         else
             turn_on();
 
-        real_parent.balloon_alert_to_viewers(I18n.T("burners []", Dm.truthy(on) ? I18n.T("on") : I18n.T("off")));
+        real_parent.balloon_alert_to_viewers(I18n.T(Tx.burners, Dm.truthy(on) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
         playsound(real_parent, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
         playsound(real_parent, Dm.truthy(on) ? Dm.resource("sound/items/tools/welderactivate.ogg") : Dm.resource("sound/items/tools/welderdeactivate.ogg"), 15, TRUE);
     }
@@ -187,14 +188,14 @@ public partial class datum_component_stove : datum_component
             return null;
         if (container != null)
         {
-            to_chat(user, span_warning(I18n.T("You wouldn't dare try to cook two things on the same stove simultaneously. What if it cross contaminates?")));
+            to_chat(user, span_warning(I18n.T(Tx.you_wouldnt_dare_try_to_cook_two)));
             return COMPONENT_NO_AFTERATTACK;
         }
 
         if (Dm.truthy(Waiting.NoSleep(user.transferItemToLoc(attacking_item, parent))))
         {
             add_container(attacking_item, user);
-            to_chat(user, span_notice(I18n.T("You put [] onto [].", attacking_item, parent)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_onto, attacking_item, parent)));
         }
         return COMPONENT_NO_AFTERATTACK;
     }
@@ -253,7 +254,7 @@ public partial class datum_component_stove : datum_component
     [SignalHandler]
     public virtual void on_examine(obj_machinery source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("You can turn the stovetop burners [] with <i>right click</i>.", Dm.truthy(on) ? I18n.T("off") : I18n.T("on"))));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_can_turn_the_stovetop_burners_with, Dm.truthy(on) ? I18n.T(Tx.off) : I18n.T(Tx.on))));
     }
 
     // tg: code/modules/food_and_drinks/machinery/stove_component.dm:201

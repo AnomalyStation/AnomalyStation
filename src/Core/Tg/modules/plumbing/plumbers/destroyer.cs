@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers_destroyer;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,8 +34,8 @@ public partial class obj_machinery_plumbing_disposer : obj_machinery_plumbing
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It is disposing []u reagents per second.", disposal_rate)));
-        Dm.append(ref dot, span_notice(I18n.T("Use hand to change disposal rate.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_disposing_u_reagents_per_second, disposal_rate)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_hand_to_change_disposal_rate)));
         return dot;
     }
 

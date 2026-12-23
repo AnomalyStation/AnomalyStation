@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_dynamic_dynamic;
 
 namespace Anomaly.Core.Tg;
 
@@ -458,7 +459,7 @@ public partial class datum_controller_subsystem_dynamic : datum_controller_subsy
         {
             message_admins(Dm.text("Midround ([]): [] has been selected for [].", range, ADMIN_LOOKUPFLW(selected.current), picked_ruleset.config_tag));
             log_dynamic(Dm.text("Midround ([]): [] has been selected for [].", range, key_name(selected.current), picked_ruleset.config_tag));
-            notify_ghosts(I18n.T("[] has been picked for []!", selected.name, picked_ruleset.config_tag), source: selected.current);
+            notify_ghosts(I18n.T(Tx.has_been_picked_for, selected.name, picked_ruleset.config_tag), source: selected.current);
         }
         // Clean up unused rulesets
         QDEL_LIST(rulesets_weighted);
@@ -556,7 +557,7 @@ public partial class datum_controller_subsystem_dynamic : datum_controller_subsy
         {
             message_admins(Dm.text("Midround (forced): [] has been selected for [].", ADMIN_LOOKUPFLW(selected.current), running.config_tag));
             log_dynamic(Dm.text("Midround (forced): [] has been selected for [].", key_name(selected.current), running.config_tag));
-            notify_ghosts(I18n.T("[] has been picked for []!", selected.name, running.config_tag), source: selected.current);
+            notify_ghosts(I18n.T(Tx.has_been_picked_for, selected.name, running.config_tag), source: selected.current);
         }
         return TRUE;
     }

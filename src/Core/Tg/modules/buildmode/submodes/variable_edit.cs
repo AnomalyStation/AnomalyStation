@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_variable_edit;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,8 +28,8 @@ public partial class datum_buildmode_mode_varedit : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Right Mouse Button on buildmode button\n[] -> Left Mouse Button on turf/obj/mob\n[] -> Right Mouse Button on turf/obj/mob",
-                span_bold(I18n.T("Select var(type) & value")), span_bold(I18n.T("Set var(type) & value")), span_bold(I18n.T("Reset var's value"))))));
+            I18n.T(Tx.right_mouse_button_on_buildmode_button_l,
+                span_bold(I18n.T(Tx.select_var_type_value)), span_bold(I18n.T(Tx.set_var_type_value)), span_bold(I18n.T(Tx.reset_vars_value))))));
     }
 
     // tg: code/modules/buildmode/submodes/variable_edit.dm:19
@@ -42,7 +43,7 @@ public partial class datum_buildmode_mode_varedit : datum_buildmode_mode
     // tg: code/modules/buildmode/submodes/variable_edit.dm:25
     public override async DmTask change_settings(client c = null)
     {
-        varholder = await tgui_input_text(c, I18n.T("Enter variable name:"), I18n.T("Name"), "name");
+        varholder = await tgui_input_text(c, I18n.T(Tx.enter_variable_name), I18n.T(Tx.name), "name");
         if (varholder == null || bm_gone())
             return;
 
@@ -55,7 +56,7 @@ public partial class datum_buildmode_mode_varedit : datum_buildmode_mode
         if (temp_value["class"] == null)
         {
             Reset();
-            to_chat(c, span_notice(I18n.T("Variable unset.")));
+            to_chat(c, span_notice(I18n.T(Tx.variable_unset)));
             return;
         }
         valueholder = temp_value["value"];
@@ -68,7 +69,7 @@ public partial class datum_buildmode_mode_varedit : datum_buildmode_mode
 
         if (varholder == null)
         {
-            to_chat(c, span_warning(I18n.T("Choose a variable to modify first.")));
+            to_chat(c, span_warning(I18n.T(Tx.choose_a_variable_to_modify_first)));
             return null;
         }
         var target = @object as datum;
@@ -83,13 +84,13 @@ public partial class datum_buildmode_mode_varedit : datum_buildmode_mode
                     return null;
                 if (Dm.eq(await target.vv_edit_var(varholder, valueholder), FALSE))
                 {
-                    to_chat(c, span_warning(I18n.T("Your edit was rejected by the object.")));
+                    to_chat(c, span_warning(I18n.T(Tx.your_edit_was_rejected_by_the_object)));
                     return null;
                 }
                 log_admin(Dm.text("Build Mode: [] modified []'s [] to []", key_name(c), (target as atom)?.name, varholder, valueholder));
             }
             else
-                to_chat(c, span_warning(I18n.T("[] does not have a var called '[]'", Dm.initial(target as atom, (atom p) => p.name), varholder)));
+                to_chat(c, span_warning(I18n.T(Tx.does_not_have_a_var_called, Dm.initial(target as atom, (atom p) => p.name), varholder)));
         }
         if (Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK)))
         {
@@ -100,13 +101,13 @@ public partial class datum_buildmode_mode_varedit : datum_buildmode_mode
                 object reset_value = Dm.initial(target, varname);
                 if (Dm.eq(await target.vv_edit_var(varholder, reset_value), FALSE))
                 {
-                    to_chat(c, span_warning(I18n.T("Your edit was rejected by the object.")));
+                    to_chat(c, span_warning(I18n.T(Tx.your_edit_was_rejected_by_the_object)));
                     return null;
                 }
                 log_admin(Dm.text("Build Mode: [] modified []'s [] to []", key_name(c), (target as atom)?.name, varholder, reset_value));
             }
             else
-                to_chat(c, span_warning(I18n.T("[] does not have a var called '[]'", Dm.initial(target as atom, (atom p) => p.name), varholder)));
+                to_chat(c, span_warning(I18n.T(Tx.does_not_have_a_var_called, Dm.initial(target as atom, (atom p) => p.name), varholder)));
         }
         return null;
     }

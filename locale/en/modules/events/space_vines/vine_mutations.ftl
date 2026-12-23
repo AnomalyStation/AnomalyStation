@@ -1,0 +1,11 @@
+you-are-pricked-by-thorns-and-feel = You are pricked by thorns and feel a strange sensation.
+you-accidentally-touch-the-vine-and-feel = You accidentally touch the vine and feel a strange sensation.
+is-brutally-threshed-by = { $a1 } is brutally threshed by { $a2 }!
+you-are-brutally-threshed-by = You are brutally threshed by { $a1 }!
+is-nailed-by-a-sharp-thorn = { $a1 } is nailed by a sharp thorn!
+you-are-nailed-by-a-sharp-thorn = You are nailed by a sharp thorn!
+is-lacerated-by-an-outburst-of-vines = { $a1 } is lacerated by an outburst of vines!
+you-are-lacerated-by-an-outburst-of = You are lacerated by an outburst of vines!
+is-smashed-by-a-large-vine = { $a1 } is smashed by a large vine!
+you-are-smashed-by-a-large-vine = You are smashed by a large vine!
+you-cut-yourself-on-the-thorny-vines = You cut yourself on the thorny vines.

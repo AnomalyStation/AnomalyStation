@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_deathmatch_deathmatch_lobby;
 
 namespace Anomaly.Core.Tg;
 
@@ -87,7 +88,7 @@ public partial class datum_deathmatch_lobby
             return null;
         if (Dm.truthy(map.template_in_use))
         {
-            to_chat(get_mob_by_ckey(host), span_warning(I18n.T("This map is currently loading for another lobby. Please wait until that other map finishes loading. It would be a disaster if these two mixed up.")));
+            to_chat(get_mob_by_ckey(host), span_warning(I18n.T(Tx.this_map_is_currently_loading_for_anothe)));
             return null;
         }
         playing = DEATHMATCH_PRE_PLAYING;
@@ -97,7 +98,7 @@ public partial class datum_deathmatch_lobby
         location = await map.lazy_load() as datum_turf_reservation;
         if (location == null)
         {
-            to_chat(get_mob_by_ckey(host), span_warning(I18n.T("Couldn't reserve/load a map location (all locations used?), try again later, or contact a coder.")));
+            to_chat(get_mob_by_ckey(host), span_warning(I18n.T(Tx.couldnt_reserve_load_a_map_location_all)));
             playing = FALSE;
             map.template_in_use = FALSE;
             UnregisterSignal(map, COMSIG_LAZY_TEMPLATE_LOADED);
@@ -160,13 +161,13 @@ public partial class datum_deathmatch_lobby
         playing = DEATHMATCH_PLAYING;
         _addtimer(Dm.@new<datum_callback>(this, nameof(game_took_too_long)), Dm.initial(map, (datum_lazy_template_deathmatch p) => p.automatic_gameend_time), file: DM_FILE, line: 128);
         log_game(Dm.text("Deathmatch game [] started.", host));
-        announce(span_reallybig(I18n.T("GO!")));
+        announce(span_reallybig(I18n.T(Tx.go)));
         if (Dm.length(modifiers) != 0)
         {
             DmList modifier_names = Dm.list();
             foreach (object modifier_path in Dm.each(modifiers))
                 Dm.append(modifier_names, uppertext(Dm.str(Dm.initial(modifier_path, (datum_deathmatch_modifier p) => p.name))));
-            announce(span_boldnicegreen(I18n.T("THIS MATCH MODIFIERS: [].", english_list(modifier_names, and_text: " ,"))));
+            announce(span_boldnicegreen(I18n.T(Tx.this_match_modifiers, english_list(modifier_names, and_text: " ,"))));
         }
         return TRUE;
     }
@@ -223,7 +224,7 @@ public partial class datum_deathmatch_lobby
     {
         if (location == null || QDELING(this))
             return;
-        announce(span_reallybig(I18n.T("The players have took too long! Game ending!")));
+        announce(span_reallybig(I18n.T(Tx.the_players_have_took_too_long_game)));
         Waiting.Detach(end_game());
     }
 
@@ -232,7 +233,7 @@ public partial class datum_deathmatch_lobby
     {
         if (QDELING(this) || Dm.truthy(playing))
             return;
-        announce(span_warning(I18n.T("Lobby ([]) was closed due to not starting after 5 minutes, being potentially AFK. Please be faster next time.", host)));
+        announce(span_warning(I18n.T(Tx.lobby_was_closed_due_to_not_starting, host)));
         GLOB.deathmatch_game.remove_lobby(host);
     }
 
@@ -249,7 +250,7 @@ public partial class datum_deathmatch_lobby
                 winner = winner_info["mob"] as mob; //only one should remain anyway but incase of a draw
         }
 
-        announce(span_reallybig(I18n.T("THE GAME HAS ENDED.<BR>THE WINNER IS: [].", winner != null ? winner.real_name : "no one")));
+        announce(span_reallybig(I18n.T(Tx.the_game_has_ended_the_winner_is, winner != null ? winner.real_name : "no one")));
 
         foreach (object ckey in Dm.each(players))
         {
@@ -308,7 +309,7 @@ public partial class datum_deathmatch_lobby
         if (ghost != null)
             add_observer(ghost, Dm.eq(host, ckey) ? TRUE : FALSE);
 
-        announce(span_reallybig(I18n.T("[] HAS DIED.<br>[] REMAIN.", player.real_name, Dm.length(players))));
+        announce(span_reallybig(I18n.T(Tx.has_died_remain, player.real_name, Dm.length(players))));
 
         if (!Dm.truthy(gibbed) && !QDELING(player) && !isdead(player))
         {
@@ -582,7 +583,7 @@ public partial class datum_deathmatch_lobby
                     return FALSE;
                 if (map.min_players > Dm.length(players))
                 {
-                    to_chat(user, span_warning(I18n.T("Not enough players to start yet.")));
+                    to_chat(user, span_warning(I18n.T(Tx.not_enough_players_to_start_yet)));
                     return FALSE;
                 }
                 await start_game();

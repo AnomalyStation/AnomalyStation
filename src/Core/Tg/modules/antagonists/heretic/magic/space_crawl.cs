@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_space_crawl;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class datum_action_cooldown_spell_jaunt_space_crawl : datum_actio
         if (is_valid_turf())
             return TRUE;
         if (Dm.truthy(feedback))
-            to_chat(owner, span_warning(I18n.T("You must stand in space, or an outdoor area with low pressure!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_must_stand_in_space_or_an)));
         return FALSE;
     }
 
@@ -94,7 +95,7 @@ public partial class datum_action_cooldown_spell_jaunt_space_crawl : datum_actio
         if (!Dm.truthy(dot))
         {
             await reset_spell_cooldown();
-            to_chat(jaunter, span_warning(I18n.T("You are unable to space crawl!")));
+            to_chat(jaunter, span_warning(I18n.T(Tx.you_are_unable_to_space_crawl)));
         }
         return dot;
     }
@@ -127,7 +128,7 @@ public partial class datum_action_cooldown_spell_jaunt_space_crawl : datum_actio
 
         jaunter.add_traits(jaunting_traits, SPACE_PHASING);
         playsound(our_turf, Dm.resource("sound/effects/magic/cosmic_energy.ogg"), 50, TRUE, -1);
-        our_turf.visible_message(span_warning(I18n.T("[] sinks into []!", jaunter, our_turf)));
+        our_turf.visible_message(span_warning(I18n.T(Tx.sinks_into, jaunter, our_turf)));
         Dm.@new(typeof(obj_effect_temp_visual_space_explosion), our_turf);
         jaunter.extinguish_mob();
 
@@ -141,14 +142,14 @@ public partial class datum_action_cooldown_spell_jaunt_space_crawl : datum_actio
     {
         if (!Dm.truthy(force ?? FALSE) && HAS_TRAIT_FROM(jaunter, TRAIT_NO_TRANSFORM, REF(this)))
         {
-            to_chat(jaunter, span_warning(I18n.T("You cannot exit yet!!")));
+            to_chat(jaunter, span_warning(I18n.T(Tx.you_cannot_exit_yet)));
             return FALSE;
         }
 
         if (!Dm.truthy(await exit_jaunt(jaunter, our_turf)))
             return FALSE;
         jaunter.remove_traits(jaunting_traits, SPACE_PHASING);
-        our_turf.visible_message(span_boldwarning(I18n.T("[] rises out of []!", jaunter, our_turf)));
+        our_turf.visible_message(span_boldwarning(I18n.T(Tx.rises_out_of, jaunter, our_turf)));
         return TRUE;
     }
 

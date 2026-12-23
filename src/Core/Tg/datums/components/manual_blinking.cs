@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_manual_blinking;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class datum_component_manual_blinking : datum_component
         START_PROCESSING(SSdcs, this);
         last_blink = world.time;
         if (Dm.truthy(display_message))
-            to_chat(carbon_parent, span_notice(I18n.T("You suddenly realize you're blinking manually.")));
+            to_chat(carbon_parent, span_notice(I18n.T(Tx.you_suddenly_realize_youre_blinking_manu)));
         return null;
     }
 
@@ -52,7 +53,7 @@ public partial class datum_component_manual_blinking : datum_component
         parent_eyes = null;
         STOP_PROCESSING(SSdcs, this);
         if (Dm.truthy(display_message))
-            to_chat(parent, span_notice(I18n.T("You revert back to automatic blinking.")));
+            to_chat(parent, span_notice(I18n.T(Tx.you_revert_back_to_automatic_blinking)));
         var carbon_parent = parent as mob_living_carbon;
         carbon_parent.cure_blind(REF(this));
         Waiting.NoSleep(carbon_parent.update_eyes());
@@ -100,7 +101,7 @@ public partial class datum_component_manual_blinking : datum_component
         {
             if (!Dm.truthy(warn_dying))
             {
-                to_chat(parent, span_userdanger(I18n.T("Your eyes begin to wither, you need to blink!")));
+                to_chat(parent, span_userdanger(I18n.T(Tx.your_eyes_begin_to_wither_you_need)));
                 warn_dying = TRUE;
             }
             Waiting.NoSleep(parent_eyes.apply_organ_damage(damage_rate));
@@ -109,7 +110,7 @@ public partial class datum_component_manual_blinking : datum_component
         {
             if (!Dm.truthy(warn_grace))
             {
-                to_chat(parent, span_danger(I18n.T("You feel a need to blink!")));
+                to_chat(parent, span_danger(I18n.T(Tx.you_feel_a_need_to_blink)));
                 warn_grace = TRUE;
             }
         }

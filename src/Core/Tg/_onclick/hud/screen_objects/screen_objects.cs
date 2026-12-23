@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_hud_screen_objects_screen_objects;
 
 namespace Anomaly.Core.Tg;
 
@@ -581,7 +582,7 @@ public partial class atom_movable_screen_area_creator : atom_movable_screen
         area A = get_area(usr) as area;
         if (!Dm.truthy(A.outdoors))
         {
-            to_chat(usr, span_warning(I18n.T("There is already a defined structure here.")));
+            to_chat(usr, span_warning(I18n.T(Tx.there_is_already_a_defined_structure_her)));
             return TRUE;
         }
         await create_area(usr);
@@ -849,7 +850,7 @@ public partial class atom_movable_screen_floor_changer : atom_movable_screen
         // DEVIATION(DV793): the alternate look-only action depends on the unported living vertical camera procs.
         if (Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK)) && isliving(user))
         {
-            to_chat(user, span_notice(I18n.T("Looking through another floor is unavailable.")));
+            to_chat(user, span_notice(I18n.T(Tx.looking_through_another_floor_is_unavail)));
             return null;
         }
         if (Dm.num(mouse_position) > 16)
@@ -1132,8 +1133,8 @@ public partial class atom_movable_screen_sleep : atom_movable_screen
             return null;
         }
 
-        object tgui_answer = await tgui_alert(usr, I18n.T("You sure you want to sleep for a while?"), I18n.T("Sleeping"), Dm.list(I18n.T("Yes"), I18n.T("No")));
-        if (Dm.eq(tgui_answer, I18n.T("Yes")) && !IS_UNCONSCIOUS(usr))
+        object tgui_answer = await tgui_alert(usr, I18n.T(Tx.you_sure_you_want_to_sleep_for), I18n.T(Tx.sleeping), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
+        if (Dm.eq(tgui_answer, I18n.T(Tx.yes)) && !IS_UNCONSCIOUS(usr))
         {
             mob_living L = usr as mob_living;
             await L.Sleeping(400);
@@ -1803,7 +1804,7 @@ public partial class atom_movable_screen_slime_power : atom_movable_screen
     public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
     {
         object dot = await base.Click(location, control, @params);
-        to_chat(usr, span_notice(I18n.T("Shows you how much electricity they are generating. The higher this is, the higher chance you will strike with overwhelming electrical force.")));
+        to_chat(usr, span_notice(I18n.T(Tx.shows_you_how_much_electricity_they_are)));
         return dot;
     }
 

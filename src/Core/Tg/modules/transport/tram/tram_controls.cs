@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_tram_tram_controls;
 
 namespace Anomaly.Core.Tg;
 
@@ -316,11 +317,11 @@ public partial class obj_machinery_computer_tram_controls : obj_machinery_comput
                 return;
 
             if (Dm.eq(response_info, NOT_IN_SERVICE))
-                Waiting.Detach(tram.nav_beacon.say(I18n.T("The tram is not in service. Please contact the nearest engineer.")));
+                Waiting.Detach(tram.nav_beacon.say(I18n.T(Tx.the_tram_is_not_in_service_please)));
             else if (Dm.eq(response_info, INVALID_PLATFORM))
-                Waiting.Detach(tram.nav_beacon.say(I18n.T("Configuration error. Please contact the nearest engineer.")));
+                Waiting.Detach(tram.nav_beacon.say(I18n.T(Tx.configuration_error_please_contact_the_n)));
             else if (Dm.eq(response_info, INTERNAL_ERROR))
-                Waiting.Detach(tram.nav_beacon.say(I18n.T("Tram controller error. Please contact the nearest engineer or crew member with telecommunications access to reset the controller.")));
+                Waiting.Detach(tram.nav_beacon.say(I18n.T(Tx.tram_controller_error_please_contact_the)));
         }
     }
 }

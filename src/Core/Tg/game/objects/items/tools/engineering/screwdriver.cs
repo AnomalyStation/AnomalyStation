@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_engineering_screwdriver;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_screwdriver : obj_item
     // tg: code/game/objects/items/tools/engineering/screwdriver.dm:55
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is stabbing [] into [] []! It looks like [] trying to commit suicide!", user, this, user.p_their(), pick("temple", "heart"), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_stabbing_into_it_looks_like_trying, user, this, user.p_their(), pick("temple", "heart"), user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -92,7 +93,7 @@ public partial class obj_item_screwdriver_power : obj_item_screwdriver
     {
         tool_behaviour = Dm.truthy(active) ? TOOL_WRENCH : TOOL_SCREWDRIVER;
         if (user != null)
-            balloon_alert(user, I18n.T("attached []", Dm.truthy(active) ? "bolt bit" : "screw bit"));
+            balloon_alert(user, I18n.T(Tx.attached, Dm.truthy(active) ? "bolt bit" : "screw bit"));
         playsound(this, Dm.resource("sound/items/tools/change_drill.ogg"), 50, TRUE);
         return COMPONENT_NO_DEFAULT_MESSAGE;
     }
@@ -101,7 +102,7 @@ public partial class obj_item_screwdriver_power : obj_item_screwdriver
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(I18n.T("It's fitted with a [] bit.", Dm.eq(tool_behaviour, TOOL_SCREWDRIVER) ? "screw" : "bolt"));
+        dot.Add(I18n.T(Tx.its_fitted_with_a_bit, Dm.eq(tool_behaviour, TOOL_SCREWDRIVER) ? "screw" : "bolt"));
         return dot;
     }
 
@@ -109,9 +110,9 @@ public partial class obj_item_screwdriver_power : obj_item_screwdriver
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         if (Dm.eq(tool_behaviour, TOOL_SCREWDRIVER))
-            user.visible_message(span_suicide(I18n.T("[] is putting [] to [] temple. It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_putting_to_temple_it_looks_like, user, this, user.p_their(), user.p_theyre())));
         else
-            user.visible_message(span_suicide(I18n.T("[] is pressing [] against [] head! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_pressing_against_head_it_looks_like, user, this, user.p_their(), user.p_theyre())));
         playsound(loc, Dm.resource("sound/items/tools/drill_use.ogg"), 50, TRUE, -1);
         return BRUTELOSS;
     }

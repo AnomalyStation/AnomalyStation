@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -143,7 +144,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             add_hiddenprint(user);
             string enabled_or_disabled = Dm.truthy(environ) ? "enabled" : "disabled";
-            balloon_alert(user, I18n.T("environment power []", enabled_or_disabled));
+            balloon_alert(user, I18n.T(Tx.environment_power, enabled_or_disabled));
             user.log_message(Dm.text("[] the [] environment settings", enabled_or_disabled, this), LOG_GAME);
         }
         update_appearance();
@@ -165,7 +166,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             string enabled_or_disabled = Dm.truthy(lighting) ? "enabled" : "disabled";
             add_hiddenprint(user);
-            balloon_alert(user, I18n.T("lighting power toggled []", enabled_or_disabled));
+            balloon_alert(user, I18n.T(Tx.lighting_power_toggled, enabled_or_disabled));
             user.log_message(Dm.text("turned [] the [] lighting settings", enabled_or_disabled, this), LOG_GAME);
         }
         update_appearance();
@@ -187,7 +188,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         if (user != null)
         {
             string enabled_or_disabled = Dm.truthy(equipment) ? "enabled" : "disabled";
-            balloon_alert(user, I18n.T("equipment power toggled []", enabled_or_disabled));
+            balloon_alert(user, I18n.T(Tx.equipment_power_toggled, enabled_or_disabled));
             add_hiddenprint(user);
             user.log_message(Dm.text("turned [] the [] equipment settings", enabled_or_disabled, this), LOG_GAME);
         }

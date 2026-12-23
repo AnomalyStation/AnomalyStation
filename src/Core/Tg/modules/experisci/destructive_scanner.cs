@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_destructive_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class obj_machinery_destructive_scanner : obj_machinery
             if (!Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) && ishuman(living_mob)) //Can only kill humans when emagged.
             {
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 25);
-                await say(I18n.T("Cannot scan with humans inside."));
+                await say(I18n.T(Tx.cannot_scan_with_humans_inside));
                 return;
             }
             aggressive = TRUE;

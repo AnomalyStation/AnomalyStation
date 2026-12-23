@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_doors_poddoor;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,13 +55,13 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
         {
             if (deconstruction == BLASTDOOR_FINISHED)
             {
-                Dm.append(ref dot, span_notice(I18n.T("The maintenance panel is opened and the electronics could be <b>pried</b> out.")));
-                Dm.append(ref dot, span_notice(I18n.T("\\The [] could be calibrated to a blast door controller ID with a <b>blast door controller</b>.", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_maintenance_panel_is_opened_and_the)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.could_be_calibrated_to_a_blast_door, this)));
             }
             else if (deconstruction == BLASTDOOR_NEEDS_ELECTRONICS)
-                Dm.append(ref dot, span_notice(I18n.T("The <i>electronics</i> are missing and there are some <b>wires</b> sticking out.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_electronics_are_missing_and_there_ar)));
             else if (deconstruction == BLASTDOOR_NEEDS_WIRES)
-                Dm.append(ref dot, span_notice(I18n.T("The <i>wires</i> have been removed and it's ready to be <b>sliced apart</b>.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_wires_have_been_removed_and_its)));
         }
         return dot;
     }
@@ -128,25 +129,25 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
             object amount_needed = recipe.reqs[typeof(obj_item_stack_cable_coil)];
             if (Dm.num(coil.get_amount()) < Dm.num(amount_needed))
             {
-                balloon_alert(user, I18n.T("not enough cable!"));
+                balloon_alert(user, I18n.T(Tx.not_enough_cable));
                 return ITEM_INTERACT_SUCCESS;
             }
-            balloon_alert(user, I18n.T("adding cables..."));
+            balloon_alert(user, I18n.T(Tx.adding_cables));
             if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
                 return ITEM_INTERACT_SUCCESS;
             await coil.use(amount_needed);
             deconstruction = BLASTDOOR_NEEDS_ELECTRONICS;
-            balloon_alert(user, I18n.T("cables added"));
+            balloon_alert(user, I18n.T(Tx.cables_added));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (Dm.eq(deconstruction, BLASTDOOR_NEEDS_ELECTRONICS) && tool is obj_item_electronics_airlock)
         {
-            balloon_alert(user, I18n.T("adding electronics..."));
+            balloon_alert(user, I18n.T(Tx.adding_electronics));
             if (!Dm.truthy(await do_after(user, 10 * SECONDS, this)))
                 return ITEM_INTERACT_SUCCESS;
             qdel(tool);
-            balloon_alert(user, I18n.T("electronics added"));
+            balloon_alert(user, I18n.T(Tx.electronics_added));
             deconstruction = BLASTDOOR_FINISHED;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -155,12 +156,12 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
         {
             if (Dm.truthy(density))
             {
-                balloon_alert(user, I18n.T("open the door first!"));
+                balloon_alert(user, I18n.T(Tx.open_the_door_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(panel_open))
             {
-                balloon_alert(user, I18n.T("open the panel first!"));
+                balloon_alert(user, I18n.T(Tx.open_the_panel_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.eq(controller_item.id, -1))
@@ -182,7 +183,7 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
             }
             id = controller_item.id;
             owner = WEAKREF(user) as datum_weakref;
-            balloon_alert(user, I18n.T("id changed to []", id));
+            balloon_alert(user, I18n.T(Tx.id_changed_to, id));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -194,7 +195,7 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
     {
         if (Dm.truthy(density))
         {
-            balloon_alert(user, I18n.T("open the door first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_door_first));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -211,24 +212,24 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
         }
         if (Dm.truthy(density))
         {
-            balloon_alert(user, I18n.T("open the door first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_door_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open the panel first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_panel_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.eq(deconstruction, BLASTDOOR_FINISHED))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("removing airlock electronics..."));
+        balloon_alert(user, I18n.T(Tx.removing_airlock_electronics));
         if (Dm.truthy(await tool.use_tool(this, user, 10 * SECONDS, volume: 50)))
         {
             Dm.@new<obj_item_electronics_airlock>(loc);
             id = null;
             owner = null;
             deconstruction = BLASTDOOR_NEEDS_ELECTRONICS;
-            balloon_alert(user, I18n.T("removed airlock electronics"));
+            balloon_alert(user, I18n.T(Tx.removed_airlock_electronics));
         }
         return ITEM_INTERACT_SUCCESS;
     }
@@ -238,24 +239,24 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
     {
         if (Dm.truthy(density))
         {
-            balloon_alert(user, I18n.T("open the door first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_door_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open the panel first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_panel_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.eq(deconstruction, BLASTDOOR_NEEDS_ELECTRONICS))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert(user, I18n.T("removing internal cables..."));
+        balloon_alert(user, I18n.T(Tx.removing_internal_cables));
         if (Dm.truthy(await tool.use_tool(this, user, 10 * SECONDS, volume: 50)))
         {
             var recipe = (datum_crafting_recipe)Dm.locate_type(recipe_type, GLOB.crafting_recipes);
             object amount = recipe.reqs[typeof(obj_item_stack_cable_coil)];
             Dm.@new<obj_item_stack_cable_coil>(loc, amount);
             deconstruction = BLASTDOOR_NEEDS_WIRES;
-            balloon_alert(user, I18n.T("removed internal cables"));
+            balloon_alert(user, I18n.T(Tx.removed_internal_cables));
         }
         return ITEM_INTERACT_SUCCESS;
     }
@@ -266,23 +267,23 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
         object dot = await base.welder_act(user, tool);
         if (Dm.truthy(density))
         {
-            balloon_alert(user, I18n.T("open the door first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_door_first));
             return ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open the panel first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_panel_first));
             return ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.eq(deconstruction, BLASTDOOR_NEEDS_WIRES))
             return dot;
-        balloon_alert(user, I18n.T("tearing apart...")); //You're tearing me apart, Lisa!
+        balloon_alert(user, I18n.T(Tx.tearing_apart)); //You're tearing me apart, Lisa!
         if (Dm.truthy(await tool.use_tool(this, user, 15 * SECONDS, volume: 50)))
         {
             var recipe = (datum_crafting_recipe)Dm.locate_type(recipe_type, GLOB.crafting_recipes);
             object amount = recipe.reqs[typeof(obj_item_stack_sheet_plasteel)];
             Dm.@new<obj_item_stack_sheet_plasteel>(loc, amount);
-            user.balloon_alert(user, I18n.T("torn apart"));
+            user.balloon_alert(user, I18n.T(Tx.torn_apart));
             qdel(this);
         }
         return ITEM_INTERACT_SUCCESS;
@@ -373,9 +374,9 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
         if (Dm.truthy(Dm.bitand(density, Dm.num(!Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE))))))
         {
             add_fingerprint(user);
-            user.visible_message(span_warning(I18n.T("[] begins prying open [].", user, this)),
-                        span_noticealien(I18n.T("You begin digging your claws into [] with all your might!", this)),
-                        span_warning(I18n.T("You hear groaning metal...")));
+            user.visible_message(span_warning(I18n.T(Tx.begins_prying_open, user, this)),
+                        span_noticealien(I18n.T(Tx.you_begin_digging_your_claws_into_with, this)),
+                        span_warning(I18n.T(Tx.you_hear_groaning_metal)));
             playsound(this, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 100, TRUE);
 
             float time_to_open = 5 * SECONDS;
@@ -385,7 +386,7 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
             if (Dm.truthy(await do_after(user, time_to_open, this)))
             {
                 if (Dm.truthy(density) && !Dm.truthy(await open(TRUE, user))) //The airlock is still closed, but something prevented it opening. (Another player noticed and bolted/welded the airlock in time!)
-                    to_chat(user, span_warning(I18n.T("Despite your efforts, [] managed to resist your attempts to open it!", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.despite_your_efforts_managed_to_resist_y, this)));
             }
         }
 

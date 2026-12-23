@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_suits_armor;
 
 namespace Anomaly.Core.Tg;
 
@@ -315,7 +316,7 @@ public partial class obj_item_clothing_suit_armor_durability_holymelon : obj_ite
     // tg: code/modules/clothing/suits/armor.dm:854
     public virtual void drain_antimagic(mob user = null)
     {
-        to_chat(user, span_warning(I18n.T("[] looses a bit of its shimmer and glossiness...", this)));
+        to_chat(user, span_warning(I18n.T(Tx.looses_a_bit_of_its_shimmer_and, this)));
     }
 
     // tg: code/modules/clothing/suits/armor.dm:857

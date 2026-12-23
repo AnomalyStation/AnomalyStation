@@ -1,0 +1,10 @@
+nothing-happens = Nothing happens.
+an-alarm-sounds-its-go = An alarm sounds! It's go-
+the-bolts-spin-in-place-for-a = The bolts spin in place for a moment.
+the-bomb-chirps = The bomb chirps.
+the-bomb-buzzes-ominously = The bomb buzzes ominously!
+you-hear-the-bomb-start-ticking = You hear the bomb start ticking!
+the-bomb-seems-to-hesitate-for-a = The bomb seems to hesitate for a moment.
+the-bolts-lift-out-of-the-ground = The bolts lift out of the ground!
+the-digital-display-on-the-device-deacti = The digital display on the device deactivates.
+the-timer-stops-the-bomb-has-been = The timer stops! The bomb has been defused!

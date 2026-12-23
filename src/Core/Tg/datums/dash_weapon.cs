@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_dash_weapon;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_action_innate_dash : datum_action_innate
         if (current_charges <= 0)
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("no charges!"));
+                owner.balloon_alert(owner, I18n.T(Tx.no_charges));
             return FALSE;
         }
         return TRUE;
@@ -54,17 +55,17 @@ public partial class datum_action_innate_dash : datum_action_innate
         // A mob with no client reads the default view range here, where tg would runtime.
         if (!Dm.@in(target, view(user.client?.view, user)))
         {
-            user.balloon_alert(user, I18n.T("out of view!"));
+            user.balloon_alert(user, I18n.T(Tx.out_of_view));
             return FALSE;
         }
         if (Dm.truthy(target_turf.is_blocked_turf_ignore_climbable()))
         {
-            user.balloon_alert(user, I18n.T("destination blocked!"));
+            user.balloon_alert(user, I18n.T(Tx.destination_blocked));
             return FALSE;
         }
         if (!Dm.truthy(await do_teleport(user, target_turf, no_effects: TRUE)))
         {
-            user.balloon_alert(user, I18n.T("dash blocked!"));
+            user.balloon_alert(user, I18n.T(Tx.dash_blocked));
             return FALSE;
         }
 
@@ -101,6 +102,6 @@ public partial class datum_action_innate_dash : datum_action_innate
         if (owner == null)
             return;
         await owner.update_mob_action_buttons();
-        dashing_item.balloon_alert(owner, I18n.T("[]/[] dash charges", current_charges, max_charges));
+        dashing_item.balloon_alert(owner, I18n.T(Tx.dash_charges, current_charges, max_charges));
     }
 }

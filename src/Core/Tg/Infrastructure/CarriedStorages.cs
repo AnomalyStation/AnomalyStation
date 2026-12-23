@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_CarriedStorages;
 
 namespace Anomaly.Core.Tg;
 
@@ -566,7 +567,7 @@ public sealed partial class CarriedStorages
                     return false;
                 if (!Dm.truthy(await item.mob_can_equip(user, index)))
                 {
-                    to_chat(user, span_warning(I18n.T("You are unable to equip that!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_are_unable_to_equip_that)));
                     return false;
                 }
                 // the equip delay may have let the item move, the slot fill or the body stop acting: then nothing is put on (tg's equip_to_slot
@@ -638,7 +639,7 @@ public sealed partial class CarriedStorages
                     return false;
                 if (!Dm.truthy(await item.mob_can_equip(user, index, disable_warning: TRUE, bypass_equip_delay_self: TRUE)))
                 {
-                    to_chat(user, span_warning(I18n.T("You are unable to equip that!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_are_unable_to_equip_that)));
                     return false;
                 }
                 break;
@@ -667,7 +668,7 @@ public sealed partial class CarriedStorages
             // storage meanwhile
             if (!Dm.truthy(await item.mob_can_equip(user, index)))
             {
-                to_chat(user, span_warning(I18n.T("You are unable to equip that!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_are_unable_to_equip_that)));
                 return false;
             }
             if (!Still(user, item, from) || !CanClick(user, SlotClick) || !TargetStill(user, to, storageId, into, index))
@@ -748,7 +749,7 @@ public sealed partial class CarriedStorages
         if (Dm.gt(grav, STANDARD_GRAVITY))
         {
             float grav_power = min(3, Dm.num(grav) - STANDARD_GRAVITY);
-            to_chat(user, span_notice(I18n.T("You start picking up []...", item)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_picking_up, item)));
             if (!Dm.truthy(await do_after(user, 30 * grav_power, item)))
                 return false;
             if (!Still(user, item, from) || !targetStill())
@@ -909,7 +910,7 @@ public sealed partial class CarriedStorages
             if (Dm.truthy(storage.locked))
             {
                 if (back && !Dm.truthy(storage.silent))
-                    storage.parent.balloon_alert(user, I18n.T("closed!"));
+                    storage.parent.balloon_alert(user, I18n.T(Tx.closed));
                 continue;
             }
             // tg: code/datums/storage/storage.dm:1073-1084 (show_contents: a client, display_contents, the on_found pass)

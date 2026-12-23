@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_wiz_robe;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class obj_item_clothing_suit_wizrobe_paper : obj_item_clothing_su
 
         if (!(summoning_cooldown <= world.time)) // !COOLDOWN_FINISHED(src, summoning_cooldown), inline
         {
-            user.balloon_alert(user, I18n.T("robe recharging!"));
+            user.balloon_alert(user, I18n.T(Tx.robe_recharging));
             return null;
         }
 
@@ -63,7 +64,7 @@ public partial class obj_item_clothing_suit_wizrobe_paper : obj_item_clothing_su
     public virtual async DmTask conjure_stickmen(mob_living_carbon_human summoner = null)
     {
         summoner.force_say();
-        await summoner.say(I18n.T("Rise, my creation! Off your page into this realm!"), forced: "stickman summoning");
+        await summoner.say(I18n.T(Tx.rise_my_creation_off_your_page_into), forced: "stickman summoning");
         playsound(this, Dm.resource("sound/effects/magic/summon_magic.ogg"), 50, TRUE, TRUE);
 
         mob_living stickman = Dm.@new<mob_living_basic_stickman_lesser>(get_turf(summoner));

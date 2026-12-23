@@ -1,0 +1,16 @@
+you-cant-stop-shaking = You can't stop shaking...
+your-heart-skips-a-beat = Your heart skips a beat.
+you-feel-your-heart-lurching-in-your = You feel your heart lurching in your chest...
+clutches-chest-for-a-moment-then-collaps = { $a1 } clutches { $a2 } chest for a moment, then collapses to the floor.
+the-shadows-begin-to-creep-up-from = The shadows begin to creep up from the corners of your vision, and then there is nothing...
+you-hear-something-heavy-collide-with-th = You hear something heavy collide with the ground.
+you-feel-sick = You feel sick...
+you-feel-your-heart-racing = You feel your heart racing!
+drops-to-the-floor-for-a-moment = { $a1 } drops to the floor for a moment, clutching their chest.
+your-heart-lurches-in-your-chest-you = Your heart lurches in your chest. You can't take much more of this!
+you-are-startled = You are startled!
+drops = { $a1 } drops \the { $a2 }!
+you-drop = You drop \the { $a1 }!
+you-lose-your-balance = You lose your balance!
+you-panic-and-focus-everything-into-roll = You panic, and focus everything into rolling the fire out!
+you-panic-and-immediately-drop-to-the = You panic and immediately drop to the ground, trying to roll the fire out!

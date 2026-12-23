@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_folders;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_folder : obj_item
     // tg: code/modules/paperwork/folders.dm:28
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins filing an imaginary death warrant! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_filing_an_imaginary_death_warrant, user, user.p_theyre())));
         return OXYLOSS;
     }
 
@@ -53,7 +54,7 @@ public partial class obj_item_folder : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(length(contents)) && !Dm.truthy(contents_hidden))
-            Dm.append(ref dot, span_notice(I18n.T("<b>Right-click</b> to remove [].", contents[1])));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_remove, contents[1])));
         return dot;
     }
 
@@ -63,7 +64,7 @@ public partial class obj_item_folder : obj_item
         if (Dm.truthy(is_type_in_typecache(target, folder_insertables)))
         {
             // As this is shown on the paper, we clarify we are picking it up.
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert into []", folder_type_name);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_into, folder_type_name);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -76,17 +77,17 @@ public partial class obj_item_folder : obj_item
             return NONE;
         if (Dm.truthy(is_type_in_typecache(held_item, folder_insertables)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (IS_WRITING_UTENSIL(held_item))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Rename");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.rename);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if ((Dm.eq(held_item.tool_behaviour, TOOL_KNIFE) || Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER)) && !Dm.truthy(length(contents)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Cut apart");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.cut_apart);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -99,7 +100,7 @@ public partial class obj_item_folder : obj_item
         {
             await Item.forceMove(user.loc as atom);
             await user.put_in_hands(Item);
-            to_chat(user, span_notice(I18n.T("You remove [] from [].", Item, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_from, Item, this)));
             await update_icon();
         }
     }
@@ -150,7 +151,7 @@ public partial class obj_item_folder : obj_item
     public override async DmTask<object> nameformat(object input = null, mob_living user = null)
     {
         playsound(this, SFX_WRITING_PEN, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls: FALSE);
-        return I18n.T("folder[]", Dm.truthy(input) ? I18n.T(" - '[]'", input) : null);
+        return I18n.T(Tx.folder, Dm.truthy(input) ? I18n.T(Tx.text, input) : null);
     }
 
     // tg: code/modules/paperwork/folders.dm:109
@@ -158,11 +159,11 @@ public partial class obj_item_folder : obj_item
     {
         if (Dm.truthy(length(contents)))
         {
-            balloon_alert(user, I18n.T("empty [] first!", this));
+            balloon_alert(user, I18n.T(Tx.empty_first, this));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("cut apart"));
+        balloon_alert(user, I18n.T(Tx.cut_apart_2));
         qdel(this);
         await user.put_in_hands(Dm.@new<obj_item_stack_sheet_cardboard>());
         return ITEM_INTERACT_SUCCESS;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_virus;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,16 +18,16 @@ public partial class datum_surgery_operation_basic_viral_bonding : datum_surgery
     // tg: code/modules/surgery/operations/operation_virus.dm:23
     public override object get_any_tool()
     {
-        return I18n.T("Any heat source");
+        return I18n.T(Tx.any_heat_source);
     }
 
     // tg: code/modules/surgery/operations/operation_virus.dm:26
     public override object all_required_strings()
     {
         object dot = base.all_required_strings();
-        Dm.append(ref dot, I18n.T("the patient must have a virus to bond"));
+        Dm.append(ref dot, I18n.T(Tx.the_patient_must_have_a_virus_to));
         foreach (Type chem in Dm.each_cast<Type>(required_chems))
-            Dm.append(ref dot, I18n.T("the patient must be dosed with >=1u []", Dm.initial(chem, (datum_reagent o) => o.name)));
+            Dm.append(ref dot, I18n.T(Tx.the_patient_must_be_dosed_with_1u, Dm.initial(chem, (datum_reagent o) => o.name)));
         return dot;
     }
 
@@ -66,10 +67,10 @@ public partial class datum_surgery_operation_basic_viral_bonding : datum_surgery
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You start heating []'s bone marrow with []...", patient, tool)),
-            span_notice(I18n.T("[] starts heating []'s bone marrow with []...", surgeon, patient, tool)),
-            span_notice(I18n.T("[] starts heating something in []'s chest with []...", surgeon, patient, tool)));
-        await display_pain(patient, I18n.T("You feel a searing heat spread through your chest!"));
+            span_notice(I18n.T(Tx.you_start_heating_s_bone_marrow_with, patient, tool)),
+            span_notice(I18n.T(Tx.starts_heating_s_bone_marrow_with, surgeon, patient, tool)),
+            span_notice(I18n.T(Tx.starts_heating_something_in_s_chest_with, surgeon, patient, tool)));
+        await display_pain(patient, I18n.T(Tx.you_feel_a_searing_heat_spread_through));
     }
 
     // tg: code/modules/surgery/operations/operation_virus.dm:57
@@ -79,10 +80,10 @@ public partial class datum_surgery_operation_basic_viral_bonding : datum_surgery
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("[]'s bone marrow begins pulsing slowly. The viral bonding is complete.", patient)),
-            span_notice(I18n.T("[]'s bone marrow begins pulsing slowly.", patient)),
-            span_notice(I18n.T("[] finishes the operation.", surgeon)));
-        await display_pain(patient, I18n.T("You feel a faint throbbing in your chest."));
+            span_notice(I18n.T(Tx.s_bone_marrow_begins_pulsing_slowly_the, patient)),
+            span_notice(I18n.T(Tx.s_bone_marrow_begins_pulsing_slowly, patient)),
+            span_notice(I18n.T(Tx.finishes_the_operation, surgeon)));
+        await display_pain(patient, I18n.T(Tx.you_feel_a_faint_throbbing_in_your));
         foreach (datum_disease infected_disease in Dm.each_cast<datum_disease>(patient.diseases))
         {
             if (!Dm.eq(infected_disease.severity, DISEASE_SEVERITY_UNCURABLE)) //no curing quirks, sweaty

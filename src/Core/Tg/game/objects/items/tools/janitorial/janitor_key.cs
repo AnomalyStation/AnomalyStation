@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_janitorial_janitor_key;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class obj_item_access_key : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(department_access_value))
-            dot.Add(I18n.T("It currently holds access to the [] region.", department_access_value));
+            dot.Add(I18n.T(Tx.it_currently_holds_access_to_the_region, department_access_value));
         return dot;
     }
 
@@ -49,8 +50,8 @@ public partial class obj_item_access_key : obj_item
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList;
-        dot.Add(span_notice(I18n.T("Access can be granted through a Keycard Authentication Device.")));
-        dot.Add(span_notice(I18n.T("This access is limited to one department at a time.")));
+        dot.Add(span_notice(I18n.T(Tx.access_can_be_granted_through_a_keycard)));
+        dot.Add(span_notice(I18n.T(Tx.this_access_is_limited_to_one_department)));
         return dot;
     }
 
@@ -66,13 +67,13 @@ public partial class obj_item_access_key : obj_item
     {
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, airlock)))
             return FALSE;
-        user.balloon_alert_to_viewers(I18n.T("fumbles with keys..."), I18n.T("finding key..."));
+        user.balloon_alert_to_viewers(I18n.T(Tx.fumbles_with_keys), I18n.T(Tx.finding_key));
         user.playsound_local(this, Dm.resource("sound/items/rattling_keys.ogg"), 25, TRUE);
         if (!Dm.truthy(await do_after(user, key_speed, airlock)))
             return FALSE;
         if (!Dm.truthy(department_access_value) || !Dm.truthy(airlock.check_access_list(SSid_access.accesses_by_region[department_access_value] as DmList)))
         {
-            airlock.balloon_alert(user, I18n.T("no access!"));
+            airlock.balloon_alert(user, I18n.T(Tx.no_access));
             return FALSE;
         }
         return await airlock.try_to_activate_door(user, access_bypass: TRUE);
@@ -90,7 +91,7 @@ public partial class obj_item_access_key : obj_item
     public virtual void department_access_given(obj_machinery_keycard_auth source = null, DmList region_access = null)
     {
         department_access_value = region_access[1];
-        Waiting.Detach(say(I18n.T("Access granted to [] area.", department_access_value)));
+        Waiting.Detach(say(I18n.T(Tx.access_granted_to_area, department_access_value)));
         playsound(this, Dm.resource("sound/machines/ding.ogg"), 25, TRUE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(clear_access)), ACCESS_TIMER_LIMIT, Dm.bitor(TIMER_UNIQUE, TIMER_OVERRIDE), file: "code/game/objects/items/tools/janitorial/janitor_key.dm", line: 76);
         log_game(Dm.text("Access to the [] department was given to [] []", department_access_value, this, ismob(loc) ? Dm.text("held by []", loc) : "which is not being held"));
@@ -107,7 +108,7 @@ public partial class obj_item_access_key : obj_item
         log_game(Dm.text("Access to the [] department on [] has expired.", department_access_value, this));
         investigate_log(Dm.text("Access to the [] department on [] has expired.]", department_access_value, this), INVESTIGATE_ACCESSCHANGES);
         department_access_value = null;
-        await say(I18n.T("Access revoked, time ran out."));
+        await say(I18n.T(Tx.access_revoked_time_ran_out));
         playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE);
     }
 }

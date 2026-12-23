@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_mineral_doors;
 
 namespace Anomaly.Core.Tg;
 
@@ -219,10 +220,10 @@ public partial class obj_structure_mineral_door : obj_structure
         if (!Dm.eq(I.tool_behaviour, TOOL_MINING))
             return null;
         object dot = TRUE;
-        to_chat(user, span_notice(I18n.T("You start digging []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_digging, this)));
         if (Dm.truthy(await I.use_tool(this, user, 40, volume: 50)))
         {
-            to_chat(user, span_notice(I18n.T("You finish digging.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_finish_digging)));
             await deconstruct(TRUE);
         }
         return dot;
@@ -235,18 +236,18 @@ public partial class obj_structure_mineral_door : obj_structure
         object dot = TRUE;
         if (Dm.truthy(anchored))
         {
-            to_chat(user, span_warning(I18n.T("[] is still firmly secured to the ground!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_still_firmly_secured_to_the_ground, this)));
             return dot;
         }
 
-        user.visible_message(span_notice(I18n.T("[] starts to weld apart []!", user, this)), span_notice(I18n.T("You start welding apart [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to_weld_apart, user, this)), span_notice(I18n.T(Tx.you_start_welding_apart, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 60, 5, 50)))
         {
-            to_chat(user, span_warning(I18n.T("You failed to weld apart []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_failed_to_weld_apart, this)));
             return dot;
         }
 
-        user.visible_message(span_notice(I18n.T("[] welded [] into pieces!", user, this)), span_notice(I18n.T("You welded apart []!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.welded_into_pieces, user, this)), span_notice(I18n.T(Tx.you_welded_apart, this)));
         await deconstruct(TRUE);
         return dot;
     }
@@ -257,18 +258,18 @@ public partial class obj_structure_mineral_door : obj_structure
         object dot = TRUE;
         if (Dm.truthy(anchored))
         {
-            to_chat(user, span_warning(I18n.T("[] is still firmly secured to the ground!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_still_firmly_secured_to_the_ground, this)));
             return dot;
         }
 
-        user.visible_message(span_notice(I18n.T("[] starts to pry apart []!", user, this)), span_notice(I18n.T("You start prying apart [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to_pry_apart, user, this)), span_notice(I18n.T(Tx.you_start_prying_apart, this)));
         if (!Dm.truthy(await I.use_tool(this, user, 60, volume: 50)))
         {
-            to_chat(user, span_warning(I18n.T("You failed to pry apart []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_failed_to_pry_apart, this)));
             return dot;
         }
 
-        user.visible_message(span_notice(I18n.T("[] pried [] into pieces!", user, this)), span_notice(I18n.T("You pried apart []!", this)));
+        user.visible_message(span_notice(I18n.T(Tx.pried_into_pieces, user, this)), span_notice(I18n.T(Tx.you_pried_apart, this)));
         await deconstruct(TRUE);
         return dot;
     }
@@ -351,7 +352,7 @@ public partial class obj_structure_mineral_door_paperframe : obj_structure_miner
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         if (Dm.num(atom_integrity) < max_integrity)
-            Dm.append(dot, span_info(I18n.T("It looks a bit damaged, you may be able to fix it with some <b>paper</b>.")));
+            Dm.append(dot, span_info(I18n.T(Tx.it_looks_a_bit_damaged_you_may)));
         return dot;
     }
 
@@ -384,12 +385,12 @@ public partial class obj_structure_mineral_door_paperframe : obj_structure_miner
 
         if (!Dm.truthy(user.combat_mode) && tool is obj_item_paper && (Dm.num(atom_integrity) < max_integrity))
         {
-            user.visible_message(span_notice(I18n.T("[] starts to patch the holes in [].", user, this)), span_notice(I18n.T("You start patching some of the holes in []!", this)));
+            user.visible_message(span_notice(I18n.T(Tx.starts_to_patch_the_holes_in, user, this)), span_notice(I18n.T(Tx.you_start_patching_some_of_the_holes, this)));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
                 return ITEM_INTERACT_BLOCKING;
             atom_integrity = Math.Min(Dm.num(atom_integrity) + 4, max_integrity);
             qdel(tool);
-            user.visible_message(span_notice(I18n.T("[] patches some of the holes in [].", user, this)), span_notice(I18n.T("You patch some of the holes in []!", this)));
+            user.visible_message(span_notice(I18n.T(Tx.patches_some_of_the_holes_in, user, this)), span_notice(I18n.T(Tx.you_patch_some_of_the_holes_in, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 

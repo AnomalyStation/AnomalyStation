@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_structures_lock_final;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,13 +51,13 @@ public partial class obj_structure_lock_tear : obj_structure
     public virtual async DmTask poll_ghosts()
     {
         var candidates = await SSpolling.poll_ghost_candidates(
-            I18n.T("Would you like to be a random [] attacking the crew?", span_notice(I18n.T("eldritch monster"))),
+            I18n.T(Tx.would_you_like_to_be_a_random, span_notice(I18n.T(Tx.eldritch_monster))),
             check_jobban: ROLE_SENTIENCE,
             role: ROLE_SENTIENCE,
             poll_time: 10 * SECONDS,
             ignore_category: POLL_IGNORE_HERETIC_MONSTER,
             alert_pic: this,
-            role_name_text: I18n.T("eldritch monster")) as DmList;
+            role_name_text: I18n.T(Tx.eldritch_monster)) as DmList;
         while (Dm.num(LAZYLEN(candidates)) > 0)
         {
             var candidate = pick_n_take(candidates) as mob_dead_observer;
@@ -72,7 +73,7 @@ public partial class obj_structure_lock_tear : obj_structure
     {
         var our_turf = get_turf(this);
         playsound(our_turf, Dm.resource("sound/effects/magic/castsummon.ogg"), 100, TRUE);
-        visible_message(span_boldwarning(I18n.T("The rip in space spasms and disappears!")));
+        visible_message(span_boldwarning(I18n.T(Tx.the_rip_in_space_spasms_and_disappears)));
         UnregisterSignal(former_master, Dm.list(COMSIG_LIVING_DEATH, COMSIG_QDELETING)); // Just in case they die THEN delete
         Dm.@new<obj_effect_temp_visual_destabilising_tear>(our_turf);
         qdel(this);
@@ -94,7 +95,7 @@ public partial class obj_structure_lock_tear : obj_structure
         var result = await base.examine(user, __extra) as DmList;
         if (!isobserver(user) || Dm.truthy(gathering_candidates))
             return result;
-        Dm.append(result, span_notice(I18n.T("You can use this to enter the world as a foul monster.")));
+        Dm.append(result, span_notice(I18n.T(Tx.you_can_use_this_to_enter_the)));
         return result;
     }
 
@@ -104,8 +105,8 @@ public partial class obj_structure_lock_tear : obj_structure
     {
         if (should_ask == null || Dm.truthy(should_ask))
         {
-            object ask = await tgui_alert(user, I18n.T("Become a monster?"), I18n.T("Ascended Rift"), Dm.list(I18n.T("Yes"), I18n.T("No")));
-            if (!Dm.eq(ask, I18n.T("Yes")) || QDELETED(this) || QDELETED(user))
+            object ask = await tgui_alert(user, I18n.T(Tx.become_a_monster), I18n.T(Tx.ascended_rift), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
+            if (!Dm.eq(ask, I18n.T(Tx.yes)) || QDELETED(this) || QDELETED(user))
                 return FALSE;
         }
         var monster_type = pick(monster_types) as Type;
@@ -124,7 +125,7 @@ public partial class obj_structure_lock_tear : obj_structure
         }
         var kill_all_your_friends = Dm.@new<datum_objective>();
         kill_all_your_friends.owner = monster.mind;
-        kill_all_your_friends.explanation_text = I18n.T("The station's crew must be culled.");
+        kill_all_your_friends.explanation_text = I18n.T(Tx.the_stations_crew_must_be_culled);
         kill_all_your_friends.completed = TRUE;
         Dm.append(woohoo_free_antag.objectives, kill_all_your_friends);
         return null;

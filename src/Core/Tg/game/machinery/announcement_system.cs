@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_announcement_system;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,7 +119,7 @@ public partial class obj_machinery_announcement_system : obj_machinery
     {
         if (!Dm.truthy(panel_open) || !Dm.truthy(Dm.bitand(machine_stat, EMPED)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You reset []'s firmware.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_reset_s_firmware, this)));
         await set_machine_stat(Dm.bitand(machine_stat, ~EMPED));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -152,7 +153,7 @@ public partial class obj_machinery_announcement_system : obj_machinery
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         await act_up();
-        balloon_alert(user, I18n.T("announcement strings corrupted"));
+        balloon_alert(user, I18n.T(Tx.announcement_strings_corrupted));
         return TRUE;
     }
 
@@ -206,7 +207,7 @@ public partial class obj_machinery_announcement_system : obj_machinery
             return dot;
         if (Dm.truthy(Dm.bitand(machine_stat, EMPED)))
         {
-            visible_message(span_warning(I18n.T("[] buzzes.", this)), span_hear(I18n.T("You hear a faint buzz.")));
+            visible_message(span_warning(I18n.T(Tx.buzzes, this)), span_hear(I18n.T(Tx.you_hear_a_faint_buzz)));
             playsound(loc, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, TRUE);
             return dot;
         }
@@ -252,9 +253,9 @@ public partial class obj_machinery_announcement_system : obj_machinery
 
         if (Dm.truthy(Dm.bitand(machine_stat, EMPED)))
         {
-            to_chat(user, span_warning(I18n.T("[]'s firmware appears to be malfunctioning!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_firmware_appears_to_be_malfunctioning, this)));
             if (!isAI(user))	// Deus Ex Machina goes without multitool in his default complectation.
-                to_chat(user, span_warning(I18n.T("However, you can reset it with [], while its []!", EXAMINE_HINT("multitool"), EXAMINE_HINT("panel is open"))));
+                to_chat(user, span_warning(I18n.T(Tx.however_you_can_reset_it_with_while, EXAMINE_HINT("multitool"), EXAMINE_HINT("panel is open"))));
             return FALSE;
         }
         return dot;

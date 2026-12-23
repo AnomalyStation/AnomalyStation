@@ -1,0 +1,3 @@
+it-seems-to-have-been-corroded-over = It seems to have been corroded over time, putting this in your head may not be the best idea...
+you-get-a-pounding-headache-as-the = You get a pounding headache as the chip sends corrupt memories into your head!
+ancient-fishing-wisdom = Ancient fishing wisdom

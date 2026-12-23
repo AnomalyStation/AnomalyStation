@@ -1,0 +1,10 @@
+open-the-panel = open the panel!
+secure = secure
+unsecure = unsecure
+set-to = set to { $a1 }
+cold = cold
+hot = hot
+anchor-it-down = anchor it down!
+panel = panel { $a1 }
+open = open
+closed = closed

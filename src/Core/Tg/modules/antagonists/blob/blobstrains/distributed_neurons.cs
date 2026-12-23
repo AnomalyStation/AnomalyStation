@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_blobstrains_distributed_neurons;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_blobstrain_reagent_distributed_neurons : datum_blobst
     {
         if ((Dm.eq(damage_flag, MELEE) || Dm.eq(damage_flag, BULLET) || Dm.eq(damage_flag, LASER)) && Dm.num(damage) <= 20 && Dm.num(blob_tile.get_integrity()) - Dm.num(damage) <= 0 && prob(15)) //if the cause isn't fire or a bomb, the damage is less than 21, we're going to die from that damage, 15% chance of a shitty spore.
         {
-            blob_tile.visible_message(span_boldwarning(I18n.T("A spore floats free of the blob!")));
+            blob_tile.visible_message(span_boldwarning(I18n.T(Tx.a_spore_floats_free_of_the_blob)));
             await blob_tile.overmind.create_spore(blob_tile.loc as turf, typeof(mob_living_basic_blob_minion_spore_minion_weak));
         }
         return await base.damage_reaction(blob_tile, damage, damage_type, damage_flag, coefficient);
@@ -52,7 +53,7 @@ public partial class datum_reagent_blob_distributed_neurons : datum_reagent_blob
             {
                 var spore = (mob_living_basic_blob_minion_spore)await overmind.create_spore(get_turf(exposed_mob) as turf);
                 await spore.zombify((mob_living_carbon_human)exposed_mob);
-                to_chat(overmind, span_notice(I18n.T("Spent 5 resources for the zombification of [].", exposed_mob)));
+                to_chat(overmind, span_notice(I18n.T(Tx.spent_5_resources_for_the_zombification, exposed_mob)));
             }
         }
     }

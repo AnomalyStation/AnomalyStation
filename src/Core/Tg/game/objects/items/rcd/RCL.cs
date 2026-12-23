@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rcd_RCL;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class obj_item_rcl : obj_item
             return FALSE;
         if (Dm.truthy(ghetto) && prob(10)) //Is it a ghetto RCL? If so, give it a 10% chance to fall apart
         {
-            to_chat(user, span_warning(I18n.T("You attempt to loosen the securing screws on the side, but it falls apart!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_attempt_to_loosen_the_securing_screw)));
             while (Dm.num(loaded.amount) > 30) //There are only two kinds of situations: "nodiff" (60,90), or "diff" (31-59, 61-89)
             {
                 float diff = Dm.mod(Dm.num(loaded.amount), 30);
@@ -71,7 +72,7 @@ public partial class obj_item_rcl : obj_item
         }
 
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You loosen the securing screws on the side, allowing you to lower the guiding edge and retrieve the wires.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_loosen_the_securing_screws_on_the)));
         while (Dm.num(loaded.amount) > 30) //There are only two kinds of situations: "nodiff" (60,90), or "diff" (31-59, 61-89)
         {
             float diff = Dm.mod(Dm.num(loaded.amount), 30);
@@ -106,7 +107,7 @@ public partial class obj_item_rcl : obj_item
         {
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck to your hand!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -127,7 +128,7 @@ public partial class obj_item_rcl : obj_item
         loaded.amount = Dm.num(loaded.amount) + transfer_amount;
 
         update_appearance();
-        to_chat(user, span_notice(I18n.T("You add the pipe cleaners to []. It now contains [].", this, loaded.amount)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_the_pipe_cleaners_to_it, this, loaded.amount)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -136,7 +137,7 @@ public partial class obj_item_rcl : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(loaded))
-            Dm.append(ref dot, span_info(I18n.T("It contains []/[] pipe cleaners.", loaded.amount, max_amount)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_contains_pipe_cleaners, loaded.amount, max_amount)));
         return dot;
     }
 
@@ -192,7 +193,7 @@ public partial class obj_item_rcl : obj_item
         if (!Dm.truthy(loaded) || !Dm.truthy(loaded.amount))
         {
             if (Dm.truthy(loud))
-                to_chat(user, span_notice(I18n.T("The last of the pipe cleaners unreel from [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.the_last_of_the_pipe_cleaners_unreel, this)));
             if (Dm.truthy(loaded))
             {
                 QDEL_NULL(ref loaded);
@@ -275,13 +276,13 @@ public partial class obj_item_rcl : obj_item
             return;
         if (Dm.truthy(is_empty(user, 0)))
         {
-            balloon_alert(user, I18n.T("its empty!"));
+            balloon_alert(user, I18n.T(Tx.its_empty));
             return;
         }
 
         if (prob(2) && Dm.truthy(ghetto)) //Give ghetto RCLs a 2% chance to jam, requiring it to be reactviated manually.
         {
-            balloon_alert(user, I18n.T("wires jam!"));
+            balloon_alert(user, I18n.T(Tx.wires_jam));
             active = FALSE;
             return;
         }
@@ -398,7 +399,7 @@ public partial class obj_item_rcl : obj_item
             return;
         if (Dm.truthy(is_empty(user, 0)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
             return;
         }
 

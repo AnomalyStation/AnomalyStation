@@ -1,0 +1,13 @@
+stack-of-pancakes = stack of pancakes
+a-stack-of-fluffy-pancakes = A stack of fluffy pancakes.
+a-fat-stack-of-fluffy-pancakes = A fat stack of fluffy pancakes!
+a-grand-tower-of-fluffy-delicious-pancak = A grand tower of fluffy, delicious pancakes!
+a-massive-towering-spire-of-fluffy-delic = A massive towering spire of fluffy, delicious pancakes. It looks like it could tumble over!
+it-contains-on-top-of-a = It contains { $a1 }on top of a { $a2 }.
+no-ingredient = no ingredient,{" "}
+you-cant-add-that-many-pancakes-to = You can't add that many pancakes to { $a1 }!
+you-add-the-to-the = You add the { $a1 } to the { $a2 }.
+raw-blueberry-pancake = raw blueberry pancake
+raw-chocolate-chip-pancake = raw chocolate chip pancake
+you-add-to = You add { $a1 } to { $a2 }.
+you-can-modify-the-pancake-by-adding = You can modify the pancake by adding <b>blueberries</b> or <b>chocolate</b> before finishing the griddle.

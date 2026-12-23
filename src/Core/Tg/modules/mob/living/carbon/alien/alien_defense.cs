@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_alien_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,20 +55,20 @@ public partial class mob_living_carbon_alien : mob_living_carbon
             await AdjustParalyzed(-6 * SECONDS);
             await AdjustUnconscious(-6 * SECONDS);
             await AdjustSleeping(-10 * SECONDS);
-            visible_message(span_notice(I18n.T("[] nuzzles [] trying to wake [] up!", user.name, this, p_them())));
+            visible_message(span_notice(I18n.T(Tx.nuzzles_trying_to_wake_up, user.name, this, p_them())));
         }
         else if (health > 0)
         {
             await user.do_attack_animation(this, ATTACK_EFFECT_BITE);
             playsound(loc, Dm.resource("sound/items/weapons/bite.ogg"), 50, TRUE, -1);
-            visible_message(span_danger(I18n.T("[] bites []!", user.name, this)),
-                            span_userdanger(I18n.T("[] bites you!", user.name)), span_hear(I18n.T("You hear a chomp!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_danger(I18n.T("You bite []!", this)));
+            visible_message(span_danger(I18n.T(Tx.bites, user.name, this)),
+                            span_userdanger(I18n.T(Tx.bites_you, user.name)), span_hear(I18n.T(Tx.you_hear_a_chomp)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_danger(I18n.T(Tx.you_bite, this)));
             await adjust_brute_loss(1);
             log_combat(user, this, "attacked");
         }
         else
-            to_chat(user, span_warning(I18n.T("[] is too injured for that.", name)));
+            to_chat(user, span_warning(I18n.T(Tx.is_too_injured_for_that, name)));
         return null;
     }
 

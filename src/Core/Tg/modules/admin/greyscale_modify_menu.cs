@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_greyscale_modify_menu;
 
 namespace Anomaly.Core.Tg;
 
@@ -160,7 +161,7 @@ public partial class datum_greyscale_modify_menu : datum
         {
             case "select_config":
             {
-                object chosen = await input(usr, I18n.T("Choose a new greyscale configuration to use"), I18n.T("Greyscale Modification Menu"), Dm.text("[]", config?.type), allowed_configs); // as anything in allowed_configs
+                object chosen = await input(usr, I18n.T(Tx.choose_a_new_greyscale_configuration_to), I18n.T(Tx.greyscale_modification_menu), Dm.text("[]", config?.type), allowed_configs); // as anything in allowed_configs
                 if (chosen == null)
                     break;
                 object new_config_key = allowed_configs[chosen];
@@ -219,8 +220,8 @@ public partial class datum_greyscale_modify_menu : datum
                 float group = Dm.num(text2num(@params["color_index"]));
                 object new_color = await tgui_color_picker(
                     usr,
-                    I18n.T("Choose color for greyscale color group []:", group),
-                    I18n.T("Greyscale Modification Menu"),
+                    I18n.T(Tx.choose_color_for_greyscale_color_group, group),
+                    I18n.T(Tx.greyscale_modification_menu),
                     split_colors[group]);
                 if (Dm.truthy(new_color))
                 {

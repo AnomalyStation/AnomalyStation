@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_doors_windowdoor;
 
 namespace Anomaly.Core.Tg;
 
@@ -493,11 +494,11 @@ public partial class obj_machinery_door_window : obj_machinery_door
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            Dm.append(ref dot, span_warning(I18n.T("Its access panel is smoking slightly.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_access_panel_is_smoking_slightly)));
         if (!Dm.truthy(density))
         {
             if (Dm.truthy(panel_open))
-                Dm.append(ref dot, span_notice(I18n.T("The [] could be [] out.", span_boldnotice(I18n.T("airlock electronics")), span_boldnotice(I18n.T("levered")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_could_be_out, span_boldnotice(I18n.T(Tx.airlock_electronics)), span_boldnotice(I18n.T(Tx.levered)))));
         }
         return dot;
     }
@@ -509,14 +510,14 @@ public partial class obj_machinery_door_window : obj_machinery_door
         dot = await base.screwdriver_act(user, tool);
         if (Dm.truthy(density) || Dm.truthy(operating))
         {
-            to_chat(user, span_warning(I18n.T("You need to open the door to access the maintenance panel!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_open_the_door_to)));
             return ITEM_INTERACT_BLOCKING;
         }
         // tg: code/game/machinery/doors/windowdoor.dm:401
         add_fingerprint(user);
         tool.play_tool_sound(this);
         toggle_panel_open();
-        to_chat(user, span_notice(I18n.T("You [] the maintenance panel.", Dm.truthy(panel_open) ? "open" : "close")));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_maintenance_panel, Dm.truthy(panel_open) ? "open" : "close")));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -529,8 +530,8 @@ public partial class obj_machinery_door_window : obj_machinery_door
             return ITEM_INTERACT_BLOCKING;
         // tg: code/game/machinery/doors/windowdoor.dm:411
         add_fingerprint(user);
-        user.visible_message(span_notice(I18n.T("[] removes the electronics from \\the [].", user, this)),
-        span_notice(I18n.T("You start to remove electronics from \\the []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.removes_the_electronics_from, user, this)),
+        span_notice(I18n.T(Tx.you_start_to_remove_electronics_from, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(panel_open) || Dm.truthy(density) || Dm.truthy(operating) || loc == null)
@@ -560,11 +561,11 @@ public partial class obj_machinery_door_window : obj_machinery_door
         windoor_assembly.created_name = name;
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            to_chat(user, span_warning(I18n.T("You discard the damaged electronics.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_discard_the_damaged_electronics)));
             qdel(this);
             return ITEM_INTERACT_SUCCESS;
         }
-        to_chat(user, span_notice(I18n.T("You remove the airlock electronics.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_airlock_electronics)));
         obj_item_electronics_airlock dropped_electronics;
         if (electronics == null)
         {
@@ -621,7 +622,7 @@ public partial class obj_machinery_door_window : obj_machinery_door
         if (I is obj_item_crowbar_power power_tool && Dm.truthy(power_tool.limit_jaws_access) && Dm.truthy(forced))
         {
             playsound(loc, "sound/machines/buzz/buzz-sigh.ogg", 50, FALSE);
-            user.balloon_alert(user, I18n.T("cannot pry open!"));
+            user.balloon_alert(user, I18n.T(Tx.cannot_pry_open));
             return;
         }
 
@@ -633,7 +634,7 @@ public partial class obj_machinery_door_window : obj_machinery_door
                 await close(BYPASS_DOOR_CHECKS);
         }
         else
-            to_chat(user, span_warning(I18n.T("The door's motors resist your efforts to force it!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_doors_motors_resist_your_efforts_to)));
     }
 }
 

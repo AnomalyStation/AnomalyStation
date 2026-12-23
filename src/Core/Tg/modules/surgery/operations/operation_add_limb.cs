@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_add_limb;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,27 +22,27 @@ public partial class datum_surgery_operation_limb_prosthetic_replacement : datum
     // tg: code/modules/surgery/operations/operation_add_limb.dm:25
     public override object get_recommended_tool()
     {
-        return I18n.T("any limb / any item");
+        return I18n.T(Tx.any_limb_any_item);
     }
 
     // tg: code/modules/surgery/operations/operation_add_limb.dm:28
     public override object get_any_tool()
     {
-        return I18n.T("Any suitable arm replacement");
+        return I18n.T(Tx.any_suitable_arm_replacement);
     }
 
     // tg: code/modules/surgery/operations/operation_add_limb.dm:31
     public override object all_required_strings()
     {
         object dot = base.all_required_strings();
-        Dm.append(ref dot, I18n.T("the limb must be missing / a stump"));
+        Dm.append(ref dot, I18n.T(Tx.the_limb_must_be_missing_a_stump));
         return dot;
     }
 
     // tg: code/modules/surgery/operations/operation_add_limb.dm:35
     public override object any_required_strings()
     {
-        return Dm.add(Dm.list(I18n.T("arms may receive any suitable item in lieu of a replacement limb")), base.any_required_strings());
+        return Dm.add(Dm.list(I18n.T(Tx.arms_may_receive_any_suitable_item_in)), base.any_required_strings());
     }
 
     // tg: code/modules/surgery/operations/operation_add_limb.dm:38
@@ -51,8 +52,8 @@ public partial class datum_surgery_operation_limb_prosthetic_replacement : datum
         if (option == null)
         {
             option = Dm.@new<datum_radial_menu_choice>();
-            option.name = I18n.T("attach []", Dm.initial(tool, (obj_item o) => o.name));
-            option.info = I18n.T("Replace the patient's missing limb with [].", Dm.initial(tool, (obj_item o) => o.name));
+            option.name = I18n.T(Tx.attach, Dm.initial(tool, (obj_item o) => o.name));
+            option.info = I18n.T(Tx.replace_the_patients_missing_limb_with, Dm.initial(tool, (obj_item o) => o.name));
             option.image = image(tool.type);
             LAZYSET(ref cached_prosthetic_options, tool.type, option);
         }
@@ -121,10 +122,10 @@ public partial class datum_surgery_operation_limb_prosthetic_replacement : datum
             surgeon,
             limb.owner,
             // "You begin to attach the right arm to john doe's right arm stump"
-            span_notice(I18n.T("You begin to attach []'s to []...", tool, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to attach []'s to [].", surgeon, tool, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to attach []'s to [].", surgeon, tool, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel an uncomfortable sensation where your [] should be!", parse_zone(limb.body_zone)));
+            span_notice(I18n.T(Tx.you_begin_to_attach_s_to, tool, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_attach_s_to, surgeon, tool, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_attach_s_to, surgeon, tool, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_an_uncomfortable_sensation_wher, parse_zone(limb.body_zone)));
 
         operation_args[OPERATION_REJECTION_DAMAGE] = 10;
         if (isbodypart(tool))
@@ -162,10 +163,10 @@ public partial class datum_surgery_operation_limb_prosthetic_replacement : datum
             Dm.combine(ref bodypart_to_attach.bodypart_flags, BODYPART_IMPLANTED);
         display_results(
             surgeon, patient,
-            span_notice(I18n.T("You succeed in replacing []'s [].", patient, bodypart_to_attach.plaintext_zone)),
-            span_notice(I18n.T("[] successfully replaces []'s [] with []!", surgeon, patient, bodypart_to_attach.plaintext_zone, bodypart_to_attach)),
-            span_notice(I18n.T("[] successfully replaces []'s []!", surgeon, patient, bodypart_to_attach.plaintext_zone)));
-        await display_pain(patient, I18n.T("You feel synthetic sensation wash from your [], which you can feel again!", bodypart_to_attach.plaintext_zone), TRUE);
+            span_notice(I18n.T(Tx.you_succeed_in_replacing_s, patient, bodypart_to_attach.plaintext_zone)),
+            span_notice(I18n.T(Tx.successfully_replaces_s_with, surgeon, patient, bodypart_to_attach.plaintext_zone, bodypart_to_attach)),
+            span_notice(I18n.T(Tx.successfully_replaces_s, surgeon, patient, bodypart_to_attach.plaintext_zone)));
+        await display_pain(patient, I18n.T(Tx.you_feel_synthetic_sensation_wash_from_y, bodypart_to_attach.plaintext_zone), TRUE);
     }
 
     // tg: code/modules/surgery/operations/operation_add_limb.dm:127
@@ -176,10 +177,10 @@ public partial class datum_surgery_operation_limb_prosthetic_replacement : datum
         await new_limb.add_surgical_state(SURGERY_PROSTHETIC_UNSECURED);
         display_results(
             surgeon, patient,
-            span_notice(I18n.T("You attach [].", thing_to_attach)),
-            span_notice(I18n.T("[] finishes attaching []!", surgeon, thing_to_attach)),
-            span_notice(I18n.T("[] finishes the attachment procedure!", surgeon)));
-        await display_pain(patient, I18n.T("You feel a strange sensation as [] takes the place of your arm!", thing_to_attach), TRUE);
+            span_notice(I18n.T(Tx.you_attach, thing_to_attach)),
+            span_notice(I18n.T(Tx.finishes_attaching, surgeon, thing_to_attach)),
+            span_notice(I18n.T(Tx.finishes_the_attachment_procedure, surgeon)));
+        await display_pain(patient, I18n.T(Tx.you_feel_a_strange_sensation_as_takes, thing_to_attach), TRUE);
     }
 }
 
@@ -200,10 +201,10 @@ public partial class datum_surgery_operation_limb_secure_arbitrary_prosthetic : 
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to [] [] to []'s body.", medical_tool.singular_name, limb, limb.owner)),
-            span_notice(I18n.T("[] begins to [] [] to []'s body.", surgeon, medical_tool.singular_name, limb, limb.owner)),
-            span_notice(I18n.T("[] begins to [] something to []'s body.", surgeon, medical_tool.singular_name, limb.owner)));
-        await display_pain(limb.owner, I18n.T("[] begins to [] [] to your body!", surgeon, medical_tool.singular_name, limb), IS_ROBOTIC_LIMB(limb));
+            span_notice(I18n.T(Tx.you_begin_to_to_s_body, medical_tool.singular_name, limb, limb.owner)),
+            span_notice(I18n.T(Tx.begins_to_to_s_body, surgeon, medical_tool.singular_name, limb, limb.owner)),
+            span_notice(I18n.T(Tx.begins_to_something_to_s_body, surgeon, medical_tool.singular_name, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.begins_to_to_your_body, surgeon, medical_tool.singular_name, limb), IS_ROBOTIC_LIMB(limb));
     }
 
     // tg: code/modules/surgery/operations/operation_add_limb.dm:167
@@ -214,10 +215,10 @@ public partial class datum_surgery_operation_limb_secure_arbitrary_prosthetic : 
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You finish [] [] to []'s body.", medical_tool.apply_verb, limb, limb.owner)),
-            span_notice(I18n.T("[] finishes [] [] to []'s body.", surgeon, medical_tool.apply_verb, limb, limb.owner)),
-            span_notice(I18n.T("[] finishes the [] procedure!", surgeon, medical_tool.apply_verb)));
-        await display_pain(limb.owner, I18n.T("You feel more secure as your prosthetic is firmly attached to your body!"), IS_ROBOTIC_LIMB(limb));
+            span_notice(I18n.T(Tx.you_finish_to_s_body, medical_tool.apply_verb, limb, limb.owner)),
+            span_notice(I18n.T(Tx.finishes_to_s_body, surgeon, medical_tool.apply_verb, limb, limb.owner)),
+            span_notice(I18n.T(Tx.finishes_the_procedure, surgeon, medical_tool.apply_verb)));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_more_secure_as_your_prosthetic), IS_ROBOTIC_LIMB(limb));
         await limb.remove_surgical_state(SURGERY_PROSTHETIC_UNSECURED);
         await limb.AddComponent(typeof(datum_component_item_as_prosthetic_limb), null, 0); // updates drop probability to zero
         await medical_tool.use(1);

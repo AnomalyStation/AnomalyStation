@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_pillow;
 
 namespace Anomaly.Core.Tg;
 
@@ -101,12 +102,12 @@ public partial class obj_item_pillow : obj_item
             return dot;
         if (HAS_TRAIT(user, TRAIT_PACIFISM))
         {
-            to_chat(user, span_notice(I18n.T("You can't bring yourself to harm []", victim)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cant_bring_yourself_to_harm, victim)));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (Dm.truthy(can_smother(victim, user)))
         {
-            user.visible_message(I18n.T("[] starts to smother []!", user, victim), span_notice(I18n.T("You begin smothering []!", victim)), vision_distance: COMBAT_MESSAGE_RANGE);
+            user.visible_message(I18n.T(Tx.starts_to_smother, user, victim), span_notice(I18n.T(Tx.you_begin_smothering, victim)), vision_distance: COMBAT_MESSAGE_RANGE);
             Waiting.Detach(smothering(user as mob_living_carbon, victim_carbon));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
@@ -119,15 +120,15 @@ public partial class obj_item_pillow : obj_item
         if (!Dm.truthy(bricked) && tool is obj_item_stack_sheet_mineral_sandstone)
         {
             obj_item_stack_sheet_mineral_sandstone brick = (obj_item_stack_sheet_mineral_sandstone)tool;
-            balloon_alert(user, I18n.T("inserting brick..."));
+            balloon_alert(user, I18n.T(Tx.inserting_brick));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
                 return ITEM_INTERACT_BLOCKING;
             if (!Dm.truthy(await brick.use(1)))
             {
-                balloon_alert(user, I18n.T("not enough bricks!"));
+                balloon_alert(user, I18n.T(Tx.not_enough_bricks));
                 return ITEM_INTERACT_BLOCKING;
             }
-            balloon_alert(user, I18n.T("bricked!"));
+            balloon_alert(user, I18n.T(Tx.bricked));
             await become_bricked();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -136,13 +137,13 @@ public partial class obj_item_pillow : obj_item
         {
             if (pillow_trophy != null)
             {
-                balloon_alert(user, I18n.T("tag is intact."));
+                balloon_alert(user, I18n.T(Tx.tag_is_intact));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             pillow_trophy = (obj_item_clothing_neck_pillow_tag)tool;
-            balloon_alert(user, I18n.T("honor reclaimed!"));
+            balloon_alert(user, I18n.T(Tx.honor_reclaimed));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -155,9 +156,9 @@ public partial class obj_item_pillow : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(bricked))
-            Dm.append(ref dot, span_info(I18n.T("[] feel[] unnaturally heavy.", p_They(), p_s())));
+            Dm.append(ref dot, span_info(I18n.T(Tx.feel_unnaturally_heavy, p_They(), p_s())));
         if (pillow_trophy != null)
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click to remove the tag!")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_remove_the_tag)));
         return dot;
     }
 
@@ -168,17 +169,17 @@ public partial class obj_item_pillow : obj_item
             return CLICK_ACTION_BLOCKING;
         if (pillow_trophy == null)
         {
-            balloon_alert(user, I18n.T("no tag!"));
+            balloon_alert(user, I18n.T(Tx.no_tag));
             return CLICK_ACTION_BLOCKING;
         }
-        balloon_alert(user, I18n.T("removing tag..."));
+        balloon_alert(user, I18n.T(Tx.removing_tag));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
             return CLICK_ACTION_BLOCKING;
         if (Dm.truthy(last_fighter))
-            pillow_trophy.desc = I18n.T("A pillow tag taken from [] after a gruesome pillow fight.", last_fighter);
+            pillow_trophy.desc = I18n.T(Tx.a_pillow_tag_taken_from_after_a, last_fighter);
         await user.put_in_hands(pillow_trophy);
         pillow_trophy = null;
-        balloon_alert(user, I18n.T("tag removed"));
+        balloon_alert(user, I18n.T(Tx.tag_removed));
         playsound(user, Dm.resource("sound/items/poster/poster_ripped.ogg"), 50);
         update_appearance();
         return CLICK_ACTION_SUCCESS;
@@ -190,13 +191,13 @@ public partial class obj_item_pillow : obj_item
         object dot = base.update_appearance(updates);
         if (pillow_trophy == null)
         {
-            desc = I18n.T("A soft and fluffy pillow. You can smack someone with this! []", tag_desc);
+            desc = I18n.T(Tx.a_soft_and_fluffy_pillow_you_can, tag_desc);
             icon_state = Dm.text("pillow_[]", variation);
             inhand_icon_state = "pillow_no_t";
         }
         else
         {
-            desc = I18n.T("A soft and fluffy pillow. You can smack someone with this!");
+            desc = I18n.T(Tx.a_soft_and_fluffy_pillow_you_can_2);
             icon_state = Dm.text("pillow_[]_t", variation);
             inhand_icon_state = "pillow_t";
         }
@@ -227,7 +228,7 @@ public partial class obj_item_pillow : obj_item
                 break;
             victim.losebreath += 1;
         }
-        victim.visible_message(I18n.T("[] manages to escape being smothered!", victim), span_notice(I18n.T("You break free!")), vision_distance: COMBAT_MESSAGE_RANGE);
+        victim.visible_message(I18n.T(Tx.manages_to_escape_being_smothered, victim), span_notice(I18n.T(Tx.you_break_free)), vision_distance: COMBAT_MESSAGE_RANGE);
     }
 }
 
@@ -325,7 +326,7 @@ public partial class obj_item_spear_pillow : obj_item_spear
                 if (!Dm.truthy(charging))
                 {
                     Waiting.NoSleep(user.add_movespeed_modifier(typeof(datum_movespeed_modifier_lance_charge)));
-                    user.balloon_alert(user, I18n.T("charging!"));
+                    user.balloon_alert(user, I18n.T(Tx.charging));
                     charging = TRUE;
                 }
                 Waiting.NoSleep(user.adjust_stamina_loss(stamina_per_tile));
@@ -341,7 +342,7 @@ public partial class obj_item_spear_pillow : obj_item_spear
     {
         if (Dm.num(current_tile_charge) < min_tile_charge)
         {
-            user.balloon_alert(user, I18n.T("too slow!"));
+            user.balloon_alert(user, I18n.T(Tx.too_slow));
             return;
         }
         Waiting.Detach(target.attackby(this, user));
@@ -402,7 +403,7 @@ public partial class obj_item_shield_mattress : obj_item_shield
         block_chance += 20;
         ADD_TRAIT(user, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED, HELD_ITEM_TRAIT);
         await user.add_movespeed_modifier(typeof(datum_movespeed_modifier_pillow_fortify));
-        user.visible_message(span_alert(I18n.T("[] hunkers down into a defensive stance!", user.name)));
+        user.visible_message(span_alert(I18n.T(Tx.hunkers_down_into_a_defensive_stance, user.name)));
         user.add_filter(FORTIFY_FILTER, 2, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", outline_colour), Dm.kv("alpha", 0), Dm.kv("size", 1)));
         object filter = user.get_filter(FORTIFY_FILTER);
         Dm.animate(filter, Dm.named("alpha", 200), Dm.named("time", 0.5f * SECONDS), Dm.named("loop", -1));
@@ -420,7 +421,7 @@ public partial class obj_item_shield_mattress : obj_item_shield
         object filter = user.get_filter(FORTIFY_FILTER);
         Dm.animate(filter);
         user.remove_filter(FORTIFY_FILTER);
-        user.visible_message(span_alert(I18n.T("[] loosens up and relaxes a bit.", user)));
+        user.visible_message(span_alert(I18n.T(Tx.loosens_up_and_relaxes_a_bit, user)));
     }
 }
 

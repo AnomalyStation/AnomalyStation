@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_special_rocket;
 
 namespace Anomaly.Core.Tg;
 
@@ -150,7 +151,7 @@ public partial class obj_projectile_bullet_rocket_reverse : obj_projectile_bulle
         await base.fire(fire_angle, direct_target);
         if (firer != null) //troll
         {
-            firer.visible_message(span_danger(I18n.T("[] blows up as soon as [] fires it!", this, firer)));
+            firer.visible_message(span_danger(I18n.T(Tx.blows_up_as_soon_as_fires_it, this, firer)));
             await on_hit(firer);
         }
     }

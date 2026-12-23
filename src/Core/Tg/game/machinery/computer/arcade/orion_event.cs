@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_arcade_orion_event;
 
 namespace Anomaly.Core.Tg;
 
@@ -140,7 +141,7 @@ public partial class datum_orion_event_electronic_part : datum_orion_event
     public override async DmTask emag_effect(obj_machinery_computer_arcade_orion_trail game = null, mob_living gamer = null)
     {
         playsound(game, Dm.resource("sound/effects/empulse.ogg"), 50, TRUE);
-        game.visible_message(span_danger(I18n.T("[] malfunctions, randomizing in-game stats!", game)));
+        game.visible_message(span_danger(I18n.T(Tx.malfunctions_randomizing_in_game_stats, game)));
         float? oldfood = game.food;
         float? oldfuel = game.fuel;
         game.food = rand(10, 80) / rand(1, 2);
@@ -153,9 +154,9 @@ public partial class datum_orion_event_electronic_part : datum_orion_event
     public virtual void revert_random(obj_machinery_computer_arcade_orion_trail game = null, object oldfood = null, object oldfuel = null)
     {
         if (Dm.num(oldfuel) > Dm.num(game.fuel) && Dm.num(oldfood) > Dm.num(game.food))
-            game.audible_message(span_danger(I18n.T("[] lets out a somehow reassuring chime.", game)));
+            game.audible_message(span_danger(I18n.T(Tx.lets_out_a_somehow_reassuring_chime, game)));
         else if (Dm.num(oldfuel) < Dm.num(game.fuel) || Dm.num(oldfood) < Dm.num(game.food))
-            game.audible_message(span_danger(I18n.T("[] lets out a somehow ominous chime.", game)));
+            game.audible_message(span_danger(I18n.T(Tx.lets_out_a_somehow_ominous_chime, game)));
         game.food = Dm.num_or_null(oldfood);
         game.fuel = Dm.num_or_null(oldfuel);
         playsound(game, Dm.resource("sound/machines/chime.ogg"), 50, TRUE);
@@ -191,14 +192,14 @@ public partial class datum_orion_event_hull_part : datum_orion_event
     {
         if (prob(10 + gamer_skill))
         {
-            await game.say(I18n.T("Something slams into the floor around [] - luckily, it didn't get through!", game));
+            await game.say(I18n.T(Tx.something_slams_into_the_floor_around_lu, game));
             playsound(game, Dm.resource("sound/effects/bang.ogg"), 50, TRUE);
             return;
         }
         playsound(game, Dm.resource("sound/effects/bang.ogg"), 100, TRUE);
         foreach (turf_open_floor smashed in Dm.each<turf_open_floor>(orange(1, game)))
             await smashed.ScrapeAway();
-        await game.say(I18n.T("Something slams into the floor around [], exposing it to space!", game));
+        await game.say(I18n.T(Tx.something_slams_into_the_floor_around_ex, game));
         if (Dm.truthy(game.hull))
             _addtimer(Dm.@new<datum_callback>(this, nameof(fix_floor), game), 1 * SECONDS, file: "code/game/machinery/computer/arcade/orion_event.dm", line: 168);
     }
@@ -206,7 +207,7 @@ public partial class datum_orion_event_hull_part : datum_orion_event
     // tg: code/game/machinery/computer/arcade/orion_event.dm:170
     public virtual async DmTask fix_floor(obj_machinery_computer_arcade_orion_trail game = null)
     {
-        await game.say(I18n.T("A new floor suddenly appears around []. What the hell?", game));
+        await game.say(I18n.T(Tx.a_new_floor_suddenly_appears_around_what, game));
         playsound(game, Dm.resource("sound/items/weapons/genhit.ogg"), 100, TRUE);
         foreach (turf_open_space @fixed in Dm.each<turf_open_space>(orange(1, game)))
             await @fixed.place_on_top(typeof(turf_open_floor_plating));
@@ -249,7 +250,7 @@ public partial class datum_orion_event_exploring_derelict : datum_orion_event
             float oldfuel = rand(4, 10);
             game.food += oldfood;
             game.fuel += oldfuel;
-            text = I18n.T("As you look through it you find some supplies and a living person! [] was rescued from the abandoned ship! You also found [] Food and [] Fuel.", rescued, oldfood, oldfuel);
+            text = I18n.T(Tx.as_you_look_through_it_you_find, rescued, oldfood, oldfuel);
             Dm.append(ref event_responses, BUTTON_WELCOME_ABOARD);
         }
         else if (sw__1 >= 15 && sw__1 <= 35)
@@ -257,7 +258,7 @@ public partial class datum_orion_event_exploring_derelict : datum_orion_event
             float lostfuel = rand(4, 7);
             object deadname = game.remove_crewmember();
             game.fuel -= lostfuel;
-            text = I18n.T("[] was lost deep in the wreckage, and your own vessel lost [] Fuel maneuvering to the abandoned ship.", deadname, lostfuel);
+            text = I18n.T(Tx.was_lost_deep_in_the_wreckage_and, deadname, lostfuel);
             Dm.append(ref event_responses, BUTTON_WHERE_DID_YOU_GO);
         }
         else if (sw__1 >= 36 && sw__1 <= 65)
@@ -265,12 +266,12 @@ public partial class datum_orion_event_exploring_derelict : datum_orion_event
             float oldfood = rand(5, 11);
             game.food += oldfood;
             game.engine++;
-            text = I18n.T("You found [] Food and some parts amongst the wreck.", oldfood);
+            text = I18n.T(Tx.you_found_food_and_some_parts_amongst, oldfood);
             Dm.append(ref event_responses, BUTTON_A_GOOD_FIND);
         }
         else
         {
-            text = I18n.T("As you look through the wreck you cannot find much of use.");
+            text = I18n.T(Tx.as_you_look_through_the_wreck_you);
             Dm.append(ref event_responses, BUTTON_CONTINUE_TRAVELS);
         }
     }
@@ -290,22 +291,22 @@ public partial class datum_orion_event_raiders : datum_orion_event
     public override async DmTask on_select(obj_machinery_computer_arcade_orion_trail game = null, object gamer_skill = null, object gamer_skill_level = null, object gamer_skill_rands = null)
     {
         await base.on_select(game, gamer_skill, gamer_skill_level, gamer_skill_rands);
-        text = I18n.T("Raiders have come aboard your ship! ");
+        text = I18n.T(Tx.raiders_have_come_aboard_your_ship);
         if (prob(50))
         {
             float sfood = rand(1, 10);
             float sfuel = rand(1, 10);
             game.food -= sfood;
             game.fuel -= sfuel;
-            text += I18n.T("They have stolen [] Food and [] Fuel.", sfood, sfuel);
+            text += I18n.T(Tx.they_have_stolen_food_and_fuel, sfood, sfuel);
         }
         else if (prob(10))
         {
             object deadname = game.remove_crewmember();
-            text += I18n.T("[] tried to fight back, but was killed.", deadname);
+            text += I18n.T(Tx.tried_to_fight_back_but_was_killed, deadname);
         }
         else
-            text += I18n.T("Fortunately, you fended them off without any trouble.");
+            text += I18n.T(Tx.fortunately_you_fended_them_off_without);
     }
 
     // tg: code/game/machinery/computer/arcade/orion_event.dm:258
@@ -313,12 +314,12 @@ public partial class datum_orion_event_raiders : datum_orion_event
     {
         if (prob(50 - gamer_skill))
         {
-            to_chat(usr, span_userdanger(I18n.T("You hear battle shouts. The tramping of boots on cold metal. Screams of agony. The rush of venting air. Are you going insane?")));
+            to_chat(usr, span_userdanger(I18n.T(Tx.you_hear_battle_shouts_the_tramping_of)));
             Waiting.NoSleep(gamer.adjust_hallucinations(60 * SECONDS));
         }
         else
         {
-            to_chat(usr, span_userdanger(I18n.T("Something strikes you from behind! It hurts like hell and feel like a blunt weapon, but nothing is there...")));
+            to_chat(usr, span_userdanger(I18n.T(Tx.something_strikes_you_from_behind_it_hur)));
             await gamer.take_bodypart_damage(30);
             playsound(game, Dm.resource("sound/items/weapons/genhit2.ogg"), 100, TRUE);
         }
@@ -333,7 +334,7 @@ public partial class datum_orion_event_illness : datum_orion_event
     {
         await base.on_select(game, gamer_skill, gamer_skill_level, gamer_skill_rands);
         object deadname = game.remove_crewmember();
-        text = I18n.T("A deadly illness has been contracted! [] was killed by the disease.", deadname);
+        text = I18n.T(Tx.a_deadly_illness_has_been_contracted_was, deadname);
     }
 
     // tg: code/game/machinery/computer/arcade/orion_event.dm:278
@@ -345,18 +346,18 @@ public partial class datum_orion_event_illness : datum_orion_event
         float severity = rand(1, maxSeverity); //pray to RNGesus. PRAY, PIGS
         if (severity == 1)
         {
-            to_chat(gamer, span_userdanger(I18n.T("You suddenly feel slightly nauseated.")));
+            to_chat(gamer, span_userdanger(I18n.T(Tx.you_suddenly_feel_slightly_nauseated)));
             gamer.adjust_disgust(50);
         }
         if (severity == 2)
         {
-            to_chat(usr, span_userdanger(I18n.T("You suddenly feel extremely nauseated and hunch over until it passes.")));
+            to_chat(usr, span_userdanger(I18n.T(Tx.you_suddenly_feel_extremely_nauseated_an)));
             gamer.adjust_disgust(110);
             await gamer.Stun(60);
         }
         if (severity >= 3) //you didn't pray hard enough
         {
-            to_chat(gamer, span_warning(I18n.T("An overpowering wave of nausea consumes over you. You hunch over, your stomach's contents preparing for a spectacular exit.")));
+            to_chat(gamer, span_warning(I18n.T(Tx.an_overpowering_wave_of_nausea_consumes)));
             gamer.adjust_disgust(150); //max this bitch out so they barf a lot
             await gamer.Stun(100);
         }
@@ -391,11 +392,11 @@ public partial class datum_orion_event_flux : datum_orion_event
     {
         if (prob(25 + gamer_skill)) //withstand the wind with your GAMER SKILL
         {
-            to_chat(gamer, span_userdanger(I18n.T("A violent gale blows past you, and you barely manage to stay standing!")));
+            to_chat(gamer, span_userdanger(I18n.T(Tx.a_violent_gale_blows_past_you_and)));
             return;
         }
         await gamer.Paralyze(60);
-        await game.say(I18n.T("A sudden gust of powerful wind slams [] into the floor!", gamer));
+        await game.say(I18n.T(Tx.a_sudden_gust_of_powerful_wind_slams, gamer));
         await gamer.take_bodypart_damage(25);
         playsound(game, Dm.resource("sound/items/weapons/genhit.ogg"), 100, TRUE);
     }
@@ -408,10 +409,10 @@ public partial class datum_orion_event_changeling_infiltration : datum_orion_eve
     public override async DmTask on_select(obj_machinery_computer_arcade_orion_trail game = null, object gamer_skill = null, object gamer_skill_level = null, object gamer_skill_rands = null)
     {
         await base.on_select(game, gamer_skill, gamer_skill_level, gamer_skill_rands);
-        text = I18n.T("Strange reports warn of changelings infiltrating crews on trips to Orion...");
+        text = I18n.T(Tx.strange_reports_warn_of_changelings_infi);
         if (game.settlers.len <= 2)
         {
-            text += I18n.T(" But your crew's chance of reaching Orion is so slim the changelings likely avoided your ship...");
+            text += I18n.T(Tx.but_your_crews_chance_of_reaching_orion);
             if (prob(10)) // "likely", I didn't say it was guaranteed! //worst outcome too because changeling controls don't even enable
                 game.lings_aboard = min(++game.lings_aboard, 2);
         }
@@ -425,7 +426,7 @@ public partial class datum_orion_event_changeling_infiltration : datum_orion_eve
             else if (prob(70))
                 game.lings_aboard = min(++game.lings_aboard, 2);
 
-            text += I18n.T(" You have reasonable suspicion there may be a changeling. Some menu options have been changed.");
+            text += I18n.T(Tx.you_have_reasonable_suspicion_there_may);
             game.lings_suspected = TRUE;
         }
     }
@@ -441,7 +442,7 @@ public partial class datum_orion_event_changeling_attack : datum_orion_event
         text = "";
         if (game.lings_aboard <= 0) //shouldn't trigger, but hey.
         {
-            text = I18n.T("Haha, fooled you, there are no changelings on board! (You should report this to a coder :S )");
+            text = I18n.T(Tx.haha_fooled_you_there_are_no_changelings);
             return;
         }
         object ling1 = game.remove_crewmember();
@@ -449,15 +450,15 @@ public partial class datum_orion_event_changeling_attack : datum_orion_event
         if (game.lings_aboard >= 2)
             ling2 = game.remove_crewmember();
         if (Dm.truthy(ling2))
-            text = I18n.T(" [] and []'s arms twist and contort into grotesque blades!", ling1, ling2);
+            text = I18n.T(Tx.and_s_arms_twist_and_contort_into, ling1, ling2);
         else
-            text = I18n.T(" []'s arm twists and contorts into a grotesque blade!", ling1);
+            text = I18n.T(Tx.s_arm_twists_and_contorts_into_a, ling1);
 
         float chance2attack = game.alive * 20;
         if (!prob(chance2attack))
         {
-            text += I18n.T(" [], the changeling[] vanish[] into space through the airlocks! You're safe... for now.",
-                pick(I18n.T("Sensing unfavorable odds"), I18n.T("After a failed attack"), I18n.T("Suddenly breaking nerve")),
+            text += I18n.T(Tx.the_changeling_vanish_into_space_through,
+                pick(I18n.T(Tx.sensing_unfavorable_odds), I18n.T(Tx.after_a_failed_attack), I18n.T(Tx.suddenly_breaking_nerve)),
                 Dm.truthy(ling2) ? "s" : "", Dm.truthy(ling2) ? "" : "es");
             if (Dm.truthy(ling2))
                 game.lings_aboard = max(0, game.lings_aboard - 2);
@@ -471,14 +472,14 @@ public partial class datum_orion_event_changeling_attack : datum_orion_event
         {
             object deadguy = game.remove_crewmember();
             object murder_text = pick(
-                I18n.T("The changeling[] bring[] down [] and disembowel[] them in a spray of gore!", Dm.truthy(ling2) ? "s" : "", Dm.truthy(ling2) ? "" : "s", deadguy, Dm.truthy(ling2) ? "" : "s"),
-                I18n.T("[] corners [] and impales them through the stomach!", Dm.truthy(ling2) ? pick(ling1, ling2) : ling1, deadguy),
-                I18n.T("[] decapitates [] in a single cleaving arc!", Dm.truthy(ling2) ? pick(ling1, ling2) : ling1, deadguy));
+                I18n.T(Tx.the_changeling_bring_down_and_disembowel, Dm.truthy(ling2) ? "s" : "", Dm.truthy(ling2) ? "" : "s", deadguy, Dm.truthy(ling2) ? "" : "s"),
+                I18n.T(Tx.corners_and_impales_them_through_the_sto, Dm.truthy(ling2) ? pick(ling1, ling2) : ling1, deadguy),
+                I18n.T(Tx.decapitates_in_a_single_cleaving_arc, Dm.truthy(ling2) ? pick(ling1, ling2) : ling1, deadguy));
             text += Dm.text(" []", murder_text);
         }
         else
         {
-            text += I18n.T(" You valiantly fight off the changeling[]!", Dm.truthy(ling2) ? "s" : "");
+            text += I18n.T(Tx.you_valiantly_fight_off_the_changeling, Dm.truthy(ling2) ? "s" : "");
             if (Dm.truthy(ling2))
             {
                 game.food += 30;
@@ -489,7 +490,7 @@ public partial class datum_orion_event_changeling_attack : datum_orion_event
                 game.food += 15;
                 game.lings_aboard = max(0, game.lings_aboard - 1);
             }
-            text += I18n.T(" Well, it's perfectly good food... You cut the changeling[] into meat, gaining [] Food!", Dm.truthy(ling2) ? "s" : "", Dm.truthy(ling2) ? "30" : "15");
+            text += I18n.T(Tx.well_its_perfectly_good_food_you_cut, Dm.truthy(ling2) ? "s" : "", Dm.truthy(ling2) ? "30" : "15");
         }
     }
 }
@@ -526,7 +527,7 @@ public partial class datum_orion_event_black_hole_death : datum_orion_event
     // tg: code/game/machinery/computer/arcade/orion_event.dm:436
     public override async DmTask response(obj_machinery_computer_arcade_orion_trail game = null, object choice = null)
     {
-        await game.set_game_over(usr as mob_living, I18n.T("You were swept away into the black hole."));
+        await game.set_game_over(usr as mob_living, I18n.T(Tx.you_were_swept_away_into_the_black));
         await base.response(game, choice);
     }
 
@@ -536,10 +537,10 @@ public partial class datum_orion_event_black_hole_death : datum_orion_event
         if (Dm.truthy(Dm.bitand(game.obj_flags, EMAGGED)))
         {
             playsound(game.loc as atom, Dm.resource("sound/effects/supermatter.ogg"), 100, TRUE);
-            await game.say(I18n.T("A miniature black hole suddenly appears in front of [], devouring [] alive!", game, gamer));
+            await game.say(I18n.T(Tx.a_miniature_black_hole_suddenly_appears, game, gamer));
             await gamer.Stun(200, ignore_canstun: TRUE); //you can't run :^)
             object black_hole = Dm.@new<obj_singularity_orion>(gamer.loc);
-            _addtimer(Dm.@new<datum_callback>(game, nameof(atom_movable.say), I18n.T("[] winks out, just as suddenly as it appeared.", black_hole)), 5 * SECONDS, file: "code/game/machinery/computer/arcade/orion_event.dm", line: 447);
+            _addtimer(Dm.@new<datum_callback>(game, nameof(atom_movable.say), I18n.T(Tx.winks_out_just_as_suddenly_as_it, black_hole)), 5 * SECONDS, file: "code/game/machinery/computer/arcade/orion_event.dm", line: 447);
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), 5 * SECONDS > GC_FILTER_QUEUE ? (object)WEAKREF(black_hole as datum) : black_hole), 5 * SECONDS, file: "code/game/machinery/computer/arcade/orion_event.dm", line: 448); // QDEL_IN(black_hole, 5 SECONDS), inline (rules 11.1 (f))
         }
     }
@@ -559,7 +560,7 @@ public partial class datum_orion_event_space_port : datum_orion_event
             text = normal_arrival;
             return;
         }
-        text = I18n.T("The workers at the Port are shocked at the state of your pioneers. With supplies that low, they take pity on you and your crew, generously giving you some free supplies! ");
+        text = I18n.T(Tx.the_workers_at_the_port_are_shocked);
 
         float pity_fuel = 10;
         float pity_food = 10;
@@ -571,9 +572,9 @@ public partial class datum_orion_event_space_port : datum_orion_event
         }
         if (freecrew)
             game.add_crewmember();
-        text += I18n.T("(+[] fuel, +[] food)", pity_food, pity_fuel);
+        text += I18n.T(Tx.fuel_food, pity_food, pity_fuel);
         if (freecrew)
-            text += I18n.T(" A worker at the Port is inspired by your determination, and joins your crew!");
+            text += I18n.T(Tx.a_worker_at_the_port_is_inspired);
         game.fuel += pity_fuel;
         game.food += pity_food;
     }
@@ -603,14 +604,14 @@ public partial class datum_orion_event_space_port_raid : datum_orion_event
         {
             fuel = rand(5 + Dm.num(gamer_skill_rands), 15 + Dm.num(gamer_skill_rands));
             food = rand(5 + Dm.num(gamer_skill_rands), 15 + Dm.num(gamer_skill_rands));
-            text = I18n.T("You successfully raided the spaceport! You gained [] Fuel and [] Food! (+[] fuel, +[] food)", fuel, food, fuel, food);
+            text = I18n.T(Tx.you_successfully_raided_the_spaceport_yo, fuel, food, fuel, food);
             usr?.mind?.adjust_experience(typeof(datum_skill_gaming), 10);
         }
         else
         {
             fuel = rand(-5, -15);
             food = rand(-5, -15);
-            text = I18n.T("You failed to raid the spaceport! You lost [] Fuel and [] Food in your scramble to escape! ([] fuel, [] food)", fuel * -1, food * -1, fuel, food);
+            text = I18n.T(Tx.you_failed_to_raid_the_spaceport_you, fuel * -1, food * -1, fuel, food);
 
             //your chance of lose a crewmember is 1/2 your chance of success
             //this makes higher % failures hurt more, don't get cocky space cowboy!
@@ -619,14 +620,14 @@ public partial class datum_orion_event_space_port_raid : datum_orion_event
                 object lost_crew = game.remove_crewmember();
                 if (!Dm.truthy(game.settlers.len))
                 {
-                    await game.set_game_over(usr as mob_living, I18n.T("You were gunned down by space port security."));
+                    await game.set_game_over(usr as mob_living, I18n.T(Tx.you_were_gunned_down_by_space_port));
                     await base.on_select(game, gamer_skill, gamer_skill_level, gamer_skill_rands);
                     return;
                 }
-                text = I18n.T("You failed to raid the spaceport! You lost [] Fuel and [] Food, AND [] in your scramble to escape! ([]fuel, [] food, -Crew)", fuel * -1, food * -1, lost_crew, fuel, food);
+                text = I18n.T(Tx.you_failed_to_raid_the_spaceport_you_2, fuel * -1, food * -1, lost_crew, fuel, food);
                 if (Dm.truthy(Dm.bitand(game.obj_flags, EMAGGED)))
                 {
-                    await game.say(I18n.T("WEEWOO! WEEWOO! Spaceport security en route!"));
+                    await game.say(I18n.T(Tx.weewoo_weewoo_spaceport_security_en_rout));
                     playsound(game, Dm.resource("sound/items/weeoo1.ogg"), 100, FALSE);
                     for (float i = 1; i <= 3; i++)
                     {

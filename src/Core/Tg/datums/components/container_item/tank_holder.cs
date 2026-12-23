@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_container_item_tank_holder;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,14 +41,14 @@ public partial class datum_component_container_item_tank_holder : datum_componen
         if (Dm.truthy(holder.contents.len))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("There's already something in [].", holder)));
+                to_chat(user, span_warning(I18n.T(Tx.theres_already_something_in, holder)));
             return TRUE;
         }
         if (user != null)
         {
             if (!Dm.truthy(Waiting.NoSleep(user.transferItemToLoc(I, holder))))
                 return TRUE;
-            to_chat(user, span_notice(I18n.T("You put [] into [].", I, holder)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_into, I, holder)));
         }
         else
             Waiting.NoSleep(I.forceMove(holder));

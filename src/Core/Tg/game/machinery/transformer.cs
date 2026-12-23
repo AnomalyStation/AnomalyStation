@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_transformer;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_machinery_transformer : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(cooldown) && (issilicon(user) || isobserver(user)))
-            Dm.append(ref dot, I18n.T("It will be ready in [].", DisplayTimeText(Dm.num(cooldown_timer) - world.time)));
+            Dm.append(ref dot, I18n.T(Tx.it_will_be_ready_in, DisplayTimeText(Dm.num(cooldown_timer) - world.time)));
         return dot;
     }
 

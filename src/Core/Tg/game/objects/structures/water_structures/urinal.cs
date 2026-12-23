@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_water_structures_urinal;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,16 +52,16 @@ public partial class obj_structure_urinal : obj_structure
             {
                 if (grabbed_mob.loc != get_turf(this))
                 {
-                    to_chat(living, span_notice(I18n.T("[] needs to be on [].", grabbed_mob.name, this)));
+                    to_chat(living, span_notice(I18n.T(Tx.needs_to_be_on, grabbed_mob.name, this)));
                     return dot;
                 }
                 living.changeNext_move(CLICK_CD_MELEE);
-                living.visible_message(span_danger(I18n.T("[] slams [] into []!", living, grabbed_mob, this)), span_danger(I18n.T("You slam [] into []!", grabbed_mob, this)));
+                living.visible_message(span_danger(I18n.T(Tx.slams_into, living, grabbed_mob, this)), span_danger(I18n.T(Tx.you_slam_into, grabbed_mob, this)));
                 await grabbed_mob.emote("scream");
                 await grabbed_mob.adjust_brute_loss(8);
             }
             else
-                to_chat(living, span_warning(I18n.T("You need a tighter grip!")));
+                to_chat(living, span_warning(I18n.T(Tx.you_need_a_tighter_grip)));
             return dot;
         }
 
@@ -68,11 +69,11 @@ public partial class obj_structure_urinal : obj_structure
         {
             if (hidden_item != null)
             {
-                to_chat(living, span_notice(I18n.T("You fish [] out of the drain enclosure.", hidden_item)));
+                to_chat(living, span_notice(I18n.T(Tx.you_fish_out_of_the_drain_enclosure, hidden_item)));
                 await living.put_in_hands(hidden_item);
             }
             else
-                to_chat(living, span_warning(I18n.T("There is nothing in the drain holder!")));
+                to_chat(living, span_warning(I18n.T(Tx.there_is_nothing_in_the_drain_holder)));
             return dot;
         }
         return await base.attack_hand(user, modifiers, __extra);
@@ -86,24 +87,24 @@ public partial class obj_structure_urinal : obj_structure
 
         if (hidden_item != null)
         {
-            to_chat(user, span_warning(I18n.T("There is already something in the drain enclosure!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_something_in_the_drain)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (tool.w_class > WEIGHT_CLASS_TINY)
         {
-            to_chat(user, span_warning(I18n.T("[] is too large for the drain enclosure.", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_too_large_for_the_drain_enclosure, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand, you cannot put it in the drain enclosure!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         hidden_item = tool;
-        to_chat(user, span_notice(I18n.T("You place [] into the drain enclosure.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_place_into_the_drain_enclosure, tool)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -112,13 +113,13 @@ public partial class obj_structure_urinal : obj_structure
     {
         if (Dm.truthy(await base.screwdriver_act(user, tool)))
             return TRUE;
-        to_chat(user, span_notice(Dm.truthy(exposed) ? I18n.T("You start to screw the cap back into place...") : I18n.T("You start to unscrew the cap to the drain protector...")));
+        to_chat(user, span_notice(Dm.truthy(exposed) ? I18n.T(Tx.you_start_to_screw_the_cap_back) : I18n.T(Tx.you_start_to_unscrew_the_cap_to)));
         playsound(loc, Dm.resource("sound/effects/stonedoor_openclose.ogg"), 50, TRUE);
         if (Dm.truthy(await tool.use_tool(this, user, 20)))
         {
-            user.visible_message(span_notice(Dm.truthy(exposed) ? I18n.T("[] screws the cap back into place!", user) : I18n.T("[] unscrew the cap to the drain protector!", user)),
-                span_notice(Dm.truthy(exposed) ? I18n.T("You screw the cap back into place!") : I18n.T("You unscrew the cap on the drain!")),
-                span_hear(I18n.T("You hear metal and squishing noises.")));
+            user.visible_message(span_notice(Dm.truthy(exposed) ? I18n.T(Tx.screws_the_cap_back_into_place, user) : I18n.T(Tx.unscrew_the_cap_to_the_drain_protector, user)),
+                span_notice(Dm.truthy(exposed) ? I18n.T(Tx.you_screw_the_cap_back_into_place) : I18n.T(Tx.you_unscrew_the_cap_on_the_drain)),
+                span_hear(I18n.T(Tx.you_hear_metal_and_squishing_noises)));
             exposed = Dm.truthy(exposed) ? FALSE : TRUE;
         }
         return TRUE;
@@ -148,7 +149,7 @@ public partial class obj_item_food_urinalcake : obj_item_food
     // tg: code/game/objects/structures/water_structures/urinal.dm:117
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        user.visible_message(span_notice(I18n.T("[] squishes []!", user, this)), span_notice(I18n.T("You squish [].", this)), I18n.T("<i>You hear a squish.</i>"));
+        user.visible_message(span_notice(I18n.T(Tx.squishes, user, this)), span_notice(I18n.T(Tx.you_squish, this)), I18n.T(Tx.you_hear_a_squish));
         icon_state = "urinalcake_squish";
         // VARSET_CALLBACK(src, icon_state, "urinalcake"): ___callbackvarset is not declared (vars is not translated, rules 10.7), so the
         // timer calls icon_state__varset (as powernet.cs's flickering__varset)

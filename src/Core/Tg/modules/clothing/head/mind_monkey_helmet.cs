@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_mind_monkey_helmet;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,13 +32,13 @@ public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_c
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_boldwarning(I18n.T("---WARNING: REMOVAL OF HELMET ON SUBJECT, OR REPEATED SENTIENCE GENERATION FAILURES MAY LEAD TO:---")));
-        Dm.append(ref dot, span_warning(I18n.T("BLOOD RAGE")));
-        Dm.append(ref dot, span_warning(I18n.T("BRAIN DEATH")));
-        Dm.append(ref dot, span_warning(I18n.T("PRIMAL GENE ACTIVATION")));
-        Dm.append(ref dot, span_warning(I18n.T("GENETIC MAKEUP MASS SUSCEPTIBILITY")));
-        Dm.append(ref dot, span_notice(I18n.T("Warranty voided if helmet is placed after more than ")) + span_boldnotice(I18n.T("two")) + span_notice(I18n.T(" mind magnification failures.")));
-        Dm.append(ref dot, span_boldnotice(I18n.T("Ask your CMO if mind magnification is right for you!")));
+        Dm.append(ref dot, span_boldwarning(I18n.T(Tx.warning_removal_of_helmet_on_subject_or)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.blood_rage)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.brain_death)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.primal_gene_activation)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.genetic_makeup_mass_susceptibility)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.warranty_voided_if_helmet_is_placed_afte)) + span_boldnotice(I18n.T(Tx.two)) + span_notice(I18n.T(Tx.mind_magnification_failures)));
+        Dm.append(ref dot, span_boldnotice(I18n.T(Tx.ask_your_cmo_if_mind_magnification_is)));
         return dot;
     }
 
@@ -58,22 +59,22 @@ public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_c
         if (!HAS_TRAIT(user, TRAIT_LESSER_HUMANOID) || Dm.truthy(user.ckey))
         {
             mob_living something = user as mob_living;
-            to_chat(something, span_boldnotice(I18n.T("You feel a stabbing pain in the back of your head for a moment.")));
+            to_chat(something, span_boldnotice(I18n.T(Tx.you_feel_a_stabbing_pain_in_the)));
             await something.apply_damage(5, BRUTE, BODY_ZONE_HEAD, FALSE, FALSE, FALSE); //notably: no damage resist (it's in your helmet), no damage spread (it's in your helmet)
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
             return;
         }
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_STATION_SENTIENCE)))
         {
-            await say(I18n.T("ERROR: Central Command has temporarily outlawed monkey sentience helmets in this sector. NEAREST LAWFUL SECTOR: 2.537 million light years away."));
+            await say(I18n.T(Tx.error_central_command_has_temporarily_ou));
             return;
         }
         magnification = user as mob_living_carbon_human; //this polls ghosts
-        visible_message(span_warning(I18n.T("[] powers up!", this)));
+        visible_message(span_warning(I18n.T(Tx.powers_up, this)));
         playsound(this, Dm.resource("sound/machines/ping.ogg"), 30, TRUE);
         RegisterSignal(magnification, COMSIG_SPECIES_LOSS, nameof(make_fall_off));
         polling = TRUE;
-        mob chosen_one = await SSpolling.poll_ghosts_for_target(check_jobban: ROLE_SENTIENCE, poll_time: 5 * SECONDS, checked_target: magnification, ignore_category: POLL_IGNORE_MONKEY_HELMET, alert_pic: magnification, role_name_text: I18n.T("mind-magnified monkey")) as mob;
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(check_jobban: ROLE_SENTIENCE, poll_time: 5 * SECONDS, checked_target: magnification, ignore_category: POLL_IGNORE_MONKEY_HELMET, alert_pic: magnification, role_name_text: I18n.T(Tx.mind_magnified_monkey)) as mob;
         polling = FALSE;
         if (magnification == null)
             return;
@@ -81,26 +82,26 @@ public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_c
         {
             UnregisterSignal(magnification, COMSIG_SPECIES_LOSS);
             magnification = null;
-            visible_message(span_notice(I18n.T("[] falls silent and drops on the floor. Maybe you should try again later?", this)));
+            visible_message(span_notice(I18n.T(Tx.falls_silent_and_drops_on_the_floor, this)));
             if (particle_path != null)
                 remove_shared_particles(particle_path);
             // switch(rage_chance): the ranges in tg's order (21 matches the third first)
             if (rage_chance >= -7 && rage_chance <= 0)
             {
-                user.visible_message(span_notice(I18n.T("[] falls silent and drops on the floor. Try again later?", this)));
+                user.visible_message(span_notice(I18n.T(Tx.falls_silent_and_drops_on_the_floor_2, this)));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
                 particle_path = null;
             }
             else if (rage_chance >= 7 && rage_chance <= 13)
             {
-                user.visible_message(span_notice(I18n.T("[] sparkles momentarily, then falls silent and drops on the floor. Maybe you should try again later?", this)));
+                user.visible_message(span_notice(I18n.T(Tx.sparkles_momentarily_then_falls_silent_a, this)));
                 playsound(this, SFX_SPARKS, 30, TRUE);
                 do_sparks(2, FALSE, this);
                 particle_path = typeof(particles_smoke_steam_mild);
             }
             else if (rage_chance >= 14 && rage_chance <= 21)
             {
-                user.visible_message(span_notice(I18n.T("[] sparkles and shatters ominously, then falls silent and drops on the floor. Maybe you shouldn't try again later.", this)));
+                user.visible_message(span_notice(I18n.T(Tx.sparkles_and_shatters_ominously_then_fal, this)));
                 do_sparks(4, FALSE, this);
                 playsound(this, SFX_SPARKS, 15, TRUE);
                 playsound(this, SFX_SHATTER, 30, TRUE);
@@ -108,7 +109,7 @@ public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_c
             }
             else if (rage_chance >= 21)
             {
-                user.visible_message(span_notice(I18n.T("[] buzzes and smokes heavily, then falls silent and drops on the floor. This is clearly a bad idea.", this)));
+                user.visible_message(span_notice(I18n.T(Tx.buzzes_and_smokes_heavily_then_falls_sil, this)));
                 do_sparks(6, FALSE, this);
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 30, TRUE);
                 particle_path = typeof(particles_smoke_steam);
@@ -130,7 +131,7 @@ public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_c
 
         magnification.PossessByPlayer(chosen_one.key);
         playsound(this, Dm.resource("sound/machines/microwave/microwave-end.ogg"), 100, FALSE);
-        to_chat(magnification, span_notice(I18n.T("You're a mind magnified monkey! Protect your helmet with your life- if you lose it, your sentience goes with it!")));
+        to_chat(magnification, span_notice(I18n.T(Tx.youre_a_mind_magnified_monkey_protect_yo)));
         object policy = get_policy(ROLE_MONKEY_HELMET);
         if (Dm.truthy(policy))
             to_chat(magnification, policy);
@@ -160,7 +161,7 @@ public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_c
         {
             if (magnification.client != null)
             {
-                to_chat(magnification, span_userdanger(I18n.T("You feel your flicker of sentience ripped away from you, as everything becomes dim...")));
+                to_chat(magnification, span_userdanger(I18n.T(Tx.you_feel_your_flicker_of_sentience_rippe)));
                 magnification.ghostize(FALSE);
             }
             if (prob(10))
@@ -170,7 +171,7 @@ public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_c
         UnregisterSignal(magnification, COMSIG_SPECIES_LOSS);
         playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
         playsound(this, SFX_SPARKS, 100, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        visible_message(span_warning(I18n.T("[] fizzles and breaks apart!", this)));
+        visible_message(span_warning(I18n.T(Tx.fizzles_and_breaks_apart, this)));
         magnification = null;
         Dm.@new<obj_effect_decal_cleanable_ash>(drop_location()); //just in case they're in a locker or other containers it needs to use crematorium ash, see the path itself for an explanation
     }
@@ -214,7 +215,7 @@ public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_c
     {
         if (magnification != null)
         {
-            visible_message(span_warning(I18n.T("[] falls off of []'s head as it changes shape!", this, magnification)));
+            visible_message(span_warning(I18n.T(Tx.falls_off_of_s_head_as_it, this, magnification)));
             Waiting.NoSleep(magnification.dropItemToGround(this));
         }
     }

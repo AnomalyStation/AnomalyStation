@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_ice;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class turf_open_misc_ice : turf_open_misc
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(can_make_hole))
-            Dm.append(ref dot, span_info(I18n.T("You could use a [] or a [] to dig a fishing hole here.", EXAMINE_HINT("shovel"), EXAMINE_HINT("pick"))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.you_could_use_a_or_a_to, EXAMINE_HINT("shovel"), EXAMINE_HINT("pick"))));
         return dot;
     }
 
@@ -69,11 +70,11 @@ public partial class turf_open_misc_ice : turf_open_misc
     {
         if (!Dm.truthy(can_make_hole))
             return FALSE;
-        balloon_alert(user, I18n.T("digging..."));
+        balloon_alert(user, I18n.T(Tx.digging));
         playsound(this, Dm.resource("sound/effects/shovel_dig.ogg"), 50, TRUE);
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
             return FALSE;
-        balloon_alert(user, I18n.T("dug hole"));
+        balloon_alert(user, I18n.T(Tx.dug_hole));
         spawn_hole();
         return TRUE;
     }

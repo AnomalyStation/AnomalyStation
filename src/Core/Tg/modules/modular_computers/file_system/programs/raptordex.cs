@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_raptordex;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class datum_computer_file_program_raptordex : datum_computer_file
     {
         if (!(target is mob_living_basic_raptor))
             return NONE;
-        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Scan Raptor");
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.scan_raptor);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 }

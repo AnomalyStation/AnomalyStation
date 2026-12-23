@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_strippable;
 
 namespace Anomaly.Core.Tg;
 
@@ -120,7 +121,7 @@ public partial class datum_strippable_item : datum
 
         if (HAS_TRAIT(equipping, TRAIT_NODROP))
         {
-            to_chat(user, span_warning(I18n.T("You can't put [] on [], it's stuck to your hand!", equipping, source)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_put_on_its_stuck_to, equipping, source)));
             return FALSE;
         }
 
@@ -186,12 +187,12 @@ public partial class datum_strippable_item : datum
             return FALSE;
 
         source.visible_message(
-            span_warning(I18n.T("[] tries to remove []'s [].", user, source, item.name)),
-            span_userdanger(I18n.T("[] tries to remove your [].", user, item.name)),
-            blind_message: span_hear(I18n.T("You hear rustling.")),
+            span_warning(I18n.T(Tx.tries_to_remove_s, user, source, item.name)),
+            span_userdanger(I18n.T(Tx.tries_to_remove_your, user, item.name)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_rustling)),
             ignored_mobs: user);
 
-        to_chat(user, span_danger(I18n.T("You try to remove []'s []...", source, item.name)));
+        to_chat(user, span_danger(I18n.T(Tx.you_try_to_remove_s, source, item.name)));
         user.log_message(Dm.text("is stripping [] of [].", key_name(source), item), LOG_ATTACK, color: "red");
         source.log_message(Dm.text("is being stripped of [] by [].", item, key_name(user)), LOG_VICTIM, color: "orange", log_globally: FALSE);
         item.add_fingerprint(null); // tg passes src (this datum) here, which is not a mob: add_fingerprint ignores it
@@ -203,12 +204,12 @@ public partial class datum_strippable_item : datum
             {
                 if (!IS_UNCONSCIOUS(victim_human) && LAZYLEN(victim_human.afk_thefts) <= AFK_THEFT_MAX_MESSAGES)
                 {
-                    DmList new_entry = Dm.list(Dm.list(user.name, I18n.T("tried unequipping your []", item.name), world.time));
+                    DmList new_entry = Dm.list(Dm.list(user.name, I18n.T(Tx.tried_unequipping_your, item.name), world.time));
                     LAZYADD(ref victim_human.afk_thefts, new_entry);
                 }
             }
             else if (Dm.truthy(victim_human.is_blind()))
-                to_chat(source, span_userdanger(I18n.T("You feel someone fumble with your belongings.")));
+                to_chat(source, span_userdanger(I18n.T(Tx.you_feel_someone_fumble_with_your_belong)));
         }
 
         return TRUE;
@@ -294,7 +295,7 @@ public partial class datum_strippable_item_mob_item_slot : datum_strippable_item
 
         if (!Dm.truthy(await equipping.mob_can_equip(source as mob_living, item_slot, disable_warning: TRUE, bypass_equip_delay_self: TRUE)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] doesn't fit in that place!", equipping)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_fit_in_that_place, equipping)));
             return FALSE;
         }
 

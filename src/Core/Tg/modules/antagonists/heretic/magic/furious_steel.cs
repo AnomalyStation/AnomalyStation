@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_furious_steel;
 
 namespace Anomaly.Core.Tg;
 
@@ -145,7 +146,7 @@ public partial class obj_projectile_floating_blade : obj_projectile
 
             if (Dm.truthy(victim.can_block_magic(MAGIC_RESISTANCE)))
             {
-                visible_message(span_warning(I18n.T("[] drops to the ground and melts on contact []!", this, victim)));
+                visible_message(span_warning(I18n.T(Tx.drops_to_the_ground_and_melts_on, this, victim)));
                 return PROJECTILE_DELETE_WITHOUT_HITTING;
             }
         }

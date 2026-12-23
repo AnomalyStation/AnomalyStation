@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_pillbottles;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_storage_pill_bottle : obj_item_storage
     // tg: code/game/objects/items/storage/pillbottles.dm:25
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is trying to get the cap off []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_trying_to_get_the_cap_off, user, this, user.p_theyre())));
         return TOXLOSS;
     }
 
@@ -46,7 +47,7 @@ public partial class obj_item_storage_pill_bottle_maintenance_pill : obj_item_st
             spawn_count = rand(1, 7);
         object dot = base.Initialize(mapload, __extra);
         obj_item_reagent_containers_applicator_pill P = Dm.locate<obj_item_reagent_containers_applicator_pill>(this);
-        name = I18n.T("bottle of []s", P.name);
+        name = I18n.T(Tx.bottle_of_s, P.name);
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_wizard_spellbook_item_refunds;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,31 +23,31 @@ public partial class obj_item_spellbook
             case obj_item_antag_spawner_contract contract:
                 if (Dm.truthy(contract.used))
                 {
-                    to_chat(user, span_warning(I18n.T("The contract has been used, you can't get your points back now!")));
+                    to_chat(user, span_warning(I18n.T(Tx.the_contract_has_been_used_you_cant)));
                     return DmTask<object>.FromResult(ITEM_INTERACT_BLOCKING);
                 }
                 entry_type = typeof(datum_spellbook_entry_item_contract);
-                message = I18n.T("You feed the contract back into the spellbook, refunding your points.");
+                message = I18n.T(Tx.you_feed_the_contract_back_into_the);
                 break;
             case obj_item_antag_spawner_slaughter_demon_laughter:
                 entry_type = typeof(datum_spellbook_entry_item_hugbottle);
-                message = I18n.T("On second thought, maybe summoning a demon isn't a funny idea. You refund your points.");
+                message = I18n.T(Tx.on_second_thought_maybe_summoning_a_demo);
                 break;
             case obj_item_antag_spawner_slaughter_demon:
                 entry_type = typeof(datum_spellbook_entry_item_bloodbottle);
-                message = I18n.T("On second thought, maybe summoning a demon is a bad idea. You refund your points.");
+                message = I18n.T(Tx.on_second_thought_maybe_summoning_a_demo_2);
                 break;
             default:
                 return DmTask<object>.FromResult(NONE);
         }
         if (Dm.locate_type(entry_type, entries) is not datum_spellbook_entry_item entry)
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't seem to want to refund [].", this, tool)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_seem_to_want_to_refund, this, tool)));
             return DmTask<object>.FromResult(ITEM_INTERACT_BLOCKING);
         }
         if (!Dm.truthy(entry.can_refund(user as mob_living_carbon_human, this, tool)))
         {
-            to_chat(user, span_warning(I18n.T("You can't refund [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_refund, this)));
             return DmTask<object>.FromResult(ITEM_INTERACT_BLOCKING);
         }
         to_chat(user, span_notice(message));

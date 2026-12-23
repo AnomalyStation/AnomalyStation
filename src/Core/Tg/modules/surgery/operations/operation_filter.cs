@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_filter;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,9 +19,9 @@ public partial class datum_surgery_operation_limb_filter_blood : datum_surgery_o
     public override object all_required_strings()
     {
         object dot = Dm.list();
-        Dm.append(ref dot, I18n.T("operate on chest (target chest)"));
+        Dm.append(ref dot, I18n.T(Tx.operate_on_chest_target_chest));
         Dm.append(ref dot, base.all_required_strings());
-        Dm.append(ref dot, I18n.T("the patient must not be husked"));
+        Dm.append(ref dot, I18n.T(Tx.the_patient_must_not_be_husked));
         return dot;
     }
 
@@ -49,7 +50,7 @@ public partial class datum_surgery_operation_limb_filter_blood : datum_surgery_o
     {
         obj_item_bodypart limb = (obj_item_bodypart)operating_on;
         await base.on_preop(operating_on, surgeon, tool, operation_args);
-        await display_pain(limb.owner, I18n.T("You feel a throbbing pain in your chest!"));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_throbbing_pain_in_your));
     }
 
     // tg: code/modules/surgery/operations/operation_filter.dm:32
@@ -67,9 +68,9 @@ public partial class datum_surgery_operation_limb_filter_blood : datum_surgery_o
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("[] completes a cycle filtering []'s blood.", tool, limb.owner)),
-            span_notice(I18n.T("[] whirrs as it filters []'s blood.", tool, limb.owner)),
-            span_notice(I18n.T("[] whirrs as it pumps.", tool)));
+            span_notice(I18n.T(Tx.completes_a_cycle_filtering_s_blood, tool, limb.owner)),
+            span_notice(I18n.T(Tx.whirrs_as_it_filters_s_blood, tool, limb.owner)),
+            span_notice(I18n.T(Tx.whirrs_as_it_pumps, tool)));
 
         if (Dm.truthy(surgeon.is_holding_item_of_type(typeof(obj_item_healthanalyzer))))
             chemscan(surgeon, limb.owner);
@@ -83,9 +84,9 @@ public partial class datum_surgery_operation_limb_filter_blood : datum_surgery_o
         display_results(
             surgeon,
             limb.owner,
-            span_warning(I18n.T("You screw up, bruising []'s chest!", limb.owner)),
-            span_warning(I18n.T("[] screws up, bruising []'s chest!", surgeon, limb.owner)),
-            span_warning(I18n.T("[] screws up!", surgeon)));
+            span_warning(I18n.T(Tx.you_screw_up_bruising_s_chest, limb.owner)),
+            span_warning(I18n.T(Tx.screws_up_bruising_s_chest, surgeon, limb.owner)),
+            span_warning(I18n.T(Tx.screws_up, surgeon)));
         await limb.receive_damage(5, damage_source: tool);
     }
 
@@ -94,7 +95,7 @@ public partial class datum_surgery_operation_limb_filter_blood : datum_surgery_o
     {
         if (!Dm.truthy(length(((datum_reagents)target.reagents)?.reagent_list)))
         {
-            bloodfilter.audible_message(span_notice(I18n.T("[] pings as it reports no chemicals detected in []'s blood.", bloodfilter, target)));
+            bloodfilter.audible_message(span_notice(I18n.T(Tx.pings_as_it_reports_no_chemicals_detecte, bloodfilter, target)));
             playsound(target, Dm.resource("sound/machines/ping.ogg"), 75, TRUE, falloff_exponent: 12, falloff_distance: 1);
             return FALSE;
         }

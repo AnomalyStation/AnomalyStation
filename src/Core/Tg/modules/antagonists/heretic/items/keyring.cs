@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_keyring;
 
 namespace Anomaly.Core.Tg;
 
@@ -109,7 +110,7 @@ public partial class obj_effect_lock_portal : obj_effect
         if (!IS_HERETIC_OR_MONSTER(teleportee))
         {
             await teleportee.apply_damage(20, BRUTE); //so they dont roll it like a jackpot machine to see if they can land in the armory
-            to_chat(teleportee, span_userdanger(I18n.T("You stumble through [], battered by forces beyond your comprehension, landing anywhere but where you thought you were going.", this)));
+            to_chat(teleportee, span_userdanger(I18n.T(Tx.you_stumble_through_battered_by_forces_b, this)));
         }
 
         Waiting.Detach(async_opendoor(doorstination));
@@ -154,11 +155,11 @@ public partial class obj_item_card_id_advanced_heretic : obj_item_card_id_advanc
         var result = await base.examine(user, __extra) as DmList;
         if (!IS_HERETIC_OR_MONSTER(user))
             return result;
-        Dm.append(result, span_hypnophrase(I18n.T("Enchanted by the Mansus!")));
-        Dm.append(result, span_hypnophrase(I18n.T("Using an ID on this or using this ID on another ID will consume it and allow you to copy its accesses.")));
-        Dm.append(result, span_hypnophrase(I18n.T("<b>Using this in-hand</b> allows you to change its appearance.")));
-        Dm.append(result, span_hypnophrase(I18n.T("<b>Using this on a pair of doors</b>, allows you to link them together. Entering one door will transport you to the other, while heathens are instead teleported to a random airlock.")));
-        Dm.append(result, span_hypnophrase(I18n.T("<b>Ctrl-clicking the ID</b>, makes the ID make inverted portals instead, which teleport you onto a random airlock onstation, while heathens are teleported to the destination.")));
+        Dm.append(result, span_hypnophrase(I18n.T(Tx.enchanted_by_the_mansus)));
+        Dm.append(result, span_hypnophrase(I18n.T(Tx.using_an_id_on_this_or_using)));
+        Dm.append(result, span_hypnophrase(I18n.T(Tx.using_this_in_hand_allows_you_to)));
+        Dm.append(result, span_hypnophrase(I18n.T(Tx.using_this_on_a_pair_of_doors)));
+        Dm.append(result, span_hypnophrase(I18n.T(Tx.ctrl_clicking_the_id_makes_the_id)));
         return result;
     }
 
@@ -168,10 +169,10 @@ public partial class obj_item_card_id_advanced_heretic : obj_item_card_id_advanc
         object dot = await base.attack_self(user, modifiers, __extra);
         if (!IS_HERETIC(user))
             return dot;
-        object cardname = await tgui_input_list(user, I18n.T("Shapeshift into?"), I18n.T("Shapeshift"), fused_ids);
+        object cardname = await tgui_input_list(user, I18n.T(Tx.shapeshift_into), I18n.T(Tx.shapeshift), fused_ids);
         if (!Dm.truthy(cardname))
         {
-            balloon_alert(user, I18n.T("no options!"));
+            balloon_alert(user, I18n.T(Tx.no_options));
             return dot;
         }
         var card = fused_ids[cardname] as obj_item_card_id;
@@ -185,7 +186,7 @@ public partial class obj_item_card_id_advanced_heretic : obj_item_card_id_advanc
         if (!IS_HERETIC(user))
             return CLICK_ACTION_BLOCKING;
         inverted = Dm.truthy(inverted) ? FALSE : TRUE;
-        balloon_alert(user, I18n.T("[] creating inverted rifts", Dm.truthy(inverted) ? "now" : "no longer"));
+        balloon_alert(user, I18n.T(Tx.creating_inverted_rifts, Dm.truthy(inverted) ? "now" : "no longer"));
         await DmTask.CompletedTask;
         return CLICK_ACTION_SUCCESS;
     }
@@ -240,7 +241,7 @@ public partial class obj_item_card_id_advanced_heretic : obj_item_card_id_advanc
         portal_one.destination = portal_two;
         RegisterSignal(portal_one, COMSIG_QDELETING, nameof(clear_portal_refs)); //we only really need to register one because they already qdel both portals if one is destroyed
         portal_two.destination = portal_one;
-        balloon_alert(user, I18n.T("[]", message));
+        balloon_alert(user, I18n.T(Tx.text, message));
     }
 
     // tg: code/modules/antagonists/heretic/items/keyring.dm:179
@@ -263,7 +264,7 @@ public partial class obj_item_card_id_advanced_heretic : obj_item_card_id_advanc
         if (user != null)
         {
             playsound(drop_location() as atom, Dm.resource("sound/items/eatfood.ogg"), rand(10, 30), TRUE);
-            balloon_alert(user, I18n.T("consumed card"));
+            balloon_alert(user, I18n.T(Tx.consumed_card));
         }
     }
 
@@ -293,14 +294,14 @@ public partial class obj_item_card_id_advanced_heretic : obj_item_card_id_advanc
         if (reference_resolved != null)
         {
             make_portal(user, reference_resolved, door);
-            to_chat(user, span_notice(I18n.T("You use [], to link [] and [] together.", this, reference_resolved, door)));
+            to_chat(user, span_notice(I18n.T(Tx.you_use_to_link_and_together, this, reference_resolved, door)));
             link = null;
-            balloon_alert(user, I18n.T("link 2/2"));
+            balloon_alert(user, I18n.T(Tx.link_2_2));
         }
         else
         {
             link = WEAKREF(door) as datum_weakref;
-            balloon_alert(user, I18n.T("link 1/2"));
+            balloon_alert(user, I18n.T(Tx.link_1_2));
         }
         await DmTask.CompletedTask;
         return ITEM_INTERACT_SUCCESS;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_traps;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_structure_trap : obj_structure
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        flare_message = span_warning(I18n.T("[] flares brightly!", this));
+        flare_message = span_warning(I18n.T(Tx.flares_brightly, this));
         spark_system = Dm.@new<datum_effect_system_basic_spark_spread>(this, 4, TRUE);
 
         DmList loc_connections = TgState.Current.obj_structure_trap__Initialize__loc_connections ??= Dm.list(
@@ -65,7 +66,7 @@ public partial class obj_structure_trap : obj_structure
             return dot;
         if (Dm.num(get_dist(user, this)) <= 1)
         {
-            Dm.append(ref dot, span_notice(I18n.T("You reveal []!", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_reveal, this)));
             await flare();
         }
         return dot;
@@ -145,7 +146,7 @@ public partial class obj_structure_trap_stun_hunter : obj_structure_trap_stun
     {
         object dot = base.Initialize(mapload, __extra);
         time_between_triggers = 1 * SECONDS;
-        flare_message = span_warning(I18n.T("[] snaps shut!", this));
+        flare_message = span_warning(I18n.T(Tx.snaps_shut, this));
         return dot;
     }
 
@@ -230,7 +231,7 @@ public partial class obj_item_bountytrap : obj_item
     {
         await spark_system.start();
         playsound(this, Dm.resource("sound/machines/ding.ogg"), 50, TRUE);
-        radio.talk_into(this, I18n.T("Fugitive has triggered this trap in the []!", get_area_name(this)), RADIO_CHANNEL_COMMON);
+        radio.talk_into(this, I18n.T(Tx.fugitive_has_triggered_this_trap_in_the, get_area_name(this)), RADIO_CHANNEL_COMMON);
     }
 
     // tg: code/game/objects/structures/traps.dm:167
@@ -239,7 +240,7 @@ public partial class obj_item_bountytrap : obj_item
         turf target_turf = get_turf(this);
         if (user == null || !Dm.truthy(await user.transferItemToLoc(this, target_turf)))//visibly unequips
             return null;
-        to_chat(user, span_notice(I18n.T("You set up []. Examine while close to disarm it.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_up_examine_while_close_to, this)));
         await stored_trap.forceMove(target_turf);//moves trap to ground
         await forceMove(stored_trap);//moves item into trap
         return null;
@@ -263,7 +264,7 @@ public partial class obj_structure_trap_fire : obj_structure_trap
     // tg: code/game/objects/structures/traps.dm:188
     public override async DmTask trap_effect(mob_living victim = null)
     {
-        to_chat(victim, span_danger(I18n.T("<B>Spontaneous combustion!</B>")));
+        to_chat(victim, span_danger(I18n.T(Tx.spontaneous_combustion)));
         await victim.Paralyze(2 * SECONDS);
         Dm.@new<obj_effect_hotspot>(get_turf(this));
     }
@@ -277,7 +278,7 @@ public partial class obj_structure_trap_chill : obj_structure_trap
     {
         if (HAS_TRAIT(victim, TRAIT_RESISTCOLD))
             return;
-        to_chat(victim, span_bolddanger(I18n.T("You're frozen solid!")));
+        to_chat(victim, span_bolddanger(I18n.T(Tx.youre_frozen_solid)));
         await victim.Paralyze(2 * SECONDS);
         victim.adjust_bodytemperature(-300);
         await victim.apply_status_effect(typeof(datum_status_effect_freon));
@@ -290,7 +291,7 @@ public partial class obj_structure_trap_damage : obj_structure_trap
     // tg: code/game/objects/structures/traps.dm:213
     public override async DmTask trap_effect(mob_living victim = null)
     {
-        to_chat(victim, span_bolddanger(I18n.T("The ground quakes beneath your feet!")));
+        to_chat(victim, span_bolddanger(I18n.T(Tx.the_ground_quakes_beneath_your_feet)));
         await victim.Paralyze(10 * SECONDS);
         await victim.adjust_brute_loss(35);
         obj_structure_flora_rock_style_random giant_rock = Dm.@new<obj_structure_flora_rock_style_random>(get_turf(this));
@@ -316,7 +317,7 @@ public partial class obj_structure_trap_cult : obj_structure_trap
     // tg: code/game/objects/structures/traps.dm:237
     public override async DmTask trap_effect(mob_living victim = null)
     {
-        to_chat(victim, span_bolddanger(I18n.T("With a crack, the hostile constructs come out of hiding, stunning you!")));
+        to_chat(victim, span_bolddanger(I18n.T(Tx.with_a_crack_the_hostile_constructs_come)));
         await victim.electrocute_act(10, this, flags: SHOCK_NOGLOVES); // electrocute act does a message.
         await victim.Paralyze(2 * SECONDS);
         Dm.@new<mob_living_basic_construct_proteon_hostile>(loc);

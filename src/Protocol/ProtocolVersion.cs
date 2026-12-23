@@ -292,7 +292,10 @@ public static class ProtocolVersion
     /// a Delta's cell flags change is a varint) and the own motion parameters' PassesBlob (bit 2 of the passes-flaps byte): the client
     /// predicts tg's blob tiles stopping the crew and letting the blob's creatures through; and a window's string holds up to 8192 bytes
     /// (Limits.MaxUiStringBytes, as a resource), so the Antagonists page's three-figure pictures reach the client.
-    public const ushort Current = 124;
+    /// Version 125 (docs/ai/specs/protocol.md section 129; MessagesV125.cs): game text in the client's language. The <see cref="ActionKind.Language"/>
+    /// action tells the server that the client shows a language other than English, and the server then sends its chat lines as
+    /// <see cref="KeyedText"/>: the English line with the templates and arguments behind its parts.
+    public const ushort Current = 125;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

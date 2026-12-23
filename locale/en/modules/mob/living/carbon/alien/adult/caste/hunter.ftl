@@ -1,0 +1,9 @@
+you-will-now-enemies = You will now { $a1 } enemies!
+leap-at = leap at
+slash-at = slash at
+you-are-too-fatigued-to-pounce-right = You are too fatigued to pounce right now!
+it-is-unsafe-to-leap-without-gravity = It is unsafe to leap without gravity!
+text = \the { $a1 }
+pounces-on = { $a1 } pounces on { $a2 }!
+pounces-on-you = { $a1 } pounces on you!
+smashes-into = { $a1 } smashes into { $a2 }!

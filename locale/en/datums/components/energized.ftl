@@ -1,0 +1,3 @@
+makes-an-electric-crackle = { $a1 } makes an electric crackle...
+makes-a-loud-electric-crackle = { $a1 } makes a loud electric crackle!
+you-hear-a-loud-electric-crackle = You hear a loud electric crackle!

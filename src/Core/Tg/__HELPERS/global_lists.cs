@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_global_lists;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public static partial class GlobalProcs
             foreach (object stack_recipe in Dm.each(recipe_list))
             {
                 datum_crafting_recipe_stack recipe = Dm.@new<datum_crafting_recipe_stack>(typeof(obj_item_stack_sheet_iron), stack_recipe);
-                recipe.steps = Dm.list(I18n.T("Use different materials in hand to make an item of that material"));
+                recipe.steps = Dm.list(I18n.T(Tx.use_different_materials_in_hand_to_make));
                 Dm.append(ref GLOB.crafting_recipes, recipe);
             }
         }

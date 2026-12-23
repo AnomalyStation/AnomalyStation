@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_biogenerator;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_machinery_biogenerator : obj_machinery
     {
         if (Dm.truthy(welded_down))
         {
-            to_chat(user, span_warning(I18n.T("[] is welded to the floor!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_welded_to_the_floor, this)));
             return FAILED_UNFASTEN;
         }
         return base.can_be_unfasten_wrench(user, silent);
@@ -63,33 +64,33 @@ public partial class obj_machinery_biogenerator : obj_machinery
             if (!Dm.truthy(tool.tool_start_check(user, amount: 2)))
                 return TRUE;
             user.visible_message(
-                span_notice(I18n.T("[] starts to cut \\the [] free from the floor.", user.name, this)),
-                span_notice(I18n.T("You start to cut [] free from the floor...", this)),
-                span_hear(I18n.T("You hear welding.")));
+                span_notice(I18n.T(Tx.starts_to_cut_free_from_the_floor, user.name, this)),
+                span_notice(I18n.T(Tx.you_start_to_cut_free_from_the, this)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
             if (!Dm.truthy(await tool.use_tool(this, user, 10 * SECONDS, volume: 100)))
                 return FALSE;
             welded_down = FALSE;
-            to_chat(user, span_notice(I18n.T("You cut [] free from the floor.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cut_free_from_the_floor, this)));
             return TRUE;
         }
         if (!Dm.truthy(anchored))
         {
-            to_chat(user, span_warning(I18n.T("[] needs to be wrenched to the floor!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_be_wrenched_to_the_floor, this)));
             return TRUE;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 2)))
             return TRUE;
         user.visible_message(
-            span_notice(I18n.T("[] starts to weld \\the [] to the floor.", user.name, this)),
-            span_notice(I18n.T("You start to weld [] to the floor...", this)),
-            span_hear(I18n.T("You hear welding.")));
+            span_notice(I18n.T(Tx.starts_to_weld_to_the_floor, user.name, this)),
+            span_notice(I18n.T(Tx.you_start_to_weld_to_the_floor, this)),
+            span_hear(I18n.T(Tx.you_hear_welding)));
         if (!Dm.truthy(await tool.use_tool(this, user, 10 * SECONDS, volume: 100)))
         {
-            balloon_alert(user, I18n.T("cancelled!"));
+            balloon_alert(user, I18n.T(Tx.cancelled));
             return FALSE;
         }
         welded_down = TRUE;
-        to_chat(user, span_notice(I18n.T("You weld [] to the floor.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_weld_to_the_floor, this)));
         return TRUE;
     }
 
@@ -172,16 +173,16 @@ public partial class obj_machinery_biogenerator : obj_machinery
 
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads:")));
-            Dm.append(ref dot, span_notice(I18n.T(" - Productivity at <b>[]%</b>.", productivity * 100)));
-            Dm.append(ref dot, span_notice(I18n.T(" - Converting <b>[]</b> pieces of food per cycle.", processed_items_per_cycle)));
-            Dm.append(ref dot, span_notice(I18n.T(" - Matter consumption at <b>[]</b>%.", 1 / efficiency * 100)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.productivity_at, productivity * 100)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.converting_pieces_of_food_per_cycle, processed_items_per_cycle)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.matter_consumption_at, 1 / efficiency * 100)));
             float count = Dm.num(get_content_count());
-            Dm.append(ref dot, span_notice(I18n.T(" - Internal biomass converter capacity at <b>[]</b> pieces of food, and currently holding <b>[] piece[]</b>.", max_items, count, count == 1 ? "" : "s")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.internal_biomass_converter_capacity_at_p, max_items, count, count == 1 ? "" : "s")));
         }
 
         if (Dm.truthy(welded_down))
-            Dm.append(ref dot, span_info(I18n.T("It's moored firmly to the floor. You can unsecure its moorings with a <b>welder</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_moored_firmly_to_the_floor_you)));
         return dot;
     }
 
@@ -266,7 +267,7 @@ public partial class obj_machinery_biogenerator : obj_machinery
         turf drop_location = this.drop_location() as turf;
         if (biomass > 0)
         {
-            drop_location.visible_message(span_warning(I18n.T("Biomass spills from \\the []'s biomass tank!", this)));
+            drop_location.visible_message(span_warning(I18n.T(Tx.biomass_spills_from_s_biomass_tank, this)));
             playsound(drop_location, Dm.resource("sound/effects/slosh.ogg"), 25, vary: TRUE);
             Dm.@new<obj_effect_decal_cleanable_greenglow>(drop_location);
         }
@@ -283,7 +284,7 @@ public partial class obj_machinery_biogenerator : obj_machinery
         {
             if (Dm.truthy(panel_open))
             {
-                to_chat(user, span_warning(I18n.T("Close the maintenance panel first!")));
+                to_chat(user, span_warning(I18n.T(Tx.close_the_maintenance_panel_first)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -296,7 +297,7 @@ public partial class obj_machinery_biogenerator : obj_machinery
         {
             if (content_count >= max_items)
             {
-                to_chat(user, span_warning(I18n.T("\\The [] is already full! Activate it to free up some space.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_full_activate_it_to_free, this)));
                 return ITEM_INTERACT_FAILURE;
             }
 
@@ -309,11 +310,11 @@ public partial class obj_machinery_biogenerator : obj_machinery
 
             content_count = Dm.num(get_content_count()); // Refresh the cache for UI
             if (bag.contents.len == 0)
-                to_chat(user, span_info(I18n.T("You empty \\the [] into \\the [].", bag, this)));
+                to_chat(user, span_info(I18n.T(Tx.you_empty_into, bag, this)));
             else if (content_count >= max_items)
-                to_chat(user, span_info(I18n.T("You fill \\the [] from \\the [] to its capacity.", this, bag)));
+                to_chat(user, span_info(I18n.T(Tx.you_fill_from_to_its_capacity, this, bag)));
             else
-                to_chat(user, span_info(I18n.T("You fill \\the [] from \\the [].", this, bag)));
+                to_chat(user, span_info(I18n.T(Tx.you_fill_from, this, bag)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -321,19 +322,19 @@ public partial class obj_machinery_biogenerator : obj_machinery
         {
             if (content_count >= max_items)
             {
-                to_chat(user, span_warning(I18n.T("\\The [] is already full! Activate it to free up some space.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_full_activate_it_to_free, this)));
                 return ITEM_INTERACT_FAILURE;
             }
 
             if (Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_info(I18n.T("You insert \\the [] in \\the []", tool, this)));
+                to_chat(user, span_info(I18n.T(Tx.you_insert_in, tool, this)));
                 get_content_count(); // Refresh the cache for UI
             }
             return ITEM_INTERACT_SUCCESS;
         }
 
-        to_chat(user, span_warning(I18n.T("You cannot put \\the [] in \\the []!", tool, this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_cannot_put_in, tool, this)));
         return ITEM_INTERACT_BLOCKING;
     }
 
@@ -530,12 +531,12 @@ public partial class obj_machinery_biogenerator : obj_machinery
 
         if (beaker != null)
         {
-            to_chat(user, span_notice(I18n.T("You swap out [] in [] for [].", beaker, this, inserted_beaker)));
+            to_chat(user, span_notice(I18n.T(Tx.you_swap_out_in_for, beaker, this, inserted_beaker)));
             await eject_beaker(user, silent: TRUE);
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You add [] to [].", inserted_beaker, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_add_to, inserted_beaker, this)));
         }
 
         beaker = inserted_beaker;
@@ -563,12 +564,12 @@ public partial class obj_machinery_biogenerator : obj_machinery
         if (Dm.truthy(await user.put_in_hands(beaker)))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_notice(I18n.T("You eject [] from [].", ejected_beaker, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_eject_from, ejected_beaker, this)));
         }
         else
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_notice(I18n.T("You eject [] from [] onto the ground.", ejected_beaker, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_eject_from_onto_the_ground, ejected_beaker, this)));
 
             await ejected_beaker.forceMove(drop_location() as atom);
         }

@@ -1,0 +1,9 @@
+priority-announcement = Priority Announcement
+captains-announcement = Captain's Announcement
+syndicate-captains-announcement = Syndicate Captain's Announcement
+classified-update = Classified { $a1 } Update
+a-report-has-been-downloaded-and-printed = A report has been downloaded and printed out at all communications consoles.
+incoming-classified-message = Incoming Classified Message
+attention-security-level-elevated-to = Attention! Security level elevated to { $a1 }:
+attention-security-level-lowered-to = Attention! Security level lowered to { $a1 }:
+update = { $a1 } Update

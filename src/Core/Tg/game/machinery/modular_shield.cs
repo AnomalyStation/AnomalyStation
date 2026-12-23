@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_modular_shield;
 
 namespace Anomaly.Core.Tg;
 
@@ -106,7 +107,7 @@ public partial class obj_machinery_modular_shield_generator : obj_machinery
     {
         obj_item_multitool multi = (obj_item_multitool)tool;
         multi.set_buffer(this);
-        balloon_alert(user, I18n.T("saved to buffer"));
+        balloon_alert(user, I18n.T(Tx.saved_to_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -554,10 +555,10 @@ public partial class obj_machinery_modular_shield_module : obj_machinery_modular
 
         if (shield_generator == null && connected_node == null)
         {
-            Dm.append(ref dot, I18n.T("It can be loosened and rotated with a screwdriver and wrench. It can be connected to a node or generator with a multitool."));
+            Dm.append(ref dot, I18n.T(Tx.it_can_be_loosened_and_rotated_with));
             return dot;
         }
-        Dm.append(ref dot, I18n.T("It can be loosed and rotated with a screwdriver and wrench, rotating it will sever its connection."));
+        Dm.append(ref dot, I18n.T(Tx.it_can_be_loosed_and_rotated_with));
         return dot;
     }
 
@@ -571,10 +572,10 @@ public partial class obj_machinery_modular_shield_module : obj_machinery_modular
         await update_icon_state();
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("hatch opened"));
+            balloon_alert(user, I18n.T(Tx.hatch_opened));
             return TRUE;
         }
-        balloon_alert(user, I18n.T("hatch closed"));
+        balloon_alert(user, I18n.T(Tx.hatch_closed));
         return TRUE;
     }
 
@@ -637,7 +638,7 @@ public partial class obj_machinery_modular_shield_module : obj_machinery_modular
         mob viewer = user as mob;
         if (Dm.truthy(shield_generator) || Dm.truthy(connected_node))
         {
-            balloon_alert(viewer, I18n.T("already connected to something!"));
+            balloon_alert(viewer, I18n.T(Tx.already_connected_to_something));
             Waiting.NoSleep(update_icon_state());
             return;
         }
@@ -647,7 +648,7 @@ public partial class obj_machinery_modular_shield_module : obj_machinery_modular
         if (Dm.truthy(shield_generator))
         {
             LAZYOR(ref shield_generator.connected_modules, this);
-            balloon_alert(viewer, I18n.T("connected to generator"));
+            balloon_alert(viewer, I18n.T(Tx.connected_to_generator));
             Waiting.NoSleep(update_icon_state());
             shield_generator.calculate_boost();
             return;
@@ -662,7 +663,7 @@ public partial class obj_machinery_modular_shield_module : obj_machinery_modular
             {
                 connected_node = null;
                 Waiting.NoSleep(update_icon_state());
-                balloon_alert(viewer, I18n.T("cant connect"));
+                balloon_alert(viewer, I18n.T(Tx.cant_connect));
                 return;
             }
 
@@ -672,17 +673,17 @@ public partial class obj_machinery_modular_shield_module : obj_machinery_modular
             if (Dm.truthy(shield_generator))
             {
                 LAZYOR(ref shield_generator.connected_modules, this);
-                balloon_alert(viewer, I18n.T("connected to generator"));
+                balloon_alert(viewer, I18n.T(Tx.connected_to_generator));
                 Waiting.NoSleep(update_icon_state());
                 shield_generator.calculate_boost();
                 return;
             }
             Waiting.NoSleep(update_icon_state());
-            balloon_alert(viewer, I18n.T("connected to node"));
+            balloon_alert(viewer, I18n.T(Tx.connected_to_node));
             return;
         }
         Waiting.NoSleep(update_icon_state());
-        balloon_alert(viewer, I18n.T("no connection!"));
+        balloon_alert(viewer, I18n.T(Tx.no_connection));
     }
 }
 

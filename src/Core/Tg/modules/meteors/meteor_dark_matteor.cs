@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_meteors_meteor_dark_matteor;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,7 +78,7 @@ public partial class obj_effect_meteor_dark_matteor : obj_effect_meteor
     // tg: code/modules/meteors/meteor_dark_matteor.dm:56
     public override object shield_defense(atom defender = null)
     {
-        defender.visible_message(span_danger(I18n.T("[]'s beam is reflected by []!", defender, this)));
+        defender.visible_message(span_danger(I18n.T(Tx.s_beam_is_reflected_by, defender, this)));
         Dm.@new<obj_effect_temp_visual_explosion_fast>(get_turf(defender));
         qdel(defender);
         return FALSE;

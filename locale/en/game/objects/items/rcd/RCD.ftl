@@ -1,0 +1,13 @@
+it-has-the-following-upgrades-installed = It has the following upgrades installed:
+lets-out-a-low-buzz = { $a1 } lets out a low buzz.
+is-beating-self-to-death-with-it = { $a1 } is beating { $a2 }self to death with { $a3 }! It looks like { $a4 } trying to commit suicide!
+sets-the-rcd-to-wall-and-points = { $a1 } sets the RCD to 'Wall' and points it down { $a2 } throat! It looks like { $a3 } trying to commit suicide!
+pulls-the-trigger-but-there-is-not = { $a1 } pulls the trigger... But there is not enough ammo!
+tile-is-blocked = tile is blocked!
+something-is-on-the-girder = something is on the girder!
+something-is-on-the-tile = something is on the tile!
+too-durable = too durable!
+begins-to-vibrate-and-buzz-loudly = <b>{ $a1 } begins to vibrate and buzz loudly!</b>
+begins-vibrating-violently = <b>{ $a1 } begins vibrating violently!</b>
+no-cell-found = no cell found!
+insufficient-charge = insufficient charge!

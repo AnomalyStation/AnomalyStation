@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_watcher_watcher_overwatch;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_action_cooldown_mob_cooldown_watcher_overwatch : datu
         living_owner.face_atom(target);
         await living_owner.Stun(overwatch_duration, ignore_canstun: TRUE);
         await target.apply_status_effect(typeof(datum_status_effect_overwatch), overwatch_duration, owner, projectile_type, projectile_sound);
-        owner.visible_message(span_warning(I18n.T("[]'s eye locks on to []!", owner, target)));
+        owner.visible_message(span_warning(I18n.T(Tx.s_eye_locks_on_to, owner, target)));
         StartCooldown();
         return TRUE;
     }

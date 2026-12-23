@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_chaplain_chaplain_nullrod;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class obj_item_nullrod : obj_item
     // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:69
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is killing []self with []! It looks like [] trying to get closer to god!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_killing_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         return Dm.bitor(BRUTELOSS, FIRELOSS);
     }
 }
@@ -178,7 +179,7 @@ public partial class obj_item_nullrod_vibro : obj_item_nullrod
         attack_type ??= MELEE_ATTACK;
         if (prob(Dm.num(final_block_chance) * (HAS_TRAIT(this, TRAIT_WIELDED) ? 2 : 1)) && Dm.eq(attack_type, OVERWHELMING_ATTACK))
         {
-            owner.visible_message(span_danger(I18n.T("[] parries [] with []!", owner, attack_text, this)));
+            owner.visible_message(span_danger(I18n.T(Tx.parries_with, owner, attack_text, this)));
             return TRUE;
         }
         return FALSE;
@@ -232,8 +233,8 @@ public partial class obj_item_nullrod_sord : obj_item_nullrod
     // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:379
     public override async DmTask<object> suicide_act(mob_living user = null) //a near-exact copy+paste of the actual sord suicide_act()
     {
-        user.visible_message(span_suicide(I18n.T("[] is trying to impale []self with []! It might be a suicide attempt if it weren't so HOLY.", user, user.p_them(), this)),
-            span_suicide(I18n.T("You try to impale yourself with [], but it's TOO HOLY...", this)));
+        user.visible_message(span_suicide(I18n.T(Tx.is_trying_to_impale_self_with_it, user, user.p_them(), this)),
+            span_suicide(I18n.T(Tx.you_try_to_impale_yourself_with_but, this)));
         return SHAME;
     }
 }
@@ -273,7 +274,7 @@ public partial class obj_item_nullrod_chainsaw : obj_item_nullrod
     {
         if (!iscarbon(picker))
             return;
-        to_chat(picker, span_warning(I18n.T("[] takes the place of your arm!", this)));
+        to_chat(picker, span_warning(I18n.T(Tx.takes_the_place_of_your_arm, this)));
         obj_item_bodypart active = picker.get_active_hand() as obj_item_bodypart;
         mob_living_carbon new_hero = picker as mob_living_carbon;
         Waiting.NoSleep(new_hero.make_item_prosthetic(this, Dm.str(active.body_zone)));
@@ -287,7 +288,7 @@ public partial class obj_item_nullrod_chainsaw : obj_item_nullrod
             return;
         if (!Dm.truthy(Dm.bitand(slot, ITEM_SLOT_HANDS)))
             return;
-        to_chat(user, span_warning(I18n.T("As you lay your hands on [], it latches onto your arm!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.as_you_lay_your_hands_on_it, this)));
         obj_item_bodypart active = user.get_active_hand() as obj_item_bodypart;
         await ((mob_living_carbon)user).make_item_prosthetic(this, Dm.str(active.body_zone));
     }
@@ -306,8 +307,8 @@ public partial class obj_item_nullrod_pride_hammer : obj_item_nullrod
         Waiting.NoSleep(AddElement(typeof(datum_element_kneejerk)));
         Waiting.NoSleep(AddElement(
             typeof(datum_element_chemical_transfer),
-            span_notice(I18n.T("Your pride reflects on %VICTIM.")),
-            span_userdanger(I18n.T("You feel insecure, taking on %ATTACKER's burden.")),
+            span_notice(I18n.T(Tx.your_pride_reflects_on_victim)),
+            span_userdanger(I18n.T(Tx.you_feel_insecure_taking_on_attackers_bu)),
             CHEMICAL_TRANSFER_CHANCE));
         return dot;
     }
@@ -319,7 +320,7 @@ public partial class obj_item_nullrod_fedora : obj_item_nullrod
     // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:552
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is killing []self with []! It looks like [] trying to get further from god!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_killing_self_with_it_looks_like_2, user, user.p_them(), this, user.p_theyre())));
         return Dm.bitor(BRUTELOSS, FIRELOSS);
     }
 }
@@ -346,7 +347,7 @@ public partial class obj_item_toy_plush_carpplushie_nullrod : obj_item_toy_plush
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_nullrod_core)));
-        Waiting.NoSleep(AddComponent(typeof(datum_component_faction_granter), FACTION_CARP, Dm.named("holy_role_required", HOLY_ROLE_PRIEST), Dm.named("grant_message", span_boldnotice(I18n.T("You are blessed by Carp-Sie. Wild space carp will no longer attack you.")))));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_faction_granter), FACTION_CARP, Dm.named("holy_role_required", HOLY_ROLE_PRIEST), Dm.named("grant_message", span_boldnotice(I18n.T(Tx.you_are_blessed_by_carp_sie_wild)))));
         return dot;
     }
 }
@@ -585,7 +586,7 @@ public partial class obj_item_nullrod_nullblade : obj_item_nullrod
         if (!successful_sneak_attack)
         {
             if (sneak_attack_fail_message)
-                user.balloon_alert(living_target, I18n.T("sneak attack avoided!"));
+                user.balloon_alert(living_target, I18n.T(Tx.sneak_attack_avoided));
             return;
         }
 
@@ -620,7 +621,7 @@ public partial class obj_item_nullrod_nullblade : obj_item_nullrod
 
         // We got a sneak attack!
         await living_target.apply_damage(Dm.round(sneak_attack_dice, DAMAGE_PRECISION), BRUTE, def_zone: affecting, blocked: armor_block, wound_bonus: exposed_wound_bonus, sharpness: SHARP_EDGED);
-        living_target.balloon_alert(user, I18n.T("sneak attack!"));
+        living_target.balloon_alert(user, I18n.T(Tx.sneak_attack));
         playsound(living_target, Dm.resource("sound/items/weapons/guillotine.ogg"), 50, TRUE);
     }
 }

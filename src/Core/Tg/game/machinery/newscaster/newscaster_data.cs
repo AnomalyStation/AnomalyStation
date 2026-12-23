@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_newscaster_newscaster_data;
 
 namespace Anomaly.Core.Tg;
 
@@ -151,8 +152,8 @@ public partial class datum_feed_network : datum
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        create_feed_channel(NEWSCASTER_STATION_ANNOUNCEMENTS, "SS13", I18n.T("Company news, staff announcements, and all the latest information. Have a secure shift!"), locked: TRUE);
-        create_feed_channel(NEWSCASTER_SPACE_BETTING, "NtOS", I18n.T("News from the SpaceBet PDA App! Download now and make your own bets!"), locked: TRUE);
+        create_feed_channel(NEWSCASTER_STATION_ANNOUNCEMENTS, "SS13", I18n.T(Tx.company_news_staff_announcements_and_all), locked: TRUE);
+        create_feed_channel(NEWSCASTER_SPACE_BETTING, "NtOS", I18n.T(Tx.news_from_the_spacebet_pda_app_download), locked: TRUE);
         wanted_issue = Dm.@new<datum_wanted_message>();
     }
 

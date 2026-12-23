@@ -1,0 +1,10 @@
+undertaking-the-path-of-flesh-you-are = Undertaking the Path of Flesh, you are given another objective.
+at-ghoul-limit = at ghoul limit!
+husked = husked!
+invalid-body = invalid body!
+no-soul = no soul!
+is-not-in-a-valid-state-to = { $a1 } is not in a valid state to be made into a ghoul.
+ritual-failed-no-valid-body = ritual failed, no valid body!
+do-you-want-to-play-as-a = Do you want to play as { $a1 }, a { $a2 }?
+voiceless-dead = voiceless dead
+ritual-failed-no-ghosts = ritual failed, no ghosts!

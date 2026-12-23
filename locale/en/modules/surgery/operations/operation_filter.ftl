@@ -1,0 +1,10 @@
+operate-on-chest-target-chest = operate on chest (target chest)
+the-patient-must-not-be-husked = the patient must not be husked
+you-feel-a-throbbing-pain-in-your = You feel a throbbing pain in your chest!
+completes-a-cycle-filtering-s-blood = { $a1 } completes a cycle filtering { $a2 }'s blood.
+whirrs-as-it-filters-s-blood = { $a1 } whirrs as it filters { $a2 }'s blood.
+whirrs-as-it-pumps = { $a1 } whirrs as it pumps.
+you-screw-up-bruising-s-chest = You screw up, bruising { $a1 }'s chest!
+screws-up-bruising-s-chest = { $a1 } screws up, bruising { $a2 }'s chest!
+screws-up = { $a1 } screws up!
+pings-as-it-reports-no-chemicals-detecte = { $a1 } pings as it reports no chemicals detected in { $a2 }'s blood.

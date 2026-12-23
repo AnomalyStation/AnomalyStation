@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_cosmic_runes;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,19 +87,19 @@ public partial class obj_effect_cosmic_rune : obj_effect
             return dot;
         if (linked_rune == null)
         {
-            balloon_alert(user, I18n.T("no linked rune!"));
+            balloon_alert(user, I18n.T(Tx.no_linked_rune));
             fail_invoke();
             return null;
         }
         if (!Dm.@in(user, get_turf(this)?.contents))
         {
-            balloon_alert(user, I18n.T("not close enough!"));
+            balloon_alert(user, I18n.T(Tx.not_close_enough));
             fail_invoke();
             return null;
         }
         if (Dm.truthy(user.has_status_effect(typeof(datum_status_effect_star_mark))))
         {
-            balloon_alert(user, I18n.T("blocked by star mark!"));
+            balloon_alert(user, I18n.T(Tx.blocked_by_star_mark));
             fail_invoke();
             return null;
         }
@@ -173,7 +174,7 @@ public partial class obj_effect_cosmic_rune : obj_effect
     // tg: code/modules/antagonists/heretic/magic/cosmic_runes.dm:142
     public virtual void fail_invoke()
     {
-        visible_message(span_warning(I18n.T("The rune pulses with a small flash of purple light, then returns to normal.")));
+        visible_message(span_warning(I18n.T(Tx.the_rune_pulses_with_a_small_flash)));
         string oldcolor = rgb(255, 255, 255);
         color = rgb(150, 50, 200);
         animate(this, Dm.named("color", oldcolor), Dm.named("time", 5));

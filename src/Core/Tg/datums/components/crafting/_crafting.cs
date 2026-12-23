@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_crafting__crafting;
 
 namespace Anomaly.Core.Tg;
 
@@ -526,7 +527,7 @@ public partial class datum_component_personal_crafting : datum_component
                 nearby_turf = get_step(dest_turf, Dm.num(direction));
                 if (Dm.truthy(Dm.locate_type(recipe.result, nearby_turf)))
                 {
-                    to_chat(crafter, span_warning(I18n.T("\\The [] must not be built directly adjacent to another!", recipe.name)));
+                    to_chat(crafter, span_warning(I18n.T(Tx.must_not_be_built_directly_adjacent_to, recipe.name)));
                     return ", can't be adjacent to another!";
                 }
             }
@@ -826,7 +827,7 @@ public partial class datum_component_personal_crafting : datum_component
         object result = await construct_item(user, recipe);
         if (istext(result)) //We failed to make an item and got a fail message
         {
-            to_chat(user, span_warning(I18n.T("Construction failed[]", result)));
+            to_chat(user, span_warning(I18n.T(Tx.construction_failed, result)));
             return FALSE;
         }
         if (ismob(user) && isitem(result)) //In case the user is actually possessing a non mob like a machine
@@ -836,7 +837,7 @@ public partial class datum_component_personal_crafting : datum_component
             atom_movable movable = result as atom_movable;
             await movable.forceMove(obj_item_stack.build_location(user)); // DEVIATION(DV65): where the user aims
         }
-        to_chat(user, span_notice(I18n.T("[] crafted.", recipe.name)));
+        to_chat(user, span_notice(I18n.T(Tx.crafted, recipe.name)));
         user.investigate_log(Dm.text("crafted []", recipe), INVESTIGATE_CRAFTING);
         return TRUE;
     }
@@ -882,7 +883,7 @@ public partial class datum_component_personal_crafting : datum_component
                     while (Dm.truthy(await make_action(crafting_recipe, user)))
                         crafted_items++;
                     if (Dm.truthy(crafted_items))
-                        to_chat(user, span_notice(I18n.T("You made [] item[].", crafted_items, crafted_items == 1 ? "" : "s")));
+                        to_chat(user, span_notice(I18n.T(Tx.you_made_item, crafted_items, crafted_items == 1 ? "" : "s")));
                 }
                 else
                     await make_action(crafting_recipe, user);
@@ -1041,12 +1042,12 @@ public partial class datum_component_personal_crafting : datum_component
                 {
                     float id = datums.Find(reaction.required_container);
                     ((DmList)data["reqs"])[Dm.text("[]", id)] = 1;
-                    Dm.append_at(data, "steps", I18n.T("Add all ingredients into \\a []", Dm.initial(reaction.required_container, (atom a) => a.name)));
+                    Dm.append_at(data, "steps", I18n.T(Tx.add_all_ingredients_into, Dm.initial(reaction.required_container, (atom a) => a.name)));
                 }
                 else if (length(recipe.reqs) > 1 || Dm.truthy(length(reaction.required_catalysts)))
-                    Dm.append_at(data, "steps", I18n.T("Mix all ingredients together"));
+                    Dm.append_at(data, "steps", I18n.T(Tx.mix_all_ingredients_together));
                 if (reaction.required_temp > T20C)
-                    Dm.append_at(data, "steps", I18n.T("Heat up to []K", reaction.required_temp));
+                    Dm.append_at(data, "steps", I18n.T(Tx.heat_up_to_k, reaction.required_temp));
             }
             else
                 stack_trace(Dm.text("Invalid reaction found in recipe code! ([])", recipe.reaction), "code/datums/components/crafting/_crafting.dm", 754);

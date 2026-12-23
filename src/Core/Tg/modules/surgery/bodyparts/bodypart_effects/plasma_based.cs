@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_bodyparts_bodypart_effects_plasma_based;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class datum_status_effect_grouped_bodypart_effect_plasma_based : 
 
         await owner.adjust_fire_stacks(fire_stacks_per_second * Dm.num(seconds_between_ticks) * length(bodyparts));
         if (Dm.truthy(owner.ignite_mob()))
-            owner.visible_message(span_danger(I18n.T("[]'s body reacts with the atmosphere and bursts into flames!", owner)), span_userdanger(I18n.T("Your body reacts with the atmosphere and bursts into flame!")));
+            owner.visible_message(span_danger(I18n.T(Tx.s_body_reacts_with_the_atmosphere_and, owner)), span_userdanger(I18n.T(Tx.your_body_reacts_with_the_atmosphere_and)));
         return null;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_investigative_investigate;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,21 +27,21 @@ public partial class datum_mafia_ability_investigate : datum_mafia_ability
         if (!Dm.truthy(dot))
             return FALSE;
 
-        string fluff = I18n.T("a member of the station, or great at deception.");
+        string fluff = I18n.T(Tx.a_member_of_the_station_or_great);
         if (!Dm.truthy(Dm.bitand(target_role.role_flags, ROLE_UNDETECTABLE)))
         {
             switch (Dm.num(target_role.team))
             {
                 case MAFIA_TEAM_MAFIA:
-                    fluff = I18n.T("an unfeeling, hideous changeling!");
+                    fluff = I18n.T(Tx.an_unfeeling_hideous_changeling);
                     break;
                 case MAFIA_TEAM_SOLO:
-                    fluff = I18n.T("rogue, with their own objectives...");
+                    fluff = I18n.T(Tx.rogue_with_their_own_objectives);
                     break;
             }
         }
 
-        host_role.send_message_to_player(span_warning(I18n.T("Your investigations reveal that [] is []", target_role.body.real_name, fluff)));
+        host_role.send_message_to_player(span_warning(I18n.T(Tx.your_investigations_reveal_that_is, target_role.body.real_name, fluff)));
         return TRUE;
     }
 }

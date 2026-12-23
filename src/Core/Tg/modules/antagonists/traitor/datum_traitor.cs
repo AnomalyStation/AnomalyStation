@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_traitor_datum_traitor;
 
 namespace Anomaly.Core.Tg;
 
@@ -250,7 +251,7 @@ public partial class datum_antagonist_traitor : datum_antagonist
         object dot = await base.apply_innate_effects(mob_override);
         mob_living datum_owner = mob_override ?? owner.current as mob_living;
 
-        await handle_clown_mutation(datum_owner, mob_override != null ? null : I18n.T("Your training has allowed you to overcome your clownish nature, allowing you to wield weapons without harming yourself."));
+        await handle_clown_mutation(datum_owner, mob_override != null ? null : I18n.T(Tx.your_training_has_allowed_you_to_overcom));
         if (Dm.truthy(should_give_codewords))
         {
             await datum_owner.AddComponent(typeof(datum_component_codeword_hearing), SStraitor.syndicate_code_phrase_regex, "blue", this);

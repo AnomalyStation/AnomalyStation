@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_dead_observer_observer_say;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class mob_dead_observer : mob_dead
         DmList soft_filter_result = CAN_BYPASS_FILTER(this) ? null : is_soft_ooc_filtered(message);
         if (soft_filter_result != null)
         {
-            if (!Dm.eq(await tgui_alert(usr, I18n.T("Your message contains \"[]\". \"[]\", Are you sure you want to say it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.your_message_contains_are_you_sure_you, soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T(Tx.soft_blocked_word), Dm.list("Yes", "No")), "Yes"))
                 return null;
             message_admins(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", ADMIN_LOOKUPFLW(usr), soft_filter_result[CHAT_FILTER_INDEX_WORD], html_encode(message)));
             log_admin_private(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term. Message: \"[]\"", key_name(usr), soft_filter_result[CHAT_FILTER_INDEX_WORD], message));
@@ -72,7 +73,7 @@ public partial class mob_dead_observer : mob_dead
             else if (Dm.eq(sw, MODE_PUPPET))
             {
                 if (!Dm.truthy(await mind.current.say(message)))
-                    to_chat(this, span_warning(I18n.T("Your linked body was unable to speak!")));
+                    to_chat(this, span_warning(I18n.T(Tx.your_linked_body_was_unable_to_speak)));
             }
             return null;
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_signs_signs_misc;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class obj_structure_sign_tram_plate : obj_structure_sign
             return;
 
         tram_serial = tram.tram_registration.serial_number;
-        desc = I18n.T("A plate showing details from the manufacturer about this Nakamura Engineering SkyyTram Mk VI, serial number [].<br><br>We are not responsible for any injuries or fatalities caused by usage of the tram. Using the tram carries inherent risks, and we cannot guarantee the safety of all passengers. By using the tram, you assume, acknowledge, and accept all the risks and responsibilities. <br><br>Please be aware that riding the tram can cause a variety of injuries, including but not limited to: slips, trips, and falls; collisions with other passengers or objects; strains, sprains, and other musculoskeletal injuries; cuts, bruises, and lacerations; and more severe injuries such as head trauma, spinal cord injuries, and even death. These injuries can be caused by a variety of factors, including the movements of the tram, the behaviour of other passengers, and unforeseen circumstances such as foul play or mechanical issues.<br><br>By entering the tram, guideway, or crossings you agree Nanotrasen is not liable for any injuries, damages, or losses that may occur. If you do not agree to these terms, please do not use the tram.<br>", tram_serial);
+        desc = I18n.T(Tx.a_plate_showing_details_from_the_manufac, tram_serial);
     }
 
     // tg: code/game/objects/structures/signs/signs_misc.dm:79

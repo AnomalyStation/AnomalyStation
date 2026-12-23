@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wishgranter_wishgranter;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_antagonist_wishgranter : datum_antagonist
     public override async DmTask greet()
     {
         await base.greet();
-        to_chat(owner, I18n.T("<B>Your inhibitions are swept away, the bonds of loyalty broken, you are free to murder as you please!</B>"));
+        to_chat(owner, I18n.T(Tx.your_inhibitions_are_swept_away_the_bond));
         await owner.announce_objectives();
     }
 

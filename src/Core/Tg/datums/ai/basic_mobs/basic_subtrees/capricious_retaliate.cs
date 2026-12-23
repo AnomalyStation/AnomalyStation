@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_basic_mobs_basic_subtrees_capricious_retaliate;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class datum_bt_node_ai_behavior_capricious_retaliate : datum_bt_n
             float deaggro_chance = Dm.truthy(controller.blackboard[BB_RANDOM_DEAGGRO_CHANCE]) ? Dm.num(controller.blackboard[BB_RANDOM_DEAGGRO_CHANCE]) : 10;
             if (prob(deaggro_chance)) //Chance to chill the fuck out. This prob() should be matched with the frequency of calling.
             {
-                pawn.visible_message(span_notice(I18n.T("[] calms down.", pawn)));
+                pawn.visible_message(span_notice(I18n.T(Tx.calms_down, pawn)));
                 controller.clear_blackboard_key(BB_BASIC_MOB_RETALIATE_LIST);
                 controller.clear_blackboard_key(BB_CURRENT_TARGET);
                 return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED; // De-aggroed
@@ -68,14 +69,14 @@ public partial class datum_bt_node_ai_behavior_capricious_retaliate : datum_bt_n
 
         // Add to shitlist  set_blackboard_key_assoc_lazylist calls post_blackboard_key_set, waking the combat branch
         controller.set_blackboard_key_assoc_lazylist(BB_BASIC_MOB_RETALIATE_LIST, final_target, world.time);
-        pawn.visible_message(span_warning(I18n.T("[] glares grumpily at []!", pawn, final_target)));
+        pawn.visible_message(span_warning(I18n.T(Tx.glares_grumpily_at, pawn, final_target)));
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
     }
 
     // tg: code/datums/ai/basic_mobs/basic_subtrees/capricious_retaliate.dm:51
     public virtual void failed_targeting(atom pawn = null)
     {
-        pawn.visible_message(span_notice(I18n.T("[] grumbles.", pawn)));
+        pawn.visible_message(span_notice(I18n.T(Tx.grumbles, pawn)));
     }
 
     // tg: code/datums/ai/basic_mobs/basic_subtrees/capricious_retaliate.dm:54

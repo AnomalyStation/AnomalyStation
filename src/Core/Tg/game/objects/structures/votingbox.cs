@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_votingbox;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class obj_structure_votebox : obj_structure
         {
             if (!Dm.truthy(voting_active))
             {
-                to_chat(user, span_warning(I18n.T("[] is in maintenance mode. Voting is not possible at the moment.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_in_maintenance_mode_voting_is_not, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             await apply_vote((obj_item_paper)tool, user);
@@ -67,20 +68,20 @@ public partial class obj_structure_votebox : obj_structure
 
         DmList dat = Dm.list();
         if (owner == null)
-            Dm.append(ref dat, I18n.T("<h1> Unregistered. Swipe ID card to register as voting box operator </h1>"));
+            Dm.append(ref dat, I18n.T(Tx.unregistered_swipe_id_card_to_register_a));
         Dm.append(ref dat, Dm.text("<h1>[]</h1>", vote_description));
         if (Dm.truthy(is_operator(user as mob_living)))
         {
-            Dm.append(ref dat, I18n.T("Voting: <a href='byond://?src=[];act=toggle_vote'>[]</a><br>", REF(this), Dm.truthy(voting_active) ? I18n.T("Active") : I18n.T("Maintenance Mode")));
-            Dm.append(ref dat, I18n.T("Set Description: <a href='byond://?src=[];act=set_desc'>Set Description</a><br>", REF(this)));
-            Dm.append(ref dat, I18n.T("One vote per ID: <a href='byond://?src=[];act=toggle_auth'>[]</a><br>", REF(this), Dm.truthy(id_auth) ? I18n.T("Yes") : I18n.T("No")));
-            Dm.append(ref dat, I18n.T("Reset voted ID's: <a href='byond://?src=[];act=reset_voted'>Reset</a><br>", REF(this)));
-            Dm.append(ref dat, I18n.T("Draw random vote: <a href='byond://?src=[];act=raffle'>Raffle</a><br>", REF(this)));
-            Dm.append(ref dat, I18n.T("Shred votes: <a href='byond://?src=[];act=shred'>Shred</a><br>", REF(this)));
-            Dm.append(ref dat, I18n.T("Tally votes: <a href='byond://?src=[];act=tally'>Tally</a><br>", REF(this)));
+            Dm.append(ref dat, I18n.T(Tx.voting, REF(this), Dm.truthy(voting_active) ? I18n.T(Tx.active) : I18n.T(Tx.maintenance_mode)));
+            Dm.append(ref dat, I18n.T(Tx.set_description_set_description, REF(this)));
+            Dm.append(ref dat, I18n.T(Tx.one_vote_per_id, REF(this), Dm.truthy(id_auth) ? I18n.T(Tx.yes) : I18n.T(Tx.no)));
+            Dm.append(ref dat, I18n.T(Tx.reset_voted_ids_reset, REF(this)));
+            Dm.append(ref dat, I18n.T(Tx.draw_random_vote_raffle, REF(this)));
+            Dm.append(ref dat, I18n.T(Tx.shred_votes_shred, REF(this)));
+            Dm.append(ref dat, I18n.T(Tx.tally_votes_tally, REF(this)));
         }
 
-        datum_browser popup = Dm.@new<datum_browser>(user, "votebox", I18n.T("Voting Box"), 300, 300);
+        datum_browser popup = Dm.@new<datum_browser>(user, "votebox", I18n.T(Tx.voting_box), 300, 300);
         popup.set_content(dat.Join(""));
         popup.open();
         return dot;
@@ -97,7 +98,7 @@ public partial class obj_structure_votebox : obj_structure
             return null;
         if (!Dm.truthy(is_operator(user as mob_living)))
         {
-            to_chat(user, span_warning(I18n.T("Voting box operator authorization required!")));
+            to_chat(user, span_warning(I18n.T(Tx.voting_box_operator_authorization_requir)));
             return null;
         }
 
@@ -115,7 +116,7 @@ public partial class obj_structure_votebox : obj_structure
             {
                 if (voted != null)
                     voted.Cut();
-                to_chat(user, span_notice(I18n.T("You reset the voter buffer. Everyone can vote again.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_reset_the_voter_buffer_everyone_can)));
             }
             else if (Dm.eq(sw__1, "raffle"))
                 await raffle(user);
@@ -134,14 +135,14 @@ public partial class obj_structure_votebox : obj_structure
     public virtual async DmTask register_owner(obj_item_card_id I = null, mob_living user = null)
     {
         owner = I;
-        to_chat(user, span_notice(I18n.T("You register [] to your ID card.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_register_to_your_id_card, this)));
         await ui_interact(user);
     }
 
     // tg: code/game/objects/structures/votingbox.dm:100
     public virtual async DmTask set_description(mob user = null)
     {
-        object new_description = await tgui_input_text(user, I18n.T("Enter a new description"), I18n.T("Vote Description"), vote_description, multiline: TRUE, max_length: MAX_DESC_LEN);
+        object new_description = await tgui_input_text(user, I18n.T(Tx.enter_a_new_description), I18n.T(Tx.vote_description), vote_description, multiline: TRUE, max_length: MAX_DESC_LEN);
         if (Dm.truthy(new_description))
             vote_description = Dm.str(new_description);
     }
@@ -160,12 +161,12 @@ public partial class obj_structure_votebox : obj_structure
         {
             if (voter_card == null)
             {
-                to_chat(user, span_warning(I18n.T("[] requires a valid ID card to vote!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.requires_a_valid_id_card_to_vote, this)));
                 return;
             }
             if (voted != null && Dm.@in(voter_card, voted))
             {
-                to_chat(user, span_warning(I18n.T("[] allows only one vote per person.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.allows_only_one_vote_per_person, this)));
                 return;
             }
         }
@@ -174,7 +175,7 @@ public partial class obj_structure_votebox : obj_structure
             if (voted == null)
                 voted = Dm.list();
             Dm.append(ref voted, voter_card);
-            to_chat(user, span_notice(I18n.T("You cast your vote.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_cast_your_vote)));
         }
     }
 
@@ -197,7 +198,7 @@ public partial class obj_structure_votebox : obj_structure
     {
         foreach (obj_item_paper P in Dm.each<obj_item_paper>(contents))
             qdel(P);
-        to_chat(user, span_notice(I18n.T("You shred the current votes.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_shred_the_current_votes)));
     }
 
     // tg: code/game/objects/structures/votingbox.dm:137
@@ -214,11 +215,11 @@ public partial class obj_structure_votebox : obj_structure
         await base.crowbar_act(user, tool);
         if (Dm.truthy(voting_active))
         {
-            to_chat(user, span_warning(I18n.T("You can only retrieve votes if maintenance mode is active!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_can_only_retrieve_votes_if_maintenan)));
             return FALSE;
         }
         await dump_contents();
-        to_chat(user, span_notice(I18n.T("You open vote retrieval hatch and dump all the votes.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_open_vote_retrieval_hatch_and_dump)));
         return TRUE;
     }
 
@@ -243,12 +244,12 @@ public partial class obj_structure_votebox : obj_structure
         foreach (obj_item_paper P in Dm.each<obj_item_paper>(contents))
             Dm.append(ref options, P);
         if (!Dm.truthy(length(options)))
-            to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
         else
         {
             obj_item_paper P = pick(options) as obj_item_paper;
             await user.put_in_hands(P);
-            to_chat(user, span_notice(I18n.T("[] pops out random vote.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.pops_out_random_vote, this)));
         }
     }
 
@@ -282,16 +283,16 @@ public partial class obj_structure_votebox : obj_structure
         DmList tally = Dm.list();
         Dm.append(ref tally, "\n\t\t<style>\n\t\t\t.vote_box_content{\n\t\t\t\tmax-width:250px;\n\t\t\t\tdisplay:inline-block;\n\t\t\t\toverflow:hidden;\n\t\t\t\ttext-overflow:ellipsis;\n\t\t\t\twhite-space:nowrap;\n\t\t\t\tvertical-align:bottom\n\t\t\t}\n\t\t\t.vote_box_content br {\n\t\t\t\tdisplay: none;\n\t\t\t}\n\t\t\t.vote_box_content hr {\n\t\t\t\tdisplay: none;\n\t\t\t}\n\t\t</style>");
 
-        Dm.append(ref tally, I18n.T("<h1>Voting Results:</h1><br/><h2>[]</h2><hr><ol>", vote_description));
+        Dm.append(ref tally, I18n.T(Tx.voting_results, vote_description));
         foreach (object option in Dm.each(results))
-            Dm.append(ref tally, I18n.T("<li>\"<span class='vote_box_content'>[]</span>\" - [] Vote[].</li>", option, results[option], Dm.num(results[option]) > 1 ? "s" : ""));
+            Dm.append(ref tally, I18n.T(Tx.vote, option, results[option], Dm.num(results[option]) > 1 ? "s" : ""));
         Dm.append(ref tally, "</ol>");
 
         vote_tally_paper.add_raw_text(tally.Join(""));
-        vote_tally_paper.name = I18n.T("Voting Results");
+        vote_tally_paper.name = I18n.T(Tx.voting_results_2);
         vote_tally_paper.update_appearance();
         await user.put_in_hands(vote_tally_paper);
-        to_chat(user, span_notice(I18n.T("[] prints out the voting tally.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.prints_out_the_voting_tally, this)));
     }
 
     // tg: code/game/objects/structures/votingbox.dm:223

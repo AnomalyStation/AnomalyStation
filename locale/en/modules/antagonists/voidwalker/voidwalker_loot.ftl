@@ -1,0 +1,3 @@
+oh-god-noo-whyyyyyyyyy-who-would-do = OH GOD NOO!!!! WHYYYYYYYYY??!!! WHO WOULD DO THIS?!!
+you-begin-staring-into = You begin staring into { $a1 }...
+and-a-whole-world-opens-up-to = And a whole world opens up to you.

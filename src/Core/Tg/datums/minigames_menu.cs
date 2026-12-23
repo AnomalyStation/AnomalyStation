@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_minigames_menu;
 
 namespace Anomaly.Core.Tg;
 
@@ -133,7 +134,7 @@ public partial class mob_dead_observer
             return;
         if (!isobserver(this))
         {
-            to_chat(usr, span_warning(I18n.T("You must be a ghost to play minigames!")));
+            to_chat(usr, span_warning(I18n.T(Tx.you_must_be_a_ghost_to_play)));
             return;
         }
         minigames_menu ??= Dm.@new<datum_minigames_menu>(this);

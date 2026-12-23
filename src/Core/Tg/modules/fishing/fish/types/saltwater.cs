@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_types_saltwater;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_fish_clownfish_lube : obj_item_fish_clownfish
     // tg: code/modules/fishing/fish/types/saltwater.dm:35
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] covers themselves in []'s residue, then swallows it whole! It looks like [] trying to commit lubide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.covers_themselves_in_s_residue_then_swal, user, this, user.p_theyre())));
         await user.AddComponent(typeof(datum_component_slippery), 8 * SECONDS, Dm.bitor(SLIDE, GALOSHES_DONT_HELP));
         await user.AddElement(typeof(datum_element_lube_walking));
         qdel(this);
@@ -43,7 +44,7 @@ public partial class obj_item_fish_pufferfish : obj_item_fish
     // tg: code/modules/fishing/fish/types/saltwater.dm:106
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] bites into [] and starts sucking on it! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.bites_into_and_starts_sucking_on_it, user, this, user.p_theyre())));
         await DmTask.CompletedTask;
         return TOXLOSS;
     }
@@ -127,18 +128,18 @@ public partial class obj_item_fish_squid : obj_item_fish
     // tg: code/modules/fishing/fish/types/saltwater.dm:255
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] points []'s ink glands at their face and presses INCREDIBLY hard! It looks like [] trying to commit squidcide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.points_s_ink_glands_at_their_face, user, this, user.p_theyre())));
 
         // No head? Bozo.
         obj_item_bodypart head = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart;
         if (head == null)
         {
-            user.visible_message(span_suicide(I18n.T("[] has no head! The ink goes flying by!", user)));
+            user.visible_message(span_suicide(I18n.T(Tx.has_no_head_the_ink_goes_flying, user)));
             return SHAME;
         }
 
         // get inked.
-        user.visible_message(span_warning(I18n.T("[] is inked by []!", user, this)), span_userdanger(I18n.T("You've been inked by []!", this)));
+        user.visible_message(span_warning(I18n.T(Tx.is_inked_by, user, this)), span_userdanger(I18n.T(Tx.youve_been_inked_by, this)));
         await user.AddComponent(typeof(datum_component_face_decal_splat),
             Dm.named("color", COLOR_NEARLY_ALL_BLACK),
             Dm.named("memory_type", typeof(datum_memory_witnessed_inking)),
@@ -149,7 +150,7 @@ public partial class obj_item_fish_squid : obj_item_fish
             return OXYLOSS;
 
         await head.dismember(silent: FALSE);
-        user.visible_message(span_suicide(I18n.T("[]'s head goes FLYING OFF from the overpressurized ink jet!", user)));
+        user.visible_message(span_suicide(I18n.T(Tx.s_head_goes_flying_off_from_the, user)));
         return MANUAL_SUICIDE;
     }
 
@@ -174,7 +175,7 @@ public partial class obj_item_fish_monkfish : obj_item_fish
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = (string)pick(I18n.T("monkfish"), I18n.T("fishing-frog"), I18n.T("frog-fish"), I18n.T("sea-devil"), I18n.T("goosefish"));
+        name = (string)pick(I18n.T(Tx.monkfish), I18n.T(Tx.fishing_frog), I18n.T(Tx.frog_fish), I18n.T(Tx.sea_devil), I18n.T(Tx.goosefish));
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_mobs_lava_swoop;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class datum_action_cooldown_mob_cooldown_lava_swoop : datum_actio
         // stop swooped target movement
         swooping = TRUE;
         owner.add_traits(Dm.list(TRAIT_GODMODE, TRAIT_UNDENSE), SWOOPING_TRAIT);
-        owner.visible_message(span_boldwarning(I18n.T("[] swoops up high!", owner)));
+        owner.visible_message(span_boldwarning(I18n.T(Tx.swoops_up_high, owner)));
 
         bool negative = false;
         float initial_x = owner.x;
@@ -151,7 +152,7 @@ public partial class datum_action_cooldown_mob_cooldown_lava_swoop : datum_actio
                     throw_dir = Dm.num(pick(GLOB.alldirs));
                 atom throwtarget = get_edge_target_turf(owner, throw_dir) as atom;
                 await victim.throw_at(throwtarget, 3);
-                owner.visible_message(span_warning(I18n.T("[] is thrown clear of []!", victim, owner)));
+                owner.visible_message(span_warning(I18n.T(Tx.is_thrown_clear_of, victim, owner)));
             }
         }
         foreach (obj_vehicle_sealed_mecha mech in Dm.each<obj_vehicle_sealed_mecha>(orange(1, owner)))
@@ -177,7 +178,7 @@ public partial class datum_action_cooldown_mob_cooldown_lava_swoop : datum_actio
         delay ??= 0.8f;
         if (target == null)
             return;
-        target.visible_message(span_boldwarning(I18n.T("Lava starts to pool up around you!")));
+        target.visible_message(span_boldwarning(I18n.T(Tx.lava_starts_to_pool_up_around_you)));
 
         while (amount > 0)
         {
@@ -201,7 +202,7 @@ public partial class datum_action_cooldown_mob_cooldown_lava_swoop : datum_actio
         turf target_turf = get_turf(target);
         if (QDELETED(target) || !isliving(target) || target_turf.z != owner.z)
             return null;
-        target.visible_message(span_boldwarning(I18n.T("[] encases you in an arena of fire!", owner)));
+        target.visible_message(span_boldwarning(I18n.T(Tx.encases_you_in_an_arena_of_fire, owner)));
         float amount = 3;
         turf center = get_turf(owner);
         DmList walled = Dm.sub(RANGE_TURFS(3, center), RANGE_TURFS(2, center)) as DmList;

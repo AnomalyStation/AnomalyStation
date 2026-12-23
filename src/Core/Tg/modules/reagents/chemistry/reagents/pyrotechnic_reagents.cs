@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_pyrotechnic_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -208,7 +209,7 @@ public partial class datum_reagent_gunpowder : datum_reagent
             return Dm.bitor(SPARK_ACT_DESTRUCTIVE, SPARK_ACT_CLEAR_ALL);
         }
 
-        holder.my_atom.visible_message(span_boldnotice(I18n.T("Sparks start flying around the gunpowder!")));
+        holder.my_atom.visible_message(span_boldnotice(I18n.T(Tx.sparks_start_flying_around_the_gunpowder)));
         if (!Dm.truthy(Dm.bitand(spark_flags, SPARK_ACT_ENCLOSED)))
             do_sparks(2, TRUE, get_turf(holder.my_atom));
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.reagent_explode), holder, volume, 5, 10), rand(5 * SECONDS, 10 * SECONDS), file: "code/modules/reagents/chemistry/reagents/pyrotechnic_reagents.dm", line: 161);

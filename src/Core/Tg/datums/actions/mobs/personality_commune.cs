@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_mobs_personality_commune;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class datum_action_personality_commune : datum_action
         mob_living_split_personality non_controller = usr as mob_living_split_personality;
         client non_controller_client = non_controller.client;
 
-        object to_send = await tgui_input_text(non_controller, I18n.T("What would you like to tell your other self?"), I18n.T("Commune"), max_length: MAX_MESSAGE_LEN);
+        object to_send = await tgui_input_text(non_controller, I18n.T(Tx.what_would_you_like_to_tell_your), I18n.T(Tx.commune), max_length: MAX_MESSAGE_LEN);
         if (QDELETED(this) || QDELETED(trauma) || !Dm.truthy(to_send))
             return FALSE;
 
@@ -55,12 +56,12 @@ public partial class datum_action_personality_commune : datum_action
         if (personality_body.client == non_controller_client) // We took control
             return FALSE;
 
-        string user_message = span_boldnotice(I18n.T("You concentrate and send thoughts to your other self:"));
+        string user_message = span_boldnotice(I18n.T(Tx.you_concentrate_and_send_thoughts_to_you));
         string user_message_body = span_notice(Dm.text("[]", to_send));
 
         to_chat(non_controller, Dm.text("[] []", user_message, user_message_body));
 
-        personality_body.balloon_alert(personality_body, I18n.T("you hear a voice"));
+        personality_body.balloon_alert(personality_body, I18n.T(Tx.you_hear_a_voice));
         to_chat(personality_body, Dm.text("[] []", fluff_text, user_message_body));
 
         log_directed_talk(non_controller, personality_body, to_send, LOG_SAY, Dm.text("[]", name));

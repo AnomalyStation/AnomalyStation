@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_prisoner_management;
 
 namespace Anomaly.Core.Tg;
 
@@ -115,7 +116,7 @@ public partial class obj_machinery_computer_prisoner_management : obj_machinery_
             case "set_id_goal":
             {
                 mob user = usr;
-                object num = await tgui_input_number(user, I18n.T("Enter the prisoner's goal"), I18n.T("Prisoner Management"), 100, 1000, 1);
+                object num = await tgui_input_number(user, I18n.T(Tx.enter_the_prisoners_goal), I18n.T(Tx.prisoner_management), 100, 1000, 1);
                 if (!isnum(num) || QDELETED(this) || QDELETED(contained_id) || QDELETED(user))
                     return TRUE;
                 if (!Dm.truthy(is_operational) || !Dm.truthy(await user.can_perform_action(this, NEED_DEXTERITY | ALLOW_SILICON_REACH)))

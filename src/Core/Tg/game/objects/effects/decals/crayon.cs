@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_decals_crayon;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class obj_effect_decal_cleanable_crayon : obj_effect_decal_cleana
         if (Dm.truthy(desc_override))
             desc = Dm.text("[]", desc_override);
         else
-            desc = I18n.T("A [] vandalizing the station.", name);
+            desc = I18n.T(Tx.a_vandalizing_the_station, name);
         if (Dm.truthy(alt_icon))
             icon = alt_icon;
         if (Dm.truthy(graffiti_type))

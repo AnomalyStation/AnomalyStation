@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_decals_remains;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class obj_effect_decal_remains : obj_effect_decal
     // tg: code/game/objects/effects/decals/remains.dm:6
     public override async DmTask<object> acid_act(object acidpwr = null, object acid_volume = null, params object[] __extra)
     {
-        visible_message(span_warning(I18n.T("[] dissolve[] into a puddle of sizzling goop!", this, gender == PLURAL ? "" : "s")));
+        visible_message(span_warning(I18n.T(Tx.dissolve_into_a_puddle_of_sizzling_goop, this, gender == PLURAL ? "" : "s")));
         playsound(this, Dm.resource("sound/items/tools/welder.ogg"), 150, TRUE);
         Dm.@new<obj_effect_decal_cleanable_greenglow>(drop_location());
         qdel(this);
@@ -75,7 +76,7 @@ public partial class obj_effect_decal_remains_human_smokey : obj_effect_decal_re
     // tg: code/game/objects/effects/decals/remains.dm:50
     public virtual async DmTask release_smoke(mob_living smoke_releaser = null)
     {
-        visible_message(span_warning(I18n.T("[] disturbs [], which releases a huge cloud of gas!", smoke_releaser, this)));
+        visible_message(span_warning(I18n.T(Tx.disturbs_which_releases_a_huge_cloud_of, smoke_releaser, this)));
         await do_chem_smoke(2, this, get_turf(this), that_shit_that_killed_saddam, 15);
     }
 }

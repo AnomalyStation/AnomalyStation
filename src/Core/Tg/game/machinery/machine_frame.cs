@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_machine_frame;
 
 namespace Anomaly.Core.Tg;
 
@@ -141,24 +142,24 @@ public partial class obj_structure_frame_machine : obj_structure_frame
     {
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(circuit_machine?.needs_anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] []", EXAMINE_HINT(I18n.T("anchored")), Dm.truthy(anchored) ? I18n.T("loose.") : I18n.T("into place."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be, EXAMINE_HINT(I18n.T(Tx.anchored)), Dm.truthy(anchored) ? I18n.T(Tx.loose) : I18n.T(Tx.into_place))));
         if (state == FRAME_STATE_EMPTY)
         {
             if (!Dm.truthy(anchored))
-                Dm.append(ref dot, span_notice(I18n.T("It can be [] or [] apart.", EXAMINE_HINT(I18n.T("welded")), EXAMINE_HINT(I18n.T("screwed")))));
-            Dm.append(ref dot, span_info(I18n.T("It should be [] with 5 cables.", EXAMINE_HINT(I18n.T("wired")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_or_apart, EXAMINE_HINT(I18n.T(Tx.welded)), EXAMINE_HINT(I18n.T(Tx.screwed)))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_should_be_with_5_cables, EXAMINE_HINT(I18n.T(Tx.wired)))));
             return dot;
         }
         if (state == FRAME_STATE_WIRED)
-            Dm.append(ref dot, span_notice(I18n.T("Its wires can be [].", EXAMINE_HINT(I18n.T("cut")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_wires_can_be, EXAMINE_HINT(I18n.T(Tx.cut)))));
         if (state != FRAME_STATE_BOARD_INSTALLED)
         {
-            Dm.append(ref dot, span_warning(I18n.T("It's missing a circuit board!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_missing_a_circuit_board)));
             return dot;
         }
         if (!Dm.truthy(length(req_components)))
         {
-            Dm.append(ref dot, span_info(I18n.T("It requires no components.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_requires_no_components)));
             return dot;
         }
 
@@ -167,13 +168,13 @@ public partial class obj_structure_frame_machine : obj_structure_frame
         {
             if (!Dm.truthy(req_components[component]))
                 continue;
-            Dm.append(ref nice_list, Dm.list(I18n.T("[] []\\s", req_components[component], req_component_names[component])));
+            Dm.append(ref nice_list, Dm.list(I18n.T(Tx.text, req_components[component], req_component_names[component])));
         }
-        Dm.append(ref dot, span_info(I18n.T("It requires [].", english_list(nice_list, I18n.T("no more components")))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.it_requires, english_list(nice_list, I18n.T(Tx.no_more_components)))));
 
-        Dm.append(ref dot, span_notice(I18n.T("All the components can be [] out.", EXAMINE_HINT(I18n.T("pried")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.all_the_components_can_be_out, EXAMINE_HINT(I18n.T(Tx.pried)))));
         if (!Dm.truthy(length(nice_list)))
-            Dm.append(ref dot, span_info(I18n.T("The frame should be [] to complete it.", EXAMINE_HINT(I18n.T("screwed")))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.the_frame_should_be_to_complete_it, EXAMINE_HINT(I18n.T(Tx.screwed)))));
         return dot;
     }
 
@@ -221,17 +222,17 @@ public partial class obj_structure_frame_machine : obj_structure_frame
         by_hand ??= TRUE;
         if (Dm.eq(state, FRAME_STATE_EMPTY))
         {
-            balloon_alert(user, I18n.T("needs wiring!"));
+            balloon_alert(user, I18n.T(Tx.needs_wiring));
             return FALSE;
         }
         if (Dm.eq(state, FRAME_STATE_BOARD_INSTALLED))
         {
-            balloon_alert(user, I18n.T("circuit already installed!"));
+            balloon_alert(user, I18n.T(Tx.circuit_already_installed));
             return FALSE;
         }
         if (!Dm.truthy(anchored) && board is obj_item_circuitboard_machine machine_board && Dm.truthy(machine_board.needs_anchored))
         {
-            balloon_alert(user, I18n.T("frame must be anchored!"));
+            balloon_alert(user, I18n.T(Tx.frame_must_be_anchored));
             return FALSE;
         }
 
@@ -356,7 +357,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
                         continue;
                     req_components[path] = Dm.num(req_components[path]) - used_amt;
                     // No balloon alert here so they can look back and see what they added
-                    to_chat(user, span_notice(I18n.T("You add [] [] to [].", used_amt, stack_name, this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_add_to, used_amt, stack_name, this)));
                     play_sound = true;
                 }
                 else if (Dm.truthy(replacer.atom_storage.attempt_remove(part, this)))
@@ -374,7 +375,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
                     }
                     req_components[path] = Dm.num(req_components[path]) - 1;
                     // No balloon alert here so they can look back and see what they added
-                    to_chat(user, span_notice(I18n.T("You add [] to [].", part, this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_add_to_2, part, this)));
                     play_sound = true;
                 }
             }
@@ -395,7 +396,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
 
         if (Dm.truthy(circuit_machine?.needs_anchored))
         {
-            balloon_alert(user, I18n.T("frame must be anchored!"));
+            balloon_alert(user, I18n.T(Tx.frame_must_be_anchored));
             return FAILED_UNFASTEN;
         }
 
@@ -424,7 +425,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
         if (!Dm.eq(state, FRAME_STATE_WIRED))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("removing cables..."));
+        balloon_alert(user, I18n.T(Tx.removing_cables));
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)) || !Dm.eq(state, FRAME_STATE_WIRED))
             return ITEM_INTERACT_BLOCKING;
 
@@ -446,7 +447,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
         DmList leftover_components = components.Copy();
         Dm.remove(ref leftover_components, circuit_value);
         await dump_contents();
-        balloon_alert(user, I18n.T("circuit board[] removed", Dm.truthy(Dm.length(leftover_components)) ? " and components" : ""));
+        balloon_alert(user, I18n.T(Tx.circuit_board_removed, Dm.truthy(Dm.length(leftover_components)) ? " and components" : ""));
         // Circuit exited handles updating state
         return ITEM_INTERACT_SUCCESS;
     }
@@ -497,7 +498,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
                 {
                     req_components[stock_part_path] = Dm.num(req_components[stock_part_path]) - used_amt;
                     // No balloon alert here so they can look back and see what they added
-                    to_chat(user, span_notice(I18n.T("You add [] to [].", tool, this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_add_to_2, tool, this)));
                 }
                 return null;
             }
@@ -532,12 +533,12 @@ public partial class obj_structure_frame_machine : obj_structure_frame
                 break;
 
             // No balloon alert here so they can look back and see what they added
-            to_chat(user, span_notice(I18n.T("You add [] to [].", part_name, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_add_to_2, part_name, this)));
             req_components[stock_part_base] = Dm.num(req_components[stock_part_base]) - 1;
             return TRUE;
         }
 
-        balloon_alert(user, I18n.T("can't add that!"));
+        balloon_alert(user, I18n.T(Tx.cant_add_that));
         return FALSE;
     }
 
@@ -556,7 +557,7 @@ public partial class obj_structure_frame_machine : obj_structure_frame
                 if (!Dm.truthy(tool.tool_start_check(user, amount: 5)))
                     return ITEM_INTERACT_BLOCKING;
 
-                balloon_alert(user, I18n.T("adding cables..."));
+                balloon_alert(user, I18n.T(Tx.adding_cables));
                 if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50, amount: 5)) || !Dm.eq(state, FRAME_STATE_EMPTY))
                     return ITEM_INTERACT_BLOCKING;
 
@@ -607,14 +608,14 @@ public partial class obj_structure_frame_machine : obj_structure_frame
     {
         if (Dm.truthy(Dm.locate_type(circuit_value.build_path, loc)))
         {
-            balloon_alert(user, I18n.T("identical machine present!"));
+            balloon_alert(user, I18n.T(Tx.identical_machine_present));
             return FALSE;
         }
         foreach (object component in Dm.each(req_components))
         {
             if (Dm.num(req_components[component]) > 0)
             {
-                user.balloon_alert(user, I18n.T("missing components!"));
+                user.balloon_alert(user, I18n.T(Tx.missing_components));
                 return FALSE;
             }
         }

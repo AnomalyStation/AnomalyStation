@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_structures_shield;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,15 +30,15 @@ public partial class obj_structure_blob_shield : obj_structure_blob
     public override object scannerreport()
     {
         if (Dm.truthy(atmosblock))
-            return I18n.T("Will prevent the spread of atmospheric changes.");
-        return I18n.T("N/A");
+            return I18n.T(Tx.will_prevent_the_spread_of_atmospheric_c);
+        return I18n.T(Tx.n_a);
     }
 
     // tg: code/modules/antagonists/blob/structures/shield.dm:32
     public override object update_name(float? updates = null)
     {
         object dot = base.update_name(updates);
-        name = I18n.T("[][]", (Dm.num(atom_integrity) < (max_integrity * 0.5f)) ? I18n.T("weakened ") : null, Dm.initial(this, (obj_structure_blob_shield p) => p.name));
+        name = I18n.T(Tx.text, (Dm.num(atom_integrity) < (max_integrity * 0.5f)) ? I18n.T(Tx.weakened) : null, Dm.initial(this, (obj_structure_blob_shield p) => p.name));
         return dot;
     }
 
@@ -45,7 +46,7 @@ public partial class obj_structure_blob_shield : obj_structure_blob
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = (Dm.num(atom_integrity) < (max_integrity * 0.5f)) ? I18n.T("[]", damaged_desc) : Dm.initial(this, (obj_structure_blob_shield p) => p.desc);
+        desc = (Dm.num(atom_integrity) < (max_integrity * 0.5f)) ? I18n.T(Tx.text_2, damaged_desc) : Dm.initial(this, (obj_structure_blob_shield p) => p.desc);
         return dot;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_sparring_sparring_datum;
 
 namespace Anomaly.Core.Tg;
 
@@ -210,7 +211,7 @@ public partial class datum_sparring_match : datum
     [SignalHandler]
     public virtual void gun_violation(mob offender = null, obj_item_gun gun_fired = null, object target = null, object @params = null, object zone_override = null, DmList bonus_spread_values = null)
     {
-        violation(offender as mob_living_carbon_human, I18n.T("using guns"));
+        violation(offender as mob_living_carbon_human, I18n.T(Tx.using_guns));
     }
 
     ///someone used a grenade
@@ -218,7 +219,7 @@ public partial class datum_sparring_match : datum
     [SignalHandler]
     public virtual void grenade_violation(datum offender = null)
     {
-        violation(offender as mob_living_carbon_human, I18n.T("using grenades"));
+        violation(offender as mob_living_carbon_human, I18n.T(Tx.using_grenades));
     }
 
     ///someone used melee weapons
@@ -227,10 +228,10 @@ public partial class datum_sparring_match : datum
     public virtual void melee_violation(datum offender = null, obj_item thing = null, mob user = null, object @params = null)
     {
         if (!Dm.eq(weapons_condition, CONDITION_CEREMONIAL_ONLY))
-            violation(offender as mob_living_carbon_human, I18n.T("using melee weapons"));
+            violation(offender as mob_living_carbon_human, I18n.T(Tx.using_melee_weapons));
         if (thing is obj_item_ceremonial_blade)
             return;
-        violation(offender as mob_living_carbon_human, I18n.T("using non ceremonial weapons"));
+        violation(offender as mob_living_carbon_human, I18n.T(Tx.using_non_ceremonial_weapons));
     }
 
     // tg: code/modules/religion/sparring/sparring_datum.dm:172
@@ -252,7 +253,7 @@ public partial class datum_sparring_match : datum
         if (inhabited_area == arena_condition)
             return; //still in the ring!! :)
 
-        violation(mover as mob_living_carbon_human, I18n.T("leaving the arena"));
+        violation(mover as mob_living_carbon_human, I18n.T(Tx.leaving_the_arena));
         atom throw_target = get_edge_target_turf(mover, REVERSE_DIR(Dm.num(direction))) as atom;
         Waiting.NoSleep(mover.throw_at(throw_target, 6, 4));
     }
@@ -261,7 +262,7 @@ public partial class datum_sparring_match : datum
     [SignalHandler]
     public virtual void violation(mob_living_carbon_human offender = null, object reason = null)
     {
-        to_chat(offender, span_userdanger(I18n.T("Violation! No []!", reason)));
+        to_chat(offender, span_userdanger(I18n.T(Tx.violation_no, reason)));
         if (offender == chaplain)
         {
             chaplain_violations_allowed--;
@@ -287,20 +288,20 @@ public partial class datum_sparring_match : datum
             object sw__1 = pick(possible_punishments);
             if (Dm.eq(sw__1, PUNISHMENT_OMEN))
             {
-                to_chat(interfering, span_warning(I18n.T("You get a bad feeling... for interfering with []'s sparring match...", chaplain)));
+                to_chat(interfering, span_warning(I18n.T(Tx.you_get_a_bad_feeling_for_interfering, chaplain)));
                 await interfering.AddComponent(typeof(datum_component_omen));
             }
             else if (Dm.eq(sw__1, PUNISHMENT_LIGHTNING))
             {
-                to_chat(interfering, span_warning(I18n.T("[] has punished you for interfering with []'s sparring match!", GLOB.deity, chaplain)));
+                to_chat(interfering, span_warning(I18n.T(Tx.has_punished_you_for_interfering_with_s, GLOB.deity, chaplain)));
                 await lightningbolt(interfering);
             }
             else if (Dm.eq(sw__1, PUNISHMENT_BRAND))
             {
                 mob_living_carbon_human branded = interfering as mob_living_carbon_human;
-                to_chat(interfering, span_warning(I18n.T("[] brands your flesh for interfering with []'s sparring match!!", GLOB.deity, chaplain)));
+                to_chat(interfering, span_warning(I18n.T(Tx.brands_your_flesh_for_interfering_with_s, GLOB.deity, chaplain)));
                 obj_item_bodypart branded_limb = pick(branded.get_bodyparts()) as obj_item_bodypart;
-                await branded_limb.force_wound_upwards(typeof(datum_wound_burn_flesh_severe_brand), wound_source: I18n.T("divine intervention"));
+                await branded_limb.force_wound_upwards(typeof(datum_wound_burn_flesh_severe_brand), wound_source: I18n.T(Tx.divine_intervention));
                 await branded.emote("scream");
             }
         }
@@ -317,9 +318,9 @@ public partial class datum_sparring_match : datum
         cleanup_sparring_match();
 
         if (chaplain != null) //flubing means we don't know who is still standing
-            to_chat(chaplain, span_bolddanger(I18n.T("The match was flub'd! No winners, no losers. You may restart the match with another contract.")));
+            to_chat(chaplain, span_bolddanger(I18n.T(Tx.the_match_was_flubd_no_winners_no)));
         if (opponent != null)
-            to_chat(opponent, span_bolddanger(I18n.T("The match was flub'd! No winners, no losers.")));
+            to_chat(opponent, span_bolddanger(I18n.T(Tx.the_match_was_flubd_no_winners_no_2)));
         qdel(this);
     }
 
@@ -340,15 +341,15 @@ public partial class datum_sparring_match : datum
     {
         violation_victory ??= FALSE;
         cleanup_sparring_match();
-        to_chat(chaplain, span_bolddanger(I18n.T("[]  [] HAS WON!", Dm.truthy(violation_victory) ? I18n.T("[] DISQUALIFIED!", loser) : "", winner)));
-        to_chat(opponent, span_bolddanger(I18n.T("[]  [] HAS WON!", Dm.truthy(violation_victory) ? I18n.T("[] DISQUALIFIED!", loser) : "", winner)));
+        to_chat(chaplain, span_bolddanger(I18n.T(Tx.has_won, Dm.truthy(violation_victory) ? I18n.T(Tx.disqualified, loser) : "", winner)));
+        to_chat(opponent, span_bolddanger(I18n.T(Tx.has_won, Dm.truthy(violation_victory) ? I18n.T(Tx.disqualified, loser) : "", winner)));
         win(winner, loser, violation_victory);
         await lose(loser, winner);
         if (!Dm.eq(stakes_condition, STAKES_YOUR_SOUL))
         {
-            string healing_message = I18n.T("You may want to heal up the loser now.");
+            string healing_message = I18n.T(Tx.you_may_want_to_heal_up_the);
             if (winner == chaplain)
-                healing_message += I18n.T(" Your bible will heal the loser for awhile.");
+                healing_message += I18n.T(Tx.your_bible_will_heal_the_loser_for);
             to_chat(winner, span_notice(healing_message));
         }
         qdel(this);
@@ -364,18 +365,18 @@ public partial class datum_sparring_match : datum
             if (winner == chaplain)
             {
                 if (Dm.truthy(violation_victory))
-                    to_chat(winner, span_warning(I18n.T("[] is not entertained from a matched decided by violations. No favor awarded...", GLOB.deity)));
+                    to_chat(winner, span_warning(I18n.T(Tx.is_not_entertained_from_a_matched_decide, GLOB.deity)));
                 else
-                    to_chat(winner, span_nicegreen(I18n.T("You've won favor with []!", GLOB.deity)));
+                    to_chat(winner, span_nicegreen(I18n.T(Tx.youve_won_favor_with, GLOB.deity)));
                 datum_religion_sect_spar sect = GLOB.religious_sect as datum_religion_sect_spar;
                 sect.adjust_favor(1, winner);
                 Dm.append(ref sect.past_opponents, WEAKREF(loser));
             }
         }
         else if (Dm.eq(sw__1, STAKES_MONEY_MATCH))
-            to_chat(winner, span_nicegreen(I18n.T("You've won all of []'s money!", loser)));
+            to_chat(winner, span_nicegreen(I18n.T(Tx.youve_won_all_of_s_money, loser)));
         else if (Dm.eq(sw__1, STAKES_YOUR_SOUL))
-            to_chat(winner, span_nicegreen(I18n.T("You've won []'s SOUL!", loser)));
+            to_chat(winner, span_nicegreen(I18n.T(Tx.youve_won_s_soul, loser)));
     }
 
     // tg: code/modules/religion/sparring/sparring_datum.dm:276
@@ -392,19 +393,19 @@ public partial class datum_sparring_match : datum
                 sect.matches_lost++;
                 if (sect.matches_lost < 3)
                 {
-                    to_chat(loser, span_userdanger(I18n.T("[] is angry you lost in their name!", GLOB.deity)));
+                    to_chat(loser, span_userdanger(I18n.T(Tx.is_angry_you_lost_in_their_name, GLOB.deity)));
                     return;
                 }
-                to_chat(loser, span_userdanger(I18n.T("[] is enraged by your lackluster sparring record!", GLOB.deity)));
+                to_chat(loser, span_userdanger(I18n.T(Tx.is_enraged_by_your_lackluster_sparring_r, GLOB.deity)));
                 await lightningbolt(loser);
                 await loser.add_mood_event("sparring", typeof(datum_mood_event_banished));
                 loser.mind.set_holy_role(NONE);
-                to_chat(loser, span_userdanger(I18n.T("You have been excommunicated! You are no longer holy!")));
+                to_chat(loser, span_userdanger(I18n.T(Tx.you_have_been_excommunicated_you_are_no)));
             }
         }
         else if (Dm.eq(sw__1, STAKES_MONEY_MATCH))
         {
-            to_chat(loser, span_userdanger(I18n.T("You've lost all your money to []!", winner)));
+            to_chat(loser, span_userdanger(I18n.T(Tx.youve_lost_all_your_money_to, winner)));
             datum_bank_account loser_account = loser.get_bank_account() as datum_bank_account;
             datum_bank_account winner_account = winner.get_bank_account() as datum_bank_account;
             if (loser_account == null || winner_account == null)//the winner is pretty owned in this case but whatever shoulda read the fine print of the contract
@@ -416,7 +417,7 @@ public partial class datum_sparring_match : datum
             turf shard_turf = get_turf(loser);
             if (shard_turf == null)
                 return;
-            to_chat(loser, span_userdanger(I18n.T("You've lost ownership over your soul to []!", winner)));
+            to_chat(loser, span_userdanger(I18n.T(Tx.youve_lost_ownership_over_your_soul_to, winner)));
             obj_item_soulstone_anybody_chaplain_sparring shard = Dm.@new<obj_item_soulstone_anybody_chaplain_sparring>(shard_turf);
             Waiting.Detach(shard.capture_soul(loser, winner, forced: TRUE));
         }

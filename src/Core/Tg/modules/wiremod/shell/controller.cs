@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class obj_item_circuit_component_controller : obj_item_circuit_co
     // tg: code/modules/wiremod/shell/controller.dm:56
     public virtual void handle_trigger(atom source = null, object user = null, object port_name = null, datum_port_output port_signal = null)
     {
-        source.balloon_alert(user as mob, I18n.T("clicked [] button", port_name));
+        source.balloon_alert(user as mob, I18n.T(Tx.clicked_button, port_name));
         playsound(source, SFX_KEYBOARD_CLICKS, 25, FALSE);
         entity.set_output(user);
         port_signal.set_output(COMPONENT_SIGNAL);

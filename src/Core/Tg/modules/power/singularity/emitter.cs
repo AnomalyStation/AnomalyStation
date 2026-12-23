@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_singularity_emitter;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
             return NONE;
         if (Dm.truthy(welded))
         {
-            balloon_alert(user, I18n.T("unweld first!"));
+            balloon_alert(user, I18n.T(Tx.unweld_first));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.cable_layer_act(user, tool);
@@ -97,23 +98,23 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
         object dot = null;
         dot = await base.examine(user, __extra);
         if (Dm.truthy(welded))
-            Dm.append(ref dot, span_info(I18n.T("It's moored firmly to the floor. You can unsecure its moorings with a <b>welder</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_moored_firmly_to_the_floor_you)));
         else if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_info(I18n.T("It's currently anchored to the floor. You can secure its moorings with a <b>welder</b>, or remove it with a <b>wrench</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_currently_anchored_to_the_floor_you)));
         else
-            Dm.append(ref dot, span_info(I18n.T("It's not anchored to the floor. You can secure it in place with a <b>wrench</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_not_anchored_to_the_floor_you)));
 
         if (!Dm.truthy(in_range(user, this)) && !isobserver(user))
             return dot;
 
         if (!Dm.truthy(active))
-            Dm.append(ref dot, span_notice(I18n.T("Its status display is currently turned off.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_status_display_is_currently_turned_o)));
         else if (!Dm.truthy(powered))
-            Dm.append(ref dot, span_notice(I18n.T("Its status display is glowing faintly.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_status_display_is_glowing_faintly)));
         else
         {
-            Dm.append(ref dot, span_notice(I18n.T("Its status display reads: Emitting one beam between <b>[]</b> and <b>[]</b>.", DisplayTimeText(minimum_fire_delay * fire_rate_mod), DisplayTimeText(maximum_fire_delay * fire_rate_mod))));
-            Dm.append(ref dot, span_notice(I18n.T("Power consumption at <b>[]</b>.", display_power(active_power_usage, convert: FALSE))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_status_display_reads_emitting_one_be, DisplayTimeText(minimum_fire_delay * fire_rate_mod), DisplayTimeText(maximum_fire_delay * fire_rate_mod))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.power_consumption_at, display_power(active_power_usage, convert: FALSE))));
         }
         return dot;
     }
@@ -173,17 +174,17 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
         add_fingerprint(user);
         if (!Dm.truthy(welded))
         {
-            to_chat(user, span_warning(I18n.T("[] needs to be firmly secured to the floor first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_be_firmly_secured_to_the, this)));
             return FALSE;
         }
         if (!Dm.truthy(powernet))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] isn't connected to a wire!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.isnt_connected_to_a_wire, this)));
             return FALSE;
         }
         if (Dm.truthy(locked) || !Dm.truthy(allow_switch_interact))
         {
-            to_chat(user, span_warning(I18n.T("The controls are locked!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_controls_are_locked)));
             return FALSE;
         }
 
@@ -196,7 +197,7 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
             fire_delay = maximum_fire_delay;
         }
 
-        to_chat(user, span_notice(I18n.T("You turn [] [].", Dm.truthy(active) ? "on" : "off", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_turn, Dm.truthy(active) ? "on" : "off", this)));
         message_admins(Dm.text("[] turned [] by [] in []", this, Dm.truthy(active) ? "ON" : "OFF", ADMIN_LOOKUPFLW(user), ADMIN_VERBOSEJMP(this)));
         log_game(Dm.text("[] turned [] by [] in []", this, Dm.truthy(active) ? "ON" : "OFF", key_name(user), AREACOORD(this)));
         investigate_log(Dm.text("turned [] by [] at []", Dm.truthy(active) ? "ON" : "OFF", key_name(user), AREACOORD(this)), INVESTIGATE_ENGINE);
@@ -213,7 +214,7 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
         if (ismegafauna(user) && Dm.truthy(anchored))
         {
             await set_anchored(FALSE);
-            user.visible_message(span_warning(I18n.T("[] rips [] free from its moorings!", user, this)));
+            user.visible_message(span_warning(I18n.T(Tx.rips_free_from_its_moorings, user, this)));
         }
         else
             dot = await base.attack_animal(user, modifiers);
@@ -330,14 +331,14 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
         if (Dm.truthy(active))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("Turn \\the [] off first!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.turn_off_first, this)));
             return FAILED_UNFASTEN;
         }
 
         else if (Dm.truthy(welded))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("[] is welded to the floor!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_welded_to_the_floor, this)));
             return FAILED_UNFASTEN;
         }
 
@@ -360,7 +361,7 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
         await base.welder_act(user, item);
         if (Dm.truthy(active))
         {
-            to_chat(user, span_warning(I18n.T("Turn [] off first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.turn_off_first_2, this)));
             return TRUE;
         }
 
@@ -368,13 +369,13 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
         {
             if (!Dm.truthy(item.tool_start_check(user, amount: 1)))
                 return TRUE;
-            user.visible_message(span_notice(I18n.T("[] starts to cut \\the [] free from the floor.", user.name, this)),
-                span_notice(I18n.T("You start to cut [] free from the floor...", this)),
-                span_hear(I18n.T("You hear welding.")));
+            user.visible_message(span_notice(I18n.T(Tx.starts_to_cut_free_from_the_floor, user.name, this)),
+                span_notice(I18n.T(Tx.you_start_to_cut_free_from_the, this)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
             if (!Dm.truthy(await item.use_tool(this, user, 20, 1, 50)))
                 return FALSE;
             welded = FALSE;
-            to_chat(user, span_notice(I18n.T("You cut [] free from the floor.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cut_free_from_the_floor, this)));
             disconnect_from_network();
             update_cable_icons_on_turf(get_turf(this));
             return TRUE;
@@ -382,18 +383,18 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
 
         if (!Dm.truthy(anchored))
         {
-            to_chat(user, span_warning(I18n.T("[] needs to be wrenched to the floor!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_be_wrenched_to_the_floor, this)));
             return TRUE;
         }
         if (!Dm.truthy(item.tool_start_check(user, amount: 1)))
             return TRUE;
-        user.visible_message(span_notice(I18n.T("[] starts to weld \\the [] to the floor.", user.name, this)),
-            span_notice(I18n.T("You start to weld [] to the floor...", this)),
-            span_hear(I18n.T("You hear welding.")));
+        user.visible_message(span_notice(I18n.T(Tx.starts_to_weld_to_the_floor, user.name, this)),
+            span_notice(I18n.T(Tx.you_start_to_weld_to_the_floor, this)),
+            span_hear(I18n.T(Tx.you_hear_welding)));
         if (!Dm.truthy(await item.use_tool(this, user, 20, 1, 50)))
             return FALSE;
         welded = TRUE;
-        to_chat(user, span_notice(I18n.T("You weld [] to the floor.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_weld_to_the_floor, this)));
         connect_to_network();
         update_cable_icons_on_turf(get_turf(this));
         return TRUE;
@@ -422,21 +423,21 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            to_chat(user, span_warning(I18n.T("The lock seems to be broken!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_lock_seems_to_be_broken)));
             return;
         }
         if (!Dm.truthy(Waiting.NoSleep(allowed__proc(user))))
         {
-            to_chat(user, span_danger(I18n.T("Access denied.")));
+            to_chat(user, span_danger(I18n.T(Tx.access_denied)));
             return;
         }
         if (!Dm.truthy(active))
         {
-            to_chat(user, span_warning(I18n.T("The controls can only be locked when \\the [] is online!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_controls_can_only_be_locked_when, this)));
             return;
         }
         locked = Dm.num(!Dm.truthy(locked));
-        to_chat(user, span_notice(I18n.T("You [] the controls.", Dm.truthy(this.locked) ? "lock" : "unlock")));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_controls, Dm.truthy(this.locked) ? "lock" : "unlock")));
     }
 
     // tg: code/modules/power/singularity/emitter.dm:354
@@ -464,7 +465,7 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
         {
             if (Dm.truthy(diskie))
             {
-                to_chat(user, span_warning(I18n.T("Remove the Diode Disk before inserting a gun.")));
+                to_chat(user, span_warning(I18n.T(Tx.remove_the_diode_disk_before_inserting_a)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await integrate(tool as obj_item_gun_energy, user)))
@@ -477,23 +478,23 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
             obj_item_emitter_disk config_disk = (obj_item_emitter_disk)tool;
             if (!Dm.truthy(await user.transferItemToLoc(config_disk, this)))
             {
-                balloon_alert(user, I18n.T("stuck in hand!"));
+                balloon_alert(user, I18n.T(Tx.stuck_in_hand));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(diskie))
             {
                 await user.put_in_hands(diskie);
-                balloon_alert(user, I18n.T("disks swapped!"));
+                balloon_alert(user, I18n.T(Tx.disks_swapped));
             }
             else
-                balloon_alert(user, I18n.T("disk inserted"));
+                balloon_alert(user, I18n.T(Tx.disk_inserted));
             diskie = config_disk;
             projectile_type = diskie.stored_proj;
             projectile_sound = diskie.stored_sound;
             fire_rate_mod = diskie.fire_rate_mod;
             no_shot_counter = diskie.no_shot_counter;
             playsound(this, Dm.resource("sound/machines/card_slide.ogg"), 50);
-            to_chat(user, span_notice(I18n.T("You update the []'s diode configuration with the [].", this, config_disk)));
+            to_chat(user, span_notice(I18n.T(Tx.you_update_the_s_diode_configuration_wit, this, config_disk)));
             update_appearance();
             if (Dm.truthy(diskie.consumable))
                 qdel(diskie);
@@ -512,7 +513,7 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
             return null;
         if (Dm.truthy(Dm.bitand(energy_gun.gun_flags, TURRET_INCOMPATIBLE)))
         {
-            user.balloon_alert(user, I18n.T("[] won't fit!", energy_gun));
+            user.balloon_alert(user, I18n.T(Tx.wont_fit, energy_gun));
             return null;
         }
         gun = energy_gun;
@@ -535,7 +536,7 @@ public partial class obj_machinery_power_emitter : obj_machinery_power
             return FALSE;
         locked = FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("id lock shorted out"));
+        balloon_alert(user, I18n.T(Tx.id_lock_shorted_out));
         return TRUE;
     }
 

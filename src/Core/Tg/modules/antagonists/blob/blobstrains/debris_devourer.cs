@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_blobstrains_debris_devourer;
 
 namespace Anomaly.Core.Tg;
 
@@ -103,18 +104,18 @@ public partial class datum_blobstrain_debris_devourer : datum_blobstrain
     {
         object dot = base.examine(user);
         if (isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("Absorbed debris is currently reducing incoming damage by []", round(max(min(DEBRIS_DENSITY, 10), 0)))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.absorbed_debris_is_currently_reducing_in, round(max(min(DEBRIS_DENSITY, 10), 0)))));
         else
         {
             float reduction = round(max(min(DEBRIS_DENSITY, 10), 0));
             if (reduction == 0)
-                Dm.append(ref dot, span_notice(I18n.T("There is not currently enough absorbed debris to reduce damage.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_not_currently_enough_absorbed_d)));
             else if (Dm.in_to(reduction, 1, 3))
-                Dm.append(ref dot, span_notice(I18n.T("Absorbed debris is currently reducing incoming damage by a very low amount."))); // these roughly correspond with force description strings
+                Dm.append(ref dot, span_notice(I18n.T(Tx.absorbed_debris_is_currently_reducing_in_2))); // these roughly correspond with force description strings
             else if (Dm.in_to(reduction, 4, 7))
-                Dm.append(ref dot, span_notice(I18n.T("Absorbed debris is currently reducing incoming damage by a low amount.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.absorbed_debris_is_currently_reducing_in_3)));
             else if (Dm.in_to(reduction, 8, 10))
-                Dm.append(ref dot, span_notice(I18n.T("Absorbed debris is currently reducing incoming damage by a medium amount.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.absorbed_debris_is_currently_reducing_in_4)));
         }
         return dot;
     }
@@ -129,7 +130,7 @@ public partial class datum_blobstrain_debris_devourer : datum_blobstrain
 
         if (length(minion.contents) >= Dm.num(minion.mob_size) * 5)
         {
-            to_chat(minion, span_warning(I18n.T("You feel too full to eat more trash.")));
+            to_chat(minion, span_warning(I18n.T(Tx.you_feel_too_full_to_eat_more)));
             return null;
         }
 

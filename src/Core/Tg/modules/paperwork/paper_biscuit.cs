@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_paper_biscuit;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,7 +57,7 @@ public partial class obj_item_folder_biscuit : obj_item_folder
     // tg: code/modules/paperwork/paper_biscuit.dm:39
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] tries to eat []! [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.tries_to_eat_trying_to_commit_suicide, user, this, user.p_theyre())));
         playsound(get_turf(user), Dm.resource("sound/effects/wounds/crackandbleed.ogg"), 40, TRUE); //Don't eat plastic cards kids, they get really sharp if you chew on them.
         return BRUTELOSS;
     }
@@ -75,7 +76,7 @@ public partial class obj_item_folder_biscuit : obj_item_folder
     {
         if (Dm.truthy(cracked))
             return TRUE;
-        balloon_alert(user, I18n.T("open first!"));
+        balloon_alert(user, I18n.T(Tx.open_first));
         return FALSE;
     }
 
@@ -84,12 +85,12 @@ public partial class obj_item_folder_biscuit : obj_item_folder
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(cracked))
-            Dm.append(ref dot, span_notice(I18n.T("It's been cracked open.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_been_cracked_open)));
         else
         {
-            Dm.append(ref dot, span_notice(I18n.T("You'll need to crack it open to access its contents.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.youll_need_to_crack_it_open_to)));
             if (contained_slip is obj_item_paper_paperslip slip)
-                Dm.append(ref dot, I18n.T("This one contains [].", slip.name));
+                Dm.append(ref dot, I18n.T(Tx.this_one_contains, slip.name));
         }
         return dot;
     }
@@ -101,7 +102,7 @@ public partial class obj_item_folder_biscuit : obj_item_folder
         object dot = base.add_context(source, context, held_item, user);
         if ((held_item == this) && !Dm.truthy(cracked))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Crack open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.crack_open);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -139,7 +140,7 @@ public partial class obj_item_folder_biscuit : obj_item_folder
         add_fingerprint(user);
         if (!Dm.truthy(cracked))
         {
-            if (!Dm.eq(await tgui_alert(user, I18n.T("Do you want to crack it open?"), I18n.T("Biscuit Cracking"), Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.do_you_want_to_crack_it_open), I18n.T(Tx.biscuit_cracking), Dm.list("Yes", "No")), "Yes"))
                 return null;
             cracked = TRUE;
             contents_hidden = FALSE;
@@ -161,7 +162,7 @@ public partial class obj_item_folder_biscuit_unsealed : obj_item_folder_biscuit
     {
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(has_been_sealed))
-            Dm.append(ref dot, span_notice(I18n.T("This one could be sealed <b>in hand</b>. Once sealed, the contents are inaccessible until cracked open again - but once opened this is irreversible.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_one_could_be_sealed_in_hand)));
         return dot;
     }
 
@@ -172,7 +173,7 @@ public partial class obj_item_folder_biscuit_unsealed : obj_item_folder_biscuit
         object dot = base.add_context(source, context, held_item, user);
         if ((held_item == this) && !Dm.truthy(has_been_sealed))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Seal");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.seal);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -186,7 +187,7 @@ public partial class obj_item_folder_biscuit_unsealed : obj_item_folder_biscuit
             return await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(has_been_sealed))
             return null;
-        if (!Dm.eq(await tgui_alert(user, I18n.T("Do you want to seal it? This can only be done once."), I18n.T("Biscuit Sealing"), Dm.list("Yes", "No")), "Yes"))
+        if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.do_you_want_to_seal_it_this), I18n.T(Tx.biscuit_sealing), Dm.list("Yes", "No")), "Yes"))
             return null;
         cracked = FALSE;
         has_been_sealed = TRUE;

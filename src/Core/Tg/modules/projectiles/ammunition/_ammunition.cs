@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_ammunition__ammunition;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,12 +84,12 @@ public partial class obj_item_ammo_casing : obj_item
         }
         DmList readout = Dm.list();
         if (proj_damage_mult <= 0 || (initial_damage <= 0 && initial_stamina <= 0))
-            return I18n.T("Our legal team has determined the offensive nature of these [] rounds to be esoteric.", span_warning(Dm.str(caliber)));
+            return I18n.T(Tx.our_legal_team_has_determined_the_offens, span_warning(Dm.str(caliber)));
         // No dividing by 0
         if (initial_damage != 0)
-            Dm.append(ref readout, I18n.T("Most monkeys our legal team subjected to these [] rounds succumbed to their wounds after [] at point-blank, taking [] per round.", span_warning(Dm.str(caliber)), span_warning(Dm.text("[] shot\\s", HITS_TO_CRIT((initial_damage * proj_damage_mult) * Dm.num(pellets)))), span_warning(Dm.text("[] shot\\s", pellets))));
+            Dm.append(ref readout, I18n.T(Tx.most_monkeys_our_legal_team_subjected_to, span_warning(Dm.str(caliber)), span_warning(Dm.text("[] shot\\s", HITS_TO_CRIT((initial_damage * proj_damage_mult) * Dm.num(pellets)))), span_warning(Dm.text("[] shot\\s", pellets))));
         if (initial_stamina != 0)
-            Dm.append(ref readout, I18n.T("[] collapsed from exhaustion after [] of these [] rounds.", readout.Count == 0 ? "Most monkeys" : "More fortunate monkeys", span_warning(Dm.text("[] impact\\s", HITS_TO_CRIT((initial_stamina * proj_damage_mult) * Dm.num(pellets)))), span_warning(Dm.str(caliber))));
+            Dm.append(ref readout, I18n.T(Tx.collapsed_from_exhaustion_after_of_these, readout.Count == 0 ? "Most monkeys" : "More fortunate monkeys", span_warning(Dm.text("[] impact\\s", HITS_TO_CRIT((initial_stamina * proj_damage_mult) * Dm.num(pellets)))), span_warning(Dm.str(caliber))));
         return readout.Join("\n"); // Sending over a single string, rather than the whole list
     }
 
@@ -165,11 +166,11 @@ public partial class obj_item_ammo_casing : obj_item
 
         if (boolets == 0)
         {
-            to_chat(user, span_warning(I18n.T("You fail to collect anything!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_fail_to_collect_anything)));
             return FALSE;
         }
         box.update_appearance();
-        to_chat(user, span_notice(I18n.T("You collect [] []\\s. [] now contains [] []\\s.", boolets, box.casing_phrasing, box, box.stored_ammo.Count, box.casing_phrasing)));
+        to_chat(user, span_notice(I18n.T(Tx.you_collect_now_contains, boolets, box.casing_phrasing, box, box.stored_ammo.Count, box.casing_phrasing)));
         return TRUE;
     }
 

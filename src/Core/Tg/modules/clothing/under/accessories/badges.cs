@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_under_accessories_badges;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class obj_item_clothing_accessory_clown_enjoyer_pin : obj_item_cl
         if (Dm.locate_type(typeof(obj_item_clothing_accessory_mime_fan_pin), attach_to.attached_accessories) != null)
         {
             if (user != null)
-                attach_to.balloon_alert(user, I18n.T("can't pick both sides!"));
+                attach_to.balloon_alert(user, I18n.T(Tx.cant_pick_both_sides));
             return FALSE;
         }
         return TRUE;
@@ -110,7 +111,7 @@ public partial class obj_item_clothing_accessory_mime_fan_pin : obj_item_clothin
         if (Dm.locate_type(typeof(obj_item_clothing_accessory_clown_enjoyer_pin), attach_to.attached_accessories) != null)
         {
             if (user != null)
-                attach_to.balloon_alert(user, I18n.T("can't pick both sides!"));
+                attach_to.balloon_alert(user, I18n.T(Tx.cant_pick_both_sides));
             return FALSE;
         }
         return TRUE;
@@ -154,7 +155,7 @@ public partial class obj_item_clothing_accessory_pocketprotector : obj_item_clot
         if (attach_to.atom_storage != null)
         {
             if (Dm.truthy(user))
-                attach_to.balloon_alert(user, I18n.T("not compatible!"));
+                attach_to.balloon_alert(user, I18n.T(Tx.not_compatible));
             return FALSE;
         }
         return dot;
@@ -248,10 +249,10 @@ public partial class obj_item_clothing_accessory_dogtag : obj_item_clothing_acce
         if (ismob(source))
         {
             // Examining a mob wearing the clothes, wearing the dogtag will also show the message
-            Dm.append(examine_list, I18n.T("A dogtag is hanging around [] neck: []", ((mob)source).p_their(), display));
+            Dm.append(examine_list, I18n.T(Tx.a_dogtag_is_hanging_around_neck, ((mob)source).p_their(), display));
         }
         else
-            Dm.append(examine_list, I18n.T("A dogtag is attached to []: []", source, display));
+            Dm.append(examine_list, I18n.T(Tx.a_dogtag_is_attached_to, source, display));
     }
 }
 
@@ -265,9 +266,9 @@ public partial class obj_item_clothing_accessory_dogtag_allergy : obj_item_cloth
         object allergy_string = Dm.arg(__extra, 0);
         object dot = base.Initialize(mapload, __extra);
         if (Dm.truthy(allergy_string))
-            display = span_notice(I18n.T("The dogtag has a listing of allergies: []", allergy_string));
+            display = span_notice(I18n.T(Tx.the_dogtag_has_a_listing_of_allergies, allergy_string));
         else
-            display = span_notice(I18n.T("The dogtag is all scratched up."));
+            display = span_notice(I18n.T(Tx.the_dogtag_is_all_scratched_up));
         return dot;
     }
 }
@@ -332,11 +333,11 @@ public partial class obj_item_clothing_accessory_press_badge : obj_item_clothing
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(journalist_name) || !Dm.truthy(press_name))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Use it in hand to input information")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_it_in_hand_to_input_information)));
             return dot;
         }
 
-        Dm.append(ref dot, span_notice(I18n.T("It belongs to <b>[]</b>, <b>[]</b>", journalist_name, press_name)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_belongs_to, journalist_name, press_name)));
         return dot;
     }
 
@@ -345,9 +346,9 @@ public partial class obj_item_clothing_accessory_press_badge : obj_item_clothing
     {
         object dot = await base.attack_self(user, modifiers, __extra);
         if (!Dm.truthy(journalist_name))
-            journalist_name = await tgui_input_text(user, I18n.T("What is your name?"), I18n.T("Journalist Name"), Dm.text("[]", user.name), max_length: MAX_NAME_LEN);
+            journalist_name = await tgui_input_text(user, I18n.T(Tx.what_is_your_name), I18n.T(Tx.journalist_name), Dm.text("[]", user.name), max_length: MAX_NAME_LEN);
         if (!Dm.truthy(press_name))
-            press_name = await tgui_input_text(user, I18n.T("For what organization you work?"), I18n.T("Press Name"), "Nanotrasen", max_length: MAX_CHARTER_LEN);
+            press_name = await tgui_input_text(user, I18n.T(Tx.for_what_organization_you_work), I18n.T(Tx.press_name), "Nanotrasen", max_length: MAX_CHARTER_LEN);
         return dot;
     }
 
@@ -363,15 +364,15 @@ public partial class obj_item_clothing_accessory_press_badge : obj_item_clothing
         {
             playsound(interacting_living, Dm.resource("sound/items/weapons/throw.ogg"), 30);
             interacting_living.examinate(this);
-            to_chat(interacting_living, span_userdanger(I18n.T("[] shoves the [] up your face!", user, this)));
-            user.visible_message(span_warning(I18n.T("[] have shoved a [] into [] face.", user, this, interacting_living)));
+            to_chat(interacting_living, span_userdanger(I18n.T(Tx.shoves_the_up_your_face, user, this)));
+            user.visible_message(span_warning(I18n.T(Tx.have_shoved_a_into_face, user, this, interacting_living)));
         }
         else
         {
             playsound(interacting_living, Dm.resource("sound/items/weapons/throwsoft.ogg"), 20);
             interacting_living.examinate(this);
-            to_chat(interacting_living, span_boldwarning(I18n.T("[] shows the [] to you.", user, this)));
-            user.visible_message(span_notice(I18n.T("[] shows a [] to [].", user, this, interacting_living)));
+            to_chat(interacting_living, span_boldwarning(I18n.T(Tx.shows_the_to_you, user, this)));
+            user.visible_message(span_notice(I18n.T(Tx.shows_a_to, user, this, interacting_living)));
         }
         return dot;
     }

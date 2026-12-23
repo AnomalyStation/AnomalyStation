@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_supermatter_spider;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,6 +59,6 @@ public partial class mob_living_basic_supermatter_spider : mob_living_basic
     public virtual void dust_feedback(atom target = null)
     {
         playsound(get_turf(this), Dm.resource("sound/effects/supermatter.ogg"), 10, TRUE);
-        visible_message(span_danger(I18n.T("[] knocks into [], turning [] to dust in a brilliant flash of light!", this, target, target.p_them())));
+        visible_message(span_danger(I18n.T(Tx.knocks_into_turning_to_dust_in_a, this, target, target.p_them())));
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_navigation;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,17 +38,17 @@ public partial class mob_living : mob
         if (length(client?.navigation_images) > 0)
         {
             _addtimer(Dm.@new<datum_callback>(this, nameof(cut_navigation)), world.tick_lag, file: "code/modules/mob/living/navigation.dm", line: 18);
-            balloon_alert(this, I18n.T("navigation path removed"));
+            balloon_alert(this, I18n.T(Tx.navigation_path_removed));
             return;
         }
         if (Dm.truthy(navigating))
         {
-            balloon_alert(this, I18n.T("busy navigating!"));
+            balloon_alert(this, I18n.T(Tx.busy_navigating));
             return;
         }
         if (!(navigate_cooldown < world.time)) // COOLDOWN_FINISHED(src, navigate_cooldown), inline (rules 11.1 (a))
         {
-            balloon_alert(this, I18n.T("navigation on cooldown!"));
+            balloon_alert(this, I18n.T(Tx.navigation_on_cooldown));
             return;
         }
         _addtimer(Dm.@new<datum_callback>(this, nameof(create_navigation)), world.tick_lag, file: "code/modules/mob/living/navigation.dm", line: 27);
@@ -63,7 +64,7 @@ public partial class mob_living : mob
                 continue;
             object destination_name = GLOB.navigate_destinations[destination];
             if (destination.z != z && Dm.truthy(is_multi_z_level(z))) // up or down is just a good indicator "we're on the station", we don't need to check specifics
-                destination_name = Dm.truthy(Dm.bitand(get_dir_multiz(get_turf(this), get_turf(destination)), UP)) ? I18n.T("[] (Above)", destination_name) : I18n.T("[] (Below)", destination_name);
+                destination_name = Dm.truthy(Dm.bitand(get_dir_multiz(get_turf(this), get_turf(destination)), UP)) ? I18n.T(Tx.above, destination_name) : I18n.T(Tx.below, destination_name);
 
             destination_list[destination_name] = destination;
         }
@@ -71,17 +72,17 @@ public partial class mob_living : mob
         object can_go_down = SSmapping.level_trait(z, ZTRAIT_DOWN);
         object can_go_up = SSmapping.level_trait(z, ZTRAIT_UP);
         if (Dm.truthy(can_go_down))
-            destination_list[I18n.T("Nearest Way Down")] = DOWN;
+            destination_list[I18n.T(Tx.nearest_way_down)] = DOWN;
         if (Dm.truthy(can_go_up))
-            destination_list[I18n.T("Nearest Way Up")] = UP;
+            destination_list[I18n.T(Tx.nearest_way_up)] = UP;
 
         if (length(destination_list) == 0)
         {
-            balloon_alert(this, I18n.T("no navigation signals!"));
+            balloon_alert(this, I18n.T(Tx.no_navigation_signals));
             return;
         }
 
-        object platform_code = await tgui_input_list(this, I18n.T("Select a location"), I18n.T("Navigate"), sort_list(destination_list) as DmList);
+        object platform_code = await tgui_input_list(this, I18n.T(Tx.select_a_location), I18n.T(Tx.navigate), sort_list(destination_list) as DmList);
         object navigate_target = platform_code == null ? null : destination_list[platform_code];
         create_navigation_line(navigate_target);
     }
@@ -101,13 +102,13 @@ public partial class mob_living : mob
             // lowering the cooldown to 5 seconds if we're navigating to a ladder or staircase instead of a proper destination
             // (so we can decide to move to another destination right off the bat, rather than needing to wait)
             navigate_cooldown = world.time + 5 * SECONDS; // COOLDOWN_START(src, navigate_cooldown, 5 SECONDS)
-            string direction_name = isatom(navigate_target) ? I18n.T("there") : (Dm.eq(navigate_target, UP) ? I18n.T("up") : I18n.T("down"));
+            string direction_name = isatom(navigate_target) ? I18n.T(Tx.there) : (Dm.eq(navigate_target, UP) ? I18n.T(Tx.up) : I18n.T(Tx.down));
             object nav_dir = navigate_target is atom over ? Dm.bitand(get_dir_multiz(get_turf(this), get_turf(over)), Dm.bitor(UP, DOWN)) : navigate_target;
             atom new_target = find_nearest_stair_or_ladder(nav_dir) as atom;
 
             if (new_target == null)
             {
-                balloon_alert(this, I18n.T("can't find ladder or staircase going []!", direction_name));
+                balloon_alert(this, I18n.T(Tx.cant_find_ladder_or_staircase_going, direction_name));
                 return;
             }
 
@@ -123,7 +124,7 @@ public partial class mob_living : mob
         if (!Dm.truthy(SSpathfinder.pathfind(this, destination, MAX_NAVIGATE_RANGE, mintargetdist: 1, access: get_access(), skip_first: FALSE, on_finish: await_)))
         {
             navigating = FALSE;
-            balloon_alert(this, I18n.T("failed to begin navigation!"));
+            balloon_alert(this, I18n.T(Tx.failed_to_begin_navigation));
         }
     }
 
@@ -135,7 +136,7 @@ public partial class mob_living : mob
             return;
         if (length(path) == 0)
         {
-            balloon_alert(this, I18n.T("no valid path with current access!"));
+            balloon_alert(this, I18n.T(Tx.no_valid_path_with_current_access));
             return;
         }
         Dm.combine(ref path, get_turf(navigate_target)); // path |= get_turf(navigate_target)
@@ -171,7 +172,7 @@ public partial class mob_living : mob
         RegisterSignal(this, COMSIG_LIVING_DEATH, nameof(cut_navigation));
         if (Dm.truthy(finding_zchange))
             RegisterSignal(this, COMSIG_MOVABLE_Z_CHANGED, nameof(cut_navigation));
-        balloon_alert(this, I18n.T("navigation path created"));
+        balloon_alert(this, I18n.T(Tx.navigation_path_created));
     }
 
     // tg: code/modules/mob/living/navigation.dm:123

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_hydroponics_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_item_reagent_containers_spray_weedspray : obj_item_reag
     // tg: code/modules/hydroponics/hydroponics_items.dm:17
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is huffing []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_huffing_it_looks_like_trying_to, user, this, user.p_theyre())));
         return TOXLOSS;
     }
 }
@@ -29,7 +30,7 @@ public partial class obj_item_reagent_containers_spray_pestspray : obj_item_reag
     // tg: code/modules/hydroponics/hydroponics_items.dm:33
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is huffing []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_huffing_it_looks_like_trying_to, user, this, user.p_theyre())));
         return TOXLOSS;
     }
 }
@@ -40,7 +41,7 @@ public partial class obj_item_cultivator : obj_item
     // tg: code/modules/hydroponics/hydroponics_items.dm:55
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is scratching [] back as hard as [] can with \\the []! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_they(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_scratching_back_as_hard_as_can, user, user.p_their(), user.p_they(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 }
@@ -71,8 +72,8 @@ public partial class obj_item_cultivator_rake : obj_item_cultivator
             Waiting.NoSleep(H.set_confusion_if_lower(10 * SECONDS));
             Waiting.NoSleep(H.Stun(20));
             playsound(this, Dm.resource("sound/items/weapons/punch4.ogg"), 50, TRUE);
-            H.visible_message(span_warning(I18n.T("[] steps on [] causing the handle to hit [] right in the face!", H, this, H.p_them())),
-                              span_userdanger(I18n.T("You step on [] causing the handle to hit you right in the face!", this)));
+            H.visible_message(span_warning(I18n.T(Tx.steps_on_causing_the_handle_to_hit, H, this, H.p_them())),
+                              span_userdanger(I18n.T(Tx.you_step_on_causing_the_handle_to, this)));
         }
     }
 }
@@ -91,7 +92,7 @@ public partial class obj_item_hatchet : obj_item
     // tg: code/modules/hydroponics/hydroponics_items.dm:153
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is chopping at []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_chopping_at_self_with_it_looks, user, user.p_them(), this, user.p_theyre())));
         playsound(this, Dm.resource("sound/items/weapons/bladeslice.ogg"), 50, TRUE, -1);
         return BRUTELOSS;
     }
@@ -113,7 +114,7 @@ public partial class obj_item_scythe : obj_item
     // tg: code/modules/hydroponics/hydroponics_items.dm:204
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is beheading []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_beheading_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         if (iscarbon(user))
         {
             mob_living_carbon C = (mob_living_carbon)user;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nukeop_equipment_nuclear_bomb_beer_nuke;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,9 +41,9 @@ public partial class obj_machinery_nuclearbomb_beer : obj_machinery_nuclearbomb
         DmList dot = await base.examine(user, __extra) as DmList;
         float total_volume = ((datum_reagents)keg.reagents).total_volume;
         if (Dm.truthy(total_volume))
-            dot.Add(span_notice(I18n.T("It has [] unit[] left.", total_volume, total_volume == 1 ? "" : "s")));
+            dot.Add(span_notice(I18n.T(Tx.it_has_unit_left, total_volume, total_volume == 1 ? "" : "s")));
         else
-            dot.Add(span_danger(I18n.T("It's empty.")));
+            dot.Add(span_danger(I18n.T(Tx.its_empty)));
         return dot;
     }
 
@@ -73,7 +74,7 @@ public partial class obj_machinery_nuclearbomb_beer : obj_machinery_nuclearbomb
                 file: "code/modules/antagonists/nukeop/equipment/nuclear_bomb/beer_nuke.dm", line: 48);
         else
         {
-            visible_message(span_notice(I18n.T("[] fizzes ominously.", this)));
+            visible_message(span_notice(I18n.T(Tx.fizzes_ominously, this)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(local_foam)), 11 * SECONDS,
                 file: "code/modules/antagonists/nukeop/equipment/nuclear_bomb/beer_nuke.dm", line: 51);
         }

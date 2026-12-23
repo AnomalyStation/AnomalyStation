@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_photography_photos_photo;
 
 namespace Anomaly.Core.Tg;
 
@@ -101,7 +102,7 @@ public partial class obj_item_photo : obj_item
     // tg: code/modules/photography/photos/photo.dm:71
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is taking one last look at \\the []! It looks like [] giving in to death!", user, this, user.p_theyre()))); //when you wanna look at photo of waifu one last time before you die...
+        user.visible_message(span_suicide(I18n.T(Tx.is_taking_one_last_look_at_it, user, this, user.p_theyre()))); //when you wanna look at photo of waifu one last time before you die...
         await user.emote("laugh", intentional: FALSE, forced: TRUE); // EVERY TIME I DO IT MAKES ME LAUGH
         return OXYLOSS;
     }
@@ -120,7 +121,7 @@ public partial class obj_item_photo : obj_item
             return NONE;
         if (!Dm.truthy(await user.can_write(tool)))
             return ITEM_INTERACT_BLOCKING;
-        object txt = await tgui_input_text(user, I18n.T("What would you like to write on the back?"), I18n.T("Photo Writing"), max_length: 128);
+        object txt = await tgui_input_text(user, I18n.T(Tx.what_would_you_like_to_write_on), I18n.T(Tx.photo_writing), max_length: 128);
         if (!Dm.truthy(txt) || !Dm.truthy(await user.can_perform_action(this)))
             return ITEM_INTERACT_BLOCKING;
         playsound(this, SFX_WRITING_PEN, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls: FALSE);
@@ -136,7 +137,7 @@ public partial class obj_item_photo : obj_item
         if (in_range(this, user) || isobserver(user))
             show(user);
         else
-            dot.Add(span_warning(I18n.T("You need to get closer to get a good look at this photo!")));
+            dot.Add(span_warning(I18n.T(Tx.you_need_to_get_closer_to_get)));
         return dot;
     }
 
@@ -145,7 +146,7 @@ public partial class obj_item_photo : obj_item
     {
         if (picture == null || picture.picture_image == null)
         {
-            to_chat(user, span_warning(I18n.T("[] seems to be blank...", this)));
+            to_chat(user, span_warning(I18n.T(Tx.seems_to_be_blank, this)));
             return;
         }
         // DEVIATION(DV701): the picture's longer side is 480 (tg: its width, or its height when it is tall, and the browser works out the
@@ -177,10 +178,10 @@ public partial class obj_item_photo : obj_item
     // tg: code/modules/photography/photos/photo.dm:115  (the verb's body, __gvb_rename)
     public virtual async DmTask __gvb_rename(DmList structured_args = null)
     {
-        object n_name = await tgui_input_text(usr, I18n.T("What would you like to label the photo?"), I18n.T("Photo Labelling"), max_length: MAX_NAME_LEN);
+        object n_name = await tgui_input_text(usr, I18n.T(Tx.what_would_you_like_to_label_the), I18n.T(Tx.photo_labelling), max_length: MAX_NAME_LEN);
         //loc.loc check is for making possible renaming photos in clipboards
         if (Dm.truthy(n_name) && (loc == usr || loc?.loc != null && loc.loc == usr) && !IS_UNCONSCIOUS_OR_CRIT(usr) && !Dm.truthy(usr.incapacitated))
-            name = I18n.T("photo[]", Dm.truthy(n_name) ? I18n.T("- '[]'", n_name) : null);
+            name = I18n.T(Tx.photo, Dm.truthy(n_name) ? I18n.T(Tx.text, n_name) : null);
         add_fingerprint(usr);
     }
 }

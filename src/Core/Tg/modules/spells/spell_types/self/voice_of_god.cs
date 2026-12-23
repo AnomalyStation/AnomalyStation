@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_voice_of_god;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_action_cooldown_spell_voice_of_god : datum_action_coo
         if (((int)Dm.num(dot) & SPELL_CANCEL_CAST) != 0)
             return dot;
 
-        command = await tgui_input_text((mob)cast_on, I18n.T("Speak with the Voice of God"), I18n.T("Command"), max_length: MAX_MESSAGE_LEN);
+        command = await tgui_input_text((mob)cast_on, I18n.T(Tx.speak_with_the_voice_of_god), I18n.T(Tx.command), max_length: MAX_MESSAGE_LEN);
         if (QDELETED(this) || QDELETED(cast_on) || !Dm.truthy(await can_cast_spell()))
             return (float)((int)Dm.num(dot) | SPELL_CANCEL_CAST);
         if (!Dm.truthy(command))

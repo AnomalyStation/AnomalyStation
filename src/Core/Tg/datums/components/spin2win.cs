@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_spin2win;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,16 +58,16 @@ public partial class datum_component_spin2win : datum_component
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("Using [] in your hands will make you spin your weapon around for a few moments, attacking everyone near you repeatedly!", parent)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.using_in_your_hands_will_make_you, parent)));
         if (Dm.truthy(spinning))
         {
-            Dm.append(ref examine_list, span_warning(I18n.T("...Of which you are currently doing right now!")));
+            Dm.append(ref examine_list, span_warning(I18n.T(Tx.of_which_you_are_currently_doing_right)));
             return;
         }
         if (spin_cooldown <= world.time) // COOLDOWN_FINISHED
-            Dm.append(ref examine_list, span_notice(I18n.T("It has a cooldown of [].", DisplayTimeText(Dm.num(spin_cooldown_time)))));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_has_a_cooldown_of, DisplayTimeText(Dm.num(spin_cooldown_time)))));
         else
-            Dm.append(ref examine_list, span_notice(I18n.T("It will be ready to spin again in [].", DisplayTimeText(spin_cooldown - world.time))));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_will_be_ready_to_spin_again, DisplayTimeText(spin_cooldown - world.time))));
     }
 
     // tg: code/datums/components/spin2win.dm:66
@@ -75,12 +76,12 @@ public partial class datum_component_spin2win : datum_component
     {
         if (Dm.truthy(spinning))
         {
-            user.balloon_alert(user, I18n.T("already active!"));
+            user.balloon_alert(user, I18n.T(Tx.already_active));
             return;
         }
         if (!(spin_cooldown <= world.time))
         {
-            user.balloon_alert(user, I18n.T("on cooldown!"));
+            user.balloon_alert(user, I18n.T(Tx.on_cooldown));
             return;
         }
 

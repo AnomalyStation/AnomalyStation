@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_anxiety;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,35 +27,35 @@ public partial class datum_disease_anxiety : datum_disease
         if (stage == 2) //also changes say, see say.dm
         {
             if (SPT_PROB(2.5f, seconds_per_tick))
-                to_chat(affected_mob, span_notice(I18n.T("You feel anxious.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_anxious)));
         }
         else if (stage == 3)
         {
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_notice(I18n.T("Your stomach flutters.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.your_stomach_flutters)));
             if (SPT_PROB(2.5f, seconds_per_tick))
-                to_chat(affected_mob, span_notice(I18n.T("You feel panicky.")));
+                to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_panicky)));
             if (SPT_PROB(1, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You're overtaken with panic!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.youre_overtaken_with_panic)));
                 await affected_mob.adjust_confusion(rand(2 * SECONDS, 3 * SECONDS));
             }
         }
         else if (stage == 4)
         {
             if (SPT_PROB(5, seconds_per_tick))
-                to_chat(affected_mob, span_danger(I18n.T("You feel butterflies in your stomach.")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.you_feel_butterflies_in_your_stomach)));
             if (SPT_PROB(2.5f, seconds_per_tick))
             {
-                affected_mob.visible_message(span_danger(I18n.T("[] stumbles around in a panic.", affected_mob)),
-                                                span_userdanger(I18n.T("You have a panic attack!")));
+                affected_mob.visible_message(span_danger(I18n.T(Tx.stumbles_around_in_a_panic, affected_mob)),
+                                                span_userdanger(I18n.T(Tx.you_have_a_panic_attack)));
                 await affected_mob.adjust_confusion(rand(6 * SECONDS, 8 * SECONDS));
                 await affected_mob.adjust_jitter(rand(12 * SECONDS, 16 * SECONDS));
             }
             if (SPT_PROB(1, seconds_per_tick))
             {
-                affected_mob.visible_message(span_danger(I18n.T("[] coughs up butterflies!", affected_mob)),
-                                                    span_userdanger(I18n.T("You cough up butterflies!")));
+                affected_mob.visible_message(span_danger(I18n.T(Tx.coughs_up_butterflies, affected_mob)),
+                                                    span_userdanger(I18n.T(Tx.you_cough_up_butterflies)));
                 Dm.@new<mob_living_basic_butterfly>(affected_mob.loc);
                 Dm.@new<mob_living_basic_butterfly>(affected_mob.loc);
             }

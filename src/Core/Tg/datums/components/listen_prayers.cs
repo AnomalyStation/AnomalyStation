@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_listen_prayers;
 
 namespace Anomaly.Core.Tg;
 
@@ -116,7 +117,7 @@ public partial class datum_action_innate_listen_prayers : datum_action_innate
     {
         active = TRUE;
         REMOVE_TRAIT(owner, TRAIT_DONT_HEAR_PRAYERS, ACTION_TRAIT);
-        to_chat(owner, span_green(I18n.T("You are ready to listen to prayers once again.")));
+        to_chat(owner, span_green(I18n.T(Tx.you_are_ready_to_listen_to_prayers)));
         await build_all_button_icons(UPDATE_BUTTON_BACKGROUND);
         return null;
     }
@@ -126,7 +127,7 @@ public partial class datum_action_innate_listen_prayers : datum_action_innate
     {
         active = FALSE;
         ADD_TRAIT(owner, TRAIT_DONT_HEAR_PRAYERS, ACTION_TRAIT);
-        to_chat(owner, span_green(I18n.T("You stop listening to prayers.")));
+        to_chat(owner, span_green(I18n.T(Tx.you_stop_listening_to_prayers)));
         await build_all_button_icons(UPDATE_BUTTON_BACKGROUND);
         return null;
     }

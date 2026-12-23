@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_organ_manip;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_surgery_operation_limb_organ_manipulation : datum_sur
     // tg: code/modules/surgery/operations/operation_organ_manip.dm:48
     public override object get_recommended_tool()
     {
-        return I18n.T("[] / organ", base.get_recommended_tool());
+        return I18n.T(Tx.organ, base.get_recommended_tool());
     }
 
     // tg: code/modules/surgery/operations/operation_organ_manip.dm:51
@@ -177,8 +178,8 @@ public partial class datum_surgery_operation_limb_organ_manipulation : datum_sur
                 option = Dm.@new<datum_radial_menu_choice>();
                 option.image = image(Dm.resource("icons/hud/surgery_radial.dmi"), "base");
                 Dm.append(((image)option.image).overlays, add_radial_overlays(actually_removing));
-                option.name = I18n.T("remove []", Dm.initial(actually_removing, (obj_item o) => o.name));
-                option.info = I18n.T("Remove [] from the [].", Dm.initial(actually_removing, (obj_item o) => o.name), Dm.truthy(limb.owner) ? I18n.T("patient") : I18n.T("limb"));
+                option.name = I18n.T(Tx.remove, Dm.initial(actually_removing, (obj_item o) => o.name));
+                option.info = I18n.T(Tx.remove_from_the, Dm.initial(actually_removing, (obj_item o) => o.name), Dm.truthy(limb.owner) ? I18n.T(Tx.patient) : I18n.T(Tx.limb));
                 LAZYSET(ref cached_organ_manipulation_options, remove_key, option);
             }
 
@@ -197,8 +198,8 @@ public partial class datum_surgery_operation_limb_organ_manipulation : datum_sur
             option = Dm.@new<datum_radial_menu_choice>();
             option.image = image(Dm.resource("icons/hud/surgery_radial.dmi"), "base");
             Dm.append(((image)option.image).overlays, add_radial_overlays(Dm.list(image(Dm.resource("icons/hud/screen_gen.dmi"), "arrow_large_still"), organ.type)));
-            option.name = I18n.T("insert []", Dm.initial(organ, (obj_item o) => o.name));
-            option.info = I18n.T("insert [] into the [].", Dm.initial(organ, (obj_item o) => o.name), Dm.truthy(limb.owner) ? I18n.T("patient") : I18n.T("limb"));
+            option.name = I18n.T(Tx.insert, Dm.initial(organ, (obj_item o) => o.name));
+            option.info = I18n.T(Tx.insert_into_the, Dm.initial(organ, (obj_item o) => o.name), Dm.truthy(limb.owner) ? I18n.T(Tx.patient) : I18n.T(Tx.limb));
             LAZYSET(ref cached_organ_manipulation_options, Dm.text("[]_insert", organ.type), option);
         }
 
@@ -242,10 +243,10 @@ public partial class datum_surgery_operation_limb_organ_manipulation : datum_sur
             display_results(
                 surgeon,
                 limb.owner,
-                span_notice(I18n.T("You begin to remove [] from []...", organ, FORMAT_LIMB_OWNER(limb))),
-                span_notice(I18n.T("[] begins to remove [] from [].", surgeon, organ, (object)limb.owner ?? limb)),
-                span_notice(I18n.T("[] begins to remove something from [].", surgeon, (object)limb.owner ?? limb)));
-            await display_pain(limb.owner, I18n.T("You feel a tugging sensation in your []!", limb.plaintext_zone));
+                span_notice(I18n.T(Tx.you_begin_to_remove_from, organ, FORMAT_LIMB_OWNER(limb))),
+                span_notice(I18n.T(Tx.begins_to_remove_from, surgeon, organ, (object)limb.owner ?? limb)),
+                span_notice(I18n.T(Tx.begins_to_remove_something_from, surgeon, (object)limb.owner ?? limb)));
+            await display_pain(limb.owner, I18n.T(Tx.you_feel_a_tugging_sensation_in_your, limb.plaintext_zone));
         }
         else if (Dm.eq(sw__1, "insert"))
         {
@@ -253,10 +254,10 @@ public partial class datum_surgery_operation_limb_organ_manipulation : datum_sur
             display_results(
                 surgeon,
                 limb.owner,
-                span_notice(I18n.T("You begin to insert [] into []...", tool, FORMAT_LIMB_OWNER(limb))),
-                span_notice(I18n.T("[] begins to insert [] into [].", surgeon, isorgan(tool) ? ((obj_item)tool).name : tool, (object)limb.owner ?? limb)),
-                span_notice(I18n.T("[] begins to insert something into [].", surgeon, (object)limb.owner ?? limb)));
-            await display_pain(limb.owner, I18n.T("You can feel something being placed in your []!", limb.plaintext_zone));
+                span_notice(I18n.T(Tx.you_begin_to_insert_into, tool, FORMAT_LIMB_OWNER(limb))),
+                span_notice(I18n.T(Tx.begins_to_insert_into, surgeon, isorgan(tool) ? ((obj_item)tool).name : tool, (object)limb.owner ?? limb)),
+                span_notice(I18n.T(Tx.begins_to_insert_something_into, surgeon, (object)limb.owner ?? limb)));
+            await display_pain(limb.owner, I18n.T(Tx.you_can_feel_something_being_placed_in, limb.plaintext_zone));
         }
     }
 
@@ -286,10 +287,10 @@ public partial class datum_surgery_operation_limb_organ_manipulation : datum_sur
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully extract [] from [].", organ, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully extracts [] from []!", surgeon, organ, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully extracts something from []!", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("Your [] throbs with pain, you can't feel your [] anymore!", limb.plaintext_zone, organ.name));
+            span_notice(I18n.T(Tx.you_successfully_extract_from, organ, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_extracts_from, surgeon, organ, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_extracts_something_from, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.your_throbs_with_pain_you_cant_feel, limb.plaintext_zone, organ.name));
         log_combat(surgeon, (atom)limb.owner ?? limb, Dm.text("surgically removed [] from", organ.name));
         if (Dm.truthy(limb.owner))
             await organ.Remove(limb.owner);
@@ -334,10 +335,10 @@ public partial class datum_surgery_operation_limb_organ_manipulation : datum_sur
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You successfully insert [] into [].", tool, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully inserts [] into [].", surgeon, tool, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] successfully inserts something into [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("Your [] throbs with pain as your new [] comes to life!", limb.plaintext_zone, organ.name));
+            span_notice(I18n.T(Tx.you_successfully_insert_into, tool, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_inserts_into, surgeon, tool, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.successfully_inserts_something_into, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.your_throbs_with_pain_as_your_new, limb.plaintext_zone, organ.name));
     }
 }
 
@@ -359,8 +360,8 @@ public partial class datum_surgery_operation_limb_organ_manipulation_internal : 
     public override object any_required_strings()
     {
         return Dm.add(base.any_required_strings(), Dm.list(
-            I18n.T("if operating on [], the bone MUST be sawed", bone_locked_organs),
-            I18n.T("otherwise, the state of the bone doesn't matter")));
+            I18n.T(Tx.if_operating_on_the_bone_must_be, bone_locked_organs),
+            I18n.T(Tx.otherwise_the_state_of_the_bone_doesnt)));
     }
 }
 

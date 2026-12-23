@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_festival_festival_violin;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,10 +41,10 @@ public partial class obj_item_instrument_violin_festival : obj_item_instrument_v
         DmList analysis = Dm.list();
         //check tempo and lines
         float song_length = song.lines.len * song.tempo;
-        Dm.append(ref analysis, span_revenbignotice(I18n.T("[] speaks to you...", this)));
-        Dm.append(ref analysis, span_revennotice(I18n.T("\"This song has <b>[]</b> lines and a tempo of <b>[]</b>.\"", song.lines.len, song.tempo)));
-        Dm.append(ref analysis, span_revennotice(I18n.T("\"Multiplying these together gives a song length of <b>[]</b>.\"", song_length)));
-        Dm.append(ref analysis, span_revennotice(I18n.T("\"To get a finishing effect from [], your songs must conclude with a length of <b>[]</b>.\"", GLOB.deity, FESTIVAL_SONG_LONG_ENOUGH)));
+        Dm.append(ref analysis, span_revenbignotice(I18n.T(Tx.speaks_to_you, this)));
+        Dm.append(ref analysis, span_revennotice(I18n.T(Tx.this_song_has_lines_and_a_tempo, song.lines.len, song.tempo)));
+        Dm.append(ref analysis, span_revennotice(I18n.T(Tx.multiplying_these_together_gives_a_song, song_length)));
+        Dm.append(ref analysis, span_revennotice(I18n.T(Tx.to_get_a_finishing_effect_from_your, GLOB.deity, FESTIVAL_SONG_LONG_ENOUGH)));
 
         to_chat(playing_song, analysis.Join("\n"));
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_honorbound_honorbound_trauma;
 
 namespace Anomaly.Core.Tg;
 
@@ -125,26 +126,26 @@ public partial class datum_brain_trauma_special_honorbound : datum_brain_trauma_
     {
         //will most likely just hit nuke ops but good catch-all. WON'T hit traitors
         if (Dm.truthy(attacked_mob.has_faction(ROLE_SYNDICATE)))
-            guilty__proc(attacked_mob, I18n.T("for their misaligned association with the Syndicate!"));
+            guilty__proc(attacked_mob, I18n.T(Tx.for_their_misaligned_association_with_th));
         //not an antag datum check so it applies to wizard minions as well
         if (Dm.truthy(attacked_mob.has_faction(ROLE_WIZARD)))
-            guilty__proc(attacked_mob, I18n.T("for blasphemous magicks!"));
+            guilty__proc(attacked_mob, I18n.T(Tx.for_blasphemous_magicks));
         if (HAS_TRAIT(attacked_mob, TRAIT_CULT_HALO))
-            guilty__proc(attacked_mob, I18n.T("for blasphemous worship!"));
+            guilty__proc(attacked_mob, I18n.T(Tx.for_blasphemous_worship));
         if (HAS_TRAIT(attacked_mob, TRAIT_EVIL))
-            guilty__proc(attacked_mob, I18n.T("for an almost fanatical commitment to EEEEVIL!"));
+            guilty__proc(attacked_mob, I18n.T(Tx.for_an_almost_fanatical_commitment_to_ee));
         if (attacked_mob.mind != null)
         {
             datum_mind guilty_conscience = attacked_mob.mind;
             if (Dm.truthy(guilty_conscience.has_antag_datum(typeof(datum_antagonist_abductor))))
-                guilty__proc(attacked_mob, I18n.T("for their blatant surgical malice..."));
+                guilty__proc(attacked_mob, I18n.T(Tx.for_their_blatant_surgical_malice));
             if (Dm.truthy(guilty_conscience.has_antag_datum(typeof(datum_antagonist_nightmare))))
-                guilty__proc(attacked_mob, I18n.T("for being a light-consuming nightmare!"));
+                guilty__proc(attacked_mob, I18n.T(Tx.for_being_a_light_consuming_nightmare));
             if (Dm.truthy(guilty_conscience.has_antag_datum(typeof(datum_antagonist_ninja))))
-                guilty__proc(attacked_mob, I18n.T("for their misaligned association with the Spider Clan!"));
+                guilty__proc(attacked_mob, I18n.T(Tx.for_their_misaligned_association_with_th_2));
             datum_antagonist_heretic heretic_datum = guilty_conscience.has_antag_datum(typeof(datum_antagonist_heretic)) as datum_antagonist_heretic;
             if (Dm.truthy(heretic_datum?.ascended))
-                guilty__proc(attacked_mob, I18n.T("for blasphemous, heretical, out of control worship!"));
+                guilty__proc(attacked_mob, I18n.T(Tx.for_blasphemous_heretical_out_of_control));
         }
     }
 
@@ -159,7 +160,7 @@ public partial class datum_brain_trauma_special_honorbound : datum_brain_trauma_
     // tg: code/modules/religion/honorbound/honorbound_trauma.dm:136
     public virtual void guilty__proc(mob_living user = null, string reason = null)
     {
-        reason ??= I18n.T("for no particular reason!");
+        reason ??= I18n.T(Tx.for_no_particular_reason);
         if (Dm.@in(user, guilty))
             return;
         datum_mind guilty_conscience = user.mind;
@@ -169,8 +170,8 @@ public partial class datum_brain_trauma_special_honorbound : datum_brain_trauma_
             if (Dm.truthy(Dm.bitand(job.departments_bitflags, Dm.bitor(DEPARTMENT_BITFLAG_MEDICAL, DEPARTMENT_BITFLAG_SECURITY))))
                 return;
         }
-        to_chat(owner, span_notice(I18n.T("[] is now considered guilty by [] []", user, GLOB.deity, reason)));
-        to_chat(user, span_danger(I18n.T("[] no longer considers you innocent!", GLOB.deity)));
+        to_chat(owner, span_notice(I18n.T(Tx.is_now_considered_guilty_by, user, GLOB.deity, reason)));
+        to_chat(user, span_danger(I18n.T(Tx.no_longer_considers_you_innocent, GLOB.deity)));
         Dm.append(ref guilty, user);
     }
 
@@ -180,7 +181,7 @@ public partial class datum_brain_trauma_special_honorbound : datum_brain_trauma_
     public virtual void on_attacked(mob source = null, mob attacker = null, object attack_flags = null)
     {
         if (!Dm.truthy(Dm.bitand(attack_flags, Dm.bitor(ATTACKER_STAMINA_ATTACK, ATTACKER_SHOVING))))
-            guilty__proc(attacker as mob_living, I18n.T("for attacking [] first.", source));
+            guilty__proc(attacker as mob_living, I18n.T(Tx.for_attacking_first, source));
     }
 
     /**
@@ -200,7 +201,7 @@ public partial class datum_brain_trauma_special_honorbound : datum_brain_trauma_
             return TRUE; //oh come on now
         if (IS_UNCONSCIOUS(target_creature) || HAS_TRAIT(target_creature, TRAIT_RESTRAINED))
         {
-            to_chat(honorbound_human, span_warning(I18n.T("There is no honor in attacking the <b>unready</b>.")));
+            to_chat(honorbound_human, span_warning(I18n.T(Tx.there_is_no_honor_in_attacking_the)));
             return FALSE;
         }
         //THE JUST (Applies over guilt except for med, so you best be careful!)
@@ -211,19 +212,19 @@ public partial class datum_brain_trauma_special_honorbound : datum_brain_trauma_
             object is_holy = target_human.mind?.holy_role;
             if (Dm.truthy(is_holy) || Dm.truthy(Dm.bitand(job?.departments_bitflags, DEPARTMENT_BITFLAG_SECURITY)))
             {
-                to_chat(honorbound_human, span_warning(I18n.T("There is nothing righteous in attacking the <b>just</b>.")));
+                to_chat(honorbound_human, span_warning(I18n.T(Tx.there_is_nothing_righteous_in_attacking)));
                 return FALSE;
             }
             if (Dm.truthy(Dm.bitand(job?.departments_bitflags, DEPARTMENT_BITFLAG_MEDICAL)) && !is_guilty)
             {
-                to_chat(honorbound_human, span_warning(I18n.T("If you truly think this healer is not <b>innocent</b>, declare them guilty.")));
+                to_chat(honorbound_human, span_warning(I18n.T(Tx.if_you_truly_think_this_healer_is)));
                 return FALSE;
             }
         }
         //THE INNOCENT (human and borg exclusive)
         if (!is_guilty && (is_human || issilicon(target_creature)))
         {
-            to_chat(target_creature, span_warning(I18n.T("There is nothing righteous in attacking the <b>innocent</b>.")));
+            to_chat(target_creature, span_warning(I18n.T(Tx.there_is_nothing_righteous_in_attacking_2)));
             return FALSE;
         }
         return TRUE;
@@ -262,16 +263,16 @@ public partial class datum_brain_trauma_special_honorbound : datum_brain_trauma_
             return;
         else if (Dm.eq(sw__1, SCHOOL_NECROMANCY) || Dm.eq(sw__1, SCHOOL_FORBIDDEN) || Dm.eq(sw__1, SCHOOL_SANGUINE))
         {
-            to_chat(user, span_userdanger(I18n.T("[] is enraged by your use of forbidden magic!", GLOB.deity)));
+            to_chat(user, span_userdanger(I18n.T(Tx.is_enraged_by_your_use_of_forbidden, GLOB.deity)));
             await lightningbolt(user);
             user.mind.set_holy_role(NONE);
             qdel(this);
             await owner.add_mood_event("honorbound", typeof(datum_mood_event_banished)); //add mood event after we already cleared our events
-            to_chat(user, span_userdanger(I18n.T("You have been excommunicated! You are no longer holy!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.you_have_been_excommunicated_you_are_no)));
         }
         else
         {
-            to_chat(user, span_userdanger(I18n.T("[] is angered by your use of [] magic!", GLOB.deity, Dm.eq(school, SCHOOL_UNSET) ? I18n.T("strange") : school)));
+            to_chat(user, span_userdanger(I18n.T(Tx.is_angered_by_your_use_of_magic, GLOB.deity, Dm.eq(school, SCHOOL_UNSET) ? I18n.T(Tx.strange) : school)));
             await lightningbolt(user);
             await owner.add_mood_event("honorbound", typeof(datum_mood_event_holy_smite));//permanently lose your moodlet after this
         }
@@ -285,7 +286,7 @@ public partial class datum_action_cooldown_spell_pointed_declare_evil : datum_ac
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        declaration = I18n.T("By the divine light of [], you are an evil of this world that must be wrought low!", GLOB.deity);
+        declaration = I18n.T(Tx.by_the_divine_light_of_you_are, GLOB.deity);
     }
 
     // tg: code/modules/religion/honorbound/honorbound_trauma.dm:249
@@ -333,14 +334,14 @@ public partial class datum_action_cooldown_spell_pointed_declare_evil : datum_ac
         if (GLOB.religious_sect == null)
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("There are no deities around to approve your declaration!")));
+                to_chat(owner, span_warning(I18n.T(Tx.there_are_no_deities_around_to_approve)));
             return FALSE;
         }
 
         if (GLOB.religious_sect.favor < required_favor)
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("You need at least 150 favor to declare someone evil!")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_need_at_least_150_favor_to)));
             return FALSE;
         }
 
@@ -356,14 +357,14 @@ public partial class datum_action_cooldown_spell_pointed_declare_evil : datum_ac
             return FALSE;
         if (!isliving(cast_on))
         {
-            to_chat(owner, span_warning(I18n.T("You can only declare living beings evil!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_can_only_declare_living_beings_evil)));
             return FALSE;
         }
 
         mob_living living_cast_on = cast_on as mob_living;
         if (Dm.eq(living_cast_on.stat, DEAD))
         {
-            to_chat(owner, span_warning(I18n.T("Declaration on the dead? Really?")));
+            to_chat(owner, span_warning(I18n.T(Tx.declaration_on_the_dead_really)));
             return FALSE;
         }
 
@@ -371,21 +372,21 @@ public partial class datum_action_cooldown_spell_pointed_declare_evil : datum_ac
         // (we don't check holy, because holy shouldn't be able to attack eachother anyways)
         if (!Dm.truthy(living_cast_on.key) || living_cast_on.mind == null)
         {
-            to_chat(owner, span_warning(I18n.T("There is no evil a vacant mind can do.")));
+            to_chat(owner, span_warning(I18n.T(Tx.there_is_no_evil_a_vacant_mind)));
             return FALSE;
         }
 
         // also handles any kind of issues with self declarations
         if (Dm.truthy(living_cast_on.mind.holy_role))
         {
-            to_chat(owner, span_warning(I18n.T("Followers of [] cannot be evil!", GLOB.deity)));
+            to_chat(owner, span_warning(I18n.T(Tx.followers_of_cannot_be_evil, GLOB.deity)));
             return FALSE;
         }
 
         // cannot declare security as evil
         if (Dm.truthy(Dm.bitand(((datum_job)living_cast_on.mind.assigned_role).departments_bitflags, DEPARTMENT_BITFLAG_SECURITY)))
         {
-            to_chat(owner, span_warning(I18n.T("Members of security are uncorruptable! You cannot declare one evil!")));
+            to_chat(owner, span_warning(I18n.T(Tx.members_of_security_are_uncorruptable_yo)));
             return FALSE;
         }
 
@@ -400,7 +401,7 @@ public partial class datum_action_cooldown_spell_pointed_declare_evil : datum_ac
         if (Dm.truthy(Dm.bitand(dot, SPELL_CANCEL_CAST)))
             return dot;
 
-        invocation = I18n.T("[]! []", cast_on, declaration);
+        invocation = I18n.T(Tx.text, cast_on, declaration);
         return dot;
     }
 

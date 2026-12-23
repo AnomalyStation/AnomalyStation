@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_glasses__glasses;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,7 +94,7 @@ public partial class obj_item_clothing_glasses : obj_item_clothing
             {
                 if (H.glasses == this)
                 {
-                    to_chat(H, span_danger(I18n.T("[] overloads and blinds you!", this)));
+                    to_chat(H, span_danger(I18n.T(Tx.overloads_and_blinds_you, this)));
                     await H.flash_act(visual: 1);
                     await H.adjust_temp_blindness(6 * SECONDS);
                     await H.set_eye_blur_if_lower(10 * SECONDS);
@@ -116,7 +117,7 @@ public partial class obj_item_clothing_glasses : obj_item_clothing
     // tg: code/modules/clothing/glasses/_glasses.dm:39
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is stabbing \\the [] into [] eyes! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_stabbing_into_eyes_it_looks_like, user, this, user.p_their(), user.p_theyre())));
         return BRUTELOSS;
     }
 }
@@ -129,7 +130,7 @@ public partial class obj_item_clothing_glasses_meson : obj_item_clothing_glasses
     // tg: code/modules/clothing/glasses/_glasses.dm:103
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is putting \\the [] to [] eyes and overloading the brightness! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_putting_to_eyes_and_overloading_the, user, this, user.p_their(), user.p_theyre())));
         return BRUTELOSS;
     }
 }
@@ -152,7 +153,7 @@ public partial class obj_item_clothing_glasses_science : obj_item_clothing_glass
     // tg: code/modules/clothing/glasses/_glasses.dm:156
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is tightening \\the []'s straps around [] neck! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_tightening_s_straps_around_neck_it, user, this, user.p_their(), user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -278,10 +279,10 @@ public partial class obj_item_clothing_glasses_eyepatch_medical_chuuni : obj_ite
         if (!Dm.truthy(chuuni_backstories))
         {
             chuuni_backstories = Dm.list(
-                I18n.T("This eyepatch is a seal that contains the power of the demon king. If I remove it, I will unleash a cataclysmic destruction upon the world."),
-                I18n.T("This eyepatch is a gift from the angel of light. It allows me to see the true nature of things and protect the innocent from harm."),
-                I18n.T("This eyepatch is a mark of my contract with the dragon god. It grants me access to his ancient wisdom and fiery breath."),
-                I18n.T("This eyepatch is a symbol of my sacrifice for the sake of love. It hides the scar that I received from saving my beloved from a fatal attack.")
+                I18n.T(Tx.this_eyepatch_is_a_seal_that_contains),
+                I18n.T(Tx.this_eyepatch_is_a_gift_from_the),
+                I18n.T(Tx.this_eyepatch_is_a_mark_of_my),
+                I18n.T(Tx.this_eyepatch_is_a_symbol_of_my)
             );
         }
         desc = Dm.str(pick(chuuni_backstories));
@@ -461,7 +462,7 @@ public partial class obj_item_clothing_glasses_salesman : obj_item_clothing_glas
         if (Dm.num(amount) < SANITY_UNSTABLE)
         {
             icon_state = "salesman_fzz";
-            desc = I18n.T("A pair of glasses, the lenses are full of TV static. They've certainly seen better days...");
+            desc = I18n.T(Tx.a_pair_of_glasses_the_lenses_are);
             Waiting.NoSleep(bigshot.update_worn_glasses());
         }
         else
@@ -534,17 +535,17 @@ public partial class obj_item_syndicate_contacts : obj_item
         object dot = await base.attack_self(user, modifiers, __extra);
         if (!Dm.truthy(user.get_organ_slot(ORGAN_SLOT_EYES)))
         {
-            to_chat(user, span_warning(I18n.T("You have no eyes to apply the contacts to!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_have_no_eyes_to_apply_the)));
             return dot;
         }
         obj_item_organ_eyes eyes = user.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
 
-        to_chat(user, span_notice(I18n.T("You begin applying the contact lenses to your eyes...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_applying_the_contact_lenses_to)));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
             return dot;
-        to_chat(user, span_notice(I18n.T("The contacts seamlessly merge with your iris.")));
+        to_chat(user, span_notice(I18n.T(Tx.the_contacts_seamlessly_merge_with_your)));
         eyes.flash_protect += FLASH_PROTECTION_WELDER;
-        to_chat(user, span_warning(I18n.T("\\The [] disintegrates into nothing.", this)));
+        to_chat(user, span_warning(I18n.T(Tx.disintegrates_into_nothing, this)));
         qdel(this);
         return dot;
     }

@@ -1,0 +1,15 @@
+makes-an-ominous-click-sound = { $a1 } makes an ominous click sound...
+springlocks-arent-responding = springlocks aren't responding...?
+inside-s-snaps-shut-mutilating-the-user = { $a1 } inside { $a2 }'s { $a3 } snaps shut, mutilating the user inside!
+snap = *SNAP*
+song = Song
+its-crisp-and-warm-to-the-touch = It's crisp and warm to the touch. Must be fresh.
+dispensed-paper = dispensed paper{ $a1 }
+onto-table = {" "}onto table
+pc-load-letter = PC LOAD LETTER!
+bursts-into-flames-its-too-crisp = { $a1 } bursts into flames, it's too crisp!
+as-flips-flies-off-of-back = As { $a1 } flips, { $a2 } flies off of { $a3 } back!
+its-too-late = It's too late.
+that-was-stupid = That was stupid.
+youre-upside-down = you're upside down!
+theyre-upside-down = they're upside down!

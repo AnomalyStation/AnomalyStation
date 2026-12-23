@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_asthma;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class datum_quirk_item_quirk_asthma : datum_quirk_item_quirk
         await base.add_unique(client_source);
 
         var rescue_inhaler = Dm.@new<obj_item_inhaler_albuterol_asthma>(get_turf(quirk_holder));
-        await give_item_to_holder(rescue_inhaler, Dm.list(LOCATION_BACKPACK, LOCATION_HANDS), flavour_text: I18n.T("You can use this to quickly relieve the symptoms of your asthma."));
+        await give_item_to_holder(rescue_inhaler, Dm.list(LOCATION_BACKPACK, LOCATION_HANDS), flavour_text: I18n.T(Tx.you_can_use_this_to_quickly_relieve));
 
         next_attack_cooldown = world.time + time_first_attack_can_happen; // COOLDOWN_START
     }
@@ -73,13 +74,13 @@ public partial class datum_quirk_item_quirk_asthma : datum_quirk_item_quirk
             if (Dm.truthy(holder_histamine.overdosed)) // uh oh!
             {
                 if (SPT_PROB(15, seconds_per_tick))
-                    to_chat(quirk_holder, span_boldwarning(I18n.T("You feel your neck swelling, squeezing on your windpipe more and more!")));
+                    to_chat(quirk_holder, span_boldwarning(I18n.T(Tx.you_feel_your_neck_swelling_squeezing_on)));
                 adjust_inflammation(histamine_OD_inflammation * spt);
             }
             else
             {
                 if (SPT_PROB(5, seconds_per_tick))
-                    to_chat(quirk_holder, span_warning(I18n.T("You find yourself wheezing a little harder as your neck swells...")));
+                    to_chat(quirk_holder, span_warning(I18n.T(Tx.you_find_yourself_wheezing_a_little_hard)));
                 adjust_inflammation(histamine_inflammation * spt);
             }
         }
@@ -109,7 +110,7 @@ public partial class datum_quirk_item_quirk_asthma : datum_quirk_item_quirk
         RegisterSignal(current_attack, COMSIG_QDELETING, nameof(attack_deleting));
 
         if (Dm.truthy(current_attack.alert_ghosts))
-            notify_ghosts(I18n.T("[] is having an asthma attack: []!", quirk_holder, current_attack.name), source: quirk_holder, notify_flags: NOTIFY_CATEGORY_NOFLASH, header: I18n.T("Asthma attack!"));
+            notify_ghosts(I18n.T(Tx.is_having_an_asthma_attack, quirk_holder, current_attack.name), source: quirk_holder, notify_flags: NOTIFY_CATEGORY_NOFLASH, header: I18n.T(Tx.asthma_attack));
     }
 
     /// Setter proc for [inflammation]. Adjusts the amount by lung health, adjusts pressure mult, gives feedback messages if silent is FALSE.
@@ -180,7 +181,7 @@ public partial class datum_quirk_item_quirk_asthma : datum_quirk_item_quirk
             if (prob(1 * change_mult))
             {
                 // in my experience with asthma an inhaler causes a bunch of mucous and you tend to cough it up
-                to_chat(quirk_holder, span_notice(I18n.T("The phlem in your throat forces you to cough!")));
+                to_chat(quirk_holder, span_notice(I18n.T(Tx.the_phlem_in_your_throat_forces_you)));
                 await quirk_holder.emote("cough");
             }
         }
@@ -189,7 +190,7 @@ public partial class datum_quirk_item_quirk_asthma : datum_quirk_item_quirk
             if (prob(1 * change_mult))
                 await quirk_holder.emote("wheeze");
             if (prob(5 * change_mult))
-                to_chat(quirk_holder, span_warning(I18n.T("You feel your windpipe tightening...")));
+                to_chat(quirk_holder, span_warning(I18n.T(Tx.you_feel_your_windpipe_tightening)));
         }
     }
 

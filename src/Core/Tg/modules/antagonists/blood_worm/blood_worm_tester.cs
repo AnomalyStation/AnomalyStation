@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_blood_worm_tester;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,17 +45,17 @@ public partial class obj_item_blood_worm_tester : obj_item
     {
         if (Dm.truthy(spent))
         {
-            target_mob.balloon_alert(user, I18n.T("already spent!"));
+            target_mob.balloon_alert(user, I18n.T(Tx.already_spent));
             return null;
         }
         if (!ISADVANCEDTOOLUSER(user))
         {
-            target_mob.balloon_alert(user, I18n.T("needs dexterity!"));
+            target_mob.balloon_alert(user, I18n.T(Tx.needs_dexterity));
             return null;
         }
         if (!ishuman(target_mob))
         {
-            target_mob.balloon_alert(user, I18n.T("target a human!"));
+            target_mob.balloon_alert(user, I18n.T(Tx.target_a_human));
             return null;
         }
         if (!Dm.truthy(target_mob.try_inject(user, injection_flags: INJECT_TRY_SHOW_ERROR_MESSAGE)))
@@ -63,19 +64,19 @@ public partial class obj_item_blood_worm_tester : obj_item
         if (target_mob != user)
         {
             user.visible_message(
-                message: span_danger(I18n.T("\\The [] jab[] \\the [] with \\the []!", user, user.p_s(), target_mob, this)),
-                self_message: span_danger(I18n.T("You jab \\the [] with \\the []!", target_mob, this)),
+                message: span_danger(I18n.T(Tx.jab_with, user, user.p_s(), target_mob, this)),
+                self_message: span_danger(I18n.T(Tx.you_jab_with, target_mob, this)),
                 ignored_mobs: target_mob);
 
             target_mob.show_message(
-                msg: span_userdanger(I18n.T("\\The [] jab[] you with \\the []!", user, user.p_s(), this)),
+                msg: span_userdanger(I18n.T(Tx.jab_you_with, user, user.p_s(), this)),
                 type: MSG_VISUAL);
         }
         else
         {
             user.visible_message(
-                message: span_notice(I18n.T("\\The [] jab[] [] with \\the [].", user, user.p_s(), user.p_themselves(), this)),
-                self_message: span_notice(I18n.T("You jab yourself with \\the [].", this)));
+                message: span_notice(I18n.T(Tx.jab_with_2, user, user.p_s(), user.p_themselves(), this)),
+                self_message: span_notice(I18n.T(Tx.you_jab_yourself_with, this)));
         }
 
         log_combat(user, target_mob, "tested", this);
@@ -86,7 +87,7 @@ public partial class obj_item_blood_worm_tester : obj_item
 
         playsound(this, Dm.resource("sound/items/hypospray.ogg"), 50, TRUE);
 
-        await say(I18n.T("Scanning..."));
+        await say(I18n.T(Tx.scanning));
 
         // Handling it as a timer instead of a do_after prevents abusing the do_after to do antag checks.
         // Otherwise, if the target runs away from the testing do_after, then that means they're likely a host.
@@ -109,12 +110,12 @@ public partial class obj_item_blood_worm_tester : obj_item
     {
         if (Dm.truthy(is_worm))
         {
-            await say(I18n.T("Active hemoparasite presence detected!"));
+            await say(I18n.T(Tx.active_hemoparasite_presence_detected));
             playsound(this, Dm.resource("sound/machines/beep/twobeep.ogg"), 50, TRUE);
         }
         else
         {
-            await say(I18n.T("No anomalous readings found."));
+            await say(I18n.T(Tx.no_anomalous_readings_found));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 40, TRUE);
         }
     }

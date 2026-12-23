@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_status_effects_mark_effects;
 
 namespace Anomaly.Core.Tg;
 
@@ -211,9 +212,9 @@ public partial class datum_status_effect_eldritch_blade : datum_status_effect_el
             return null;
 
         if (throw_args[4] is mob thrower)
-            to_chat(thrower, span_hypnophrase(I18n.T("An otherworldly force prevents you from throwing [] out of []!", source, get_area_name(locked_to))));
+            to_chat(thrower, span_hypnophrase(I18n.T(Tx.an_otherworldly_force_prevents_you_from, source, get_area_name(locked_to))));
 
-        to_chat(source, span_hypnophrase(I18n.T("An otherworldly force prevents you from being thrown out of []!", get_area_name(locked_to))));
+        to_chat(source, span_hypnophrase(I18n.T(Tx.an_otherworldly_force_prevents_you_from_2, get_area_name(locked_to))));
 
         return COMPONENT_CANCEL_THROW;
     }
@@ -226,7 +227,7 @@ public partial class datum_status_effect_eldritch_blade : datum_status_effect_el
         if (!is_escaping_locked_area(source, destination))
             return null;
 
-        to_chat(source, span_hypnophrase(I18n.T("An otherworldly force prevents your escape from []!", get_area_name(locked_to))));
+        to_chat(source, span_hypnophrase(I18n.T(Tx.an_otherworldly_force_prevents_your_esca, get_area_name(locked_to))));
 
         Waiting.NoSleep(source.Stun(1 * SECONDS));
         return TRUE;
@@ -245,7 +246,7 @@ public partial class datum_status_effect_eldritch_blade : datum_status_effect_el
         if (Dm.truthy(forced) || !is_escaping_locked_area(old_loc, source))
             return;
 
-        to_chat(source, span_hypnophrase(I18n.T("An otherworldly force prevents your escape from []!", get_area_name(locked_to))));
+        to_chat(source, span_hypnophrase(I18n.T(Tx.an_otherworldly_force_prevents_your_esca, get_area_name(locked_to))));
 
         var further_behind_old_loc = get_edge_target_turf(old_loc, REVERSE_DIR(Dm.num(movement_dir))) as turf;
 
@@ -327,7 +328,7 @@ public partial class datum_status_effect_eldritch_moon : datum_status_effect_eld
             return FALSE;
         ADD_TRAIT(owner, TRAIT_PACIFISM, TRAIT_STATUS_EFFECT(id));
         Waiting.Detach(owner.emote(pick("giggle", "laugh")));
-        owner.balloon_alert(owner, I18n.T("you feel unable to hurt a soul!"));
+        owner.balloon_alert(owner, I18n.T(Tx.you_feel_unable_to_hurt_a_soul));
         RegisterSignal(owner, COMSIG_MOB_APPLY_DAMAGE, nameof(on_damaged));
         return TRUE;
     }
@@ -348,7 +349,7 @@ public partial class datum_status_effect_eldritch_moon : datum_status_effect_eld
 
         // Removes the trait in here since we don't wanna destroy the mark before its detonated or allow detonation triggers with other weapons
         REMOVE_TRAIT(owner, TRAIT_PACIFISM, TRAIT_STATUS_EFFECT(id));
-        owner.balloon_alert(owner, I18n.T("you feel able to once again strike!"));
+        owner.balloon_alert(owner, I18n.T(Tx.you_feel_able_to_once_again_strike));
     }
 
     // tg: code/modules/antagonists/heretic/status_effects/mark_effects.dm:286

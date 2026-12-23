@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_fulton;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,18 +33,18 @@ public partial class obj_item_extraction_pack : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_infoplain(I18n.T("It has [] use[] remaining.", uses_left, uses_left == 1 ? "" : "s")));
+        dot.Add(span_infoplain(I18n.T(Tx.it_has_use_remaining, uses_left, uses_left == 1 ? "" : "s")));
 
         var beacon = beacon_ref?.resolve() as obj_structure_extraction_point;
 
         if (beacon == null)
         {
             beacon_ref = null;
-            dot.Add(span_infoplain(I18n.T("It is not linked to a beacon.")));
+            dot.Add(span_infoplain(I18n.T(Tx.it_is_not_linked_to_a_beacon)));
             return dot;
         }
 
-        dot.Add(span_infoplain(I18n.T("It is linked to [].", beacon.name)));
+        dot.Add(span_infoplain(I18n.T(Tx.it_is_linked_to, beacon.name)));
         return dot;
     }
 
@@ -65,7 +66,7 @@ public partial class obj_item_extraction_pack : obj_item
 
         if (length(possible_beacons) == 0)
         {
-            balloon_alert(user, I18n.T("no beacons"));
+            balloon_alert(user, I18n.T(Tx.no_beacons));
             return null;
         }
 
@@ -74,7 +75,7 @@ public partial class obj_item_extraction_pack : obj_item
             return null;
 
         beacon_ref = WEAKREF(chosen_beacon as datum) as datum_weakref;
-        balloon_alert(user, I18n.T("linked!"));
+        balloon_alert(user, I18n.T(Tx.linked));
         return null;
     }
 
@@ -97,39 +98,39 @@ public partial class obj_item_extraction_pack : obj_item
         {
             if (!Dm.truthy(area.outdoors))
             {
-                balloon_alert(user, I18n.T("not outdoors!"));
+                balloon_alert(user, I18n.T(Tx.not_outdoors));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
         if (Dm.truthy(Dm.bitand(area.area_flags, NOTELEPORT)))
         {
-            balloon_alert(user, I18n.T("unable to activate!"));
+            balloon_alert(user, I18n.T(Tx.unable_to_activate));
             return ITEM_INTERACT_BLOCKING;
         }
         var target_area = (area)get_area(beacon);
         if (area != target_area && (Dm.truthy(Dm.bitand(area.area_flags, LOCAL_TELEPORT)) || Dm.truthy(Dm.bitand(target_area.area_flags, LOCAL_TELEPORT))))
         {
-            balloon_alert(user, I18n.T("unable to activate!"));
+            balloon_alert(user, I18n.T(Tx.unable_to_activate));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(safe_for_living_creatures) && Dm.truthy(check_for_living_mobs(thing)))
         {
-            to_chat(user, span_warning(I18n.T("[] is not safe for use with living creatures, they wouldn't survive the trip back!", this)));
-            balloon_alert(user, I18n.T("not safe!"));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_safe_for_use_with_living, this)));
+            balloon_alert(user, I18n.T(Tx.not_safe));
             return ITEM_INTERACT_BLOCKING;
         }
         if (thing.move_resist > max_force_fulton)
         {
-            balloon_alert(user, I18n.T("too heavy!"));
+            balloon_alert(user, I18n.T(Tx.too_heavy));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert_to_viewers(I18n.T("attaching..."));
+        balloon_alert_to_viewers(I18n.T(Tx.attaching));
         playsound(thing, "sound/items/zip/zip.ogg", vol: 50, vary: TRUE);
         if (isliving(thing))
         {
             var creature = (mob_living)thing;
             if (creature.mind != null)
-                to_chat(thing, span_userdanger(I18n.T("You are being extracted! Stand still to proceed.")));
+                to_chat(thing, span_userdanger(I18n.T(Tx.you_are_being_extracted_stand_still_to)));
         }
 
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: thing)))
@@ -137,11 +138,11 @@ public partial class obj_item_extraction_pack : obj_item
 
         if (QDELETED(beacon))
         {
-            balloon_alert(user, I18n.T("beacon lost!"));
+            balloon_alert(user, I18n.T(Tx.beacon_lost));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert_to_viewers(I18n.T("extracting!"));
+        balloon_alert_to_viewers(I18n.T(Tx.extracting));
         if (loc == user && ishuman(user))
         {
             var human_user = (mob_living_carbon_human)user;
@@ -185,7 +186,7 @@ public partial class obj_item_extraction_pack : obj_item
         var beacon = beacon_ref?.resolve() as obj_structure_extraction_point;
         if (beacon == null)
         {
-            balloon_alert(user, I18n.T("not linked!"));
+            balloon_alert(user, I18n.T(Tx.not_linked));
             beacon_ref = null;
         }
         return beacon;
@@ -394,7 +395,7 @@ public partial class obj_item_fulton_core : obj_item
         var user_area = (area)get_area(user);
         if (Dm.truthy(Dm.bitand(user_area.area_flags, NOTELEPORT)))
         {
-            balloon_alert(user, I18n.T("unable to deploy!"));
+            balloon_alert(user, I18n.T(Tx.unable_to_deploy));
             return null;
         }
 
@@ -447,7 +448,7 @@ public partial class obj_structure_extraction_point : obj_structure
     public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
     {
         object dot = await base.attack_hand(user, modifiers, __extra);
-        balloon_alert_to_viewers(I18n.T("undeploying..."));
+        balloon_alert_to_viewers(I18n.T(Tx.undeploying));
         if (!Dm.truthy(await do_after(user, 1.5f * SECONDS, target: this)))
             return dot;
         Dm.@new(core_type, drop_location());

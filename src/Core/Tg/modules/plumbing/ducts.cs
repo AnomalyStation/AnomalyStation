@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_ducts;
 
 namespace Anomaly.Core.Tg;
 
@@ -294,8 +295,8 @@ public partial class obj_machinery_duct : obj_machinery
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Its current color and layer are [] and []. Use in-hand to change.", GLOB.pipe_color_name[duct_color], GLOB.plumbing_layer_names[Dm.text("[]", duct_layer)])));
-        Dm.append(ref dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT(I18n.T("wrenched")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_current_color_and_layer_are_and, GLOB.pipe_color_name[duct_color], GLOB.plumbing_layer_names[Dm.text("[]", duct_layer)])));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT(I18n.T(Tx.wrenched)))));
         return dot;
     }
 
@@ -338,9 +339,9 @@ public partial class obj_machinery_duct : obj_machinery
         wrench.play_tool_sound(this);
 
         user.visible_message(
-            I18n.T("[] ununfastens \\the [].", user, this),
-            span_notice(I18n.T("You unfasten \\the [].", this)),
-            span_hear(I18n.T("You hear ratcheting.")));
+            I18n.T(Tx.ununfastens, user, this),
+            span_notice(I18n.T(Tx.you_unfasten, this)),
+            span_hear(I18n.T(Tx.you_hear_ratcheting)));
 
         await deconstruct();
         return ITEM_INTERACT_SUCCESS;
@@ -369,7 +370,7 @@ public partial class obj_item_stack_ducts : obj_item_stack
     {
         if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH) && isopenturf(loc))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Wrench duct");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.wrench_duct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -380,7 +381,7 @@ public partial class obj_item_stack_ducts : obj_item_stack
     {
         if (target is obj_machinery_duct)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Pick duct");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pick_duct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -390,8 +391,8 @@ public partial class obj_item_stack_ducts : obj_item_stack
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Its current color and layer are [] and []. Use in-hand to change.", GLOB.pipe_color_name[duct_color], GLOB.plumbing_layer_names[Dm.text("[]", duct_layer)])));
-        Dm.append(ref dot, span_notice(I18n.T("Place on ground & [] to create duct.", EXAMINE_HINT(I18n.T("wrench")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_current_color_and_layer_are_and, GLOB.pipe_color_name[duct_color], GLOB.plumbing_layer_names[Dm.text("[]", duct_layer)])));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.place_on_ground_to_create_duct, EXAMINE_HINT(I18n.T(Tx.wrench)))));
         return dot;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_lavaland_vent_mining_ore_vent;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class obj_structure_ore_vent : obj_structure
 
         if (Dm.truthy(tapped))
         {
-            balloon_alert_to_viewers(I18n.T("vent tapped!"));
+            balloon_alert_to_viewers(I18n.T(Tx.vent_tapped));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -88,10 +89,10 @@ public partial class obj_structure_ore_vent : obj_structure
             return dot;
         if (!Dm.truthy(discovered))
         {
-            to_chat(user, span_notice(I18n.T("You can't quite find the weakpoint of []... Perhaps it needs to be scanned first?", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cant_quite_find_the_weakpoint_of, this)));
             return dot;
         }
-        to_chat(user, span_notice(I18n.T("You start striking [] with your golem's fist, attempting to dredge up a boulder...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_striking_with_your_golems_fist, this)));
         for (int i = 1; i <= 3; i++)
         {
             if (Dm.truthy(await do_after(user, boulder_size * 1 * SECONDS, this)))
@@ -101,7 +102,7 @@ public partial class obj_structure_ore_vent : obj_structure
             }
         }
         await produce_boulder(TRUE);
-        visible_message(span_notice(I18n.T("You've successfully produced a boulder! Boy are your arms tired.")));
+        visible_message(span_notice(I18n.T(Tx.youve_successfully_produced_a_boulder_bo)));
         return dot;
     }
 
@@ -137,20 +138,20 @@ public partial class obj_structure_ore_vent : obj_structure
             switch (boulder_size)
             {
                 case BOULDER_SIZE_SMALL:
-                    Dm.append(ref dot, span_notice(I18n.T("This vent produces [] boulders containing []", span_bold(I18n.T("small")), ore_string)));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.this_vent_produces_boulders_containing, span_bold(I18n.T(Tx.small)), ore_string)));
                     break;
                 case BOULDER_SIZE_MEDIUM:
-                    Dm.append(ref dot, span_notice(I18n.T("This vent produces [] boulders containing []", span_bold(I18n.T("medium")), ore_string)));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.this_vent_produces_boulders_containing, span_bold(I18n.T(Tx.medium)), ore_string)));
                     break;
                 case BOULDER_SIZE_LARGE:
-                    Dm.append(ref dot, span_notice(I18n.T("This vent produces [] boulders containing []", span_bold(I18n.T("large")), ore_string)));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.this_vent_produces_boulders_containing, span_bold(I18n.T(Tx.large)), ore_string)));
                     break;
             }
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("This vent can be scanned with a [].", span_bold(I18n.T("Mining Scanner")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_vent_can_be_scanned_with_a, span_bold(I18n.T(Tx.mining_scanner)))));
         if (Dm.truthy(artifact_chance))
-            Dm.append(ref dot, span_notice(I18n.T("This vent has a low chance to produce an [] These may contain rare minerals or strange artifacts.", span_bold(I18n.T("artifact boulder.")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_vent_has_a_low_chance_to, span_bold(I18n.T(Tx.artifact_boulder)))));
         return dot;
     }
 
@@ -241,7 +242,7 @@ public partial class obj_structure_ore_vent : obj_structure
     {
         spawn_drone ??= TRUE;
         mech_scan ??= FALSE;
-        if (!Dm.eq(await tgui_alert(user, excavation_warning, I18n.T("Begin defending ore vent?"), Dm.list("Yes", "No")), "Yes"))
+        if (!Dm.eq(await tgui_alert(user, excavation_warning, I18n.T(Tx.begin_defending_ore_vent), Dm.list("Yes", "No")), "Yes"))
             return FALSE;
         if (!Dm.truthy(await can_interact(user)) && !Dm.truthy(mech_scan))
             return FALSE;
@@ -341,14 +342,14 @@ public partial class obj_structure_ore_vent : obj_structure
         //happens in COMSIG_QDELETING
         if (QDELETED(node) || node.stat == DEAD)
         {
-            Waiting.NoSleep(initiate_wave_loss(I18n.T("\\the [] creaks and groans as the mining attempt fails, and the vent closes back up.", this)));
+            Waiting.NoSleep(initiate_wave_loss(I18n.T(Tx.creaks_and_groans_as_the_mining_attempt, this)));
             return;
         }
 
         //happens in COMSIG_MOVABLE_MOVED
         if (get_turf(node) != get_turf(this))
         {
-            Waiting.NoSleep(initiate_wave_loss(I18n.T("The [] detaches from the [], and the vent closes back up!", node, this)));
+            Waiting.NoSleep(initiate_wave_loss(I18n.T(Tx.the_detaches_from_the_and_the_vent, node, this)));
             return; //Start over!
         }
 
@@ -381,7 +382,7 @@ public partial class obj_structure_ore_vent : obj_structure
         {
             log_game(Dm.text("Ore vent [] was tapped", key_name_and_tag(this)));
             SSblackbox.record_feedback("tally", "ore_vent_completed", 1, GetType());
-            balloon_alert_to_viewers(I18n.T("vent tapped!"));
+            balloon_alert_to_viewers(I18n.T(Tx.vent_tapped));
         }
         playsound(node, Dm.resource("sound/effects/node_victory.ogg"), 40, TRUE);
         update_appearance(UPDATE_ICON_STATE);
@@ -405,7 +406,7 @@ public partial class obj_structure_ore_vent : obj_structure
             if (user_id_card.registered_account != null)
             {
                 user_id_card.registered_account.mining_points += point_reward_val;
-                Waiting.Detach(user_id_card.registered_account.bank_card_talk(I18n.T("You have been awarded [] mining points for your efforts.", point_reward_val)));
+                Waiting.Detach(user_id_card.registered_account.bank_card_talk(I18n.T(Tx.you_have_been_awarded_mining_points_for, point_reward_val)));
             }
         }
     }
@@ -557,28 +558,28 @@ public partial class obj_structure_ore_vent : obj_structure
         mech_scan ??= FALSE;
         if (Dm.truthy(tapped))
         {
-            balloon_alert_to_viewers(I18n.T("vent tapped!"));
+            balloon_alert_to_viewers(I18n.T(Tx.vent_tapped));
             return;
         }
         if (!(wave_cooldown <= world.time) || node != null) //We're already defending the vent, so don't scan it again.
         {
-            balloon_alert_to_viewers(I18n.T("protect the node drone!"));
+            balloon_alert_to_viewers(I18n.T(Tx.protect_the_node_drone));
             return;
         }
         if (!Dm.truthy(discovered))
         {
             if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(user, this)))
             {
-                balloon_alert(user, I18n.T("already scanning!"));
+                balloon_alert(user, I18n.T(Tx.already_scanning));
                 return;
             }
-            balloon_alert(user, I18n.T("scanning..."));
+            balloon_alert(user, I18n.T(Tx.scanning));
             playsound(this, Dm.resource("sound/items/timer.ogg"), 30, TRUE);
             if (!Dm.truthy(await do_after(user, 4 * SECONDS, this)))
                 return;
 
             discovered = TRUE;
-            balloon_alert(user, I18n.T("vent scanned!"));
+            balloon_alert(user, I18n.T(Tx.vent_scanned));
             generate_description(user);
             await AddComponent(typeof(datum_component_gps), name);
             obj_item_card_id user_id_card = user.get_idcard(TRUE) as obj_item_card_id;
@@ -587,7 +588,7 @@ public partial class obj_structure_ore_vent : obj_structure
             if (user_id_card.registered_account != null)
             {
                 user_id_card.registered_account.mining_points += MINER_POINT_MULTIPLIER;
-                Waiting.Detach(user_id_card.registered_account.bank_card_talk(I18n.T("You've been awarded [] mining points for discovery of an ore vent.", MINER_POINT_MULTIPLIER)));
+                Waiting.Detach(user_id_card.registered_account.bank_card_talk(I18n.T(Tx.youve_been_awarded_mining_points_for_dis, MINER_POINT_MULTIPLIER)));
             }
             return;
         }
@@ -611,7 +612,7 @@ public partial class obj_structure_ore_vent : obj_structure
 
         ore_string = Dm.text("[].", english_list(mineral_names));
         if (user != null)
-            ore_string += I18n.T("\nThis vent was first discovered by [].", user);
+            ore_string += I18n.T(Tx.this_vent_was_first_discovered_by, user);
     }
 
     /**

@@ -1,0 +1,17 @@
+you-begin-to-remove-the-handlebars = You begin to remove the handlebars...
+you-remove-the-handlebars-from = You remove the handlebars from { $a1 }.
+crashes-into-and-gets-dumped-straight-in = { $a1 } crashes into { $a2 }, and gets dumped straight into it!
+crashes-into-sending-flying = { $a1 } crashes into { $a2 }, sending { $a3 } flying!
+loses-footing-and-slams-on-the-ground = { $a1 } loses { $a2 } footing and slams on the ground!
+straight-up-gets-grinded-into-the-ground = { $a1 } straight up gets grinded into the ground by { $a2 }'s { $a3 }! Radical!
+you-cant-lift-this-up-when-somebodys = You can't lift this up when somebody's on it.
+not-powerful-enough-to-fly-upwards = { $a1 } { $a2 } not powerful enough to fly upwards.
+you-begin-to-add-wheels-to = You begin to add wheels to { $a1 }.
+you-finish-making-wheels-for = You finish making wheels for { $a1 }.
+you-deconstruct = You deconstruct { $a1 }.
+you-begin-making-handlebars-for = You begin making handlebars for { $a1 }.
+you-add-the-rods-to-creating-handlebars = You add the rods to { $a1 }, creating handlebars.
+you-begin-to-deconstruct-and-remove-the = You begin to deconstruct and remove the wheels on { $a1 }...
+you-deconstruct-the-wheels-on = You deconstruct the wheels on { $a1 }.
+you-pop-the-back-into-place = You pop the { $a1 } back into place.
+you-pop-out-the = You pop out the { $a1 }.

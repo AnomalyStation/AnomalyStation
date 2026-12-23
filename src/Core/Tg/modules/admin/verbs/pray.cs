@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_verbs_pray;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class mob : atom_movable
         object message = structured_args["message"];
         if (Dm.truthy(GLOB.say_disabled)) //This is here to try to identify lag problems
         {
-            to_chat(this, span_danger(I18n.T("Speech is currently admin-disabled.")), confidential: TRUE);
+            to_chat(this, span_danger(I18n.T(Tx.speech_is_currently_admin_disabled)), confidential: TRUE);
             return;
         }
 
@@ -33,7 +34,7 @@ public partial class mob : atom_movable
             // tg: :12
             if (Dm.truthy(Dm.bitand(client.prefs.muted, MUTE_PRAY)))
             {
-                to_chat(this, span_danger(I18n.T("You cannot pray (muted).")), confidential: TRUE);
+                to_chat(this, span_danger(I18n.T(Tx.you_cannot_pray_muted)), confidential: TRUE);
                 return;
             }
             if (Dm.truthy(client.handle_spam_prevention(message, MUTE_PRAY)))
@@ -70,7 +71,7 @@ public partial class mob : atom_movable
             if (Dm.truthy(Dm.bitand(get_chat_toggles(C), CHAT_PRAYER)))
                 to_chat(C, message, type: MESSAGE_TYPE_PRAYER, confidential: TRUE);
         }
-        to_chat(this, span_info(I18n.T("You pray to the gods: \"[]\"", msg_tmp)), confidential: TRUE);
+        to_chat(this, span_info(I18n.T(Tx.you_pray_to_the_gods, msg_tmp)), confidential: TRUE);
 
         BLACKBOX_LOG_ADMIN_VERB("Prayer");
     }

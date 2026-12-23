@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_washing_machine;
 
 namespace Anomaly.Core.Tg;
 
@@ -197,7 +198,7 @@ public partial class obj_machinery_washing_machine : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!Dm.truthy(busy))
-            Dm.append(ref dot, span_notice(I18n.T("<b>Right-click</b> with an empty hand to start a wash cycle.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_with_an_empty_hand_to)));
         return dot;
     }
 
@@ -350,22 +351,22 @@ public partial class obj_machinery_washing_machine : obj_machinery
             return NONE;
         if (!Dm.truthy(state_open))
         {
-            to_chat(user, span_warning(I18n.T("Open the door first!")));
+            to_chat(user, span_warning(I18n.T(Tx.open_the_door_first)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(bloody_mess))
         {
-            to_chat(user, span_warning(I18n.T("[] must be cleaned up first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.must_be_cleaned_up_first, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (total_load >= Dm.num(max_wash_capacity))
         {
-            to_chat(user, span_warning(I18n.T("The washing machine is full!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_washing_machine_is_full)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(item, this)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is stuck to your hand, you cannot put it in the washing machine!", item)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, item)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(item.dye_color))
@@ -384,7 +385,7 @@ public partial class obj_machinery_washing_machine : obj_machinery
         var living = user as mob_living;
         if (Dm.truthy(busy))
         {
-            to_chat(living, span_warning(I18n.T("[] is busy!", this)));
+            to_chat(living, span_warning(I18n.T(Tx.is_busy, this)));
             return dot;
         }
 
@@ -408,7 +409,7 @@ public partial class obj_machinery_washing_machine : obj_machinery
                         return dot;
                     }
 
-                    victim.visible_message(span_danger(I18n.T("[] is trying to force [] into []!", living, victim, this)));
+                    victim.visible_message(span_danger(I18n.T(Tx.is_trying_to_force_into, living, victim, this)));
                     log_game(Dm.text("[] is forcing [] into a washing machine", key_name_and_tag(living), key_name_and_tag(victim)));
                     if (!Dm.truthy(await do_after(living, 3 * SECONDS, target: this, timed_action_flags: IGNORE_HELD_ITEM, extra_checks: Dm.@new<datum_callback>(this, nameof(check_aggro_grab), living))))
                         return dot;
@@ -446,17 +447,17 @@ public partial class obj_machinery_washing_machine : obj_machinery
             return SECONDARY_ATTACK_CONTINUE_CHAIN;
         if (Dm.truthy(busy))
         {
-            to_chat(user, span_warning(I18n.T("[] is busy!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_busy, this)));
             return SECONDARY_ATTACK_CONTINUE_CHAIN;
         }
         if (Dm.truthy(state_open))
         {
-            to_chat(user, span_warning(I18n.T("Close the door first!")));
+            to_chat(user, span_warning(I18n.T(Tx.close_the_door_first)));
             return SECONDARY_ATTACK_CONTINUE_CHAIN;
         }
         if (Dm.truthy(bloody_mess))
         {
-            to_chat(user, span_warning(I18n.T("[] must be cleaned up first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.must_be_cleaned_up_first, this)));
             return SECONDARY_ATTACK_CONTINUE_CHAIN;
         }
         busy = TRUE;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_buildandrepair;
 
 namespace Anomaly.Core.Tg;
 
@@ -143,31 +144,31 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         object sw__1 = state;
         if (Dm.eq(sw__1, FRAME_STATE_EMPTY))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] []", EXAMINE_HINT(I18n.T("anchored")), Dm.truthy(anchored) ? I18n.T("loose.") : I18n.T("into place."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be, EXAMINE_HINT(I18n.T(Tx.anchored)), Dm.truthy(anchored) ? I18n.T(Tx.loose) : I18n.T(Tx.into_place))));
             if (Dm.truthy(anchored))
-                Dm.append(ref dot, span_warning(I18n.T("It's missing a circuit board!")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_missing_a_circuit_board)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("It can be [] or [] apart.", EXAMINE_HINT(I18n.T("welded")), EXAMINE_HINT(I18n.T("screwed")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_or_apart, EXAMINE_HINT(I18n.T(Tx.welded)), EXAMINE_HINT(I18n.T(Tx.screwed)))));
         }
         else if (Dm.eq(sw__1, FRAME_COMPUTER_STATE_BOARD_INSTALLED))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The circuit board can be [] out.", EXAMINE_HINT(I18n.T("pried")))));
-            Dm.append(ref dot, span_info(I18n.T("A circuit board is installed and should be [] in place.", EXAMINE_HINT(I18n.T("screwed")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_circuit_board_can_be_out, EXAMINE_HINT(I18n.T(Tx.pried)))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.a_circuit_board_is_installed_and_should, EXAMINE_HINT(I18n.T(Tx.screwed)))));
         }
         else if (Dm.eq(sw__1, FRAME_COMPUTER_STATE_BOARD_SECURED))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The circuit board can be [] loose.", EXAMINE_HINT(I18n.T("screwed")))));
-            Dm.append(ref dot, span_info(I18n.T("It should be [] with 5 cables.", EXAMINE_HINT(I18n.T("wired")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_circuit_board_can_be_loose, EXAMINE_HINT(I18n.T(Tx.screwed)))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_should_be_with_5_cables, EXAMINE_HINT(I18n.T(Tx.wired)))));
         }
         else if (Dm.eq(sw__1, FRAME_COMPUTER_STATE_WIRED))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Its wires can be [].", EXAMINE_HINT(I18n.T("cut")))));
-            Dm.append(ref dot, span_info(I18n.T("It should be [] with 2 glass panels.", EXAMINE_HINT(I18n.T("fitted")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_wires_can_be, EXAMINE_HINT(I18n.T(Tx.cut)))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_should_be_with_2_glass_panels, EXAMINE_HINT(I18n.T(Tx.fitted)))));
         }
         else if (Dm.eq(sw__1, FRAME_COMPUTER_STATE_GLASSED))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The screen can be [] out.", EXAMINE_HINT(I18n.T("pried")))));
-            Dm.append(ref dot, span_info(I18n.T("The monitor should be [] on to complete it.", EXAMINE_HINT(I18n.T("screwed")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_screen_can_be_out, EXAMINE_HINT(I18n.T(Tx.pried)))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.the_monitor_should_be_on_to_complete, EXAMINE_HINT(I18n.T(Tx.screwed)))));
         }
         return dot;
     }
@@ -191,7 +192,7 @@ public partial class obj_structure_frame_computer : obj_structure_frame
     {
         if (!Dm.eq(state, FRAME_COMPUTER_STATE_EMPTY))
         {
-            balloon_alert(user, I18n.T("circuit already installed!"));
+            balloon_alert(user, I18n.T(Tx.circuit_already_installed));
             return FALSE;
         }
         object dot = await base.install_board(user, board, by_hand);
@@ -290,7 +291,7 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         if (Dm.eq(sw__1, FRAME_COMPUTER_STATE_BOARD_INSTALLED))
         {
             tool.play_tool_sound(this);
-            balloon_alert(user, I18n.T("circuit secured"));
+            balloon_alert(user, I18n.T(Tx.circuit_secured));
             state = FRAME_COMPUTER_STATE_BOARD_SECURED;
             update_appearance(UPDATE_ICON_STATE);
             return ITEM_INTERACT_SUCCESS;
@@ -298,7 +299,7 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         else if (Dm.eq(sw__1, FRAME_COMPUTER_STATE_BOARD_SECURED))
         {
             tool.play_tool_sound(this);
-            balloon_alert(user, I18n.T("circuit unsecured"));
+            balloon_alert(user, I18n.T(Tx.circuit_unsecured));
             state = FRAME_COMPUTER_STATE_BOARD_INSTALLED;
             update_appearance(UPDATE_ICON_STATE);
             return ITEM_INTERACT_SUCCESS;
@@ -307,7 +308,7 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         {
             if (!Dm.truthy(user.combat_mode))
             {
-                balloon_alert(user, I18n.T("no glass!"));
+                balloon_alert(user, I18n.T(Tx.no_glass));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -330,25 +331,25 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         if (Dm.eq(sw__1, FRAME_COMPUTER_STATE_BOARD_INSTALLED))
         {
             tool.play_tool_sound(this);
-            balloon_alert(user, I18n.T("circuit removed"));
+            balloon_alert(user, I18n.T(Tx.circuit_removed));
             circuit_value.add_fingerprint(user);
             await circuit_value.forceMove(drop_location() as atom);
             return ITEM_INTERACT_SUCCESS;
         }
         else if (Dm.eq(sw__1, FRAME_COMPUTER_STATE_BOARD_SECURED))
         {
-            balloon_alert(user, I18n.T("unsecure the circuit!"));
+            balloon_alert(user, I18n.T(Tx.unsecure_the_circuit));
             return ITEM_INTERACT_BLOCKING;
         }
         else if (Dm.eq(sw__1, FRAME_COMPUTER_STATE_WIRED))
         {
-            balloon_alert(user, I18n.T("remove the wiring!"));
+            balloon_alert(user, I18n.T(Tx.remove_the_wiring));
             return ITEM_INTERACT_BLOCKING;
         }
         else if (Dm.eq(sw__1, FRAME_COMPUTER_STATE_GLASSED))
         {
             tool.play_tool_sound(this);
-            balloon_alert(user, I18n.T("glass removed"));
+            balloon_alert(user, I18n.T(Tx.glass_removed));
             state = FRAME_COMPUTER_STATE_WIRED;
             update_appearance(UPDATE_ICON_STATE);
             obj_item_stack_sheet_glass dropped_glass = Dm.@new<obj_item_stack_sheet_glass>(drop_location(), 2);
@@ -369,7 +370,7 @@ public partial class obj_structure_frame_computer : obj_structure_frame
             return ITEM_INTERACT_BLOCKING;
 
         tool.play_tool_sound(this);
-        balloon_alert(user, I18n.T("cables removed"));
+        balloon_alert(user, I18n.T(Tx.cables_removed));
         state = FRAME_COMPUTER_STATE_BOARD_SECURED;
         update_appearance(UPDATE_ICON_STATE);
 
@@ -398,7 +399,7 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         if (!Dm.truthy(cable.tool_start_check(user, amount: 5)))
             return FALSE;
         if (time > 0)
-            balloon_alert(user, I18n.T("adding cables..."));
+            balloon_alert(user, I18n.T(Tx.adding_cables));
         if (!Dm.truthy(await cable.use_tool(this, user, time, volume: 50, amount: 5)) || !Dm.eq(state, FRAME_COMPUTER_STATE_BOARD_SECURED))
             return FALSE;
 
@@ -428,7 +429,7 @@ public partial class obj_structure_frame_computer : obj_structure_frame
         if (time > 0)
         {
             playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
-            balloon_alert(user, I18n.T("adding glass..."));
+            balloon_alert(user, I18n.T(Tx.adding_glass));
         }
         if (!Dm.truthy(await glass.use_tool(this, user, time, amount: 2)) || !Dm.eq(state, FRAME_COMPUTER_STATE_WIRED))
             return FALSE;
@@ -443,13 +444,13 @@ public partial class obj_structure_frame_computer : obj_structure_frame
     {
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("frame must be anchored!"));
+            balloon_alert(user, I18n.T(Tx.frame_must_be_anchored));
             return FALSE;
         }
 
         tool.play_tool_sound(this);
         obj_machinery new_machine = Dm.@new(circuit_value.build_path, loc) as obj_machinery;
-        new_machine.balloon_alert(user, I18n.T("monitor connected"));
+        new_machine.balloon_alert(user, I18n.T(Tx.monitor_connected));
         await new_machine.setDir(dir);
         transfer_fingerprints_to(new_machine);
 

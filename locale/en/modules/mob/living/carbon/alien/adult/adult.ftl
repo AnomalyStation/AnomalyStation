@@ -1,0 +1,10 @@
+breaks-free-of-s-grip = { $a1 } breaks free of { $a2 }'s grip!
+you-break-free-of-s-grip = You break free of { $a1 }'s grip!
+you-hear-a-great-snapping-like-the = You hear a great snapping, like the disjointing of muscle and bone.
+is-attempting-to-devour = { $a1 } is attempting to devour { $a2 }!
+is-attempting-to-devour-you = { $a1 } is attempting to devour you!
+cant-seem-to-consume = { $a1 } can't seem to consume { $a2 }!
+you-feel-a-pain-in-your-chest = You feel a pain in your... chest? You can't get { $a1 } down.
+you-hear-a-deep-groan-and-a = You hear a deep groan, and a harsh snap like a mantrap.
+devours = { $a1 } devours { $a2 }!
+devours-you = { $a1 } devours you!

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wounds_bones;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
                 I = victim.get_inactive_held_item() as obj_item;
 
             if (I != null && Dm.truthy(await victim.dropItemToGround(I)))
-                victim.visible_message(span_danger(I18n.T("[] drops [] in shock!", victim, I)), span_warning(I18n.T("<b>The force on your [] causes you to drop []!</b>", limb.plaintext_zone, I)), vision_distance: COMBAT_MESSAGE_RANGE);
+                victim.visible_message(span_danger(I18n.T(Tx.drops_in_shock, victim, I)), span_warning(I18n.T(Tx.the_force_on_your_causes_you_to, limb.plaintext_zone, I)), vision_distance: COMBAT_MESSAGE_RANGE);
         }
 
         update_inefficiencies();
@@ -102,7 +103,7 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
             await victim.take_bodypart_damage(rand(1, severity * 2), wound_bonus: CANT_WOUND);
             await victim.adjust_stamina_loss(rand(2, severity * 2.5f));
             if (prob(33))
-                to_chat(victim, span_danger(I18n.T("You feel a sharp pain in your body as your bones are reforming!")));
+                to_chat(victim, span_danger(I18n.T(Tx.you_feel_a_sharp_pain_in_your)));
         }
 
         if (Dm.num(regen_ticks_current) > Dm.num(regen_ticks_needed))
@@ -112,7 +113,7 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
                 qdel(this);
                 return;
             }
-            to_chat(victim, span_green(I18n.T("Your [] has recovered from its []!", limb.plaintext_zone, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name))));
+            to_chat(victim, span_green(I18n.T(Tx.your_has_recovered_from_its, limb.plaintext_zone, LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name))));
             await remove_wound();
         }
     }
@@ -132,13 +133,13 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
             if (HAS_TRAIT(victim, TRAIT_ANALGESIA) || prob(70 - 20 * (severity - 1)))
             {
                 if (!HAS_TRAIT(victim, TRAIT_ANALGESIA))
-                    to_chat(victim, span_danger(I18n.T("The fracture in your [] shoots with pain as you strike []!", limb.plaintext_zone, target)));
+                    to_chat(victim, span_danger(I18n.T(Tx.the_fracture_in_your_shoots_with_pain, limb.plaintext_zone, target)));
                 Waiting.NoSleep(victim.apply_damage(rand(1, 5), BRUTE, limb, wound_bonus: CANT_WOUND, wound_clothing: FALSE));
             }
             else
             {
-                victim.visible_message(span_danger(I18n.T("[] weakly strikes [] with [] broken [], recoiling from pain!", victim, target, victim.p_their(), limb.plaintext_zone)),
-                    span_userdanger(I18n.T("You fail to strike [] as the fracture in your [] lights up in unbearable pain!", target, limb.plaintext_zone)), vision_distance: COMBAT_MESSAGE_RANGE);
+                victim.visible_message(span_danger(I18n.T(Tx.weakly_strikes_with_broken_recoiling_fro, victim, target, victim.p_their(), limb.plaintext_zone)),
+                    span_userdanger(I18n.T(Tx.you_fail_to_strike_as_the_fracture, target, limb.plaintext_zone)), vision_distance: COMBAT_MESSAGE_RANGE);
                 Waiting.Detach(victim.emote("scream")); // INVOKE_ASYNC
                 Waiting.NoSleep(victim.Stun(0.5f * SECONDS));
                 Waiting.NoSleep(victim.apply_damage(rand(3, 7), BRUTE, limb, wound_bonus: CANT_WOUND, wound_clothing: FALSE));
@@ -177,7 +178,7 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
         if (Dm.num(gun.calculate_recoil(victim as mob_living, gun.recoil)) > 1 && severity >= WOUND_SEVERITY_SEVERE && prob(25 * (severity - 1)))
         {
             if (!HAS_TRAIT(victim, TRAIT_ANALGESIA))
-                to_chat(victim, span_danger(I18n.T("The fracture in your [] explodes with pain as [] kicks back!", limb.plaintext_zone, gun)));
+                to_chat(victim, span_danger(I18n.T(Tx.the_fracture_in_your_explodes_with_pain, limb.plaintext_zone, gun)));
             Waiting.NoSleep(victim.apply_damage(rand(1, 3) * (severity - 1) * gun.weapon_weight, BRUTE, limb, wound_bonus: CANT_WOUND, wound_clothing: FALSE));
         }
 
@@ -204,16 +205,16 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
             else if (7 <= blood_bled && blood_bled <= 13)
             {
                 victim.visible_message(
-                    span_smalldanger(I18n.T("A thin stream of blood drips from []'s mouth from the blow to [] chest.", victim, victim.p_their())),
-                    span_danger(I18n.T("You cough up a bit of blood from the blow to your chest.")),
+                    span_smalldanger(I18n.T(Tx.a_thin_stream_of_blood_drips_from, victim, victim.p_their())),
+                    span_danger(I18n.T(Tx.you_cough_up_a_bit_of_blood)),
                     vision_distance: COMBAT_MESSAGE_RANGE);
                 await victim.bleed(blood_bled);
             }
             else if (14 <= blood_bled && blood_bled <= 19)
             {
                 victim.visible_message(
-                    span_smalldanger(I18n.T("Blood spews out of []'s mouth from the blow to [] chest!", victim, victim.p_their())),
-                    span_danger(I18n.T("You spit out a string of blood from the blow to your chest!")),
+                    span_smalldanger(I18n.T(Tx.blood_spews_out_of_s_mouth_from, victim, victim.p_their())),
+                    span_danger(I18n.T(Tx.you_spit_out_a_string_of_blood)),
                     vision_distance: COMBAT_MESSAGE_RANGE);
                 await victim.create_splatter(victim.dir);
                 await victim.bleed(blood_bled);
@@ -221,8 +222,8 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
             else if (20 <= blood_bled)
             {
                 victim.visible_message(
-                    span_danger(I18n.T("Blood spurts out of []'s mouth from the blow to [] chest!", victim, victim.p_their())),
-                    span_bolddanger(I18n.T("You choke up on a spray of blood from the blow to your chest!")),
+                    span_danger(I18n.T(Tx.blood_spurts_out_of_s_mouth_from, victim, victim.p_their())),
+                    span_bolddanger(I18n.T(Tx.you_choke_up_on_a_spray_of)),
                     vision_distance: COMBAT_MESSAGE_RANGE);
                 await victim.bleed(blood_bled);
                 await victim.create_splatter(victim.dir);
@@ -241,9 +242,9 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
         if (current_gauze == null)
         {
             if (Dm.truthy(taped))
-                dot = Dm.text("[]", dot) + I18n.T(", []", span_notice(I18n.T("and appears to be reforming itself under some surgical tape!")));
+                dot = Dm.text("[]", dot) + I18n.T(Tx.text, span_notice(I18n.T(Tx.and_appears_to_be_reforming_itself_under)));
             else if (Dm.truthy(gelled))
-                dot = Dm.text("[]", dot) + I18n.T(", []", span_notice(I18n.T("with fizzing flecks of blue bone gel sparking off the bone!")));
+                dot = Dm.text("[]", dot) + I18n.T(Tx.text, span_notice(I18n.T(Tx.with_fizzing_flecks_of_blue_bone_gel)));
         }
         return dot;
     }
@@ -273,11 +274,11 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
 
         if (Dm.truthy(gelled))
         {
-            to_chat(user, span_warning(I18n.T("[] [] is already coated with bone gel!", user == victim ? I18n.T("Your") : I18n.T("[]'s", victim), limb.plaintext_zone)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_coated_with_bone_gel, user == victim ? I18n.T(Tx.your) : I18n.T(Tx.s, victim), limb.plaintext_zone)));
             return TRUE;
         }
 
-        user.visible_message(span_danger(I18n.T("[] begins hastily applying [] to []'s' []...", user, I, victim, limb.plaintext_zone)), span_warning(I18n.T("You begin hastily applying [] to [] [], disregarding the warning label...", I, user == victim ? I18n.T("your") : I18n.T("[]'s", victim), limb.plaintext_zone)));
+        user.visible_message(span_danger(I18n.T(Tx.begins_hastily_applying_to_s, user, I, victim, limb.plaintext_zone)), span_warning(I18n.T(Tx.you_begin_hastily_applying_to_disregardi, I, user == victim ? I18n.T(Tx.your_2) : I18n.T(Tx.s, victim), limb.plaintext_zone)));
 
         if (!Dm.truthy(await do_after(user, base_treat_time * 1.5f * (user == victim ? 1.5f : 1), target: victim, extra_checks: Dm.@new<datum_callback>(this, nameof(still_exists)))))
             return TRUE;
@@ -286,8 +287,8 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
         await victim.emote("scream");
         if (user != victim)
         {
-            user.visible_message(span_notice(I18n.T("[] finishes applying [] to []'s [], emitting a fizzing noise!", user, I, victim, limb.plaintext_zone)), span_notice(I18n.T("You finish applying [] to []'s []!", I, victim, limb.plaintext_zone)), ignored_mobs: victim);
-            to_chat(victim, span_userdanger(I18n.T("[] finishes applying [] to your [], and you can feel the bones exploding with pain as they begin melting and reforming!", user, I, limb.plaintext_zone)));
+            user.visible_message(span_notice(I18n.T(Tx.finishes_applying_to_s_emitting_a_fizzin, user, I, victim, limb.plaintext_zone)), span_notice(I18n.T(Tx.you_finish_applying_to_s, I, victim, limb.plaintext_zone)), ignored_mobs: victim);
+            to_chat(victim, span_userdanger(I18n.T(Tx.finishes_applying_to_your_and_you_can, user, I, limb.plaintext_zone)));
         }
         else
         {
@@ -295,12 +296,12 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
             {
                 if (prob(25 + (20 * (severity - 2)) - min(Dm.num(victim.get_drunk_amount()), 10))) // 25%/45% chance to fail self-applying with severe and critical wounds, modded by drunkenness
                 {
-                    victim.visible_message(span_danger(I18n.T("[] fails to finish applying [] to [] [], passing out from the pain!", victim, I, victim.p_their(), limb.plaintext_zone)), span_notice(I18n.T("You pass out from the pain of applying [] to your [] before you can finish!", I, limb.plaintext_zone)));
+                    victim.visible_message(span_danger(I18n.T(Tx.fails_to_finish_applying_to_passing_out, victim, I, victim.p_their(), limb.plaintext_zone)), span_notice(I18n.T(Tx.you_pass_out_from_the_pain_of, I, limb.plaintext_zone)));
                     await victim.AdjustUnconscious(5 * SECONDS);
                     return TRUE;
                 }
             }
-            victim.visible_message(span_notice(I18n.T("[] finishes applying [] to [] [], grimacing from the pain!", victim, I, victim.p_their(), limb.plaintext_zone)), span_notice(I18n.T("You finish applying [] to your [], and your bones explode in pain!", I, limb.plaintext_zone)));
+            victim.visible_message(span_notice(I18n.T(Tx.finishes_applying_to_grimacing_from_the, victim, I, victim.p_their(), limb.plaintext_zone)), span_notice(I18n.T(Tx.you_finish_applying_to_your_and_your, I, limb.plaintext_zone)));
         }
 
         await victim.apply_damage(25, BRUTE, limb, wound_bonus: CANT_WOUND);
@@ -315,11 +316,11 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
     {
         if (Dm.truthy(gelled))
         {
-            to_chat(user, span_warning(I18n.T("[] [] is already coated with bone gel!", user == victim ? I18n.T("Your") : I18n.T("[]'s", victim), limb.plaintext_zone)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_coated_with_bone_gel, user == victim ? I18n.T(Tx.your) : I18n.T(Tx.s, victim), limb.plaintext_zone)));
             return null;
         }
 
-        user.visible_message(span_danger(I18n.T("[] begins applying [] to []'s' []...", user, I, victim, limb.plaintext_zone)), span_warning(I18n.T("You begin applying [] to [] []...", I, user == victim ? I18n.T("your") : I18n.T("[]'s", victim), limb.plaintext_zone)));
+        user.visible_message(span_danger(I18n.T(Tx.begins_applying_to_s, user, I, victim, limb.plaintext_zone)), span_warning(I18n.T(Tx.you_begin_applying_to, I, user == victim ? I18n.T(Tx.your_2) : I18n.T(Tx.s, victim), limb.plaintext_zone)));
 
         if (!Dm.truthy(await do_after(user, base_treat_time * (user == victim ? 1.5f : 1), target: victim, extra_checks: Dm.@new<datum_callback>(this, nameof(still_exists)))))
             return null;
@@ -327,11 +328,11 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
         await I.use(1);
         if (user != victim)
         {
-            user.visible_message(span_notice(I18n.T("[] finishes applying [] to []'s [], emitting a fizzing noise!", user, I, victim, limb.plaintext_zone)), span_notice(I18n.T("You finish applying [] to []'s []!", I, victim, limb.plaintext_zone)), ignored_mobs: victim);
-            to_chat(victim, span_userdanger(I18n.T("[] finishes applying [] to your [], and you feel a funny fizzy tickling as they begin to reform!", user, I, limb.plaintext_zone)));
+            user.visible_message(span_notice(I18n.T(Tx.finishes_applying_to_s_emitting_a_fizzin, user, I, victim, limb.plaintext_zone)), span_notice(I18n.T(Tx.you_finish_applying_to_s, I, victim, limb.plaintext_zone)), ignored_mobs: victim);
+            to_chat(victim, span_userdanger(I18n.T(Tx.finishes_applying_to_your_and_you_feel, user, I, limb.plaintext_zone)));
         }
         else
-            victim.visible_message(span_notice(I18n.T("[] finishes applying [] to [] [], emitting a funny fizzing sound!", victim, I, victim.p_their(), limb.plaintext_zone)), span_notice(I18n.T("You finish applying [] to your [], and feel a funny fizzy tickling as the bone begins to reform!", I, limb.plaintext_zone)));
+            victim.visible_message(span_notice(I18n.T(Tx.finishes_applying_to_emitting_a_funny_fi, victim, I, victim.p_their(), limb.plaintext_zone)), span_notice(I18n.T(Tx.you_finish_applying_to_your_and_feel, I, limb.plaintext_zone)));
 
         gelled = TRUE;
         processes = TRUE;
@@ -344,16 +345,16 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
     {
         if (!Dm.truthy(gelled))
         {
-            to_chat(user, span_warning(I18n.T("[] [] must be coated with bone gel to perform this emergency operation!", user == victim ? I18n.T("Your") : I18n.T("[]'s", victim), limb.plaintext_zone)));
+            to_chat(user, span_warning(I18n.T(Tx.must_be_coated_with_bone_gel_to, user == victim ? I18n.T(Tx.your) : I18n.T(Tx.s, victim), limb.plaintext_zone)));
             return TRUE;
         }
         if (Dm.truthy(taped))
         {
-            to_chat(user, span_warning(I18n.T("[] [] is already wrapped in [] and reforming!", user == victim ? I18n.T("Your") : I18n.T("[]'s", victim), limb.plaintext_zone, I.name)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_wrapped_in_and_reforming, user == victim ? I18n.T(Tx.your) : I18n.T(Tx.s, victim), limb.plaintext_zone, I.name)));
             return TRUE;
         }
 
-        user.visible_message(span_danger(I18n.T("[] begins applying [] to []'s' []...", user, I, victim, limb.plaintext_zone)), span_warning(I18n.T("You begin applying [] to [] []...", I, user == victim ? I18n.T("your") : I18n.T("[]'s", victim), limb.plaintext_zone)));
+        user.visible_message(span_danger(I18n.T(Tx.begins_applying_to_s, user, I, victim, limb.plaintext_zone)), span_warning(I18n.T(Tx.you_begin_applying_to, I, user == victim ? I18n.T(Tx.your_2) : I18n.T(Tx.s, victim), limb.plaintext_zone)));
 
         if (!Dm.truthy(await do_after(user, base_treat_time * (user == victim ? 1.5f : 1), target: victim, extra_checks: Dm.@new<datum_callback>(this, nameof(still_exists)))))
             return TRUE;
@@ -364,11 +365,11 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
         await I.use(1);
         if (user != victim)
         {
-            user.visible_message(span_notice(I18n.T("[] finishes applying [] to []'s [], emitting a fizzing noise!", user, I, victim, limb.plaintext_zone)), span_notice(I18n.T("You finish applying [] to []'s []!", I, victim, limb.plaintext_zone)), ignored_mobs: victim);
-            to_chat(victim, span_green(I18n.T("[] finishes applying [] to your [], you immediately begin to feel your bones start to reform!", user, I, limb.plaintext_zone)));
+            user.visible_message(span_notice(I18n.T(Tx.finishes_applying_to_s_emitting_a_fizzin, user, I, victim, limb.plaintext_zone)), span_notice(I18n.T(Tx.you_finish_applying_to_s, I, victim, limb.plaintext_zone)), ignored_mobs: victim);
+            to_chat(victim, span_green(I18n.T(Tx.finishes_applying_to_your_you_immediatel, user, I, limb.plaintext_zone)));
         }
         else
-            victim.visible_message(span_notice(I18n.T("[] finishes applying [] to [] [], !", victim, I, victim.p_their(), limb.plaintext_zone)), span_green(I18n.T("You finish applying [] to your [], and you immediately begin to feel your bones start to reform!", I, limb.plaintext_zone)));
+            victim.visible_message(span_notice(I18n.T(Tx.finishes_applying_to, victim, I, victim.p_their(), limb.plaintext_zone)), span_green(I18n.T(Tx.you_finish_applying_to_your_and_you, I, limb.plaintext_zone)));
 
         taped = TRUE;
         processes = TRUE;
@@ -404,25 +405,25 @@ public partial class datum_wound_blunt_bone : datum_wound_blunt
             if (Dm.truthy(Dm.bitand(limb.biological_state, BIO_BONE)) && !Dm.truthy(Dm.bitand(limb.biological_state, BIO_FLESH | BIO_CHITIN)))
             {
                 if (!Dm.truthy(gelled))
-                    dot += I18n.T("Recommended Treatment: Apply bone gel directly to injured limb. Creatures of pure bone don't seem to mind bone gel application nearly as much as fleshed individuals. Surgical tape will also be unnecessary.\n");
+                    dot += I18n.T(Tx.recommended_treatment_apply_bone_gel_dir);
                 else
-                    dot += I18n.T("[]\n", span_notice(I18n.T("Note: Bone regeneration in effect. Bone is []% regenerated.", round(Dm.num(regen_ticks_current) * 100 / Dm.num(regen_ticks_needed)))));
+                    dot += I18n.T(Tx.text_2, span_notice(I18n.T(Tx.note_bone_regeneration_in_effect_bone_is, round(Dm.num(regen_ticks_current) * 100 / Dm.num(regen_ticks_needed)))));
             }
             else
             {
                 if (!Dm.truthy(gelled))
-                    dot += I18n.T("Alternative Treatment: Apply bone gel directly to injured limb, then apply surgical tape to begin bone regeneration. This is both excruciatingly painful and slow, and only recommended in dire circumstances.\n");
+                    dot += I18n.T(Tx.alternative_treatment_apply_bone_gel_dir);
                 else if (!Dm.truthy(taped))
-                    dot += I18n.T("[]\n", span_notice(I18n.T("Continue Alternative Treatment: Apply surgical tape directly to injured limb to begin bone regeneration. Note, this is both excruciatingly painful and slow, though sleep or laying down will speed recovery.")));
+                    dot += I18n.T(Tx.text_2, span_notice(I18n.T(Tx.continue_alternative_treatment_apply_sur)));
                 else
-                    dot += I18n.T("[]\n", span_notice(I18n.T("Note: Bone regeneration in effect. Bone is []% regenerated.", round(Dm.num(regen_ticks_current) * 100 / Dm.num(regen_ticks_needed)))));
+                    dot += I18n.T(Tx.text_2, span_notice(I18n.T(Tx.note_bone_regeneration_in_effect_bone_is, round(Dm.num(regen_ticks_current) * 100 / Dm.num(regen_ticks_needed)))));
             }
         }
 
         if (Dm.eq(limb.body_zone, BODY_ZONE_HEAD))
-            dot += I18n.T("Cranial Trauma Detected: Patient will suffer random bouts of [] brain traumas until bone is repaired.", severity == WOUND_SEVERITY_SEVERE ? I18n.T("mild") : I18n.T("severe"));
+            dot += I18n.T(Tx.cranial_trauma_detected_patient_will_suf, severity == WOUND_SEVERITY_SEVERE ? I18n.T(Tx.mild) : I18n.T(Tx.severe));
         else if (Dm.eq(limb.body_zone, BODY_ZONE_CHEST) && Dm.truthy(CAN_HAVE_BLOOD(victim)))
-            dot += I18n.T("Ribcage Trauma Detected: Further trauma to chest is likely to worsen internal bleeding until bone is repaired.");
+            dot += I18n.T(Tx.ribcage_trauma_detected_further_trauma_t);
         dot += "</div>";
         return dot;
     }
@@ -434,7 +435,7 @@ public partial class datum_wound_blunt : datum_wound
     // tg: code/datums/wounds/bones.dm:214
     public override object get_limb_examine_description()
     {
-        return span_warning(I18n.T("The bones in this limb appear badly cracked."));
+        return span_warning(I18n.T(Tx.the_bones_in_this_limb_appear_badly));
     }
 }
 
@@ -464,7 +465,7 @@ public partial class datum_wound_blunt_bone_moderate : datum_wound_blunt_bone
     // tg: code/datums/wounds/bones.dm:276
     public override object get_self_check_description(object self_aware = null)
     {
-        return span_warning(I18n.T("It feels dislocated!"));
+        return span_warning(I18n.T(Tx.it_feels_dislocated));
     }
 
     /// Getting smushed in an airlock/firelock is a last-ditch attempt to try relocating your limb
@@ -474,7 +475,7 @@ public partial class datum_wound_blunt_bone_moderate : datum_wound_blunt_bone
     {
         if (prob(40))
         {
-            victim.visible_message(span_danger(I18n.T("[]'s dislocated [] pops back into place!", victim, limb.plaintext_zone)), span_userdanger(I18n.T("Your dislocated [] pops back into place! Ow!", limb.plaintext_zone)));
+            victim.visible_message(span_danger(I18n.T(Tx.s_dislocated_pops_back_into_place, victim, limb.plaintext_zone)), span_userdanger(I18n.T(Tx.your_dislocated_pops_back_into_place_ow, limb.plaintext_zone)));
             Waiting.NoSleep(remove_wound());
             return DOORCRUSH_NO_WOUND;
         }
@@ -491,14 +492,14 @@ public partial class datum_wound_blunt_bone_moderate : datum_wound_blunt_bone
 
         if (user.grab_state == GRAB_PASSIVE)
         {
-            to_chat(user, span_warning(I18n.T("You must have [] in an aggressive grab to manipulate [] []!", victim, victim.p_their(), LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name))));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_have_in_an_aggressive_grab, victim, victim.p_their(), LOWER_TEXT(Dm.truthy(undiagnosed_name) ? undiagnosed_name : name))));
             return TRUE;
         }
 
         if (user.grab_state >= GRAB_AGGRESSIVE)
         {
-            user.visible_message(span_danger(I18n.T("[] begins twisting and straining []'s dislocated []!", user, victim, limb.plaintext_zone)), span_notice(I18n.T("You begin twisting and straining []'s dislocated []...", victim, limb.plaintext_zone)), ignored_mobs: victim);
-            to_chat(victim, span_userdanger(I18n.T("[] begins twisting and straining your dislocated []!", user, limb.plaintext_zone)));
+            user.visible_message(span_danger(I18n.T(Tx.begins_twisting_and_straining_s_dislocat, user, victim, limb.plaintext_zone)), span_notice(I18n.T(Tx.you_begin_twisting_and_straining_s_dislo, victim, limb.plaintext_zone)), ignored_mobs: victim);
+            to_chat(victim, span_userdanger(I18n.T(Tx.begins_twisting_and_straining_your_dislo, user, limb.plaintext_zone)));
             if (!Dm.truthy(user.combat_mode))
                 await chiropractice(user as mob_living_carbon_human);
             else
@@ -519,16 +520,16 @@ public partial class datum_wound_blunt_bone_moderate : datum_wound_blunt_bone
 
         if (prob(65))
         {
-            user.visible_message(span_danger(I18n.T("[] snaps []'s dislocated [] back into place!", user, victim, limb.plaintext_zone)), span_notice(I18n.T("You snap []'s dislocated [] back into place!", victim, limb.plaintext_zone)), ignored_mobs: victim);
-            to_chat(victim, span_userdanger(I18n.T("[] snaps your dislocated [] back into place!", user, limb.plaintext_zone)));
+            user.visible_message(span_danger(I18n.T(Tx.snaps_s_dislocated_back_into_place, user, victim, limb.plaintext_zone)), span_notice(I18n.T(Tx.you_snap_s_dislocated_back_into_place, victim, limb.plaintext_zone)), ignored_mobs: victim);
+            to_chat(victim, span_userdanger(I18n.T(Tx.snaps_your_dislocated_back_into_place, user, limb.plaintext_zone)));
             await victim.emote("scream");
             await victim.apply_damage(20, BRUTE, limb, wound_bonus: CANT_WOUND);
             qdel(this);
         }
         else
         {
-            user.visible_message(span_danger(I18n.T("[] wrenches []'s dislocated [] around painfully!", user, victim, limb.plaintext_zone)), span_danger(I18n.T("You wrench []'s dislocated [] around painfully!", victim, limb.plaintext_zone)), ignored_mobs: victim);
-            to_chat(victim, span_userdanger(I18n.T("[] wrenches your dislocated [] around painfully!", user, limb.plaintext_zone)));
+            user.visible_message(span_danger(I18n.T(Tx.wrenches_s_dislocated_around_painfully, user, victim, limb.plaintext_zone)), span_danger(I18n.T(Tx.you_wrench_s_dislocated_around_painfully, victim, limb.plaintext_zone)), ignored_mobs: victim);
+            to_chat(victim, span_userdanger(I18n.T(Tx.wrenches_your_dislocated_around_painfull, user, limb.plaintext_zone)));
             await victim.apply_damage(10, BRUTE, limb, wound_bonus: CANT_WOUND);
             await chiropractice(user);
         }
@@ -545,15 +546,15 @@ public partial class datum_wound_blunt_bone_moderate : datum_wound_blunt_bone
 
         if (prob(65))
         {
-            user.visible_message(span_danger(I18n.T("[] snaps []'s dislocated [] with a sickening crack!", user, victim, limb.plaintext_zone)), span_danger(I18n.T("You snap []'s dislocated [] with a sickening crack!", victim, limb.plaintext_zone)), ignored_mobs: victim);
-            to_chat(victim, span_userdanger(I18n.T("[] snaps your dislocated [] with a sickening crack!", user, limb.plaintext_zone)));
+            user.visible_message(span_danger(I18n.T(Tx.snaps_s_dislocated_with_a_sickening_crac, user, victim, limb.plaintext_zone)), span_danger(I18n.T(Tx.you_snap_s_dislocated_with_a_sickening, victim, limb.plaintext_zone)), ignored_mobs: victim);
+            to_chat(victim, span_userdanger(I18n.T(Tx.snaps_your_dislocated_with_a_sickening_c, user, limb.plaintext_zone)));
             await victim.emote("scream");
             await victim.apply_damage(25, BRUTE, limb, wound_bonus: 30);
         }
         else
         {
-            user.visible_message(span_danger(I18n.T("[] wrenches []'s dislocated [] around painfully!", user, victim, limb.plaintext_zone)), span_danger(I18n.T("You wrench []'s dislocated [] around painfully!", victim, limb.plaintext_zone)), ignored_mobs: victim);
-            to_chat(victim, span_userdanger(I18n.T("[] wrenches your dislocated [] around painfully!", user, limb.plaintext_zone)));
+            user.visible_message(span_danger(I18n.T(Tx.wrenches_s_dislocated_around_painfully, user, victim, limb.plaintext_zone)), span_danger(I18n.T(Tx.you_wrench_s_dislocated_around_painfully, victim, limb.plaintext_zone)), ignored_mobs: victim);
+            to_chat(victim, span_userdanger(I18n.T(Tx.wrenches_your_dislocated_around_painfull, user, limb.plaintext_zone)));
             await victim.apply_damage(10, BRUTE, limb, wound_bonus: CANT_WOUND);
             await malpractice(user);
         }
@@ -568,9 +569,9 @@ public partial class datum_wound_blunt_bone_moderate : datum_wound_blunt_bone
         float treatment_delay = base_treat_time * self_penalty_mult * scanned_mult;
 
         if (victim == user)
-            victim.visible_message(span_danger(I18n.T("[] begins [] resetting [] [] with [].", user, scanned ? I18n.T("expertly") : "", victim.p_their(), limb.plaintext_zone, tool)), span_warning(I18n.T("You begin resetting your [] with [][]...", limb.plaintext_zone, tool, scanned ? I18n.T(", keeping the holo-image's indications in mind") : "")));
+            victim.visible_message(span_danger(I18n.T(Tx.begins_resetting_with, user, scanned ? I18n.T(Tx.expertly) : "", victim.p_their(), limb.plaintext_zone, tool)), span_warning(I18n.T(Tx.you_begin_resetting_your_with, limb.plaintext_zone, tool, scanned ? I18n.T(Tx.keeping_the_holo_images_indications_in_m) : "")));
         else
-            user.visible_message(span_danger(I18n.T("[] begins [] resetting []'s [] with [].", user, scanned ? I18n.T("expertly") : "", victim, limb.plaintext_zone, tool)), span_notice(I18n.T("You begin resetting []'s [] with [][]...", victim, limb.plaintext_zone, tool, scanned ? I18n.T(", keeping the holo-image's indications in mind") : "")));
+            user.visible_message(span_danger(I18n.T(Tx.begins_resetting_s_with, user, scanned ? I18n.T(Tx.expertly) : "", victim, limb.plaintext_zone, tool)), span_notice(I18n.T(Tx.you_begin_resetting_s_with, victim, limb.plaintext_zone, tool, scanned ? I18n.T(Tx.keeping_the_holo_images_indications_in_m) : "")));
 
         if (!Dm.truthy(await do_after(user, treatment_delay, target: victim, extra_checks: Dm.@new<datum_callback>(this, nameof(still_exists)))))
             return;
@@ -578,13 +579,13 @@ public partial class datum_wound_blunt_bone_moderate : datum_wound_blunt_bone
         if (victim == user)
         {
             await victim.apply_damage(15, BRUTE, limb, wound_bonus: CANT_WOUND);
-            victim.visible_message(span_danger(I18n.T("[] finishes resetting [] []!", user, victim.p_their(), limb.plaintext_zone)), span_userdanger(I18n.T("You reset your []!", limb.plaintext_zone)));
+            victim.visible_message(span_danger(I18n.T(Tx.finishes_resetting, user, victim.p_their(), limb.plaintext_zone)), span_userdanger(I18n.T(Tx.you_reset_your, limb.plaintext_zone)));
         }
         else
         {
             await victim.apply_damage(10, BRUTE, limb, wound_bonus: CANT_WOUND);
-            user.visible_message(span_danger(I18n.T("[] finishes resetting []'s []!", user, victim, limb.plaintext_zone)), span_nicegreen(I18n.T("You finish resetting []'s []!", victim, limb.plaintext_zone)), ignored_mobs: victim);
-            to_chat(victim, span_userdanger(I18n.T("[] resets your []!", user, limb.plaintext_zone)));
+            user.visible_message(span_danger(I18n.T(Tx.finishes_resetting_s, user, victim, limb.plaintext_zone)), span_nicegreen(I18n.T(Tx.you_finish_resetting_s, victim, limb.plaintext_zone)), ignored_mobs: victim);
+            to_chat(victim, span_userdanger(I18n.T(Tx.resets_your, user, limb.plaintext_zone)));
         }
 
         await victim.emote("scream");
@@ -603,8 +604,8 @@ public partial class datum_wound_blunt_bone_critical : datum_wound_blunt_bone
     {
         if (Dm.eq(limb.body_zone, BODY_ZONE_HEAD))
         {
-            occur_text = I18n.T("splits open, exposing a bare, cracked skull through the flesh and blood");
-            examine_desc = I18n.T("has an unsettling indent, with bits of skull poking out");
+            occur_text = I18n.T(Tx.splits_open_exposing_a_bare_cracked_skul);
+            examine_desc = I18n.T(Tx.has_an_unsettling_indent_with_bits_of);
         }
         return await base.apply_wound(limb, silent, old_wound, smited, attack_direction, wound_source, replacing, __extra);
     }

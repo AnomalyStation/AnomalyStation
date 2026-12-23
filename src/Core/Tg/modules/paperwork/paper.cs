@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_paper;
 
 namespace Anomaly.Core.Tg;
 
@@ -354,17 +355,17 @@ public partial class obj_item_paper : obj_item
             mob_living_carbon_human H = (mob_living_carbon_human)usr;
             if (HAS_TRAIT(H, TRAIT_CLUMSY) && prob(25))
             {
-                to_chat(H, span_warning(I18n.T("You cut yourself on the paper! Ahhhh! Ahhhhh!")));
+                to_chat(H, span_warning(I18n.T(Tx.you_cut_yourself_on_the_paper_ahhhh)));
                 H.damageoverlaytemp = 9001;
                 H.update_damage_hud();
                 return;
             }
         }
-        object n_name = await tgui_input_text(usr, I18n.T("Enter a paper label"), I18n.T("Paper Labelling"), max_length: MAX_NAME_LEN);
+        object n_name = await tgui_input_text(usr, I18n.T(Tx.enter_a_paper_label), I18n.T(Tx.paper_labelling), max_length: MAX_NAME_LEN);
         if (n_name == null || Dm.eq(n_name, ""))
             return;
         if ((loc == usr || istype(loc, typeof(obj_item_clipboard))) && !IS_UNCONSCIOUS_OR_CRIT(usr))
-            name = I18n.T("paper[]", Dm.truthy(n_name) ? I18n.T("- '[]'", n_name) : null);
+            name = I18n.T(Tx.paper, Dm.truthy(n_name) ? I18n.T(Tx.text, n_name) : null);
         add_fingerprint(usr);
         await update_static_data(usr);
     }
@@ -378,7 +379,7 @@ public partial class obj_item_paper : obj_item
     // tg: code/modules/paperwork/paper.dm:351
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] scratches a grid on [] wrist with the paper! It looks like [] trying to commit sudoku...", user, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.scratches_a_grid_on_wrist_with_the, user, user.p_their(), user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -386,16 +387,16 @@ public partial class obj_item_paper : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click [] to fold it into a paper plane.", this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_fold_it_into_a, this)));
         if (!in_range(user, this) && !isobserver(user))
         {
-            Dm.append(ref dot, span_warning(I18n.T("You're too far away to read it!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.youre_too_far_away_to_read_it)));
             return dot;
         }
 
         if (Dm.truthy(user.is_blind()))
         {
-            to_chat(user, span_warning(I18n.T("You are blind and can't read anything!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_blind_and_cant_read_anything)));
             return dot;
         }
 
@@ -404,7 +405,7 @@ public partial class obj_item_paper : obj_item
             await ui_interact(user);
             return dot;
         }
-        Dm.append(ref dot, span_warning(I18n.T("You cannot read it!")));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.you_cannot_read_it)));
         return dot;
     }
 
@@ -424,7 +425,7 @@ public partial class obj_item_paper : obj_item
         // .. or if you cannot read
         if (Dm.truthy(user.is_blind()))
         {
-            to_chat(user, span_warning(I18n.T("You are blind and can't read anything!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_blind_and_cant_read_anything)));
             return UI_CLOSE;
         }
         if (!Dm.truthy(user.can_read(this)))
@@ -466,7 +467,7 @@ public partial class obj_item_paper : obj_item
     public virtual async DmTask<object> make_plane(mob_living user = null, Type plane_type = null)
     {
         plane_type ??= typeof(obj_item_paperplane);
-        loc.balloon_alert(user, I18n.T("folded into a plane"));
+        loc.balloon_alert(user, I18n.T(Tx.folded_into_a_plane));
         await user.temporarilyRemoveItemFromInventory(this);
         obj_item_paperplane new_plane = Dm.@new(plane_type, loc, this) as obj_item_paperplane;
         if (Dm.truthy(await user.Adjacent(new_plane)))
@@ -499,7 +500,7 @@ public partial class obj_item_paper : obj_item
                 return ITEM_INTERACT_BLOCKING;
             if (Dm.num(get_total_length()) >= MAX_PAPER_LENGTH)
             {
-                to_chat(user, span_warning(I18n.T("This sheet of paper is full!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_sheet_of_paper_is_full)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -514,13 +515,13 @@ public partial class obj_item_paper : obj_item
             {
                 //The paper's stampable window area is assumed approx 300x400
                 add_stamp(writing_stats["stamp_class"], rand(0, 300), rand(0, 400), rand(0, 360), writing_stats["stamp_icon_state"], stamp_icon: writing_stats["stamp_icon"]);
-                user.visible_message(span_notice(I18n.T("[] blindly stamps [] with \\the []!", user, this, tool)));
-                to_chat(user, span_notice(I18n.T("You stamp [] with \\the [] the best you can!", this, tool)));
+                user.visible_message(span_notice(I18n.T(Tx.blindly_stamps_with, user, this, tool)));
+                to_chat(user, span_notice(I18n.T(Tx.you_stamp_with_the_best_you_can, this, tool)));
                 playsound(this, Dm.resource("sound/items/handling/standard_stamp.ogg"), 50, vary: TRUE);
             }
             else
             {
-                to_chat(user, span_notice(I18n.T("You ready your stamp over the paper! ")));
+                to_chat(user, span_notice(I18n.T(Tx.you_ready_your_stamp_over_the_paper)));
                 await ui_interact(user);
             }
             return ITEM_INTERACT_SUCCESS;
@@ -545,8 +546,8 @@ public partial class obj_item_paper : obj_item
 
         add_stamp(writing_stats["stamp_class"], rand(1, 300), rand(1, 400), stamp_icon_state: writing_stats["stamp_icon_state"], stamp_icon: writing_stats["stamp_icon"]);
         user.visible_message(
-            span_notice(I18n.T("[] quickly stamps [] with [] without looking.", user, this, tool)),
-            span_notice(I18n.T("You quickly stamp [] with [] without looking.", this, tool)));
+            span_notice(I18n.T(Tx.quickly_stamps_with_without_looking, user, this, tool)),
+            span_notice(I18n.T(Tx.you_quickly_stamp_with_without_looking, this, tool)));
         playsound(this, Dm.resource("sound/items/handling/standard_stamp.ogg"), 50, vary: TRUE);
 
         return ITEM_INTERACT_BLOCKING; // Stop the UI from opening.
@@ -811,7 +812,7 @@ public partial class obj_item_paper : obj_item
                 DmList stamp_info = holding == null ? null : await holding.get_writing_implement_details() as DmList;
                 if (stamp_info == null || !Dm.eq(stamp_info["interaction_mode"], MODE_STAMPING))
                 {
-                    to_chat(this, span_warning(I18n.T("You can't stamp with the []!", holding))); // tg's own: told to the paper
+                    to_chat(this, span_warning(I18n.T(Tx.you_cant_stamp_with_the, holding))); // tg's own: told to the paper
                     return TRUE;
                 }
 
@@ -836,12 +837,12 @@ public partial class obj_item_paper : obj_item
 
                 if (LAZYLEN(raw_stamp_data) >= MAX_PAPER_STAMPS)
                 {
-                    to_chat(usr, pick(I18n.T("You try to stamp but you miss!"), I18n.T("There is nowhere else you can stamp!")));
+                    to_chat(usr, pick(I18n.T(Tx.you_try_to_stamp_but_you_miss), I18n.T(Tx.there_is_nowhere_else_you_can_stamp)));
                     return TRUE;
                 }
 
                 add_stamp(stamp_class, stamp_x, stamp_y, stamp_rotation, stamp_icon_state, stamp_icon);
-                user.visible_message(span_notice(I18n.T("[] stamps [] with \\the []!", user, this, holding.name)), span_notice(I18n.T("You stamp [] with \\the []!", this, holding.name)));
+                user.visible_message(span_notice(I18n.T(Tx.stamps_with, user, this, holding.name)), span_notice(I18n.T(Tx.you_stamp_with, this, holding.name)));
                 playsound(this, Dm.resource("sound/items/handling/standard_stamp.ogg"), 50, vary: TRUE);
 
                 update_appearance();
@@ -856,7 +857,7 @@ public partial class obj_item_paper : obj_item
 
                 if (this_input_length == 0)
                 {
-                    to_chat(user, pick(I18n.T("Writing block strikes again!"), I18n.T("You forgot to write anything!")));
+                    to_chat(user, pick(I18n.T(Tx.writing_block_strikes_again), I18n.T(Tx.you_forgot_to_write_anything)));
                     return TRUE;
                 }
 
@@ -904,7 +905,7 @@ public partial class obj_item_paper : obj_item
                 add_raw_text(paper_input, writing_implement_data["font"], writing_implement_data["color"], writing_implement_data["use_bold"], check_rights_for(user?.client, R_FUN));
 
                 log_paper(Dm.text("[] wrote to []: \"[]\"", key_name(user), name, paper_input));
-                to_chat(user, I18n.T("You have added to your paper masterpiece!"));
+                to_chat(user, I18n.T(Tx.you_have_added_to_your_paper_masterpiece));
 
                 await update_static_data_for_all_viewers();
                 update_appearance();

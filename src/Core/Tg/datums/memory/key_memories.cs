@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_memory_key_memories;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,15 +32,15 @@ public partial class datum_memory_key_account : datum_memory_key
     // tg: code/datums/memory/key_memories.dm:25
     public override object get_names()
     {
-        return Dm.list(I18n.T("The bank ID of [], [].", protagonist_name, remembered_id));
+        return Dm.list(I18n.T(Tx.the_bank_id_of, protagonist_name, remembered_id));
     }
 
     // tg: code/datums/memory/key_memories.dm:28
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] flexing their last brain cells, proudly showing their lucky numbers [].", protagonist_name, remembered_id),
-            I18n.T("[]. The numbers mason, what do they mean!?", remembered_id));
+            I18n.T(Tx.flexing_their_last_brain_cells_proudly_s, protagonist_name, remembered_id),
+            I18n.T(Tx.the_numbers_mason_what_do_they_mean, remembered_id));
     }
 }
 
@@ -62,15 +63,15 @@ public partial class datum_memory_key_captains_spare_code : datum_memory_key
     // tg: code/datums/memory/key_memories.dm:48
     public override object get_names()
     {
-        return Dm.list(I18n.T("The code to the golden safe on the bridge, [].", safe_code));
+        return Dm.list(I18n.T(Tx.the_code_to_the_golden_safe_on, safe_code));
     }
 
     // tg: code/datums/memory/key_memories.dm:51
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] struggling at a wall safe, until finally entering [].", protagonist_name, safe_code),
-            I18n.T("[][]. The numbers mason, what do they mean!?", safe_code, rand(0, 9)));
+            I18n.T(Tx.struggling_at_a_wall_safe_until_finally, protagonist_name, safe_code),
+            I18n.T(Tx.the_numbers_mason_what_do_they_mean_2, safe_code, rand(0, 9)));
     }
 }
 
@@ -93,15 +94,15 @@ public partial class datum_memory_key_nuke_code : datum_memory_key
     // tg: code/datums/memory/key_memories.dm:72
     public override object get_names()
     {
-        return Dm.list(I18n.T("[] learns the detonation codes for a nuclear weapon, [].", protagonist_name, nuclear_code));
+        return Dm.list(I18n.T(Tx.learns_the_detonation_codes_for_a_nuclea, protagonist_name, nuclear_code));
     }
 
     // tg: code/datums/memory/key_memories.dm:75
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("The number [] written on a sticky note with the words \"FOR SYNDICATE EYES ONLY\" scrawled next to it.", nuclear_code),
-            I18n.T("A piece of paper with the number [] being handed to [] from a figure in a blood-red MODsuit.", nuclear_code, protagonist_name));
+            I18n.T(Tx.the_number_written_on_a_sticky_note, nuclear_code),
+            I18n.T(Tx.a_piece_of_paper_with_the_number, nuclear_code, protagonist_name));
     }
 }
 
@@ -124,13 +125,13 @@ public partial class datum_memory_key_quirk_allergy : datum_memory_key
     // tg: code/datums/memory/key_memories.dm:96
     public override object get_names()
     {
-        return Dm.list(I18n.T("The [] allergy of [].", allergy_string, protagonist_name));
+        return Dm.list(I18n.T(Tx.the_allergy_of, allergy_string, protagonist_name));
     }
 
     // tg: code/datums/memory/key_memories.dm:99
     public override object get_starts()
     {
-        return Dm.list(I18n.T("[] sneezing after coming into contact with [].", protagonist_name, allergy_string));
+        return Dm.list(I18n.T(Tx.sneezing_after_coming_into_contact_with, protagonist_name, allergy_string));
     }
 }
 
@@ -153,16 +154,16 @@ public partial class datum_memory_key_quirk_heirloom : datum_memory_key
     // tg: code/datums/memory/key_memories.dm:116
     public override object get_names()
     {
-        return Dm.list(I18n.T("[]'s heirloom [].", protagonist_name, heirloom_name));
+        return Dm.list(I18n.T(Tx.s_heirloom, protagonist_name, heirloom_name));
     }
 
     // tg: code/datums/memory/key_memories.dm:119
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] being bequeathed the heirloom [] by a dear relative.", protagonist_name, heirloom_name),
-            I18n.T("[] discovering the heirloom [] in some long-forgotten boxes.", protagonist_name, heirloom_name),
-            I18n.T("[] stealing the heirloom [] from an undeserving family member.", protagonist_name, heirloom_name));
+            I18n.T(Tx.being_bequeathed_the_heirloom_by_a_dear, protagonist_name, heirloom_name),
+            I18n.T(Tx.discovering_the_heirloom_in_some_long_fo, protagonist_name, heirloom_name),
+            I18n.T(Tx.stealing_the_heirloom_from_an_undeservin, protagonist_name, heirloom_name));
     }
 }
 
@@ -185,22 +186,22 @@ public partial class datum_memory_key_quirk_smoker : datum_memory_key
     // tg: code/datums/memory/key_memories.dm:141
     public override object get_names()
     {
-        return Dm.list(I18n.T("[]'s addiction to [] cigarettes.", protagonist_name, preferred_brand));
+        return Dm.list(I18n.T(Tx.s_addiction_to_cigarettes, protagonist_name, preferred_brand));
     }
 
     // tg: code/datums/memory/key_memories.dm:144
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] cigarettes being plundered by [].", preferred_brand, protagonist_name),
-            I18n.T("[] buying a box of [] nicotine sticks.", protagonist_name, preferred_brand),
-            I18n.T("[] fiending for some [] ciggies.", protagonist_name, preferred_brand));
+            I18n.T(Tx.cigarettes_being_plundered_by, preferred_brand, protagonist_name),
+            I18n.T(Tx.buying_a_box_of_nicotine_sticks, protagonist_name, preferred_brand),
+            I18n.T(Tx.fiending_for_some_ciggies, protagonist_name, preferred_brand));
     }
 
     // tg: code/datums/memory/key_memories.dm:151
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] as they light another up.", memorizer, mood_verb));
+        return Dm.list(I18n.T(Tx.as_they_light_another_up, memorizer, mood_verb));
     }
 }
 
@@ -223,22 +224,22 @@ public partial class datum_memory_key_quirk_alcoholic : datum_memory_key
     // tg: code/datums/memory/key_memories.dm:169
     public override object get_names()
     {
-        return Dm.list(I18n.T("[]'s addiction to [] alcohol.", protagonist_name, preferred_brandy));
+        return Dm.list(I18n.T(Tx.s_addiction_to_alcohol, protagonist_name, preferred_brandy));
     }
 
     // tg: code/datums/memory/key_memories.dm:172
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] being downed by [].", preferred_brandy, protagonist_name),
-            I18n.T("[] buying a box of [] bottles.", protagonist_name, preferred_brandy),
-            I18n.T("[] fiending for some [].", protagonist_name, preferred_brandy));
+            I18n.T(Tx.being_downed_by, preferred_brandy, protagonist_name),
+            I18n.T(Tx.buying_a_box_of_bottles, protagonist_name, preferred_brandy),
+            I18n.T(Tx.fiending_for_some, protagonist_name, preferred_brandy));
     }
 
     // tg: code/datums/memory/key_memories.dm:179
     public override object get_moods()
     {
-        return Dm.list(I18n.T("[] [] as they drink some [].", memorizer, mood_verb, preferred_brandy));
+        return Dm.list(I18n.T(Tx.as_they_drink_some, memorizer, mood_verb, preferred_brandy));
     }
 }
 
@@ -263,15 +264,15 @@ public partial class datum_memory_key_traitor_uplink : datum_memory_key
     // tg: code/datums/memory/key_memories.dm:199
     public override object get_names()
     {
-        return Dm.list(I18n.T("[]'s equipment uplink in their [], opened via [].", protagonist_name, uplink_loc, uplink_code));
+        return Dm.list(I18n.T(Tx.s_equipment_uplink_in_their_opened_via, protagonist_name, uplink_loc, uplink_code));
     }
 
     // tg: code/datums/memory/key_memories.dm:202
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] punching in [] into their [].", protagonist_name, uplink_code, uplink_loc),
-            I18n.T("[] writing down [] with their [] besides them, so as to not forget it.", protagonist_name, uplink_code, uplink_loc));
+            I18n.T(Tx.punching_in_into_their, protagonist_name, uplink_code, uplink_loc),
+            I18n.T(Tx.writing_down_with_their_besides_them_so, protagonist_name, uplink_code, uplink_loc));
     }
 }
 
@@ -281,15 +282,15 @@ public partial class datum_memory_key_traitor_uplink_implant : datum_memory_key_
     // tg: code/datums/memory/key_memories.dm:210
     public override object get_names()
     {
-        return Dm.list(I18n.T("[]'s equipment uplink implanted into their body.", protagonist_name));
+        return Dm.list(I18n.T(Tx.s_equipment_uplink_implanted_into_their, protagonist_name));
     }
 
     // tg: code/datums/memory/key_memories.dm:213
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] being implanted by a scientist.", protagonist_name),
-            I18n.T("[] having surgery done on them by a scientist.", protagonist_name));
+            I18n.T(Tx.being_implanted_by_a_scientist, protagonist_name),
+            I18n.T(Tx.having_surgery_done_on_them_by_a, protagonist_name));
     }
 }
 
@@ -312,15 +313,15 @@ public partial class datum_memory_key_permabrig_crimes : datum_memory_key
     // tg: code/datums/memory/key_memories.dm:232
     public override object get_names()
     {
-        return Dm.list(I18n.T("[]'s crime of \"[]\".", protagonist_name, crimes));
+        return Dm.list(I18n.T(Tx.s_crime_of, protagonist_name, crimes));
     }
 
     // tg: code/datums/memory/key_memories.dm:235
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("[] being arrested by security for [].", protagonist_name, crimes),
-            I18n.T("[] committing the crimes of [].", protagonist_name, crimes));
+            I18n.T(Tx.being_arrested_by_security_for, protagonist_name, crimes),
+            I18n.T(Tx.committing_the_crimes_of, protagonist_name, crimes));
     }
 }
 
@@ -343,16 +344,16 @@ public partial class datum_memory_key_message_server_key : datum_memory_key
     // tg: code/datums/memory/key_memories.dm:254
     public override object get_names()
     {
-        return Dm.list(I18n.T("The daily message server key is []. Keep it a secret from the clown.", decrypt_key));
+        return Dm.list(I18n.T(Tx.the_daily_message_server_key_is_keep, decrypt_key));
     }
 
     // tg: code/datums/memory/key_memories.dm:257
     public override object get_starts()
     {
         return Dm.list(
-            I18n.T("A sticky note attached to a monitor with [] written on it.", decrypt_key),
-            I18n.T("Poly the parrot screaming \"[]!\" over and over again.", decrypt_key),
-            I18n.T("[] spilling coffee over the message monitor while typing [].", protagonist_name, decrypt_key));
+            I18n.T(Tx.a_sticky_note_attached_to_a_monitor, decrypt_key),
+            I18n.T(Tx.poly_the_parrot_screaming_over_and_over, decrypt_key),
+            I18n.T(Tx.spilling_coffee_over_the_message_monitor, protagonist_name, decrypt_key));
     }
 }
 

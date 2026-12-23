@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_types_mining;
 
 namespace Anomaly.Core.Tg;
 
@@ -151,13 +152,13 @@ public partial class obj_item_fish_boned : obj_item_fish
     public override async DmTask<object> get_health_warnings(mob user = null, float? always_deep = null)
     {
         await DmTask.CompletedTask;
-        return Dm.list(span_deadsay(I18n.T("It's bones.")));
+        return Dm.list(span_deadsay(I18n.T(Tx.its_bones)));
     }
 
     // tg: code/modules/fishing/fish/types/mining.dm:152
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] swallows [] whole! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.swallows_whole_it_looks_like_trying_to, user, this, user.p_theyre())));
         await forceMove(user);
         _addtimer(Dm.@new<datum_callback>(this, nameof(skeleton_appears), user), 2 * SECONDS, file: "code/modules/fishing/fish/types/mining.dm", line: 155);
         return MANUAL_SUICIDE_NONLETHAL; // chance not to die
@@ -166,7 +167,7 @@ public partial class obj_item_fish_boned : obj_item_fish
     // tg: code/modules/fishing/fish/types/mining.dm:158
     public virtual async DmTask skeleton_appears(mob_living user = null)
     {
-        user.visible_message(span_warning(I18n.T("[]'s skin melts off!", user)), span_boldwarning(I18n.T("Your skin melts off!")));
+        user.visible_message(span_warning(I18n.T(Tx.s_skin_melts_off, user)), span_boldwarning(I18n.T(Tx.your_skin_melts_off)));
         await user.spawn_gibs();
         await user.drop_everything(del_on_drop: FALSE, force: FALSE, del_if_nodrop: FALSE);
         user.set_species(typeof(datum_species_skeleton));
@@ -194,7 +195,7 @@ public partial class obj_item_fish_lavaloop : obj_item_fish
             typeof(datum_component_throwbonus_on_windup),
             Dm.named("maximum_bonus", maximum_bonus),
             Dm.named("windup_increment_speed", 2),
-            Dm.named("throw_text", I18n.T("starts cooking in your hands, it may explode soon!")),
+            Dm.named("throw_text", I18n.T(Tx.starts_cooking_in_your_hands_it_may)),
             Dm.named("pass_maximum_callback", Dm.@new<datum_callback>(this, nameof(explode_on_user))),
             Dm.named("apply_bonus_callback", Dm.@new<datum_callback>(this, nameof(on_fish_land))),
             Dm.named("sound_on_success", Dm.resource("sound/items/weapons/parry.ogg")),
@@ -221,7 +222,7 @@ public partial class obj_item_fish_lavaloop : obj_item_fish
         obj_item_bodypart_arm active_arm = user.get_active_hand() as obj_item_bodypart_arm;
         if (active_arm != null)
             await active_arm.dismember();
-        to_chat(user, span_warning(I18n.T("[] explodes!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.explodes, this)));
         playsound(this, Dm.resource("sound/effects/explosion/explosion1.ogg"), 40, TRUE);
         await user.flash_act(1, 1);
         qdel(this);

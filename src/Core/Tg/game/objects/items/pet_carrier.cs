@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_pet_carrier;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,15 +57,15 @@ public partial class obj_item_pet_carrier : obj_item
         if (Dm.truthy(length(occupants)))
         {
             foreach (object V in Dm.each(occupants))
-                dot.Add(span_notice(I18n.T("It has [] inside.", V)));
+                dot.Add(span_notice(I18n.T(Tx.it_has_inside, V)));
         }
         else
-            dot.Add(span_notice(I18n.T("It has nothing inside.")));
+            dot.Add(span_notice(I18n.T(Tx.it_has_nothing_inside)));
 
         // At some point these need to be converted to contextual screentips
-        dot.Add(span_notice(I18n.T("Activate it in your hand to [] its door. Click-drag onto floor to release its occupants.", Dm.truthy(open) ? "close" : "open")));
+        dot.Add(span_notice(I18n.T(Tx.activate_it_in_your_hand_to_its, Dm.truthy(open) ? "close" : "open")));
         if (!Dm.truthy(open) && Dm.truthy(allows_locking))
-            dot.Add(span_notice(I18n.T("Alt-click to [] its door.", Dm.truthy(locked) ? "unlock" : "lock")));
+            dot.Add(span_notice(I18n.T(Tx.alt_click_to_its_door, Dm.truthy(locked) ? "unlock" : "lock")));
         return dot;
     }
 
@@ -73,7 +74,7 @@ public partial class obj_item_pet_carrier : obj_item
     {
         if (Dm.truthy(open))
         {
-            to_chat(user, span_notice(I18n.T("You close []'s door.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_close_s_door, this)));
             playsound(user, close_sound, 50, TRUE);
             open = FALSE;
         }
@@ -81,10 +82,10 @@ public partial class obj_item_pet_carrier : obj_item
         {
             if (Dm.truthy(locked))
             {
-                to_chat(user, span_warning(I18n.T("[] is locked!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_locked, this)));
                 return null;
             }
-            to_chat(user, span_notice(I18n.T("You open []'s door.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_open_s_door, this)));
             playsound(user, open_sound, 50, TRUE);
             open = TRUE;
         }
@@ -98,7 +99,7 @@ public partial class obj_item_pet_carrier : obj_item
         if (Dm.truthy(open) || !Dm.truthy(allows_locking))
             return CLICK_ACTION_BLOCKING;
         locked = Dm.truthy(locked) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("You flip the lock switch [].", Dm.truthy(locked) ? "down" : "up")));
+        to_chat(user, span_notice(I18n.T(Tx.you_flip_the_lock_switch, Dm.truthy(locked) ? "down" : "up")));
         if (Dm.truthy(locked))
             playsound(user, Dm.resource("sound/machines/airlock/boltsdown.ogg"), 30, TRUE);
         else
@@ -114,7 +115,7 @@ public partial class obj_item_pet_carrier : obj_item
             return NONE;
         if (!Dm.truthy(open))
         {
-            to_chat(user, span_warning(I18n.T("You need to open []'s door!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_open_s_door, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         mob_living target = interacting_with as mob_living;
@@ -123,17 +124,17 @@ public partial class obj_item_pet_carrier : obj_item
             if (ishuman(target))
             {
                 if (HAS_TRAIT(target, TRAIT_CATLIKE_INSTINCT))
-                    to_chat(user, span_warning(I18n.T("You'd need a lot of catnip and treats, plus maybe a laser pointer, for that to work.")));
+                    to_chat(user, span_warning(I18n.T(Tx.youd_need_a_lot_of_catnip_and)));
                 else
-                    to_chat(user, span_warning(I18n.T("Humans, generally, do not fit into pet carriers.")));
+                    to_chat(user, span_warning(I18n.T(Tx.humans_generally_do_not_fit_into_pet)));
             }
             else
-                to_chat(user, span_warning(I18n.T("You get the feeling [] isn't meant for a [].", target, name)));
+                to_chat(user, span_warning(I18n.T(Tx.you_get_the_feeling_isnt_meant_for, target, name)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (user == target)
         {
-            to_chat(user, span_warning(I18n.T("Why would you ever do that?")));
+            to_chat(user, span_warning(I18n.T(Tx.why_would_you_ever_do_that)));
             return ITEM_INTERACT_BLOCKING;
         }
         await load_occupant(user, target);
@@ -145,13 +146,13 @@ public partial class obj_item_pet_carrier : obj_item
     {
         if (Dm.truthy(open))
         {
-            loc.visible_message(span_notice(I18n.T("[] climbs out of []!", user, this)), span_warning(I18n.T("[] jumps out of []!", user, this)));
+            loc.visible_message(span_notice(I18n.T(Tx.climbs_out_of, user, this)), span_warning(I18n.T(Tx.jumps_out_of, user, this)));
             await remove_occupant(user);
             return null;
         }
         else if (!Dm.truthy(locked))
         {
-            loc.visible_message(span_notice(I18n.T("[] pushes open the door to []!", user, this)), span_warning(I18n.T("[] pushes open the door of []!", user, this)));
+            loc.visible_message(span_notice(I18n.T(Tx.pushes_open_the_door_to, user, this)), span_warning(I18n.T(Tx.pushes_open_the_door_of, user, this)));
             open = TRUE;
             update_appearance();
             return null;
@@ -167,24 +168,24 @@ public partial class obj_item_pet_carrier : obj_item
         user.change_next_special_move(CLICK_CD_BREAKOUT);
         if (Dm.num(user.mob_size) <= MOB_SIZE_SMALL)
         {
-            to_chat(user, span_notice(I18n.T("You poke a limb through []'s bars and start fumbling for the lock switch... (This will take some time.)", this)));
-            to_chat(loc, span_warning(I18n.T("You see [] reach through the bars and fumble for the lock switch!", user)));
+            to_chat(user, span_notice(I18n.T(Tx.you_poke_a_limb_through_s_bars, this)));
+            to_chat(loc, span_warning(I18n.T(Tx.you_see_reach_through_the_bars_and, user)));
             if (!Dm.truthy(await do_after(user, rand(300, 400), user)) || Dm.truthy(open) || !Dm.truthy(locked) || !Dm.@in(user, occupants))
                 return null;
-            loc.visible_message(span_warning(I18n.T("[] flips the lock switch on [] by reaching through!", user, this)), null, null, null, user);
-            to_chat(user, span_bolddanger(I18n.T("Bingo! The lock pops open!")));
+            loc.visible_message(span_warning(I18n.T(Tx.flips_the_lock_switch_on_by_reaching, user, this)), null, null, null, user);
+            to_chat(user, span_bolddanger(I18n.T(Tx.bingo_the_lock_pops_open)));
             locked = FALSE;
             playsound(this, Dm.resource("sound/machines/airlock/boltsup.ogg"), 30, TRUE);
             update_appearance();
         }
         else
         {
-            loc.visible_message(span_warning(I18n.T("[] starts rattling as something pushes against the door!", this)), null, null, null, user);
-            to_chat(user, span_notice(I18n.T("You start pushing out of []... (This will take about 20 seconds.)", this)));
+            loc.visible_message(span_warning(I18n.T(Tx.starts_rattling_as_something_pushes_agai, this)), null, null, null, user);
+            to_chat(user, span_notice(I18n.T(Tx.you_start_pushing_out_of_this_will, this)));
             if (!Dm.truthy(await do_after(user, 20 * SECONDS, user)) || Dm.truthy(open) || !Dm.truthy(locked) || !Dm.@in(user, occupants))
                 return null;
-            loc.visible_message(span_warning(I18n.T("[] shoves out of []!", user, this)), null, null, null, user);
-            to_chat(user, span_notice(I18n.T("You shove open []'s door against the lock's resistance and fall out!", this)));
+            loc.visible_message(span_warning(I18n.T(Tx.shoves_out_of, user, this)), null, null, null, user);
+            to_chat(user, span_notice(I18n.T(Tx.you_shove_open_s_door_against_the, this)));
             locked = FALSE;
             open = TRUE;
             update_appearance();
@@ -219,7 +220,7 @@ public partial class obj_item_pet_carrier : obj_item
     {
         if (isopenturf(over_atom) && Dm.truthy(open) && Dm.truthy(length(occupants)))
         {
-            user.visible_message(span_notice(I18n.T("[] unloads [].", user, this)), span_notice(I18n.T("You unload [] onto [].", this, over_atom)));
+            user.visible_message(span_notice(I18n.T(Tx.unloads, user, this)), span_notice(I18n.T(Tx.you_unload_onto, this, over_atom)));
             foreach (object V in Dm.each(occupants.Copy()))
                 await remove_occupant(V as mob_living, over_atom as turf);
         }
@@ -249,12 +250,12 @@ public partial class obj_item_pet_carrier : obj_item
 
         if (!Dm.truthy(locked))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(open) ? I18n.T("Close door") : I18n.T("Open door");
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(open) ? I18n.T(Tx.close_door) : I18n.T(Tx.open_door);
             return TRUE;
         }
         if (Dm.truthy(allows_locking))
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.truthy(locked) ? I18n.T("Unlock door") : I18n.T("Lock door");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.truthy(locked) ? I18n.T(Tx.unlock_door) : I18n.T(Tx.lock_door);
             return TRUE;
         }
         return dot;
@@ -265,22 +266,22 @@ public partial class obj_item_pet_carrier : obj_item
     {
         if (pet_carrier_full())
         {
-            to_chat(user, span_warning(I18n.T("[] is already carrying too much!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_carrying_too_much, this)));
             return;
         }
-        user.visible_message(span_notice(I18n.T("[] starts loading [] into [].", user, target, this)), span_notice(I18n.T("You start loading [] into []...", target, this)), null, null, target);
-        to_chat(target, span_userdanger(I18n.T("[] starts loading you into [] [].", user, user.p_their(), name)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_loading_into, user, target, this)), span_notice(I18n.T(Tx.you_start_loading_into, target, this)), null, null, target);
+        to_chat(target, span_userdanger(I18n.T(Tx.starts_loading_you_into, user, user.p_their(), name)));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target)))
             return;
         if (Dm.@in(target, occupants))
             return;
         if (pet_carrier_full()) //Run the checks again, just in case
         {
-            to_chat(user, span_warning(I18n.T("[] is already carrying too much!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_carrying_too_much, this)));
             return;
         }
-        user.visible_message(span_notice(I18n.T("[] loads [] into []!", user, target, this)), span_notice(I18n.T("You load [] into [].", target, this)), null, null, target);
-        to_chat(target, span_userdanger(I18n.T("[] loads you into [] [].", user, user.p_their(), name)));
+        user.visible_message(span_notice(I18n.T(Tx.loads_into, user, target, this)), span_notice(I18n.T(Tx.you_load_into, target, this)), null, null, target);
+        to_chat(target, span_userdanger(I18n.T(Tx.loads_you_into, user, user.p_their(), name)));
         await add_occupant(target);
     }
 

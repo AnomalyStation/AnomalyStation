@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_minebots_minebot_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_action_cooldown_mob_cooldown_minedrone : datum_action
     public override async DmTask<object> Activate(atom target = null)
     {
         await owner.set_light_on(Dm.truthy(owner.light_on) ? FALSE : TRUE);
-        owner.balloon_alert(owner, I18n.T("lights []!", Dm.truthy(owner.light_on) ? "on" : "off"));
+        owner.balloon_alert(owner, I18n.T(Tx.lights, Dm.truthy(owner.light_on) ? "on" : "off"));
         return null;
     }
 
@@ -44,7 +45,7 @@ public partial class datum_action_cooldown_mob_cooldown_minedrone_dump_ore : dat
             return TRUE;
 
         if (Dm.truthy(feedback))
-            owner.balloon_alert(owner, I18n.T("no ore!"));
+            owner.balloon_alert(owner, I18n.T(Tx.no_ore));
         return FALSE;
     }
 
@@ -83,7 +84,7 @@ public partial class datum_action_cooldown_mob_cooldown_minedrone_toggle_meson_v
             REMOVE_TRAIT(owner, TRAIT_MESON_VISION, ACTION_TRAIT);
         }
 
-        to_chat(owner, span_notice(I18n.T("You toggle your meson vision [].", had_trait ? "off" : "on")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_toggle_your_meson_vision, had_trait ? "off" : "on")));
         return null;
     }
 }
@@ -101,7 +102,7 @@ public partial class datum_action_cooldown_mob_cooldown_missile_launcher : datum
         if (Dm.truthy(lavaland_equipment_pressure_check(get_turf(owner))))
             return TRUE;
         if (Dm.truthy(feedback))
-            owner.balloon_alert(owner, I18n.T("cant be used here!"));
+            owner.balloon_alert(owner, I18n.T(Tx.cant_be_used_here));
         return FALSE;
     }
 
@@ -148,7 +149,7 @@ public partial class datum_action_cooldown_mob_cooldown_drop_landmine : datum_ac
         if (Dm.truthy(lavaland_equipment_pressure_check(get_turf(owner))))
             return TRUE;
         if (Dm.truthy(feedback))
-            owner.balloon_alert(owner, I18n.T("cant be used here!"));
+            owner.balloon_alert(owner, I18n.T(Tx.cant_be_used_here));
         return FALSE;
     }
 

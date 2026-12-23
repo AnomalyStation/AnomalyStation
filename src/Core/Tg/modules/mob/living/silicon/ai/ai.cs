@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,24 +74,24 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             Waiting.NoSleep(target_ai.mind.transfer_to(this));
             if (Dm.truthy(is_antag()))
             {
-                to_chat(this, span_userdanger(I18n.T("You have been installed as an AI! ")));
-                to_chat(this, span_danger(I18n.T("You must obey your silicon laws above all else. Your objectives will consider you to be dead.")));
+                to_chat(this, span_userdanger(I18n.T(Tx.you_have_been_installed_as_an_ai)));
+                to_chat(this, span_danger(I18n.T(Tx.you_must_obey_your_silicon_laws_above)));
             }
             mind.has_ever_been_ai = TRUE;
         }
         else if (Dm.truthy(target_ai.ckey))
             PossessByPlayer(target_ai.ckey);
 
-        to_chat(this, span_bold(I18n.T("You are playing the station's AI. The AI cannot move, but can interact with many objects while viewing them (through cameras).")));
-        to_chat(this, span_bold(I18n.T("To look at other parts of the station, click on yourself to get a camera menu.")));
-        to_chat(this, span_bold(I18n.T("While observing through a camera, you can use most (networked) devices which you can see, such as computers, APCs, intercoms, doors, etc.")));
-        to_chat(this, I18n.T("To use something, simply click on it."));
-        to_chat(this, I18n.T("For department channels, use the following say commands:"));
-        to_chat(this, I18n.T(":o - AI Private, :c - Command, :s - Security, :e - Engineering, :u - Supply, :v - Service, :m - Medical, :n - Science, :h - Holopad."));
+        to_chat(this, span_bold(I18n.T(Tx.you_are_playing_the_stations_ai_the)));
+        to_chat(this, span_bold(I18n.T(Tx.to_look_at_other_parts_of_the)));
+        to_chat(this, span_bold(I18n.T(Tx.while_observing_through_a_camera_you_can)));
+        to_chat(this, I18n.T(Tx.to_use_something_simply_click_on_it));
+        to_chat(this, I18n.T(Tx.for_department_channels_use_the_followin));
+        to_chat(this, I18n.T(Tx.o_ai_private_c_command_s_security));
 
         Waiting.Detach(show_laws());
 
-        to_chat(this, span_bold(I18n.T("These laws may be changed by other players, random events, or by you becoming malfunctioning.")));
+        to_chat(this, span_bold(I18n.T(Tx.these_laws_may_be_changed_by_other)));
 
         job = "AI";
 
@@ -198,7 +199,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                 if (Dm.truthy(user.keys_held["Ctrl"])) //do we assign a new hotkey?
                 {
                     cam_hotkeys[hotkey] = eyeobj.loc;
-                    to_chat(this, I18n.T("Location saved to Camera Group [].", hotkey));
+                    to_chat(this, I18n.T(Tx.location_saved_to_camera_group, hotkey));
                     return;
                 }
                 if (Dm.truthy(cam_hotkeys[hotkey])) //if this is false, no hotkey for this slot exists.
@@ -345,7 +346,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     {
         if (Dm.truthy(incapacitated))
         {
-            to_chat(this, span_warning(I18n.T("You cannot access the core display controls in your current state.")));
+            to_chat(this, span_warning(I18n.T(Tx.you_cannot_access_the_core_display_contr)));
             return;
         }
 
@@ -367,7 +368,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     {
         if (Dm.truthy(incapacitated))
         {
-            to_chat(this, span_warning(I18n.T("You cannot access the status display controls in your current state.")));
+            to_chat(this, span_warning(I18n.T(Tx.you_cannot_access_the_status_display_con)));
             return;
         }
 
@@ -415,7 +416,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     {
         if (Dm.truthy(control_disabled))
         {
-            to_chat(usr, span_warning(I18n.T("Wireless control is disabled!")));
+            to_chat(usr, span_warning(I18n.T(Tx.wireless_control_is_disabled)));
             return;
         }
 
@@ -534,14 +535,14 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         {
             if (battery < 50)
             {
-                to_chat(this, span_warning(I18n.T("Insufficient backup power!")));
+                to_chat(this, span_warning(I18n.T(Tx.insufficient_backup_power)));
                 return;
             }
             battery = battery - 50;
-            to_chat(this, span_notice(I18n.T("You route power from your backup battery to move the bolts.")));
+            to_chat(this, span_notice(I18n.T(Tx.you_route_power_from_your_backup_battery)));
         }
         flip_anchored();
-        to_chat(this, I18n.T("<b>You are now []anchored.</b>", Dm.truthy(is_anchored) ? "" : "un"));
+        to_chat(this, I18n.T(Tx.you_are_now_anchored, Dm.truthy(is_anchored) ? "" : "un"));
     }
 
     // tg: code/modules/mob/living/silicon/ai/ai.dm:396
@@ -615,7 +616,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         {
             if (apc_override == null)
             {
-                to_chat(this, span_notice(I18n.T("APC backdoor is no longer available.")));
+                to_chat(this, span_notice(I18n.T(Tx.apc_backdoor_is_no_longer_available)));
                 return null;
             }
             await apc_override.ui_interact(this);
@@ -650,7 +651,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                 eyeobj.setLoc(Holopad);
             }
             else
-                to_chat(this, span_notice(I18n.T("Unable to locate the holopad.")));
+                to_chat(this, span_notice(I18n.T(Tx.unable_to_locate_the_holopad)));
         }
         if (Dm.truthy(href_list["project_to_holopad"]))
         {
@@ -661,7 +662,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                 await Holopad.attack_ai_secondary(this); //may as well recycle
             }
             else
-                to_chat(this, span_notice(I18n.T("Unable to project to the holopad.")));
+                to_chat(this, span_notice(I18n.T(Tx.unable_to_project_to_the_holopad)));
         }
         if (Dm.truthy(href_list["ai_take_control"])) //Mech domination
         {
@@ -684,17 +685,17 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
             if (controlled_equipment != null)
             {
-                to_chat(this, span_warning(I18n.T("You are already loaded into an onboard computer!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_are_already_loaded_into_an_onboard)));
                 return null;
             }
             if (!SScameras.is_visible_by_cameras(M))
             {
-                to_chat(this, span_warning(I18n.T("Exosuit is no longer near active cameras.")));
+                to_chat(this, span_warning(I18n.T(Tx.exosuit_is_no_longer_near_active_cameras)));
                 return null;
             }
             if (!isturf(loc))
             {
-                to_chat(this, span_warning(I18n.T("You aren't in your core!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_arent_in_your_core)));
                 return null;
             }
             if (M != null)
@@ -755,7 +756,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         else if (SScameras.is_visible_by_cameras(turf_check))
             await call_bot(turf_check);
         else
-            to_chat(this, span_danger(I18n.T("Selected location is not visible.")));
+            to_chat(this, span_danger(I18n.T(Tx.selected_location_is_not_visible)));
     }
 
     // tg: code/modules/mob/living/silicon/ai/ai.dm:536
@@ -866,7 +867,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                 }
             }
         }
-        to_chat(this, span_notice(I18n.T("Switched to the \"[]\" camera network.", uppertext(chosen ?? Dm.str(old_network?.Join(", "))))));
+        to_chat(this, span_notice(I18n.T(Tx.switched_to_the_camera_network, uppertext(chosen ?? Dm.str(old_network?.Join(", "))))));
     }
 //End of code by Mord_Sith
 
@@ -974,7 +975,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
         if (!Dm.truthy(camera_light_on))
         {
-            to_chat(this, I18n.T("Camera lights deactivated."));
+            to_chat(this, I18n.T(Tx.camera_lights_deactivated));
             // DEVIATION(DV1113): free eyes and lenses may share the same physical lamp.
             SetSingleCameraLight(null);
             return;
@@ -982,7 +983,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
         light_cameras();
 
-        to_chat(this, I18n.T("Camera lights activated."));
+        to_chat(this, I18n.T(Tx.camera_lights_activated));
     }
 
     // Allows AIs to turn their hologram instead on alt-move
@@ -1047,7 +1048,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         if (Dm.truthy(incapacitated))
             return;
 
-        to_chat(this, I18n.T("Accessing Subspace Transceiver control..."));
+        to_chat(this, I18n.T(Tx.accessing_subspace_transceiver_control));
         if (radio != null)
             await (radio as obj_item_radio).interact(this);
     }
@@ -1081,13 +1082,13 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             return null;
         if (!Dm.truthy(can_be_carded))
         {
-            user.balloon_alert(user, I18n.T("transfer failed!"));
+            user.balloon_alert(user, I18n.T(Tx.transfer_failed));
             return null;
         }
         disconnect_shell(); //If the AI is controlling a borg, force the player back to core!
         if (mind == null)
         {
-            user.balloon_alert(user, I18n.T("no intelligence detected!")); // average tg coder am i right
+            user.balloon_alert(user, I18n.T(Tx.no_intelligence_detected)); // average tg coder am i right
             return null;
         }
         ShutOffDoomsdayDevice();
@@ -1098,8 +1099,8 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         radio_enabled = FALSE; //No talking on the built-in radio for you either!
         await forceMove(card);
         card.AI = this;
-        to_chat(this, I18n.T("You have been downloaded to a mobile storage device. Remote device connection severed."));
-        to_chat(user, Dm.text("[]: [] ([].exe) removed from host terminal and stored within local memory.", span_boldnotice(I18n.T("Transfer successful")), name, rand(1000, 9999)));
+        to_chat(this, I18n.T(Tx.you_have_been_downloaded_to_a_mobile));
+        to_chat(user, Dm.text("[]: [] ([].exe) removed from host terminal and stored within local memory.", span_boldnotice(I18n.T(Tx.transfer_successful)), name, rand(1000, 9999)));
         return null;
     }
 
@@ -1108,7 +1109,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     {
         if (Dm.truthy(control_disabled))
         {
-            to_chat(this, span_warning(I18n.T("You can't do that right now!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_cant_do_that_right_now)));
             return FALSE;
         }
         return can_see(target) && Dm.truthy(await base.can_perform_action(target, action_bitflags)) ? TRUE : FALSE; //stop AIs from leaving windows open and using then after they lose vision
@@ -1195,8 +1196,8 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             stack_trace(Dm.text("Attempted to give malf AI malf picker to \\[[]\\], who already has a malf picker.", this), "code/modules/mob/living/silicon/ai/ai.dm", 896);
             return;
         }
-        to_chat(this, I18n.T("In the top left corner of the screen you will find the Malfunction Modules button, where you can purchase various abilities, from upgraded surveillance to station ending doomsday devices."));
-        to_chat(this, I18n.T("You are also capable of hacking APCs, which grants you more points to spend on your Malfunction powers. The drawback is that a hacked APC will give you away if spotted by the crew. Hacking an APC takes 60 seconds."));
+        to_chat(this, I18n.T(Tx.in_the_top_left_corner_of_the));
+        to_chat(this, I18n.T(Tx.you_are_also_capable_of_hacking_apcs));
         await view_core(); //A BYOND bug requires you to be viewing your core before your verbs update
         malf_picker = Dm.@new<datum_module_picker>();
         modules_action = Dm.@new<datum_action_innate_choose_modules>(malf_picker);
@@ -1277,13 +1278,13 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
         if (apc == null || QDELETED(apc) || Dm.truthy(Dm.bitand(apc.machine_stat, BROKEN)))
         {
-            to_chat(this, span_danger(I18n.T("Hack aborted. The designated APC no longer exists on the power network.")));
+            to_chat(this, span_danger(I18n.T(Tx.hack_aborted_the_designated_apc_no_longe)));
             playsound(get_turf(this), "sound/machines/buzz/buzz-two.ogg", 50, TRUE, ignore_walls: FALSE);
             return;
         }
         if (Dm.truthy(apc.aidisabled))
         {
-            to_chat(this, span_danger(I18n.T("Hack aborted. [] is no longer responding to our systems.", apc)));
+            to_chat(this, span_danger(I18n.T(Tx.hack_aborted_is_no_longer_responding_to, apc)));
             playsound(get_turf(this), "sound/machines/buzz/buzz-sigh.ogg", 50, TRUE, ignore_walls: FALSE);
             return;
         }
@@ -1303,7 +1304,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         }
         if (apc.malfai != null) // another malf hacked this one; counter-hack!
         {
-            to_chat(apc.malfai, span_warning(I18n.T("An adversarial subroutine has counter-hacked []!", apc)));
+            to_chat(apc.malfai, span_warning(I18n.T(Tx.an_adversarial_subroutine_has_counter_ha, apc)));
             Dm.remove(ref apc.malfai.hacked_apcs, apc);
         }
         apc.malfai = this;
@@ -1314,7 +1315,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         apc.set_hacked_hud();
         Dm.append(ref hacked_apcs, apc);
         playsound(get_turf(this), "sound/machines/ding.ogg", 50, TRUE, ignore_walls: FALSE);
-        to_chat(this, I18n.T("Hack complete. [] is now under your exclusive control.", apc));
+        to_chat(this, I18n.T(Tx.hack_complete_is_now_under_your_exclusiv, apc));
     }
 
     // tg: code/modules/mob/living/silicon/ai/ai.dm:985  GAME_VERB_DESC(/mob/living/silicon/ai, deploy_to_shell, "Deploy to Shell", ...): the verb proc
@@ -1336,7 +1337,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             return;
         if (Dm.truthy(control_disabled))
         {
-            to_chat(this, span_warning(I18n.T("Wireless networking module is offline.")));
+            to_chat(this, span_warning(I18n.T(Tx.wireless_networking_module_is_offline)));
             return;
         }
 
@@ -1350,7 +1351,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
 
         if (!Dm.truthy(LAZYLEN(possible)))
         {
-            to_chat(this, I18n.T("No usable AI shell beacons detected."));
+            to_chat(this, I18n.T(Tx.no_usable_ai_shell_beacons_detected));
             return;
         }
 
@@ -1377,7 +1378,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     {
         if (deployed_shell != null) //Forcibly call back AI in event of things such as damage, EMP or power loss.
         {
-            to_chat(this, span_danger(I18n.T("Your remote connection has been reset!")));
+            to_chat(this, span_danger(I18n.T(Tx.your_remote_connection_has_been_reset)));
             Waiting.NoSleep(deployed_shell.undeploy());
         }
         diag_hud_set_deployed();
@@ -1408,7 +1409,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     public override async DmTask<object> up()
     {
         if (Dm.truthy(await eyeobj.zMove(UP, z_move_flags: ZMOVE_FEEDBACK)))
-            to_chat(this, span_notice(I18n.T("You move upwards.")));
+            to_chat(this, span_notice(I18n.T(Tx.you_move_upwards)));
         return null;
     }
 
@@ -1416,7 +1417,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     public override async DmTask<object> down()
     {
         if (Dm.truthy(await eyeobj.zMove(DOWN, z_move_flags: ZMOVE_FEEDBACK)))
-            to_chat(this, span_notice(I18n.T("You move down.")));
+            to_chat(this, span_notice(I18n.T(Tx.you_move_down)));
         return null;
     }
 
@@ -1443,7 +1444,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     {
         DmList cameras = SScameras.get_available_camera_by_tag_list(network);
         // DEVIATION(DV1113): keep normal list jumps and make lens mode explicitly reversible.
-        string mode = _lens == null ? I18n.T("Look through a camera…") : I18n.T("Return to free eye");
+        string mode = _lens == null ? I18n.T(Tx.look_through_a_camera) : I18n.T(Tx.return_to_free_eye);
         while (Dm.@in(mode, cameras))
             mode += " ·";
         var previous = _lens;
@@ -1592,7 +1593,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         if (Dm.truthy(user.combat_mode))
             return NONE;
 
-        to_chat(this, span_danger(I18n.T("CORE TAMPERING DETECTED!")));
+        to_chat(this, span_danger(I18n.T(Tx.core_tampering_detected)));
         return NONE;
     }
 
@@ -1600,14 +1601,14 @@ public partial class mob_living_silicon_ai : mob_living_silicon
     public virtual object on_core_take_damage(datum source = null, object damage_taken = null, params object[] __extra)
     {
         if (Dm.num(damage_taken) > 0)
-            to_chat(this, span_danger(I18n.T("CORE DAMAGE DETECTED!")));
+            to_chat(this, span_danger(I18n.T(Tx.core_damage_detected)));
         return NONE;
     }
 
     // tg: code/modules/mob/living/silicon/ai/ai.dm:1209
     public virtual void on_core_destroyed(datum source = null, object damage_flag = null)
     {
-        to_chat(this, span_danger(I18n.T("Your core has been destroyed!")));
+        to_chat(this, span_danger(I18n.T(Tx.your_core_has_been_destroyed)));
         ShutOffDoomsdayDevice();
         break_core_link();
     }
@@ -1767,14 +1768,14 @@ public partial class datum_action_innate_core_return : datum_action_innate
     {
         if (owner.loc is not obj_machinery_power_apc apc)
         {
-            to_chat(owner, span_notice(I18n.T("You are already in your Main Core.")));
+            to_chat(owner, span_notice(I18n.T(Tx.you_are_already_in_your_main_core)));
             return null;
         }
         if ((owner as mob_living_silicon_ai)?.linked_core != null)
             await apc.malfvacate();
         else
         {
-            to_chat(owner, span_danger(I18n.T("Linked core not detected!")));
+            to_chat(owner, span_danger(I18n.T(Tx.linked_core_not_detected)));
             return null;
         }
         qdel(this);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_training_machine;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,7 +106,7 @@ public partial class obj_structure_training_machine : obj_structure
             return dot;
         if (Dm.truthy(moving) && Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            visible_message(span_warning(I18n.T("The []'s control panel fizzles slightly.", this)));
+            visible_message(span_warning(I18n.T(Tx.the_s_control_panel_fizzles_slightly, this)));
             return dot;
         }
         switch (action as string)
@@ -156,12 +157,12 @@ public partial class obj_structure_training_machine : obj_structure
 
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            to_chat(user, span_warning(I18n.T("The toolbox is somehow stuck on! It won't budge!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_toolbox_is_somehow_stuck_on_it)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         await attach_item(tool);
-        to_chat(user, span_notice(I18n.T("You attach \\the [] to the training device.", attached_item)));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_to_the_training_device, attached_item)));
         playsound(this, SFX_RUSTLE, 50, TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -246,10 +247,10 @@ public partial class obj_structure_training_machine : obj_structure
             return NONE;
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            to_chat(user, span_warning(I18n.T("The toolbox is somehow stuck on! It won't budge!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_toolbox_is_somehow_stuck_on_it)));
             return CLICK_ACTION_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You remove \\the [] from the training device.", attached_item)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_from_the_training_device, attached_item)));
         await remove_attached_item(user);
         playsound(this, SFX_RUSTLE, 50, TRUE);
         return CLICK_ACTION_SUCCESS;
@@ -277,7 +278,7 @@ public partial class obj_structure_training_machine : obj_structure
     // tg: code/game/objects/structures/training_machine.dm:212
     public virtual async DmTask stop_moving(object message = null)
     {
-        message ??= I18n.T("Ending training simulation.");
+        message ??= I18n.T(Tx.ending_training_simulation);
         moving = FALSE;
         starting_turf = null;
         await say(message);
@@ -295,7 +296,7 @@ public partial class obj_structure_training_machine : obj_structure
     {
         moving = TRUE;
         starting_turf = get_turf(this);
-        await say(I18n.T("Beginning training simulation."));
+        await say(I18n.T(Tx.beginning_training_simulation));
         playsound(this, Dm.resource("sound/machines/beep/triple_beep.ogg"), 50, FALSE);
         START_PROCESSING(SSfastprocess, this);
     }
@@ -324,7 +325,7 @@ public partial class obj_structure_training_machine : obj_structure
         {
             target_position = Waiting.NoSleep(find_target_position()) as turf;
             if (target_position == null)
-                Waiting.NoSleep(stop_moving(I18n.T("ERROR! Cannot calculate suitable movement path.")));
+                Waiting.NoSleep(stop_moving(I18n.T(Tx.error_cannot_calculate_suitable_movement)));
         }
         turf nextStep = get_step_towards(this, target_position) as turf;
         if (!Dm.truthy(Waiting.NoSleep(Move(nextStep, get_dir(this, nextStep)))))
@@ -429,7 +430,7 @@ public partial class obj_structure_training_machine : obj_structure
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         await remove_attached_item(throwing: TRUE); //Toss out the old attached item!
         await attach_item(Dm.@new<obj_item_storage_toolbox_syndicate>(this));
-        to_chat(user, span_warning(I18n.T("You override the training machine's safety protocols, and activate its realistic combat feature. A toolbox pops out of a slot on the top.")));
+        to_chat(user, span_warning(I18n.T(Tx.you_override_the_training_machines_safet)));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         add_overlay("evil_trainer");
         return TRUE;
@@ -441,12 +442,12 @@ public partial class obj_structure_training_machine : obj_structure
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         object has_buckled_mob = has_buckled_mobs();
         if (Dm.truthy(has_buckled_mob))
-            Dm.append(dot, span_notice(I18n.T("<b>Alt-Click to unbuckle \\the []</b>", buckled_mobs[1])));
+            Dm.append(dot, span_notice(I18n.T(Tx.alt_click_to_unbuckle, buckled_mobs[1])));
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            Dm.append(dot, span_warning(I18n.T("It has a dangerous-looking toolbox attached to it, and the control panel is smoking sightly...")));
+            Dm.append(dot, span_warning(I18n.T(Tx.it_has_a_dangerous_looking_toolbox_attac)));
         else if (!Dm.truthy(has_buckled_mob) && attached_item != null) //Can't removed the syndicate toolbox!
-            Dm.append(dot, span_notice(I18n.T("<b>Alt-Click to remove \\the []</b>", attached_item)));
-        Dm.append(dot, span_notice(I18n.T("<b>Click to open control interface.</b>")));
+            Dm.append(dot, span_notice(I18n.T(Tx.alt_click_to_remove, attached_item)));
+        Dm.append(dot, span_notice(I18n.T(Tx.click_to_open_control_interface)));
         return dot;
     }
 }
@@ -517,7 +518,7 @@ public partial class obj_item_training_toolbox : obj_item
     // tg: code/game/objects/structures/training_machine.dm:407
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        to_chat(user, span_notice(I18n.T("You push the 'Lap' button on the toolbox's display.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_push_the_lap_button_on_the)));
         lap_hits = Dm.num(Dm.initial(this, nameof(lap_hits)));
         return CLICK_ACTION_SUCCESS;
     }
@@ -528,14 +529,14 @@ public partial class obj_item_training_toolbox : obj_item
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         if (!in_range(this, user) && !isobserver(user))
         {
-            Dm.append(dot, span_notice(I18n.T("You can see a display on the back. You'll need to get closer to read it, though.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.you_can_see_a_display_on_the)));
             return dot;
         }
-        Dm.append(dot, span_notice(I18n.T("A display on the back reads:")));
-        Dm.append(dot, span_notice(I18n.T("Total Hits: <b>[]</b>", total_hits)));
+        Dm.append(dot, span_notice(I18n.T(Tx.a_display_on_the_back_reads)));
+        Dm.append(dot, span_notice(I18n.T(Tx.total_hits, total_hits)));
         if (lap_hits != total_hits)
-            Dm.append(dot, span_notice(I18n.T("Current Lap: <b>[]</b>", lap_hits)));
-        Dm.append(dot, span_notice(I18n.T("<b>Alt-Click to 'Lap' the hit counter.</b>")));
+            Dm.append(dot, span_notice(I18n.T(Tx.current_lap, lap_hits)));
+        Dm.append(dot, span_notice(I18n.T(Tx.alt_click_to_lap_the_hit_counter)));
         return dot;
     }
 }

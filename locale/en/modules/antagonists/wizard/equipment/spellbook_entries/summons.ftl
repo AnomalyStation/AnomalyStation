@@ -1,0 +1,10 @@
+whisper-a-secret-truth-to-drive-your = Whisper a secret truth to drive your victims to madness
+whispers-of-madness = Whispers of Madness
+choose-a-spell-or-item-to-grant = Choose a spell (or item) to grant to everyone...
+wizardly-teaching = Wizardly Teaching
+someones-already-cast = Someone's already cast { $a1 }!
+shame = Shame
+you-cant-afford-to-grant-everyone-points = You can't afford to grant everyone { $a1 }! ({ $a2 } points needed)
+gamble-has-no-eligible-perks-to-teach = Gamble has no eligible perks to teach.
+you-have-granted-everyone-the-power-of = You have granted everyone the power of { $a1 }!
+you-have-taught-everyone-the-ways-of = You have taught everyone the ways of { $a1 }!

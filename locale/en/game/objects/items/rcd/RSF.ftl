@@ -1,0 +1,10 @@
+it-currently-holds = It currently holds { $a1 }/{ $a2 } { $a3 }.
+cant-hold-any-more = \The { $a1 } can't hold any more { $a2 }!
+now-holds = \The { $a1 } now holds { $a2 }/{ $a3 } { $a4 }.
+text = { $a1 } { $a2 }...
+you-do-not-have-enough-power-to = You do not have enough power to use { $a1 }.
+doesnt-have-enough-left = \The { $a1 } doesn't have enough { $a2 } left.
+reagent-safety-checker-shorted-out = reagent safety checker shorted out
+reagent-safety-checker-reset = reagent safety checker reset
+cookie-synthesizer-hacked = Cookie Synthesizer hacked.
+cookie-synthesizer-reset = Cookie Synthesizer reset.

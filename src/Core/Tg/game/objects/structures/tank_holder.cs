@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_tank_holder;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,14 +53,14 @@ public partial class obj_structure_tank_holder : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It is <b>bolted</b> to the floor.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_bolted_to_the_floor)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("The <i>bolts</i> on the bottom are unsecured.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_bolts_on_the_bottom_are_unsecured)));
         if (Dm.truthy(tank))
-            Dm.append(ref dot, span_notice(I18n.T("It is holding \\a [].", tank)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_holding, tank)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It is empty.")));
-        Dm.append(ref dot, span_notice(I18n.T("It is held together by some <b>screws</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_empty)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_held_together_by_some_screws)));
         return dot;
     }
 
@@ -72,7 +73,7 @@ public partial class obj_structure_tank_holder : obj_structure
 
         if (!Dm.truthy(tool.SEND_SIGNAL(COMSIG_CONTAINER_TRY_ATTACH, Dm.list(tool, this, user))))
         {
-            to_chat(user, span_warning(I18n.T("[] does not fit in [].", tool, this)));
+            to_chat(user, span_warning(I18n.T(Tx.does_not_fit_in, tool, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -85,11 +86,11 @@ public partial class obj_structure_tank_holder : obj_structure
         if (Dm.truthy(user.combat_mode))
             return NONE;
 
-        to_chat(user, span_notice(Dm.truthy(anchored) ? I18n.T("You begin to unwrench [].", this) : I18n.T("You begin to wrench [].", this)));
+        to_chat(user, span_notice(Dm.truthy(anchored) ? I18n.T(Tx.you_begin_to_unwrench, this) : I18n.T(Tx.you_begin_to_wrench, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 20, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(Dm.truthy(anchored) ? I18n.T("You successfully unwrench [].", this) : I18n.T("You successfully wrench [].", this)));
+        to_chat(user, span_notice(Dm.truthy(anchored) ? I18n.T(Tx.you_successfully_unwrench, this) : I18n.T(Tx.you_successfully_wrench, this)));
         await set_anchored(!Dm.truthy(anchored) ? TRUE : FALSE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -129,7 +130,7 @@ public partial class obj_structure_tank_holder : obj_structure
         if (!Dm.truthy(await Adjacent(user)) || issilicon(user))
             return await base.attack_hand(user, modifiers, __extra);
         obj_item held = (obj_item)tank;
-        to_chat(user, span_notice(I18n.T("You take [] from [].", held, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_take_from, held, this)));
         add_fingerprint(user);
         held.add_fingerprint(user);
         await user.put_in_hands(held);

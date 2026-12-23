@@ -1,0 +1,14 @@
+has-no-key-inserted = { $a1 } has no key inserted!
+you-cannot-operate-right-now = You cannot operate { $a1 } right now!
+you-cant-seem-to-manage-that-while = You can't seem to manage that while unable to stand up enough to move { $a1 }...
+you-cant-seem-to-hold-onto-to = You can't seem to hold onto { $a1 } to move it...
+falls-off = { $a1 } falls off \the { $a2 }.
+you-slip-off-as-your-body-slumps = You slip off \the { $a1 } as your body slumps!
+you-cannot-operate-right-now-2 = You cannot operate \the { $a1 } right now!
+you-fall-off-while-trying-to-operate = You fall off \the { $a1 } while trying to operate it while unable to stand!
+you-cant-seem-to-manage-that-while-2 = You can't seem to manage that while unable to stand up enough to move \the { $a1 }...
+you-fall-off-while-trying-to-operate-2 = You fall off \the { $a1 } while trying to operate it without being able to hold on!
+you-cant-seem-to-hold-onto-to-2 = You can't seem to hold onto \the { $a1 } to move it...
+can-not-go-onto = \The { $a1 } can not go onto { $a2 }!
+going-slow-and-nice-at-speed-will = Going slow and nice at { $a1 } speed will prevent crashing into things.
+sputters-and-refuses-to-move = { $a1 } sputters and refuses to move!

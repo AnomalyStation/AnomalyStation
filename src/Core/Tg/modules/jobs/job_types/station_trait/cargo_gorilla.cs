@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_station_trait_cargo_gorilla;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,8 +51,8 @@ public partial class datum_job_cargo_gorilla : datum_job
         gorilla_id.set_account(bank_account);
         await spawned.put_in_hands(gorilla_id, del_on_fail: TRUE);
 
-        to_chat(spawned, span_boldnotice(I18n.T("You are Cargorilla, a pacifist friend of the station and carrier of freight.")));
-        to_chat(spawned, span_notice(I18n.T("You can pick up crates by clicking on them, and drop them by clicking on the ground.")));
+        to_chat(spawned, span_boldnotice(I18n.T(Tx.you_are_cargorilla_a_pacifist_friend_of)));
+        to_chat(spawned, span_notice(I18n.T(Tx.you_can_pick_up_crates_by_clicking)));
         LAZYADD(ref spawned.mind.special_roles, "Cargorilla");
     }
 }

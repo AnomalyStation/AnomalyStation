@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_skills_gaming;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class datum_skill_gaming : datum_skill
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        levelUpMessages[1] = span_nicegreen(I18n.T("I'm starting to get a hang of the controls of these games..."));
-        levelUpMessages[4] = span_nicegreen(I18n.T("I'm starting to pick up the meta of these arcade games. If I were to minmax the optimal strat and accentuate my playstyle around well-refined tech..."));
-        levelUpMessages[6] = span_nicegreen(I18n.T("Through incredible determination and effort, I've reached the peak of my [] abilities. I wonder how I can become any more powerful... Maybe gamer fuel would actually help me play better..?", name));
+        levelUpMessages[1] = span_nicegreen(I18n.T(Tx.im_starting_to_get_a_hang_of));
+        levelUpMessages[4] = span_nicegreen(I18n.T(Tx.im_starting_to_pick_up_the_meta));
+        levelUpMessages[6] = span_nicegreen(I18n.T(Tx.through_incredible_determination_and_eff, name));
     }
 }

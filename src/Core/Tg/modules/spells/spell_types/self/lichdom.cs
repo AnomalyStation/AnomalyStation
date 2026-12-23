@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_lichdom;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_action_cooldown_spell_lichdom : datum_action_cooldown
         if (!Dm.truthy(await is_valid_target(owner)))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("You don't have a soul to bind!")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_dont_have_a_soul_to_bind)));
             return FALSE;
         }
         return TRUE;
@@ -39,27 +40,27 @@ public partial class datum_action_cooldown_spell_lichdom : datum_action_cooldown
             return null;
         if (HAS_TRAIT(marked_item, TRAIT_NODROP))
         {
-            to_chat(caster, span_warning(I18n.T("[] is stuck to your hand - it wouldn't be a wise idea to place your soul into it.", marked_item)));
+            to_chat(caster, span_warning(I18n.T(Tx.is_stuck_to_your_hand_it_wouldnt, marked_item)));
             return null;
         }
         if (Dm.truthy(Dm.bitand(marked_item.SEND_SIGNAL(COMSIG_ITEM_IMBUE_SOUL, Dm.list(marked_item, this, caster)), COMPONENT_BLOCK_IMBUE)))
         {
-            to_chat(caster, span_warning(I18n.T("[] is not suitable for emplacement of your fragile soul.", marked_item)));
+            to_chat(caster, span_warning(I18n.T(Tx.is_not_suitable_for_emplacement_of_your, marked_item)));
             return null;
         }
 
         var result = await base.cast(cast_on);
         playsound(caster, Dm.resource("sound/effects/pope_entry.ogg"), 100);
-        to_chat(caster, span_green(I18n.T("You begin to focus your very being into []...", marked_item)));
+        to_chat(caster, span_green(I18n.T(Tx.you_begin_to_focus_your_very_being, marked_item)));
         if (!Dm.truthy(await do_after(caster, 5 * SECONDS, target: marked_item, timed_action_flags: IGNORE_HELD_ITEM)))
         {
-            to_chat(caster, span_warning(I18n.T("Your soul snaps back to your body as you stop ensouling []!", marked_item)));
+            to_chat(caster, span_warning(I18n.T(Tx.your_soul_snaps_back_to_your_body, marked_item)));
             return result;
         }
 
         await marked_item.AddComponent(typeof(datum_component_phylactery), caster.mind);
         caster.set_species(typeof(datum_species_skeleton));
-        to_chat(caster, span_userdanger(I18n.T("With a hideous feeling of emptiness you watch in horrified fascination as skin sloughs off bone! Blood boils, nerves disintegrate, eyes boil in their sockets! As your organs crumble to dust in your fleshless chest you come to terms with your choice. You're a lich!")));
+        to_chat(caster, span_userdanger(I18n.T(Tx.with_a_hideous_feeling_of_emptiness_you)));
         if (caster is mob_living_carbon carbon && carbon.get_organ_slot(ORGAN_SLOT_BRAIN) is obj_item_organ_brain lich_brain)
         {
             lich_brain.organ_flags = Dm.bitand(lich_brain.organ_flags, ~ORGAN_VITAL);

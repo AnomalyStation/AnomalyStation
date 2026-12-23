@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_instruments_songs__song;
 
 namespace Anomaly.Core.Tg;
 
@@ -133,13 +134,13 @@ public partial class datum_song : datum
             return;
         if (!Dm.truthy(using_instrument?.ready()))
         {
-            to_chat(user, span_warning(I18n.T("An error has occured with []. Please reset the instrument.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.an_error_has_occured_with_please_reset, this)));
             return;
         }
         compile_chords();
         if (Dm.length(compiled_chords) == 0)
         {
-            to_chat(user, span_warning(I18n.T("Song is empty.")));
+            to_chat(user, span_warning(I18n.T(Tx.song_is_empty)));
             return;
         }
         playing = TRUE;

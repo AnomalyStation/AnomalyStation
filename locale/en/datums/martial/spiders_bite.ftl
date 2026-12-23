@@ -1,0 +1,4 @@
+knocks-s-out-of-hands-with-a = { $a1 } knocks { $a2 }'s { $a3 } out of { $a4 } hands with a kick!
+you-channel-the-flow-of-gravity-and = You channel the flow of gravity and knock { $a1 }'s { $a2 } out of { $a3 } hands with a kick!
+you-hear-a-thud-followed-by-a = You hear a thud, followed by a clatter.
+you-retreat-inward-and-recall-the-spider = <b><i>You retreat inward and recall the Spider Clan's techniques...</i></b>{"\u000A"}&bull; Remember, <b>Many Legged Spider</b>: Unarmed attacks against staggered opponents will always be kicks - granting you greater accuracy and damage.{"\u000A"}&bull; Remember, <b>Jump and Climb</b>: Right clicking on throw mode will perform a tackle which is far far less likely to fail.{"\u000A"}&bull; Remember, <b>Flow of Gravity</b>: Kicking opponents will have a chance to knock their weapons to the floor. The chance increases for each sequential kick.{"\u000A"}&bull; Remember, <b>Wrap in Web</b>: Your grabs will be harder to escape from.

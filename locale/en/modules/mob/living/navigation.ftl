@@ -1,0 +1,17 @@
+navigation-path-removed = navigation path removed
+busy-navigating = busy navigating!
+navigation-on-cooldown = navigation on cooldown!
+above = { $a1 } (Above)
+below = { $a1 } (Below)
+nearest-way-down = Nearest Way Down
+nearest-way-up = Nearest Way Up
+no-navigation-signals = no navigation signals!
+select-a-location = Select a location
+navigate = Navigate
+there = there
+up = up
+down = down
+cant-find-ladder-or-staircase-going = can't find ladder or staircase going { $a1 }!
+failed-to-begin-navigation = failed to begin navigation!
+no-valid-path-with-current-access = no valid path with current access!
+navigation-path-created = navigation path created

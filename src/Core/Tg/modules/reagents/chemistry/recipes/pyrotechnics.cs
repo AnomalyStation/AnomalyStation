@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_recipes_pyrotechnics;
 
 namespace Anomaly.Core.Tg;
 
@@ -198,7 +199,7 @@ public partial class datum_chemical_reaction_reagent_explosion_holyboom : datum_
                     deity = GLOB.deity;
                 else
                     deity = "Christ";
-                to_chat(ghostie, span_userdanger(I18n.T("The power of [] compels you!", deity)));
+                to_chat(ghostie, span_userdanger(I18n.T(Tx.the_power_of_compels_you, deity)));
                 await ghostie.apply_status_effect(typeof(datum_status_effect_incapacitating_paralyzed_revenant), 2 * SECONDS);
                 await ghostie.apply_status_effect(typeof(datum_status_effect_revenant_revealed), 10 * SECONDS);
                 await ghostie.adjust_brute_loss(50);
@@ -207,7 +208,7 @@ public partial class datum_chemical_reaction_reagent_explosion_holyboom : datum_
             {
                 if (Dm.truthy(IS_CULTIST(evil_motherfucker)) || HAS_TRAIT(evil_motherfucker, TRAIT_EVIL))
                 {
-                    to_chat(evil_motherfucker, span_userdanger(I18n.T("The divine explosion sears you!")));
+                    to_chat(evil_motherfucker, span_userdanger(I18n.T(Tx.the_divine_explosion_sears_you)));
                     await evil_motherfucker.Paralyze(40);
                     await evil_motherfucker.adjust_fire_stacks(5);
                     evil_motherfucker.ignite_mob();

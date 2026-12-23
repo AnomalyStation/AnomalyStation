@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_scrolls;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_item_teleportation_scroll : obj_item
         uses--;
         if (uses > 0)
             return;
-        to_chat(cast_on, span_warning(I18n.T("[] runs out of uses and crumbles to dust!", this)));
+        to_chat(cast_on, span_warning(I18n.T(Tx.runs_out_of_uses_and_crumbles_to, this)));
         qdel(this);
     }
 
@@ -42,7 +43,7 @@ public partial class obj_item_teleportation_scroll : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (uses > 0)
-            Dm.append(ref dot, I18n.T("It has [] use\\s remaining.", uses));
+            Dm.append(ref dot, I18n.T(Tx.it_has_use_remaining, uses));
         return dot;
     }
 
@@ -63,7 +64,7 @@ public partial class obj_item_teleportation_scroll : obj_item
         var teleport = Dm.locate<datum_action_cooldown_spell_teleport_area_teleport_wizard_scroll>(actions);
         if (teleport == null)
         {
-            to_chat(user, span_warning(I18n.T("[] seems to be a faulty teleportation scroll, and has no magic associated.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.seems_to_be_a_faulty_teleportation_scrol, this)));
             return dot;
         }
         if (!Dm.truthy(await teleport.Activate(user)))

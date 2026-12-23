@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_maintenance_camera;
 
 namespace Anomaly.Core.Tg;
 
@@ -207,7 +208,7 @@ public partial class datum_computer_file_program_maintenance_camera : datum_comp
             await user.put_in_hands(new_photo);
             playsound(computer.physical, Dm.resource("sound/machines/printer.ogg"), 100, TRUE);
             computer.stored_paper = Dm.num(computer.stored_paper) - 1;
-            computer.visible_message(span_notice(I18n.T("\\The [] prints out a paper.", computer)));
+            computer.visible_message(span_notice(I18n.T(Tx.prints_out_a_paper, computer)));
             return TRUE;
         }
         return dot;

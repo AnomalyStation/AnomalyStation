@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_mobs_chase_target;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_action_cooldown_mob_cooldown_chase_target : datum_act
     {
         if (target is mob_living living_mob && living_mob.stat == DEAD)
             return;
-        owner.visible_message(span_boldwarning(I18n.T("[] charges!", owner)));
+        owner.visible_message(span_boldwarning(I18n.T(Tx.charges, owner)));
         owner.SpinAnimation(speed: 20, loops: 3, parallel: FALSE);
         if (ishostile(owner))
         {

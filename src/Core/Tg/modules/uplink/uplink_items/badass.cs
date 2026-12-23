@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_uplink_uplink_items_badass;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,9 +25,9 @@ public partial class datum_uplink_item_badass_balloon : datum_uplink_item_badass
             return null;
 
         notify_ghosts(
-            I18n.T("[] has purchased a BADASS Syndicate Balloon!", user.real_name),
+            I18n.T(Tx.has_purchased_a_badass_syndicate_balloon, user.real_name),
             source: dot as atom,
-            header: I18n.T("What are they THINKING?"));
+            header: I18n.T(Tx.what_are_they_thinking));
         return dot;
     }
 }

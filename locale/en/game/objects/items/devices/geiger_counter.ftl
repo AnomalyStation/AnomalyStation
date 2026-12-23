@@ -1,0 +1,16 @@
+alt-click-it-to-clear-stored-radiation = Alt-click it to clear stored radiation levels.
+ambient-radiation-level-count-reports-th = Ambient radiation level count reports that all is well.
+ambient-radiation-levels-slightly-above = Ambient radiation levels slightly above average.
+ambient-radiation-levels-above-average = Ambient radiation levels above average.
+ambient-radiation-levels-highly-above-av = Ambient radiation levels highly above average.
+ambient-radiation-levels-reaching-critic = Ambient radiation levels reaching critical level!
+switch = switch { $a1 }
+on = on
+off = off
+scans-with = { $a1 } scans { $a2 } with { $a3 }.
+you-scan-s-radiation-levels-with = You scan { $a1 }'s radiation levels with { $a2 }...
+is-free-of-radioactive-contamination = { $a1 } { $a2 } is free of radioactive contamination.
+subject = Subject
+target = Target
+must-be-on-to-reset-its-radiation = { $a1 } must be on to reset its radiation level!
+you-flush-s-radiation-counts-resetting-i = You flush { $a1 }'s radiation counts, resetting it to normal.

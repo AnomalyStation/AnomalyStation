@@ -1,0 +1,12 @@
+the-status-display-reads-maximum-range-u = The status display reads: Maximum range: <b>{ $a1 }</b> units.
+saved-to-buffer = saved to buffer
+error-launchpad-not-operative-make-sure = ERROR: Launchpad not operative. Make sure the launchpad is ready and powered.
+error-launchpad-busy = ERROR: Launchpad busy.
+error-launchpad-not-operative-heavy-area = ERROR: Launchpad not operative. Heavy area shielding makes teleporting impossible.
+starts-closing = { $a1 } starts closing { $a2 }...
+you-start-closing = You start closing { $a1 }...
+you-link-to = You link { $a1 } to { $a2 }.
+projects-a-display-onto-your-retina = { $a1 } projects a display onto your retina.
+error-launchpad-not-responding-check-lau = ERROR: Launchpad not responding. Check launchpad integrity.
+are-you-sure = Are you sure?
+unlink-launchpad = Unlink Launchpad

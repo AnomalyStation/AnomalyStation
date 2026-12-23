@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_knives;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,9 +19,9 @@ public partial class obj_item_knife : obj_item
     // tg: code/game/objects/items/weaponry/melee/knives.dm:66
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(pick(span_suicide(I18n.T("[] is slitting [] wrists with \\the []! It looks like [] trying to commit suicide.", user, user.p_their(), this, user.p_theyre())),
-            span_suicide(I18n.T("[] is slitting [] throat with \\the []! It looks like [] trying to commit suicide.", user, user.p_their(), this, user.p_theyre())),
-            span_suicide(I18n.T("[] is slitting [] stomach open with \\the []! It looks like [] trying to commit seppuku.", user, user.p_their(), this, user.p_theyre()))));
+        user.visible_message(pick(span_suicide(I18n.T(Tx.is_slitting_wrists_with_it_looks_like, user, user.p_their(), this, user.p_theyre())),
+            span_suicide(I18n.T(Tx.is_slitting_throat_with_it_looks_like, user, user.p_their(), this, user.p_theyre())),
+            span_suicide(I18n.T(Tx.is_slitting_stomach_open_with_it_looks, user, user.p_their(), this, user.p_theyre()))));
         await DmTask.CompletedTask;
         return BRUTELOSS;
     }
@@ -236,7 +237,7 @@ public partial class obj_item_switchblade : obj_item
     // tg: code/game/objects/items/weaponry/melee/knives.dm:409
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is slitting [] own throat with []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_slitting_own_throat_with_it_looks, user, user.p_their(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 }
@@ -247,7 +248,7 @@ public partial class obj_item_knife_shiv_carrot : obj_item_knife_shiv
     // tg: code/game/objects/items/weaponry/melee/knives.dm:329
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] forcefully drives \\the [] into [] eye! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.forcefully_drives_into_eye_it_looks_like, user, this, user.p_their(), user.p_theyre())));
         await DmTask.CompletedTask;
         return BRUTELOSS;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_skill_learning_skill_station;
 
 namespace Anomaly.Core.Tg;
 
@@ -144,7 +145,7 @@ public partial class obj_machinery_skill_station : obj_machinery
             return NONE;
         if (inserted_skillchip != null)
         {
-            to_chat(user, span_notice(I18n.T("There's already a skillchip inside.")));
+            to_chat(user, span_notice(I18n.T(Tx.theres_already_a_skillchip_inside)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -201,10 +202,10 @@ public partial class obj_machinery_skill_station : obj_machinery
         mob_living_carbon carbon_occupant = occupant as mob_living_carbon;
         object implant_msg = await carbon_occupant.implant_skillchip(inserted_skillchip, FALSE);
         if (Dm.truthy(implant_msg))
-            to_chat(carbon_occupant, span_notice(I18n.T("Operation failed! []", implant_msg)));
+            to_chat(carbon_occupant, span_notice(I18n.T(Tx.operation_failed, implant_msg)));
         else
         {
-            to_chat(carbon_occupant, span_notice(I18n.T("Operation complete!")));
+            to_chat(carbon_occupant, span_notice(I18n.T(Tx.operation_complete)));
             inserted_skillchip = null;
         }
 
@@ -220,7 +221,7 @@ public partial class obj_machinery_skill_station : obj_machinery
 
         if (Dm.truthy(to_be_removed.is_on_cooldown()))
         {
-            to_chat(occupant, span_notice(I18n.T("DANGER! Operation cannot be completed, removal is unsafe.")));
+            to_chat(occupant, span_notice(I18n.T(Tx.danger_operation_cannot_be_completed_rem)));
             throw Dm.CRASH(Dm.text("Unusual error - [] attempted to start removal of [] when the interface state should not have allowed it.", usr, to_be_removed), "code/modules/library/skill_learning/skill_station.dm", 142);
         }
 
@@ -241,19 +242,19 @@ public partial class obj_machinery_skill_station : obj_machinery
 
         if (Dm.truthy(to_be_removed.is_on_cooldown()))
         {
-            to_chat(carbon_occupant, span_notice(I18n.T("Safety mechanisms activated! Skillchip cannot be safely removed.")));
+            to_chat(carbon_occupant, span_notice(I18n.T(Tx.safety_mechanisms_activated_skillchip_ca)));
             return;
         }
 
         if (carbon_occupant is not mob_living_carbon)
         {
-            to_chat(carbon_occupant, span_notice(I18n.T("Occupant does not appear to be a carbon-based lifeform!")));
+            to_chat(carbon_occupant, span_notice(I18n.T(Tx.occupant_does_not_appear_to_be_a)));
             return;
         }
 
         if (!Dm.truthy(await carbon_occupant.remove_skillchip(to_be_removed)))
         {
-            to_chat(carbon_occupant, span_notice(I18n.T("Failed to remove skillchip!")));
+            to_chat(carbon_occupant, span_notice(I18n.T(Tx.failed_to_remove_skillchip)));
             return;
         }
 
@@ -262,7 +263,7 @@ public partial class obj_machinery_skill_station : obj_machinery
         else
             qdel(to_be_removed);
 
-        to_chat(carbon_occupant, span_notice(I18n.T("Operation complete!")));
+        to_chat(carbon_occupant, span_notice(I18n.T(Tx.operation_complete)));
     }
 
     // tg: code/modules/library/skill_learning/skill_station.dm:175
@@ -272,13 +273,13 @@ public partial class obj_machinery_skill_station : obj_machinery
 
         if (Dm.truthy(to_be_toggled.is_on_cooldown()))
         {
-            to_chat(carbon_occupant, span_notice(I18n.T("Safety mechanisms activated! Skillchip cannot be safely modified.")));
+            to_chat(carbon_occupant, span_notice(I18n.T(Tx.safety_mechanisms_activated_skillchip_ca_2)));
             return;
         }
 
         if (carbon_occupant is not mob_living_carbon)
         {
-            to_chat(carbon_occupant, span_notice(I18n.T("Occupant does not appear to be a carbon-based lifeform!")));
+            to_chat(carbon_occupant, span_notice(I18n.T(Tx.occupant_does_not_appear_to_be_a)));
             return;
         }
 
@@ -286,14 +287,14 @@ public partial class obj_machinery_skill_station : obj_machinery
         {
             object active_msg = await to_be_toggled.try_deactivate_skillchip(FALSE, FALSE);
             if (Dm.truthy(active_msg))
-                to_chat(carbon_occupant, span_notice(I18n.T("Failed to deactivate skillchip! []", active_msg)));
+                to_chat(carbon_occupant, span_notice(I18n.T(Tx.failed_to_deactivate_skillchip, active_msg)));
             return;
         }
 
         // This code will fire when to_be_toggled.active is FALSE
         object active_msg__1 = await to_be_toggled.try_activate_skillchip(FALSE, FALSE);
         if (Dm.truthy(active_msg__1))
-            to_chat(carbon_occupant, span_notice(I18n.T("Failed to activate skillchip! []", active_msg__1)));
+            to_chat(carbon_occupant, span_notice(I18n.T(Tx.failed_to_activate_skillchip, active_msg__1)));
     }
 
     // tg: code/modules/library/skill_learning/skill_station.dm:197
@@ -332,7 +333,7 @@ public partial class obj_machinery_skill_station : obj_machinery
         // If there's no occupant, we don't need to worry about what skillchips are in their brain.
         if (carbon_occupant == null)
         {
-            dot["error"] = I18n.T("No valid occupant detected. Please consult nearest medical practitioner.");
+            dot["error"] = I18n.T(Tx.no_valid_occupant_detected_please_consul);
             dot["current"] = null;
             dot["complexity_used"] = null;
             dot["complexity_max"] = null;
@@ -346,7 +347,7 @@ public partial class obj_machinery_skill_station : obj_machinery
         // If there's no brain, we don't need to worry either.
         if (QDELETED(occupant_brain))
         {
-            dot["error"] = I18n.T("Brain not detected. Please consult nearest medical practitioner.");
+            dot["error"] = I18n.T(Tx.brain_not_detected_please_consult_neares);
             dot["current"] = null;
             dot["complexity_used"] = null;
             dot["complexity_max"] = null;
@@ -415,7 +416,7 @@ public partial class obj_machinery_skill_station : obj_machinery
             }
             if (inserted_skillchip != null)
             {
-                to_chat(occupant, span_notice(I18n.T("You eject the skillchip.")));
+                to_chat(occupant, span_notice(I18n.T(Tx.you_eject_the_skillchip)));
                 mob_living_carbon_human H = occupant as mob_living_carbon_human;
                 await H.put_in_hands(inserted_skillchip);
                 inserted_skillchip = null;

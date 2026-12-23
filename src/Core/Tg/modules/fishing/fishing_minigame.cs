@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fishing_minigame;
 
 namespace Anomaly.Core.Tg;
 
@@ -161,7 +162,7 @@ public partial class datum_fishing_challenge : datum
     [SignalHandler]
     public virtual void on_spot_gone(datum source = null)
     {
-        send_alert(I18n.T("fishing spot gone!"));
+        send_alert(I18n.T(Tx.fishing_spot_gone));
         interrupt();
     }
 
@@ -201,7 +202,7 @@ public partial class datum_fishing_challenge : datum
         await user.add_mood_event("fishing", typeof(datum_mood_event_fishing));
         RegisterSignal(user, COMSIG_MOB_CLICKON, nameof(handle_click));
         start_baiting_phase();
-        to_chat(user, span_notice(I18n.T("You start fishing...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_fishing)));
         playsound(location, Dm.resource("sound/effects/splash.ogg"), 100);
     }
 
@@ -235,7 +236,7 @@ public partial class datum_fishing_challenge : datum
         @float.spin_ready = FALSE;
         @float.update_appearance(UPDATE_OVERLAYS);
         set_lure_timers();
-        send_alert(I18n.T("spun"));
+        send_alert(I18n.T(Tx.spun));
     }
 
     // tg: code/modules/fishing/fishing_minigame.dm:270
@@ -243,7 +244,7 @@ public partial class datum_fishing_challenge : datum
     {
         if (phase != WAIT_PHASE)
             return;
-        send_alert(I18n.T("miss!"));
+        send_alert(I18n.T(Tx.miss));
         start_baiting_phase(TRUE); //Add in another 3 to 5 seconds for not spinning the lure.
     }
 
@@ -253,7 +254,7 @@ public partial class datum_fishing_challenge : datum
     {
         fishing_line = null;
         ///The float may be out of sight if the user has moed around a corner, so the message should be displayed over him instead.
-        user.balloon_alert(user, Dm.truthy(user.is_holding(used_rod)) ? I18n.T("line snapped") : I18n.T("rod dropped"));
+        user.balloon_alert(user, Dm.truthy(user.is_holding(used_rod)) ? I18n.T(Tx.line_snapped) : I18n.T(Tx.rod_dropped));
         interrupt();
     }
 
@@ -263,7 +264,7 @@ public partial class datum_fishing_challenge : datum
     {
         if (!Dm.truthy(Waiting.NoSleep(location.IsReachableBy(user))))
         {
-            user.balloon_alert(user, I18n.T("too far!"));
+            user.balloon_alert(user, I18n.T(Tx.too_far));
             interrupt();
         }
     }
@@ -274,7 +275,7 @@ public partial class datum_fishing_challenge : datum
     {
         if (Dm.truthy(completed)) //the rod was dropped and therefore challenge already completed.
             return;
-        user.balloon_alert(user, I18n.T("hands blocked!"));
+        user.balloon_alert(user, I18n.T(Tx.hands_blocked));
         interrupt();
     }
 
@@ -284,7 +285,7 @@ public partial class datum_fishing_challenge : datum
     {
         if (Dm.truthy(completed)) //we already won/lost
             return;
-        user.balloon_alert(user, I18n.T("interrupted!"));
+        user.balloon_alert(user, I18n.T(Tx.interrupted));
         interrupt();
     }
 
@@ -309,12 +310,12 @@ public partial class datum_fishing_challenge : datum
             {
                 if (!Dm.truthy(@float.spin_ready))
                 {
-                    send_alert(I18n.T("too early!"));
+                    send_alert(I18n.T(Tx.too_early));
                     start_baiting_phase(TRUE); //Add in another 3 to 5 seconds for that blunder.
                 }
                 else
                 {
-                    send_alert(I18n.T("spun"));
+                    send_alert(I18n.T(Tx.spun));
                     last_baiting_click = world.time;
                 }
                 @float.spin_ready = FALSE;
@@ -322,7 +323,7 @@ public partial class datum_fishing_challenge : datum
             }
             else
             {
-                send_alert(I18n.T("miss!"));
+                send_alert(I18n.T(Tx.miss));
                 start_baiting_phase(TRUE); //Add in another 3 to 5 seconds for that blunder.
             }
         }
@@ -355,7 +356,7 @@ public partial class datum_fishing_challenge : datum
         if ((phase != MINIGAME_PHASE || Dm.truthy(await do_after(user, 3 * SECONDS, rod))) && !QDELETED(this) && !Dm.truthy(completed))
         {
             experience_multiplier *= 0.5f;
-            send_alert(I18n.T("stopped fishing"));
+            send_alert(I18n.T(Tx.stopped_fishing));
             complete(FALSE);
         }
     }
@@ -469,52 +470,52 @@ public partial class datum_fishing_challenge : datum
             switch (fish_icon)
             {
                 case FISH_ICON_DEF:
-                    send_alert(I18n.T("fish!!!"));
+                    send_alert(I18n.T(Tx.fish));
                     break;
                 case FISH_ICON_HOSTILE:
-                    send_alert(I18n.T("hostile!!!"));
+                    send_alert(I18n.T(Tx.hostile));
                     break;
                 case FISH_ICON_STAR:
-                    send_alert(I18n.T("starfish!!!"));
+                    send_alert(I18n.T(Tx.starfish));
                     break;
                 case FISH_ICON_CHUNKY:
-                    send_alert(I18n.T("round fish!!!"));
+                    send_alert(I18n.T(Tx.round_fish));
                     break;
                 case FISH_ICON_JELLYFISH:
-                    send_alert(I18n.T("jellyfish!!!"));
+                    send_alert(I18n.T(Tx.jellyfish));
                     break;
                 case FISH_ICON_SLIME:
-                    send_alert(I18n.T("slime!!!"));
+                    send_alert(I18n.T(Tx.slime));
                     break;
                 case FISH_ICON_COIN:
-                    send_alert(I18n.T("valuable!!!"));
+                    send_alert(I18n.T(Tx.valuable));
                     break;
                 case FISH_ICON_GEM:
-                    send_alert(I18n.T("ore!!!"));
+                    send_alert(I18n.T(Tx.ore));
                     break;
                 case FISH_ICON_CRAB:
-                    send_alert(I18n.T("crustacean!!!"));
+                    send_alert(I18n.T(Tx.crustacean));
                     break;
                 case FISH_ICON_BONE:
-                    send_alert(I18n.T("bones!!!"));
+                    send_alert(I18n.T(Tx.bones));
                     break;
                 case FISH_ICON_ELECTRIC:
-                    send_alert(I18n.T("zappy!!!"));
+                    send_alert(I18n.T(Tx.zappy));
                     break;
                 case FISH_ICON_WEAPON:
-                    send_alert(I18n.T("weapon!!!"));
+                    send_alert(I18n.T(Tx.weapon));
                     break;
                 case FISH_ICON_CRITTER:
-                    send_alert(I18n.T("critter!!!"));
+                    send_alert(I18n.T(Tx.critter));
                     break;
                 case FISH_ICON_SEED:
-                    send_alert(I18n.T("seed!!!"));
+                    send_alert(I18n.T(Tx.seed));
                     break;
                 case FISH_ICON_BOTTLE:
-                    send_alert(I18n.T("bottle!!!"));
+                    send_alert(I18n.T(Tx.bottle));
                     break;
                 case FISH_ICON_ORGAN:
-                    send_alert(I18n.T("organ!!!"));
+                    send_alert(I18n.T(Tx.organ));
                     break;
             }
         }
@@ -554,7 +555,7 @@ public partial class datum_fishing_challenge : datum
     [SignalHandler]
     public virtual void on_reward_removed(datum source = null)
     {
-        send_alert(I18n.T("reward gone!"));
+        send_alert(I18n.T(Tx.reward_gone));
         interrupt();
     }
 
@@ -949,7 +950,7 @@ public partial class datum_fishing_challenge : datum
             completion -= completion_loss * spt;
             if (completion <= 0 && !Dm.truthy(Dm.bitand(special_effects, FISHING_MINIGAME_RULE_NO_ESCAPE)))
             {
-                user.balloon_alert(user, I18n.T("it got away!"));
+                user.balloon_alert(user, I18n.T(Tx.it_got_away));
                 complete(FALSE);
             }
         }

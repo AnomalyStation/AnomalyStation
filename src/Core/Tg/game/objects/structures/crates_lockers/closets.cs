@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_closets;
 
 namespace Anomaly.Core.Tg;
 
@@ -359,35 +360,35 @@ public partial class obj_structure_closet : obj_structure
         object dot = null;
         dot = await base.examine(user, __extra);
         if (Dm.truthy(id_card))
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] with a pen.", EXAMINE_HINT(I18n.T("marked")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_with_a_pen, EXAMINE_HINT(I18n.T(Tx.marked)))));
         if (Dm.truthy(can_weld_shut) && !Dm.truthy(welded))
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] shut.", EXAMINE_HINT(I18n.T("welded")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_shut, EXAMINE_HINT(I18n.T(Tx.welded)))));
         if (Dm.truthy(welded))
-            Dm.append(ref dot, span_notice(I18n.T("It's [] shut.", EXAMINE_HINT(I18n.T("welded")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_shut, EXAMINE_HINT(I18n.T(Tx.welded)))));
         if (Dm.truthy(anchorable) && !Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] to the ground.", EXAMINE_HINT(I18n.T("bolted")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_to_the_ground, EXAMINE_HINT(I18n.T(Tx.bolted)))));
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It's [] to the ground.", Dm.truthy(anchorable) ? EXAMINE_HINT(I18n.T("bolted")) : I18n.T("attached firmly"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_to_the_ground, Dm.truthy(anchorable) ? EXAMINE_HINT(I18n.T(Tx.bolted)) : I18n.T(Tx.attached_firmly))));
         if (Dm.truthy(Dm.length(paint_jobs)))
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] with another texture.", EXAMINE_HINT(I18n.T("painted")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_with_another_texture, EXAMINE_HINT(I18n.T(Tx.painted)))));
         if (HAS_TRAIT(user, TRAIT_SKITTISH) && Dm.truthy(divable))
         {
             // GAP(lead): /datum/proc/p_them (pronouns) is not declared; a closet is neuter, for which tg's p_them gives "it".
-            Dm.append(ref dot, span_notice(I18n.T("If you bump into [] while running, you will jump inside.", "it")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.if_you_bump_into_while_running_you, "it")));
         }
         if (Dm.truthy(can_install_electronics))
         {
             if (!Dm.truthy(secure))
-                Dm.append(ref dot, span_notice(I18n.T("You can install airlock electronics for access control.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_install_airlock_electronics_for)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("Its airlock electronics are [] in place.", EXAMINE_HINT(I18n.T("screwed")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.its_airlock_electronics_are_in_place, EXAMINE_HINT(I18n.T(Tx.screwed)))));
             if (!Dm.truthy(card_reader_installed) && Dm.truthy(Dm.length(access_choices)))
-                Dm.append(ref dot, span_notice(I18n.T("You can install a card reader for further access control.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_install_a_card_reader_for)));
             else if (Dm.truthy(card_reader_installed))
             {
-                Dm.append(ref dot, span_notice(I18n.T("The card reader could be [] out.", EXAMINE_HINT(I18n.T("pried")))));
-                Dm.append(ref dot, span_notice(I18n.T("Swipe your PDA with an ID card/Just ID to change access levels.")));
-                Dm.append(ref dot, span_notice(I18n.T("Use multitool to [] the access panel.", Dm.truthy(access_locked) ? I18n.T("unlock") : I18n.T("lock"))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_card_reader_could_be_out, EXAMINE_HINT(I18n.T(Tx.pried)))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.swipe_your_pda_with_an_id_card)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.use_multitool_to_the_access_panel, Dm.truthy(access_locked) ? I18n.T(Tx.unlock) : I18n.T(Tx.@lock))));
             }
         }
         return dot;
@@ -536,7 +537,7 @@ public partial class obj_structure_closet : obj_structure
         }
         if (Dm.truthy(pulledby) && Dm.truthy(user) && HAS_TRAIT(this, TRAIT_STRONGPULL) && user != pulledby)
         {
-            to_chat(user, span_danger(I18n.T("[] has an incredibly strong grip on [], preventing it from opening.", pulledby, this)));
+            to_chat(user, span_danger(I18n.T(Tx.has_an_incredibly_strong_grip_on_prevent, pulledby, this)));
             return FALSE;
         }
         turf T = get_turf(this);
@@ -545,7 +546,7 @@ public partial class obj_structure_closet : obj_structure
             if (Dm.truthy(L.anchored) || Dm.truthy(horizontal) && Dm.num(L.mob_size) > MOB_SIZE_TINY && Dm.truthy(L.density))
             {
                 if (Dm.truthy(user))
-                    to_chat(user, span_danger(I18n.T("There's something large on top of [], preventing it from opening.", this)));
+                    to_chat(user, span_danger(I18n.T(Tx.theres_something_large_on_top_of_prevent, this)));
                 return FALSE;
             }
         }
@@ -561,7 +562,7 @@ public partial class obj_structure_closet : obj_structure
             if (closet != this && !Dm.truthy(closet.wall_mounted))
             {
                 if (Dm.truthy(user))
-                    balloon_alert(user, I18n.T("[] is in the way!", closet.name));
+                    balloon_alert(user, I18n.T(Tx.is_in_the_way, closet.name));
                 return FALSE;
             }
         }
@@ -570,7 +571,7 @@ public partial class obj_structure_closet : obj_structure
             if (Dm.truthy(L.anchored) || Dm.truthy(horizontal) && Dm.num(L.mob_size) > MOB_SIZE_TINY && Dm.truthy(L.density))
             {
                 if (Dm.truthy(user))
-                    to_chat(user, span_danger(I18n.T("There's something too large in [], preventing it from closing.", this)));
+                    to_chat(user, span_danger(I18n.T(Tx.theres_something_too_large_in_preventing, this)));
                 return FALSE;
             }
         }
@@ -851,7 +852,7 @@ public partial class obj_structure_closet : obj_structure
         if (!Dm.truthy(secure) || !Dm.truthy(card_reader_installed) || Dm.truthy(broken) || Dm.truthy(locked) || Dm.truthy(opened))
             return null;
         access_locked = Dm.truthy(access_locked) ? FALSE : TRUE;
-        balloon_alert(user, I18n.T("access panel []", Dm.truthy(access_locked) ? "locked" : "unlocked"));
+        balloon_alert(user, I18n.T(Tx.access_panel, Dm.truthy(access_locked) ? "locked" : "unlocked"));
         return TRUE;
     }
 
@@ -882,7 +883,7 @@ public partial class obj_structure_closet : obj_structure
                 return ITEM_INTERACT_BLOCKING;
 
             // engineering E14 (the airlock painter)
-            object choice = await tgui_input_list(user, I18n.T("Set Closet Paintjob"), I18n.T("Paintjob"), paint_jobs as DmList);
+            object choice = await tgui_input_list(user, I18n.T(Tx.set_closet_paintjob), I18n.T(Tx.paintjob), paint_jobs as DmList);
             if (choice == null)
                 return ITEM_INTERACT_BLOCKING;
 
@@ -901,8 +902,8 @@ public partial class obj_structure_closet : obj_structure
 
         if (tool is obj_item_electronics_airlock && Dm.truthy(can_install_airlock_electronics(user)))
         {
-            user.visible_message(span_notice(I18n.T("[] installs the electronics into the [].", user, this)),
-                span_notice(I18n.T("You start to install electronics into the []...", this)));
+            user.visible_message(span_notice(I18n.T(Tx.installs_the_electronics_into_the, user, this)),
+                span_notice(I18n.T(Tx.you_start_to_install_electronics_into_th, this)));
 
             if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this, extra_checks: Dm.@new<datum_callback>(this, nameof(can_install_airlock_electronics), user))))
                 return ITEM_INTERACT_BLOCKING;
@@ -913,7 +914,7 @@ public partial class obj_structure_closet : obj_structure
             inherit_airlock_electronics_access((obj_item_electronics_airlock)tool);
             qdel(tool);
             secure = TRUE;
-            balloon_alert(user, I18n.T("electronics installed"));
+            balloon_alert(user, I18n.T(Tx.electronics_installed));
 
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -921,8 +922,8 @@ public partial class obj_structure_closet : obj_structure
 
         if (tool is obj_item_stock_parts_card_reader && Dm.truthy(can_install_card_reader(user)))
         {
-            user.visible_message(span_notice(I18n.T("[] is installing a card reader.", user)),
-                span_notice(I18n.T("You begin installing the card reader.")));
+            user.visible_message(span_notice(I18n.T(Tx.is_installing_a_card_reader, user)),
+                span_notice(I18n.T(Tx.you_begin_installing_the_card_reader)));
 
             if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this, extra_checks: Dm.@new<datum_callback>(this, nameof(can_install_card_reader), user))))
                 return ITEM_INTERACT_BLOCKING;
@@ -930,7 +931,7 @@ public partial class obj_structure_closet : obj_structure
             qdel(tool);
             card_reader_installed = TRUE;
 
-            balloon_alert(user, I18n.T("card reader installed"));
+            balloon_alert(user, I18n.T(Tx.card_reader_installed));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -972,9 +973,9 @@ public partial class obj_structure_closet : obj_structure
             }
 
             if (!(id_card == null))
-                balloon_alert(user, I18n.T("now owned by []", card.registered_name));
+                balloon_alert(user, I18n.T(Tx.now_owned_by, card.registered_name));
             else
-                balloon_alert(user, I18n.T("set to []", choice));
+                balloon_alert(user, I18n.T(Tx.set_to, choice));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -982,8 +983,8 @@ public partial class obj_structure_closet : obj_structure
         {
             if (istype(tool, cutting_tool) && !Dm.eq(tool.tool_behaviour, TOOL_WELDER)) // for example cardboard box is cut with wirecutters
             {
-                user.visible_message(span_notice(I18n.T("[] cut apart \\the [].", user, this)),
-                    span_notice(I18n.T("You cut \\the [] apart with \\the [].", this, tool)));
+                user.visible_message(span_notice(I18n.T(Tx.cut_apart, user, this)),
+                    span_notice(I18n.T(Tx.you_cut_apart_with, this, tool)));
                 await deconstruct(TRUE);
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -1024,13 +1025,13 @@ public partial class obj_structure_closet : obj_structure
 
         if (Dm.truthy(broken))
         {
-            balloon_alert(user, I18n.T("its broken!"));
+            balloon_alert(user, I18n.T(Tx.its_broken));
             return FALSE;
         }
 
         if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("unlock first!"));
+            balloon_alert(user, I18n.T(Tx.unlock_first));
             return FALSE;
         }
 
@@ -1045,12 +1046,12 @@ public partial class obj_structure_closet : obj_structure
             return FALSE;
         if (Dm.truthy(card_reader_installed))
         {
-            balloon_alert(user, I18n.T("attached to reader!"));
+            balloon_alert(user, I18n.T(Tx.attached_to_reader));
             return FALSE;
         }
         if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("unlock first!"));
+            balloon_alert(user, I18n.T(Tx.unlock_first));
             return FALSE;
         }
 
@@ -1066,19 +1067,19 @@ public partial class obj_structure_closet : obj_structure
 
         if (Dm.truthy(broken))
         {
-            balloon_alert(user, I18n.T("its broken!"));
+            balloon_alert(user, I18n.T(Tx.its_broken));
             return FALSE;
         }
 
         if (!Dm.truthy(secure))
         {
-            balloon_alert(user, I18n.T("no electronics inside!"));
+            balloon_alert(user, I18n.T(Tx.no_electronics_inside));
             return FALSE;
         }
 
         if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("unlock first!"));
+            balloon_alert(user, I18n.T(Tx.unlock_first));
             return FALSE;
         }
 
@@ -1094,7 +1095,7 @@ public partial class obj_structure_closet : obj_structure
 
         if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("unlock first!"));
+            balloon_alert(user, I18n.T(Tx.unlock_first));
             return FALSE;
         }
 
@@ -1110,8 +1111,8 @@ public partial class obj_structure_closet : obj_structure
         if (!Dm.truthy(can_unscrew_airlock_electronics(user)))
             return NONE;
 
-        user.visible_message(span_notice(I18n.T("[] begins to remove the electronics from the [].", user, this)),
-            span_notice(I18n.T("You begin to remove the electronics from the []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_to_remove_the_electronics_from_th, user, this)),
+            span_notice(I18n.T(Tx.you_begin_to_remove_the_electronics_from, this)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50, extra_checks: Dm.@new<datum_callback>(this, nameof(can_unscrew_airlock_electronics), user))))
             return ITEM_INTERACT_BLOCKING;
@@ -1129,7 +1130,7 @@ public partial class obj_structure_closet : obj_structure
         req_one_access = null;
         id_card = null;
         secure = FALSE;
-        balloon_alert(user, I18n.T("electronics removed"));
+        balloon_alert(user, I18n.T(Tx.electronics_removed));
 
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -1144,8 +1145,8 @@ public partial class obj_structure_closet : obj_structure
         if (!Dm.truthy(can_pryout_card_reader(user)))
             return NONE;
 
-        user.visible_message(span_notice(I18n.T("[] begins to pry the card reader out from [].", user, this)),
-            span_notice(I18n.T("You begin to pry the card reader out from []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_to_pry_the_card_reader_out, user, this)),
+            span_notice(I18n.T(Tx.you_begin_to_pry_the_card_reader, this)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, extra_checks: Dm.@new<datum_callback>(this, nameof(can_pryout_card_reader), user))))
             return ITEM_INTERACT_BLOCKING;
@@ -1153,7 +1154,7 @@ public partial class obj_structure_closet : obj_structure
         Dm.@new<obj_item_stock_parts_card_reader>(drop_location());
         card_reader_installed = FALSE;
 
-        balloon_alert(user, I18n.T("card reader removed"));
+        balloon_alert(user, I18n.T(Tx.card_reader_removed));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -1167,21 +1168,21 @@ public partial class obj_structure_closet : obj_structure
         {
             if (Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
             {
-                to_chat(user, span_warning(I18n.T("You can't cut [] apart!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_cut_apart, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
                 return ITEM_INTERACT_BLOCKING;
 
-            to_chat(user, span_notice(I18n.T("You begin cutting \\the [] apart...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_cutting_apart, this)));
             if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
                 return ITEM_INTERACT_BLOCKING;
 
             if (!Dm.truthy(opened))
                 return ITEM_INTERACT_BLOCKING;
-            user.visible_message(span_notice(I18n.T("[] slices apart \\the [].", user, this)),
-                span_notice(I18n.T("You cut \\the [] apart with \\the [].", this, tool)),
-                span_hear(I18n.T("You hear welding.")));
+            user.visible_message(span_notice(I18n.T(Tx.slices_apart, user, this)),
+                span_notice(I18n.T(Tx.you_cut_apart_with, this, tool)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
             await deconstruct(TRUE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -1200,9 +1201,9 @@ public partial class obj_structure_closet : obj_structure
 
         welded = Dm.truthy(welded) ? FALSE : TRUE;
         after_weld(welded);
-        user.visible_message(span_notice(I18n.T("[] [] \\the [].", user, Dm.truthy(welded) ? "welds shut" : "unwelded", this)),
-            span_notice(I18n.T("You [] \\the [] with \\the [].", Dm.truthy(welded) ? "weld" : "unwelded", this, tool)),
-            span_hear(I18n.T("You hear welding.")));
+        user.visible_message(span_notice(I18n.T(Tx.text, user, Dm.truthy(welded) ? "welds shut" : "unwelded", this)),
+            span_notice(I18n.T(Tx.you_with, Dm.truthy(welded) ? "weld" : "unwelded", this, tool)),
+            span_hear(I18n.T(Tx.you_hear_welding)));
         user.log_message(Dm.text("[] closet [] with []", Dm.truthy(welded) ? "welded" : "unwelded", this, tool), LOG_GAME);
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -1213,17 +1214,17 @@ public partial class obj_structure_closet : obj_structure
     {
         if (!Dm.truthy(anchorable))
         {
-            balloon_alert(user, I18n.T("no anchor bolts!"));
+            balloon_alert(user, I18n.T(Tx.no_anchor_bolts));
             return TRUE;
         }
         if (Dm.truthy(isinspace()) && !Dm.truthy(anchored)) // We want to prevent anchoring a locker in space, but we should still be able to unanchor it there
         {
-            balloon_alert(user, I18n.T("nothing to anchor to!"));
+            balloon_alert(user, I18n.T(Tx.nothing_to_anchor_to));
             return TRUE;
         }
         await set_anchored(Dm.truthy(anchored) ? FALSE : TRUE);
         tool.play_tool_sound(this, 75);
-        user.balloon_alert_to_viewers(I18n.T("[]", Dm.truthy(anchored) ? "anchored" : "unanchored"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.text_2, Dm.truthy(anchored) ? "anchored" : "unanchored"));
         return TRUE;
     }
 
@@ -1254,16 +1255,16 @@ public partial class obj_structure_closet : obj_structure
         turf T = get_turf(this);
         // tg: code/game/objects/structures/crates_lockers/closets.dm:1001
         add_fingerprint(user);
-        user.visible_message(span_warning(I18n.T("[] []stuff [] into [].", user, Dm.truthy(actuallyismob) ? "tries to " : "", O, this)),
-            span_warning(I18n.T("You []stuff [] into [].", Dm.truthy(actuallyismob) ? "try to " : "", O, this)),
-            span_hear(I18n.T("You hear clanging.")));
+        user.visible_message(span_warning(I18n.T(Tx.stuff_into, user, Dm.truthy(actuallyismob) ? "tries to " : "", O, this)),
+            span_warning(I18n.T(Tx.you_stuff_into, Dm.truthy(actuallyismob) ? "try to " : "", O, this)),
+            span_hear(I18n.T(Tx.you_hear_clanging)));
         if (Dm.truthy(actuallyismob))
         {
             if (Dm.truthy(await do_after(user, 4 * SECONDS, O)))
             {
-                user.visible_message(span_notice(I18n.T("[] stuffs [] into [].", user, O, this)),
-                    span_notice(I18n.T("You stuff [] into [].", O, this)),
-                    span_hear(I18n.T("You hear a loud metal bang.")));
+                user.visible_message(span_notice(I18n.T(Tx.stuffs_into, user, O, this)),
+                    span_notice(I18n.T(Tx.you_stuff_into_2, O, this)),
+                    span_hear(I18n.T(Tx.you_hear_a_loud_metal_bang)));
                 mob_living L = O as mob_living;
                 if (!issilicon(L))
                     await L.Paralyze(40);
@@ -1292,7 +1293,7 @@ public partial class obj_structure_closet : obj_structure
             if (Dm.num(message_cooldown) <= world.time)
             {
                 message_cooldown = world.time + 50;
-                to_chat(user, span_warning(I18n.T("[]'s door won't budge!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_door_wont_budge, this)));
             }
             return null;
         }
@@ -1335,7 +1336,7 @@ public partial class obj_structure_closet : obj_structure
         if (iscarbon(usr) || issilicon(usr) || isdrone(usr))
             return await toggle(usr as mob_living);
         else
-            to_chat(usr, span_warning(I18n.T("This mob type can't use this verb.")));
+            to_chat(usr, span_warning(I18n.T(Tx.this_mob_type_cant_use_this_verb)));
         return null;
     }
 
@@ -1379,9 +1380,9 @@ public partial class obj_structure_closet : obj_structure
             return null;
         //okay, so the closet is either welded or locked... resist!!!
         user.change_next_special_move(CLICK_CD_BREAKOUT);
-        user.visible_message(span_warning(I18n.T("[] begins to shake violently!", this)),
-            span_notice(I18n.T("You lean on the back of [] and start pushing the door open... (this will take about [].)", this, DisplayTimeText(breakout_time))),
-            span_hear(I18n.T("You hear banging from [].", this)));
+        user.visible_message(span_warning(I18n.T(Tx.begins_to_shake_violently, this)),
+            span_notice(I18n.T(Tx.you_lean_on_the_back_of_and, this, DisplayTimeText(breakout_time))),
+            span_hear(I18n.T(Tx.you_hear_banging_from, this)));
 
         _addtimer(Dm.@new<datum_callback>(this, nameof(check_if_shake)), 1 * SECONDS, file: "code/game/objects/structures/crates_lockers/closets.dm", line: 1106);
 
@@ -1390,14 +1391,14 @@ public partial class obj_structure_closet : obj_structure
             if (!Dm.truthy(user) || IS_UNCONSCIOUS_OR_CRIT(user) || (Dm.truthy(loc_required) && user.loc != this) || Dm.truthy(opened) || (!Dm.truthy(locked) && !Dm.truthy(welded)))
                 return null;
             //we check after a while whether there is a point of resisting anymore and whether the user is capable of resisting
-            user.visible_message(span_danger(I18n.T("[] successfully broke out of []!", user, this)),
-                span_notice(I18n.T("You successfully break out of []!", this)));
+            user.visible_message(span_danger(I18n.T(Tx.successfully_broke_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
             bust_open();
         }
         else
         {
             if (user.loc == this) //so we don't get the message if we resisted multiple times and succeeded.
-                to_chat(user, span_warning(I18n.T("You fail to break out of []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_fail_to_break_out_of, this)));
         }
         return null;
     }
@@ -1495,10 +1496,10 @@ public partial class obj_structure_closet : obj_structure
                     return await togglelock(user, silent);
                 }
                 if (!Dm.truthy(can_unlock(user, user.get_idcard() as obj_item_card_id, registered_id)))
-                    error_msg = I18n.T("not your locker!");
+                    error_msg = I18n.T(Tx.not_your_locker);
             }
             else if (!Dm.truthy(can_unlock(user, user.get_idcard() as obj_item_card_id)))
-                error_msg = I18n.T("access denied!");
+                error_msg = I18n.T(Tx.access_denied);
             if (Dm.truthy(error_msg))
             {
                 if (!Dm.truthy(silent))
@@ -1513,8 +1514,8 @@ public partial class obj_structure_closet : obj_structure
         locked = Dm.truthy(locked) ? FALSE : TRUE;
         play_closet_lock_sound();
         user.visible_message(
-            span_notice(I18n.T("[] [] [].", user, Dm.truthy(locked) ? "locks" : "unlocks", this)),
-            span_notice(I18n.T("You [] [].", Dm.truthy(locked) ? "locked" : "unlocked", this))
+            span_notice(I18n.T(Tx.text_3, user, Dm.truthy(locked) ? "locks" : "unlocks", this)),
+            span_notice(I18n.T(Tx.you, Dm.truthy(locked) ? "locked" : "unlocked", this))
         );
         update_appearance();
         return TRUE;
@@ -1554,7 +1555,7 @@ public partial class obj_structure_closet : obj_structure
     {
         if (Dm.truthy(secure) && !Dm.truthy(broken))
         {
-            visible_message(span_warning(I18n.T("Sparks fly from []!", this)), blind_message: span_hear(I18n.T("You hear a faint electrical spark.")));
+            visible_message(span_warning(I18n.T(Tx.sparks_fly_from, this)), blind_message: span_hear(I18n.T(Tx.you_hear_a_faint_electrical_spark)));
             balloon_alert(user, "lock broken open");
             playsound(this, SFX_SPARKS, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
             broken = TRUE;
@@ -1641,10 +1642,10 @@ public partial class obj_structure_closet : obj_structure
         else
             Waiting.NoSleep(target.Knockdown(SHOVE_KNOCKDOWN_SOLID));
         Waiting.NoSleep(update_icon());
-        target.visible_message(span_danger(I18n.T("[] shoves [] into []!", shover.name, target.name, this)),
-            span_userdanger(I18n.T("You're shoved into [] by []!", this, shover.name)),
-            span_hear(I18n.T("You hear aggressive shuffling followed by a loud thud!")), COMBAT_MESSAGE_RANGE, shover);
-        to_chat(this, span_danger(I18n.T("You shove [] into []!", target.name, this)));
+        target.visible_message(span_danger(I18n.T(Tx.shoves_into, shover.name, target.name, this)),
+            span_userdanger(I18n.T(Tx.youre_shoved_into_by, this, shover.name)),
+            span_hear(I18n.T(Tx.you_hear_aggressive_shuffling_followed_b)), COMBAT_MESSAGE_RANGE, shover);
+        to_chat(this, span_danger(I18n.T(Tx.you_shove_into, target.name, this)));
         log_combat(shover, target, "shoved", Dm.text("into [] (locker/crate)[]", this, weapon != null ? Dm.text(" with []", weapon) : ""));
         return COMSIG_LIVING_SHOVE_HANDLED;
     }
@@ -1670,13 +1671,13 @@ public partial class obj_structure_closet : obj_structure
         object dot = TRUE;
         if (Dm.truthy(locked))
         {
-            this.balloon_alert(user, I18n.T("unlock first!"));
+            this.balloon_alert(user, I18n.T(Tx.unlock_first));
             return FALSE;
         }
 
         if (id_card == null && Dm.truthy(secure))
         {
-            this.balloon_alert(user, I18n.T("not yours to rename!"));
+            this.balloon_alert(user, I18n.T(Tx.not_yours_to_rename));
             return FALSE;
         }
         return dot;
@@ -1701,8 +1702,8 @@ public partial class obj_structure_closet_secure_closet : obj_structure_closet
             if (!Dm.@in(FORCE_MULTIPLIER, attack_modifiers)) { attack_modifiers[FORCE_MULTIPLIER] = 1; }
             attack_modifiers[FORCE_MULTIPLIER] = Dm.mul(attack_modifiers[FORCE_MULTIPLIER], 2);
             user.visible_message(
-                span_danger(I18n.T("[] stabs with precision []'s electronics with []!", user, this, attacking_item)),
-                span_danger(I18n.T("You stab with precision []'s electronics with []!", this, attacking_item)),
+                span_danger(I18n.T(Tx.stabs_with_precision_s_electronics_with, user, this, attacking_item)),
+                span_danger(I18n.T(Tx.you_stab_with_precision_s_electronics_wi, this, attacking_item)),
                 null,
                 COMBAT_MESSAGE_RANGE
             );

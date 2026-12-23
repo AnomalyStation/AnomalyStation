@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_ballistic_bows__bow;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,10 +77,10 @@ public partial class obj_item_gun_ballistic_bow : obj_item_gun_ballistic
     {
         if (chambered == null)
         {
-            balloon_alert(user, I18n.T("no arrow nocked!"));
+            balloon_alert(user, I18n.T(Tx.no_arrow_nocked));
             return null;
         }
-        balloon_alert(user, Dm.truthy(drawn) ? I18n.T("string released") : I18n.T("string drawn"));
+        balloon_alert(user, Dm.truthy(drawn) ? I18n.T(Tx.string_released) : I18n.T(Tx.string_drawn));
         drawn = Dm.not(drawn);
         playsound(this, Dm.resource("sound/items/weapons/gun/bow/bow_draw.ogg"), 25, TRUE);
         update_appearance();
@@ -93,7 +94,7 @@ public partial class obj_item_gun_ballistic_bow : obj_item_gun_ballistic
             return FALSE;
         if (!Dm.truthy(drawn))
         {
-            to_chat(user, span_warning(I18n.T("Without drawing the bow, the arrow uselessly falls to the ground.")));
+            to_chat(user, span_warning(I18n.T(Tx.without_drawing_the_bow_the_arrow_useles)));
             await drop_arrow();
             return FALSE;
         }
@@ -116,7 +117,7 @@ public partial class obj_item_gun_ballistic_bow : obj_item_gun_ballistic
         await base.equipped__proc(user, slot, initial);
         if (!Dm.eq(slot, ITEM_SLOT_HANDS) && chambered != null)
         {
-            balloon_alert(user, I18n.T("the arrow falls out!"));
+            balloon_alert(user, I18n.T(Tx.the_arrow_falls_out));
             if (Dm.truthy(drawn))
                 playsound(this, Dm.resource("sound/items/weapons/gun/bow/bow_fire.ogg"), 25, TRUE);
             await drop_arrow();

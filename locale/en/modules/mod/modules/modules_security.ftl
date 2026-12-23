@@ -1,0 +1,14 @@
+reattached = { $a1 } reattached
+reacts-to-the-attack-with-a-smoke = { $a1 } reacts to the attack with a smoke of pepper spray!
+your-releases-a-cloud-of-pepper-spray = Your { $a1 } releases a cloud of pepper spray!
+nothing-to-holster = nothing to holster!
+doesnt-fit = doesn't fit!
+weapon-holstered = weapon holstered
+weapon-drawn = weapon drawn
+holster-full = holster full!
+interrupted = interrupted!
+bag-dissipated = bag dissipated
+readying-sonar = readying sonar...
+you-slam-your-fist-into-the-ground = You slam your fist into the ground, sending out a sonic wave that detects { $a1 } living beings nearby!
+mode = Mode
+no-charge = no charge!

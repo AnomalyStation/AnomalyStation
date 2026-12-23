@@ -1,0 +1,9 @@
+knocks-down = { $a1 } knocks { $a2 } down!
+bring-to-me = "Bring { $a1 } to me."
+you-are-now-tracking-narsie-return-to = You are now tracking Nar'Sie, return to reap the harvest!
+narsie-has-completed-her-harvest = Nar'Sie has completed her harvest!
+you-are-now-tracking-your-prey-harvest = You are now tracking your prey, { $a1 } - harvest { $a2 }!
+your-link-to-the-mansus-suddenly-snaps = Your link to the mansus suddenly snaps as your master { $a1 } perishes! Without { $a2 } support, your body crumbles...
+suddenly-crumbles-to-dust = { $a1 } suddenly crumbles to dust!
+your-body-wilts-and-withers-as-it = Your body wilts and withers as it comes near { $a1 }'s aura.
+eldritch-energies-emanate-from-your-body = Eldritch energies emanate from your body.

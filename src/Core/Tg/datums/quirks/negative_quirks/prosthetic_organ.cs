@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_prosthetic_organ;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class datum_quirk_prosthetic_organ : datum_quirk
                 slot_string = "stomach";
                 break;
         }
-        medical_record_text = I18n.T("During physical examination, patient was found to have a low-budget prosthetic []. Removal of these organs is known to be dangerous to the patient as well as the practitioner.", slot_string);
+        medical_record_text = I18n.T(Tx.during_physical_examination_patient_was, slot_string);
         old_organ = human_holder.get_organ_slot(organ_slot) as obj_item_organ;
         await prosthetic.Insert(human_holder, special: TRUE);
         await old_organ.moveToNullspace();
@@ -74,7 +75,7 @@ public partial class datum_quirk_prosthetic_organ : datum_quirk
     // tg: code/datums/quirks/negative_quirks/prosthetic_organ.dm:65
     public override DmTask post_add()
     {
-        to_chat(quirk_holder, span_bolddanger(I18n.T("Your [] has been replaced with a surplus organ. It is weak and highly unstable. Additionally, any EMP will make it stop working entirely.", slot_string)));
+        to_chat(quirk_holder, span_bolddanger(I18n.T(Tx.your_has_been_replaced_with_a_surplus, slot_string)));
         return DmTask.CompletedTask;
     }
 

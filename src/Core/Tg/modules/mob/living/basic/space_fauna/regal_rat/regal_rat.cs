@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_regal_rat_regal_rat;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,9 +87,9 @@ public partial class mob_living_basic_regal_rat : mob_living_basic
     public virtual void became_player_controlled()
     {
         notify_ghosts(
-            I18n.T("All rise for [], ascendant to the throne in \\the [].", name, get_area(this)),
+            I18n.T(Tx.all_rise_for_ascendant_to_the_throne, name, get_area(this)),
             source: this,
-            header: I18n.T("Sentient Rat Created"),
+            header: I18n.T(Tx.sentient_rat_created),
             notify_flags: NOTIFY_CATEGORY_NOFLASH);
     }
 

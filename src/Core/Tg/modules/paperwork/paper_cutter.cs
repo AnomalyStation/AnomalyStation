@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_paper_cutter;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,30 +48,30 @@ public partial class obj_item_papercutter : obj_item
             {
                 if (stored_blade == null)
                     return NONE;
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] blade", Dm.truthy(blade_secured) ? I18n.T("Unsecure") : I18n.T("Secure"));
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.blade, Dm.truthy(blade_secured) ? I18n.T(Tx.unsecure) : I18n.T(Tx.secure));
             }
             if (held_item is obj_item_paper)
             {
                 if (stored_paper != null)
                     return NONE;
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert paper");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_paper);
             }
             if (held_item is obj_item_hatchet_cutterblade)
             {
                 if (stored_blade != null)
                     return NONE;
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert blade");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_blade);
             }
         }
 
         if (stored_paper != null)
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Remove paper");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.remove_paper);
             if (stored_blade != null && Dm.truthy(blade_secured))
-                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Cut paper");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.cut_paper);
         }
         else if (stored_blade != null && !Dm.truthy(blade_secured))
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Remove blade");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.remove_blade);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -107,16 +108,16 @@ public partial class obj_item_papercutter : obj_item
             obj_item_bodypart user_head = carbon_user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart;
             if (user_head == null) // So no head?
             {
-                user.visible_message(span_suicide(I18n.T("[] tries to behead []self with [], but [] [] already missing it! How embarassing!", user, user.p_them(), this, user.p_they(), user.p_were())));
+                user.visible_message(span_suicide(I18n.T(Tx.tries_to_behead_self_with_but_already, user, user.p_them(), this, user.p_they(), user.p_were())));
                 return SHAME;
             }
-            user.visible_message(span_suicide(I18n.T("[] is beheading []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_beheading_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
             await user_head.drop_limb();
             playsound(loc as atom, SFX_DESECRATION, 50, TRUE, -1);
             return BRUTELOSS;
         }
         // If we have no blade, just beat ourselves up
-        user.visible_message(span_suicide(I18n.T("[] repeatedly bashes [] against []self! It looks like [] trying to commit suicide!", user, this, user.p_them(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.repeatedly_bashes_against_self_it_looks, user, this, user.p_them(), user.p_theyre())));
         playsound(loc as atom, Dm.resource("sound/items/gavel.ogg"), 50, TRUE, -1);
         return BRUTELOSS;
     }
@@ -137,12 +138,12 @@ public partial class obj_item_papercutter : obj_item
     {
         if (stored_blade == null && !Dm.truthy(blade_secured))
         {
-            balloon_alert(user, I18n.T("no blade!"));
+            balloon_alert(user, I18n.T(Tx.no_blade));
             return ITEM_INTERACT_BLOCKING;
         }
 
         tool.play_tool_sound(this);
-        balloon_alert(user, I18n.T("[]secured", Dm.truthy(blade_secured) ? "un" : ""));
+        balloon_alert(user, I18n.T(Tx.secured, Dm.truthy(blade_secured) ? "un" : ""));
         blade_secured = Dm.truthy(blade_secured) ? FALSE : TRUE;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -154,18 +155,18 @@ public partial class obj_item_papercutter : obj_item
         {
             if (Dm.truthy(is_type_in_list(tool, Dm.list(typeof(obj_item_paper_holy_writ), typeof(obj_item_paper_pamphlet), typeof(obj_item_paper_paperslip)))))
             {
-                balloon_alert(user, I18n.T("won't fit!"));
+                balloon_alert(user, I18n.T(Tx.wont_fit));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (stored_paper != null)
             {
-                balloon_alert(user, I18n.T("already paper inside!"));
+                balloon_alert(user, I18n.T(Tx.already_paper_inside));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             playsound(loc as atom, SFX_PAGE_TURN, 60, TRUE);
-            balloon_alert(user, I18n.T("paper inserted"));
+            balloon_alert(user, I18n.T(Tx.paper_inserted));
             stored_paper = (obj_item_paper)tool;
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -175,12 +176,12 @@ public partial class obj_item_papercutter : obj_item
         {
             if (stored_blade != null)
             {
-                balloon_alert(user, I18n.T("already a blade inside!"));
+                balloon_alert(user, I18n.T(Tx.already_a_blade_inside));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
-            balloon_alert(user, I18n.T("blade inserted"));
+            balloon_alert(user, I18n.T(Tx.blade_inserted));
             await tool.forceMove(this);
             stored_blade = (obj_item_hatchet_cutterblade)tool;
             update_appearance();
@@ -206,11 +207,11 @@ public partial class obj_item_papercutter : obj_item
     public override async DmTask<object> attack_hand_secondary(mob user = null, DmList modifiers = null)
     {
         if (stored_blade == null)
-            balloon_alert(user, I18n.T("no blade!"));
+            balloon_alert(user, I18n.T(Tx.no_blade));
         else if (!Dm.truthy(blade_secured))
-            balloon_alert(user, I18n.T("blade unsecured!"));
+            balloon_alert(user, I18n.T(Tx.blade_unsecured));
         else if (stored_paper == null)
-            balloon_alert(user, I18n.T("nothing to cut!"));
+            balloon_alert(user, I18n.T(Tx.nothing_to_cut));
         else
             await cut_paper(user);
 
@@ -222,7 +223,7 @@ public partial class obj_item_papercutter : obj_item
     {
         playsound(loc as atom, Dm.resource("sound/items/weapons/slash.ogg"), 50, TRUE);
         bool clumsy = iscarbon(user) && HAS_TRAIT(user, TRAIT_CLUMSY) && prob(cut_self_chance);
-        to_chat(user, span_userdanger(I18n.T("You neatly cut [][]", stored_paper, clumsy ? I18n.T("... and your finger in the process!") : ".")));
+        to_chat(user, span_userdanger(I18n.T(Tx.you_neatly_cut, stored_paper, clumsy ? I18n.T(Tx.and_your_finger_in_the_process) : ".")));
         if (clumsy)
         {
             obj_item_bodypart finger = ((mob_living)user).get_active_hand() as obj_item_bodypart;

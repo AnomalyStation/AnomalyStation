@@ -1,0 +1,14 @@
+we-begin-our-stasis-preparing-energy-to = We begin our stasis, preparing energy to arise once more.
+our-body-has-sustained-severe-damage-and = Our body has sustained severe damage, and will take { $a1 }longer to regenerate.
+far = far{" "}
+we-exit-our-stasis-early = We exit our stasis early.
+we-have-revived-ourselves = We have revived ourselves.
+s-missing-limbs-reform-making-a-loud = { $a1 }'s missing limbs reform, making a loud, grotesque sound!
+your-limbs-regrow-making-a-loud-crunchy = Your limbs regrow, making a loud, crunchy sound and giving you great pain!
+you-hear-organic-matter-ripping-and-tear = You hear organic matter ripping and tearing!
+we-are-ready-to-revive = We are ready to revive.
+are-we-sure-we-wish-to-fake = Are we sure we wish to fake our own death?
+feign-death = Feign Death
+yes = Yes
+no = No
+already-reviving = already reviving!

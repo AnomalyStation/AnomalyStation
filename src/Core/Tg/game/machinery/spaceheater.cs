@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_spaceheater;
 
 namespace Anomaly.Core.Tg;
 
@@ -104,15 +105,15 @@ public partial class obj_machinery_space_heater : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("\\The [] is [], and the hatch is [].", this, Dm.truthy(on) ? I18n.T("on") : I18n.T("off"), Dm.truthy(panel_open) ? I18n.T("open") : I18n.T("closed")));
+        Dm.append(ref dot, I18n.T(Tx.is_and_the_hatch_is, this, Dm.truthy(on) ? I18n.T(Tx.on) : I18n.T(Tx.off), Dm.truthy(panel_open) ? I18n.T(Tx.open) : I18n.T(Tx.closed)));
         if (cell_value != null)
-            Dm.append(ref dot, I18n.T("The charge meter reads []%.", cell_value != null ? round(Dm.num(cell_value.percent()), 1) : 0));
+            Dm.append(ref dot, I18n.T(Tx.the_charge_meter_reads, cell_value != null ? round(Dm.num(cell_value.percent()), 1) : 0));
         else
-            Dm.append(ref dot, span_warning(I18n.T("There is no power cell installed.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.there_is_no_power_cell_installed)));
         if (in_range(user, this) || isobserver(user))
         {
             Dm.append(ref dot, heating_examine());
-            Dm.append(ref dot, span_notice(I18n.T("<b>Right-click</b> to toggle [].", Dm.truthy(on) ? I18n.T("off") : I18n.T("on"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_toggle, Dm.truthy(on) ? I18n.T(Tx.off) : I18n.T(Tx.on))));
         }
         return dot;
     }
@@ -123,7 +124,7 @@ public partial class obj_machinery_space_heater : obj_machinery
         float target_temp = round(Dm.num(target_temperature) - T0C, 1);
         float min_temp = max(settable_temperature_median - settable_temperature_range, TCMB) - T0C;
         float max_temp = settable_temperature_median + settable_temperature_range - T0C;
-        return span_notice(I18n.T("The status display reads:<br>Heating power: <b>[] at []% efficiency.</b><br>Target temperature: <b>[]°C []°C - []°C]</b>\n", display_power(heating_energy, convert: TRUE, scheduler: SSair), (efficiency / 20) * 100, target_temp, min_temp, max_temp));
+        return span_notice(I18n.T(Tx.the_status_display_reads_heating_power_a, display_power(heating_energy, convert: TRUE, scheduler: SSair), (efficiency / 20) * 100, target_temp, min_temp, max_temp));
     }
 
     // tg: code/game/machinery/spaceheater.dm:115
@@ -270,8 +271,8 @@ public partial class obj_machinery_space_heater : obj_machinery
     {
         object dot = default_deconstruction_screwdriver(user, tool);
         user.visible_message(
-            span_notice(I18n.T("[] []s the hatch on [].", user, Dm.truthy(panel_open) ? "open" : "close", this)),
-            span_notice(I18n.T("You [] the hatch on [].", Dm.truthy(panel_open) ? "open" : "close", this)));
+            span_notice(I18n.T(Tx.s_the_hatch_on, user, Dm.truthy(panel_open) ? "open" : "close", this)),
+            span_notice(I18n.T(Tx.you_the_hatch_on, Dm.truthy(panel_open) ? "open" : "close", this)));
         return dot;
     }
 
@@ -291,12 +292,12 @@ public partial class obj_machinery_space_heater : obj_machinery
             add_fingerprint(user);
             if (!Dm.truthy(panel_open))
             {
-                to_chat(user, span_warning(I18n.T("The hatch must be open to insert a power cell!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_hatch_must_be_open_to_insert)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (cell_value != null)
             {
-                to_chat(user, span_warning(I18n.T("There is already a power cell inside!")));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_power_cell_inside)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -304,8 +305,8 @@ public partial class obj_machinery_space_heater : obj_machinery
             cell_value = tool as obj_item_stock_parts_power_store_cell;
             tool.add_fingerprint(usr);
             user.visible_message(
-                span_notice(I18n.T("[] inserts [] into [].", user, tool, this)),
-                span_notice(I18n.T("You insert [] into [].", tool, this)));
+                span_notice(I18n.T(Tx.inserts_into, user, tool, this)),
+                span_notice(I18n.T(Tx.you_insert_into, tool, this)));
             SStgui.update_uis(this);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -422,13 +423,13 @@ public partial class obj_machinery_space_heater : obj_machinery
         if (user != null)
         {
             if (QDELETED(cell_value))
-                balloon_alert(user as mob, I18n.T("no cell!"));
+                balloon_alert(user as mob, I18n.T(Tx.no_cell));
             else if (!Dm.truthy(cell_value.charge__proc()))
-                balloon_alert(user as mob, I18n.T("no charge!"));
+                balloon_alert(user as mob, I18n.T(Tx.no_charge));
             else if (!Dm.truthy(is_operational))
-                balloon_alert(user as mob, I18n.T("not operational!"));
+                balloon_alert(user as mob, I18n.T(Tx.not_operational));
             else
-                balloon_alert(user as mob, I18n.T("turned []", Dm.truthy(on) ? "on" : "off"));
+                balloon_alert(user as mob, I18n.T(Tx.turned, Dm.truthy(on) ? "on" : "off"));
         }
         update_appearance();
         if (Dm.truthy(on))
@@ -484,7 +485,7 @@ public partial class obj_machinery_space_heater_improvised_chem_heater : obj_mac
         // Conducted energy per joule of thermal energy difference in a tick.
         float conduction_energy = beaker_conduction_power * (set_mode == HEATER_MODE_AUTO ? 0.5f : 1) * Dm.num(our_subsystem_value.wait) / (1 * SECONDS);
         // This accounts for the timestep inaccuracy.
-        Dm.append(ref dot, span_notice(I18n.T("Reagent conduction power: <b>[]/J</b>", conduction_energy < 1 ? display_power(-log(1 - conduction_energy) * SECONDS / Dm.num(our_subsystem_value.wait), convert: FALSE) : "∞W")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.reagent_conduction_power_j, conduction_energy < 1 ? display_power(-log(1 - conduction_energy) * SECONDS / Dm.num(our_subsystem_value.wait), convert: FALSE) : "∞W")));
         return dot;
     }
 
@@ -588,7 +589,7 @@ public partial class obj_machinery_space_heater_improvised_chem_heater : obj_mac
             if (!Dm.truthy(await user.transferItemToLoc(container, this)))
                 return ITEM_INTERACT_BLOCKING;
             await replace_beaker(user, container);
-            to_chat(user, span_notice(I18n.T("You add [] to []'s water bath.", container, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_add_to_s_water_bath, container, this)));
             await ui_interact(user);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -606,7 +607,7 @@ public partial class obj_machinery_space_heater_improvised_chem_heater : obj_mac
         silent ??= FALSE;
         if (cell_value != null)
         {
-            to_chat(user, span_warning(I18n.T("There is already a power cell inside!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_power_cell_inside)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -617,7 +618,7 @@ public partial class obj_machinery_space_heater_improvised_chem_heater : obj_mac
         battery.add_fingerprint(user);
 
         if (!Dm.truthy(silent))
-            user.visible_message(span_notice(I18n.T("\\The [] inserts a power cell into \\the [].", user, this)), span_notice(I18n.T("You insert the power cell into \\the [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.inserts_a_power_cell_into, user, this)), span_notice(I18n.T(Tx.you_insert_the_power_cell_into, this)));
         SStgui.update_uis(this);
         return ITEM_INTERACT_SUCCESS;
     }

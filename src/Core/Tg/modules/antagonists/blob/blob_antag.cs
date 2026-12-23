@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_blob_antag;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_antagonist_blob : datum_antagonist
             mob_eye_blob overmind = owner.current as mob_eye_blob;
             if (!Dm.truthy(overmind.victory_in_progress)) //if it won this doesn't really matter
             {
-                string point_report = I18n.T("<br><b>[]</b> took over [] tiles at the height of its growth.", owner.name, overmind.max_count);
+                string point_report = I18n.T(Tx.took_over_tiles_at_the_height_of, owner.name, overmind.max_count);
                 return Dm.add(basic_report, point_report);
             }
         }
@@ -39,7 +40,7 @@ public partial class datum_antagonist_blob : datum_antagonist
         await base.greet();
         await owner.announce_objectives();
         if (!isovermind(owner.current))
-            to_chat(owner.current, span_notice(I18n.T("Use the pop ability to place your blob core! It is recommended you do this away from anyone else, as you'll be taking on the entire crew!")));
+            to_chat(owner.current, span_notice(I18n.T(Tx.use_the_pop_ability_to_place_your)));
         else
             has_already_popped = TRUE;
     }
@@ -125,7 +126,7 @@ public partial class datum_action_innate_blobpop : datum_action_innate
         if (owner != null)
         {
             _addtimer(Dm.@new<datum_callback>(this, nameof(Activate), TRUE), autoplace_time, TIMER_UNIQUE | TIMER_OVERRIDE, file: "code/modules/antagonists/blob/blob_antag.dm", line: 104);
-            to_chat(owner, span_bolddanger(I18n.T("You will automatically pop and place your blob core in [].", DisplayTimeText(autoplace_time))));
+            to_chat(owner, span_bolddanger(I18n.T(Tx.you_will_automatically_pop_and_place_you, DisplayTimeText(autoplace_time))));
         }
         return result;
     }
@@ -161,13 +162,13 @@ public partial class datum_action_innate_blobpop : datum_action_innate
         turf target_turf = get_turf(owner) as turf;
         if (Dm.truthy(target_turf.density))
         {
-            to_chat(owner, span_warning(I18n.T("This spot is too dense to place a blob core on!")));
+            to_chat(owner, span_warning(I18n.T(Tx.this_spot_is_too_dense_to_place)));
             ok = false;
         }
         area target_area = get_area(target_turf) as area;
         if (isspaceturf(target_turf) || !Dm.truthy(Dm.bitand(target_area?.area_flags, BLOBS_ALLOWED)) || !Dm.truthy(is_station_level(target_turf.z)))
         {
-            to_chat(owner, span_warning(I18n.T("You cannot place your core here!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cannot_place_your_core_here)));
             ok = false;
         }
 
@@ -177,7 +178,7 @@ public partial class datum_action_innate_blobpop : datum_action_innate
             if (!Dm.truthy(timer_activated))
                 return FALSE;
             placement_override = BLOB_RANDOM_PLACEMENT;
-            to_chat(owner, span_warning(I18n.T("Because your current location is an invalid starting spot and you need to pop, you've been moved to a random location!")));
+            to_chat(owner, span_warning(I18n.T(Tx.because_your_current_location_is_an_inva)));
         }
 
         mob_eye_blob blob_cam = Dm.@new<mob_eye_blob>(get_turf(old_body), blobtag.starting_points_human_blob);
@@ -188,10 +189,10 @@ public partial class datum_action_innate_blobpop : datum_action_innate
         blobtag.has_already_popped = TRUE;
 
         notify_ghosts(
-            I18n.T("A Blob host has burst in []", get_area_name(blob_cam.blob_core)),
+            I18n.T(Tx.a_blob_host_has_burst_in, get_area_name(blob_cam.blob_core)),
             source: blob_cam.blob_core,
             ghost_sound: "sound/music/antag/blobalert.ogg",
-            header: I18n.T("Blob Awakening!"),
+            header: I18n.T(Tx.blob_awakening),
             notify_volume: 75);
         return TRUE;
     }

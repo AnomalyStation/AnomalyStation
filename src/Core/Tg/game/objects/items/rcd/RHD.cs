@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_rcd_RHD;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,13 +85,13 @@ public partial class obj_item_construction : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("It currently holds []/[] matter-units.", get_matter(user), max_matter));
+        Dm.append(ref dot, I18n.T(Tx.it_currently_holds_matter_units, get_matter(user), max_matter));
         if (Dm.truthy(Dm.bitand(construction_upgrades, RCD_UPGRADE_SILO_LINK)))
         {
-            Dm.append(ref dot, I18n.T("Remote storage link state: [].", Dm.truthy(silo_link) ? (silo_mats.on_hold() ? "ON HOLD" : "ON") : "OFF"));
+            Dm.append(ref dot, I18n.T(Tx.remote_storage_link_state, Dm.truthy(silo_link) ? (silo_mats.on_hold() ? "ON HOLD" : "ON") : "OFF"));
             object iron = await get_silo_iron();
             if (Dm.truthy(iron))
-                Dm.append(ref dot, I18n.T("Remote connection has iron in equivalent to [] RCD unit\\s.", iron)); //1 matter for 1 floor tile, as 4 tiles are produced from 1 iron
+                Dm.append(ref dot, I18n.T(Tx.remote_connection_has_iron_in_equivalent, iron)); //1 matter for 1 floor tile, as 4 tiles are produced from 1 iron
         }
         return dot;
     }
@@ -127,12 +128,12 @@ public partial class obj_item_construction : obj_item
     {
         if (Dm.truthy(Dm.bitand(Dm.num(design_disk.upgrade), construction_upgrades)))
         {
-            balloon_alert(user, I18n.T("already installed!"));
+            balloon_alert(user, I18n.T(Tx.already_installed));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(Dm.num(design_disk.upgrade), banned_upgrades)))
         {
-            balloon_alert(user, I18n.T("cannot install upgrade!"));
+            balloon_alert(user, I18n.T(Tx.cannot_install_upgrade));
             return FALSE;
         }
         construction_upgrades = Dm.bitor(construction_upgrades, Dm.num(design_disk.upgrade));
@@ -158,7 +159,7 @@ public partial class obj_item_construction : obj_item
             float load = min(ammo.ammoamt, max_matter - matter);
             if (load <= 0)
             {
-                balloon_alert(user, I18n.T("storage full!"));
+                balloon_alert(user, I18n.T(Tx.storage_full));
                 return FALSE;
             }
             ammo.ammoamt -= load;
@@ -180,7 +181,7 @@ public partial class obj_item_construction : obj_item
     {
         if (the_stack.matter_amount <= 0)
         {
-            balloon_alert(user, I18n.T("invalid sheets!"));
+            balloon_alert(user, I18n.T(Tx.invalid_sheets));
             return FALSE;
         }
         float maxsheets = round((max_matter - matter) / the_stack.matter_amount); //calculate the max number of sheets that will fit in RCD
@@ -192,7 +193,7 @@ public partial class obj_item_construction : obj_item
             playsound(loc as atom, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
             return TRUE;
         }
-        balloon_alert(user, I18n.T("storage full!"));
+        balloon_alert(user, I18n.T(Tx.storage_full));
         return FALSE;
     }
 
@@ -237,7 +238,7 @@ public partial class obj_item_construction : obj_item
                 if (Dm.truthy(has_ammobar))
                     flick(Dm.text("[]_empty", Dm.truthy(charge_icon_state) ? charge_icon_state : icon_state), this);
                 if (Dm.truthy(user))
-                    balloon_alert(user, I18n.T("not enough matter!"));
+                    balloon_alert(user, I18n.T(Tx.not_enough_matter));
                 return FALSE;
             }
             if (!Dm.truthy(dry_run))
@@ -252,13 +253,13 @@ public partial class obj_item_construction : obj_item
             if (!silo_mats.can_use_resource(user_data: ID_DATA(user)))
             {
                 if (Dm.truthy(user))
-                    balloon_alert(user, I18n.T("permission denied!"));
+                    balloon_alert(user, I18n.T(Tx.permission_denied));
                 return FALSE;
             }
             if (!await silo_mats.mat_container.has_enough_of_material(typeof(datum_material_iron), Dm.num(amount) * SILO_USE_AMOUNT))
             {
                 if (Dm.truthy(user))
-                    balloon_alert(user, I18n.T("not enough silo material!"));
+                    balloon_alert(user, I18n.T(Tx.not_enough_silo_material));
                 return FALSE;
             }
             if (!Dm.truthy(dry_run))
@@ -301,18 +302,18 @@ public partial class obj_item_construction : obj_item
     {
         if (!Dm.truthy(silo_mats))
         {
-            to_chat(user, span_warning(I18n.T("no remote storage connection.")));
+            to_chat(user, span_warning(I18n.T(Tx.no_remote_storage_connection)));
             return FALSE;
         }
 
         if (silo_mats.mat_container == null && !Dm.truthy(silo_link)) // Allow them to turn off an invalid link.
         {
-            to_chat(user, span_warning(I18n.T("no silo link detected.")));
+            to_chat(user, span_warning(I18n.T(Tx.no_silo_link_detected)));
             return FALSE;
         }
 
         silo_link = Dm.truthy(silo_link) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("silo link state: []", Dm.truthy(silo_link) ? "on" : "off")));
+        to_chat(user, span_notice(I18n.T(Tx.silo_link_state, Dm.truthy(silo_link) ? "on" : "off")));
         return TRUE;
     }
 
@@ -350,7 +351,7 @@ public partial class obj_item_construction : obj_item
             return null;
         if (!Dm.@in(target, dview(7, get_turf(user))))
         {
-            balloon_alert(user, I18n.T("out of range!"));
+            balloon_alert(user, I18n.T(Tx.out_of_range));
             flick(Dm.text("[]_empty", icon_state), this);
             return FALSE;
         }

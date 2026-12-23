@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vending_mail;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,10 +69,10 @@ public partial class obj_machinery_mailsorter : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         int count = (int)Dm.length(mail_list);
-        Dm.append(ref dot, span_notice(I18n.T("There is[]space for <b>[]</b>envelope\\s inside.", count < 100 ? " " : " no more ", count < 100 ? Dm.text("[] ", 100 - count) : "")));
-        Dm.append(ref dot, span_notice(I18n.T("There [] <b>[]</b> envelope\\s inside.", count >= 2 ? "are" : "is", count != 0 ? count : "no")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_space_for_envelope_inside, count < 100 ? " " : " no more ", count < 100 ? Dm.text("[] ", 100 - count) : "")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.there_envelope_inside, count >= 2 ? "are" : "is", count != 0 ? count : "no")));
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click to rotate the output direction.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_rotate_the_output_direction)));
         return dot;
     }
 
@@ -137,7 +138,7 @@ public partial class obj_machinery_mailsorter : obj_machinery
             return null;
         if (Dm.length(mail_list) == 0)
         {
-            to_chat(user, span_warning(I18n.T("There's no mail inside!")));
+            to_chat(user, span_warning(I18n.T(Tx.theres_no_mail_inside)));
             return null;
         }
         object choice = await show_radial_menu(
@@ -155,7 +156,7 @@ public partial class obj_machinery_mailsorter : obj_machinery
                 break;
             case "Dump":
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 20, TRUE);
-                to_chat(user, span_notice(I18n.T("[] dumps [] envelope\\s on the floor.", this, Dm.length(mail_list))));
+                to_chat(user, span_notice(I18n.T(Tx.dumps_envelope_on_the_floor, this, Dm.length(mail_list))));
                 await dump_all_mail();
                 break;
             case "Sort":
@@ -169,7 +170,7 @@ public partial class obj_machinery_mailsorter : obj_machinery
     // tg: code/modules/vending/mail.dm:125
     public virtual async DmTask sort_mail(mob user = null)
     {
-        object sorting_dept = await tgui_input_list(user, I18n.T("Choose the department to sort mail for"), I18n.T("Mail Sorting"), sorting_departments);
+        object sorting_dept = await tgui_input_list(user, I18n.T(Tx.choose_the_department_to_sort_mail_for), I18n.T(Tx.mail_sorting), sorting_departments);
         if (!Dm.truthy(sorting_dept))
             return;
         currentstate = STATE_SORTING;
@@ -220,15 +221,15 @@ public partial class obj_machinery_mailsorter : obj_machinery
             currentstate = STATE_NO;
             update_appearance(UPDATE_OVERLAYS);
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 20, TRUE);
-            await say(I18n.T("No mail for the following department: [].", sorting_dept));
+            await say(I18n.T(Tx.no_mail_for_the_following_department, sorting_dept));
         }
         else
         {
             currentstate = STATE_YES;
             update_appearance(UPDATE_OVERLAYS);
-            await say(I18n.T("[] envelope\\s sorted successfully.", sorted));
+            await say(I18n.T(Tx.envelope_sorted_successfully, sorted));
             playsound(this, Dm.resource("sound/machines/ping.ogg"), 20, TRUE);
-            to_chat(user, span_notice(I18n.T("[] ejects [] envelope\\s.", this, Dm.length(sorted_mail))));
+            to_chat(user, span_notice(I18n.T(Tx.ejects_envelope, this, Dm.length(sorted_mail))));
             turf unload_turf = get_unload_turf();
             foreach (obj_item_mail mail_in_list in Dm.each<obj_item_mail>(sorted_mail))
             {
@@ -249,12 +250,12 @@ public partial class obj_machinery_mailsorter : obj_machinery
         if (Dm.num(unable_to_sort) > 0)
         {
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 20, TRUE);
-            await say(I18n.T("Couldn't sort [] envelope\\s.", unable_to_sort));
+            await say(I18n.T(Tx.couldnt_sort_envelope, unable_to_sort));
         }
         else
         {
             playsound(this, Dm.resource("sound/machines/ping.ogg"), 20, TRUE);
-            await say(I18n.T("[] envelope\\s processed.", total_to_sort));
+            await say(I18n.T(Tx.envelope_processed, total_to_sort));
         }
         _addtimer(Dm.@new<datum_callback>(this, nameof(update_state_after_sorting)), 1 * SECONDS, file: "code/modules/vending/mail.dm", line: 184);
     }
@@ -275,7 +276,7 @@ public partial class obj_machinery_mailsorter : obj_machinery
         {
             if (Dm.length(thingy.contents) < 1)
             {
-                to_chat(user, span_warning(I18n.T("The [] is empty!", thingy)));
+                to_chat(user, span_warning(I18n.T(Tx.the_is_empty, thingy)));
                 return null;
             }
             int loaded = 0;
@@ -287,7 +288,7 @@ public partial class obj_machinery_mailsorter : obj_machinery
                 {
                     if (Dm.length(mail_list) + 1 > MAIL_CAPACITY)
                     {
-                        to_chat(user, span_warning(I18n.T("There is no space for more mail in []!", this)));
+                        to_chat(user, span_warning(I18n.T(Tx.there_is_no_space_for_more_mail, this)));
                         return FALSE;
                     }
                     else if (Dm.truthy(await load(mail, user)))
@@ -299,27 +300,27 @@ public partial class obj_machinery_mailsorter : obj_machinery
             }
             if (loaded != 0)
             {
-                user.visible_message(span_notice(I18n.T("[] loads \\the [] with \\the [].", user, this, thingy)),
-                    span_notice(I18n.T("You load \\the [] with \\the [].", this, thingy)));
+                user.visible_message(span_notice(I18n.T(Tx.loads_with, user, this, thingy)),
+                    span_notice(I18n.T(Tx.you_load_with, this, thingy)));
                 if (Dm.truthy(Dm.length(thingy.contents)))
-                    to_chat(user, span_warning(I18n.T("Some items are refused.")));
+                    to_chat(user, span_warning(I18n.T(Tx.some_items_are_refused)));
                 return TRUE;
             }
             else
             {
-                to_chat(user, span_warning(I18n.T("There is nothing in \\the [] to put in the []!", thingy, this)));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_nothing_in_to_put_in, thingy, this)));
                 return FALSE;
             }
         }
         else if (thingy is obj_item_mail)
         {
             if (Dm.length(mail_list) + 1 > MAIL_CAPACITY)
-                to_chat(user, span_warning(I18n.T("There is no space for more mail in []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_no_space_for_more_mail, this)));
             else
             {
                 await thingy.forceMove(this);
                 Dm.append(ref mail_list, thingy);
-                to_chat(user, span_notice(I18n.T("The [] whizzles as it accepts the [].", this, thingy)));
+                to_chat(user, span_notice(I18n.T(Tx.the_whizzles_as_it_accepts_the, this, thingy)));
             }
         }
         return null;
@@ -331,7 +332,7 @@ public partial class obj_machinery_mailsorter : obj_machinery
     {
         if (!Dm.truthy(Dm.length(mail_list)))
             return;
-        var mail_throw = await tgui_input_list(user, I18n.T("Choose the envelope to eject"), I18n.T("Mail Sorting"), mail_list) as obj_item_mail;
+        var mail_throw = await tgui_input_list(user, I18n.T(Tx.choose_the_envelope_to_eject), I18n.T(Tx.mail_sorting), mail_list) as obj_item_mail;
         if (mail_throw == null)
             return;
         currentstate = STATE_SORTING;
@@ -344,7 +345,7 @@ public partial class obj_machinery_mailsorter : obj_machinery
     // tg: code/modules/vending/mail.dm:237
     public virtual async DmTask pick_envelope(mob user = null, obj_item_mail mail_throw = null)
     {
-        to_chat(user, span_notice(I18n.T("[] reluctantly spits out [].", this, mail_throw)));
+        to_chat(user, span_notice(I18n.T(Tx.reluctantly_spits_out, this, mail_throw)));
         turf unload_turf = get_unload_turf();
         await mail_throw.forceMove(unload_turf);
         await mail_throw.throw_at(unload_turf, 2, 3);
@@ -362,7 +363,7 @@ public partial class obj_machinery_mailsorter : obj_machinery
             mob owner = thingy.loc as mob;
             if (!Dm.truthy(await owner.transferItemToLoc(thingy, this)))
             {
-                to_chat(owner, span_warning(I18n.T("\\the [] is stuck to your hand, you cannot put it in \\the []!", thingy, this)));
+                to_chat(owner, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, thingy, this)));
                 return FALSE;
             }
             return TRUE;
@@ -385,7 +386,7 @@ public partial class obj_machinery_mailsorter : obj_machinery
         if (!Dm.truthy(panel_open))
             return CLICK_ACTION_BLOCKING;
         output_dir = turn(output_dir, -90);
-        to_chat(user, span_notice(I18n.T("You change []'s I/O settings, setting the output to [].", this, dir2text(output_dir))));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_s_i_o_settings_setting, this, dir2text(output_dir))));
         update_appearance(UPDATE_OVERLAYS);
         return CLICK_ACTION_SUCCESS;
     }

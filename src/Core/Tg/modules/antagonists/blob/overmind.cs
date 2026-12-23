@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_overmind;
 
 namespace Anomaly.Core.Tg;
 
@@ -128,7 +129,7 @@ public partial class mob_eye_blob : mob_eye
         manualplace_min_time += world.time;
         autoplace_max_time += world.time;
         Dm.append(ref GLOB.overminds, this);
-        string new_name = I18n.T("[] ([])", Dm.initial(this, (mob_eye_blob p) => p.name), rand(1, 999));
+        string new_name = I18n.T(Tx.text, Dm.initial(this, (mob_eye_blob p) => p.name), rand(1, 999));
         name = new_name;
         real_name = new_name;
         last_attack = world.time;
@@ -200,10 +201,10 @@ public partial class mob_eye_blob : mob_eye
 
         if (Dm.truthy(had_strain))
         {
-            to_chat(this, span_notice(I18n.T("Your strain is now: <b><font color=\"[]\">[]</b></font>!", blobstrain.color, blobstrain.name)));
-            to_chat(this, span_notice(I18n.T("The <b><font color=\"[]\">[]</b></font> strain []", blobstrain.color, blobstrain.name, blobstrain.description)));
+            to_chat(this, span_notice(I18n.T(Tx.your_strain_is_now, blobstrain.color, blobstrain.name)));
+            to_chat(this, span_notice(I18n.T(Tx.the_strain, blobstrain.color, blobstrain.name, blobstrain.description)));
             if (Dm.truthy(blobstrain.effectdesc))
-                to_chat(this, span_notice(I18n.T("The <b><font color=\"[]\">[]</b></font> strain []", blobstrain.color, blobstrain.name, blobstrain.effectdesc)));
+                to_chat(this, span_notice(I18n.T(Tx.the_strain, blobstrain.color, blobstrain.name, blobstrain.effectdesc)));
         }
         if (Dm.truthy(_listen_lookup?[COMSIG_BLOB_SELECTED_STRAIN]))
             _SendSignal(COMSIG_BLOB_SELECTED_STRAIN, Dm.list(this, blobstrain));
@@ -223,7 +224,7 @@ public partial class mob_eye_blob : mob_eye
         if (!Dm.truthy(is_valid_turf(target_turf))) // Allows unplaced blobs to travel through station z-levels
         {
             if (Dm.truthy(Dm.bitand(z_move_flags, ZMOVE_FEEDBACK)))
-                to_chat(this, span_warning(I18n.T("Your destination is invalid. Move somewhere else and try again.")));
+                to_chat(this, span_warning(I18n.T(Tx.your_destination_is_invalid_move_somewhe)));
             return null;
         }
         return dot;
@@ -252,8 +253,8 @@ public partial class mob_eye_blob : mob_eye
             {
                 if (Dm.truthy(manualplace_min_time) && world.time >= manualplace_min_time)
                 {
-                    to_chat(this, span_boldnotice(I18n.T("You may now place your blob core.")));
-                    to_chat(this, span_bolddanger(I18n.T("You will automatically place your blob core in [].", DisplayTimeText(autoplace_max_time - world.time))));
+                    to_chat(this, span_boldnotice(I18n.T(Tx.you_may_now_place_your_blob_core)));
+                    to_chat(this, span_bolddanger(I18n.T(Tx.you_will_automatically_place_your_blob_c, DisplayTimeText(autoplace_max_time - world.time))));
                     manualplace_min_time = 0;
                 }
                 if (Dm.truthy(autoplace_max_time) && world.time >= autoplace_max_time)
@@ -275,7 +276,7 @@ public partial class mob_eye_blob : mob_eye
 
         else if (!Dm.truthy(free_strain_rerolls) && (last_reroll_time + BLOB_POWER_REROLL_FREE_TIME < world.time))
         {
-            to_chat(this, span_boldnotice(I18n.T("You have gained another free strain re-roll.")));
+            to_chat(this, span_boldnotice(I18n.T(Tx.you_have_gained_another_free_strain_re)));
             free_strain_rerolls = 1;
         }
 
@@ -284,7 +285,7 @@ public partial class mob_eye_blob : mob_eye
 
         if (Dm.truthy(announcement_time) && (world.time >= Dm.num(announcement_time) || blobs_legit.len >= announcement_size) && !Dm.truthy(has_announced))
         {
-            priority_announce(I18n.T("Confirmed outbreak of level 5 biohazard aboard []. All personnel must contain the outbreak.", station_name()), I18n.T("Biohazard Alert"), ANNOUNCER_OUTBREAK5);
+            priority_announce(I18n.T(Tx.confirmed_outbreak_of_level_5_biohazard, station_name()), I18n.T(Tx.biohazard_alert), ANNOUNCER_OUTBREAK5);
             SSshuttle.shuttle_purchase_requirements_met[SHUTTLE_UNLOCK_TOMBSTONE] = TRUE;
 
             // Set status displays to biohazard alert
@@ -324,7 +325,7 @@ public partial class mob_eye_blob : mob_eye
     public virtual async DmTask begin_victory()
     {
         victory_in_progress = TRUE;
-        priority_announce(I18n.T("Biohazard has reached critical mass. Station loss is imminent."), I18n.T("Biohazard Alert"));
+        priority_announce(I18n.T(Tx.biohazard_has_reached_critical_mass_stat), I18n.T(Tx.biohazard_alert));
         SSsecurity_level.set_level(SEC_LEVEL_DELTA);
 
         // Set status displays to biohazard alert - critical level
@@ -335,7 +336,7 @@ public partial class mob_eye_blob : mob_eye
             blob_points = INFINITY;
         }
         else
-            to_chat(this, span_blob(I18n.T("You've reached critical mass, but something feels terribly wrong, stopping you from expanding further. All you can do now is fight as long as you can...")));
+            to_chat(this, span_blob(I18n.T(Tx.youve_reached_critical_mass_but_somethin)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(victory)), 45 * SECONDS, file: "code/modules/antagonists/blob/overmind.dm", line: 211);
     }
 
@@ -354,7 +355,7 @@ public partial class mob_eye_blob : mob_eye
 
         if (Dm.truthy(end_round_on_victory))
         {
-            to_chat(world, span_blobannounce(I18n.T("[] consumed the station in an unstoppable tide!", real_name)));
+            to_chat(world, span_blobannounce(I18n.T(Tx.consumed_the_station_in_an_unstoppable_t, real_name)));
             SSticker.news_report = BLOB_WIN;
             SSticker.force_ending = FORCE_END_ROUND;
 
@@ -364,8 +365,8 @@ public partial class mob_eye_blob : mob_eye
         else
         {
             // Is the station going boom? No. But is the station still going to get yelled at? Yes.
-            priority_announce(I18n.T("Experimental, classified, and very expensive emergency countermeasures have been activated to prevent total station loss, but the initial failure to contain the viral biohazard will be noted on the station's performance report. Expect further penalties."),
-                I18n.T("Emergency Biohazard Countermeasure Alert"));
+            priority_announce(I18n.T(Tx.experimental_classified_and_very_expensi),
+                I18n.T(Tx.emergency_biohazard_countermeasure_alert));
         }
     }
 
@@ -408,7 +409,7 @@ public partial class mob_eye_blob : mob_eye
             if (!Dm.truthy(Dm.bitand(check_area.area_flags, BLOBS_ALLOWED)))
                 continue;
             check_area.color = blobstrain.color;
-            check_area.name = I18n.T("blob");
+            check_area.name = I18n.T(Tx.blob);
             check_area.icon = Dm.resource("icons/mob/nonhuman-player/blob.dmi");
             check_area.icon_state = "blob_shield";
             check_area.layer = BELOW_MOB_LAYER;
@@ -447,11 +448,11 @@ public partial class mob_eye_blob : mob_eye
         object dot = await base.Login();
         if (!Dm.truthy(dot) || client == null)
             return FALSE;
-        to_chat(this, span_blobannounce(I18n.T("You are the overmind!")));
+        to_chat(this, span_blobannounce(I18n.T(Tx.you_are_the_overmind)));
         if (!Dm.truthy(placed) && autoplace_max_time <= world.time)
         {
-            to_chat(this, span_bolddanger(I18n.T("You will automatically place your blob core in [].", DisplayTimeText(autoplace_max_time - world.time))));
-            to_chat(this, span_bolddanger(I18n.T("You [] manually place your blob core by pressing the Place Blob Core button in the bottom right corner of the screen.", Dm.truthy(manualplace_min_time) ? I18n.T("will be able to") : I18n.T("can"))));
+            to_chat(this, span_bolddanger(I18n.T(Tx.you_will_automatically_place_your_blob_c, DisplayTimeText(autoplace_max_time - world.time))));
+            to_chat(this, span_bolddanger(I18n.T(Tx.you_manually_place_your_blob_core_by, Dm.truthy(manualplace_min_time) ? I18n.T(Tx.will_be_able_to) : I18n.T(Tx.can))));
         }
         update_health_hud();
         add_points(0);
@@ -463,7 +464,7 @@ public partial class mob_eye_blob : mob_eye
     {
         object dot = await base.examine(user, __extra);
         if (blobstrain != null)
-            Dm.append(ref dot, I18n.T("Its strain is <font color=\"[]\">[]</font>.", blobstrain.color, blobstrain.name));
+            Dm.append(ref dot, I18n.T(Tx.its_strain_is, blobstrain.color, blobstrain.name));
         return dot;
     }
 
@@ -528,7 +529,7 @@ public partial class mob_eye_blob : mob_eye
         object adjusted_message = check_for_custom_say_emote(message, message_mods);
         log_sayverb_talk(message, message_mods, tag: "blob hivemind telepathy");
         object messagepart = generate_messagepart(adjusted_message, message_mods: message_mods);
-        string rendered = span_big(span_blob(I18n.T("<b>\\[Blob Telepathy\\] [](<font color=\"[]\">[]</font>)</b> []", name, blobstrain.color, blobstrain.name, messagepart)));
+        string rendered = span_big(span_blob(I18n.T(Tx.blob_telepathy, name, blobstrain.color, blobstrain.name, messagepart)));
         relay_to_list_and_observers(rendered, GLOB.blob_telepathy_mobs, this, MESSAGE_TYPE_RADIO);
         await DmTask.CompletedTask;
     }

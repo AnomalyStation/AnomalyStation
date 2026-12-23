@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_aurora_caelus;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,7 +59,7 @@ public partial class datum_round_event_aurora_caelus : datum_round_event
             var roast_ruiner = Dm.locate<obj_machinery_oven>(affected_area);
             if (roast_ruiner != null)
             {
-                roast_ruiner.balloon_alert_to_viewers(I18n.T("oh egads!"));
+                roast_ruiner.balloon_alert_to_viewers(I18n.T(Tx.oh_egads));
                 turf ruined_roast = get_turf(roast_ruiner);
                 ruined_roast.atmos_spawn_air(Dm.text("[]=100;[]", GAS_PLASMA, TURF_TEMPERATURE(1000)));
                 message_admins(Dm.text("Aurora Caelus event caused an oven to ignite at [].", ADMIN_VERBOSEJMP(ruined_roast)));
@@ -71,7 +72,7 @@ public partial class datum_round_event_aurora_caelus : datum_round_event
                     Dm.append(human_blacklist, seymour);
                     if (seymour.mind != null && seymour.mind.assigned_role is datum_job_cook)
                     {
-                        await seymour.say(I18n.T("My roast is ruined!!!"), forced: "ruined roast");
+                        await seymour.say(I18n.T(Tx.my_roast_is_ruined), forced: "ruined roast");
                         await seymour.emote("scream");
                     }
                 }

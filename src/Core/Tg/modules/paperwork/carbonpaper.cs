@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_carbonpaper;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_item_paper_carbon : obj_item_paper
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(copied))
             return dot;
-        Dm.append(ref dot, span_notice(I18n.T("Right-click to tear off the carbon-copy (you must use both hands).")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_tear_off_the_carbon)));
         return dot;
     }
 
@@ -42,7 +43,7 @@ public partial class obj_item_paper_carbon : obj_item_paper
     {
         if (!Dm.truthy(copied))
         {
-            to_chat(user, span_notice(I18n.T("Take off the carbon copy first.")));
+            to_chat(user, span_notice(I18n.T(Tx.take_off_the_carbon_copy_first)));
             return CLICK_ACTION_BLOCKING;
         }
         return CLICK_ACTION_SUCCESS;
@@ -53,13 +54,13 @@ public partial class obj_item_paper_carbon : obj_item_paper
     {
         if (Dm.truthy(copied))
         {
-            to_chat(user, span_notice(I18n.T("There are no more carbon copies attached to this paper!")));
+            to_chat(user, span_notice(I18n.T(Tx.there_are_no_more_carbon_copies_attached)));
             return;
         }
 
         obj_item_paper copy = this.copy(typeof(obj_item_paper_carbon_copy), loc.drop_location() as atom, FALSE) as obj_item_paper;
-        copy.name = I18n.T("\\improper Copy - []", name);
-        to_chat(user, span_notice(I18n.T("You tear off the carbon-copy!")));
+        copy.name = I18n.T(Tx.copy, name);
+        to_chat(user, span_notice(I18n.T(Tx.you_tear_off_the_carbon_copy)));
         copied = TRUE;
         await update_icon_state();
         await user.put_in_hands(copy);

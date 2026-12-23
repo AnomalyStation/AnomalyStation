@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_choking;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,20 +41,20 @@ public partial class datum_symptom_choking : datum_symptom
         if (advanced_disease.stage == 1 || advanced_disease.stage == 2)
         {
             if (prob(base_message_chance) && !Dm.truthy(suppress_warning))
-                to_chat(infected_mob, span_warning(I18n.T(Dm.str(pick(Dm.list("You're having difficulty breathing.", "Your breathing becomes heavy."))))));
+                to_chat(infected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.youre_having_difficulty_breathing), I18n.T(Tx.your_breathing_becomes_heavy))))));
         }
         else if (advanced_disease.stage == 3 || advanced_disease.stage == 4)
         {
             if (!Dm.truthy(suppress_warning))
-                to_chat(infected_mob, span_warning(I18n.T(Dm.str(pick(Dm.list("Your windpipe feels like a straw.", "Your breathing becomes tremendously difficult."))))));
+                to_chat(infected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.your_windpipe_feels_like_a_straw), I18n.T(Tx.your_breathing_becomes_tremendously_diff))))));
             else
-                to_chat(infected_mob, span_warning(I18n.T("You feel very [].", I18n.T(Dm.str(pick(Dm.list("dizzy", "woozy", "faint"))))))); //fake bloodloss messages
+                to_chat(infected_mob, span_warning(I18n.T(Tx.you_feel_very, Dm.str(pick(Dm.list(I18n.T(Tx.dizzy), I18n.T(Tx.woozy), I18n.T(Tx.faint))))))); //fake bloodloss messages
             await Choke_stage_3_4(infected_mob, advanced_disease);
             await infected_mob.emote("gasp");
         }
         else
         {
-            to_chat(infected_mob, span_userdanger(I18n.T(Dm.str(pick(Dm.list("You're choking!", "You can't breathe!"))))));
+            to_chat(infected_mob, span_userdanger(Dm.str(pick(Dm.list(I18n.T(Tx.youre_choking), I18n.T(Tx.you_cant_breathe))))));
             await Choke(infected_mob, advanced_disease);
             await infected_mob.emote("gasp");
         }
@@ -119,18 +120,18 @@ public partial class datum_symptom_asphyxiation : datum_symptom
         mob_living M = A.affected_mob;
         if (A.stage == 3 || A.stage == 4)
         {
-            to_chat(M, span_warning(Dm.text("<b>[]", I18n.T(Dm.str(pick(Dm.list("Your windpipe feels thin.", "Your lungs feel small.")))))));
+            to_chat(M, span_warning(Dm.text("<b>[]", Dm.str(pick(Dm.list(I18n.T(Tx.your_windpipe_feels_thin), I18n.T(Tx.your_lungs_feel_small)))))));
             await Asphyxiate_stage_3_4(M, A);
             await M.emote("gasp");
         }
         else if (A.stage == 5)
         {
-            to_chat(M, span_userdanger(I18n.T(Dm.str(pick(Dm.list("Your lungs hurt!", "It hurts to breathe!"))))));
+            to_chat(M, span_userdanger(Dm.str(pick(Dm.list(I18n.T(Tx.your_lungs_hurt), I18n.T(Tx.it_hurts_to_breathe))))));
             await Asphyxiate(M, A);
             await M.emote("gasp");
             if (Dm.num(M.get_oxy_loss()) >= (M.maxHealth / (200f / 120)))
             {
-                M.visible_message(span_warning(I18n.T("[] stops breathing, as if their lungs have totally collapsed!", M)));
+                M.visible_message(span_warning(I18n.T(Tx.stops_breathing_as_if_their_lungs_have, M)));
                 await Asphyxiate_death(M, A);
             }
         }

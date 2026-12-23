@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_interview_interview_manager;
 
 namespace Anomaly.Core.Tg;
 
@@ -150,7 +151,7 @@ public partial class datum_interview_manager : datum
         log_admin_private(Dm.text("Interview for [] has been enqueued for review. Current position in queue: []", ckey, to_queue.pos_in_queue));
         float admins_present = send2tgs_adminless_only("panic-bunker-interview", Dm.text("Interview for [] enqueued for review. Current position in queue: []", ckey, to_queue.pos_in_queue));
         if (admins_present <= 0 && to_queue.owner != null)
-            to_chat(to_queue.owner, span_notice(I18n.T("No active admins are online, your interview's submission was sent through TGS to admins who are available. This may use IRC or Discord.")));
+            to_chat(to_queue.owner, span_notice(I18n.T(Tx.no_active_admins_are_online_your_intervi)));
         foreach (client X in Dm.each<client>(GLOB.admins))
         {
             if (Dm.truthy(Dm.bitand(X.prefs.toggles, SOUND_ADMINHELP)))

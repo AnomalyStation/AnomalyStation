@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_xenobio_camera;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
 
         if (istype(held_item, typeof(obj_item_slimepotion_slime)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] potion", current_potion != null ? "Swap" : "Insert");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.potion, current_potion != null ? "Swap" : "Insert");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (istype(held_item, typeof(obj_item_food_monkeycube)))
@@ -209,17 +210,17 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
     {
         if (!Dm.truthy(await user.transferItemToLoc(used_potion, this)))
         {
-            balloon_alert(user, I18n.T("can't insert!"));
+            balloon_alert(user, I18n.T(Tx.cant_insert));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!QDELETED(current_potion))
         {
             await try_put_in_hand(current_potion, user);
-            balloon_alert(user, I18n.T("swapped"));
+            balloon_alert(user, I18n.T(Tx.swapped));
         }
         else
-            balloon_alert(user, I18n.T("inserted"));
+            balloon_alert(user, I18n.T(Tx.inserted));
 
         current_potion = used_potion;
         atom_movable_screen_xenobio_console xeno_hud = user.hud_used?.screen_objects[HUD_XENOBIO_CONSOLE] as atom_movable_screen_xenobio_console;
@@ -233,7 +234,7 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
     public virtual object monkeycube_act(mob_living user = null, obj_item_food_monkeycube used_cube = null)
     {
         stored_monkeys += 1;
-        balloon_alert(user, I18n.T("[] cube[] stored", stored_monkeys, stored_monkeys == 1 ? "" : "s"));
+        balloon_alert(user, I18n.T(Tx.cube_stored, stored_monkeys, stored_monkeys == 1 ? "" : "s"));
         atom_movable_screen_xenobio_console xeno_hud = user.hud_used?.screen_objects[HUD_XENOBIO_CONSOLE] as atom_movable_screen_xenobio_console;
         if (xeno_hud != null)
             xeno_hud.on_update_hud(LAZYLEN(stored_slimes), stored_monkeys, max_slimes);
@@ -257,11 +258,11 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
         }
         if (!loaded_any)
         {
-            balloon_alert(user, I18n.T("no monkey cubes!"));
+            balloon_alert(user, I18n.T(Tx.no_monkey_cubes));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("[] cube[] stored", stored_monkeys, stored_monkeys == 1 ? "" : "s"));
+        balloon_alert(user, I18n.T(Tx.cube_stored, stored_monkeys, stored_monkeys == 1 ? "" : "s"));
         atom_movable_screen_xenobio_console xeno_hud = user.hud_used?.screen_objects[HUD_XENOBIO_CONSOLE] as atom_movable_screen_xenobio_console;
         if (xeno_hud != null)
             xeno_hud.on_update_hud(LAZYLEN(stored_slimes), stored_monkeys, max_slimes);
@@ -276,16 +277,16 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
             return NONE;
         if (QDELETED(multitool.buffer))
         {
-            balloon_alert(user, I18n.T("buffer empty!"));
+            balloon_alert(user, I18n.T(Tx.buffer_empty));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!(multitool.buffer is obj_machinery_monkey_recycler))
         {
-            balloon_alert(user, I18n.T("can only link recyclers!"));
+            balloon_alert(user, I18n.T(Tx.can_only_link_recyclers));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        balloon_alert(user, I18n.T("linked recycler"));
+        balloon_alert(user, I18n.T(Tx.linked_recycler));
         connected_recycler_ref = WEAKREF(multitool.buffer) as datum_weakref;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -296,7 +297,7 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
     {
         if (!SScameras.is_visible_by_cameras(target_turf))
         {
-            target_turf.balloon_alert(user, I18n.T("outside of view!"));
+            target_turf.balloon_alert(user, I18n.T(Tx.outside_of_view));
             return FALSE;
         }
 
@@ -304,7 +305,7 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
         mob_eye_camera_remote_xenobio remote_eye = user.remote_control as mob_eye_camera_remote_xenobio;
         if (!Dm.eq(turfarea.name, remote_eye.allowed_area) && !Dm.truthy(Dm.bitand(turfarea.area_flags, XENOBIOLOGY_COMPATIBLE)))
         {
-            target_turf.balloon_alert(user, I18n.T("invalid area!"));
+            target_turf.balloon_alert(user, I18n.T(Tx.invalid_area));
             return FALSE;
         }
 
@@ -320,9 +321,9 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
             return;
 
         if (stored_slimes.len == 1)
-            target_turf.visible_message(span_notice(I18n.T("The slime is spat out!")));
+            target_turf.visible_message(span_notice(I18n.T(Tx.the_slime_is_spat_out)));
         else
-            target_turf.visible_message(span_notice(I18n.T("[] slimes are spat out!", stored_slimes.len)));
+            target_turf.visible_message(span_notice(I18n.T(Tx.slimes_are_spat_out, stored_slimes.len)));
 
         foreach (mob_living_basic_slime stored_slime in Dm.each<mob_living_basic_slime>(stored_slimes))
         {
@@ -350,20 +351,20 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
 
         if (stored_slimes.len >= max_slimes)
         {
-            to_chat(user, span_warning(I18n.T("Slime storage is full.")));
-            target_slime.balloon_alert(user, I18n.T("storage full"));
+            to_chat(user, span_warning(I18n.T(Tx.slime_storage_is_full)));
+            target_slime.balloon_alert(user, I18n.T(Tx.storage_full));
             return TRUE;
         }
 
         if (Dm.truthy(target_slime.ckey))
         {
-            to_chat(user, span_warning(I18n.T("The slime wiggled free!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_slime_wiggled_free)));
             return FALSE;
         }
 
         if (target_slime.buckled != null)
             target_slime.stop_feeding(silent: TRUE);
-        target_slime.visible_message(span_notice(I18n.T("The slime gets sucked up!")));
+        target_slime.visible_message(span_notice(I18n.T(Tx.the_slime_gets_sucked_up)));
         suck_up(target_slime);
         await target_slime.forceMove(this);
         Dm.append(ref stored_slimes, target_slime);
@@ -381,15 +382,15 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
     {
         if (stored_monkeys < 1)
         {
-            to_chat(user, span_warning(I18n.T("[] needs to have at least 1 monkey stored. Currently has [] monkeys stored.", this, stored_monkeys)));
-            target_turf.balloon_alert(user, I18n.T("not enough monkeys"));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_have_at_least_1_monkey, this, stored_monkeys)));
+            target_turf.balloon_alert(user, I18n.T(Tx.not_enough_monkeys));
             return;
         }
 
         object cap = config.Get(typeof(datum_config_entry_number_monkeycap));
         if (LAZYLEN(datum_controller_subsystem_mobs.cubemonkeys) >= Dm.num(cap))
         {
-            to_chat(user, span_warning(I18n.T("Bluespace harmonics prevent the creation of more than [] monkeys on the station at one time!", cap)));
+            to_chat(user, span_warning(I18n.T(Tx.bluespace_harmonics_prevent_the_creation, cap)));
             return;
         }
 
@@ -416,9 +417,9 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
         obj_machinery_monkey_recycler connected_recycler = connected_recycler_ref?.resolve() as obj_machinery_monkey_recycler;
         if (connected_recycler == null)
         {
-            to_chat(user, span_warning(I18n.T("There is no connected monkey recycler. Use a multitool to link one.")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_connected_monkey_recycler_us)));
             if (target_atom != null)
-                target_atom.balloon_alert(user, I18n.T("no recycler linked!"));
+                target_atom.balloon_alert(user, I18n.T(Tx.no_recycler_linked));
             return FALSE;
         }
         return TRUE;
@@ -432,13 +433,13 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
         if (!ismonkey(target_human))
         {
             if (user != null)
-                target_human.balloon_alert(user, I18n.T("not a monkey!"));
+                target_human.balloon_alert(user, I18n.T(Tx.not_a_monkey));
             return FALSE;
         }
         if (target_human.stat != DEAD)
         {
             if (user != null)
-                target_human.balloon_alert(user, I18n.T("not dead!"));
+                target_human.balloon_alert(user, I18n.T(Tx.not_dead));
             return FALSE;
         }
         return TRUE;
@@ -486,7 +487,7 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
             return;
 
         suck_up(target_monkey);
-        target_monkey.visible_message(span_notice(I18n.T("The monkey shoots up as [] reclaimed for recycling!", target_monkey.p_theyre())));
+        target_monkey.visible_message(span_notice(I18n.T(Tx.the_monkey_shoots_up_as_reclaimed_for, target_monkey.p_theyre())));
         await connected_recycler.use_energy(500 * JOULES);
         stored_monkeys += connected_recycler.cube_production;
         stored_monkeys = round(stored_monkeys, 0.1f); //Prevents rounding errors
@@ -519,7 +520,7 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
 
         if (QDELETED(current_potion))
         {
-            to_chat(user, span_warning(I18n.T("No potion loaded.")));
+            to_chat(user, span_warning(I18n.T(Tx.no_potion_loaded)));
             return;
         }
 
@@ -817,7 +818,7 @@ public partial class datum_action_innate_feed_potion : datum_action_innate
 
         if (QDELETED(xeno_console.current_potion))
         {
-            to_chat(owner, span_warning(I18n.T("No potion loaded.")));
+            to_chat(owner, span_warning(I18n.T(Tx.no_potion_loaded)));
             return null;
         }
 
@@ -844,11 +845,11 @@ public partial class datum_action_innate_hotkey_help : datum_action_innate
             return null;
 
         DmList render_list = Dm.list();
-        Dm.append(ref render_list, I18n.T("<b>Click shortcuts:</b>"));
-        Dm.append(ref render_list, I18n.T("&bull; Shift-click a slime to pick it up, or the floor to drop all held slimes."));
-        Dm.append(ref render_list, I18n.T("&bull; Ctrl-click a slime to scan it."));
-        Dm.append(ref render_list, I18n.T("&bull; Alt-click a slime to feed it a potion."));
-        Dm.append(ref render_list, I18n.T("&bull; Ctrl-click or a dead monkey to recycle it, or the floor to place a new monkey."));
+        Dm.append(ref render_list, I18n.T(Tx.click_shortcuts));
+        Dm.append(ref render_list, I18n.T(Tx.shift_click_a_slime_to_pick_it));
+        Dm.append(ref render_list, I18n.T(Tx.ctrl_click_a_slime_to_scan_it));
+        Dm.append(ref render_list, I18n.T(Tx.alt_click_a_slime_to_feed_it));
+        Dm.append(ref render_list, I18n.T(Tx.ctrl_click_or_a_dead_monkey_to));
 
         to_chat(owner, boxed_message(jointext(render_list, "\n")));
         return null;

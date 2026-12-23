@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_legion_legion_tumour;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,9 +95,9 @@ public partial class obj_item_organ_legion_tumour : obj_item_organ
             await target.apply_status_effect(applied_status);
 
             if (target != user)
-                target.visible_message(span_notice(I18n.T("[] splatters [] with []... Disgusting tendrils pull [] wounds shut!", user, target, this, target.p_their())));
+                target.visible_message(span_notice(I18n.T(Tx.splatters_with_disgusting_tendrils_pull, user, target, this, target.p_their())));
             else
-                to_chat(user, span_notice(I18n.T("You smear [] on yourself. Disgusting tendrils pull your wounds closed.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_smear_on_yourself_disgusting_tendril, this)));
             return TRUE;
         }
 
@@ -104,7 +105,7 @@ public partial class obj_item_organ_legion_tumour : obj_item_organ
             return FALSE;
 
         log_combat(user, target, "used a Legion Tumour on", this, "as they are in crit, this will turn them into a Legion.");
-        target.visible_message(span_boldwarning(I18n.T("[] splatters [] with []... and it springs into horrible life!", user, target, this)));
+        target.visible_message(span_boldwarning(I18n.T(Tx.splatters_with_and_it_springs_into_horri, user, target, this)));
         mob_living_basic_mining_legion_brood skull = Dm.@new<mob_living_basic_mining_legion_brood>(target.loc);
         await skull.melee_attack(target);
         return TRUE;
@@ -121,7 +122,7 @@ public partial class obj_item_organ_legion_tumour : obj_item_organ
         {
             if (SPT_PROB(stage / 5, seconds_per_tick))
             {
-                to_chat(owner, span_notice(I18n.T("You feel a bit better.")));
+                to_chat(owner, span_notice(I18n.T(Tx.you_feel_a_bit_better)));
                 await owner.apply_status_effect(applied_status); // It's not all bad!
             }
             if (SPT_PROB(1, seconds_per_tick))
@@ -132,9 +133,9 @@ public partial class obj_item_organ_legion_tumour : obj_item_organ
         if (sw__1 == 2 || sw__1 == 3)
         {
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(owner, span_danger(I18n.T("Your chest spasms!")));
+                to_chat(owner, span_danger(I18n.T(Tx.your_chest_spasms)));
             if (SPT_PROB(1, seconds_per_tick))
-                to_chat(owner, span_danger(I18n.T("You feel weak.")));
+                to_chat(owner, span_danger(I18n.T(Tx.you_feel_weak)));
             if (SPT_PROB(1, seconds_per_tick))
                 Dm.output_to(owner, sound(pick(spooky_sounds))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
             if (SPT_PROB(2, seconds_per_tick))
@@ -143,7 +144,7 @@ public partial class obj_item_organ_legion_tumour : obj_item_organ
         else if (sw__1 == 4 || sw__1 == 5)
         {
             if (SPT_PROB(2, seconds_per_tick))
-                to_chat(owner, span_danger(I18n.T("Something flexes under your skin.")));
+                to_chat(owner, span_danger(I18n.T(Tx.something_flexes_under_your_skin)));
             if (SPT_PROB(2, seconds_per_tick))
             {
                 if (prob(40))
@@ -165,7 +166,7 @@ public partial class obj_item_organ_legion_tumour : obj_item_organ
 
             if (SPT_PROB(3, seconds_per_tick))
             {
-                to_chat(owner, span_danger(I18n.T("Your muscles ache.")));
+                to_chat(owner, span_danger(I18n.T(Tx.your_muscles_ache)));
                 await owner.take_bodypart_damage(3);
             }
         }
@@ -183,7 +184,7 @@ public partial class obj_item_organ_legion_tumour : obj_item_organ
         stage++;
         elapsed_time = 0;
         if (stage == 5)
-            to_chat(owner, span_bolddanger(I18n.T("Something is moving under your skin!")));
+            to_chat(owner, span_bolddanger(I18n.T(Tx.something_is_moving_under_your_skin)));
     }
 
     /// Consume our host
@@ -193,7 +194,7 @@ public partial class obj_item_organ_legion_tumour : obj_item_organ
         if (QDELETED(this) || QDELETED(owner))
             return;
         owner.log_message("has been turned into a Legion by their tumour.", LOG_VICTIM);
-        owner.visible_message(span_boldwarning(I18n.T("Black tendrils burst from []'s flesh, covering them in amorphous flesh!", owner)));
+        owner.visible_message(span_boldwarning(I18n.T(Tx.black_tendrils_burst_from_s_flesh_coveri, owner)));
         mob_living_basic_mining_legion new_legion = Dm.@new(spawn_type, owner.loc) as mob_living_basic_mining_legion;
         await new_legion.consume(owner as mob_living_carbon_human);
         qdel(this);
@@ -203,13 +204,13 @@ public partial class obj_item_organ_legion_tumour : obj_item_organ
     public override async DmTask on_find(mob_living finder = null)
     {
         await base.on_find(finder);
-        to_chat(finder, span_warning(I18n.T("There's an enormous tumour in []'s []!", owner, zone)));
+        to_chat(finder, span_warning(I18n.T(Tx.theres_an_enormous_tumour_in_s, owner, zone)));
         if (stage < 4)
         {
-            to_chat(finder, span_notice(I18n.T("Its tendrils seem to twitch towards the light.")));
+            to_chat(finder, span_notice(I18n.T(Tx.its_tendrils_seem_to_twitch_towards_the)));
             return;
         }
-        to_chat(finder, span_notice(I18n.T("Its pulsing tendrils reach all throughout the body.")));
+        to_chat(finder, span_notice(I18n.T(Tx.its_pulsing_tendrils_reach_all_throughou)));
         if (prob(stage * 2))
             await infest();
     }

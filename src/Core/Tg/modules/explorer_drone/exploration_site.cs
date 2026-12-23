@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_explorer_drone_exploration_site;
 
 namespace Anomaly.Core.Tg;
 
@@ -196,9 +197,9 @@ public partial class datum_exploration_site : datum
         float was_known_before = revealed;
         reveal();
         if (!Dm.truthy(was_known_before))
-            drone.drone_log__proc(I18n.T("Discovered [] at [].", name, coordinates));
+            drone.drone_log__proc(I18n.T(Tx.discovered_at, name, coordinates));
         else
-            drone.drone_log__proc(I18n.T("Arrived at [].", display_name()));
+            drone.drone_log__proc(I18n.T(Tx.arrived_at, display_name()));
     }
 
     // tg: code/modules/explorer_drone/exploration_site.dm:145
@@ -210,14 +211,14 @@ public partial class datum_exploration_site : datum
     // tg: code/modules/explorer_drone/exploration_site.dm:148
     public virtual object display_name()
     {
-        return Dm.truthy(revealed) ? name : I18n.T("Anomaly");
+        return Dm.truthy(revealed) ? name : I18n.T(Tx.anomaly);
     }
 
     // tg: code/modules/explorer_drone/exploration_site.dm:151
     public virtual object display_description()
     {
         if (!Dm.truthy(revealed))
-            return I18n.T("No Data");
+            return I18n.T(Tx.no_data);
         DmList descriptions = Dm.list(description);
         foreach (datum_exploration_event @event in Dm.each<datum_exploration_event>(events))
         {

@@ -1,0 +1,17 @@
+do-you-want-to-play-as = Do you want to play as { $a1 } { $a2 }?
+you-feel-your-control-being-taken-away = You feel your control being taken away... your other personality is in charge now!
+you-manage-to-take-control-of-your = You manage to take control of your body!
+as-a-split-personality-you-cannot-do = As a split personality, you cannot do anything but observe. However, you will eventually gain control of your body, switching places with the current personality.
+do-not-commit-suicide-or-put-the = <b>Do not commit suicide or put the body in a deadly position. Behave like you care about it as much as the owner.</b>
+you-cannot-speak-your-other-self-is = You cannot speak, your other self is controlling your body!
+do-you-want-to-play-as-brainwashed = Do you want to play as { $a1 } brainwashed mind?
+as-a-brainwashed-personality-you-cannot = As a brainwashed personality, you cannot do anything yet but observe. However, you may gain control of your body if you hear the special codeword, switching places with the current personality.
+your-activation-codeword-is = Your activation codeword is: <b>{ $a1 }</b>
+your-master-left-you-an-objective-follow = Your master left you an objective: <b>{ $a1 }</b>. Follow it at all costs when in control.
+is-blacking-out = { $a1 } is blacking out!
+bro-im-not-even-drunk-right-now = Bro I'm not even drunk right now
+you-have-seconds-left-before-sobering-up = You have { $a1 } seconds left before sobering up!
+dexterity-reduced-temporarily = dexterity reduced temporarily!
+dexterity-regained = dexterity regained!
+youre-the-incredibly-inebriated-leftover = You're the incredibly inebriated leftovers of your host's consciousness! Make sure to act the part and leave a trail of confusion and chaos in your wake.
+while-youre-drunk-youre-not-suicidal-do = While you're drunk, you're not suicidal. Do not commit suicide or put the body in danger. You have a minor license to grief just like a clown, but do not kill anyone or create a situation leading to the body being put in danger or at risk of being harmed.

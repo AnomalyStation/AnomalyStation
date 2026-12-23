@@ -1,0 +1,15 @@
+the-apparatus-currently-has-secured-whic = The apparatus currently has { $a1 } secured, which contains:
+units-of = { $a1 } units of { $a2 }
+nothing = Nothing.
+alt-click-will-drop-the-currently-stored = {" "}<i>Alt-click</i> will drop the currently stored beaker.{" "}
+the-organ-bag-currently-contains = The organ bag currently contains:
+alt-click-will-drop-the-currently-stored-2 = {" "}<i>Alt-click</i> will drop the currently stored organ.{" "}
+is-empty = { $a1 } is empty.
+dumps-from = { $a1 } dumps { $a2 } from { $a3 }.
+you-dump-from = You dump { $a1 } from { $a2 }.
+the-apparatus-currently-has-secured = The apparatus currently has { $a1 } secured.
+alt-click-will-drop-the-currently-stored-3 = {" "}<i>Alt-click</i> will drop the currently stored sheets.{" "}
+alt-click-will-drop-the-currently-stored-4 = {" "}<i>Alt-click</i> will drop the currently stored item.{" "}
+this-circuit-board-doesnt-seem-to-have = This circuit board doesn't seem to have standard robot apparatus pin holes. You're unable to pick it up.
+your-manipulator-isnt-dexterous-enough-t = your manipulator isn't dexterous enough to interact with this properly.
+alt-click-will-drop-the-currently-secure = <i>Alt-click</i> will drop the currently secured item.

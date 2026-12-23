@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_economy_holopay;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_structure_holopay : obj_structure
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(force_fee))
             // MONEY_NAME_AUTOPURAL(force_fee) (__DEFINES/economy.dm:99), inline (rules 11.1)
-            Dm.append(ref dot, span_boldnotice(I18n.T("This holopay forces a payment of <b>[]</b> [] per swipe instead of a variable amount.", force_fee, Dm.text("credit[]", force_fee == 1 ? "" : "s"))));
+            Dm.append(ref dot, span_boldnotice(I18n.T(Tx.this_holopay_forces_a_payment_of_per, force_fee, Dm.text("credit[]", force_fee == 1 ? "" : "s"))));
         return dot;
     }
 
@@ -41,15 +42,15 @@ public partial class obj_structure_holopay : obj_structure
 
         if (isidcard(held_item))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Pay");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pay);
             var held_id = held_item as obj_item_card_id;
             if (held_id.my_store != null && held_id.my_store == this)
-                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Dissipate pay stand");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.dissipate_pay_stand);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (held_item is obj_item_holochip)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Pay");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pay);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -112,11 +113,11 @@ public partial class obj_structure_holopay : obj_structure
         {
             if (tool is obj_item_card_id_departmental_budget)
             {
-                balloon_alert(user, I18n.T("invalid payment card"));
-                to_chat(user, span_warning(I18n.T("You cannot use a departamental card for this.")));
+                balloon_alert(user, I18n.T(Tx.invalid_payment_card));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_use_a_departamental_card_for)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            if (Dm.truthy(force_fee) && !Dm.eq(await tgui_alert(user, I18n.T("This holopay has a [] [] fee. Confirm?", force_fee, MONEY_SYMBOL), I18n.T("Holopay Fee"), Dm.list(I18n.T("Pay"), I18n.T("Cancel"))), I18n.T("Pay")))
+            if (Dm.truthy(force_fee) && !Dm.eq(await tgui_alert(user, I18n.T(Tx.this_holopay_has_a_fee_confirm, force_fee, MONEY_SYMBOL), I18n.T(Tx.holopay_fee), Dm.list(I18n.T(Tx.pay), I18n.T(Tx.cancel))), I18n.T(Tx.pay)))
                 return ITEM_INTERACT_BLOCKING;
             await process_payment(user);
             return ITEM_INTERACT_SUCCESS;
@@ -127,12 +128,12 @@ public partial class obj_structure_holopay : obj_structure
             /// Account checks
             if (!Dm.truthy(chip.credits))
             {
-                balloon_alert(user, I18n.T("holochip is empty"));
-                to_chat(user, span_warning(I18n.T("There doesn't seem to be any [] here.", MONEY_NAME)));
+                balloon_alert(user, I18n.T(Tx.holochip_is_empty));
+                to_chat(user, span_warning(I18n.T(Tx.there_doesnt_seem_to_be_any_here, MONEY_NAME)));
                 return ITEM_INTERACT_BLOCKING;
             }
             /// Charges force fee or uses pay what you want
-            object cash_deposit = Dm.truthy(force_fee) ? force_fee : await tgui_input_number(user, I18n.T("How much? (Max: [])", chip.credits), I18n.T("Patronage"), max_value: chip.credits);
+            object cash_deposit = Dm.truthy(force_fee) ? force_fee : await tgui_input_number(user, I18n.T(Tx.how_much_max, chip.credits), I18n.T(Tx.patronage), max_value: chip.credits);
             /// Exit sanity checks
             if (!Dm.truthy(cash_deposit))
                 return ITEM_INTERACT_BLOCKING;
@@ -140,8 +141,8 @@ public partial class obj_structure_holopay : obj_structure
                 return ITEM_INTERACT_BLOCKING;
             if (!Dm.truthy(chip.spend(cash_deposit, FALSE)))
             {
-                balloon_alert(user, I18n.T("insufficient []", MONEY_NAME));
-                to_chat(user, span_warning(I18n.T("You don't have enough [] to pay with this chip.", MONEY_NAME)));
+                balloon_alert(user, I18n.T(Tx.insufficient, MONEY_NAME));
+                to_chat(user, span_warning(I18n.T(Tx.you_dont_have_enough_to_pay_with, MONEY_NAME)));
                 return ITEM_INTERACT_BLOCKING;
             }
             /// Success: Alert buyer
@@ -151,12 +152,12 @@ public partial class obj_structure_holopay : obj_structure
         /// Throws errors if they try to use space cash
         if (tool is obj_item_stack_spacecash)
         {
-            to_chat(user, I18n.T("What is this, the 2000s? We only take card here."));
+            to_chat(user, I18n.T(Tx.what_is_this_the_2000s_we_only));
             return ITEM_INTERACT_BLOCKING;
         }
         if (tool is obj_item_coin)
         {
-            to_chat(user, I18n.T("What is this, the 1800s? We only take card here."));
+            to_chat(user, I18n.T(Tx.what_is_this_the_1800s_we_only));
             return ITEM_INTERACT_BLOCKING;
         }
         return NONE;
@@ -278,13 +279,13 @@ public partial class obj_structure_holopay : obj_structure
     public virtual async DmTask<object> assign_card(turf target = null, obj_item_card_id card = null)
     {
         linked_card = card;
-        desc = I18n.T("Pays directly into []'s bank account.", card.registered_account.account_holder);
+        desc = I18n.T(Tx.pays_directly_into_s_bank_account, card.registered_account.account_holder);
         force_fee = card.holopay_fee;
         shop_logo = card.holopay_logo;
         name = card.holopay_name;
         await add_atom_colour("#77abff", FIXED_COLOUR_PRIORITY);
         await set_light(2);
-        visible_message(span_notice(I18n.T("A holographic pay stand appears.")));
+        visible_message(span_notice(I18n.T(Tx.a_holographic_pay_stand_appears)));
         /// Start checking if the source projection is in range
         track(linked_card);
         return TRUE;
@@ -335,7 +336,7 @@ public partial class obj_structure_holopay : obj_structure
     public virtual void dissipate()
     {
         playsound(loc as atom, "sound/effects/empulse.ogg", 40, TRUE);
-        visible_message(span_notice(I18n.T("The pay stand vanishes.")));
+        visible_message(span_notice(I18n.T(Tx.the_pay_stand_vanishes)));
         qdel(this);
     }
 
@@ -354,32 +355,32 @@ public partial class obj_structure_holopay : obj_structure
         var id_card = user.get_idcard(TRUE) as obj_item_card_id;
         if (id_card == null || !Dm.truthy(id_card.can_be_used_in_payment(user)))
         {
-            balloon_alert(user, I18n.T("invalid account"));
-            to_chat(user, span_warning(I18n.T("You don't have a valid account.")));
+            balloon_alert(user, I18n.T(Tx.invalid_account));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_a_valid_account)));
             return FALSE;
         }
         datum_bank_account payee = id_card.registered_account;
         if (payee == linked_card?.registered_account)
         {
-            balloon_alert(user, I18n.T("invalid transaction"));
-            to_chat(user, span_warning(I18n.T("You can't pay yourself.")));
+            balloon_alert(user, I18n.T(Tx.invalid_transaction));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_pay_yourself)));
             return FALSE;
         }
         if (id_card is obj_item_card_id_departmental_budget)
         {
-            balloon_alert(user, I18n.T("invalid payment card"));
-            to_chat(user, span_warning(I18n.T("You cannot use a departamental card for this.")));
+            balloon_alert(user, I18n.T(Tx.invalid_payment_card));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_use_a_departamental_card_for)));
             return FALSE;
         }
         /// If the user has enough money, ask them the amount or charge the force fee
-        object amount = Dm.truthy(force_fee) ? force_fee : await tgui_input_number(user, I18n.T("How much? (Max: [])", payee.account_balance), I18n.T("Patronage"), max_value: payee.account_balance);
+        object amount = Dm.truthy(force_fee) ? force_fee : await tgui_input_number(user, I18n.T(Tx.how_much_max, payee.account_balance), I18n.T(Tx.patronage), max_value: payee.account_balance);
         /// Exit checks in case the user cancelled or entered an invalid amount
         if (!Dm.truthy(amount) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return FALSE;
-        if (!Dm.truthy(payee.adjust_money(-Dm.num(amount), I18n.T("Holopay: []", capitalize(name)))))
+        if (!Dm.truthy(payee.adjust_money(-Dm.num(amount), I18n.T(Tx.holopay, capitalize(name)))))
         {
-            balloon_alert(user, I18n.T("insufficient []", MONEY_NAME));
-            to_chat(user, span_warning(I18n.T("You don't have the money to pay for this.")));
+            balloon_alert(user, I18n.T(Tx.insufficient, MONEY_NAME));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_money_to_pay)));
             return FALSE;
         }
         /// Success: Alert the buyer
@@ -400,10 +401,10 @@ public partial class obj_structure_holopay : obj_structure
     public virtual async DmTask<object> alert_buyer(object payee = null, object amount = null)
     {
         /// Pay the owner
-        linked_card.registered_account.adjust_money(amount, I18n.T("Holopay: []", name));
+        linked_card.registered_account.adjust_money(amount, I18n.T(Tx.holopay, name));
         /// Make alerts
-        await linked_card.registered_account.bank_card_talk(I18n.T("[] has deposited [] [] at your holographic pay stand.", payee, amount, MONEY_SYMBOL));
-        await say(I18n.T("Thank you for your patronage, []!", payee));
+        await linked_card.registered_account.bank_card_talk(I18n.T(Tx.has_deposited_at_your_holographic_pay_st, payee, amount, MONEY_SYMBOL));
+        await say(I18n.T(Tx.thank_you_for_your_patronage, payee));
         playsound(this, "sound/effects/cashregister.ogg", 20, TRUE);
         /// Log the event
         log_econ(Dm.text("[] [] were transferred from []'s transaction to []", amount, MONEY_NAME, payee, linked_card.registered_account.account_holder));

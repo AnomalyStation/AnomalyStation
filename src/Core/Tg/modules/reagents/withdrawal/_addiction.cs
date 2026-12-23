@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_withdrawal__addiction;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,7 +74,7 @@ public partial class datum_addiction : datum
     {
         ((mob_living)victim_mind.current).clear_mood_event(Dm.text("[]_addiction", type));
         victim_mind.current.SEND_SIGNAL(COMSIG_CARBON_LOSE_ADDICTION, Dm.list(victim_mind.current, victim_mind));
-        to_chat(victim_mind.current, span_notice(I18n.T("You feel like you've gotten over your need for drugs.")));
+        to_chat(victim_mind.current, span_notice(I18n.T(Tx.you_feel_like_youve_gotten_over_your)));
         end_withdrawal(victim_mind.current as mob_living_carbon);
         LAZYREMOVE(ref victim_mind.active_addictions, type);
     }

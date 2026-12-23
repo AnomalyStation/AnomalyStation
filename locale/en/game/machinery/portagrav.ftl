@@ -1,0 +1,10 @@
+it-is = It is { $a1 }.
+on = on
+off = off
+the-charge-meter-reads = The charge meter reads: { $a1 }.
+text = { $a1 }%
+no-cell = NO CELL
+it-is-anchored = It is{ $a1 } anchored.
+not = {" "}not
+right-click-to-toggle = <b>Right-click</b> to toggle { $a1 }.
+sparks-fly-out-of = Sparks fly out of { $a1 }!

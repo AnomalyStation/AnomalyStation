@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_hearted;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,20 +78,20 @@ public partial class mob : atom_movable
         attempt ??= 1;
         if (client == null || attempt > 3)
             return;
-        if (attempt == 1 && !Dm.eq(await tgui_alert(this, I18n.T("Was there another character you noticed being kind this round that you would like to anonymously thank?"), "<3?", Dm.list(I18n.T("Yes"), I18n.T("No")), timeout: 30 * SECONDS), I18n.T("Yes")))
+        if (attempt == 1 && !Dm.eq(await tgui_alert(this, I18n.T(Tx.was_there_another_character_you_noticed), "<3?", Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)), timeout: 30 * SECONDS), I18n.T(Tx.yes)))
             return;
 
         object heart_nominee = null;
         switch ((int)attempt)
         {
             case 1:
-                heart_nominee = await tgui_input_text(this, I18n.T("What was their name? Just a first or last name may be enough."), "<3?", max_length: MAX_NAME_LEN);
+                heart_nominee = await tgui_input_text(this, I18n.T(Tx.what_was_their_name_just_a_first), "<3?", max_length: MAX_NAME_LEN);
                 break;
             case 2:
-                heart_nominee = await tgui_input_text(this, I18n.T("Try again, what was their name? Just a first or last name may be enough."), "<3?", max_length: MAX_NAME_LEN);
+                heart_nominee = await tgui_input_text(this, I18n.T(Tx.try_again_what_was_their_name_just), "<3?", max_length: MAX_NAME_LEN);
                 break;
             case 3:
-                heart_nominee = await tgui_input_text(this, I18n.T("One more try, what was their name? Just a first or last name may be enough."), "<3?", max_length: MAX_NAME_LEN);
+                heart_nominee = await tgui_input_text(this, I18n.T(Tx.one_more_try_what_was_their_name), "<3?", max_length: MAX_NAME_LEN);
                 break;
         }
 
@@ -112,13 +113,13 @@ public partial class mob : atom_movable
             if (heart_contender == this)
                 continue;
 
-            object answer = await tgui_alert(this, I18n.T("Is this the person: []?", heart_contender.real_name), "<3?", Dm.list(I18n.T("Yes!"), I18n.T("Nope"), I18n.T("Cancel")), timeout: 15 * SECONDS);
-            if (Dm.eq(answer, I18n.T("Yes!")))
+            object answer = await tgui_alert(this, I18n.T(Tx.is_this_the_person, heart_contender.real_name), "<3?", Dm.list(I18n.T(Tx.yes_2), I18n.T(Tx.nope), I18n.T(Tx.cancel)), timeout: 15 * SECONDS);
+            if (Dm.eq(answer, I18n.T(Tx.yes_2)))
             {
                 heart_contender.receive_heart(this);
                 return;
             }
-            else if (Dm.eq(answer, I18n.T("Nope")))
+            else if (Dm.eq(answer, I18n.T(Tx.nope)))
                 continue;
             else
                 return;
@@ -145,7 +146,7 @@ public partial class mob : atom_movable
         instant ??= FALSE;
         if (client == null)
             return;
-        to_chat(heart_sender, span_nicegreen(I18n.T("Commendation sent!")));
+        to_chat(heart_sender, span_nicegreen(I18n.T(Tx.commendation_sent)));
         message_admins(Dm.text("[] commended [] []", key_name(heart_sender), key_name(this), Dm.truthy(instant) ? "(instant)" : ""));
         log_admin_private(Dm.text("[] commended [] []", key_name(heart_sender), key_name(this), Dm.truthy(instant) ? "(instant)" : ""));
         if (Dm.truthy(instant) || SSticker.current_state == GAME_STATE_FINISHED)

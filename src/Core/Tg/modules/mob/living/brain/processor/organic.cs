@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_brain_processor_organic;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,13 +69,13 @@ public partial class obj_item_brain_processor_organic : obj_item_brain_processor
 
         if (brain != null)
         {
-            balloon_alert(user, I18n.T("[] already full!", p_Theyre()));
+            balloon_alert(user, I18n.T(Tx.already_full, p_Theyre()));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (newbrain.brainmob == null)
         {
-            object install = await tgui_alert(user, I18n.T("[] is inactive, slot it in anyway?", newbrain), I18n.T("Installing Brain"), Dm.list("Yes", "No"));
+            object install = await tgui_alert(user, I18n.T(Tx.is_inactive_slot_it_in_anyway, newbrain), I18n.T(Tx.installing_brain), Dm.list("Yes", "No"));
             if (!Dm.eq(install, "Yes"))
                 return ITEM_INTERACT_BLOCKING;
         }
@@ -84,25 +85,25 @@ public partial class obj_item_brain_processor_organic : obj_item_brain_processor
 
         await insert_brain(newbrain);
         user.visible_message(
-            span_notice(I18n.T("[] sticks \\a [] into []...", user, newbrain, this)),
-            span_notice(I18n.T("You stick [] into []...", newbrain, this)),
-            span_hear(I18n.T("You hear a wet squelch...")),
+            span_notice(I18n.T(Tx.sticks_into, user, newbrain, this)),
+            span_notice(I18n.T(Tx.you_stick_into, newbrain, this)),
+            span_hear(I18n.T(Tx.you_hear_a_wet_squelch)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE
             );
 
         if (Dm.truthy(suicided()))
         {
-            to_chat(user, span_warning(I18n.T("[]'s indicator light turns red and its brainwave activity alarm beeps harshly.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_indicator_light_turns_red_and_its, this)));
             playsound(this, Dm.resource("sound/machines/beep/triple_beep.ogg"), 5, TRUE);
         }
         else if (Dm.truthy(Dm.bitand(newbrain.organ_flags, ORGAN_FAILING))) // the brain is damaged, but not from a suicider
         {
-            to_chat(user, span_warning(I18n.T("[]'s indicator light turns yellow and its brain integrity alarm beeps softly.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_indicator_light_turns_yellow_and_its, this)));
             playsound(this, Dm.resource("sound/machines/synth/synth_no.ogg"), 5, TRUE);
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("[]'s indicator light turns green!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.s_indicator_light_turns_green, this)));
             playsound(this, Dm.resource("sound/machines/beep/beep.ogg"), 5, TRUE);
         }
 
@@ -123,8 +124,8 @@ public partial class obj_item_brain_processor_organic : obj_item_brain_processor
             {
                 radio.set_on(Dm.not(radio.is_on()));
                 string new_state = Dm.truthy(radio.is_on()) ? "on" : "off";
-                to_chat(user, span_notice(I18n.T("You switch []'s radio system [].", this, span_bold(new_state))));
-                balloon_alert(user, I18n.T("radio turned []", new_state));
+                to_chat(user, span_notice(I18n.T(Tx.you_switch_s_radio_system, this, span_bold(new_state))));
+                balloon_alert(user, I18n.T(Tx.radio_turned, new_state));
             }
             return dot;
         }
@@ -132,14 +133,14 @@ public partial class obj_item_brain_processor_organic : obj_item_brain_processor
         obj_item_organ_brain dumped_brain = await remove_brain() as obj_item_organ_brain;
         object caught_brain = await user.put_in_hands(dumped_brain);
         string fate_of_brain = Dm.truthy(caught_brain)
-            ? I18n.T("[] scooping [] into your hand", span_italics(I18n.T("gently")), dumped_brain)
-            : I18n.T("spilling [] onto the floor", dumped_brain);
+            ? I18n.T(Tx.scooping_into_your_hand, span_italics(I18n.T(Tx.gently)), dumped_brain)
+            : I18n.T(Tx.spilling_onto_the_floor, dumped_brain);
 
-        to_chat(user, span_notice(I18n.T("You unlock and upend [], [].", this, fate_of_brain)));
+        to_chat(user, span_notice(I18n.T(Tx.you_unlock_and_upend, this, fate_of_brain)));
         if (Dm.truthy(caught_brain))
-            balloon_alert(user, I18n.T("scooped up brain"));
+            balloon_alert(user, I18n.T(Tx.scooped_up_brain));
         else
-            user.balloon_alert_to_viewers(I18n.T("dropped a brain!"), I18n.T("dropped the brain!"));
+            user.balloon_alert_to_viewers(I18n.T(Tx.dropped_a_brain), I18n.T(Tx.dropped_the_brain));
 
         if (dumped_brain.brainmob != null)
             user.log_message(Dm.text("has ejected the brain of [] from \\a []", key_name(brainmob), this), LOG_GAME);
@@ -171,7 +172,7 @@ public partial class obj_item_brain_processor_organic : obj_item_brain_processor
             if (!fubar_brain && !Dm.truthy(Dm.bitand(brain.organ_flags, ORGAN_FAILING)))
                 await brainmob.set_stat(STABLE);
             if (Dm.truthy(brainmob.key) && !Dm.truthy(brain.decoy_override))
-                brainmob.notify_revival(I18n.T("Your brain was inserted into an MMI!"), source: this);
+                brainmob.notify_revival(I18n.T(Tx.your_brain_was_inserted_into_an_mmi), source: this);
         }
 
         update_appearance();
@@ -235,18 +236,18 @@ public partial class obj_item_brain_processor_organic : obj_item_brain_processor
         if (brain == null)
         {
             if (radio != null)
-                Dm.append(ref dot, span_notice(Dm.truthy(radio.is_on()) ? I18n.T("There is a switch to toggle the radio system off.") : I18n.T("There is a switch to toggle the radio system on.")));
+                Dm.append(ref dot, span_notice(Dm.truthy(radio.is_on()) ? I18n.T(Tx.there_is_a_switch_to_toggle_the) : I18n.T(Tx.there_is_a_switch_to_toggle_the_2)));
             return dot;
         }
 
         if ((brainmob == null || brainmob.mind == null) && !Dm.truthy(brain.decoy_override)) // covers suicide and ghosting
-            Dm.append(ref dot, span_danger(I18n.T("[]'s indicator light glows a grim red.", this)));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.s_indicator_light_glows_a_grim_red, this)));
         else if (Dm.truthy(Dm.bitand(brain.organ_flags, ORGAN_FAILING)) || (brainmob != null && brainmob.stat >= DEAD))
-            Dm.append(ref dot, span_warning(I18n.T("[]'s indicator light glows yellow.", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.s_indicator_light_glows_yellow, this)));
         else if (brainmob.client == null && !Dm.truthy(brain.decoy_override))
-            Dm.append(ref dot, span_notice(I18n.T("[]'s indicator light slowly pulses green...", this)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.s_indicator_light_slowly_pulses_green, this)));
         else
-            Dm.append(ref dot, span_nicegreen(I18n.T("[]'s indicator light glows green!", this)));
+            Dm.append(ref dot, span_nicegreen(I18n.T(Tx.s_indicator_light_glows_green, this)));
         return dot;
     }
 
@@ -259,13 +260,13 @@ public partial class obj_item_brain_processor_organic : obj_item_brain_processor
         if (Dm.truthy(brain?.decoy_override))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("This [] does not seem to fit!", name)));
+                to_chat(user, span_warning(I18n.T(Tx.this_does_not_seem_to_fit, name)));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(brain?.organ_flags, ORGAN_FAILING)))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("\\The [] indicates that the brain is damaged!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.indicates_that_the_brain_is_damaged, this)));
             return FALSE;
         }
         return TRUE;
@@ -308,8 +309,8 @@ public partial class obj_item_brain_processor_organic_syndie : obj_item_brain_pr
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("If used to create a cyborg, it will be unlinked from the station's AI. The lawset cannot be modified until it is synced to a module rack or an AI.")));
-        Dm.append(ref dot, span_notice(I18n.T("If used to create an AI, it will not automatically sync to a module rack. The lawset cannot be modified until it is synced to a module rack.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.if_used_to_create_a_cyborg_it)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.if_used_to_create_an_ai_it)));
         return dot;
     }
 }

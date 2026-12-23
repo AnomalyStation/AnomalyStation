@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_revival;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_surgery_operation_basic_revival : datum_surgery_opera
     // tg: code/modules/surgery/operations/operation_revival.dm:25
     public override object all_required_strings()
     {
-        return Dm.add(base.all_required_strings(), Dm.list(I18n.T("the patient must be deceased"), I18n.T("the patient must be in a revivable state")));
+        return Dm.add(base.all_required_strings(), Dm.list(I18n.T(Tx.the_patient_must_be_deceased), I18n.T(Tx.the_patient_must_be_in_a_revivable)));
     }
 
     // tg: code/modules/surgery/operations/operation_revival.dm:28
@@ -86,10 +87,10 @@ public partial class datum_surgery_operation_basic_revival : datum_surgery_opera
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You prepare to give []'s brain the spark of life with [].", patient, tool)),
-            span_notice(I18n.T("[] prepares to give []'s brain the spark of life with [].", surgeon, patient, tool)),
-            span_notice(I18n.T("[] prepares to give []'s brain the spark of life.", surgeon, patient)));
-        patient.notify_revival(I18n.T("Someone is trying to zap your brain."), source: patient);
+            span_notice(I18n.T(Tx.you_prepare_to_give_s_brain_the, patient, tool)),
+            span_notice(I18n.T(Tx.prepares_to_give_s_brain_the_spark, surgeon, patient, tool)),
+            span_notice(I18n.T(Tx.prepares_to_give_s_brain_the_spark_2, surgeon, patient)));
+        patient.notify_revival(I18n.T(Tx.someone_is_trying_to_zap_your_brain), source: patient);
     }
 
     // tg: code/modules/surgery/operations/operation_revival.dm:70
@@ -99,9 +100,9 @@ public partial class datum_surgery_operation_basic_revival : datum_surgery_opera
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You successfully shock []'s brain with []...", patient, tool)),
-            span_notice(I18n.T("[] sends a powerful shock to []'s brain with []...", surgeon, patient, tool)),
-            span_notice(I18n.T("[] sends a powerful shock to []'s brain...", surgeon, patient)));
+            span_notice(I18n.T(Tx.you_successfully_shock_s_brain_with, patient, tool)),
+            span_notice(I18n.T(Tx.sends_a_powerful_shock_to_s_brain, surgeon, patient, tool)),
+            span_notice(I18n.T(Tx.sends_a_powerful_shock_to_s_brain_2, surgeon, patient)));
         patient.grab_ghost();
         await patient.adjust_oxy_loss(-50);
         if (iscarbon(patient))
@@ -123,7 +124,7 @@ public partial class datum_surgery_operation_basic_revival : datum_surgery_opera
     // tg: code/modules/surgery/operations/operation_revival.dm:90
     public virtual async DmTask on_revived(mob_living surgeon = null, mob_living patient = null)
     {
-        patient.visible_message(span_notice(I18n.T("...[] wakes up, alive and aware!", patient)));
+        patient.visible_message(span_notice(I18n.T(Tx.wakes_up_alive_and_aware, patient)));
         await patient.emote("gasp");
         if (HAS_MIND_TRAIT(surgeon, TRAIT_MORBID)) // Contrary to their typical hatred of resurrection, it wouldn't be very thematic if morbid people didn't love playing god
             await surgeon.add_mood_event("morbid_revival_success", typeof(datum_mood_event_morbid_revival_success));
@@ -134,7 +135,7 @@ public partial class datum_surgery_operation_basic_revival : datum_surgery_opera
     // tg: code/modules/surgery/operations/operation_revival.dm:98
     public virtual async DmTask on_no_revive(mob_living surgeon = null, mob_living patient = null)
     {
-        patient.visible_message(span_warning(I18n.T("...[] convulse[], then lie[] still.", patient.p_they(), patient.p_s(), patient.p_s())));
+        patient.visible_message(span_warning(I18n.T(Tx.convulse_then_lie_still, patient.p_they(), patient.p_s(), patient.p_s())));
         await patient.adjust_organ_loss(ORGAN_SLOT_BRAIN, 50, 199); // MAD SCIENCE
     }
 
@@ -145,9 +146,9 @@ public partial class datum_surgery_operation_basic_revival : datum_surgery_opera
         display_results(
             surgeon,
             patient,
-            span_warning(I18n.T("You shock []'s brain with [], but [] []n't react.", patient, tool, patient.p_they(), patient.p_do())),
-            span_warning(I18n.T("[] shocks []'s brain with [], but [] []n't react.", surgeon, patient, tool, patient.p_they(), patient.p_do())),
-            span_warning(I18n.T("[] shocks []'s brain with [], but [] []n't react.", surgeon, patient, tool, patient.p_they(), patient.p_do())));
+            span_warning(I18n.T(Tx.you_shock_s_brain_with_but_nt, patient, tool, patient.p_they(), patient.p_do())),
+            span_warning(I18n.T(Tx.shocks_s_brain_with_but_nt_react, surgeon, patient, tool, patient.p_they(), patient.p_do())),
+            span_warning(I18n.T(Tx.shocks_s_brain_with_but_nt_react, surgeon, patient, tool, patient.p_they(), patient.p_do())));
     }
 }
 

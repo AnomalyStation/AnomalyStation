@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_battlecruiser_battlecruiser;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class datum_antagonist_battlecruiser : datum_antagonist
     public override async DmTask greet()
     {
         play_stinger();
-        to_chat(owner, span_big(I18n.T("You are a []!", name)));
+        to_chat(owner, span_big(I18n.T(Tx.you_are_a, name)));
         await owner.announce_objectives();
     }
 

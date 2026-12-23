@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_dept_order;
 
 namespace Anomaly.Core.Tg;
 
@@ -212,12 +213,12 @@ public partial class datum_computer_file_program_department_order : datum_comput
             Type new_dept_type = find_department_to_link(computer.stored_id);
             if (new_dept_type == null)
             {
-                computer.physical.balloon_alert(orderer, I18n.T("no department found!"));
+                computer.physical.balloon_alert(orderer, I18n.T(Tx.no_department_found));
                 playsound(computer, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
             }
             else
             {
-                computer.physical.balloon_alert(orderer, I18n.T("linked"));
+                computer.physical.balloon_alert(orderer, I18n.T(Tx.linked));
                 playsound(computer, Dm.resource("sound/machines/ping.ogg"), 30, TRUE);
                 set_linked_department(new_dept_type);
             }
@@ -232,7 +233,7 @@ public partial class datum_computer_file_program_department_order : datum_comput
 
         if (length(Dm.bitand(use_access, id_card_access)) <= 0)
         {
-            computer.physical.balloon_alert(orderer, I18n.T("access denied!"));
+            computer.physical.balloon_alert(orderer, I18n.T(Tx.access_denied));
             playsound(computer, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
             return TRUE;
         }
@@ -243,7 +244,7 @@ public partial class datum_computer_file_program_department_order : datum_comput
                 return TRUE;
             if (LAZYLEN(Dm.bitand(download_access, id_card_access) as DmList) <= 0)
             {
-                computer.physical.balloon_alert(orderer, I18n.T("requires head of staff access!"));
+                computer.physical.balloon_alert(orderer, I18n.T(Tx.requires_head_of_staff_access));
                 playsound(computer, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
                 return TRUE;
             }
@@ -272,7 +273,7 @@ public partial class datum_computer_file_program_department_order : datum_comput
         var pack = SSshuttle.supply_packs[id] as datum_supply_pack;
         if (pack == null)
         {
-            await computer.physical.say(I18n.T("Something went wrong!"));
+            await computer.physical.say(I18n.T(Tx.something_went_wrong));
             throw Dm.CRASH(Dm.text("requested supply pack id \"[]\" not found!", id), "code/modules/modular_computers/file_system/programs/dept_order.dm", 184);
         }
         if (!can_see_pack(pack) || !Dm.@in(pack.group, linked_department_real.associated_cargo_groups))
@@ -304,7 +305,7 @@ public partial class datum_computer_file_program_department_order : datum_comput
         if (Dm.eq(SSshuttle.supply.get_order_count(pack), OVER_ORDER_LIMIT))
         {
             playsound(computer, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-            await computer.physical.say(I18n.T("ERROR: No more then [] of any pack may be ordered at once!", CARGO_MAX_ORDER));
+            await computer.physical.say(I18n.T(Tx.error_no_more_then_of_any_pack, CARGO_MAX_ORDER));
             return;
         }
 
@@ -318,7 +319,7 @@ public partial class datum_computer_file_program_department_order : datum_comput
             // DEVIATION(DV409): tg reads linked_department.department_name off the typepath
             await aas_config_announce(typeof(datum_aas_config_entry_department_orders_cargo), Dm.list(Dm.kv("DEPARTMENT", Dm.initial(linked_department, (datum_job_department p) => p.department_name))), computer.physical, Dm.list(RADIO_CHANNEL_SUPPLY));
         }
-        await computer.physical.say(I18n.T("Order processed. Cargo will deliver the crate when it comes in on their shuttle. NOTICE: Heads of staff may override the order."));
+        await computer.physical.say(I18n.T(Tx.order_processed_cargo_will_deliver_the_c));
         calculate_cooldown(pack.cost);
     }
 
@@ -353,7 +354,7 @@ public partial class datum_computer_file_program_department_order : datum_comput
         if (!check_cooldown() || Dm.truthy(alert_silenced) || !Dm.truthy(alert_able))
             return null;
         Waiting.NoSleep(aas_config_announce(typeof(datum_aas_config_entry_department_orders), Dm.list(), computer.physical, Dm.list(radio_channel), "Cooldown Reset"));
-        computer.alert_call(this, I18n.T("Order cooldown expired!"), Dm.resource("sound/machines/ping.ogg"));
+        computer.alert_call(this, I18n.T(Tx.order_cooldown_expired), Dm.resource("sound/machines/ping.ogg"));
         return null;
     }
 

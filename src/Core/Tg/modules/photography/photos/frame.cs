@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_photography_photos_frame;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_wallframe_picture : obj_item_wallframe
             return NONE;
         if (displayed != null)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] already contains a photo.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_contains_a_photo, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -47,7 +48,7 @@ public partial class obj_item_wallframe_picture : obj_item_wallframe
         {
             obj_item I = pick(contents) as obj_item;
             await user.put_in_hands(I);
-            to_chat(user, span_notice(I18n.T("You carefully remove the photo from \\the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_carefully_remove_the_photo_from, this)));
             displayed = null;
             update_appearance();
         }
@@ -179,11 +180,11 @@ public partial class obj_structure_sign_picture_frame : obj_structure_sign
     {
         if (!Dm.truthy(can_decon))
             return FALSE;
-        to_chat(user, span_notice(I18n.T("You start unsecuring []...", name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_unsecuring, name)));
         if (Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS, volume: 50)))
         {
             playsound(loc, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
-            to_chat(user, span_notice(I18n.T("You unsecure [].", name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_unsecure, name)));
             await deconstruct();
         }
         return TRUE;
@@ -208,7 +209,7 @@ public partial class obj_structure_sign_picture_frame : obj_structure_sign
             return FALSE;
         tool.play_tool_sound(this);
         await framed.forceMove(drop_location() as atom);
-        user.visible_message(span_warning(I18n.T("[] cuts away [] from []!", user, framed, this)));
+        user.visible_message(span_warning(I18n.T(Tx.cuts_away_from, user, framed, this)));
         set_and_save_framed(null);
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -221,7 +222,7 @@ public partial class obj_structure_sign_picture_frame : obj_structure_sign
             return NONE;
         if (framed != null)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] already contains a photo.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_contains_a_photo, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -345,7 +346,7 @@ public partial class obj_structure_sign_picture_frame_portrait : obj_structure_s
     {
         DmList dot = await base.examine_more(user) as DmList;
         if (framed == null)
-            Dm.append(ref dot, span_notice(I18n.T("The frame and the picture are glued together, but you guess you could slip a photo between the two.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_frame_and_the_picture_are_glued)));
         return dot;
     }
 }

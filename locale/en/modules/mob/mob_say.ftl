@@ -1,0 +1,10 @@
+speech-is-currently-admin-disabled = Speech is currently admin-disabled.
+that-message-contained-a-word-prohibited = That message contained a word prohibited in IC chat! Consider reviewing the server rules.
+your-message-contains-are-you-sure-you = Your message contains "{ $a1 }". "{ $a2 }", Are you sure you want to say it?
+soft-blocked-word = Soft Blocked Word
+you-cannot-speak-ic-muted = You cannot speak IC (muted).
+your-vow-of-silence-prevents-you-from = Your vow of silence prevents you from speaking!
+you-find-yourself-unable-to-speak = You find yourself unable to speak!
+you-have-been-banned-from-deadchat = You have been banned from deadchat.
+you-cannot-talk-in-deadchat-muted = You cannot talk in deadchat (muted).
+message-not-sent-due-to-slowmode-please = Message not sent due to slowmode. Please wait { $a1 } seconds between messages.{"\u000A"}"{ $a2 }"

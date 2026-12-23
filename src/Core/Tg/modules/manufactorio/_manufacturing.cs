@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_manufactorio__manufacturing;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,14 +50,14 @@ public partial class obj_machinery_power_manufacturing : obj_machinery_power
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(may_be_moved))
-            Dm.append(ref dot, I18n.T("It receives power via cable, but certain buildings do not need power."));
-        Dm.append(ref dot, Dm.truthy(length(Dm.sub(contents, circuit_value))) ? I18n.T("It contains:") : I18n.T("It contains no items."));
+            Dm.append(ref dot, I18n.T(Tx.it_receives_power_via_cable_but_certain));
+        Dm.append(ref dot, Dm.truthy(length(Dm.sub(contents, circuit_value))) ? I18n.T(Tx.it_contains) : I18n.T(Tx.it_contains_no_items));
         foreach (atom_movable thing in Dm.each_cast<atom_movable>(Dm.sub(contents, circuit_value)))
         {
             string text = thing.name;
             obj_item_stack possible_stack = thing as obj_item_stack;
             if (possible_stack != null)
-                text = I18n.T("[] []", possible_stack.amount, text);
+                text = I18n.T(Tx.text, possible_stack.amount, text);
             Dm.append(ref dot, text);
         }
         return dot;

@@ -1,0 +1,14 @@
+there-is-a-large-hole-in = There is a large hole in \the { $a1 }.
+has-been-completely-cut-through = \The { $a1 } has been completely cut through.
+this-section-of-the-fence-cant-be = This section of the fence can't be cut!
+this-fence-is-too-strong-to-cut = This fence is too strong to cut through!
+this-fence-has-too-much-cut-out = This fence has too much cut out of it already!
+starts-cutting-through-with = \The { $a1 } starts cutting through \the { $a2 } with \the { $a3 }.
+you-start-cutting-through-with = You start cutting through \the { $a1 } with \the { $a2 }.
+cuts-into-some-more = \The { $a1 } cuts into \the { $a2 } some more.
+you-could-probably-fit-yourself-through = You could probably fit yourself through that hole now. Although climbing through would be much faster if you made it even bigger.
+completely-cuts-through = \The { $a1 } completely cuts through \the { $a2 }.
+the-hole-in-is-now-big-enough = The hole in \the { $a1 } is now big enough to walk through.
+text = \The { $a1 } { $a2 } \the { $a3 }.
+opens = opens
+closes = closes

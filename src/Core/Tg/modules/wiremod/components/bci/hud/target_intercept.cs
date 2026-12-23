@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_bci_hud_target_intercept;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class obj_item_circuit_component_target_intercept : obj_item_circ
         if (Dm.truthy(TIMER_COOLDOWN_RUNNING(parent.shell, COOLDOWN_CIRCUIT_TARGET_INTERCEPT)))
             return null;
 
-        to_chat(owner, I18n.T("<B>Left-click to trigger target interceptor!</B>"));
+        to_chat(owner, I18n.T(Tx.left_click_to_trigger_target_interceptor));
         owner.client.click_intercept = this;
         return null;
     }

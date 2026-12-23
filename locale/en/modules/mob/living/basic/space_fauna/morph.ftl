@@ -1,0 +1,11 @@
+it-doesnt-look-quite-right = It doesn't look quite right...
+twists-and-dissolves-into-a-pile-of = { $a1 } twists and dissolves into a pile of green flesh!
+your-skin-ruptures-your-flesh-breaks-apa = Your skin ruptures! Your flesh breaks apart! No disguise can ward off de--
+suddenly-twists-and-changes-shape-becomi = { $a1 } suddenly twists and changes shape, becoming a copy of { $a2 }!
+you-twist-your-body-and-assume-the = You twist your body and assume the form of { $a1 }.
+suddenly-collapses-in-on-itself-dissolvi = { $a1 } suddenly collapses in on itself, dissolving into a pile of green flesh!
+you-reform-to-your-normal-body = You reform to your normal body.
+cant-attack-while-disguised = can't attack while disguised!
+cant-eat-while-disguised = can't eat while disguised!
+eating = eating...
+swallows-whole = { $a1 } swallows { $a2 } whole!

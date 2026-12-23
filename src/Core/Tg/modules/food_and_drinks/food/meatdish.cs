@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_meatdish;
 
 namespace Anomaly.Core.Tg;
 
@@ -235,7 +236,7 @@ public partial class obj_item_food_fishmeat : obj_item_food
     public override async DmTask OnCreatedFromProcessing(mob_living user = null, obj_item work_tool = null, DmList chosen_option = null, atom original_atom = null)
     {
         await base.OnCreatedFromProcessing(user, work_tool, chosen_option, original_atom);
-        name = I18n.T("[]", replacetext(fillet_name, "%NAME", original_atom.name));
+        name = I18n.T(Tx.text, replacetext(fillet_name, "%NAME", original_atom.name));
         Dm.mask(ref dm_atom_cold.material_flags, Dm.bitnot(MATERIAL_ADD_PREFIX)); //don't double down on material prefixes
     }
 }
@@ -321,7 +322,7 @@ public partial class obj_item_food_nugget : obj_item_food
     {
         object dot = base.Initialize(mapload, __extra);
         string shape = Dm.str(Dm.pick("lump", "star", "lizard", "corgi"));
-        desc = I18n.T("A [] nugget vaguely shaped like a [].", meat_source, shape);
+        desc = I18n.T(Tx.a_nugget_vaguely_shaped_like_a, meat_source, shape);
         icon_state = Dm.text("nugget_[]", shape);
         return dot;
     }

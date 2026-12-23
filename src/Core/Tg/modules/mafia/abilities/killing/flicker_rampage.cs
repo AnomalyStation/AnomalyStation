@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_killing_flicker_rampage;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,14 +39,14 @@ public partial class datum_mafia_ability_flicker_rampage : datum_mafia_ability
 
         if (!Dm.@in(target_role, darkened_players))
         {
-            target_role.send_message_to_player(span_userdanger(I18n.T("The lights begin to flicker and dim. You're in danger.")));
+            target_role.send_message_to_player(span_userdanger(I18n.T(Tx.the_lights_begin_to_flicker_and_dim)));
             Dm.append(ref darkened_players, target_role);
         }
         else
         {
             foreach (datum_mafia_role dead_players in Dm.each_cast<datum_mafia_role>(darkened_players))
             {
-                dead_players.send_message_to_player(span_userdanger(I18n.T("A shadowy figure appears out of the darkness!")));
+                dead_players.send_message_to_player(span_userdanger(I18n.T(Tx.a_shadowy_figure_appears_out_of_the)));
                 await dead_players.kill(game, host_role, FALSE);
                 Dm.remove(ref darkened_players, dead_players);
             }
@@ -62,7 +63,7 @@ public partial class datum_mafia_ability_flicker_rampage : datum_mafia_ability
 
         if (Dm.@in(attacker, darkened_players))
         {
-            host_role.send_message_to_player(span_userdanger(I18n.T("You were attacked by someone in a flickering room. You have danced in the shadows, evading them.")));
+            host_role.send_message_to_player(span_userdanger(I18n.T(Tx.you_were_attacked_by_someone_in_a)));
             return MAFIA_PREVENT_KILL;
         }
         return null;

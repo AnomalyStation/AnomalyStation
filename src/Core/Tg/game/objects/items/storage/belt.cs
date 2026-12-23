@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_belt;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_storage_belt : obj_item_storage
     // tg: code/game/objects/items/storage/belt.dm:19
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins belting []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_belting_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -506,7 +507,7 @@ public partial class obj_item_storage_belt_military_snack : obj_item_storage_bel
     {
         object dot = base.Initialize(mapload, __extra);
         object sponsor = pick("Donk Co.", "Waffle Corp.", "Roffle Co.", "Gorlex Marauders", "Tiger Cooperative");
-        desc = I18n.T("A set of snack-tical webbing worn by athletes of the [] VR sports division.", sponsor);
+        desc = I18n.T(Tx.a_set_of_snack_tical_webbing_worn, sponsor);
         return dot;
     }
 }
@@ -674,11 +675,11 @@ public partial class obj_item_storage_belt_wand_bandolier : obj_item_storage_bel
         await wizard.temporarilyRemoveItemFromInventory(old_wand);
         if (!Dm.truthy(await wizard.put_in_hands(fresh_wand)))
             return;
-        to_chat(wizard, span_notice(I18n.T("You quickly draw [].", fresh_wand)));
+        to_chat(wizard, span_notice(I18n.T(Tx.you_quickly_draw, fresh_wand)));
         if (Dm.truthy(atom_storage.attempt_insert(old_wand, wizard)))
             return;
         await old_wand.forceMove(wizard.drop_location() as atom);
-        to_chat(wizard, span_warning(I18n.T("...and drop [] on the ground.", old_wand)));
+        to_chat(wizard, span_warning(I18n.T(Tx.and_drop_on_the_ground, old_wand)));
     }
 }
 
@@ -707,7 +708,7 @@ public partial class obj_item_storage_belt_sheath : obj_item_storage_belt
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(Dm.length(contents)))
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click it to quickly draw the blade.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_it_to_quickly_draw_the)));
         return dot;
     }
 
@@ -716,11 +717,11 @@ public partial class obj_item_storage_belt_sheath : obj_item_storage_belt
     {
         if (!Dm.truthy(Dm.length(contents)))
         {
-            balloon_alert(user, I18n.T("it's empty!"));
+            balloon_alert(user, I18n.T(Tx.its_empty));
             return CLICK_ACTION_BLOCKING;
         }
         obj_item stored_item = contents[1] as obj_item;
-        user.visible_message(span_notice(I18n.T("[] takes [] out of [].", user, stored_item, this)), span_notice(I18n.T("You take [] out of [].", stored_item, this)));
+        user.visible_message(span_notice(I18n.T(Tx.takes_out_of, user, stored_item, this)), span_notice(I18n.T(Tx.you_take_out_of, stored_item, this)));
         await user.put_in_hands(stored_item);
         update_appearance();
         return CLICK_ACTION_SUCCESS;
@@ -772,19 +773,19 @@ public partial class datum_action_innate_blade_counter : datum_action_innate
         if (!(owners_sheath.full_ability_cooldown <= world.time)) // COOLDOWN_FINISHED, inline
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("You failed a counterattack too recently!")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_failed_a_counterattack_too_recently)));
             return FALSE;
         }
         if (!Dm.truthy(Dm.length(owners_sheath.contents)))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("Your sheath is empty!")));
+                to_chat(owner, span_warning(I18n.T(Tx.your_sheath_is_empty)));
             return FALSE;
         }
         if (!(owners_sheath.resheath_cooldown <= world.time))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("You only just resheathed your blade!")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_only_just_resheathed_your_blade)));
             return FALSE;
         }
         return TRUE;
@@ -797,13 +798,13 @@ public partial class datum_action_innate_blade_counter : datum_action_innate
             return FALSE;
         if (owner == cast_on)
         {
-            to_chat(owner, span_warning(I18n.T("You can't counterattack yourself!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cant_counterattack_yourself)));
             return FALSE;
         }
         mob_living target = cast_on as mob_living;
         if (!Dm.truthy(target.mind))
         {
-            to_chat(owner, span_warning(I18n.T("They are too unpredictable to counterattack!")));
+            to_chat(owner, span_warning(I18n.T(Tx.they_are_too_unpredictable_to_counteratt)));
             return FALSE;
         }
         // tg reads the clicked mob as a sheath here (`var/obj/item/storage/belt/sheath/oursheath = target`, :776, the local that
@@ -823,7 +824,7 @@ public partial class datum_action_innate_blade_counter : datum_action_innate
         RegisterSignal(swordsman, COMSIG_LIVING_CHECK_BLOCK, nameof(counter_attack));
         await swordsman.Immobilize(1 * SECONDS);
         eyed_fool = WEAKREF(cast_on) as datum_weakref;
-        swordsman.visible_message(span_danger(I18n.T("[] widens [] stance, [] hand hovering over \\the []!", swordsman, swordsman.p_their(), swordsman.p_their(), used_sheath)), span_notice(I18n.T("You prepare to counterattack []!", cast_on)));
+        swordsman.visible_message(span_danger(I18n.T(Tx.widens_stance_hand_hovering_over, swordsman, swordsman.p_their(), swordsman.p_their(), used_sheath)), span_notice(I18n.T(Tx.you_prepare_to_counterattack, cast_on)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(relax), swordsman, used_sheath), 1 * SECONDS, file: "code/game/objects/items/storage/belt.dm", line: 790);
         used_sheath.full_ability_cooldown = world.time + 60 * SECONDS; // COOLDOWN_START, inline
         unset_ranged_ability(swordsman);
@@ -855,7 +856,7 @@ public partial class datum_action_innate_blade_counter : datum_action_innate
     public virtual async DmTask do_strike(mob_living fool = null, mob_living forward_thinker = null, obj_item justicetool = null)
     {
         object offending_hand = fool.get_active_hand();
-        forward_thinker.visible_message(span_danger(I18n.T("[] swiftly draws \\the [] and strikes [] during [] attack!", forward_thinker, justicetool, fool, fool.p_their())), span_notice(I18n.T("You swiftly draw \\the [] and counter-attack []!", justicetool, fool)));
+        forward_thinker.visible_message(span_danger(I18n.T(Tx.swiftly_draws_and_strikes_during_attack, forward_thinker, justicetool, fool, fool.p_their())), span_notice(I18n.T(Tx.you_swiftly_draw_and_counter_attack, justicetool, fool)));
         await fool.apply_damage(
             damage: justicetool.force * COUNTERMULTIPLIER,
             damagetype: justicetool.damtype,
@@ -899,8 +900,8 @@ public partial class datum_action_innate_blade_counter_gunpowered : datum_action
         obj_item_bodypart risked_hand = forward_thinker.get_active_hand() as obj_item_bodypart;
         if (iscarbon(fool) && Dm.truthy(await offending_hand.dismember(BRUTE, FALSE, WOUND_SLASH)))
         {
-            forward_thinker.visible_message(span_danger(I18n.T("[] swiftly draws \\the [] and strikes [] during [] attack, sending [] arm flying!", forward_thinker, justicetool, fool, fool.p_their(), fool.p_their())),
-                span_notice(I18n.T("You swiftly draw \\the [] and cut off []'s arm!", justicetool, fool)));
+            forward_thinker.visible_message(span_danger(I18n.T(Tx.swiftly_draws_and_strikes_during_attack_2, forward_thinker, justicetool, fool, fool.p_their(), fool.p_their())),
+                span_notice(I18n.T(Tx.you_swiftly_draw_and_cut_off_s, justicetool, fool)));
         }
         else
         {
@@ -914,13 +915,13 @@ public partial class datum_action_innate_blade_counter_gunpowered : datum_action
                 sharpness: justicetool.sharpness,
                 attack_direction: get_dir(forward_thinker, fool),
                 attacking_item: justicetool);
-            forward_thinker.visible_message(span_danger(I18n.T("[] swiftly draws \\the [] and strikes [] during [] attack!", forward_thinker, justicetool, fool, fool.p_their())),
-                span_notice(I18n.T("You swiftly draw \\the [] and strike them mid-attack!", justicetool)));
+            forward_thinker.visible_message(span_danger(I18n.T(Tx.swiftly_draws_and_strikes_during_attack, forward_thinker, justicetool, fool, fool.p_their())),
+                span_notice(I18n.T(Tx.you_swiftly_draw_and_strike_them_mid, justicetool)));
         }
         if (!Dm.truthy(IS_ROBOTIC_LIMB(risked_hand)))
         {
-            forward_thinker.visible_message(span_danger(I18n.T("[]'s arm is unable to withstand the force of the attack!", forward_thinker)),
-                span_danger(I18n.T("You feel a sharp pain as your arm is mutilated by the force of the attack!")));
+            forward_thinker.visible_message(span_danger(I18n.T(Tx.s_arm_is_unable_to_withstand_the, forward_thinker)),
+                span_danger(I18n.T(Tx.you_feel_a_sharp_pain_as_your)));
             await forward_thinker.apply_damage(
                 damage: 50,
                 damagetype: BRUTE,
@@ -951,16 +952,16 @@ public partial class datum_action_innate_blade_counter_gunpowered : datum_action
             worthless_hand = holder.get_inactive_hand() as obj_item_bodypart;
             if (!Dm.truthy(worthless_hand))
             {
-                holder.visible_message(span_danger(I18n.T("[]'s sheath misfires, sending their blade flying!", holder)),
-                    span_danger(I18n.T("Your sheath misfires, sending your blade flying!")));
+                holder.visible_message(span_danger(I18n.T(Tx.s_sheath_misfires_sending_their_blade_fl, holder)),
+                    span_danger(I18n.T(Tx.your_sheath_misfires_sending_your_blade)));
                 return;
             }
         }
 
         if (Dm.truthy(IS_ROBOTIC_LIMB(worthless_hand)) || !Dm.truthy(await worthless_hand.dismember(BRUTE, FALSE, WOUND_BLUNT)))
         {
-            holder.visible_message(span_danger(I18n.T("[]'s arm is mutilated as they misfire [] sheathed blade!", holder, holder.p_their())),
-                span_danger(I18n.T("Your arm is mutilated as you fail to safely fire your blade!")));
+            holder.visible_message(span_danger(I18n.T(Tx.s_arm_is_mutilated_as_they_misfire, holder, holder.p_their())),
+                span_danger(I18n.T(Tx.your_arm_is_mutilated_as_you_fail)));
             await holder.apply_damage(
                 damage: 50,
                 damagetype: BRUTE,
@@ -970,7 +971,7 @@ public partial class datum_action_innate_blade_counter_gunpowered : datum_action
             return;
         }
 
-        holder.visible_message(span_danger(I18n.T("[]'s arm is violently torn off as they misfire [] sheathed blade!", holder, holder.p_their())),
-            span_danger(I18n.T("Your arm is torn off as you fail to safely fire your blade!")));
+        holder.visible_message(span_danger(I18n.T(Tx.s_arm_is_violently_torn_off_as, holder, holder.p_their())),
+            span_danger(I18n.T(Tx.your_arm_is_torn_off_as_you)));
     }
 }

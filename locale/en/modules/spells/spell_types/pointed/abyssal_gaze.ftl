@@ -1,0 +1,3 @@
+the-spell-had-no-effect = The spell had no effect!
+you-feel-a-freezing-darkness-closing-in = You feel a freezing darkness closing in on you, but it rapidly dissipates.
+a-freezing-darkness-surrounds-you = A freezing darkness surrounds you...

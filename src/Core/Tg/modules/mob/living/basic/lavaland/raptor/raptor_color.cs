@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_raptor_raptor_color;
 
 namespace Anomaly.Core.Tg;
 
@@ -140,7 +141,7 @@ public partial class datum_raptor_color_purple : datum_raptor_color
         mob_living_carbon_human rider = potential_rider as mob_living_carbon_human;
         if (rider.mob_height > HUMAN_HEIGHT_SHORTEST)
         {
-            to_chat(rider, span_warning(I18n.T("Your tall stature will crush [] were you attempt to ride []!", source, source.p_them())));
+            to_chat(rider, span_warning(I18n.T(Tx.your_tall_stature_will_crush_were_you, source, source.p_them())));
             return COMPONENT_BLOCK_BUCKLE;
         }
         return null;
@@ -290,7 +291,7 @@ public partial class obj_item_mob_holder_purple_raptor : obj_item_mob_holder
             return TRUE;
 
         if (!Dm.truthy(silent))
-            to_chat(user, span_warning(I18n.T("The atmosphere is too thin for you to fly!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_atmosphere_is_too_thin_for_you)));
         return FALSE;
     }
 
@@ -335,7 +336,7 @@ public partial class obj_item_mob_holder_purple_raptor : obj_item_mob_holder
                 Waiting.NoSleep(user.add_movespeed_modifier(typeof(datum_movespeed_modifier_jetpack_raptor)));
             Waiting.NoSleep(user.AddElement(typeof(datum_element_forced_gravity), 0));
             ADD_TRAIT(user, TRAIT_PASSTABLE, REF(this));
-            to_chat(user, span_notice(I18n.T("You begin gently hovering above ground as [] on your back starts furiously flapping [] wings[]!", held_mob, held_mob.p_their(), struggling ? I18n.T(", struggling to keep you up in the air") : "")));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_gently_hovering_above_ground_a, held_mob, held_mob.p_their(), struggling ? I18n.T(Tx.struggling_to_keep_you_up_in_the) : "")));
             Waiting.NoSleep(user.set_resting(FALSE, TRUE));
             Waiting.NoSleep(user.refresh_gravity());
             START_PROCESSING(SSprocessing, this);
@@ -352,7 +353,7 @@ public partial class obj_item_mob_holder_purple_raptor : obj_item_mob_holder
         user.remove_movespeed_modifier(typeof(datum_movespeed_modifier_jetpack_raptor));
         user.RemoveElement(typeof(datum_element_forced_gravity), 0);
         REMOVE_TRAIT(user, TRAIT_PASSTABLE, REF(this));
-        to_chat(user, span_notice(I18n.T("You settle gently back onto the ground[]...", struggling ? I18n.T(", [] on your back breathing out a sigh of releif", held_mob) : "")));
+        to_chat(user, span_notice(I18n.T(Tx.you_settle_gently_back_onto_the_ground, struggling ? I18n.T(Tx.on_your_back_breathing_out_a_sigh, held_mob) : "")));
         Waiting.NoSleep(user.refresh_gravity());
         STOP_PROCESSING(SSprocessing, this);
         UnregisterSignal(user, Dm.list(COMSIG_HUMAN_HEIGHT_UPDATED, SIGNAL_ADDTRAIT(TRAIT_FAT), SIGNAL_REMOVETRAIT(TRAIT_FAT)));

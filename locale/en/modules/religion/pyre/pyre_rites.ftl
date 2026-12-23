@@ -1,0 +1,14 @@
+unmelting = unmelting { $a1 }
+the-clothing-that-was-chosen-for-the = The clothing that was chosen for the rite is no longer on the altar!
+this-rite-requires-a-religious-device-th = This rite requires a religious device that individuals can be buckled to.
+nothing-is-buckled-to-the-altar = Nothing is buckled to the altar!
+only-carbon-lifeforms-can-be-properly-bu = Only carbon lifeforms can be properly burned for the sacrifice!
+you-can-only-sacrifice-dead-bodies-this = You can only sacrifice dead bodies, this one is still alive!
+this-corpse-needs-to-be-on-fire = This corpse needs to be on fire or husked to be sacrificed!
+the-right-sacrifice-is-no-longer-on = The right sacrifice is no longer on the altar!
+the-sacrifice-has-to-be-on-fire = The sacrifice has to be on fire or husked to finish the end of the rite!
+the-sacrifice-has-to-stay-dead-for = The sacrifice has to stay dead for the rite to work!
+absorbs-the-charred-corpse-and-any-trace = { $a1 } absorbs the charred corpse and any trace of fire with it. { $a2 } rewards you with { $a3 } favor.
+you-need-to-place-a-holy-arrow = You need to place a holy arrow on { $a1 } to do this!
+your-target-left-the-altar = Your target left the altar!
+is-blessed-by-holy-fire = { $a1 } is blessed by holy fire!

@@ -1,0 +1,12 @@
+infused-with-plasma-the-core-begins-to = Infused with plasma, the core begins to quiver and grow, and a new baby slime emerges from it!
+the-slime-extract-begins-to-vibrate-viol = The slime extract begins to vibrate violently!
+the-slime-extract-begins-to-vibrate-ador = The slime extract begins to vibrate adorably!
+the-slime-extract-begins-to-vibrate-crik = The slime extract begins to vibrate crikey-ingly!
+the-slime-extract-starts-to-feel-extreme = The slime extract starts to feel extremely cold!
+the-slime-begins-to-emit-a-soft = The slime begins to emit a soft light. Squeezing it will cause it to grow brightly.
+forgets-its-training-becoming-wild-once = { $a1 } forgets its training, becoming wild once again!
+the-is-driven-into-a-frenzy = The { $a1 } is driven into a frenzy!
+the-slime-extract-begins-to-vibrate-viol-2 = The slime extract begins to vibrate violently !
+appears-out-of-thin-air = \The { $a1 } appears out of thin air!
+infused-with-plasma-the-core-begins-to-2 = Infused with plasma, the core begins to expand uncontrollably!
+infused-with-slime-jelly-the-core-begins = Infused with slime jelly, the core begins to expand uncontrollably!

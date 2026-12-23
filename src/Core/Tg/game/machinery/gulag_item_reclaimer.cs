@@ -10,6 +10,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_gulag_item_reclaimer;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class obj_machinery_gulag_item_reclaimer : obj_machinery
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         screen_icon = "emagged_general";
         update_appearance();
-        balloon_alert(user, I18n.T("id checker scrambled"));
+        balloon_alert(user, I18n.T(Tx.id_checker_scrambled));
         return TRUE;
     }
 
@@ -103,7 +104,7 @@ public partial class obj_machinery_gulag_item_reclaimer : obj_machinery
             var thismob = i as mob;
             if (QDELETED(thismob))
             {
-                await say(I18n.T("Alert! Unable to locate vital signals of a previously processed prisoner. Ejecting equipment!"));
+                await say(I18n.T(Tx.alert_unable_to_locate_vital_signals_of));
                 await drop_items(thismob);
                 continue;
             }
@@ -134,7 +135,7 @@ public partial class obj_machinery_gulag_item_reclaimer : obj_machinery
                 mob_living_carbon_human H = Dm.locate_ref(@params["mobref"]) is mob_living_carbon_human found && Dm.@in(found, stored_items) ? found : null;
                 if (!ReferenceEquals(H, usr) && !Dm.truthy(await allowed__proc(usr)))
                 {
-                    to_chat(usr, span_warning(I18n.T("Access denied.")));
+                    to_chat(usr, span_warning(I18n.T(Tx.access_denied)));
                     return dot;
                 }
                 await drop_items(H);
@@ -152,7 +153,7 @@ public partial class obj_machinery_gulag_item_reclaimer : obj_machinery
             return;
         if (!Dm.truthy(await use_energy(active_power_usage, force: FALSE)))
         {
-            balloon_alert(user, I18n.T("not enough energy!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_energy));
             return;
         }
         var drop_location = this.drop_location() as atom;

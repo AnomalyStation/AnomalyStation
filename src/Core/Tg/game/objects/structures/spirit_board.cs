@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_spirit_board;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,9 +32,9 @@ public partial class obj_structure_spirit_board : obj_structure
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         if (Dm.truthy(planchette))
-            Dm.append(dot, span_notice(I18n.T("The planchette is currently at the letter \"[]\".", planchette)));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_planchette_is_currently_at_the_lette, planchette)));
         else
-            Dm.append(dot, span_notice(I18n.T("The planchette is in the middle of the board on no particular letter.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_planchette_is_in_the_middle_of)));
         return dot;
     }
 
@@ -67,12 +68,12 @@ public partial class obj_structure_spirit_board : obj_structure
         {
             virgin = FALSE;
             notify_ghosts(
-                I18n.T("Someone has begun playing with \\a [] in []!", this, get_area(this)),
+                I18n.T(Tx.someone_has_begun_playing_with_in, this, get_area(this)),
                 source: this,
                 header: "Spirit board");
         }
 
-        object new_planchette = await tgui_input_list(ghost, I18n.T("Choose the letter."), I18n.T("Seance!"), ghosty_options);
+        object new_planchette = await tgui_input_list(ghost, I18n.T(Tx.choose_the_letter), I18n.T(Tx.seance), ghosty_options);
         if (new_planchette == null)
             return;
         if (!Dm.truthy(await Adjacent(ghost)) || !(next_use <= world.time)) // COOLDOWN_FINISHED(src, next_use), inline (rules 11.1 (a))
@@ -82,8 +83,8 @@ public partial class obj_structure_spirit_board : obj_structure
         next_use = world.time + Dm.num(rand(3 * SECONDS, 5 * SECONDS)); // COOLDOWN_START(src, next_use, ...), inline
         lastuser = ghost.ckey;
         visible_message(
-            message: span_notice(I18n.T("The planchette slowly moves... and stops at the letter \"[]\".", planchette)),
-            blind_message: span_hear(I18n.T("You hear a scraping sound...")),
+            message: span_notice(I18n.T(Tx.the_planchette_slowly_moves_and_stops_at, planchette)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_a_scraping_sound)),
             vision_distance: 2);
     }
 
@@ -98,7 +99,7 @@ public partial class obj_structure_spirit_board : obj_structure
         turf play_turf = get_turf(this);
         if (Dm.truthy(play_turf?.check_lumcount_above(0.2f)))
         {
-            to_chat(ghost, span_warning(I18n.T("It's too bright here to use []!", this)));
+            to_chat(ghost, span_warning(I18n.T(Tx.its_too_bright_here_to_use, this)));
             return FALSE;
         }
 
@@ -112,7 +113,7 @@ public partial class obj_structure_spirit_board : obj_structure
 
                 if (Dm.truthy(player.client?.is_afk()) || HAS_TRAIT(player, TRAIT_HANDS_BLOCKED)) //no playing with braindeads or corpses or handcuffed dudes.
                 {
-                    to_chat(ghost, span_warning(I18n.T("[] doesn't seem to be paying attention...", player)));
+                    to_chat(ghost, span_warning(I18n.T(Tx.doesnt_seem_to_be_paying_attention, player)));
                     continue;
                 }
 
@@ -121,7 +122,7 @@ public partial class obj_structure_spirit_board : obj_structure
 
             if (users_in_range < required_user_count)
             {
-                to_chat(ghost, span_warning(I18n.T("There aren't enough people around to use []!", this)));
+                to_chat(ghost, span_warning(I18n.T(Tx.there_arent_enough_people_around_to_use, this)));
                 return FALSE;
             }
         }

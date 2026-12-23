@@ -1,0 +1,10 @@
+cleaning-off-slime = cleaning off slime...
+you-have-been-covered-in-a-thick = You have been covered in a thick layer of slime! Find a way to wash it off!
+you-manage-to-wash-off-the-layer = You manage to wash off the layer of slime completely.
+the-layer-of-slime-is-slowly-getting = The layer of slime is slowly getting thinner.
+you-feel-the-layer-of-slime-crawling = You feel the layer of slime crawling off of your weakened body.
+your-entire-body-screams-with-pain = Your entire body screams with pain
+your-skin-feels-like-its-coming-off = Your skin feels like it's coming off
+your-body-feels-like-its-melting-togethe = Your body feels like it's melting together
+as-the-layer-of-slime-eats-away = { $a1 } as the layer of slime eats away at you!
+covered-in-bubbling-slime = { $a1 } { $a2 } covered in bubbling slime!

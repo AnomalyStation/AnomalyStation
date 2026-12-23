@@ -1,0 +1,15 @@
+you-already-activated-the-machine = You already activated the machine.
+you-link-all-parts-toghether = You link all parts toghether.
+integrity = { $a1 } Integrity: { $a2 }%
+warning-shield-destabilizing-due-to-exce = Warning! Shield destabilizing due to excessive power!
+warning-iron-shards-are-damaging-the-int = Warning! Iron shards are damaging the internal core shielding!
+warning-fuel-mix-moles-reaching-critical = Warning! Fuel mix moles reaching critical levels!
+warning-iron-amount-inside-the-core-is = Warning! Iron amount inside the core is increasing!
+warning-the-explosion-will-likely-cover = WARNING - The explosion will likely cover a big part of the station and the coming EMP will wipe out most of the electronics. Get as far away as possible from the reactor or find a way to shut it down.
+alert = Alert
+the-hypertorus-fusion-reactor-has-reache = { $a1 } The Hypertorus fusion reactor has reached critical integrity failure. Emergency magnetic dampeners online.
+the-has-begun-melting-down = The { $a1 } has begun melting down!
+meltdown-incoming = Meltdown Incoming
+failsafe-has-been-disengaged = { $a1 } Failsafe has been disengaged.
+remain-before-total-integrity-failure = { $a1 } remain before total integrity failure.
+text = { $a1 }...

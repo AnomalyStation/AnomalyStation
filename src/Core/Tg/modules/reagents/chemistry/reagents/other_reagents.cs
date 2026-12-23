@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_other_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -665,7 +666,7 @@ public partial class datum_reagent_mulligan : datum_reagent
         object dot = await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         if (affected_mob is not mob_living_carbon_human affected_human)
             return dot;
-        to_chat(affected_human, span_boldwarning(I18n.T("You grit your teeth in pain as your body rapidly mutates!")));
+        to_chat(affected_human, span_boldwarning(I18n.T(Tx.you_grit_your_teeth_in_pain_as)));
         affected_human.visible_message(Dm.text("<b>[]</b> suddenly transforms!", affected_human));
         await randomize_human_normie(affected_human);
         return dot;
@@ -695,7 +696,7 @@ public partial class datum_reagent_lube : datum_reagent
                 typeof(datum_component_slippery_item),
                 Dm.named("fall_chance", Dm.eq(lube_kind, TURF_WET_SUPERLUBE) ? 80 : 50),
                 Dm.named("fall_catch_chance", Dm.eq(lube_kind, TURF_WET_SUPERLUBE) ? 10 : 30),
-                Dm.named("examine_msg", span_info(I18n.T("It's coated in a slippery substance!"))),
+                Dm.named("examine_msg", span_info(I18n.T(Tx.its_coated_in_a_slippery_substance))),
                 Dm.named("wash_flags", CLEAN_TYPE_HARD_DECAL),
                 Dm.named("duration", min(Dm.num(reac_volume) * 3 * SECONDS, 30 * SECONDS)));
         }
@@ -752,7 +753,7 @@ public partial class datum_reagent_peaceborg_confuse : datum_reagent_peaceborg
         await mob.adjust_dizzy_up_to(2 * SECONDS * Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick), 12 * SECONDS);
 
         if (SPT_PROB(10, seconds_per_tick))
-            to_chat(mob, I18n.T("You feel confused and disoriented."));
+            to_chat(mob, I18n.T(Tx.you_feel_confused_and_disoriented));
         return dot;
     }
 }
@@ -773,7 +774,7 @@ public partial class datum_reagent_peaceborg_tire : datum_reagent_peaceborg
                 dot = UPDATE_MOB_HEALTH;
         }
         if (SPT_PROB(16, seconds_per_tick))
-            to_chat(mob, I18n.T("You should sit down and take a rest..."));
+            to_chat(mob, I18n.T(Tx.you_should_sit_down_and_take_a));
         return dot;
     }
 }
@@ -842,7 +843,7 @@ public partial class datum_wound_pierce_bleed : datum_wound_pierce
     public override async DmTask on_saltwater(object reac_volume = null, mob_living_carbon carbies = null)
     {
         await adjust_blood_flow(-0.06f * Dm.num(reac_volume), Dm.num(initial_flow) * 0.6f);
-        to_chat(carbies, span_notice(I18n.T("The salt water splashes over [], soaking up the blood.", LOWER_TEXT(this))));
+        to_chat(carbies, span_notice(I18n.T(Tx.the_salt_water_splashes_over_soaking_up, LOWER_TEXT(this))));
     }
 }
 
@@ -853,7 +854,7 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
     public override async DmTask on_saltwater(object reac_volume = null, mob_living_carbon carbies = null)
     {
         await adjust_blood_flow(-0.1f * Dm.num(reac_volume), Dm.num(initial_flow) * 0.5f);
-        to_chat(carbies, span_notice(I18n.T("The salt water splashes over [], soaking up the blood.", LOWER_TEXT(this))));
+        to_chat(carbies, span_notice(I18n.T(Tx.the_salt_water_splashes_over_soaking_up, LOWER_TEXT(this))));
     }
 }
 
@@ -868,7 +869,7 @@ public partial class datum_wound_burn_flesh : datum_wound_burn
         sanitization += VALUE_PER(0.6f, 30) * Dm.num(reac_volume);
         infection = Dm.num(infection) - max(VALUE_PER(0.5f, 30) * Dm.num(reac_volume), 0);
         infection_rate += VALUE_PER(0.07f, 30) * Dm.num(reac_volume);
-        to_chat(victim, span_notice(I18n.T("The salt water splashes over [], soaking up the... miscellaneous fluids. It feels somewhat better afterwards.", LOWER_TEXT(this))));
+        to_chat(victim, span_notice(I18n.T(Tx.the_salt_water_splashes_over_soaking_up_2, LOWER_TEXT(this))));
         return;
     }
 }
@@ -957,7 +958,7 @@ public partial class datum_reagent_water_holywater : datum_reagent_water
     {
         await base.on_mob_add(affected_mob, amount);
         if (Dm.truthy(IS_CULTIST(affected_mob)))
-            to_chat(affected_mob, span_userdanger(I18n.T("A vile holiness begins to spread its shining tendrils through your mind, purging the Geometer of Blood's influence!")));
+            to_chat(affected_mob, span_userdanger(I18n.T(Tx.a_vile_holiness_begins_to_spread_its)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:353
@@ -986,7 +987,7 @@ public partial class datum_reagent_water_holywater : datum_reagent_water
                     }
                     if (Dm.truthy(removed_any))
                     {
-                        to_chat(mob, span_cult_large(I18n.T("Your blood rites falter as holy water scours your body!")));
+                        to_chat(mob, span_cult_large(I18n.T(Tx.your_blood_rites_falter_as_holy_water)));
                         spell_clear_cd = world.time + 3 * SECONDS; // COOLDOWN_START, inline
                     }
                 }
@@ -1008,10 +1009,10 @@ public partial class datum_reagent_water_holywater : datum_reagent_water
                 await mob.say(pick("Av'te Nar'Sie", "Pa'lid Mors", "INO INO ORA ANA", "SAT ANA!", "Daim'niodeis Arc'iai Le'eones", "R'ge Na'sie", "Diabo us Vo'iscum", "Eld' Mon Nobis"), forced: "holy water");
                 if (prob(10))
                 {
-                    mob.visible_message(span_danger(I18n.T("[] starts having a seizure!", mob)), span_userdanger(I18n.T("You have a seizure!")));
+                    mob.visible_message(span_danger(I18n.T(Tx.starts_having_a_seizure, mob)), span_userdanger(I18n.T(Tx.you_have_a_seizure)));
                     await mob.Unconscious(12 * SECONDS);
-                    to_chat(mob, span_cult_large(Dm.text("[].", pick(I18n.T("Your blood is your bond - you are nothing without it"), I18n.T("Do not forget your place"),
-                        I18n.T("All that power, and you still fail?"), I18n.T("If you cannot scour this poison, I shall scour your meager life!")))));
+                    to_chat(mob, span_cult_large(Dm.text("[].", pick(I18n.T(Tx.your_blood_is_your_bond_you_are), I18n.T(Tx.do_not_forget_your_place),
+                        I18n.T(Tx.all_that_power_and_you_still_fail), I18n.T(Tx.if_you_cannot_scour_this_poison_i)))));
                 }
             }
             else if (HAS_TRAIT(mob, TRAIT_EVIL) && SPT_PROB(25, seconds_per_tick)) //Congratulations, your committment to evil has now made holy water a deadly poison to you!
@@ -1247,7 +1248,7 @@ public partial class datum_reagent_spraytan : datum_reagent
             }
 
             if (Dm.truthy(Dm.bitand(methods, INGEST)) && Dm.truthy(show_message))
-                to_chat(exposed_mob, span_notice(I18n.T("That tasted horrible.")));
+                to_chat(exposed_mob, span_notice(I18n.T(Tx.that_tasted_horrible)));
         }
     }
 
@@ -1277,9 +1278,9 @@ public partial class datum_reagent_spraytan : datum_reagent
             if (SPT_PROB(3.5f, seconds_per_tick))
             {
                 if (affected_human.w_uniform != null)
-                    affected_mob.visible_message(pick(I18n.T("<b>[]</b>'s collar pops up without warning.</span>", affected_mob), I18n.T("<b>[]</b> flexes [] arms.", affected_mob, affected_mob.p_their())));
+                    affected_mob.visible_message(pick(I18n.T(Tx.s_collar_pops_up_without_warning, affected_mob), I18n.T(Tx.flexes_arms, affected_mob, affected_mob.p_their())));
                 else
-                    affected_mob.visible_message(I18n.T("<b>[]</b> flexes [] arms.", affected_mob, affected_mob.p_their()));
+                    affected_mob.visible_message(I18n.T(Tx.flexes_arms, affected_mob, affected_mob.p_their()));
             }
         }
         if (SPT_PROB(5, seconds_per_tick))
@@ -1342,7 +1343,7 @@ public partial class datum_reagent_mutationtoxin : datum_reagent
             Type species_type = race;
             affected_human.set_species(species_type);
             await holder.del_reagent(type);
-            to_chat(affected_human, span_warning(I18n.T("You've become \\a []!", LOWER_TEXT(Dm.initial(species_type, (datum_species s) => s.name)))));
+            to_chat(affected_human, span_warning(I18n.T(Tx.youve_become, LOWER_TEXT(Dm.initial(species_type, (datum_species s) => s.name)))));
             return dot;
         }
         return dot;
@@ -1364,7 +1365,7 @@ public partial class datum_reagent_mutationtoxin_jelly : datum_reagent_mutationt
             Type species_type = (Type)pick(subtypesof(race));
             affected_human.set_species(species_type);
             await holder.del_reagent(type);
-            to_chat(affected_human, span_warning(I18n.T("Your jelly shifts and morphs, turning you into another subspecies!")));
+            to_chat(affected_human, span_warning(I18n.T(Tx.your_jelly_shifts_and_morphs_turning_you)));
             return UPDATE_MOB_HEALTH;
         }
         if (current_cycle < CYCLES_TO_TURN) //overwrite since we want subtypes of jelly
@@ -1372,7 +1373,7 @@ public partial class datum_reagent_mutationtoxin_jelly : datum_reagent_mutationt
         Type species_type__1 = (Type)pick(subtypesof(race));
         affected_human.set_species(species_type__1);
         await holder.del_reagent(type);
-        to_chat(affected_human, span_warning(I18n.T("You've become \\a []!", Dm.initial(species_type__1, (datum_species s) => s.name))));
+        to_chat(affected_human, span_warning(I18n.T(Tx.youve_become, Dm.initial(species_type__1, (datum_species s) => s.name))));
         return UPDATE_MOB_HEALTH;
     }
 }
@@ -1645,7 +1646,7 @@ public partial class datum_reagent_bluespace : datum_reagent
         var mob = (mob_living_carbon)affected_mob;
         if (current_cycle > 10 && SPT_PROB(7.5f, seconds_per_tick))
         {
-            to_chat(mob, span_warning(I18n.T("You feel unstable...")));
+            to_chat(mob, span_warning(I18n.T(Tx.you_feel_unstable)));
             await mob.set_jitter_if_lower(2 * SECONDS);
             current_cycle = 1;
             _addtimer(Dm.@new<datum_callback>(mob, nameof(mob_living.bluespace_shuffle)), 3 * SECONDS, file: "code/modules/reagents/chemistry/reagents/other_reagents.dm", line: 1356);
@@ -1737,7 +1738,7 @@ public partial class datum_reagent_space_cleaner : datum_reagent
         burn_wound.sanitization += 0.3f;
         if (prob(5))
         {
-            to_chat(burn_wound.victim, span_notice(I18n.T("Your [] stings and burns from [] covering it! It <i>does</i> look pretty clean though.", burn_wound, this)));
+            to_chat(burn_wound.victim, span_notice(I18n.T(Tx.your_stings_and_burns_from_covering_it, burn_wound, this)));
             await burn_wound.victim.apply_damage(0.5f, TOX);
             await burn_wound.victim.apply_damage(0.5f, BURN, burn_wound.limb, wound_bonus: CANT_WOUND);
         }
@@ -1882,7 +1883,7 @@ public partial class datum_reagent_carpet_royal : datum_reagent_carpet
             if (HAS_TRAIT(liver, TRAIT_ROYAL_METABOLISM))
             {
                 if (SPT_PROB(5, seconds_per_tick))
-                    to_chat(mob, I18n.T("You feel like royalty."));
+                    to_chat(mob, I18n.T(Tx.you_feel_like_royalty));
                 if (SPT_PROB(2.5f, seconds_per_tick))
                     await mob.say(pick("Peasants..", "This carpet is worth more than your contracts!", "I could fire you at any time..."), forced: "royal carpet");
             }
@@ -1891,7 +1892,7 @@ public partial class datum_reagent_carpet_royal : datum_reagent_carpet
             else if (HAS_TRAIT(liver, TRAIT_PRETENDER_ROYAL_METABOLISM))
             {
                 if (SPT_PROB(8, seconds_per_tick))
-                    to_chat(mob, I18n.T("You feel like an impostor..."));
+                    to_chat(mob, I18n.T(Tx.you_feel_like_an_impostor));
             }
         }
         return dot;
@@ -2108,7 +2109,7 @@ public partial class datum_reagent_barbers_aid : datum_reagent
             object picked_hair = pick(SSaccessories.hairstyles_list);
             exposed_human.set_hairstyle(picked_hair, update: TRUE);
         }
-        to_chat(exposed_human, span_notice(I18n.T("Hair starts sprouting from your [].", HAS_TRAIT(exposed_human, TRAIT_BALD) ? I18n.T("face") : I18n.T("scalp"))));
+        to_chat(exposed_human, span_notice(I18n.T(Tx.hair_starts_sprouting_from_your, HAS_TRAIT(exposed_human, TRAIT_BALD) ? I18n.T(Tx.face) : I18n.T(Tx.scalp))));
     }
 }
 
@@ -2134,7 +2135,7 @@ public partial class datum_reagent_concentrated_barbers_aid : datum_reagent
             exposed_human.set_facial_hairstyle("Beard (Very Long)", update: FALSE);
         if (!HAS_TRAIT(exposed_human, TRAIT_BALD))
             exposed_human.set_hairstyle("Very Long Hair", update: TRUE);
-        to_chat(exposed_human, span_notice(I18n.T("Your[] hair starts growing at an incredible speed!", HAS_TRAIT(exposed_human, TRAIT_BALD) ? I18n.T(" facial") : "")));
+        to_chat(exposed_human, span_notice(I18n.T(Tx.your_hair_starts_growing_at_an_incredibl, HAS_TRAIT(exposed_human, TRAIT_BALD) ? I18n.T(Tx.facial) : "")));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2503
@@ -2155,10 +2156,10 @@ public partial class datum_reagent_concentrated_barbers_aid : datum_reagent
                 return dot;
             head.head_flags = Dm.num(Dm.bitor(head.head_flags, HEAD_HAIR));
             if (HAS_TRAIT(mob, TRAIT_BALD))
-                to_chat(mob, span_warning(I18n.T("You feel your scalp mutate, but you are still hopelessly bald.")));
+                to_chat(mob, span_warning(I18n.T(Tx.you_feel_your_scalp_mutate_but_you)));
             else
             {
-                to_chat(mob, span_notice(I18n.T("Your scalp mutates, a full head of hair sprouting from it.")));
+                to_chat(mob, span_notice(I18n.T(Tx.your_scalp_mutates_a_full_head_of)));
                 await human_mob.update_body_parts();
             }
         }
@@ -2184,7 +2185,7 @@ public partial class datum_reagent_baldium : datum_reagent
             return;
 
         var exposed_human = (mob_living_carbon_human)exposed_mob;
-        to_chat(exposed_human, span_danger(I18n.T("Your hair is falling out in clumps!")));
+        to_chat(exposed_human, span_danger(I18n.T(Tx.your_hair_is_falling_out_in_clumps)));
         exposed_human.set_facial_hairstyle("Shaved", update: FALSE);
         exposed_human.set_hairstyle("Bald", update: TRUE);
     }
@@ -2435,9 +2436,9 @@ public partial class datum_reagent_yuck : datum_reagent
         {
             if (SPT_PROB(4, seconds_per_tick))
             {
-                object dread = pick(I18n.T("Something is moving in your stomach..."),
-                    I18n.T("A wet growl echoes from your stomach..."),
-                    I18n.T("For a moment you feel like your surroundings are moving, but it's your stomach..."));
+                object dread = pick(I18n.T(Tx.something_is_moving_in_your_stomach),
+                    I18n.T(Tx.a_wet_growl_echoes_from_your_stomach),
+                    I18n.T(Tx.for_a_moment_you_feel_like_your));
                 to_chat(mob, span_userdanger(Dm.text("[]", dread)));
                 yuck_cycle = current_cycle;
             }
@@ -2706,7 +2707,7 @@ public partial class datum_reagent_ants : datum_reagent
     {
         await base.on_mob_end_metabolize(affected_mob, metabolization_ratio);
         ant_ticks = 0;
-        to_chat(affected_mob, span_notice(I18n.T("You feel like the last of \\the [] are out of your system.", this)));
+        to_chat(affected_mob, span_notice(I18n.T(Tx.you_feel_like_the_last_of_are, this)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:3281
@@ -2881,7 +2882,7 @@ public partial class datum_reagent_hauntium : datum_reagent
     public override async DmTask on_mob_metabolize(mob_living affected_mob = null, params object[] __extra)
     {
         await base.on_mob_metabolize(affected_mob, __extra);
-        to_chat(affected_mob, span_userdanger(I18n.T("You feel an evil presence inside you!")));
+        to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_feel_an_evil_presence_inside_you)));
         if (Dm.truthy(Dm.bitand(affected_mob.mob_biotypes, MOB_UNDEAD)) || HAS_MIND_TRAIT(affected_mob, TRAIT_MORBID))
             await affected_mob.add_mood_event("morbid_hauntium", typeof(datum_mood_event_morbid_hauntium), name); //8 minutes of slight mood buff if undead or morbid
         else

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_cuffable_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class datum_element_cuffable_item : datum_element
         // length(held_items) is never below zero: tg's check, kept
         if (length(user.held_items) < 0 || iscyborg(user) || Dm.truthy(source.anchored))
             return;
-        Dm.append(ref examine_list, span_smallnotice(I18n.T("You could bind [] to your wrist with a pair of handcuffs...", source.p_them())));
+        Dm.append(ref examine_list, span_smallnotice(I18n.T(Tx.you_could_bind_to_your_wrist_with, source.p_them())));
     }
 
     ///Give context to players holding a pair of handcuffs when hovering the item
@@ -82,19 +83,19 @@ public partial class datum_element_cuffable_item : datum_element
         {
             if (effect.cuffed == source)
             {
-                to_chat(user, span_warning(I18n.T("[] is already cuffed to your wrist!", source)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_cuffed_to_your_wrist, source)));
                 return null;
             }
             if (Dm.eq(effect.cuffed_to, user.get_inactive_hand()))
             {
-                to_chat(user, span_warning(I18n.T("You already have something cuffed to your opposite wrist!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_already_have_something_cuffed_to_you)));
                 return null;
             }
         }
 
         if (!Dm.truthy(user.get_inactive_hand()))
         {
-            to_chat(user, span_warning(I18n.T("You don't have another hand to cuff [] to!", source)));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_another_hand_to_cuff, source)));
             return null;
         }
 
@@ -104,7 +105,7 @@ public partial class datum_element_cuffable_item : datum_element
         if (Dm.truthy(Dm.bitand(source.SEND_SIGNAL(COMSIG_ITEM_PRE_CUFFED_TO_MOB, Dm.list(source, user, cuffs)), BLOCK_ITEM_CUFF)))
             return null;
 
-        source.balloon_alert(user, I18n.T("cuffing item..."));
+        source.balloon_alert(user, I18n.T(Tx.cuffing_item));
         playsound(source, cuffs.cuffsound, 30, TRUE, -2);
         if (!Dm.truthy(await do_after(user, cuffs.get_handcuff_time(user), source)))
             return null;
@@ -113,11 +114,11 @@ public partial class datum_element_cuffable_item : datum_element
 
         if (Dm.truthy(await user.apply_status_effect(typeof(datum_status_effect_cuffed_item), source, cuffs)))
         {
-            source.balloon_alert(user, I18n.T("item cuffed to wrist"));
+            source.balloon_alert(user, I18n.T(Tx.item_cuffed_to_wrist));
             return null;
         }
 
-        source.balloon_alert(user, I18n.T("couldn't cuff to wrist!"));
+        source.balloon_alert(user, I18n.T(Tx.couldnt_cuff_to_wrist));
         return null;
     }
 }

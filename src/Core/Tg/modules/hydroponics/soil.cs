@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_soil;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,11 +47,11 @@ public partial class obj_machinery_hydroponics_soil : obj_machinery_hydroponics 
         if (!Dm.eq(tool.tool_behaviour, TOOL_SHOVEL)) //Spades can still uproot plants on left click
             return await base.item_interaction_secondary(user, tool, modifiers);
 
-        balloon_alert(user, I18n.T("digging up soil..."));
+        balloon_alert(user, I18n.T(Tx.digging_up_soil));
         if (!Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("bagged"));
+        balloon_alert(user, I18n.T(Tx.bagged));
         Dm.@new(sack_type, loc, this); //The bag handles sucking up the soil, stopping processing and setting relevants stats.
         return ITEM_INTERACT_SUCCESS;
     }
@@ -165,7 +166,7 @@ public partial class obj_item_soil_sack : obj_item
 
         if (Dm.locate<obj_machinery_hydroponics_soil>(interacting_with) != null)
         {
-            to_chat(user, span_alert(I18n.T("There is already a bed of soil there!")));
+            to_chat(user, span_alert(I18n.T(Tx.there_is_already_a_bed_of_soil)));
             return ITEM_INTERACT_BLOCKING;
         }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_candela_network_candela_beacons;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,14 +64,14 @@ public partial class obj_item_stack_candela_beacon : obj_item_stack
         if (!isturf(user.loc))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("You need more space to place a [] here.", singular_name)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_more_space_to_place_a, singular_name)));
             return FALSE;
         }
 
         if (Dm.locate<obj_structure_candela_beacon>(loc_override ?? user.loc) != null)
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("There is already a [] here.", singular_name)));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_here, singular_name)));
             return FALSE;
         }
 
@@ -81,7 +82,7 @@ public partial class obj_item_stack_candela_beacon : obj_item_stack
             return FALSE;
 
         if (!Dm.truthy(silent))
-            to_chat(user, span_notice(I18n.T("You activate and anchor [] [] in place.", Dm.truthy(amount) ? "a" : "the", singular_name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_and_anchor_in_place, Dm.truthy(amount) ? "a" : "the", singular_name)));
 
         playsound(user, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         obj_structure_candela_beacon beacon = Dm.@new<obj_structure_candela_beacon>(loc_override ?? user.loc, our_network, used_handler);
@@ -106,7 +107,7 @@ public partial class obj_item_stack_candela_beacon : obj_item_stack
         if (Dm.truthy(dot))
             return dot;
         handler.set_network(null);
-        balloon_alert(user, I18n.T("network connection severed"));
+        balloon_alert(user, I18n.T(Tx.network_connection_severed));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 
@@ -122,9 +123,9 @@ public partial class obj_item_stack_candela_beacon : obj_item_stack
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, I18n.T("Use in-hand to plant a beacon, [] in-hand to sever network link.", EXAMINE_HINT("right-click")));
-        Dm.append(ref dot, I18n.T("Click on a placed beacon to form a network connection, or [] to pick it up.", EXAMINE_HINT("right-click")));
-        Dm.append(ref dot, I18n.T("Automatically deployed upon reaching maximum distance or breaking line-of-sight to the network when placed in pocket or belt slots, or in storage in pocket or belt slots."));
+        Dm.append(ref dot, I18n.T(Tx.use_in_hand_to_plant_a_beacon, EXAMINE_HINT("right-click")));
+        Dm.append(ref dot, I18n.T(Tx.click_on_a_placed_beacon_to_form, EXAMINE_HINT("right-click")));
+        Dm.append(ref dot, I18n.T(Tx.automatically_deployed_upon_reaching_max));
         return dot;
     }
 }
@@ -180,7 +181,7 @@ public partial class obj_structure_candela_beacon : obj_structure
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (Dm.truthy(dot))
             return dot;
-        balloon_alert(user, I18n.T("picking up the beacon..."));
+        balloon_alert(user, I18n.T(Tx.picking_up_the_beacon));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
             return dot;
 
@@ -203,10 +204,10 @@ public partial class obj_structure_candela_beacon : obj_structure
         obj_item_stack_candela_beacon collection = tool as obj_item_stack_candela_beacon;
         if (collection.amount >= collection.max_amount)
         {
-            balloon_alert(user, I18n.T("stack full!"));
+            balloon_alert(user, I18n.T(Tx.stack_full));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You start picking [] up...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_picking_up, this)));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)) || collection.amount >= collection.max_amount)
             return ITEM_INTERACT_BLOCKING;
 

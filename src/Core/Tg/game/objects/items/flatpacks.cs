@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_flatpacks;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_flatpack : obj_item
         if (((obj_item_circuitboard_machine)board).loc != this)
             Waiting.NoSleep(((obj_item_circuitboard_machine)board).forceMove(this));
         Type build = Dm.initial(board, (obj_item_circuitboard p) => p.build_path);
-        name = I18n.T("flatpack ([])", Dm.initial(build, (atom p) => p.name));
+        name = I18n.T(Tx.flatpack, Dm.initial(build, (atom p) => p.name));
         return dot;
     }
 
@@ -57,14 +58,14 @@ public partial class obj_item_flatpack : obj_item
             return dot;
 
         if (loc == user)
-            Dm.append(ref dot, span_warning(I18n.T("You can't deploy while holding it in your hand.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.you_cant_deploy_while_holding_it_in)));
         else if (isturf(loc))
         {
             turf location = loc as turf;
             if (!isopenturf(location))
-                Dm.append(ref dot, span_warning(I18n.T("Can't deploy in this location")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.cant_deploy_in_this_location)));
             else if (Dm.truthy(await location.is_blocked_turf(source_atom: this)))
-                Dm.append(ref dot, span_warning(I18n.T("No space for deployment")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.no_space_for_deployment)));
         }
         return dot;
     }
@@ -78,21 +79,21 @@ public partial class obj_item_flatpack : obj_item
             return ITEM_INTERACT_BLOCKING;
         if (!isturf(loc))
         {
-            balloon_alert(user, I18n.T("must deploy on the floor"));
+            balloon_alert(user, I18n.T(Tx.must_deploy_on_the_floor));
             return ITEM_INTERACT_BLOCKING;
         }
         turf location = loc as turf;
         if (!isopenturf(location))
         {
-            balloon_alert(user, I18n.T("can't deploy here"));
+            balloon_alert(user, I18n.T(Tx.cant_deploy_here));
             return ITEM_INTERACT_BLOCKING;
         }
         else if (Dm.truthy(await location.is_blocked_turf(source_atom: this)))
         {
-            balloon_alert(user, I18n.T("no space for deployment"));
+            balloon_alert(user, I18n.T(Tx.no_space_for_deployment_2));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert_to_viewers(I18n.T("deploying!"));
+        balloon_alert_to_viewers(I18n.T(Tx.deploying));
         if (!Dm.truthy(await do_after(user, 1 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
 
@@ -122,7 +123,7 @@ public partial class obj_item_flatpack : obj_item
         board = null;
         obj_machinery new_machine = Dm.@new(leaving_circuit.build_path, loc, leaving_circuit) as obj_machinery; // new leaving_circuit.build_path(loc, board = leaving_circuit), as machine_frame.cs
         await new_machine.on_construction(user);
-        loc.visible_message(span_warning(I18n.T("[] deploys!", this)));
+        loc.visible_message(span_warning(I18n.T(Tx.deploys, this)));
         playsound(this, Dm.resource("sound/machines/terminal/terminal_eject.ogg"), 70, TRUE);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -175,7 +176,7 @@ public partial class obj_structure_flatpack_cart : obj_structure
         if (!in_range(user, this) && !isobserver(user))
             return dot;
 
-        Dm.append(ref dot, I18n.T("From bottom to top, this cart contains:"));
+        Dm.append(ref dot, I18n.T(Tx.from_bottom_to_top_this_cart_contains));
         foreach (obj_item flatpack in Dm.each_cast<obj_item>(contents))
             Dm.append(ref dot, flatpack.name);
         return dot;
@@ -217,7 +218,7 @@ public partial class obj_structure_flatpack_cart : obj_structure
 
         if (length(contents) >= MAX_FLAT_PACKS)
         {
-            balloon_alert(user, I18n.T("full!"));
+            balloon_alert(user, I18n.T(Tx.full));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(attacking_item, this)))

@@ -1,0 +1,11 @@
+something-appears-in-your-peripheral-vis = Something appears in your peripheral vision, then winks out.
+you-hear-a-faint-whisper-with-no = You hear a faint whisper with no source.
+your-head-aches = Your head aches.
+something-is-following-you = Something is following you.
+you-are-being-watched = You are being watched.
+you-hear-a-whisper-in-your-ear = You hear a whisper in your ear.
+thumping-footsteps-slam-toward-you-from = Thumping footsteps slam toward you from nowhere.
+oh-your-head = Oh, your head...
+your-head-pounds = Your head pounds.
+theyre-everywhere-run = They're everywhere! Run!
+something-in-the-shadows = Something in the shadows...

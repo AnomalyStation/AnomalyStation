@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_megafauna_demonic_frost_miner;
 
 namespace Anomaly.Core.Tg;
 
@@ -164,7 +165,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_demonic_frost_mi
     public override object ex_act(object severity = null, object target = null, params object[] __extra)
     {
         Waiting.NoSleep(adjust_brute_loss(-30 * Dm.num(severity)));
-        visible_message(span_danger(I18n.T("[] absorbs the explosion!", this)), span_userdanger(I18n.T("You absorb the explosion!")));
+        visible_message(span_danger(I18n.T(Tx.absorbs_the_explosion, this)), span_userdanger(I18n.T(Tx.you_absorb_the_explosion)));
         return TRUE;
     }
 
@@ -263,7 +264,7 @@ public partial class datum_status_effect_ice_block_talisman : datum_status_effec
     {
         RegisterSignal(owner, COMSIG_MOVABLE_PRE_MOVE, nameof(owner_moved));
         if (!IS_UNCONSCIOUS_OR_CRIT(owner))
-            to_chat(owner, span_userdanger(I18n.T("You become frozen in a cube!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_become_frozen_in_a_cube)));
         cube = Dm.icon(Dm.resource("icons/effects/freeze.dmi"), "ice_cube");
         DmList icon_dimensions = get_icon_dimensions(owner.icon);
         cube.Scale(icon_dimensions["width"], icon_dimensions["height"]);
@@ -291,7 +292,7 @@ public partial class datum_status_effect_ice_block_talisman : datum_status_effec
     public override async DmTask<object> on_remove()
     {
         if (!IS_UNCONSCIOUS_OR_CRIT(owner))
-            to_chat(owner, span_notice(I18n.T("The cube melts!")));
+            to_chat(owner, span_notice(I18n.T(Tx.the_cube_melts)));
         owner.cut_overlay(cube);
         UnregisterSignal(owner, COMSIG_MOVABLE_PRE_MOVE);
         return null;

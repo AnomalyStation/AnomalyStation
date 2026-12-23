@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_scanning_reagent;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,18 +34,18 @@ public partial class datum_experiment_scanning_reagent : datum_experiment_scanni
     {
         if (((datum_reagents)container.reagents).total_volume == 0)
         {
-            await experiment_handler.announce_message(I18n.T("Container empty!"));
+            await experiment_handler.announce_message(I18n.T(Tx.container_empty));
             return FALSE;
         }
         datum_reagent master_reagent = ((datum_reagents)container.reagents).get_master_reagent() as datum_reagent;
         if (master_reagent.type != required_reagent)
         {
-            await experiment_handler.announce_message(I18n.T("Reagent not found!"));
+            await experiment_handler.announce_message(I18n.T(Tx.reagent_not_found));
             return FALSE;
         }
         if (master_reagent.purity < min_purity)
         {
-            await experiment_handler.announce_message(I18n.T("Purity too low!"));
+            await experiment_handler.announce_message(I18n.T(Tx.purity_too_low));
             return FALSE;
         }
         return TRUE;
@@ -53,7 +54,7 @@ public partial class datum_experiment_scanning_reagent : datum_experiment_scanni
     // tg: code/modules/experisci/experiment/types/scanning_reagent.dm:33
     public override async DmTask<object> serialize_progress_stage(Type target = null, DmList seen_instances = null)
     {
-        return EXPERIMENT_PROG_INT(I18n.T("Scan a reagent container with [] of at least []% purity.", Dm.initial(required_reagent, (datum_reagent p) => p.name), PERCENT(min_purity)),
+        return EXPERIMENT_PROG_INT(I18n.T(Tx.scan_a_reagent_container_with_of_at, Dm.initial(required_reagent, (datum_reagent p) => p.name), PERCENT(min_purity)),
             seen_instances.len, required_atoms[target]);
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_minebots_minebot;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,7 +90,7 @@ public partial class mob_living_basic_mining_drone : mob_living_basic
         force ??= FALSE;
         object dot = base.set_combat_mode(new_mode, silent, force);
         icon_state = Dm.truthy(combat_mode) ? "mining_drone_offense" : "mining_drone";
-        balloon_alert(this, I18n.T("now []", Dm.truthy(combat_mode) ? "attacking" : "collecting"));
+        balloon_alert(this, I18n.T(Tx.now, Dm.truthy(combat_mode) ? "attacking" : "collecting"));
         return dot;
     }
 
@@ -100,21 +101,21 @@ public partial class mob_living_basic_mining_drone : mob_living_basic
         if (Dm.num(health) < Dm.num(maxHealth))
         {
             if (Dm.num(health) >= Dm.num(maxHealth) * 0.5f)
-                Dm.append(ref dot, span_warning(I18n.T("[] look slightly dented.", p_They())));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.look_slightly_dented, p_They())));
             else
-                Dm.append(ref dot, span_boldwarning(I18n.T("[] look severely dented!", p_They())));
+                Dm.append(ref dot, span_boldwarning(I18n.T(Tx.look_severely_dented, p_They())));
         }
 
         if (stored_gun == null || !Dm.truthy(stored_gun.max_mod_capacity))
             return dot;
 
-        Dm.append(ref dot, I18n.T("<b>[]%</b> mod capacity remaining.", stored_gun.get_remaining_mod_capacity()));
+        Dm.append(ref dot, I18n.T(Tx.mod_capacity_remaining, stored_gun.get_remaining_mod_capacity()));
 
         foreach (obj_item_borg_upgrade_modkit modkit in Dm.each<obj_item_borg_upgrade_modkit>(stored_gun.modkits))
-            Dm.append(ref dot, span_notice(I18n.T("There is \\a [] installed, using <b>[]%</b> capacity.", modkit, modkit.cost)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_installed_using_capacity, modkit, modkit.cost)));
         datum_ai_controller controller = ai_controller as datum_ai_controller;
         if (controller != null && Dm.eq(controller.ai_status, AI_STATUS_OFF) && Dm.eq(controller.get_expected_ai_status(), AI_STATUS_ON))
-            Dm.append(ref dot, I18n.T("The [] appears to be in <b>sleep mode</b>. You can restore normal functions by <b>tapping</b> it.", this));
+            Dm.append(ref dot, I18n.T(Tx.the_appears_to_be_in_sleep_mode, this));
         return dot;
     }
 
@@ -125,18 +126,18 @@ public partial class mob_living_basic_mining_drone : mob_living_basic
             return FALSE;
         if (Dm.truthy(combat_mode))
         {
-            user.balloon_alert(user, I18n.T("can't repair in attack mode!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_repair_in_attack_mode));
             return TRUE;
         }
         if (Dm.eq(maxHealth, health))
         {
-            user.balloon_alert(user, I18n.T("at full integrity!"));
+            user.balloon_alert(user, I18n.T(Tx.at_full_integrity));
             return TRUE;
         }
         if (Dm.truthy(await welder.use_tool(this, user, 0, volume: 40)))
         {
             await adjust_brute_loss(-15);
-            user.balloon_alert(user, I18n.T("successfully repaired!"));
+            user.balloon_alert(user, I18n.T(Tx.successfully_repaired));
         }
         return TRUE;
     }
@@ -297,7 +298,7 @@ public partial class mob_living_basic_mining_drone : mob_living_basic
         if (Dm.truthy((user as mob_living).combat_mode))
             return CLICK_ACTION_BLOCKING;
         set_combat_mode(Dm.truthy(combat_mode) ? FALSE : TRUE);
-        balloon_alert(user, I18n.T("now []", Dm.truthy(combat_mode) ? "attacking wildlife" : "collecting loose ore"));
+        balloon_alert(user, I18n.T(Tx.now, Dm.truthy(combat_mode) ? "attacking wildlife" : "collecting loose ore"));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -329,7 +330,7 @@ public partial class mob_living_basic_mining_drone : mob_living_basic
     // tg: code/modules/mob/living/basic/minebots/minebot.dm:240
     public virtual void drop_ore()
     {
-        to_chat(this, span_notice(I18n.T("You dump your stored ore.")));
+        to_chat(this, span_notice(I18n.T(Tx.you_dump_your_stored_ore)));
         foreach (obj_item_stack_ore dropped_item in Dm.each<obj_item_stack_ore>(contents))
             Waiting.NoSleep(dropped_item.forceMove(get_turf(this)));
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_materials_properties__properties;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_material_property : datum
     // tg: code/datums/materials/properties/_properties.dm:15
     public virtual object get_tooltip(object value = null)
     {
-        return I18n.T("[]\\Roman[]", Dm.num(value) < 0 ? "-" : "", round(abs(Dm.num(value)), 1));
+        return I18n.T(Tx.text, Dm.num(value) < 0 ? "-" : "", round(abs(Dm.num(value)), 1));
     }
 
     /// Called whenever a material with this property initializes. Mostly used for behavior tracking on optional properties
@@ -46,19 +47,19 @@ public partial class datum_material_property_density : datum_material_property
     {
         object sw__1 = value;
         if (Dm.in_to(sw__1, 0, 1))
-            return I18n.T("extremely light");
+            return I18n.T(Tx.extremely_light);
         else if (Dm.in_to(sw__1, 1, 2))
-            return I18n.T("very light");
+            return I18n.T(Tx.very_light);
         else if (Dm.in_to(sw__1, 2, 3))
-            return I18n.T("light");
+            return I18n.T(Tx.light);
         else if (Dm.in_to(sw__1, 3, 4))
-            return I18n.T("slightly dense");
+            return I18n.T(Tx.slightly_dense);
         else if (Dm.in_to(sw__1, 4, 6))
-            return I18n.T("dense");
+            return I18n.T(Tx.dense);
         else if (Dm.in_to(sw__1, 6, 8))
-            return I18n.T("very dense");
+            return I18n.T(Tx.very_dense);
         else if (Dm.in_to(sw__1, 8, INFINITY))
-            return I18n.T("extremely dense");
+            return I18n.T(Tx.extremely_dense);
         return null;
     }
 }
@@ -72,19 +73,19 @@ public partial class datum_material_property_hardness : datum_material_property
     {
         object sw__1 = value;
         if (Dm.in_to(sw__1, 0, 1))
-            return I18n.T("extremely soft");
+            return I18n.T(Tx.extremely_soft);
         else if (Dm.in_to(sw__1, 1, 2))
-            return I18n.T("very soft");
+            return I18n.T(Tx.very_soft);
         else if (Dm.in_to(sw__1, 2, 3))
-            return I18n.T("soft");
+            return I18n.T(Tx.soft);
         else if (Dm.in_to(sw__1, 3, 4))
-            return I18n.T("slightly hard");
+            return I18n.T(Tx.slightly_hard);
         else if (Dm.in_to(sw__1, 4, 6))
-            return I18n.T("hard");
+            return I18n.T(Tx.hard);
         else if (Dm.in_to(sw__1, 6, 8))
-            return I18n.T("very hard");
+            return I18n.T(Tx.very_hard);
         else if (Dm.in_to(sw__1, 8, INFINITY))
-            return I18n.T("extremely hard");
+            return I18n.T(Tx.extremely_hard);
         return null;
     }
 }
@@ -98,19 +99,19 @@ public partial class datum_material_property_flexibility : datum_material_proper
     {
         object sw__1 = value;
         if (Dm.in_to(sw__1, 0, 1))
-            return I18n.T("extremely rigid");
+            return I18n.T(Tx.extremely_rigid);
         else if (Dm.in_to(sw__1, 1, 2))
-            return I18n.T("very rigid");
+            return I18n.T(Tx.very_rigid);
         else if (Dm.in_to(sw__1, 2, 3))
-            return I18n.T("rigid");
+            return I18n.T(Tx.rigid);
         else if (Dm.in_to(sw__1, 3, 4))
-            return I18n.T("slightly flexible");
+            return I18n.T(Tx.slightly_flexible);
         else if (Dm.in_to(sw__1, 4, 6))
-            return I18n.T("flexible");
+            return I18n.T(Tx.flexible);
         else if (Dm.in_to(sw__1, 6, 8))
-            return I18n.T("very flexible");
+            return I18n.T(Tx.very_flexible);
         else if (Dm.in_to(sw__1, 8, INFINITY))
-            return I18n.T("extremely flexible");
+            return I18n.T(Tx.extremely_flexible);
         return null;
     }
 }
@@ -124,19 +125,19 @@ public partial class datum_material_property_reflectivity : datum_material_prope
     {
         object sw__1 = value;
         if (Dm.in_to(sw__1, 0, 1))
-            return I18n.T("extremely dull");
+            return I18n.T(Tx.extremely_dull);
         else if (Dm.in_to(sw__1, 1, 2))
-            return I18n.T("very dull");
+            return I18n.T(Tx.very_dull);
         else if (Dm.in_to(sw__1, 2, 3))
-            return I18n.T("dull");
+            return I18n.T(Tx.dull);
         else if (Dm.in_to(sw__1, 3, 4))
-            return I18n.T("matte");
+            return I18n.T(Tx.matte);
         else if (Dm.in_to(sw__1, 4, 6))
-            return I18n.T("reflective");
+            return I18n.T(Tx.reflective);
         else if (Dm.in_to(sw__1, 6, 8))
-            return I18n.T("very reflective");
+            return I18n.T(Tx.very_reflective);
         else if (Dm.in_to(sw__1, 8, INFINITY))
-            return I18n.T("extremely reflective");
+            return I18n.T(Tx.extremely_reflective);
         return null;
     }
 }
@@ -150,21 +151,21 @@ public partial class datum_material_property_electric_conductivity : datum_mater
     {
         object sw__1 = value;
         if (Dm.eq(sw__1, 0))
-            return I18n.T("perfectly insulating");
+            return I18n.T(Tx.perfectly_insulating);
         else if (Dm.in_to(sw__1, 0, 1))
-            return I18n.T("highly insulating");
+            return I18n.T(Tx.highly_insulating);
         else if (Dm.in_to(sw__1, 1, 2))
-            return I18n.T("insulating");
+            return I18n.T(Tx.insulating);
         else if (Dm.in_to(sw__1, 2, 3))
-            return I18n.T("poorly insulating");
+            return I18n.T(Tx.poorly_insulating);
         else if (Dm.in_to(sw__1, 3, 4))
-            return I18n.T("mildly conductive");
+            return I18n.T(Tx.mildly_conductive);
         else if (Dm.in_to(sw__1, 4, 6))
-            return I18n.T("conductive");
+            return I18n.T(Tx.conductive);
         else if (Dm.in_to(sw__1, 6, 8))
-            return I18n.T("highly conductive");
+            return I18n.T(Tx.highly_conductive);
         else if (Dm.in_to(sw__1, 8, INFINITY))
-            return I18n.T("extremely conductive");
+            return I18n.T(Tx.extremely_conductive);
         return null;
     }
 }
@@ -178,19 +179,19 @@ public partial class datum_material_property_thermal_conductivity : datum_materi
     {
         object sw__1 = value;
         if (Dm.in_to(sw__1, 0, 1))
-            return I18n.T("extremely temperature-resistant");
+            return I18n.T(Tx.extremely_temperature_resistant);
         else if (Dm.in_to(sw__1, 1, 2))
-            return I18n.T("very temperature-resistant");
+            return I18n.T(Tx.very_temperature_resistant);
         else if (Dm.in_to(sw__1, 2, 3))
-            return I18n.T("temperature-resistant");
+            return I18n.T(Tx.temperature_resistant);
         else if (Dm.in_to(sw__1, 3, 4))
-            return I18n.T("slightly thermally conductive");
+            return I18n.T(Tx.slightly_thermally_conductive);
         else if (Dm.in_to(sw__1, 4, 6))
-            return I18n.T("thermally conductive");
+            return I18n.T(Tx.thermally_conductive);
         else if (Dm.in_to(sw__1, 6, 8))
-            return I18n.T("very thermally conductive");
+            return I18n.T(Tx.very_thermally_conductive);
         else if (Dm.in_to(sw__1, 8, INFINITY))
-            return I18n.T("extremely thermally conductive");
+            return I18n.T(Tx.extremely_thermally_conductive);
         return null;
     }
 }
@@ -204,19 +205,19 @@ public partial class datum_material_property_chemical_resistance : datum_materia
     {
         object sw__1 = value;
         if (Dm.in_to(sw__1, 0, 1))
-            return I18n.T("extremely reactive");
+            return I18n.T(Tx.extremely_reactive);
         else if (Dm.in_to(sw__1, 1, 2))
-            return I18n.T("reactive");
+            return I18n.T(Tx.reactive);
         else if (Dm.in_to(sw__1, 2, 3))
-            return I18n.T("slightly reactive");
+            return I18n.T(Tx.slightly_reactive);
         else if (Dm.in_to(sw__1, 3, 4))
-            return I18n.T("mildly chemically resistant");
+            return I18n.T(Tx.mildly_chemically_resistant);
         else if (Dm.in_to(sw__1, 4, 6))
-            return I18n.T("chemically resistant");
+            return I18n.T(Tx.chemically_resistant);
         else if (Dm.in_to(sw__1, 6, 8))
-            return I18n.T("highly chemically resistant");
+            return I18n.T(Tx.highly_chemically_resistant);
         else if (Dm.in_to(sw__1, 8, INFINITY))
-            return I18n.T("extremely chemically resistant");
+            return I18n.T(Tx.extremely_chemically_resistant);
         return null;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_stomach__stomach;
 
 namespace Anomaly.Core.Tg;
 
@@ -193,7 +194,7 @@ public partial class obj_item_organ_stomach : obj_item_organ
         if (SPT_PROB(0.0125f * Dm.num(damage) * nutri_vol * nutri_vol, seconds_per_tick))
         {
             await body.vomit(VOMIT_CATEGORY_DEFAULT, lost_nutrition: Dm.num(damage));
-            to_chat(body, span_warning(I18n.T("Your stomach reels in pain as you're incapable of holding down all that food!")));
+            to_chat(body, span_warning(I18n.T(Tx.your_stomach_reels_in_pain_as_youre)));
             return;
         }
 
@@ -201,7 +202,7 @@ public partial class obj_item_organ_stomach : obj_item_organ
         if (Dm.num(damage) > high_threshold && SPT_PROB(0.05f * Dm.num(damage) * nutri_vol * nutri_vol, seconds_per_tick))
         {
             await body.vomit(VOMIT_CATEGORY_DEFAULT, lost_nutrition: Dm.num(damage));
-            to_chat(body, span_warning(I18n.T("Your stomach reels in pain as you're incapable of holding down all that food!")));
+            to_chat(body, span_warning(I18n.T(Tx.your_stomach_reels_in_pain_as_youre)));
         }
     }
 }
@@ -220,7 +221,7 @@ public partial class obj_item_organ_stomach : obj_item_organ
         {
             if (human.overeatduration < (OVEREAT_TIME_LIMIT))
             {
-                to_chat(human, span_notice(I18n.T("You feel fit again!")));
+                to_chat(human, span_notice(I18n.T(Tx.you_feel_fit_again)));
                 human.remove_traits(Dm.list(TRAIT_FAT, TRAIT_OFF_BALANCE_TACKLER), OBESITY);
             }
         }
@@ -228,7 +229,7 @@ public partial class obj_item_organ_stomach : obj_item_organ
         {
             if (human.overeatduration >= (OVEREAT_TIME_LIMIT))
             {
-                to_chat(human, span_danger(I18n.T("You suddenly feel blubbery!")));
+                to_chat(human, span_danger(I18n.T(Tx.you_suddenly_feel_blubbery)));
                 human.add_traits(Dm.list(TRAIT_FAT, TRAIT_OFF_BALANCE_TACKLER), OBESITY);
             }
         }
@@ -277,20 +278,20 @@ public partial class obj_item_organ_stomach : obj_item_organ
         {
             if (human.metabolism_efficiency != 1.25f)
             {
-                to_chat(human, span_notice(I18n.T("You feel vigorous.")));
+                to_chat(human, span_notice(I18n.T(Tx.you_feel_vigorous)));
                 human.metabolism_efficiency = 1.25f;
             }
         }
         else if (nutrition < NUTRITION_LEVEL_STARVING + 50)
         {
             if (human.metabolism_efficiency != 0.8f)
-                to_chat(human, span_notice(I18n.T("You feel sluggish.")));
+                to_chat(human, span_notice(I18n.T(Tx.you_feel_sluggish)));
             human.metabolism_efficiency = 0.8f;
         }
         else
         {
             if (human.metabolism_efficiency == 1.25f)
-                to_chat(human, span_notice(I18n.T("You no longer feel vigorous.")));
+                to_chat(human, span_notice(I18n.T(Tx.you_no_longer_feel_vigorous)));
             human.metabolism_efficiency = 1;
         }
     }
@@ -407,8 +408,8 @@ public partial class obj_item_organ_stomach : obj_item_organ
                 {
                     await owner.apply_damage(emptied * 5, BRUTE, BODY_ZONE_CHEST, wound_bonus: CANT_WOUND, wound_clothing: FALSE);
                     playsound(get_turf(this), Dm.resource("sound/effects/splat.ogg"), 50); // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:276
-                    owner.visible_message(span_danger(I18n.T("Contents of []'s intestines spill out from a huge cut in [] []!", owner, owner.p_their(), chest)),
-                        span_userdanger(I18n.T("Contents of your intestines spill out from a huge cut in your []!", chest)));
+                    owner.visible_message(span_danger(I18n.T(Tx.contents_of_s_intestines_spill_out_from, owner, owner.p_their(), chest)),
+                        span_userdanger(I18n.T(Tx.contents_of_your_intestines_spill_out_fr, chest)));
                 }
                 return;
             }
@@ -456,7 +457,7 @@ public partial class obj_item_organ_stomach : obj_item_organ
             if (HAS_TRAIT(owner, TRAIT_ANALGESIA))
                 continue;
 
-            owner.visible_message(span_warning(I18n.T("[] doubles over in pain!", owner)), span_userdanger(I18n.T("You feel a sharp, searing sensation in your stomach!")));
+            owner.visible_message(span_warning(I18n.T(Tx.doubles_over_in_pain, owner)), span_userdanger(I18n.T(Tx.you_feel_a_sharp_searing_sensation_in)));
             await owner.Paralyze(1 * SECONDS);
             await owner.adjust_eye_blur(5 * SECONDS);
         }
@@ -493,7 +494,7 @@ public partial class obj_item_organ_stomach : obj_item_organ
                     await disgusted.adjust_confusion(2 * SECONDS);
                 }
                 if (SPT_PROB(5, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(disgusted))
-                    to_chat(disgusted, span_warning(I18n.T("You feel kind of iffy...")));
+                    to_chat(disgusted, span_warning(I18n.T(Tx.you_feel_kind_of_iffy)));
                 await disgusted.adjust_jitter(-6 * SECONDS);
             }
             if (disgust >= DISGUST_LEVEL_VERYGROSS)
@@ -553,7 +554,7 @@ public partial class obj_item_organ_stomach : obj_item_organ
             return;
         if (Dm.truthy(Waiting.NoSleep(owner.vomit(Dm.bitor(MOB_VOMIT_MESSAGE, MOB_VOMIT_FORCE)))))
             // Since we vomited with a force flag, we should've vomited out at least one item
-            owner.visible_message(span_danger(I18n.T("[] doubles over from []'s punch, vomiting out the contents of [] stomach!", owner, attacker, owner.p_their())));
+            owner.visible_message(span_danger(I18n.T(Tx.doubles_over_from_s_punch_vomiting_out, owner, attacker, owner.p_their())));
     }
 
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:414
@@ -618,8 +619,8 @@ public partial class obj_item_organ_stomach : obj_item_organ
         if (Dm.num(damage) < low_threshold)
             return "";
         if (Dm.num(damage) < high_threshold)
-            return span_warning(I18n.T("Your stomach hurts."));
-        return span_boldwarning(I18n.T("Your stomach cramps in pain!"));
+            return span_warning(I18n.T(Tx.your_stomach_hurts));
+        return span_boldwarning(I18n.T(Tx.your_stomach_cramps_in_pain));
     }
 
     // tg: code/modules/surgery/organs/internal/stomach/_stomach.dm:460
@@ -637,7 +638,7 @@ public partial class obj_item_organ_stomach : obj_item_organ
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(cut_open_damage))
-            Dm.append(ref dot, span_danger(I18n.T("It has a sizeable cut in it, exposing its insides!")));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.it_has_a_sizeable_cut_in_it)));
         return dot;
     }
 }
@@ -674,15 +675,15 @@ public partial class obj_item_organ_stomach : obj_item_organ
         {
             if (cut_open_damage > 0)
             {
-                balloon_alert(user, I18n.T("already cut open!"));
+                balloon_alert(user, I18n.T(Tx.already_cut_open));
                 return ITEM_INTERACT_FAILURE;
             }
 
-            balloon_alert(user, I18n.T("cutting open..."));
+            balloon_alert(user, I18n.T(Tx.cutting_open));
             playsound(user, Dm.resource("sound/items/handling/surgery/scalpel1.ogg"), 75);
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
             {
-                balloon_alert(user, I18n.T("interrupted!"));
+                balloon_alert(user, I18n.T(Tx.interrupted));
                 await apply_organ_damage(tool.force);
                 return ITEM_INTERACT_FAILURE;
             }
@@ -691,7 +692,7 @@ public partial class obj_item_organ_stomach : obj_item_organ
             float emptied = Dm.num(await empty_contents());
             if (emptied > 0)
                 playsound(get_turf(this), Dm.resource("sound/effects/splat.ogg"), 50);
-            user.visible_message(span_warning(I18n.T("[] cuts [] open[]", user, this, emptied != 0 ? "!" : I18n.T(", but it's empty."))), span_notice(I18n.T("You cut [] open[]", this, emptied != 0 ? "." : I18n.T(", but there's nothing inside."))));
+            user.visible_message(span_warning(I18n.T(Tx.cuts_open, user, this, emptied != 0 ? "!" : I18n.T(Tx.but_its_empty))), span_notice(I18n.T(Tx.you_cut_open, this, emptied != 0 ? "." : I18n.T(Tx.but_theres_nothing_inside))));
             cut_open_damage += Dm.num(await apply_organ_damage(maxHealth * 0.5f));
             return ITEM_INTERACT_SUCCESS;
         }
@@ -701,21 +702,21 @@ public partial class obj_item_organ_stomach : obj_item_organ
 
         if (cut_open_damage <= 0)
         {
-            balloon_alert(user, I18n.T("fully intact!"));
+            balloon_alert(user, I18n.T(Tx.fully_intact));
             return ITEM_INTERACT_FAILURE;
         }
 
         playsound(user, Dm.resource("sound/items/handling/surgery/cautery1.ogg"), 75);
-        balloon_alert(user, I18n.T("mending the incision..."));
+        balloon_alert(user, I18n.T(Tx.mending_the_incision));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             await apply_organ_damage(tool.force);
             return ITEM_INTERACT_FAILURE;
         }
 
         playsound(user, Dm.resource("sound/items/handling/surgery/cautery2.ogg"), 75);
-        balloon_alert(user, I18n.T("incision mended"));
+        balloon_alert(user, I18n.T(Tx.incision_mended));
         await apply_organ_damage(-cut_open_damage);
         cut_open_damage = 0; // Just in case
         return ITEM_INTERACT_SUCCESS;

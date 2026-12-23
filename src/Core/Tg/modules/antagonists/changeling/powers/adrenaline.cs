@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_adrenaline;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_action_changeling_adrenaline : datum_action_changelin
 
         await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_medicine_changelingadrenaline), 4); //Tank 5 consecutive baton hits
 
-        to_chat(user, span_changeling(I18n.T("The staggering rush of a stimulant honed precisely to our biology is INVIGORATING. We will not be subdued.")));
+        to_chat(user, span_changeling(I18n.T(Tx.the_staggering_rush_of_a_stimulant_honed)));
 
         return TRUE;
     }

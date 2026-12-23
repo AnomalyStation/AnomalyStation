@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_mount;
 
 namespace Anomaly.Core.Tg;
 
@@ -223,7 +224,7 @@ public partial class obj_structure_fish_mount : obj_structure
             if (fish_reference.w_class >= WEIGHT_CLASS_BULKY)
                 ash_type = typeof(obj_effect_decal_cleanable_ash_large);
             await Dm.new_async(ash_type, loc);
-            visible_message(I18n.T("[] turns into dust as [] removed from [].", fish_reference, fish_reference.p_theyre(), this));
+            visible_message(I18n.T(Tx.turns_into_dust_as_removed_from, fish_reference, fish_reference.p_theyre(), this));
         }
         else
             await user.put_in_hands(mounted_fish);

@@ -1,0 +1,11 @@
+coupon-fuck-you = coupon - fuck you
+the-small-text-reads-you-will-be = The small text reads, 'You will be slaughtered'... That doesn't sound right, does it?
+the-coupon-reads-fuck-you-in-large = The coupon reads '<b>fuck you</b>' in large, bold text... is- is that a prize, or?
+what-a-horrible-night-to-have-a = What a horrible night... To have a curse!
+coupon-off = coupon - { $a1 }% off { $a2 }
+what-could-that-coupon-mean = What could that coupon mean?
+the-suspense-is-killing-you = ...The suspense is killing you!
+burns-up-in-a-sinister-flash-taking = { $a1 } burns up in a sinister flash, taking an evil energy with it...
+validates-the-coupon-as-authentic-but-re = \The { $a1 } validates the coupon as authentic, but refuses to accept it...
+coupon-fulfillment-already-in-progress = Coupon fulfillment already in progress...
+coupon-for-applied = Coupon for { $a1 } applied!

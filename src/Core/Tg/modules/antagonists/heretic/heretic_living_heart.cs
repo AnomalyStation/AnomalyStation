@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_heretic_living_heart;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,7 +80,7 @@ public partial class datum_component_living_heart : datum_component
     // tg: code/modules/antagonists/heretic/heretic_living_heart.dm:44
     public virtual void on_organ_removed(obj_item_organ source = null, mob_living_carbon old_owner = null)
     {
-        to_chat(old_owner, span_userdanger(I18n.T("As your living [] leaves your body, you feel less connected to the Mansus!", source.name)));
+        to_chat(old_owner, span_userdanger(I18n.T(Tx.as_your_living_leaves_your_body_you, source.name)));
         qdel(this);
     }
 
@@ -147,7 +148,7 @@ public partial class datum_action_cooldown_track_target : datum_action_cooldown
 
         if (LAZYLEN(heretic_datum.sac_targets) == 0)
         {
-            owner.balloon_alert(owner, I18n.T("no targets, visit a rune!"));
+            owner.balloon_alert(owner, I18n.T(Tx.no_targets_visit_a_rune));
             StartCooldown(1 * SECONDS);
             return TRUE;
         }
@@ -239,7 +240,7 @@ public partial class datum_action_cooldown_track_target : datum_action_cooldown
 
         // Let them know how to sacrifice people if they're able to be sac'd
         if (tracked_thing is mob tracked_mob && Dm.eq(tracked_mob.stat, DEAD))
-            to_chat(owner, span_mansus(I18n.T("[] is dead. Bring them to a transmutation rune and invoke \"[]\" to sacrifice them!", tracked_mob, sac_knowledge?.name)));
+            to_chat(owner, span_mansus(I18n.T(Tx.is_dead_bring_them_to_a_transmutation, tracked_mob, sac_knowledge?.name)));
 
         StartCooldown();
         return TRUE;
@@ -270,7 +271,7 @@ public partial class datum_action_cooldown_track_target : datum_action_cooldown
         if (our_z == 0 || their_z == 0)
         {
             // "Hell if I know"
-            balloon_message = I18n.T("on another plane!");
+            balloon_message = I18n.T(Tx.on_another_plane);
         }
         // They're not on the same z-level as us
         else if (our_z != their_z)
@@ -282,23 +283,23 @@ public partial class datum_action_cooldown_track_target : datum_action_cooldown
                 if (Dm.truthy(is_station_level(our_z)))
                 {
                     if (our_z > their_z)
-                        balloon_message = I18n.T("below you!");
+                        balloon_message = I18n.T(Tx.below_you);
                     else
-                        balloon_message = I18n.T("above you!");
+                        balloon_message = I18n.T(Tx.above_you);
                 }
                 // We're off station, they're not
                 else
-                    balloon_message = I18n.T("on station!");
+                    balloon_message = I18n.T(Tx.on_station);
             }
             // Mining
             else if (Dm.truthy(is_mining_level(their_z)))
-                balloon_message = I18n.T("on lavaland!");
+                balloon_message = I18n.T(Tx.on_lavaland);
             // In the gateway
             else if (Dm.truthy(is_away_level(their_z)) || Dm.truthy(is_secret_level(their_z)))
-                balloon_message = I18n.T("beyond the gateway!");
+                balloon_message = I18n.T(Tx.beyond_the_gateway);
             // They're somewhere we probably can't get too - sacrifice z-level, centcom, etc
             else
-                balloon_message = I18n.T("on another plane!");
+                balloon_message = I18n.T(Tx.on_another_plane);
         }
         // They're on the same z-level as us!
         else
@@ -310,22 +311,22 @@ public partial class datum_action_cooldown_track_target : datum_action_cooldown
 
             if (dist <= 15)
             {
-                balloon_message = I18n.T("very near, []!", dir2text(dir));
+                balloon_message = I18n.T(Tx.very_near, dir2text(dir));
                 arrow_color = COLOR_GREEN;
             }
             else if (dist <= 31)
             {
-                balloon_message = I18n.T("near, []!", dir2text(dir));
+                balloon_message = I18n.T(Tx.near, dir2text(dir));
                 arrow_color = COLOR_YELLOW;
             }
             else if (dist <= 127)
             {
-                balloon_message = I18n.T("far, []!", dir2text(dir));
+                balloon_message = I18n.T(Tx.far, dir2text(dir));
                 arrow_color = COLOR_ORANGE;
             }
             else
             {
-                balloon_message = I18n.T("very far!");
+                balloon_message = I18n.T(Tx.very_far);
                 arrow_color = COLOR_RED;
             }
 
@@ -337,7 +338,7 @@ public partial class datum_action_cooldown_track_target : datum_action_cooldown
         }
 
         if (tracked_thing is mob tracked_mob && Dm.eq(tracked_mob.stat, DEAD))
-            balloon_message = I18n.T("they're dead, ") + balloon_message;
+            balloon_message = I18n.T(Tx.theyre_dead) + balloon_message;
 
         return balloon_message;
     }

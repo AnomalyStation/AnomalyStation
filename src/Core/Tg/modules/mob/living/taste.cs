@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_taste;
 
 namespace Anomaly.Core.Tg;
 
@@ -101,7 +102,7 @@ public partial class mob_living : mob
         if (Dm.eq(tastes_text, last_taste_text) && Dm.num(last_taste_time) + 100 >= world.time)
             return;
 
-        to_chat(this, span_notice(I18n.T("You can taste [].", tastes_text)));
+        to_chat(this, span_notice(I18n.T(Tx.you_can_taste, tastes_text)));
         // "something indescribable" -> too many tastes, not enough flavor.
 
         last_taste_time = world.time;
@@ -188,7 +189,7 @@ public partial class mob_living : mob
             return FALSE;
         if (Dm.truthy(await ForceContractDisease(Dm.@new<datum_disease_anaphylaxis>(), make_copy: FALSE, del_on_fail: TRUE)))
         {
-            to_chat(this, span_warning(I18n.T("You feel your throat start to itch.")));
+            to_chat(this, span_warning(I18n.T(Tx.you_feel_your_throat_start_to_itch)));
             await add_mood_event("allergic_food", typeof(datum_mood_event_allergic_food));
         }
         else if (Dm.truthy(histamine_add))

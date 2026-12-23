@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_dreams_deaconize_dreamer;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_religion_rites_deaconize_dreamers : datum_religion_ri
     {
         if (HAS_TRAIT(potential_deacon, TRAIT_NIGHTMARISH))
         {
-            to_chat(user, span_warning(I18n.T("[] is a nightmare, an affront to [] and all they stand for!", potential_deacon, GLOB.deity)));
+            to_chat(user, span_warning(I18n.T(Tx.is_a_nightmare_an_affront_to_and, potential_deacon, GLOB.deity)));
             return FALSE;
         }
         return await base.invoke_effect(user, religious_tool);

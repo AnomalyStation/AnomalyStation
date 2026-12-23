@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_carbon_stripping;
 
 namespace Anomaly.Core.Tg;
 
@@ -103,7 +104,7 @@ public partial class datum_strippable_item_hand : datum_strippable_item
 
         if (!Dm.truthy(mob_source.can_put_in_hand(equipping, hand_index)))
         {
-            to_chat(this, span_warning(I18n.T("\\The [] doesn't fit in that place!", equipping))); // tg writes src (this datum) here, not the user
+            to_chat(this, span_warning(I18n.T(Tx.doesnt_fit_in_that_place, equipping))); // tg writes src (this datum) here, not the user
             return FALSE;
         }
 

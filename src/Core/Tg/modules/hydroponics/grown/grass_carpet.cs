@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_grass_carpet;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,7 +18,7 @@ public partial class obj_item_food_grown_grass : obj_item_food_grown
     // tg: code/modules/hydroponics/grown/grass_carpet.dm:33
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        to_chat(user, span_notice(I18n.T("You prepare the astroturf.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_prepare_the_astroturf)));
         float grassAmt = 1 + Dm.round(Dm.num(((obj_item_seeds)seed).potency) * tile_coefficient); // The grass we're holding
         foreach (obj_item_food_grown_grass G in Dm.each<obj_item_food_grown_grass>(user.loc)) // The grass on the floor
         {

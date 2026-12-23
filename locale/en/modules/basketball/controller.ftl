@@ -1,0 +1,15 @@
+you-are-a-referee-make-sure-the = You are a referee. Make sure the teams play fair and use your whistle to call fouls appropriately.
+you-are-a-basketball-player-for-the = You are a basketball player for the { $a1 }. Score as much as you can before time runs out.
+lmb-to-pass-the-ball-while-on = LMB to pass the ball while on help intent (zero stamina cost/) - accuracy penalty when scoring)
+rmb-to-shoot-the-ball-stamina-cost = RMB to shoot the ball ({ $a1 } stamina cost) - this goes over players heads
+click-directly-on-hoop-while-adjacent-to = Click directly on hoop while adjacent to dunk ({ $a1 } stamina cost)
+spinning-decreases-other-players-disarm = Spinning decreases other players disarm chance against you but reduces shooting accuracy ({ $a1 } stamina cost)
+the-game-resulted-in-a-draw = The game resulted in a draw!
+team-wins = { $a1 } team wins!
+sorry-the-starting-basketball-game-has-t = Sorry, the starting basketball game has too many players and you were not picked.
+youre-still-signed-up-getting-messages-f = You're still signed up, getting messages from the current round, and have another chance to join when the one starting now finishes.
+wait-for-the-round-to-start = Wait for the round to start.
+you-unregister-from-basketball = You unregister from basketball.
+you-sign-up-for-basketball = You sign up for basketball.
+you-must-sign-up-to-start-the = You must sign up to start the game.
+wait-for-current-basketball-game-to-fini = Wait for current basketball game to finish.

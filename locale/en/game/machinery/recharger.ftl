@@ -1,0 +1,16 @@
+youre-too-far-away-to-examine-s = You're too far away to examine { $a1 }'s contents and display!
+contains = \The { $a1 } contains:
+text = \A { $a1 }.
+the-status-display-reads = The status display reads:
+recharging-efficiency = - Recharging efficiency: <b>{ $a1 }%</b>.
+s-cell-is-at = - \The { $a1 }'s cell is at <b>{ $a2 }%</b>.
+s-system-degradation-is-at-stage-of = - \The { $a1 }'s system degradation is at stage { $a2 } of { $a3 }</b>.
+s-degradation-buffer-is-at = - \The { $a1 }'s degradation buffer is at <b>{ $a2 }%</b>.
+is-not-reporting-a-power-level = - \The { $a1 } is not reporting a power level.
+isnt-connected-to-anything = { $a1 } isn't connected to anything!
+blinks-red-as-you-try-to-insert = { $a1 } blinks red as you try to insert { $a2 }.
+your-gun-has-no-external-power-connector = Your gun has no external power connector.
+remove-the-charging-item-first = Remove the charging item first!
+you = You { $a1 } { $a2 }.
+has-finished-recharging = { $a1 } has finished recharging!
+has-finished-recalibrating = { $a1 } has finished recalibrating!

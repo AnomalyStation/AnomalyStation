@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_vehicle_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -342,7 +343,7 @@ public partial class datum_action_vehicle_ridden_scooter_skateboard_ollie : datu
             await vehicle.unbuckle_mob(rider);
             await rider.throw_at(landing_turf, 2, 2);
             await rider.Paralyze(40);
-            vehicle.visible_message(span_danger(I18n.T("[] misses the landing and falls on [] face!", rider, rider.p_their())));
+            vehicle.visible_message(span_danger(I18n.T(Tx.misses_the_landing_and_falls_on_face, rider, rider.p_their())));
             return dot;
         }
         if (Dm.locate<obj_structure_table>(landing_turf) != null || Dm.locate<obj_structure_fluff_tram_rail>(landing_turf) != null)
@@ -391,21 +392,21 @@ public partial class datum_action_vehicle_ridden_scooter_skateboard_kickflip : d
             if (prob(15))
             {
                 rider.visible_message(
-                    span_danger(I18n.T("[] misses the landing and falls on [] face!)", rider, rider.p_their())),
-                    span_userdanger(I18n.T("You smack against the board, hard.")));
+                    span_danger(I18n.T(Tx.misses_the_landing_and_falls_on_face_2, rider, rider.p_their())),
+                    span_userdanger(I18n.T(Tx.you_smack_against_the_board_hard)));
                 await rider.emote("scream");
                 await rider.adjust_brute_loss(10); // thats gonna leave a mark
                 return dot;
             }
             rider.visible_message(
-                span_danger(I18n.T("[] misses the landing and falls on [] face!", rider, rider.p_their())),
-                span_userdanger(I18n.T("You fall flat onto the board!")));
+                span_danger(I18n.T(Tx.misses_the_landing_and_falls_on_face, rider, rider.p_their())),
+                span_userdanger(I18n.T(Tx.you_fall_flat_onto_the_board)));
             return dot;
         }
 
         rider.visible_message(
-            span_notice(I18n.T("[] does a sick kickflip and catches [] board in midair.", rider, rider.p_their())),
-            span_notice(I18n.T("You do a sick kickflip, catching the board in midair! Stylish.")));
+            span_notice(I18n.T(Tx.does_a_sick_kickflip_and_catches_board, rider, rider.p_their())),
+            span_notice(I18n.T(Tx.you_do_a_sick_kickflip_catching_the)));
         playsound(board, Dm.resource("sound/vehicles/skateboard_ollie.ogg"), 50, vary: TRUE);
         rider.spin(spintime: 4, speed: 1);
         animate(rider, Dm.named("pixel_z", 6), Dm.named("time", 0.4f * SECONDS), Dm.named("flags", Dm.bitor(ANIMATION_RELATIVE, ANIMATION_PARALLEL)));
@@ -446,8 +447,8 @@ public partial class datum_action_vehicle_sealed_horn : datum_action_vehicle_sea
             return dot;
         // TIMER_COOLDOWN_START(src, COOLDOWN_CAR_HONK, 2 SECONDS) (inline, rules 11.1 (f))
         LAZYSET(ref dm_datum_cold.cooldowns, COOLDOWN_CAR_HONK, _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, COOLDOWN_CAR_HONK), 2 * SECONDS, file: "code/modules/vehicles/vehicle_actions.dm", line: 242));
-        vehicle_entered_target.visible_message(span_danger(I18n.T("[] loudly honks!", vehicle_entered_target)));
-        to_chat(owner, span_notice(I18n.T("You press []'s horn.", vehicle_entered_target)));
+        vehicle_entered_target.visible_message(span_danger(I18n.T(Tx.loudly_honks, vehicle_entered_target)));
+        to_chat(owner, span_notice(I18n.T(Tx.you_press_s_horn, vehicle_entered_target)));
         if (vehicle_target.inserted_key is obj_item_bikehorn horn)
         {
             await horn.attack_self(owner); //The bikehorn plays a sound instead
@@ -467,7 +468,7 @@ public partial class datum_action_vehicle_sealed_headlights : datum_action_vehic
         object dot = await base.Trigger(clicker, trigger_flags, __extra);
         if (!Dm.truthy(dot))
             return dot;
-        to_chat(owner, span_notice(I18n.T("You flip the switch for the vehicle's headlights.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_flip_the_switch_for_the_vehicles)));
         vehicle_entered_target.headlights_toggle = Dm.truthy(vehicle_entered_target.headlights_toggle) ? 0 : 1;
         await vehicle_entered_target.set_light_on(vehicle_entered_target.headlights_toggle);
         vehicle_entered_target.update_appearance();
@@ -485,7 +486,7 @@ public partial class datum_action_vehicle_sealed_dump_kidnapped_mobs : datum_act
         object dot = await base.Trigger(clicker, trigger_flags, __extra);
         if (!Dm.truthy(dot))
             return dot;
-        vehicle_entered_target.visible_message(span_danger(I18n.T("[] starts dumping the people inside of it.", vehicle_entered_target)));
+        vehicle_entered_target.visible_message(span_danger(I18n.T(Tx.starts_dumping_the_people_inside_of_it, vehicle_entered_target)));
         await vehicle_entered_target.dump_specific_mobs(VEHICLE_CONTROL_KIDNAPPED);
         return dot;
     }
@@ -538,7 +539,7 @@ public partial class datum_action_vehicle_sealed_thank : datum_action_vehicle_se
         DmList drivers = clown_car.return_drivers();
         if (!Dm.truthy(LAZYLEN(drivers)))
         {
-            to_chat(owner, span_danger(I18n.T("You prepare to thank the driver, only to realize that they don't exist.")));
+            to_chat(owner, span_danger(I18n.T(Tx.you_prepare_to_thank_the_driver_only)));
             return dot;
         }
         mob clown = pick(drivers) as mob;
@@ -565,11 +566,11 @@ public partial class datum_action_vehicle_sealed_noise : datum_action_vehicle_se
         var vim_mecha = vehicle_entered_target as obj_vehicle_sealed_mecha_vim;
         if (vim_mecha.sound_cooldown > world.time) // !COOLDOWN_FINISHED(vim_mecha, sound_cooldown), inline
         {
-            vim_mecha.balloon_alert(owner, I18n.T("on cooldown!"));
+            vim_mecha.balloon_alert(owner, I18n.T(Tx.on_cooldown));
             return FALSE;
         }
         vim_mecha.sound_cooldown = world.time + VIM_SOUND_COOLDOWN; // COOLDOWN_START, inline
-        vehicle_entered_target.visible_message(span_notice(I18n.T("[] []", vehicle_entered_target, sound_message)));
+        vehicle_entered_target.visible_message(span_notice(I18n.T(Tx.text, vehicle_entered_target, sound_message)));
         playsound(vim_mecha, sound_path, 75);
         return TRUE;
     }

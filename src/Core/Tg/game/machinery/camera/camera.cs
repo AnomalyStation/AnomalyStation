@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_camera_camera;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,32 +27,32 @@ public partial class obj_machinery_camera : obj_machinery
         object dot = await base.examine(user, __extra);
 
         if (Dm.truthy(isEmpProof(TRUE))) //don't reveal it's upgraded if was done via MALF AI Upgrade Camera Network ability
-            Dm.append(ref dot, span_info(I18n.T("It has electromagnetic interference shielding installed.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_electromagnetic_interference_shie)));
         else
-            Dm.append(ref dot, span_info(I18n.T("It can be shielded against electromagnetic interference with some <b>plasma</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_can_be_shielded_against_electromagnet)));
 
         if (Dm.truthy(isXRay(TRUE))) //don't reveal it's upgraded if was done via MALF AI Upgrade Camera Network ability
-            Dm.append(ref dot, span_info(I18n.T("It has an X-ray photodiode installed.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_an_x_ray_photodiode_installed)));
         else
-            Dm.append(ref dot, span_info(I18n.T("It can be upgraded with an X-ray photodiode with an <b>analyzer</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_can_be_upgraded_with_an_x)));
 
         if (Dm.truthy(isMotion()))
-            Dm.append(ref dot, span_info(I18n.T("It has a proximity sensor installed.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_a_proximity_sensor_installed)));
         else
-            Dm.append(ref dot, span_info(I18n.T("It can be upgraded with a <b>proximity sensor</b>.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_can_be_upgraded_with_a_proximity)));
 
         if (!Dm.truthy(camera_enabled))
         {
-            Dm.append(ref dot, span_info(I18n.T("It's currently deactivated.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_currently_deactivated)));
             if (!Dm.truthy(panel_open) && Dm.truthy(powered__proc()))
-                Dm.append(ref dot, span_notice(I18n.T("You'll need to open its maintenance panel with a <b>screwdriver</b> to turn it back on.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.youll_need_to_open_its_maintenance_panel)));
         }
 
         if (Dm.truthy(panel_open))
         {
-            Dm.append(ref dot, span_info(I18n.T("Its maintenance panel is currently open.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_maintenance_panel_is_currently_open)));
             if (!Dm.truthy(camera_enabled) && Dm.truthy(powered__proc()))
-                Dm.append(ref dot, span_info(I18n.T("It can reactivated with <b>wirecutters</b>.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.it_can_reactivated_with_wirecutters)));
         }
         return dot;
     }
@@ -202,11 +203,11 @@ public partial class obj_machinery_camera : obj_machinery
         {
             if (user != null)
             {
-                visible_message(span_danger(I18n.T("[] [] []!", user, change_msg, this)));
+                visible_message(span_danger(I18n.T(Tx.text, user, change_msg, this)));
                 add_hiddenprint(user);
             }
             else
-                visible_message(span_danger(I18n.T("\\The [] []!", this, change_msg)));
+                visible_message(span_danger(I18n.T(Tx.text_2, this, change_msg)));
 
             playsound(this, "sound/items/tools/wirecutter.ogg", 100, TRUE);
         }
@@ -221,7 +222,7 @@ public partial class obj_machinery_camera : obj_machinery
             if (O.client?.eye == this)
             {
                 Waiting.NoSleep(O.reset_perspective(null));
-                to_chat(O, span_warning(I18n.T("The screen bursts into static!")));
+                to_chat(O, span_warning(I18n.T(Tx.the_screen_bursts_into_static)));
             }
         }
     }
@@ -395,7 +396,7 @@ public partial class obj_machinery_camera : obj_machinery
             if (M.client?.eye == this)
             {
                 await M.reset_perspective(null);
-                to_chat(M, span_warning(I18n.T("The screen bursts into static!")));
+                to_chat(M, span_warning(I18n.T(Tx.the_screen_bursts_into_static)));
             }
         }
         return dot;

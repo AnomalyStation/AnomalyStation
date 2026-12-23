@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_electroadaptive_pseudocircuit;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,9 +34,9 @@ public partial class obj_item_electroadaptive_pseudocircuit : obj_item
         if (iscyborg(user))
         {
             Dm.append(ref dot, Dm.text("[]\n[]\n[]",
-                span_notice(I18n.T("It has material for <b>[]</b> circuit[]. Use the pseudocircuit on existing circuits to gain material.", circuits, circuits == 1 ? "" : "s")),
-                span_notice(I18n.T("Serves as a substitute for <b>fire/air alarm</b>, <b>firelock</b>, and <b>APC</b> electronics.")),
-                span_notice(I18n.T("It can also be used on an APC with no power cell to <b>fabricate a low-capacity cell</b> at a high power cost."))));
+                span_notice(I18n.T(Tx.it_has_material_for_circuit_use_the, circuits, circuits == 1 ? "" : "s")),
+                span_notice(I18n.T(Tx.serves_as_a_substitute_for_fire_air)),
+                span_notice(I18n.T(Tx.it_can_also_be_used_on_an))));
         }
         return dot;
     }
@@ -48,22 +49,22 @@ public partial class obj_item_electroadaptive_pseudocircuit : obj_item
             return null;
         if (R.cell == null)
         {
-            to_chat(R, span_warning(I18n.T("You need a power cell installed for that.")));
+            to_chat(R, span_warning(I18n.T(Tx.you_need_a_power_cell_installed_for)));
             return null;
         }
         if (Dm.truthy(recharging))
         {
-            to_chat(R, span_warning(I18n.T("[] needs some time to recharge first.", this)));
+            to_chat(R, span_warning(I18n.T(Tx.needs_some_time_to_recharge_first, this)));
             return null;
         }
         if (!Dm.truthy(await ((obj_item_stock_parts_power_store)(object)R.cell).use(circuit_cost)))
         {
-            to_chat(R, span_warning(I18n.T("You don't have the energy for that (you need [].)", display_energy(circuit_cost))));
+            to_chat(R, span_warning(I18n.T(Tx.you_dont_have_the_energy_for_that, display_energy(circuit_cost))));
             return null;
         }
         if (!Dm.truthy(circuits))
         {
-            to_chat(R, span_warning(I18n.T("You need more material. Use [] on existing simple circuits to break them down.", this)));
+            to_chat(R, span_warning(I18n.T(Tx.you_need_more_material_use_on_existing, this)));
             return null;
         }
         playsound(R, "sound/items/tools/rped.ogg", 50, TRUE);
@@ -93,8 +94,8 @@ public partial class obj_item_electroadaptive_pseudocircuit : obj_item
         circuits++;
         maptext = MAPTEXT(circuits);
         user.visible_message(
-            span_notice(I18n.T("User breaks down [] with [].", interacting_with, this)),
-            span_notice(I18n.T("You recycle [] into []. It now has material for <b>[]</b> circuits.", interacting_with, this, circuits)));
+            span_notice(I18n.T(Tx.user_breaks_down_with, interacting_with, this)),
+            span_notice(I18n.T(Tx.you_recycle_into_it_now_has_material, interacting_with, this, circuits)));
         playsound(user, "sound/items/deconstruct.ogg", 50, TRUE);
         qdel(interacting_with);
         return ITEM_INTERACT_SUCCESS;

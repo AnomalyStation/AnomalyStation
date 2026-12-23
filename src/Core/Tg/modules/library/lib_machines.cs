@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_lib_machines;
 
 namespace Anomaly.Core.Tg;
 
@@ -149,7 +150,7 @@ public partial class obj_machinery_computer_libraryconsole : obj_machinery_compu
             case "search":
                 if (!Dm.truthy(prevent_db_spam()))
                 {
-                    await say(I18n.T("Database cables refreshing. Please wait a moment."));
+                    await say(I18n.T(Tx.database_cables_refreshing_please_wait_a));
                     return dot;
                 }
                 Waiting.Detach(update_db_info()); // INVOKE_ASYNC(src, PROC_REF(update_db_info))
@@ -157,7 +158,7 @@ public partial class obj_machinery_computer_libraryconsole : obj_machinery_compu
             case "switch_page":
                 if (!Dm.truthy(prevent_db_spam()))
                 {
-                    await say(I18n.T("Database cables refreshing. Please wait a moment."));
+                    await say(I18n.T(Tx.database_cables_refreshing_please_wait_a));
                     return dot;
                 }
                 search_page = Dm.num(sanitize_page_input(@params["page"], search_page, page_count));
@@ -166,7 +167,7 @@ public partial class obj_machinery_computer_libraryconsole : obj_machinery_compu
             case "clear_data": //The cap just walked in on your browsing, quick! delete it!
                 if (!Dm.truthy(prevent_db_spam()))
                 {
-                    await say(I18n.T("Database cables refreshing. Please wait a moment."));
+                    await say(I18n.T(Tx.database_cables_refreshing_please_wait_a));
                     return dot;
                 }
                 title = Dm.initial(this, (obj_machinery_computer_libraryconsole p) => p.title);
@@ -584,7 +585,7 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
             {
                 if (!Dm.truthy(prevent_db_spam()))
                 {
-                    await say(I18n.T("Database cables refreshing. Please wait a moment."));
+                    await say(I18n.T(Tx.database_cables_refreshing_please_wait_a));
                     return dot;
                 }
                 object upload_category = @params["category"];
@@ -599,23 +600,23 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
                 // We grey out the button UI-side, but let's just be safe to guard against spammy spammers.
                 if (!(newscaster_cooldown <= world.time)) // COOLDOWN_FINISHED(src, newscaster_cooldown)
                 {
-                    await say(I18n.T("Not enough time has passed since the last news post. Please wait."));
+                    await say(I18n.T(Tx.not_enough_time_has_passed_since_the));
                     return dot;
                 }
                 if (GLOB.news_network == null)
-                    await say(I18n.T("No news network found on station. Aborting."));
+                    await say(I18n.T(Tx.no_news_network_found_on_station_abortin));
                 datum_feed_channel library_channel = GLOB.news_network.network_channels_by_name[LIBRARY_NEWSFEED] as datum_feed_channel;
                 if (library_channel == null)
-                    GLOB.news_network.create_feed_channel(LIBRARY_NEWSFEED, "Library", I18n.T("The official station book club!"), null);
+                    GLOB.news_network.create_feed_channel(LIBRARY_NEWSFEED, "Library", I18n.T(Tx.the_official_station_book_club), null);
 
                 obj_machinery_libraryscanner scan = get_scanner() as obj_machinery_libraryscanner;
                 if (scan == null)
                 {
-                    await say(I18n.T("No nearby scanner detected. Aborting."));
+                    await say(I18n.T(Tx.no_nearby_scanner_detected_aborting));
                     return dot;
                 }
                 GLOB.news_network.submit_article(scan.cache.content, Dm.text("[]: []", scan.cache.author, scan.cache.title), LIBRARY_NEWSFEED, null);
-                await say(I18n.T("Upload complete. Your uploaded title is now available on station newscasters."));
+                await say(I18n.T(Tx.upload_complete_your_uploaded_title_is_n));
                 newscaster_cooldown = world.time + NEWSCASTER_COOLDOWN; // COOLDOWN_START(src, newscaster_cooldown, NEWSCASTER_COOLDOWN)
                 return TRUE;
             }
@@ -657,13 +658,13 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
         obj_item_barcodescanner scanner = (obj_item_barcodescanner)tool;
         if (scanner.computer_ref?.resolve() == this)
         {
-            balloon_alert(user, I18n.T("already connected!"));
+            balloon_alert(user, I18n.T(Tx.already_connected));
             return ITEM_INTERACT_BLOCKING;
         }
 
         scanner.computer_ref = WEAKREF(this) as datum_weakref;
-        balloon_alert(user, I18n.T("scanner connected"));
-        audible_message(span_hear(I18n.T("[] lets out a low, short blip.", this)));
+        balloon_alert(user, I18n.T(Tx.scanner_connected));
+        audible_message(span_hear(I18n.T(Tx.lets_out_a_low_short_blip, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -673,7 +674,7 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
         if (!Dm.truthy(density) || Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("forbidden knowledge unlocked"));
+        balloon_alert(user, I18n.T(Tx.forbidden_knowledge_unlocked));
         return TRUE;
     }
 
@@ -702,8 +703,8 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
     {
         can_spawn_lore = FALSE;
         Dm.@new<obj_item_melee_cultblade_dagger>(get_turf(this));
-        to_chat(user, span_warning(I18n.T("Your sanity barely endures the seconds spent in the vault's browsing window. The only thing to remind you of this when you stop browsing is a sinister dagger sitting on the desk. You don't even remember where it came from...")));
-        user.visible_message(span_warning(I18n.T("[] stares at the blank screen for a few moments, [] expression frozen in fear. When [] finally awaken[] from it, [] look[] a lot older.", user, user.p_their(), user.p_they(), user.p_s(), user.p_they(), user.p_s())), vision_distance: 2);
+        to_chat(user, span_warning(I18n.T(Tx.your_sanity_barely_endures_the_seconds_s)));
+        user.visible_message(span_warning(I18n.T(Tx.stares_at_the_blank_screen_for_a, user, user.p_their(), user.p_they(), user.p_s(), user.p_they(), user.p_s())), vision_distance: 2);
         if (ishuman(user))
         {
             mob_living_carbon_human fool = (mob_living_carbon_human)user;
@@ -715,7 +716,7 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
     public virtual void shun_the_corp(mob user = null)
     {
         can_spawn_lore = FALSE;
-        to_chat(user, span_warning(I18n.T("You click off the page in a rush, and the machine hums back to normal, the tab gone...")));
+        to_chat(user, span_warning(I18n.T(Tx.you_click_off_the_page_in_a)));
     }
 
     // tg: code/modules/library/lib_machines.dm:595
@@ -724,33 +725,33 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
         obj_machinery_libraryscanner scan = get_scanner() as obj_machinery_libraryscanner;
         if (scan == null)
         {
-            await say(I18n.T("No nearby scanner detected."));
+            await say(I18n.T(Tx.no_nearby_scanner_detected));
             return;
         }
         if (scan.cache == null)
         {
-            await say(I18n.T("No cached book found. Aborting upload."));
+            await say(I18n.T(Tx.no_cached_book_found_aborting_upload));
             return;
         }
         if (!Dm.truthy(library_archive_connect()))
         {
-            await say(I18n.T("Connection to Archive has been severed. Aborting."));
+            await say(I18n.T(Tx.connection_to_archive_has_been_severed_a));
             return;
         }
         datum_book_info book = scan.cache;
         if (!Dm.truthy(book.title))
         {
-            await say(I18n.T("No title detected. Aborting"));
+            await say(I18n.T(Tx.no_title_detected_aborting));
             return;
         }
         if (!Dm.truthy(book.author))
         {
-            await say(I18n.T("No author detected. Aborting"));
+            await say(I18n.T(Tx.no_author_detected_aborting));
             return;
         }
         if (!Dm.truthy(book.content))
         {
-            await say(I18n.T("No content detected. Aborting"));
+            await say(I18n.T(Tx.no_content_detected_aborting));
             return;
         }
         string msg = Dm.text("has uploaded the book titled [], [] signs", book.title, length(book.content));
@@ -759,12 +760,12 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
             Dm.text("[]", upload_category), Dm.text("[]", (usr as mob)?.ckey), GLOB.round_id == null ? null : Dm.text("[]", GLOB.round_id)) == true;
         if (!query_library_upload)
         {
-            await say(I18n.T("Database error encountered uploading to Archive"));
+            await say(I18n.T(Tx.database_error_encountered_uploading_to));
             return;
         }
         (usr as mob)?.log_message(msg, LOG_GAME);
         library_updated();
-        await say(I18n.T("Upload Complete. Uploaded title will be available for printing in a moment"));
+        await say(I18n.T(Tx.upload_complete_uploaded_title_will_be_a));
         await update_db_info();
     }
 
@@ -775,7 +776,7 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
     {
         if (!(printer_cooldown <= world.time)) // COOLDOWN_FINISHED(src, printer_cooldown)
         {
-            await say(I18n.T("Printer currently unavailable, please wait a moment."));
+            await say(I18n.T(Tx.printer_currently_unavailable_please_wai));
             return FALSE;
         }
         printer_cooldown = world.time + PRINTER_COOLDOWN; // COOLDOWN_START(src, printer_cooldown, PRINTER_COOLDOWN)
@@ -811,7 +812,7 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
     {
         if (!Dm.truthy(library_archive_connect()))
         {
-            await say(I18n.T("Connection to Archive has been severed. Aborting."));
+            await say(I18n.T(Tx.connection_to_archive_has_been_severed_a));
             can_connect = FALSE;
             return;
         }
@@ -820,7 +821,7 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
         List<LibraryBookRow> query_library_print = LibraryArchiveSeam.Current?.Find(Dm.text("[]", id), withDeleted: false);
         if (query_library_print == null)
         {
-            await say(I18n.T("PRINTER ERROR! Failed to print document (0x0000000F)"));
+            await say(I18n.T(Tx.printer_error_failed_to_print_document_0));
             return;
         }
 
@@ -839,7 +840,7 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
                 fill.set_author(author, trusted: TRUE);
                 fill.set_content(content, trusted: TRUE);
                 printed_book.gen_random_icon_state();
-                visible_message(span_notice(I18n.T("[]'s printer hums as it produces a completely bound book. How did it do that?", this)));
+                visible_message(span_notice(I18n.T(Tx.s_printer_hums_as_it_produces_a, this)));
                 log_paper(Dm.text("[] has printed \"[]\" (id: []) by [] from a book management console.", key_name(usr), title, id, author));
             }
             break;
@@ -944,7 +945,7 @@ public partial class obj_machinery_libraryscanner : obj_machinery
             case "scan":
                 if (Dm.truthy(cache?.compare(held_book.book_data)))
                 {
-                    await say(I18n.T("This book is already in my internal cache"));
+                    await say(I18n.T(Tx.this_book_is_already_in_my_internal));
                     return dot;
                 }
                 cache = held_book.book_data.return_copy() as datum_book_info;
@@ -1002,7 +1003,7 @@ public partial class obj_machinery_bookbinder : obj_machinery
         {
             obj_item_card_id idcard = (obj_item_card_id)tool;
             scanned_name = idcard.registered_name;
-            balloon_alert(user, I18n.T("scanned"));
+            balloon_alert(user, I18n.T(Tx.scanned));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -1017,22 +1018,22 @@ public partial class obj_machinery_bookbinder : obj_machinery
 
         if (Dm.truthy(busy))
         {
-            to_chat(user, span_warning(I18n.T("The book binder is busy. Please wait for completion of previous operation.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_book_binder_is_busy_please_wait)));
             return;
         }
 
         if (!Dm.truthy(scanned_name))
         {
-            scanned_name = I18n.T("unknown author");
-            await say(I18n.T("No ID detected. Please scan your ID if you would like to be credited for this book. Otherwise please enter your paper again."));
+            scanned_name = I18n.T(Tx.unknown_author);
+            await say(I18n.T(Tx.no_id_detected_please_scan_your_id));
             return;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(draw_from, this)))
             return;
 
-        user.visible_message(span_notice(I18n.T("[] loads some paper into [].", user, this)), span_notice(I18n.T("You load some paper into [].", this)));
-        audible_message(span_hear(I18n.T("[] begins to hum as it warms up its printing drums.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.loads_some_paper_into, user, this)), span_notice(I18n.T(Tx.you_load_some_paper_into, this)));
+        audible_message(span_hear(I18n.T(Tx.begins_to_hum_as_it_warms_up, this)));
         busy = TRUE;
         playsound(this, Dm.resource("sound/machines/printer.ogg"), 50);
         flick("binder1", this);
@@ -1052,11 +1053,11 @@ public partial class obj_machinery_bookbinder : obj_machinery
             return;
         }
 
-        visible_message(span_notice(I18n.T("[] whirs as it prints and binds a new book.", this)));
+        visible_message(span_notice(I18n.T(Tx.whirs_as_it_prints_and_binds_a, this)));
         obj_item_book bound_book = Dm.@new<obj_item_book>(loc);
         bound_book.book_data.set_content_using_paper(draw_from);
         bound_book.book_data.set_author(scanned_name, trusted: FALSE);
-        bound_book.name = I18n.T("Print Job #[]", rand(100, 999));
+        bound_book.name = I18n.T(Tx.print_job, rand(100, 999));
         bound_book.gen_random_icon_state();
         scanned_name = null;
 

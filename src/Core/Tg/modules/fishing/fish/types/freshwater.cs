@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fish_types_freshwater;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,7 +83,7 @@ public partial class obj_item_fish_zipzap : obj_item_fish
     {
         if (!Dm.truthy(await electrocute_mob(user as mob_living_carbon, power_source: get_area(this), source: this, siemens_coeff: 1, dist_check: FALSE)))
         {
-            user.visible_message(span_suicide(I18n.T("[] tries to slap []self with [], but they're immune to electricity!", user, user.p_them(), this)));
+            user.visible_message(span_suicide(I18n.T(Tx.tries_to_slap_self_with_but_theyre, user, user.p_them(), this)));
             return SHAME;
         }
         return await base.suicide_act(user);
@@ -172,12 +173,12 @@ public partial class obj_item_fish_tadpole : obj_item_fish
     // tg: code/modules/fishing/fish/types/freshwater.dm:241
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] swallows [] whole!", user, this)));
+        user.visible_message(span_suicide(I18n.T(Tx.swallows_whole, user, this)));
         await forceMove(user);
         if (status == FISH_DEAD)
         {
             await user.emote("gasp");
-            user.visible_message(span_suicide(I18n.T("[] croaks!", user)));
+            user.visible_message(span_suicide(I18n.T(Tx.croaks, user)));
             return OXYLOSS;
         }
 
@@ -191,7 +192,7 @@ public partial class obj_item_fish_tadpole : obj_item_fish
     {
         if (QDELETED(user) || QDELETED(this))
             return;
-        user.visible_message(span_suicide(I18n.T("A live frog bursts out of []!", user)));
+        user.visible_message(span_suicide(I18n.T(Tx.a_live_frog_bursts_out_of, user)));
         Dm.@new<obj_effect_spawner_random_frog>(user.drop_location());
 
         obj_item_bodypart chest = user.get_bodypart(BODY_ZONE_CHEST) as obj_item_bodypart;

@@ -1,0 +1,16 @@
+# machine draft
+machine-busy = машина занята!
+# BandaStation: code/game/machinery/barsigns.dm
+access-denied = в доступе отказано!
+# machine draft
+machine = Автомат { CASE($a1, "gen") }
+# machine draft
+close-panel-first = сначала закройте панель!
+# machine draft
+beeps-softly = тихо пищит
+# machine draft
+record-not-found = запись не найдена!
+# machine draft
+records-updated = записи обновлены
+# machine draft
+linked-to = привязано к { CASE($a1, "dat") }

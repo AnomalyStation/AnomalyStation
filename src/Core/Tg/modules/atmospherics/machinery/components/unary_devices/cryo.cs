@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_unary_devices_cryo;
 
 namespace Anomaly.Core.Tg;
 
@@ -213,32 +214,32 @@ public partial class obj_machinery_cryo_cell : obj_machinery
         object dot = await base.examine(user, __extra);
         if (in_range(user, this) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Efficiency at <b>[]</b>%.", efficiency * 100)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_efficiency_at, efficiency * 100)));
             if (Dm.truthy(occupant))
             {
                 if (Dm.truthy(on))
-                    Dm.append(ref dot, span_notice(I18n.T("Someone's inside []!", this)));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.someones_inside, this)));
                 else
-                    Dm.append(ref dot, span_notice(I18n.T("You can barely make out a form floating in [].", this)));
+                    Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_barely_make_out_a_form, this)));
             }
             else
-                Dm.append(ref dot, span_notice(I18n.T("[] seems empty.", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.seems_empty, this)));
             if (beaker != null)
-                Dm.append(ref dot, span_notice(I18n.T("A beaker of []u capacity is located inside.", ((datum_reagents)beaker.reagents).maximum_volume)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.a_beaker_of_u_capacity_is_located, ((datum_reagents)beaker.reagents).maximum_volume)));
             else
-                Dm.append(ref dot, span_warning(I18n.T("Its missing a beaker.")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_missing_a_beaker)));
 
-            Dm.append(ref dot, span_notice(I18n.T("Use [] to [] the machine.", EXAMINE_HINT(I18n.T("Alt-Click")), Dm.truthy(state_open) ? "Close" : "Open")));
-            Dm.append(ref dot, span_notice(I18n.T("Use [] to turn [] the machine.", EXAMINE_HINT(I18n.T("Ctrl-Click")), Dm.truthy(on) ? "Off" : "On")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_to_the_machine, EXAMINE_HINT(I18n.T(Tx.alt_click)), Dm.truthy(state_open) ? "Close" : "Open")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_to_turn_the_machine, EXAMINE_HINT(I18n.T(Tx.ctrl_click)), Dm.truthy(on) ? "Off" : "On")));
 
-            Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] open.", EXAMINE_HINT(I18n.T("screwed")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be_open, EXAMINE_HINT(I18n.T(Tx.screwed)))));
             if (Dm.truthy(panel_open))
             {
-                Dm.append(ref dot, span_notice(I18n.T("[] can be [] apart.", this, EXAMINE_HINT(I18n.T("pried")))));
-                Dm.append(ref dot, span_notice(I18n.T("[] can be rotated with a [].", this, EXAMINE_HINT(I18n.T("wrench")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_apart, this, EXAMINE_HINT(I18n.T(Tx.pried)))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_rotated_with_a, this, EXAMINE_HINT(I18n.T(Tx.wrench)))));
             }
             else if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
-                Dm.append(ref dot, span_notice(I18n.T("[] can be [] open.", this, EXAMINE_HINT(I18n.T("pried")))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_open, this, EXAMINE_HINT(I18n.T(Tx.pried)))));
         }
         return dot;
     }
@@ -279,14 +280,14 @@ public partial class obj_machinery_cryo_cell : obj_machinery
             return NONE;
         if (!QDELETED(beaker))
         {
-            balloon_alert(user, I18n.T("beaker present!"));
+            balloon_alert(user, I18n.T(Tx.beaker_present));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
 
         beaker = tool as obj_item_reagent_containers_cup;
-        balloon_alert(user, I18n.T("beaker inserted"));
+        balloon_alert(user, I18n.T(Tx.beaker_inserted));
         user.log_message(Dm.text("added \\a [] to cryo containing [].", tool, pretty_string_from_reagent_list(((datum_reagents)tool.reagents).reagent_list)), LOG_GAME);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -296,12 +297,12 @@ public partial class obj_machinery_cryo_cell : obj_machinery
     {
         if (Dm.truthy(on))
         {
-            balloon_alert(user, I18n.T("turn off!"));
+            balloon_alert(user, I18n.T(Tx.turn_off));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(occupant))
         {
-            balloon_alert(user, I18n.T("occupant inside!"));
+            balloon_alert(user, I18n.T(Tx.occupant_inside));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -313,7 +314,7 @@ public partial class obj_machinery_cryo_cell : obj_machinery
     {
         if (Dm.truthy(on))
         {
-            balloon_alert(user, I18n.T("turn off!"));
+            balloon_alert(user, I18n.T(Tx.turn_off));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -344,7 +345,7 @@ public partial class obj_machinery_cryo_cell : obj_machinery
         bool unsafe_release = false;
         if (internal_pressure > 2 * ONE_ATMOSPHERE)
         {
-            to_chat(user, span_warning(I18n.T("As you begin prying \\the [] a gush of air blows in your face... maybe you should reconsider?", this)));
+            to_chat(user, span_warning(I18n.T(Tx.as_you_begin_prying_a_gush_of, this)));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
                 return ITEM_INTERACT_BLOCKING;
             unsafe_release = true;
@@ -369,17 +370,17 @@ public partial class obj_machinery_cryo_cell : obj_machinery
     {
         if (Dm.truthy(on))
         {
-            balloon_alert(user, I18n.T("turn off!"));
+            balloon_alert(user, I18n.T(Tx.turn_off));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(occupant))
         {
-            balloon_alert(user, I18n.T("occupant inside!"));
+            balloon_alert(user, I18n.T(Tx.occupant_inside));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(state_open))
         {
-            balloon_alert(user, I18n.T("close first!"));
+            balloon_alert(user, I18n.T(Tx.close_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -688,15 +689,15 @@ public partial class obj_machinery_cryo_cell : obj_machinery
     public override async DmTask<object> container_resist_act(mob_living user = null, params object[] __extra)
     {
         user.change_next_special_move(CLICK_CD_BREAKOUT);
-        user.visible_message(span_notice(I18n.T("You see [] kicking against the glass of []!", user, this)),
-            span_notice(I18n.T("You struggle inside [], kicking the release with your foot... (this will take about [].)", this, DisplayTimeText(CRYO_BREAKOUT_TIME))),
-            span_hear(I18n.T("You hear a thump from [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.you_see_kicking_against_the_glass_of, user, this)),
+            span_notice(I18n.T(Tx.you_struggle_inside_kicking_the_release, this, DisplayTimeText(CRYO_BREAKOUT_TIME))),
+            span_hear(I18n.T(Tx.you_hear_a_thump_from, this)));
         if (Dm.truthy(await do_after(user, CRYO_BREAKOUT_TIME, target: this, cog_icon: null)))
         {
             if (!Dm.truthy(user) || IS_UNCONSCIOUS_OR_CRIT(user) || user.loc != this)
                 return null;
-            user.visible_message(span_warning(I18n.T("[] successfully broke out of []!", user, this)),
-                span_notice(I18n.T("You successfully break out of []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.successfully_broke_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
             await open_machine();
         }
         return null;
@@ -840,7 +841,7 @@ public partial class obj_machinery_cryo_cell : obj_machinery
         if (Dm.truthy(is_operational) && !Dm.truthy(state_open))
         {
             set_on(Dm.not(on));
-            balloon_alert(user, I18n.T("turned []", Dm.truthy(on) ? "on" : "off"));
+            balloon_alert(user, I18n.T(Tx.turned, Dm.truthy(on) ? "on" : "off"));
             return CLICK_ACTION_SUCCESS;
         }
         return CLICK_ACTION_BLOCKING;
@@ -857,7 +858,7 @@ public partial class obj_machinery_cryo_cell : obj_machinery
             await close_machine();
         else
             await open_machine();
-        balloon_alert(user, I18n.T("door []", Dm.truthy(state_open) ? "opened" : "closed"));
+        balloon_alert(user, I18n.T(Tx.door, Dm.truthy(state_open) ? "opened" : "closed"));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -876,7 +877,7 @@ public partial class obj_machinery_cryo_cell : obj_machinery
             return null;
         }
 
-        user.visible_message(span_notice(I18n.T("[] starts shoving [] inside [].", user, target, this)), span_notice(I18n.T("You start shoving [] inside [].", target, this)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_shoving_inside, user, target, this)), span_notice(I18n.T(Tx.you_start_shoving_inside, target, this)));
         if (Dm.truthy(await do_after(user, 2.5f * SECONDS, target: target)))
             await close_machine(target);
         return null;

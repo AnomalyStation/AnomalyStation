@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_crab17;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,15 +24,15 @@ public partial class obj_item_suspiciousphone : obj_item
     {
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("This device is too advanced for you!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_device_is_too_advanced_for_you)));
             return null;
         }
         if (Dm.truthy(dumped))
         {
-            to_chat(user, span_warning(I18n.T("You already activated Protocol CRAB-17.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_already_activated_protocol_crab_17)));
             return FALSE;
         }
-        if (Dm.eq(await tgui_alert(user, I18n.T("Are you sure you want to crash this market with no survivors?"), I18n.T("Protocol CRAB-17"), Dm.list("Yes", "No")), "Yes"))
+        if (Dm.eq(await tgui_alert(user, I18n.T(Tx.are_you_sure_you_want_to_crash), I18n.T(Tx.protocol_crab_17), Dm.list("Yes", "No")), "Yes"))
         {
             if (Dm.truthy(dumped) || QDELETED(this)) //Prevents fuckers from cheesing alert
                 return FALSE;
@@ -49,7 +50,7 @@ public partial class obj_item_suspiciousphone : obj_item
             foreach (datum_bank_account angel_investor in Dm.each<datum_bank_account>(accounts_to_rob))
                 angel_investor.dumpeet(dump_machine.dump);
 
-            to_chat(user, span_notice(I18n.T("You have activated Protocol CRAB-17.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_have_activated_protocol_crab_17)));
             user.log_message("activated Protocol CRAB-17.", LOG_GAME);
 
             dumped = TRUE;
@@ -80,7 +81,7 @@ public partial class obj_structure_checkoutmachine : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_info(I18n.T("It has a flashing [] for convenient cashing out.", Dm.text("<b>[]</b>", I18n.T("ID card reader")))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.it_has_a_flashing_for_convenient_cashing, Dm.text("<b>[]</b>", I18n.T(Tx.id_card_reader)))));
         return dot;
     }
 
@@ -104,7 +105,7 @@ public partial class obj_structure_checkoutmachine : obj_structure
     {
         if (!Dm.truthy(canwalk))
         {
-            balloon_alert(user, I18n.T("not ready to accept transactions!"));
+            balloon_alert(user, I18n.T(Tx.not_ready_to_accept_transactions));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -117,7 +118,7 @@ public partial class obj_structure_checkoutmachine : obj_structure
         var card = tool.GetID() as obj_item_card_id;
         if (card == null)
         {
-            balloon_alert(user, I18n.T("the reader repels your []", tool.name));
+            balloon_alert(user, I18n.T(Tx.the_reader_repels_your, tool.name));
 
             turf throwtarget = get_step(user, get_dir(this, user));
             await user.safe_throw_at(throwtarget, 1, 1, force: MOVE_FORCE_EXTREMELY_STRONG);
@@ -128,17 +129,17 @@ public partial class obj_structure_checkoutmachine : obj_structure
 
         if (card.registered_account == null)
         {
-            balloon_alert(user, I18n.T("card has no registered account!"));
+            balloon_alert(user, I18n.T(Tx.card_has_no_registered_account));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(LAZYFIND(card.registered_account.being_dumped, this)))
         {
-            balloon_alert(user, I18n.T("funds are already safe!"));
+            balloon_alert(user, I18n.T(Tx.funds_are_already_safe));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_warning(I18n.T("You quickly cash out your funds to a more secure banking location. Funds are safu."))); // This is a reference and not a typo
+        to_chat(user, span_warning(I18n.T(Tx.you_quickly_cash_out_your_funds_to))); // This is a reference and not a typo
         accounts_to_rob?.Remove(card.registered_account);
         await card.registered_account.stop_dump(this);
 
@@ -233,7 +234,7 @@ public partial class obj_structure_checkoutmachine : obj_structure
     {
         Waiting.NoSleep(stop_dumping());
         STOP_PROCESSING(SSfastprocess, this);
-        priority_announce(I18n.T("The credit deposit machine at [] has been destroyed. Station funds have stopped draining!", get_area(this)), sender_override: "CRAB-17 Protocol");
+        priority_announce(I18n.T(Tx.the_credit_deposit_machine_at_has_been, get_area(this)), sender_override: "CRAB-17 Protocol");
         if (Dm.truthy(internal_account.account_balance))
             Waiting.NoSleep(expel_cash());
         QDEL_NULL(ref internal_account);
@@ -280,7 +281,7 @@ public partial class obj_structure_checkoutmachine : obj_structure
             sucker.adjust_money(-amount, "?VIVA¿: !LA CRABBE¡");
             sucker.money_crabbed = Dm.num(sucker.money_crabbed) + amount;
             total_siphoned += amount;
-            Waiting.Detach(sucker.bank_card_talk(I18n.T("You have lost []% of your funds! A spacecoin credit deposit machine is located at: [].", percentage_lost * 100, get_area(this))));
+            Waiting.Detach(sucker.bank_card_talk(I18n.T(Tx.you_have_lost_of_your_funds_a, percentage_lost * 100, get_area(this))));
         }
 
         DmList notes_to_print = credits_to_spacecash(total_siphoned);
@@ -354,7 +355,7 @@ public partial class obj_effect_dumpeet_target : obj_effect
         dump = Dm.@new<obj_structure_checkoutmachine>(null, user, phone);
         _addtimer(Dm.@new<datum_callback>(this, nameof(startLaunch)), 10 * SECONDS, file: "code/game/objects/items/crab17.dm", line: 296);
         sound_to_playing_players(Dm.resource("sound/items/dump_it.ogg"), 20);
-        deadchat_broadcast(I18n.T("Protocol CRAB-17 has been activated. A space-coin market has been launched at the station!"), turf_target: get_turf(this), message_type: DEADCHAT_ANNOUNCEMENT);
+        deadchat_broadcast(I18n.T(Tx.protocol_crab_17_has_been_activated_a), turf_target: get_turf(this), message_type: DEADCHAT_ANNOUNCEMENT);
         return dot;
     }
 
@@ -366,7 +367,7 @@ public partial class obj_effect_dumpeet_target : obj_effect
     {
         DF = Dm.@new<obj_effect_dumpeet_fall>(drop_location());
         dump.setup_siphoning();
-        priority_announce(I18n.T("The spacecoin bubble has popped! Get to the credit deposit machine at [] and cash out before you lose all of your funds!", get_area(this)), sender_override: "CRAB-17 Protocol");
+        priority_announce(I18n.T(Tx.the_spacecoin_bubble_has_popped_get_to, get_area(this)), sender_override: "CRAB-17 Protocol");
         animate(DF, Dm.named("pixel_z", -8), Dm.named("time", 5), Dm.named("easing", LINEAR_EASING));
         playsound(this, Dm.resource("sound/items/weapons/mortar_whistle.ogg"), 70, TRUE, 6);
         _addtimer(Dm.@new<datum_callback>(this, nameof(end_launch)), 5, TIMER_CLIENT_TIME, file: "code/game/objects/items/crab17.dm", line: 309); //Go onto the last step after a very short falling animation

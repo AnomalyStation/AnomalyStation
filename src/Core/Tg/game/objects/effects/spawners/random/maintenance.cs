@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_spawners_random_maintenance;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class obj_effect_spawner_random_maintenance : obj_effect_spawner_
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("This spawner has an effective loot count of [].", get_effective_lootcount())));
+        Dm.append(ref dot, span_info(I18n.T(Tx.this_spawner_has_an_effective_loot_count, get_effective_lootcount())));
         return dot;
     }
 

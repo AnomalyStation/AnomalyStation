@@ -1,0 +1,13 @@
+fried-bicycle = fried bicycle
+well-spent = Well spent.
+its-fried = it's fried!
+youre-already-repairing-it = you're already repairing it!
+its-not-damaged = it's not damaged!
+started-welding = started welding { $a1 }
+started-repairing = started repairing { $a1 }
+you-hear-welding = You hear welding.
+repaired = { $a1 } repaired { $a2 }
+fully = fully
+partially = partially
+stopped-welding = stopped welding { $a1 }
+interrupted-the-repair = interrupted the repair!

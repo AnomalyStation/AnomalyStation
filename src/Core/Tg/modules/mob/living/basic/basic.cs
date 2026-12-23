@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_basic;
 
 namespace Anomaly.Core.Tg;
 
@@ -188,7 +189,7 @@ public partial class mob_living_basic : mob_living
         object dot = await base.examine(user, __extra);
         if (stat != DEAD)
             return dot;
-        Dm.append(ref dot, span_deadsay(I18n.T("Upon closer examination, [] appear[] to be [].", p_they(), p_s(), HAS_MIND_TRAIT(user, TRAIT_NAIVE) ? I18n.T("asleep") : I18n.T("dead"))));
+        Dm.append(ref dot, span_deadsay(I18n.T(Tx.upon_closer_examination_appear_to_be, p_they(), p_s(), HAS_MIND_TRAIT(user, TRAIT_NAIVE) ? I18n.T(Tx.asleep) : I18n.T(Tx.dead))));
         return dot;
     }
 

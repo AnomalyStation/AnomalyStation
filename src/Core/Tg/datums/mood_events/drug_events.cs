@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mood_events_drug_events;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class datum_mood_event_maintenance_high : datum_mood_event
         float value = rand(-1, 6); // chance for it to suck
         mood_change = value;
         if (value < 0)
-            description = I18n.T("No! Don't! My gloves! Auuuuurgh!");
+            description = I18n.T(Tx.no_dont_my_gloves_auuuuurgh);
         else
             description = Dm.initial(this, (datum_mood_event p) => p.description);
     }
@@ -35,7 +36,7 @@ public partial class datum_mood_event_overdose : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         object drug_name = Dm.arg(__extra, 0);
-        description = I18n.T("I think I took a bit too much of that []!", drug_name);
+        description = I18n.T(Tx.i_think_i_took_a_bit_too, drug_name);
     }
 }
 
@@ -47,7 +48,7 @@ public partial class datum_mood_event_withdrawal_light : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         object drug_name = Dm.arg(__extra, 0);
-        description = I18n.T("I could use some []...", drug_name);
+        description = I18n.T(Tx.i_could_use_some, drug_name);
     }
 }
 
@@ -59,7 +60,7 @@ public partial class datum_mood_event_withdrawal_medium : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         object drug_name = Dm.arg(__extra, 0);
-        description = I18n.T("I really need [].", drug_name);
+        description = I18n.T(Tx.i_really_need, drug_name);
     }
 }
 
@@ -71,7 +72,7 @@ public partial class datum_mood_event_withdrawal_severe : datum_mood_event
     public override async DmTask add_effects(params object[] __extra)
     {
         object drug_name = Dm.arg(__extra, 0);
-        description = I18n.T("Oh god, I need some of that []!", drug_name);
+        description = I18n.T(Tx.oh_god_i_need_some_of_that, drug_name);
     }
 }
 
@@ -88,8 +89,8 @@ public partial class datum_mood_event_eigentrip : datum_mood_event
         float value = rand(-EIGENTRIP_MOOD_RANGE, EIGENTRIP_MOOD_RANGE);
         mood_change = value;
         if (value < 0)
-            description = I18n.T("I swapped places with an alternate reality version of myself! I want to go home!");
+            description = I18n.T(Tx.i_swapped_places_with_an_alternate_reali);
         else
-            description = I18n.T("I swapped places with an alternate reality version of myself! Though, this place is much better than my old life.");
+            description = I18n.T(Tx.i_swapped_places_with_an_alternate_reali_2);
     }
 }

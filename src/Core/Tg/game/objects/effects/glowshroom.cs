@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_glowshroom;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,9 +33,9 @@ public partial class obj_structure_glowshroom : obj_structure
     // tg: code/game/objects/effects/glowshroom.dm:263
     public override async DmTask<object> acid_act(object acidpwr = null, object acid_volume = null, params object[] __extra)
     {
-        visible_message(span_danger(I18n.T("[] melts away!", this)));
+        visible_message(span_danger(I18n.T(Tx.melts_away, this)));
         obj_effect_decal_cleanable_molten_object I = Dm.@new<obj_effect_decal_cleanable_molten_object>(get_turf(this));
-        I.desc = I18n.T("Looks like this was \\an [] some time ago.", this);
+        I.desc = I18n.T(Tx.looks_like_this_was_some_time_ago, this);
         qdel(this);
         return TRUE;
     }
@@ -67,7 +68,7 @@ public partial class obj_structure_glowshroom : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("This is a []\\th generation []!", generation, name));
+        Dm.append(ref dot, I18n.T(Tx.this_is_a_generation, generation, name));
         return dot;
     }
 
@@ -387,6 +388,6 @@ public sealed partial class TgState
     // tg: code/game/objects/effects/glowshroom.dm:120  Initialize's var/static/list/hovering_item_typechecks
     internal DmList obj_structure_glowshroom__Initialize__hovering_item_typechecks = Dm.list(
         Dm.kv(typeof(obj_item_plant_analyzer), Dm.list(
-            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Scan shroom stats")),
-            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T("Scan shroom chemicals")))));
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T(Tx.scan_shroom_stats)),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T(Tx.scan_shroom_chemicals)))));
 }

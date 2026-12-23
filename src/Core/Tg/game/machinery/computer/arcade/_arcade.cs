@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_arcade__arcade;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,12 +27,12 @@ public partial class obj_machinery_computer_arcade : obj_machinery_computer
             var tickets = (obj_item_stack_arcadeticket)tool;
             if (!Dm.truthy(await tickets.use(2)))
             {
-                balloon_alert(user, I18n.T("need 2 tickets!"));
+                balloon_alert(user, I18n.T(Tx.need_2_tickets));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             await prizevend(user);
-            balloon_alert(user, I18n.T("prize claimed"));
+            balloon_alert(user, I18n.T(Tx.prize_claimed));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -49,7 +50,7 @@ public partial class obj_machinery_computer_arcade : obj_machinery_computer
             playsound(loc as atom, Dm.resource("sound/items/rattling_keys.ogg"), 25, TRUE);
             if (!Dm.truthy(await do_after(user, 10 * SECONDS, this)))
                 return ITEM_INTERACT_BLOCKING;
-            balloon_alert(user, I18n.T("cabinet reset"));
+            balloon_alert(user, I18n.T(Tx.cabinet_reset));
             reset_cabinet(user);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -111,9 +112,9 @@ public partial class obj_machinery_computer_arcade : obj_machinery_computer
         prizes ??= 1;
         if (Dm.num(user.mind?.get_skill_level(typeof(datum_skill_gaming))) >= SKILL_LEVEL_LEGENDARY && HAS_TRAIT(user, TRAIT_GAMERGOD))
         {
-            visible_message(span_notice(I18n.T("[] inputs an intense cheat code!", user)),
-                span_notice(I18n.T("You hear a flurry of buttons being pressed.")));
-            await say(I18n.T("CODE ACTIVATED: EXTRA PRIZES."));
+            visible_message(span_notice(I18n.T(Tx.inputs_an_intense_cheat_code, user)),
+                span_notice(I18n.T(Tx.you_hear_a_flurry_of_buttons_being)));
+            await say(I18n.T(Tx.code_activated_extra_prizes));
             prizes *= 2;
         }
         for (float i = 1; i <= prizes; i++)
@@ -122,7 +123,7 @@ public partial class obj_machinery_computer_arcade : obj_machinery_computer
             if (prob(0.0001f)) //1 in a million
             {
                 Dm.@new<obj_item_gun_energy_pulse_prize>(get_turf(this));
-                visible_message(span_notice(I18n.T("[] dispenses.. woah, a gun! Way past cool.", this)), span_notice(I18n.T("You hear a chime and a shot.")));
+                visible_message(span_notice(I18n.T(Tx.dispenses_woah_a_gun_way_past_cool, this)), span_notice(I18n.T(Tx.you_hear_a_chime_and_a_shot)));
                 user.client.give_award(typeof(datum_award_achievement_misc_pulse), user);
                 continue;
             }
@@ -134,7 +135,7 @@ public partial class obj_machinery_computer_arcade : obj_machinery_computer
                 prizeselect = pick_weight(GLOB.arcade_prize_pool);
             var the_prize = Dm.@new((Type)prizeselect, get_turf(this)) as atom_movable;
             playsound(this, Dm.resource("sound/machines/machine_vend.ogg"), 50, TRUE, extrarange: -3);
-            visible_message(span_notice(I18n.T("[] dispenses []!", this, the_prize)), span_notice(I18n.T("You hear a chime and a clunk.")));
+            visible_message(span_notice(I18n.T(Tx.dispenses, this, the_prize)), span_notice(I18n.T(Tx.you_hear_a_chime_and_a_clunk)));
         }
     }
 
@@ -143,7 +144,7 @@ public partial class obj_machinery_computer_arcade : obj_machinery_computer
     {
         sound ??= TRUE;
         SEND_SIGNAL(COMSIG_ARCADE_VICTORY, Dm.list(this));
-        visible_message(span_notice(I18n.T("[] dispenses [] ticket\\s!", this, tickets)));
+        visible_message(span_notice(I18n.T(Tx.dispenses_ticket, this, tickets)));
         Dm.@new<obj_item_stack_arcadeticket>(get_turf(this), tickets);
         if (Dm.truthy(sound))
             playsound(loc as atom, Dm.resource("sound/machines/arcade/win.ogg"), 40);

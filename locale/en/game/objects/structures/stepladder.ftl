@@ -1,0 +1,16 @@
+it-from-a-step-side-to-climb = { $a1 } it from a step side to climb up into open space above; { $a2 } it to fold it.
+left-click = Left-click
+right-click = Right-click
+not-unfolded = not unfolded!
+buckled-to-something = buckled to something!
+climb-it-from-a-step-side = climb it from a step side!
+somethings-in-the-way = something's in the way!
+climbing-up = climbing up...
+climbs-up = { $a1 } climbs up { $a2 }.
+no-room-to-climb-down = no room to climb down!
+climbing-down = climbing down...
+climbs-down = { $a1 } climbs down { $a2 }.
+no-opening-above = no opening above!
+somethings-in-the-way-above = something's in the way above!
+folds = { $a1 } folds { $a2 }.
+you-fold = You fold { $a1 }.

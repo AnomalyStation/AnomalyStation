@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cards_singlecard;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,18 +59,18 @@ public partial class obj_item_toy_singlecard : obj_item_toy
 
         if (Dm.truthy(user.is_holding(this)))
         {
-            user.visible_message(span_notice(I18n.T("[] checks [] card.", user, user.p_their())), span_notice(I18n.T("The card reads: [].", cardname)));
+            user.visible_message(span_notice(I18n.T(Tx.checks_card, user, user.p_their())), span_notice(I18n.T(Tx.the_card_reads, cardname)));
             if (Dm.truthy(blank))
-                dot.Add(span_notice(I18n.T("The card is blank. Write on it with a pen.")));
+                dot.Add(span_notice(I18n.T(Tx.the_card_is_blank_write_on_it)));
         }
         else if (HAS_TRAIT(user, TRAIT_XRAY_VISION))
-            dot.Add(span_notice(I18n.T("You scan the card with your x-ray vision and it reads: [].", cardname)));
+            dot.Add(span_notice(I18n.T(Tx.you_scan_the_card_with_your_x, cardname)));
         else
-            dot.Add(span_warning(I18n.T("You need to have the card in your hand to check it!")));
+            dot.Add(span_warning(I18n.T(Tx.you_need_to_have_the_card_in)));
 
         object marked = getMarkedColor(user as mob_living_carbon);
         if (Dm.truthy(marked))
-            dot.Add(span_notice(I18n.T("The card has a [] mark on the corner!", marked)));
+            dot.Add(span_notice(I18n.T(Tx.the_card_has_a_mark_on_the, marked)));
         return dot;
     }
 
@@ -78,8 +79,8 @@ public partial class obj_item_toy_singlecard : obj_item_toy
     {
         if (held_item == null || this == held_item)
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Rotate counter-clockwise"); // add a ALT_RMB screentip to rotate clockwise
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Flip card");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.rotate_counter_clockwise); // add a ALT_RMB screentip to rotate clockwise
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.flip_card);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -87,30 +88,30 @@ public partial class obj_item_toy_singlecard : obj_item_toy
         {
             if (HAS_TRAIT(dealer_deck, TRAIT_WIELDED))
             {
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Deal card");
-                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Deal card faceup");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.deal_card);
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deal_card_faceup);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Recycle card");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.recycle_card);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_toy_singlecard)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Combine cards");
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Combine cards faceup");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.combine_cards);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.combine_cards_faceup);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_toy_cards_cardhand)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Combine cards");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.combine_cards);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (IS_WRITING_UTENSIL(held_item))
         {
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(blank) ? I18n.T("Write on card") : I18n.T("Mark card");
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(blank) ? I18n.T(Tx.write_on_card) : I18n.T(Tx.mark_card);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -120,7 +121,7 @@ public partial class obj_item_toy_singlecard : obj_item_toy
     // tg: code/modules/cards/singlecard.dm:104
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is slitting [] wrists with \\the []! It looks like [] [] an unlucky card!", user, user.p_their(), this, user.p_they(), user.p_have())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_slitting_wrists_with_it_looks_like, user, user.p_their(), this, user.p_they(), user.p_have())));
         playsound(this, "sound/items/weapons/bladeslice.ogg", 50, TRUE);
         return BRUTELOSS;
     }
@@ -190,11 +191,11 @@ public partial class obj_item_toy_singlecard : obj_item_toy
             {
                 if (dealer_deck.insert(this) != null)
                 {
-                    user.balloon_alert_to_viewers(I18n.T("puts card in deck"));
+                    user.balloon_alert_to_viewers(I18n.T(Tx.puts_card_in_deck));
                     return ITEM_INTERACT_SUCCESS;
                 }
 
-                to_chat(user, span_warning(I18n.T("\\The [] is stacked too high!", dealer_deck)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stacked_too_high, dealer_deck)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -211,7 +212,7 @@ public partial class obj_item_toy_singlecard : obj_item_toy
 
             if (tool is obj_item_toy_cards_deck)
                 // only decks cause a balloon alert
-                user.balloon_alert_to_viewers(I18n.T("deals a card"));
+                user.balloon_alert_to_viewers(I18n.T(Tx.deals_a_card));
 
             obj_item_toy_cards_cardhand new_cardhand = Dm.@new<obj_item_toy_cards_cardhand>(drop_location());
             new_cardhand.pixel_x = pixel_x;
@@ -242,7 +243,7 @@ public partial class obj_item_toy_singlecard : obj_item_toy
         if (Dm.truthy(marked_cheating_color) && !Dm.truthy(blank) && IS_WRITING_UTENSIL(tool)) // You cheated not only the game, but yourself
         {
             marked_color = marked_cheating_color;
-            to_chat(user, span_notice(I18n.T("You put a [] mark in the corner of [] with the []. Cheat to win!", marked_color, this, tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_a_mark_in_the_corner, marked_color, this, tool)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -274,7 +275,7 @@ public partial class obj_item_toy_singlecard : obj_item_toy
 
         Flip();
         if (isturf(loc)) // only display this message when flipping in a visible spot like on a table
-            user.balloon_alert_to_viewers(I18n.T("flips a card"));
+            user.balloon_alert_to_viewers(I18n.T(Tx.flips_a_card));
         return null;
     }
 

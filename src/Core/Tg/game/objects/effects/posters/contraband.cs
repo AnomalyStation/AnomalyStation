@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_posters_contraband;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,12 +65,12 @@ public partial class obj_structure_sign_poster_contraband_blood_geometer : obj_s
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("THE BLOOD GEOMETER. This name strikes fear into all who know the truth behind the blood-stained moniker of the blood goddess, her true name lost to time.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("In this <i>purely fictional</i> film, follow Ace Ironlungs as he delves into his deadliest mystery yet, and watch him uncover the real culprits behind the bloody plot hatched to bring about a new age of chaos.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Starring Mason Williams as Ace Ironlungs, Sandra Faust as Vera Killian, and Brody Hart as Cody Parker. A Darrel Hatchkinson film. Screenplay by Adam Allan, music by Joel Karlsbad, directed by Darrel Hatchkinson.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Thrilling, scary and genuinely worrying. The Blood Geometer has shocked us to our very cores with such striking visuals and overwhelming gore. - New Canadanian Film Guild")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Rated M for mature. A Pangalactic Studios Picture.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_browse_some_of_the_posters_informati)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.the_blood_geometer_this_name_strikes_fea)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.in_this_purely_fictional_film_follow_ace)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.starring_mason_williams_as_ace_ironlungs)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.thrilling_scary_and_genuinely_worrying_t)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.rated_m_for_mature_a_pangalactic_studios)));
         return dot;
     }
 }
@@ -81,10 +82,10 @@ public partial class obj_structure_sign_poster_contraband_donk_co : obj_structur
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("DONK CO. BRAND DONK POCKETS: IRRESISTABLY DONK!")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("AVAILABLE IN OVER 200 DONKTASTIC FLAVOURS: TRY CLASSIC MEAT, HOT AND SPICY, NEW YORK PEPPERONI PIZZA, BREAKFAST SAUSAGE AND EGG, PHILADELPHIA CHEESESTEAK, HAMBURGER DONK-A-RONI, CHEESE-O-RAMA, AND MANY MORE!")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("AVAILABLE FROM ALL GOOD RETAILERS, AND MANY BAD ONES TOO!")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_browse_some_of_the_posters_informati)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.donk_co_brand_donk_pockets_irresistably)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.available_in_over_200_donktastic_flavour)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.available_from_all_good_retailers_and_ma)));
         return dot;
     }
 }
@@ -96,16 +97,16 @@ public partial class obj_structure_sign_poster_contraband_mothic_rations : obj_s
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Va Lümla Commissary Menu (Spring 335)")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Sparkweed Cigarettes, Half-Pack (6): 1 Ticket")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Töchtaüse Schnapps, Bottle (4 Measures): 2 Tickets")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Activin Gum, Pack (4): 1 Ticket")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("A18 Sustenance Bar, Breakfast, Bar (4): 1 Ticket")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Pizza, Margherita, Standard Slice: 1 Ticket")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Keratin Wax, Medicated, Tin (20 Measures): 2 Tickets")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Setae Soap, Herb Scent, Bottle (20 Measures): 2 Tickets")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Additional Bedding, Floral Print, Sheet: 5 Tickets")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_browse_some_of_the_posters_informati)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.va_l_mla_commissary_menu_spring_335)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.sparkweed_cigarettes_half_pack_6_1_ticke)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.t_chta_se_schnapps_bottle_4_measures)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.activin_gum_pack_4_1_ticket)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.a18_sustenance_bar_breakfast_bar_4_1)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.pizza_margherita_standard_slice_1_ticket)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.keratin_wax_medicated_tin_20_measures_2)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.setae_soap_herb_scent_bottle_20_measures)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.additional_bedding_floral_print_sheet_5)));
         return dot;
     }
 }
@@ -117,12 +118,12 @@ public partial class obj_structure_sign_poster_contraband_tea_over_tizira : obj_
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("At the climax of the Human-Lizard war, the human crew of a bomber rescue two enemy soldiers from the vacuum of space. Seeing the souls behind the propaganda, they begin to question their orders, and imprisonment turns to hospitality.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Is victory worth losing our humanity?")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Starring Dara Reilly, Anton DuBois, Jennifer Clarke, Raz-Parla and Seri-Lewa. An Adriaan van Jenever production. A Carlos de Vivar film. Screenplay by Robert Dane. Music by Joel Karlsbad. Produced by Adriaan van Jenever. Directed by Carlos de Vivar.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Heartbreaking and thought-provoking- Tea Over Tizira asks questions that few have had the boldness to ask before: The London New Inquirer")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Rated PG13. A Pangalactic Studios Picture.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_browse_some_of_the_posters_informati)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.at_the_climax_of_the_human_lizard)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.is_victory_worth_losing_our_humanity)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.starring_dara_reilly_anton_dubois_jennif)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.heartbreaking_and_thought_provoking_tea)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.rated_pg13_a_pangalactic_studios_picture)));
         return dot;
     }
 }
@@ -134,10 +135,10 @@ public partial class obj_structure_sign_poster_contraband_eistee : obj_structure
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Get a taste of the tropics with Amethyst Sunrise, one of the many new flavours of EisT Energy now available from EisT.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("With pink grapefruit, yuzu, and yerba mate, Amethyst Sunrise gives you a great start in the morning, or a welcome boost throughout the day.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Get EisT Energy today at your nearest retailer, or online at eist.de.tg/store/.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_browse_some_of_the_posters_informati)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.get_a_taste_of_the_tropics_with)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.with_pink_grapefruit_yuzu_and_yerba_mate)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.get_eist_energy_today_at_your_nearest)));
         return dot;
     }
 }
@@ -160,7 +161,7 @@ public partial class obj_structure_sign_poster_contraband_fake_bombable : obj_st
     {
         turf our_wall = get_turf_pixel(this) as turf;
         DmList dot = await our_wall.examine(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("It seems to be slightly cracked...")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_seems_to_be_slightly_cracked)));
         return dot;
     }
 
@@ -189,11 +190,11 @@ public partial class obj_structure_sign_poster_contraband_little_fruits : obj_st
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Oh no, there's been a terrible accident at the Little Fruits factory! We shrunk the fruits!")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Wait, hang on, that's what we've always done! That's right, at Little Fruits our gummy candies are made to be as healthy as the real deal, but smaller and sweeter, too!")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Get yourself a bag of our Classic Mix today, or perhaps you're interested in our other options? See our full range today on the extranet at little_fruits.kr.tg.")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("Little Fruits: Size Matters.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_browse_some_of_the_posters_informati)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.oh_no_theres_been_a_terrible_accident)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.wait_hang_on_thats_what_weve_always)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.get_yourself_a_bag_of_our_classic)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.little_fruits_size_matters)));
         return dot;
     }
 }
@@ -204,11 +205,11 @@ public partial class obj_structure_sign_poster_contraband_rush_propaganda : obj_
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList ?? Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("<i>You browse some of the poster's information...</i>")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("TerraGov needs you!")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("A new life in the colonies awaits intrepid adventurers! All registered colonists are guaranteed transport, land and subsidies!")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("You could join the legacy of hardworking humans who settled such new frontiers as Mars, Adasta or Saint Mungo!")));
-        Dm.append(ref dot, "\t" + span_info(I18n.T("To apply, inquire at your nearest Colonial Affairs office for evaluation. Our locations can be found at www.terra.gov/colonial_affairs.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_browse_some_of_the_posters_informati)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.terragov_needs_you)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.a_new_life_in_the_colonies_awaits)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.you_could_join_the_legacy_of_hardworking)));
+        Dm.append(ref dot, "\t" + span_info(I18n.T(Tx.to_apply_inquire_at_your_nearest_colonia)));
         return dot;
     }
 }

@@ -1,0 +1,19 @@
+# machine draft
+right-click-with-an-empty-hand-to = <b>Правый клик</b> пустой рукой, чтобы начать цикл мойки.
+# machine draft
+open-the-door-first = Сначала откройте дверь!
+# machine draft
+must-be-cleaned-up-first = { CAPITALIZE(CASE($a1, "nom")) } сначала нужно очистить!
+# machine draft
+the-washing-machine-is-full = Стиральная машина полна!
+# machine draft
+is-busy = { CAPITALIZE(CASE($a1, "nom")) } занят{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    }!
+# machine draft
+is-trying-to-force-into = { CAPITALIZE(CASE($a1, "nom")) } пытается затолкать { CASE($a2, "acc") } в { CASE($a3, "acc") }!
+# machine draft
+close-the-door-first = Сначала закройте дверь!

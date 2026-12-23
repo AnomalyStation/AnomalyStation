@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers_pumps;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,7 +58,7 @@ public partial class obj_machinery_plumbing_liquid_pump : obj_machinery_plumbing
             if (geyser == null) //we didnt find one, abort
             {
                 geyserless = TRUE;
-                visible_message(span_warning(I18n.T("\\The [] makes a sad beep!", this)));
+                visible_message(span_warning(I18n.T(Tx.makes_a_sad_beep, this)));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50);
                 return null;
             }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_brain_damage_creepy_trauma;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class datum_brain_trauma_special_obsessed : datum_brain_trauma_sp
             }
         }
 
-        gain_text = span_warning(I18n.T("You hear a sickening, raspy voice in your head. It wants one small task of you..."));
+        gain_text = span_warning(I18n.T(Tx.you_hear_a_sickening_raspy_voice_in));
         antagonist = await owner.mind.add_antag_datum(typeof(datum_antagonist_obsessed)) as datum_antagonist_obsessed;
         antagonist.trauma = this;
         RegisterSignal(obsession, COMSIG_MOB_EYECONTACT, nameof(stare));
@@ -215,20 +216,20 @@ public partial class datum_brain_trauma_special_obsessed : datum_brain_trauma_sp
             case >= 1 and <= 4:
                 await owner.adjust_jitter_up_to(10 * SECONDS, 20 * SECONDS);
                 await owner.adjust_dizzy_up_to(10 * SECONDS, 20 * SECONDS);
-                to_chat(owner, span_warning(I18n.T("You feel a bit nervous.")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_bit_nervous)));
                 break;
             case >= 5 and <= 8:
                 Waiting.Detach(owner.emote("cough"));
-                to_chat(owner, span_warning(I18n.T("You clear your throat.")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_clear_your_throat)));
                 break;
             case 9:
                 Waiting.Detach(owner.emote("laugh"));
-                to_chat(owner, span_warning(I18n.T("You chuckle nervously.")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_chuckle_nervously)));
                 break;
             case 10:
                 Waiting.Detach(owner.emote("blink"));
                 await owner.adjust_eye_blur_up_to(10 * SECONDS, 20 * SECONDS);
-                to_chat(owner, span_warning(I18n.T("You forget to blink for a moment.")));
+                to_chat(owner, span_warning(I18n.T(Tx.you_forget_to_blink_for_a_moment)));
                 break;
         }
     }
@@ -241,7 +242,7 @@ public partial class datum_brain_trauma_special_obsessed : datum_brain_trauma_sp
         if (examining_mob != owner || !Dm.truthy(triggering_examiner) || prob(50))
             return null;
 
-        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), obsession, span_warning(I18n.T("You catch [] staring at you...", examining_mob)), 3), 0, file: "code/datums/brain_damage/creepy_trauma.dm", line: 198);
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), obsession, span_warning(I18n.T(Tx.you_catch_staring_at_you, examining_mob)), 3), 0, file: "code/datums/brain_damage/creepy_trauma.dm", line: 198);
         return COMSIG_BLOCK_EYECONTACT;
     }
 

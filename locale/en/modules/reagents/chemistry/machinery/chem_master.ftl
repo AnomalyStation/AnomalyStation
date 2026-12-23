@@ -1,0 +1,9 @@
+panel = { $a1 } panel
+chor = { $a1 }chor
+the-status-display-reads-reagent-buffer = The status display reads:<br>Reagent buffer capacity: <b>{ $a1 }</b> units.<br>Printing speed: <b>{ $a2 }%</b>.
+of-u-capacity-inserted = { $a1 } of <b>{ $a2 }u</b> capacity inserted.
+right-click-with-empty-hand-to-remove = Right click with empty hand to remove beaker.
+missing-input-beaker = Missing input beaker.
+it-can-be = It can be { $a1 } { $a2 }.
+its-maintenance-panel-can-be = Its maintenance panel can be { $a1 } { $a2 }.
+the-machine-can-be-apart = The machine can be { $a1 } apart.

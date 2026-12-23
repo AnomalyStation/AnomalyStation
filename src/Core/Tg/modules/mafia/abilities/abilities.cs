@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_abilities;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class datum_mafia_ability : datum
             return FALSE;
         if (Dm.truthy(Dm.bitand(host_role.role_flags, ROLE_ROLEBLOCKED)))
         {
-            host_role.send_message_to_player(span_warning(I18n.T("You were roleblocked!")));
+            host_role.send_message_to_player(span_warning(I18n.T(Tx.you_were_roleblocked)));
             return FALSE;
         }
 
@@ -80,26 +81,26 @@ public partial class datum_mafia_ability : datum
                 if (potential_target.game_status != MAFIA_DEAD)
                 {
                     if (!Dm.truthy(silent))
-                        host_role.send_message_to_player(span_notice(I18n.T("This can only be used on dead players.")));
+                        host_role.send_message_to_player(span_notice(I18n.T(Tx.this_can_only_be_used_on_dead)));
                     return FALSE;
                 }
             }
             else if (potential_target.game_status == MAFIA_DEAD)
             {
                 if (!Dm.truthy(silent))
-                    host_role.send_message_to_player(span_notice(I18n.T("This can only be used on living players.")));
+                    host_role.send_message_to_player(span_notice(I18n.T(Tx.this_can_only_be_used_on_living)));
                 return FALSE;
             }
             if (!Dm.truthy(Dm.bitand(use_flags, CAN_USE_ON_SELF)) && potential_target == host_role)
             {
                 if (!Dm.truthy(silent))
-                    host_role.send_message_to_player(span_notice(I18n.T("This can only be used on others.")));
+                    host_role.send_message_to_player(span_notice(I18n.T(Tx.this_can_only_be_used_on_others)));
                 return FALSE;
             }
             if (!Dm.truthy(Dm.bitand(use_flags, CAN_USE_ON_OTHERS)) && potential_target != host_role)
             {
                 if (!Dm.truthy(silent))
-                    host_role.send_message_to_player(span_notice(I18n.T("This can only be used on yourself.")));
+                    host_role.send_message_to_player(span_notice(I18n.T(Tx.this_can_only_be_used_on_yourself)));
                 return FALSE;
             }
         }
@@ -124,7 +125,7 @@ public partial class datum_mafia_ability : datum
         {
             if (Dm.truthy(Dm.bitand(target_role.SEND_SIGNAL(COMSIG_MAFIA_ON_VISIT, Dm.list(target_role, game, host_role)), MAFIA_VISIT_INTERRUPTED))) //visited a warden. something that prevents you by visiting that person
             {
-                host_role.send_message_to_player(span_danger(I18n.T("Your [] was interrupted!", name)));
+                host_role.send_message_to_player(span_danger(I18n.T(Tx.your_was_interrupted, name)));
                 return FALSE;
             }
         }
@@ -145,23 +146,23 @@ public partial class datum_mafia_ability : datum
         if (!Dm.truthy(validate_action_target(new_target)))
             return FALSE;
 
-        string feedback_text = I18n.T("You will %WILL_PERFORM% []%SELF%", ability_action);
+        string feedback_text = I18n.T(Tx.you_will_will_perform_self, ability_action);
         if (Dm.truthy(Dm.bitand(use_flags, CAN_USE_ON_SELF)))
             feedback_text = replacetext(feedback_text, "%SELF%", ".") as string;
         else
-            feedback_text = replacetext(feedback_text, "%SELF%", I18n.T(" [].", new_target.body)) as string;
+            feedback_text = replacetext(feedback_text, "%SELF%", I18n.T(Tx.text, new_target.body)) as string;
 
         if (target_role == new_target)
         {
             using_ability = FALSE;
             target_role = null;
-            feedback_text = replacetext(feedback_text, "%WILL_PERFORM%", I18n.T("not")) as string;
+            feedback_text = replacetext(feedback_text, "%WILL_PERFORM%", I18n.T(Tx.not)) as string;
         }
         else
         {
             using_ability = TRUE;
             target_role = new_target;
-            feedback_text = replacetext(feedback_text, "%WILL_PERFORM%", I18n.T("now")) as string;
+            feedback_text = replacetext(feedback_text, "%WILL_PERFORM%", I18n.T(Tx.now)) as string;
         }
 
         host_role.send_message_to_player(span_notice(feedback_text));

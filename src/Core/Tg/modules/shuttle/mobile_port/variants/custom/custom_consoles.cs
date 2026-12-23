@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_variants_custom_custom_consoles;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_machinery_computer_shuttle_custom_shuttle : obj_machine
     public virtual void on_loc_added_to_shuttle(turf source = null, obj_docking_port_mobile_custom port = null)
     {
         if (port == null)
-            Waiting.NoSleep(say(I18n.T("Cannot link to this kind of shuttle!")));
+            Waiting.NoSleep(say(I18n.T(Tx.cannot_link_to_this_kind_of_shuttle)));
         else
         {
             if (Dm.truthy(Waiting.NoSleep(connect_to_shuttle(TRUE, port))))
@@ -47,7 +48,7 @@ public partial class obj_machinery_computer_shuttle_custom_shuttle : obj_machine
         {
             if (Dm.truthy(custom_port.control_console?.resolve()))
             {
-                await say(I18n.T("Control console already present!"));
+                await say(I18n.T(Tx.control_console_already_present));
                 return FALSE;
             }
         }
@@ -93,7 +94,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_custo
     public virtual void on_loc_added_to_shuttle(turf source = null, obj_docking_port_mobile_custom port = null)
     {
         if (port == null)
-            Waiting.NoSleep(say(I18n.T("Cannot link to this kind of shuttle!")));
+            Waiting.NoSleep(say(I18n.T(Tx.cannot_link_to_this_kind_of_shuttle)));
         else
         {
             if (Dm.truthy(Waiting.NoSleep(connect_to_shuttle(TRUE, port))))
@@ -130,7 +131,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_custo
         {
             if (Dm.truthy(custom_port.navigation_console?.resolve()))
             {
-                await say(I18n.T("Navigation console already present!"));
+                await say(I18n.T(Tx.navigation_console_already_present));
                 return FALSE;
             }
         }
@@ -231,7 +232,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_custo
         obj_docking_port_mobile M = SSshuttle.getShuttle(shuttleId) as obj_docking_port_mobile;
         if (!Dm.eq(M?.mode, SHUTTLE_IDLE))
         {
-            to_chat(usr, span_warning(I18n.T("You cannot target locations while in transit.")));
+            to_chat(usr, span_warning(I18n.T(Tx.you_cannot_target_locations_while_in_tra)));
             return null;
         }
         return await base.placeLandingSpot();
@@ -257,7 +258,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_custo
     {
         if (!Dm.truthy(shuttleId))
         {
-            to_chat(user, span_warning(I18n.T("You must link the console to a shuttle first.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_link_the_console_to_a)));
             return null;
         }
         return await base.attack_hand(user, modifiers, __extra);

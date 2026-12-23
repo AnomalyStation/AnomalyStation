@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_style_style_meter;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_style_meter : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You feel like a <b>multitool</b> could be used on this.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_feel_like_a_multitool_could_be)));
         return dot;
     }
 
@@ -52,7 +53,7 @@ public partial class obj_item_style_meter : obj_item
         RegisterSignal(glasses, COMSIG_ATOM_EXAMINE, nameof(on_examine));
         RegisterSignal(glasses, COMSIG_CLICK_ALT, nameof(on_click_alt));
         RegisterSignal(glasses, COMSIG_ATOM_TOOL_ACT(TOOL_MULTITOOL), nameof(redirect_multitool));
-        user.balloon_alert(user, I18n.T("style meter attached"));
+        user.balloon_alert(user, I18n.T(Tx.style_meter_attached));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 30, TRUE);
 
         if (glasses.loc is mob_living_carbon_human human_wearer && human_wearer.glasses == glasses)
@@ -95,8 +96,8 @@ public partial class obj_item_style_meter : obj_item
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, span_notice(I18n.T("You feel like a <b>multitool</b> could be used on this.")));
-        Dm.append(ref examine_list, span_notice(I18n.T("<b>Alt-click</b> to remove the style meter.")));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_feel_like_a_multitool_could_be)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.alt_click_to_remove_the_style_meter)));
     }
 
     /// Signal proc to remove from glasses
@@ -124,7 +125,7 @@ public partial class obj_item_style_meter : obj_item
     public virtual object toggle_hack(mob_living user)
     {
         multitooled = Dm.truthy(multitooled) ? FALSE : TRUE;
-        user.balloon_alert(user, Dm.truthy(multitooled) ? I18n.T("meter hacked") : I18n.T("meter unhacked"));
+        user.balloon_alert(user, Dm.truthy(multitooled) ? I18n.T(Tx.meter_hacked) : I18n.T(Tx.meter_unhacked));
         if (style_meter != null)
             style_meter.multitooled = multitooled;
         return ITEM_INTERACT_SUCCESS;

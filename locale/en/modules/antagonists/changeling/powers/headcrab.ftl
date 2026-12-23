@@ -1,0 +1,12 @@
+are-we-sure-we-wish-to-destroy = Are we sure we wish to destroy our body and create a headslug?
+last-resort = Last Resort
+yes = Yes
+no = No
+s-body-begins-to-pulsate-and-swell = { $a1 }'s body begins to pulsate and swell unnaturally!
+s-body-ruptures-in-a-violent-explosion = { $a1 }'s body ruptures in a violent explosion of biomass!
+is-splattered-with-blood = { $a1 } is splattered with blood!
+youre-splattered-with-blood = You're splattered with blood!
+you-are-blinded-by-a-shower-of = You are blinded by a shower of blood!
+your-sensors-are-disabled-by-a-shower = Your sensors are disabled by a shower of blood!
+we-burst-out-of-the-remains-of = We burst out of the remains of our former body in a shower of gore!
+s-expanding-form-begins-crushing-the-sur = { $a1 }'s expanding form begins crushing the surrounding obstacles!

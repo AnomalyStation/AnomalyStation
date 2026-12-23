@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_gags_recolorable;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class datum_element_gags_recolorable : datum_element
     [SignalHandler]
     public virtual void on_examine(atom source = null, mob user = null, DmList examine_text = null)
     {
-        Dm.append(ref examine_text, span_notice(I18n.T("Now utilising PPP recolouring technology, capable of absorbing paint and pigments for changing its colours!")));
+        Dm.append(ref examine_text, span_notice(I18n.T(Tx.now_utilising_ppp_recolouring_technology)));
     }
 
     // tg: code/datums/elements/gags_recolorable.dm:15
@@ -44,12 +45,12 @@ public partial class datum_element_gags_recolorable : datum_element
 
         if (Dm.truthy(can.is_capped))
         {
-            user.balloon_alert(user, I18n.T("take the cap off first!"));
+            user.balloon_alert(user, I18n.T(Tx.take_the_cap_off_first));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(can.check_empty()))
         {
-            user.balloon_alert(user, I18n.T("empty!"));
+            user.balloon_alert(user, I18n.T(Tx.empty));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -99,7 +100,7 @@ public partial class datum_element_gags_recolorable : datum_element
         await can.use_charges();
         if (Dm.truthy(can.pre_noise))
         {
-            target.audible_message(span_hear(I18n.T("You hear spraying.")));
+            target.audible_message(span_hear(I18n.T(Tx.you_hear_spraying)));
             playsound(target.loc, Dm.resource("sound/effects/spray.ogg"), 5, TRUE, 5);
         }
 

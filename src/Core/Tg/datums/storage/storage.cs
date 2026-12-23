@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_storage_storage;
 
 namespace Anomaly.Core.Tg;
 
@@ -245,7 +246,7 @@ public partial class datum_storage : datum
             return;
 
         if (Dm.truthy(((DmList)href_list)["show_valid_pocket_items"]))
-            to_chat(user, span_notice(I18n.T("[] can hold: []", source, can_hold_description)));
+            to_chat(user, span_notice(I18n.T(Tx.can_hold, source, can_hold_description)));
     }
 
     // tg: code/datums/storage/storage.dm:303
@@ -254,7 +255,7 @@ public partial class datum_storage : datum
         if (can_hold_description == null)
             return;
 
-        Dm.append(examine_list, span_notice(I18n.T("You can examine this further to check what kind of extra items it can hold.")));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.you_can_examine_this_further_to_check)));
     }
 
     // tg: code/datums/storage/storage.dm:311
@@ -263,7 +264,7 @@ public partial class datum_storage : datum
         if (can_hold_description == null)
             return;
 
-        Dm.append(examine_list, span_notice(I18n.T("[] can hold: []", source, can_hold_description)));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.can_hold, source, can_hold_description)));
     }
 
     /**
@@ -318,7 +319,7 @@ public partial class datum_storage : datum
         {
             DmList desc = Dm.list();
             foreach (object valid_item in Dm.each(can_hold_list))
-                Dm.append(desc, I18n.T("\\a []", Dm.initial(valid_item, "name")));
+                Dm.append(desc, I18n.T(Tx.text, Dm.initial(valid_item, "name")));
             can_hold_description = Dm.text("\n\t[]", span_notice(desc.Join("\n\t")));
         }
     }
@@ -375,7 +376,7 @@ public partial class datum_storage : datum
         if (locked > Dm.num(force))
         {
             if (Dm.truthy(messages) && Dm.truthy(user))
-                user.balloon_alert(user, I18n.T("closed!"));
+                user.balloon_alert(user, I18n.T(Tx.closed));
             return FALSE;
         }
 
@@ -387,13 +388,13 @@ public partial class datum_storage : datum
             if (!Dm.truthy(is_type_in_typecache(to_insert, exception_hold)))
             {
                 if (Dm.truthy(messages) && Dm.truthy(user))
-                    user.balloon_alert(user, I18n.T("too big!"));
+                    user.balloon_alert(user, I18n.T(Tx.too_big));
                 return FALSE;
             }
             if (exception_max <= Dm.num(get_exception_count()))
             {
                 if (Dm.truthy(messages) && Dm.truthy(user))
-                    user.balloon_alert(user, I18n.T("no room!"));
+                    user.balloon_alert(user, I18n.T(Tx.no_room));
                 return FALSE;
             }
         }
@@ -401,21 +402,21 @@ public partial class datum_storage : datum
         if (real_location.contents.len >= max_slots)
         {
             if (Dm.truthy(messages) && Dm.truthy(user) && !Dm.truthy(silent_for_user))
-                user.balloon_alert(user, I18n.T("no room!"));
+                user.balloon_alert(user, I18n.T(Tx.no_room));
             return FALSE;
         }
 
         if (to_insert.w_class + Dm.num(get_total_weight()) > max_total_storage)
         {
             if (Dm.truthy(messages) && Dm.truthy(user) && !Dm.truthy(silent_for_user))
-                user.balloon_alert(user, I18n.T("no room!"));
+                user.balloon_alert(user, I18n.T(Tx.no_room));
             return FALSE;
         }
 
         if (Dm.truthy(to_insert.anchored))
         {
             if (Dm.truthy(messages) && Dm.truthy(user) && !Dm.truthy(silent_for_user))
-                user.balloon_alert(user, I18n.T("anchored!"));
+                user.balloon_alert(user, I18n.T(Tx.anchored));
             return FALSE;
         }
 
@@ -425,14 +426,14 @@ public partial class datum_storage : datum
         if (!can_hold_it || Dm.truthy(cant_hold_it) || trait_says_no)
         {
             if (Dm.truthy(messages) && Dm.truthy(user))
-                user.balloon_alert(user, I18n.T("can't hold!"));
+                user.balloon_alert(user, I18n.T(Tx.cant_hold));
             return FALSE;
         }
 
         if (HAS_TRAIT(to_insert, TRAIT_NODROP))
         {
             if (Dm.truthy(messages) && Dm.truthy(user))
-                user.balloon_alert(user, I18n.T("stuck on your hand!"));
+                user.balloon_alert(user, I18n.T(Tx.stuck_on_your_hand));
             return FALSE;
         }
 
@@ -441,7 +442,7 @@ public partial class datum_storage : datum
         if (Dm.truthy(bigger_fish) && bigger_fish.max_specific_storage < max_specific_storage)
         {
             if (Dm.truthy(messages) && Dm.truthy(user))
-                user.balloon_alert(user, I18n.T("[] is in the way!", LOWER_TEXT(parent.loc.name)));
+                user.balloon_alert(user, I18n.T(Tx.is_in_the_way, LOWER_TEXT(parent.loc.name)));
             return FALSE;
         }
 
@@ -452,7 +453,7 @@ public partial class datum_storage : datum
             if (Dm.truthy(smaller_fish) && !Dm.truthy(allow_big_nesting) && to_insert.w_class >= item_parent.w_class)
             {
                 if (Dm.truthy(messages) && Dm.truthy(user))
-                    user.balloon_alert(user, I18n.T("too big!"));
+                    user.balloon_alert(user, I18n.T(Tx.too_big));
                 return FALSE;
             }
         }
@@ -616,12 +617,12 @@ public partial class datum_storage : datum
             playsound(parent, rustle_sound, 50, rustle_vary, -5); // tg: code/datums/storage/storage.dm:602
 
         if (!Dm.truthy(silent_for_user))
-            to_chat(user, span_notice(I18n.T("You put [] []to [].", thing, insert_preposition, parent)));
+            to_chat(user, span_notice(I18n.T(Tx.you_put_to, thing, insert_preposition, parent)));
 
         foreach (mob viewing in Dm.each<mob>(oviewers(Dm.world.view, user)))
         {
             if (in_range(user, viewing) || (thing != null && Dm.num(thing.w_class) >= WEIGHT_CLASS_NORMAL))
-                viewing.show_message(span_notice(I18n.T("[] puts [] []to [].", user, thing, insert_preposition, parent)), MSG_VISUAL);
+                viewing.show_message(span_notice(I18n.T(Tx.puts_to, user, thing, insert_preposition, parent)), MSG_VISUAL);
         }
     }
 
@@ -843,7 +844,7 @@ public partial class datum_storage : datum
         float amount = Dm.length(pick_up);
         if (!Dm.truthy(amount))
         {
-            parent.balloon_alert(user, I18n.T("nothing to pick up!"));
+            parent.balloon_alert(user, I18n.T(Tx.nothing_to_pick_up));
             return;
         }
 
@@ -869,7 +870,7 @@ public partial class datum_storage : datum
                 animate_parent();
             if (Dm.truthy(do_rustle) && Dm.truthy(rustle_sound))
                 playsound(parent, rustle_sound, 50, TRUE, -5);
-            parent.balloon_alert(user, I18n.T("picked up"));
+            parent.balloon_alert(user, I18n.T(Tx.picked_up));
         }
     }
 
@@ -944,7 +945,7 @@ public partial class datum_storage : datum
     {
         if (Dm.truthy(locked))
         {
-            user.balloon_alert(user, I18n.T("closed!"));
+            user.balloon_alert(user, I18n.T(Tx.closed));
             return;
         }
         if (!Dm.truthy(await parent.IsReachableBy(user)) || !Dm.truthy(await dest_object.IsReachableBy(user)))
@@ -956,7 +957,7 @@ public partial class datum_storage : datum
         // Storage to storage transfer is instant
         if (dest_object.atom_storage != null)
         {
-            to_chat(user, span_notice(I18n.T("You dump the contents of [] into [].", parent, dest_object)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dump_the_contents_of_into, parent, dest_object)));
 
             if (Dm.truthy(do_rustle) && Dm.truthy(rustle_sound))
                 playsound(parent, rustle_sound, 50, TRUE, -5); // tg: code/datums/storage/storage.dm:873
@@ -970,7 +971,7 @@ public partial class datum_storage : datum
         }
 
         // Storage to loc transfer requires a do_after
-        to_chat(user, span_notice(I18n.T("You start dumping out the contents of [] onto []...", parent, dest_object)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_dumping_out_the_contents_of, parent, dest_object)));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: dest_object)))
             return;
 
@@ -1119,7 +1120,7 @@ public partial class datum_storage : datum
         if (Dm.truthy(locked))
         {
             if (!Dm.truthy(silent))
-                parent.balloon_alert(living_to_show, I18n.T("closed!"));
+                parent.balloon_alert(living_to_show, I18n.T(Tx.closed));
             return FALSE;
         }
 
@@ -1137,8 +1138,8 @@ public partial class datum_storage : datum
                 if (!Dm.truthy(silent))
                 {
                     living_to_show.visible_message(
-                        span_warning(I18n.T("[] draws [] from []!", living_to_show, to_remove, parent)),
-                        span_notice(I18n.T("You draw [] from [].", to_remove, parent))
+                        span_warning(I18n.T(Tx.draws_from, living_to_show, to_remove, parent)),
+                        span_notice(I18n.T(Tx.you_draw_from, to_remove, parent))
                     );
                 }
                 return TRUE;
@@ -1165,7 +1166,7 @@ public partial class datum_storage : datum
         if (!Dm.truthy(await to_show.put_in_hands(toremove)))
         {
             if (!Dm.truthy(silent))
-                toremove.balloon_alert(to_show, I18n.T("fumbled!"));
+                toremove.balloon_alert(to_show, I18n.T(Tx.fumbled));
             return TRUE;
         }
         return null;
@@ -1414,13 +1415,13 @@ public partial class datum_storage : datum
         switch (collection_mode)
         {
             case COLLECT_SAME:
-                parent.balloon_alert(user, I18n.T("will now only pick up a single type"));
+                parent.balloon_alert(user, I18n.T(Tx.will_now_only_pick_up_a_single));
                 break;
             case COLLECT_EVERYTHING:
-                parent.balloon_alert(user, I18n.T("will now pick up everything"));
+                parent.balloon_alert(user, I18n.T(Tx.will_now_pick_up_everything));
                 break;
             case COLLECT_ONE:
-                parent.balloon_alert(user, I18n.T("will now pick up one at a time"));
+                parent.balloon_alert(user, I18n.T(Tx.will_now_pick_up_one_at_a));
                 break;
         }
     }
@@ -1445,7 +1446,7 @@ public partial class datum_storage : datum
         if (!Dm.truthy(attempt_remove(changed, parent.drop_location() as atom)))
             return;
 
-        changed.visible_message(span_warning(I18n.T("[] falls out of []!", changed, parent)), vision_distance: COMBAT_MESSAGE_RANGE);
+        changed.visible_message(span_warning(I18n.T(Tx.falls_out_of, changed, parent)), vision_distance: COMBAT_MESSAGE_RANGE);
     }
 
     ///Assign a new value to the locked variable. If it's higher than NOT_LOCKED, close the UIs and update the appearance of the parent.
@@ -1472,7 +1473,7 @@ public partial class datum_storage : datum
         string path = DmTypes.PathOf(GetType()) ?? GetType().Name;
         Dm.Deferred("inert guard: " + path + " " + proc, "not ported yet: the storage type's own tg " + proc + " is not translated (D132, DV27)");
         if (user != null && parent != null)
-            parent.balloon_alert(user, I18n.T("not ported yet"));
+            parent.balloon_alert(user, I18n.T(Tx.not_ported_yet));
         return true;
     }
 

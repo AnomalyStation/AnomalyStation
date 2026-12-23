@@ -12,6 +12,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_prisoner_gulag_teleporter;
 
 namespace Anomaly.Core.Tg;
 
@@ -131,7 +132,7 @@ public partial class obj_machinery_computer_prisoner_gulag_teleporter_computer :
             playsound(this, Dm.resource("sound/machines/terminal/terminal_prompt_confirm.ogg"), 50, FALSE);
         if (!Dm.truthy(await allowed__proc(usr)))
         {
-            to_chat(usr, span_warning(I18n.T("Access denied.")));
+            to_chat(usr, span_warning(I18n.T(Tx.access_denied)));
             return dot;
         }
         switch (Dm.str(action))
@@ -163,7 +164,7 @@ public partial class obj_machinery_computer_prisoner_gulag_teleporter_computer :
             case "toggle_open":
                 if (Dm.truthy(teleporter.locked))
                 {
-                    to_chat(usr, span_alert(I18n.T("The teleporter must be unlocked first.")));
+                    to_chat(usr, span_alert(I18n.T(Tx.the_teleporter_must_be_unlocked_first)));
                     return dot;
                 }
                 await teleporter.toggle_open();
@@ -171,7 +172,7 @@ public partial class obj_machinery_computer_prisoner_gulag_teleporter_computer :
             case "teleporter_lock":
                 if (Dm.truthy(teleporter.state_open))
                 {
-                    to_chat(usr, span_alert(I18n.T("The teleporter must be closed first.")));
+                    to_chat(usr, span_alert(I18n.T(Tx.the_teleporter_must_be_closed_first)));
                     return dot;
                 }
                 teleporter.locked = Dm.num(!Dm.truthy(teleporter.locked));
@@ -214,7 +215,7 @@ public partial class obj_machinery_computer_prisoner_gulag_teleporter_computer :
     {
         if (contained_id == null) //incase the ID was removed after the transfer timer was set.
         {
-            await say(I18n.T("Warning: Unable to transfer prisoner without a valid Prisoner ID inserted!"));
+            await say(I18n.T(Tx.warning_unable_to_transfer_prisoner_with));
             return;
         }
         bool id_goal_not_set = false;
@@ -222,7 +223,7 @@ public partial class obj_machinery_computer_prisoner_gulag_teleporter_computer :
         {
             id_goal_not_set = true;
             contained_id.goal = default_goal;
-            await say(I18n.T("[]'s ID card goal defaulting to [] points.", contained_id, contained_id.goal));
+            await say(I18n.T(Tx.s_id_card_goal_defaulting_to_points, contained_id, contained_id.goal));
         }
         user.log_message(Dm.text("teleported [] to the Labor Camp [] for [][] points.", key_name(prisoner), COORD(beacon), id_goal_not_set ? "default goal of " : "", contained_id.goal), LOG_GAME);
         prisoner.log_message(Dm.text("teleported to Labor Camp [] by [] for [][] points.", COORD(beacon), key_name(user), id_goal_not_set ? "default goal of " : "", contained_id.goal), LOG_GAME, log_globally: FALSE);
@@ -230,7 +231,7 @@ public partial class obj_machinery_computer_prisoner_gulag_teleporter_computer :
         playsound(this, Dm.resource("sound/items/weapons/emitter.ogg"), 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         await prisoner.forceMove(get_turf(beacon));
         await prisoner.Paralyze(40); // small travel dizziness
-        to_chat(prisoner, span_warning(I18n.T("The teleportation makes you a little dizzy.")));
+        to_chat(prisoner, span_warning(I18n.T(Tx.the_teleportation_makes_you_a_little_diz)));
         Dm.@new<obj_effect_particle_effect_sparks>(get_turf(prisoner));
         playsound(this, SFX_PORTAL_ENTER, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         if (Dm.truthy(teleporter.locked))

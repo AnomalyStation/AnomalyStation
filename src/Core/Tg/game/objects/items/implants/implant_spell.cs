@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant_spell;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class obj_item_implant_spell : obj_item_implant
         if (Dm.truthy(make_robeless) && Dm.truthy(Dm.bitand(spell_to_give.spell_requirements, SPELL_REQUIRES_WIZARD_GARB)))
             spell_to_give.spell_requirements = Dm.num(Dm.bitand(spell_to_give.spell_requirements, ~SPELL_REQUIRES_WIZARD_GARB));
 
-        implant_info = I18n.T("Automatically activates upon implantation. Allows an implantee to cast [], []", spell_to_give, Dm.truthy(make_robeless) ? I18n.T(", without needing appropriate wizard garb") : I18n.T(" if dressed in appropriate garb")) + ".";
+        implant_info = I18n.T(Tx.automatically_activates_upon_implantatio, spell_to_give, Dm.truthy(make_robeless) ? I18n.T(Tx.without_needing_appropriate_wizard_garb) : I18n.T(Tx.if_dressed_in_appropriate_garb)) + ".";
         return dot;
     }
 
@@ -67,7 +68,7 @@ public partial class obj_item_implant_spell : obj_item_implant
         {
             await spell_to_give.Remove(source);
             if (source.stat != DEAD && !Dm.truthy(silent))
-                to_chat(source, span_boldnotice(I18n.T("The knowledge of how to cast [] slips out from your mind.", spell_to_give)));
+                to_chat(source, span_boldnotice(I18n.T(Tx.the_knowledge_of_how_to_cast_slips, spell_to_give)));
         }
         return TRUE;
     }

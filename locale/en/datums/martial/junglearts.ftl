@@ -1,0 +1,12 @@
+s-tail-down-to-the-ground = { $a1 }'s tail { $a2 } { $a3 } down to the ground!
+your-body-twists-as-youre-to-the = Your body twists as you're { $a1 } to the ground by { $a2 }'s tail!
+you-hear-a-snap-followed-by-a = You hear a snap, followed by a thud!
+you-latch-your-tail-to-them-to = You latch your tail to { $a1 }, { $a2 } them to the ground!
+s-tail-in-one-quick-motion = { $a1 }'s tail { $a2 } { $a3 } in one quick motion!
+you-feel-a-sharp-sting-as-youre = You feel a sharp sting as you're { $a1 } by { $a2 }!
+you-hear-a-sharp-whipping-noise = You hear a sharp whipping noise!
+in-one-motion-you-quickly = In one motion, you { $a1 } { $a2 } quickly!
+s-violently = { $a1 } { $a2 }s { $a3 } violently!
+youre-viciously-ed-by = You're viciously { $a1 }ed by { $a2 }!
+you-hear-a-violent-gnawing-sound = You hear a violent gnawing sound!
+you-with-vicious-force = You { $a1 } { $a2 } with vicious force!

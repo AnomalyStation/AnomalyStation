@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_spider_spider_abilities_web;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,25 +42,25 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web : datum_action_c
         if (Dm.truthy(DOING_INTERACTION(owner, DOAFTER_SOURCE_SPIDER)))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("busy!"));
+                owner.balloon_alert(owner, I18n.T(Tx.busy));
             return FALSE;
         }
         if (!isturf(owner.loc))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("invalid location!"));
+                owner.balloon_alert(owner, I18n.T(Tx.invalid_location));
             return FALSE;
         }
         if (HAS_TRAIT(owner.loc, TRAIT_SPINNING_WEB_TURF))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("already being webbed!"));
+                owner.balloon_alert(owner, I18n.T(Tx.already_being_webbed));
             return FALSE;
         }
         if (Dm.truthy(obstructed_by_other_web()))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("already webbed!"));
+                owner.balloon_alert(owner, I18n.T(Tx.already_webbed));
             return FALSE;
         }
         return TRUE;
@@ -79,14 +80,14 @@ public partial class datum_action_cooldown_mob_cooldown_lay_web : datum_action_c
         turf spider_turf = get_turf(owner);
         obj_structure_spider_stickyweb web = Dm.locate_type(typeof(obj_structure_spider_stickyweb), spider_turf) as obj_structure_spider_stickyweb;
         if (web != null)
-            owner.balloon_alert_to_viewers(I18n.T("sealing web..."));
+            owner.balloon_alert_to_viewers(I18n.T(Tx.sealing_web));
         else
-            owner.balloon_alert_to_viewers(I18n.T("spinning web..."));
+            owner.balloon_alert_to_viewers(I18n.T(Tx.spinning_web));
         ADD_TRAIT(spider_turf, TRAIT_SPINNING_WEB_TURF, REF(this));
         if (Dm.truthy(await do_after(owner, webbing_time, target: spider_turf, interaction_key: DOAFTER_SOURCE_SPIDER)) && owner.loc == spider_turf)
             plant_web(spider_turf, web);
         else
-            owner?.balloon_alert(owner, I18n.T("interrupted!")); // Null check because we might have been interrupted via being disintegrated
+            owner?.balloon_alert(owner, I18n.T(Tx.interrupted)); // Null check because we might have been interrupted via being disintegrated
         REMOVE_TRAIT(spider_turf, TRAIT_SPINNING_WEB_TURF, REF(this));
         await build_all_button_icons();
         return dot;
@@ -200,7 +201,7 @@ public partial class datum_action_cooldown_mob_cooldown_web_effigy : datum_actio
         if (!isturf(owner.loc))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("invalid location!"));
+                owner.balloon_alert(owner, I18n.T(Tx.invalid_location));
             return FALSE;
         }
         return TRUE;

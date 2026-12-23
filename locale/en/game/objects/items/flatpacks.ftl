@@ -1,0 +1,11 @@
+flatpack = flatpack ({ $a1 })
+you-cant-deploy-while-holding-it-in = You can't deploy while holding it in your hand.
+cant-deploy-in-this-location = Can't deploy in this location
+no-space-for-deployment = No space for deployment
+must-deploy-on-the-floor = must deploy on the floor
+cant-deploy-here = can't deploy here
+no-space-for-deployment-2 = no space for deployment
+deploying = deploying!
+deploys = { $a1 } deploys!
+from-bottom-to-top-this-cart-contains = From bottom to top, this cart contains:
+full = full!

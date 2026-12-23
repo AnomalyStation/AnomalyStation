@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_port_gen;
 
 namespace Anomaly.Core.Tg;
 
@@ -145,7 +146,7 @@ public partial class obj_machinery_power_port_gen : obj_machinery_power
             return NONE;
         toggle_panel_open();
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You [] the access panel.", Dm.truthy(panel_open) ? I18n.T("open") : I18n.T("close"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_access_panel, Dm.truthy(panel_open) ? I18n.T(Tx.open) : I18n.T(Tx.close))));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -157,12 +158,12 @@ public partial class obj_machinery_power_port_gen : obj_machinery_power
         if (!Dm.truthy(anchored) && !Dm.truthy(isinspace()))
         {
             await set_anchored(TRUE);
-            to_chat(user, span_notice(I18n.T("You secure the generator to the floor.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_secure_the_generator_to_the_floor)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         await set_anchored(FALSE);
-        to_chat(user, span_notice(I18n.T("You unsecure the generator from the floor.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_unsecure_the_generator_from_the_floo)));
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -221,9 +222,9 @@ public partial class obj_machinery_power_port_gen_pacman : obj_machinery_power_p
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The generator has [] units of [] fuel left, producing [].", sheets, sheet_name, display_power(power_gen))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_generator_has_units_of_fuel_left, sheets, sheet_name, display_power(power_gen))));
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It is anchored to the ground.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_anchored_to_the_ground)));
         return dot;
     }
 
@@ -323,10 +324,10 @@ public partial class obj_machinery_power_port_gen_pacman : obj_machinery_power_p
         float amount = min((max_sheets - Dm.num(sheets)), Dm.num(addstack.amount));
         if (amount < 1)
         {
-            to_chat(user, span_notice(I18n.T("\\The [] is full!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_full, this)));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You add [] sheets to \\the [].", amount, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_sheets_to, amount, this)));
         sheets += amount;
         await addstack.use(amount);
         return ITEM_INTERACT_SUCCESS;
@@ -338,7 +339,7 @@ public partial class obj_machinery_power_port_gen_pacman : obj_machinery_power_p
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         Dm.combine(ref obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("maximum power output unlocked"));
+        balloon_alert(user, I18n.T(Tx.maximum_power_output_unlocked));
         await emp_act(EMP_HEAVY);
         return TRUE;
     }

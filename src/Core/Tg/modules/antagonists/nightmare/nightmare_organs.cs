@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nightmare_nightmare_organs;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_organ_brain_shadow_nightmare : obj_item_organ_brai
         if (!Dm.eq(((datum_species)brain_owner.dna.species).id, SPECIES_NIGHTMARE))
         {
             brain_owner.set_species(typeof(datum_species_shadow_nightmare), null, null, FALSE);
-            visible_message(span_warning(I18n.T("[] thrashes as [] takes root in [] body!", brain_owner, this, brain_owner.p_their())));
+            visible_message(span_warning(I18n.T(Tx.thrashes_as_takes_root_in_body, brain_owner, this, brain_owner.p_their())));
         }
 
         our_jaunt = Dm.@new<datum_action_cooldown_spell_jaunt_shadow_walk>(brain_owner) as datum_action_cooldown_spell_jaunt_shadow_walk;
@@ -91,8 +92,8 @@ public partial class datum_status_effect_shadow_nightmare : datum_status_effect_
     public virtual object dodge_bullets(mob_living_carbon_human source = null, obj_projectile hitting_projectile = null, object def_zone = null)
     {
         source.visible_message(
-            span_danger(I18n.T("[] dances in the shadows, evading []!", source, hitting_projectile)),
-            span_danger(I18n.T("You evade [] with the cover of darkness!", hitting_projectile)));
+            span_danger(I18n.T(Tx.dances_in_the_shadows_evading, source, hitting_projectile)),
+            span_danger(I18n.T(Tx.you_evade_with_the_cover_of_darkness, hitting_projectile)));
         playsound(source, SFX_BULLET_MISS, 75, TRUE);
         return COMPONENT_BULLET_PIERCED;
     }
@@ -118,13 +119,13 @@ public partial class obj_item_organ_heart_nightmare : obj_item_organ_heart
         if (M != user)
             return await base.attack__proc(M, user_living, modifiers, attack_modifiers, __extra);
         user.visible_message(
-            span_warning(I18n.T("[] raises [] to [] mouth and tears into it with [] teeth!", user, this, user.p_their(), user.p_their())),
-            span_danger(I18n.T("[] feels unnaturally cold in your hands. You raise [] to your mouth and devour it!", this, this)));
+            span_warning(I18n.T(Tx.raises_to_mouth_and_tears_into_it, user, this, user.p_their(), user.p_their())),
+            span_danger(I18n.T(Tx.feels_unnaturally_cold_in_your_hands_you, this, this)));
         playsound(user, Dm.resource("sound/effects/magic/demon_consume.ogg"), 50, TRUE);
 
         user.visible_message(
-            span_warning(I18n.T("Blood erupts from []'s arm as it reforms into a weapon!", user)),
-            span_userdanger(I18n.T("Icy blood pumps through your veins as your arm reforms itself!")));
+            span_warning(I18n.T(Tx.blood_erupts_from_s_arm_as_it, user)),
+            span_userdanger(I18n.T(Tx.icy_blood_pumps_through_your_veins_as)));
         await user.temporarilyRemoveItemFromInventory(this, TRUE);
         await Insert(user);
         return null;
@@ -150,7 +151,7 @@ public partial class obj_item_organ_heart_nightmare : obj_item_organ_heart
         respawn_progress = 0;
         if (blade_item != null && !Dm.eq(special, HEART_SPECIAL_SHADOWIFY))
         {
-            heart_owner.visible_message(span_warning(I18n.T("\\The [] disintegrates!", blade_item)));
+            heart_owner.visible_message(span_warning(I18n.T(Tx.disintegrates, blade_item)));
             QDEL_NULL(ref blade_item);
         }
     }
@@ -196,10 +197,10 @@ public partial class obj_item_organ_heart_nightmare : obj_item_organ_heart
             await Remove(owner, HEART_SPECIAL_SHADOWIFY);
             old_owner.set_species(typeof(datum_species_shadow));
             await Insert(old_owner, HEART_SPECIAL_SHADOWIFY);
-            to_chat(owner, span_userdanger(I18n.T("You feel the shadows invade your skin, leaping into the center of your chest! You're alive!")));
+            to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_the_shadows_invade_your_skin)));
             Dm.output_to(owner, sound(Dm.resource("sound/effects/ghost.ogg"))); // SEND_SOUND
         }
-        owner.visible_message(span_warning(I18n.T("[] staggers to [] feet!", owner, owner.p_their())));
+        owner.visible_message(span_warning(I18n.T(Tx.staggers_to_feet, owner, owner.p_their())));
         playsound(owner, Dm.resource("sound/effects/hallucinations/far_noise.ogg"), 50, TRUE);
         respawn_progress = 0;
     }

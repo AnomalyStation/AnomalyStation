@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_datums_cult_team;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class datum_team_cult : datum_team
                 if (mind.current != null)
                 {
                     Dm.output_to(mind.current, sound(Dm.resource("sound/music/antag/bloodcult/bloodcult_eyes.ogg"))); // SEND_SOUND
-                    to_chat(mind.current, span_cult_large(span_warning(I18n.T("The veil weakens as your cult grows, your eyes begin to glow..."))));
+                    to_chat(mind.current, span_cult_large(span_warning(I18n.T(Tx.the_veil_weakens_as_your_cult_grows))));
                     await mind.current.AddElement(typeof(datum_element_cult_eyes));
                 }
             }
@@ -59,7 +60,7 @@ public partial class datum_team_cult : datum_team
                 if (mind.current != null)
                 {
                     Dm.output_to(mind.current, sound(Dm.resource("sound/music/antag/bloodcult/bloodcult_halos.ogg"))); // SEND_SOUND
-                    to_chat(mind.current, span_cult_large(span_warning(I18n.T("Your cult is ascendant and the red harvest approaches - you cannot hide your true nature for much longer!!"))));
+                    to_chat(mind.current, span_cult_large(span_warning(I18n.T(Tx.your_cult_is_ascendant_and_the_red))));
                     await (mind.current as mob_living).apply_status_effect(typeof(datum_status_effect_cult_halo));
                 }
             }
@@ -223,9 +224,9 @@ public partial class datum_team_cult : datum_team
                 continue;
 
             if (QDELETED(blood_target))
-                to_chat(cultist.current, span_bold(span_cult_large(I18n.T("The blood mark's target is lost!"))));
+                to_chat(cultist.current, span_bold(span_cult_large(I18n.T(Tx.the_blood_marks_target_is_lost))));
             else
-                to_chat(cultist.current, span_bold(span_cult_large(I18n.T("The blood mark has expired!"))));
+                to_chat(cultist.current, span_bold(span_cult_large(I18n.T(Tx.the_blood_mark_has_expired))));
             Dm.remove(cultist.current.client.images, blood_target_image);
         }
 

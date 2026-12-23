@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_perceptomatrix;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class obj_item_clothing_head_helmet_perceptomatrix : obj_item_clo
     {
         if (!Dm.truthy(core_installed) && Dm.eq(spell.school, SCHOOL_PSYCHIC))
         {
-            to_chat(caster, span_warning(I18n.T("You can't zap minds through []'s shielding without a core installed!", this)));
+            to_chat(caster, span_warning(I18n.T(Tx.you_cant_zap_minds_through_s_shielding, this)));
             return SPELL_CANCEL_CAST;
         }
         return null;
@@ -106,7 +107,7 @@ public partial class obj_item_clothing_head_helmet_perceptomatrix : obj_item_clo
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!Dm.truthy(core_installed))
-            Dm.append(ref dot, span_warning(I18n.T("It requires a hallucination anomaly core in order to function.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_requires_a_hallucination_anomaly_core)));
         return dot;
     }
 
@@ -157,8 +158,8 @@ public partial class datum_action_cooldown_spell_pointed_percept_hallucination :
     public virtual async DmTask blows_up_pancakes_with_mind(obj_item_food_pancakes pancakes = null)
     {
         owner.visible_message(
-            span_userdanger(I18n.T("[] blows up [] with [] mind!", owner, pancakes, owner.p_their())),
-            span_userdanger(I18n.T("You blow up [] with your mind!", pancakes))
+            span_userdanger(I18n.T(Tx.blows_up_with_mind, owner, pancakes, owner.p_their())),
+            span_userdanger(I18n.T(Tx.you_blow_up_with_your_mind, pancakes))
         );
 
         foreach (mob chef in Dm.each_cast<mob>(get_hearers_in_view(7, pancakes)))
@@ -211,12 +212,12 @@ public partial class datum_action_cooldown_spell_pointed_percept_hallucination :
         mob_living_carbon_human target = cast_on as mob_living_carbon_human;
         if (Dm.truthy(target.can_block_magic(antimagic_flags)))
         {
-            to_chat(target, span_notice(I18n.T("You feel psychic energies reflecting off you.")));
-            to_chat(owner, span_warning(I18n.T("[] deflects the energy!", target)));
+            to_chat(target, span_notice(I18n.T(Tx.you_feel_psychic_energies_reflecting_off)));
+            to_chat(owner, span_warning(I18n.T(Tx.deflects_the_energy, target)));
             return dot;
         }
 
-        to_chat(target, span_warning(I18n.T("Your brain feels like it's on fire!")));
+        to_chat(target, span_warning(I18n.T(Tx.your_brain_feels_like_its_on_fire)));
         await target.emote("scream");
         await target.set_eye_blur_if_lower(eye_blur_duration);
         await target.adjust_staggered(stagger_duration);

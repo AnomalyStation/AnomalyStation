@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_skills_fishing;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,10 +24,10 @@ public partial class datum_skill_fishing : datum_skill
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        levelUpMessages[SKILL_LEVEL_NOVICE] = span_nicegreen(I18n.T("I'm starting to figure out what [] really is! I can guess a fish size and weight at a glance.", name));
-        levelUpMessages[SKILL_LEVEL_APPRENTICE] = span_nicegreen(I18n.T("I'm getting a little better at []! I can tell if a fish is hungry, dying and otherwise.", name));
-        levelUpMessages[SKILL_LEVEL_JOURNEYMAN] = span_nicegreen(I18n.T("I feel like I've become quite proficient at []! I can tell what fishes I can catch at any given fishing spot.", name));
-        levelUpMessages[SKILL_LEVEL_MASTER] = span_nicegreen(I18n.T("I've begun to truly understand the surprising depth behind []. As a master [], I can guess what I'm going to catch now!", name, title));
+        levelUpMessages[SKILL_LEVEL_NOVICE] = span_nicegreen(I18n.T(Tx.im_starting_to_figure_out_what_really, name));
+        levelUpMessages[SKILL_LEVEL_APPRENTICE] = span_nicegreen(I18n.T(Tx.im_getting_a_little_better_at_i, name));
+        levelUpMessages[SKILL_LEVEL_JOURNEYMAN] = span_nicegreen(I18n.T(Tx.i_feel_like_ive_become_quite_proficient, name));
+        levelUpMessages[SKILL_LEVEL_MASTER] = span_nicegreen(I18n.T(Tx.ive_begun_to_truly_understand_the_surpri, name, title));
     }
 
     // tg: code/datums/skills/fishing.dm:19

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_computers_item_disks_virus_disk;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,12 +25,12 @@ public partial class obj_item_disk_computer_virus : obj_item_disk_computer
     {
         if (charges <= 0)
         {
-            to_chat(user, span_notice(I18n.T("ERROR: Out of charges.")));
+            to_chat(user, span_notice(I18n.T(Tx.error_out_of_charges)));
             return FALSE;
         }
         if (target == null)
         {
-            to_chat(user, span_notice(I18n.T("ERROR: Could not find device.")));
+            to_chat(user, span_notice(I18n.T(Tx.error_could_not_find_device)));
             return FALSE;
         }
         return TRUE;
@@ -51,7 +52,7 @@ public partial class obj_item_disk_computer_virus_clown : obj_item_disk_computer
         if (!Dm.truthy(dot))
             return FALSE;
 
-        user.show_message(span_notice(I18n.T("Success!")));
+        user.show_message(span_notice(I18n.T(Tx.success)));
         charges--;
         target.honkvirus_amount = rand(15, 25);
         return TRUE;
@@ -75,7 +76,7 @@ public partial class obj_item_disk_computer_virus_mime : obj_item_disk_computer_
         datum_computer_file_program_messenger app = Dm.locate<datum_computer_file_program_messenger>(target.stored_files);
         if (app == null)
             return FALSE;
-        user.show_message(span_notice(I18n.T("Success!")));
+        user.show_message(span_notice(I18n.T(Tx.success)));
         charges--;
         app.alert_silenced = TRUE;
         app.ringtone = "";
@@ -100,7 +101,7 @@ public partial class obj_item_disk_computer_virus_detomatix : obj_item_disk_comp
         float difficulty = Dm.num(target.get_detomatix_difficulty());
         if (Dm.truthy(Dm.bitand(Dm.num(target.SEND_SIGNAL(COMSIG_TABLET_CHECK_DETONATE, Dm.list(target))), COMPONENT_TABLET_NO_DETONATE)) || prob(difficulty * 15))
         {
-            user.show_message(span_danger(I18n.T("ERROR: Target could not be bombed.")), MSG_VISUAL);
+            user.show_message(span_danger(I18n.T(Tx.error_target_could_not_be_bombed)), MSG_VISUAL);
             charges--;
             return null;
         }
@@ -119,7 +120,7 @@ public partial class obj_item_disk_computer_virus_detomatix : obj_item_disk_comp
         if (app == null || charges <= 0 || !Dm.truthy(await app.send_rigged_message(user, message, Dm.list(target_app), fakename, fakejob, attach_fake_photo ? TRUE : FALSE)))
             return FALSE;
         charges--;
-        user.show_message(span_notice(I18n.T("Success!")));
+        user.show_message(span_notice(I18n.T(Tx.success)));
         object reference = REF(this);
         target.add_traits(Dm.list(TRAIT_PDA_CAN_EXPLODE, TRAIT_PDA_MESSAGE_MENU_RIGGED), reference);
         _addtimer(TRAIT_CALLBACK_REMOVE(target, TRAIT_PDA_MESSAGE_MENU_RIGGED, reference), 10 * SECONDS, file: "code/modules/modular_computers/computers/item/disks/virus_disk.dm", line: 95);
@@ -144,12 +145,12 @@ public partial class obj_item_disk_computer_virus_frame : obj_item_disk_computer
 
         if (charges == 0)
         {
-            to_chat(user, span_notice(I18n.T("[] is out of charges, it's refusing to accept [].", this, tool)));
+            to_chat(user, span_notice(I18n.T(Tx.is_out_of_charges_its_refusing_to, this, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         telecrystals += Dm.num(telecrystal_stack.amount);
-        to_chat(user, span_notice(I18n.T("You slot [] into []. The next time it's used, it will also give telecrystals.", telecrystal_stack, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_slot_into_the_next_time_its, telecrystal_stack, this)));
         await telecrystal_stack.use(telecrystal_stack.amount);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -163,7 +164,7 @@ public partial class obj_item_disk_computer_virus_frame : obj_item_disk_computer
 
         charges--;
         string unlock_code = Dm.text("[] []", rand(100, 999), pick(GLOB.phonetic_alphabet));
-        to_chat(user, span_notice(I18n.T("Success! The unlock code to the target is: []", unlock_code)));
+        to_chat(user, span_notice(I18n.T(Tx.success_the_unlock_code_to_the_target, unlock_code)));
         datum_component_uplink hidden_uplink = target.GetComponent(typeof(datum_component_uplink)) as datum_component_uplink;
         if (hidden_uplink == null)
         {

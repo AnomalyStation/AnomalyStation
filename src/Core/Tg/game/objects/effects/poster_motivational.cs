@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_poster_motivational;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,15 +39,15 @@ public partial class obj_item_poster_quirk : obj_item_poster
     {
         if (!Dm.truthy(user.is_antag()) || !HAS_TRAIT(user, TRAIT_POSTERBOY) || !istype(tool, typeof(obj_item_toy_crayon)))
             return NONE;
-        balloon_alert(user, I18n.T("converting poster..."));
+        balloon_alert(user, I18n.T(Tx.converting_poster));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, user)))
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
             return ITEM_INTERACT_BLOCKING;
         }
         var quirkspawn = Dm.@new<obj_item_poster_traitor>(get_turf(this));
         await user.put_in_hands(quirkspawn);
-        to_chat(user, span_notice(I18n.T("You have converted one of your posters!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_have_converted_one_of_your_posters)));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -57,7 +58,7 @@ public partial class obj_item_poster_quirk : obj_item_poster
     {
         if (!Dm.truthy(user.is_antag()) || !HAS_TRAIT(user, TRAIT_POSTERBOY) || !istype(held_item, typeof(obj_item_toy_crayon)))
             return NONE;
-        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Turn into Demoralizing Poster");
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.turn_into_demoralizing_poster);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 }
@@ -156,7 +157,7 @@ public partial class datum_proximity_monitor_advanced_quirk_posters : datum_prox
         object viewer_department = viewer.mind.assigned_role.paycheck_department;
         if (!Dm.eq(department, NONE) && !Dm.eq(viewer_department, department))
             return;
-        to_chat(viewer, span_notice(I18n.T("Wow, great poster!")));
+        to_chat(viewer, span_notice(I18n.T(Tx.wow_great_poster)));
         Waiting.NoSleep(viewer.add_mood_event(obj_item_poster_quirk.POSTER_MOOD_CAT, typeof(datum_mood_event_poster_mood)));
     }
 }

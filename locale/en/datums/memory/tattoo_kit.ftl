@@ -1,0 +1,13 @@
+refill = Refill
+this-kit-has-no-uses-left = This kit has no uses left!
+this-kit-has-enough-ink-for-use = This kit has enough ink for { $a1 } use\s.
+you-can-use-a-toner-cartridge-to = You can use a toner cartridge to refill this.
+none-left = none left!
+already-full = already full!
+added-tattoo-ink = added tattoo ink
+not-enough-ink = not enough ink!
+nothing-memorable-to-engrave = nothing memorable to engrave!
+no-limb-to-tattoo = no limb to tattoo!
+bodypart-already-tattooed = bodypart already tattooed!
+bodypart-cannot-be-tattooed = bodypart cannot be tattooed!
+begins-to-tattoo-something-onto-of = { $a1 } begins to tattoo something onto { $a2 } of { $a3 }...

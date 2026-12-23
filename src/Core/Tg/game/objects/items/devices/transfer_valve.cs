@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_transfer_valve;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,17 +41,17 @@ public partial class obj_item_transfer_valve : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (tank_one != null)
-            Dm.append(ref dot, span_notice(I18n.T("A [] is attached to the primary port.", tank_one)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_is_attached_to_the_primary_port, tank_one)));
         if (tank_two != null)
-            Dm.append(ref dot, span_notice(I18n.T("A [] is attached to the secondary port.", tank_two)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_is_attached_to_the_secondary_port, tank_two)));
         if (tank_one == null || tank_two == null)
-            Dm.append(ref dot, span_notice(I18n.T("You could attach a gas tank onto the open port.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_attach_a_gas_tank_onto)));
         if (attached_device != null)
-            Dm.append(ref dot, span_notice(I18n.T("A [] is attached to the fuse input.", attached_device)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_is_attached_to_the_fuse_input, attached_device)));
         if (Dm.truthy(wired))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It looks like some nutjob added makeshift backpack straps with []...", EXAMINE_HINT("wires"))));
-            Dm.append(ref dot, span_notice(I18n.T("You could cut off the straps with [].", EXAMINE_HINT(TOOL_WIRECUTTER))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_some_nutjob_added_makeshif, EXAMINE_HINT("wires"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_cut_off_the_straps_with, EXAMINE_HINT(TOOL_WIRECUTTER))));
         }
         return dot;
     }
@@ -62,12 +63,12 @@ public partial class obj_item_transfer_valve : obj_item
 
         if (tank_one != null || tank_two != null)
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Remove []", (object)tank_one ?? tank_two);
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.remove, (object)tank_one ?? tank_two);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
         if (held_item != null && Dm.truthy(is_type_in_list(held_item, Dm.list(typeof(obj_item_tank), typeof(obj_item_assembly)))))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach []", held_item);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attach, held_item);
             dot = CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -81,7 +82,7 @@ public partial class obj_item_transfer_valve : obj_item
         {
             if (chair.bell_attached == null)
             {
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach TTV to wheelchair.");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attach_ttv_to_wheelchair);
                 return CONTEXTUAL_SCREENTIP_SET;
             }
         }
@@ -140,10 +141,10 @@ public partial class obj_item_transfer_valve : obj_item
 
             if (chair.bomb_attached != null)
             {
-                user.balloon_alert(user, I18n.T("already has a TTV!"));
+                user.balloon_alert(user, I18n.T(Tx.already_has_a_ttv));
                 return ITEM_INTERACT_FAILURE;
             }
-            user.balloon_alert(user, I18n.T("attaching TTV..."));
+            user.balloon_alert(user, I18n.T(Tx.attaching_ttv));
             if (!Dm.truthy(await do_after(user, 0.5f * SECONDS, target: chair)))
                 return ITEM_INTERACT_FAILURE;
 
@@ -189,11 +190,11 @@ public partial class obj_item_transfer_valve : obj_item
         {
             if (Dm.num(coil.get_amount()) < 15)
             {
-                to_chat(user, span_warning(I18n.T("You need fifteen lengths of coil for this!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_fifteen_lengths_of_coil_for)));
                 return ITEM_INTERACT_BLOCKING;
             }
             await coil.use(15);
-            to_chat(user, span_notice(I18n.T("You add some cables, not being really sure why. Looks like <i>backpack</i> straps.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_add_some_cables_not_being_really)));
             wired = TRUE;
             slot_flags = Dm.num(Dm.bitor(slot_flags, ITEM_SLOT_BACK));
             update_appearance();
@@ -209,7 +210,7 @@ public partial class obj_item_transfer_valve : obj_item
         if (!Dm.truthy(wired))
             return ITEM_INTERACT_SKIP_TO_ATTACK;
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You remove the cables.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_cables)));
         wired = FALSE;
         slot_flags = Dm.num(Dm.bitand(slot_flags, ~ITEM_SLOT_BACK));
         await forceMove(drop_location() as atom);
@@ -226,18 +227,18 @@ public partial class obj_item_transfer_valve : obj_item
             if (!Dm.truthy(await user.transferItemToLoc(new_tank, this)))
                 return FALSE;
             tank_one = new_tank;
-            to_chat(user, span_notice(I18n.T("You attach the [] to the transfer valve's primary port.", new_tank)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attach_the_to_the_transfer_valves, new_tank)));
         }
         else if (tank_two == null)
         {
             if (!Dm.truthy(await user.transferItemToLoc(new_tank, this)))
                 return FALSE;
             tank_two = new_tank;
-            to_chat(user, span_notice(I18n.T("You attach the [] to the transfer valve's secondary port.", new_tank)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attach_the_to_the_transfer_valves_2, new_tank)));
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("There are already two tanks attached, remove one first!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_already_two_tanks_attached_rem)));
             return FALSE;
         }
 
@@ -250,18 +251,18 @@ public partial class obj_item_transfer_valve : obj_item
     {
         if (Dm.truthy(A.secured))
         {
-            to_chat(user, span_notice(I18n.T("The [] is secured; unsecure it first.", A)));
+            to_chat(user, span_notice(I18n.T(Tx.the_is_secured_unsecure_it_first, A)));
             return FALSE;
         }
         if (attached_device != null)
         {
-            to_chat(user, span_warning(I18n.T("There is already a device attached to the valve, remove it first!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_device_attached_to)));
             return FALSE;
         }
         if (!Dm.truthy(await user.transferItemToLoc(A, this)))
             return FALSE;
         attached_device = A;
-        to_chat(user, span_notice(I18n.T("You attach the [] to the valve controls and secure it.", A)));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_the_to_the_valve_controls, A)));
         A.holder = this;
         await A.on_attach();
         await A.toggle_secure(); //this calls update_icon(), which calls update_icon() on the holder (i.e. the bomb).

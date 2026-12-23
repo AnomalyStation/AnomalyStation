@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_briefcase;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,11 +50,11 @@ public partial class obj_item_storage_briefcase : obj_item_storage
         }
         if (!Dm.truthy(Dm.length(papers_found)) || item_loc == null)
         {
-            user.visible_message(span_suicide(I18n.T("[] bashes []self in the head with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.bashes_self_in_the_head_with_it, user, user.p_them(), this, user.p_theyre())));
             return BRUTELOSS;
         }
 
-        user.visible_message(span_suicide(I18n.T("[] opens [] and all of [] papers fly out!", user, this, user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.opens_and_all_of_papers_fly_out, user, this, user.p_their())));
         foreach (obj_item paper in Dm.each<obj_item>(papers_found)) //Throws the papers in a random direction
         {
             turf turf_to_throw_at = prob(20) ? item_loc : get_ranged_target_turf(item_loc, Dm.num(pick(GLOB.alldirs))) as turf;
@@ -62,7 +63,7 @@ public partial class obj_item_storage_briefcase : obj_item_storage
 
         await stoplag(1 * SECONDS);
         await user.say("ARGGHH, HOW WILL I GET THIS WORK DONE NOW?!!");
-        user.visible_message(span_suicide(I18n.T("[] looks overwhelmed with paperwork! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.looks_overwhelmed_with_paperwork_it_look, user, user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -202,7 +203,7 @@ public partial class obj_item_storage_briefcase_launchpad : obj_item_storage_bri
         if (!isturf(user.loc)) //no setting up in a locker
             return null;
         add_fingerprint(user);
-        user.visible_message(span_notice(I18n.T("[] starts setting down []...", user, this)), span_notice(I18n.T("You start setting up []...", pad)));
+        user.visible_message(span_notice(I18n.T(Tx.starts_setting_down, user, this)), span_notice(I18n.T(Tx.you_start_setting_up, pad)));
         if (Dm.truthy(await do_after(user, 3 * SECONDS, target: user)))
         {
             await pad.forceMove(get_turf(this));
@@ -223,7 +224,7 @@ public partial class obj_item_storage_briefcase_launchpad : obj_item_storage_bri
         if (Dm.eq(remote.pad, WEAKREF(this.pad)))
             return await base.tool_act(user, tool, modifiers);
         remote.pad = WEAKREF(this.pad) as datum_weakref;
-        to_chat(user, span_notice(I18n.T("You link [] to [].", pad, remote)));
+        to_chat(user, span_notice(I18n.T(Tx.you_link_to, pad, remote)));
         return ITEM_INTERACT_BLOCKING;
     }
 }
@@ -245,7 +246,7 @@ public partial class obj_item_storage_briefcase_gun : obj_item_storage_briefcase
     {
         DmList dot = await base.examine_more(user) as DmList;
         if (Dm.truthy(user.is_holding(this)))
-            dot.Add(span_notice(I18n.T("Upon closer inspection, you notice a hole in the side of the briefcase.")));
+            dot.Add(span_notice(I18n.T(Tx.upon_closer_inspection_you_notice_a_hole)));
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_slaughter_antag;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class datum_antagonist_slaughter : datum_antagonist
     {
         await base.greet();
         await owner.announce_objectives();
-        to_chat(owner, span_warning(I18n.T("You have a powerful alt-attack that slams people backwards that you can activate by right-clicking your target!")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_have_a_powerful_alt_attack_that)));
     }
 
     public override DmTask forge_objectives(params object[] __extra)
@@ -32,13 +33,13 @@ public partial class datum_antagonist_slaughter : datum_antagonist
             var target = Dm.@new<datum_objective_assassinate>();
             target.owner = owner;
             target.target = summoner;
-            target.explanation_text = I18n.T("[] [], the one who summoned you.", objective_verb, summoner.name);
+            target.explanation_text = I18n.T(Tx.the_one_who_summoned_you, objective_verb, summoner.name);
             objectives.Add(target);
         }
         var everyone = Dm.@new<datum_objective>();
         everyone.owner = owner;
         everyone.no_failure = TRUE;
-        everyone.explanation_text = summoner != null ? I18n.T("[] everyone else while you're at it.", objective_verb) : I18n.T("[] everyone.", objective_verb);
+        everyone.explanation_text = summoner != null ? I18n.T(Tx.everyone_else_while_youre_at_it, objective_verb) : I18n.T(Tx.everyone, objective_verb);
         objectives.Add(everyone);
         return DmTask.CompletedTask;
     }
@@ -60,14 +61,14 @@ public partial class datum_antagonist_slaughter : datum_antagonist
             Dm.append(report, printobjectives(objectives));
 
         if (consume_count > 0)
-            Dm.append(report, span_greentext(I18n.T("The [] consumed a total of [] bodies!", name, consume_count)));
+            Dm.append(report, span_greentext(I18n.T(Tx.the_consumed_a_total_of_bodies, name, consume_count)));
         else
-            Dm.append(report, span_redtext(I18n.T("The [] did not consume anyone! Shame!!", name)));
+            Dm.append(report, span_redtext(I18n.T(Tx.the_did_not_consume_anyone_shame, name)));
 
         if (owner.current == null || Dm.eq(owner.current.stat, DEAD)) //demons delete on death but if someone makes like a subtype that doesnt we also check for stat
-            Dm.append(report, I18n.T("<span class='redtext big'>The [] was vanquished!</span>", name));
+            Dm.append(report, I18n.T(Tx.the_was_vanquished, name));
         else
-            Dm.append(report, I18n.T("<span class='greentext big'>The [] survived!</span>", name));
+            Dm.append(report, I18n.T(Tx.the_survived, name));
 
         return report.Join("<br>");
     }

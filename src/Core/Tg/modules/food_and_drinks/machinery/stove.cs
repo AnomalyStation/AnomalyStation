@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_stove;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class obj_item_reagent_containers_cup_soup_pot : obj_item_reagent
     {
         object dot = await base.examine(user, __extra);
         datum_reagents reagents = (datum_reagents)this.reagents;
-        Dm.append(ref dot, span_notice(I18n.T("There's room for <b>[]</b> more ingredients or <b>[]</b> more units of reagents in there.", max_ingredients - LAZYLEN(added_ingredients), reagents.maximum_volume - reagents.total_volume)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.theres_room_for_more_ingredients_or_more, max_ingredients - LAZYLEN(added_ingredients), reagents.maximum_volume - reagents.total_volume)));
         return dot;
     }
 
@@ -75,7 +76,7 @@ public partial class obj_item_reagent_containers_cup_soup_pot : obj_item_reagent
     {
         can_see_insides ??= FALSE;
         datum_reagents reagents = (datum_reagents)this.reagents;
-        Dm.append(ref examine_list, I18n.T("Inside, you can see:"));
+        Dm.append(ref examine_list, I18n.T(Tx.inside_you_can_see));
 
         if (Dm.truthy(LAZYLEN(added_ingredients)) || reagents.total_volume > 0)
         {
@@ -84,7 +85,7 @@ public partial class obj_item_reagent_containers_cup_soup_pot : obj_item_reagent
                 ingredient_amounts[ingredient.type] = Dm.add(ingredient_amounts[ingredient.type], 1);
 
             foreach (object ingredient_type in Dm.each(ingredient_amounts))
-                Dm.append(ref examine_list, I18n.T("&bull; [] []\\s", ingredient_amounts[ingredient_type], Dm.initial((Type)ingredient_type, (atom a) => a.name)));
+                Dm.append(ref examine_list, I18n.T(Tx.text, ingredient_amounts[ingredient_type], Dm.initial((Type)ingredient_type, (atom a) => a.name)));
 
             float unknown_volume = 0;
             foreach (datum_reagent current_reagent in Dm.each_cast<datum_reagent>(reagents.reagent_list))
@@ -93,27 +94,27 @@ public partial class obj_item_reagent_containers_cup_soup_pot : obj_item_reagent
                     || current_reagent is datum_reagent_water
                     || current_reagent is datum_reagent_consumable
                 )
-                    Dm.append(ref examine_list, I18n.T("&bull; [] units of []", round(Dm.num(current_reagent.volume), 0.01f), current_reagent.name));
+                    Dm.append(ref examine_list, I18n.T(Tx.units_of, round(Dm.num(current_reagent.volume), 0.01f), current_reagent.name));
                 else
                     unknown_volume += Dm.num(current_reagent.volume);
             }
 
             if (unknown_volume > 0)
-                Dm.append(ref examine_list, I18n.T("&bull; [] units of unknown reagents", round(unknown_volume, 0.01f)));
+                Dm.append(ref examine_list, I18n.T(Tx.units_of_unknown_reagents, round(unknown_volume, 0.01f)));
 
             if (reagents.total_volume > 0)
             {
                 if (Dm.truthy(can_see_insides))
-                    Dm.append(ref examine_list, span_notice(I18n.T("The contents of [] have a temperature of []K.", this, reagents.chem_temp)));
+                    Dm.append(ref examine_list, span_notice(I18n.T(Tx.the_contents_of_have_a_temperature_of, this, reagents.chem_temp)));
                 else if (reagents.chem_temp > WATER_BOILING_POINT) // boiling point
-                    Dm.append(ref examine_list, span_notice(I18n.T("The contents of [] are boiling.", this)));
+                    Dm.append(ref examine_list, span_notice(I18n.T(Tx.the_contents_of_are_boiling, this)));
             }
         }
         else
-            Dm.append(ref examine_list, I18n.T("Nothing."));
+            Dm.append(ref examine_list, I18n.T(Tx.nothing));
 
         if (Dm.truthy(reagents.is_reacting))
-            Dm.append(ref examine_list, span_warning(I18n.T("It is currently mixing!")));
+            Dm.append(ref examine_list, span_warning(I18n.T(Tx.it_is_currently_mixing)));
 
         return STOP_GENERIC_REAGENT_EXAMINE;
     }
@@ -148,7 +149,7 @@ public partial class obj_item_reagent_containers_cup_soup_pot : obj_item_reagent
                 continue;
             if (LAZYLEN(added_ingredients) >= max_ingredients)
             {
-                balloon_alert(user, I18n.T("it's full!"));
+                balloon_alert(user, I18n.T(Tx.its_full));
                 return TRUE;
             }
             if (Dm.truthy(transfer_from.atom_storage.attempt_remove(tray_item as obj_item, this)))
@@ -159,7 +160,7 @@ public partial class obj_item_reagent_containers_cup_soup_pot : obj_item_reagent
         }
         if (Dm.truthy(loaded))
         {
-            to_chat(user, span_notice(I18n.T("You insert [] items into \\the [].", loaded, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_items_into, loaded, this)));
             update_appearance(UPDATE_OVERLAYS);
         }
         return TRUE;
@@ -181,18 +182,18 @@ public partial class obj_item_reagent_containers_cup_soup_pot : obj_item_reagent
         // Too many ingredients
         if (LAZYLEN(added_ingredients) >= max_ingredients)
         {
-            balloon_alert(user, I18n.T("too many ingredients!"));
+            balloon_alert(user, I18n.T(Tx.too_many_ingredients));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(item, this)))
         {
-            balloon_alert(user, I18n.T("can't add that!"));
+            balloon_alert(user, I18n.T(Tx.cant_add_that));
             return ITEM_INTERACT_BLOCKING;
         }
 
         // Ensures that faceatom works correctly, since we can can often be in another atom's loc (a stove)
         atom_movable balloon_loc = ismovable(loc) ? (atom_movable)loc : this;
-        balloon_loc.balloon_alert(user, I18n.T("ingredient added"));
+        balloon_loc.balloon_alert(user, I18n.T(Tx.ingredient_added));
         user.face_atom(balloon_loc);
 
         LAZYADD(ref added_ingredients, item);
@@ -218,7 +219,7 @@ public partial class obj_item_reagent_containers_cup_soup_pot : obj_item_reagent
 
         // Ensures that faceatom works correctly, since we can can often be in another atom's loc (a stove)
         atom_movable balloon_loc = ismovable(loc) ? (atom_movable)loc : this;
-        balloon_loc.balloon_alert(user, I18n.T("ingredient removed"));
+        balloon_loc.balloon_alert(user, I18n.T(Tx.ingredient_removed));
         user.face_atom(balloon_loc);
 
         update_appearance(UPDATE_OVERLAYS);

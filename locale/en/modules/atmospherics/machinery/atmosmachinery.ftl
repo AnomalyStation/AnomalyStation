@@ -1,0 +1,9 @@
+is-on-layer = { $a1 } is on layer { $a2 }.
+alt-click-to-crawl-through-it = Alt-click to crawl through it.
+you-begin-to-unfasten = You begin to unfasten \the { $a1 }...
+as-you-begin-unwrenching-a-gush-of = As you begin unwrenching \the { $a1 } a gush of air blows in your face... maybe you should reconsider?
+unfastens = { $a1 } unfastens \the { $a2 }.
+you-unfasten = You unfasten \the { $a1 }.
+you-hear-ratchet = You hear ratchet.
+is-sent-flying-by-pressure = { $a1 } is sent flying by pressure!
+the-pressure-sends-you-flying = The pressure sends you flying!

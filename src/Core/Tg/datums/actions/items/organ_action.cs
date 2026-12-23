@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_items_organ_action;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class datum_action_item_action_organ_action_toggle : datum_action
     {
         await base.New(__extra);
         obj_item_organ organ_target = target as obj_item_organ;
-        name = I18n.T("Toggle []", organ_target.name);
+        name = I18n.T(Tx.toggle, organ_target.name);
     }
 }
 
@@ -48,7 +49,7 @@ public partial class datum_action_item_action_organ_action_use : datum_action_it
     {
         await base.New(__extra);
         obj_item_organ organ_target = target as obj_item_organ;
-        name = I18n.T("Use []", organ_target.name);
+        name = I18n.T(Tx.use, organ_target.name);
     }
 }
 
@@ -72,13 +73,13 @@ public partial class datum_action_item_action_organ_action_go_feral : datum_acti
         {
             background_icon_state = "bg_default";
             button_icon_state = "feral_mode_off";
-            to_chat(cat_fangs.owner, span_notice(I18n.T("You will make unarmed attacks normally.")));
+            to_chat(cat_fangs.owner, span_notice(I18n.T(Tx.you_will_make_unarmed_attacks_normally)));
         }
         else
         {
             background_icon_state = "bg_default_on";
             button_icon_state = "feral_mode_on";
-            to_chat(cat_fangs.owner, span_notice(I18n.T("You will bite when making an unarmed attack.")));
+            to_chat(cat_fangs.owner, span_notice(I18n.T(Tx.you_will_bite_when_making_an_unarmed)));
         }
         await build_all_button_icons();
         return TRUE;

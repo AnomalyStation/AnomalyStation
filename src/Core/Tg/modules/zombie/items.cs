@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_zombie_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_mutant_hand_zombie : obj_item_mutant_hand
     // tg: code/modules/zombie/items.dm:69
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is ripping [] brains out! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_ripping_brains_out_it_looks_like, user, user.p_their(), user.p_theyre())));
         obj_item_bodypart head = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart;
         if (head != null)
             await head.dismember();
@@ -103,7 +104,7 @@ public static partial class GlobalProcs
         {
             infection = Dm.@new<obj_item_organ_zombie_infection>();
             await infection.Insert(target);
-            to_chat(user, span_alien(I18n.T("You see [] twitch for a moment as [] head is covered in \\a [] - [] been infected.", target, target.p_their(), infection, target.p_Theyve())));
+            to_chat(user, span_alien(I18n.T(Tx.you_see_twitch_for_a_moment_as, target, target.p_their(), infection, target.p_Theyve())));
         }
     }
 }

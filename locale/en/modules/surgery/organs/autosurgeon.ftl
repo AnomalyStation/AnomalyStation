@@ -1,0 +1,15 @@
+already-has-an-implant-stored = { $a1 } already has an implant stored.
+is-used-up-and-cannot-be-loaded = { $a1 } is used up and cannot be loaded with more implants.
+is-not-compatible-with = { $a1 } is not compatible with { $a2 }.
+is-stuck-to-your-hand = { $a1 } is stuck to your hand!
+currently-has-no-implant-stored = { $a1 } currently has no implant stored.
+has-already-been-used-the-tools-are = { $a1 } has already been used. The tools are dull and won't reactivate.
+prepares-to-use-on = { $a1 } prepares to use { $a2 } on { $a3 }.
+you-prepare-to-use-on = You prepare to use { $a1 } on { $a2 }.
+presses-a-button-on-as-it-plunges = { $a1 } presses a button on { $a2 } as it plunges into { $a3 }'s body.
+you-press-a-button-on-as-it = You press a button on { $a1 } as it plunges into { $a2 }'s body.
+presses-a-button-on-as-it-plunges-2 = { $a1 } presses a button on { $a2 } as it plunges into { $a3 } body.
+you-press-a-button-on-as-it-2 = You press a button on { $a1 } as it plunges into your body.
+insertion-failed = insertion failed!
+theres-no-implant-in-for-you-to = There's no implant in { $a1 } for you to remove!
+you-remove-the-from = You remove the { $a1 } from { $a2 }.

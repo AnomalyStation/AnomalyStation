@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_high_frequency_blade;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class obj_item_highfrequencyblade : obj_item
         {
             if (HAS_TRAIT(this, TRAIT_WIELDED) || prob(final_block_chance.Value))
             {
-                owner.visible_message(span_danger(I18n.T("[] deflects [] with []!", owner, attack_text, this)));
+                owner.visible_message(span_danger(I18n.T(Tx.deflects_with, owner, attack_text, this)));
                 playsound(this, SFX_BULLET_MISS, 75, TRUE);
                 return TRUE;
             }
@@ -57,7 +58,7 @@ public partial class obj_item_highfrequencyblade : obj_item
         await DmTask.CompletedTask;
         if (prob(stop_that_blade))
         {
-            owner.visible_message(span_danger(I18n.T("[] parries [] with []!", owner, attack_text, this)));
+            owner.visible_message(span_danger(I18n.T(Tx.parries_with, owner, attack_text, this)));
             return TRUE;
         }
         return FALSE;
@@ -116,7 +117,7 @@ public partial class obj_item_highfrequencyblade : obj_item
             log_combat(user, living_target, "slashed", this);
             if (living_target.stat == DEAD && prob(force * damage_mod * 0.5f))
             {
-                living_target.visible_message(span_danger(I18n.T("[] explodes in a shower of gore!", living_target)), blind_message: span_hear(I18n.T("You hear organic matter ripping and tearing!")));
+                living_target.visible_message(span_danger(I18n.T(Tx.explodes_in_a_shower_of_gore, living_target)), blind_message: span_hear(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
                 living_target.investigate_log(Dm.text("has been gibbed by [].", this), INVESTIGATE_DEATHS);
                 await living_target.gib(DROP_ALL_REMAINS);
                 log_combat(user, living_target, "gibbed", this);
@@ -182,7 +183,7 @@ public partial class obj_item_highfrequencyblade_wizard : obj_item_highfrequency
     {
         if (!HAS_MIND_TRAIT(user, TRAIT_MAGICALLY_GIFTED))
         {
-            balloon_alert(user, I18n.T("you're too weak!"));
+            balloon_alert(user, I18n.T(Tx.youre_too_weak));
             return null;
         }
         return await base.attack_self(user, modifiers, __extra);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_blood_worm_host_handling;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,9 +24,9 @@ public partial class mob_living_basic_blood_worm : mob_living_basic
             playsound(this, Dm.resource("sound/effects/magic/enter_blood.ogg"), 60, TRUE, ignore_walls: FALSE);
 
             visible_message(
-                message: span_bolddanger(I18n.T("\\The [] enter[] \\the []!", this, p_s(), new_host)),
-                self_message: span_notice(I18n.T("You enter \\the [].", new_host)),
-                blind_message: span_hear(I18n.T("You hear a squelch.")));
+                message: span_bolddanger(I18n.T(Tx.enter, this, p_s(), new_host)),
+                self_message: span_notice(I18n.T(Tx.you_enter, new_host)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_a_squelch)));
 
             Dm.@new<obj_effect_temp_visual_blood_worm_invade_host>(get_turf(new_host), effect_name);
         }
@@ -105,11 +106,11 @@ public partial class mob_living_basic_blood_worm : mob_living_basic
             return;
 
         visible_message(
-            message: span_bolddanger(I18n.T("\\The [] emerge[] from \\the []!", this, p_s(), host)),
-            blind_message: span_hear(I18n.T("You hear a squelch.")),
+            message: span_bolddanger(I18n.T(Tx.emerge_from, this, p_s(), host)),
+            blind_message: span_hear(I18n.T(Tx.you_hear_a_squelch)),
             ignored_mobs: Dm.list(host, this));
 
-        to_chat_self(span_notice(I18n.T("You emerge from \\the [].", host)));
+        to_chat_self(span_notice(I18n.T(Tx.you_emerge_from, host)));
 
         log_blood_worm(Dm.text("[] left their host []", key_name(this), key_name(host)));
 
@@ -276,7 +277,7 @@ public partial class mob_living_basic_blood_worm : mob_living_basic
         // Ignored while possessing a host, as [carbon/proc/bleed_warn] handles it instead.
         if (!Dm.truthy(is_possessing_host) && host_bleed_alert_cooldown <= world.time && Dm.num(host.get_bleed_rate()) > 0)
         {
-            to_chat_self(span_userdanger(I18n.T("Your host is bleeding!")));
+            to_chat_self(span_userdanger(I18n.T(Tx.your_host_is_bleeding)));
             host_bleed_alert_cooldown = world.time + 15 * SECONDS;
         }
     }
@@ -291,7 +292,7 @@ public partial class mob_living_basic_blood_worm : mob_living_basic
 
         if (host_heat_alert_cooldown <= world.time)
         {
-            to_chat_self(span_userdanger(I18n.T("Your blood is burning up!")));
+            to_chat_self(span_userdanger(I18n.T(Tx.your_blood_is_burning_up)));
             host_heat_alert_cooldown = world.time + 15 * SECONDS;
         }
     }

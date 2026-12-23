@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_erratic;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_quirk_erratic : datum_quirk
         {
             random_index = 0;
             replace_personalities(base_personalities);
-            to_chat(quirk_holder, span_notice(I18n.T("You feel... normal.")));
+            to_chat(quirk_holder, span_notice(I18n.T(Tx.you_feel_normal)));
             announce_personality_change();
             return;
         }
@@ -60,7 +61,7 @@ public partial class datum_quirk_erratic : datum_quirk
         float max = Dm.num(config.Get(typeof(datum_config_entry_number_max_personalities)));
         DmList new_personality = prob(1) ? Dm.list() : SSpersonalities.select_random_personalities(max - 2, max + 1);
         replace_personalities(new_personality);
-        to_chat(quirk_holder, span_notice(I18n.T("You feel... different.")));
+        to_chat(quirk_holder, span_notice(I18n.T(Tx.you_feel_different)));
         announce_personality_change();
     }
 
@@ -77,6 +78,6 @@ public partial class datum_quirk_erratic : datum_quirk
         var new_personality = Dm.list();
         foreach (Type personality_type in Dm.each<Type>(quirk_holder.personalities))
             new_personality.Add(Dm.initial(personality_type, (datum_personality p) => p.name));
-        to_chat(quirk_holder, span_green(I18n.T("Your personality is now: [].", english_list(new_personality))));
+        to_chat(quirk_holder, span_green(I18n.T(Tx.your_personality_is_now, english_list(new_personality))));
     }
 }

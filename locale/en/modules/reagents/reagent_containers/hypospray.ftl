@@ -1,0 +1,16 @@
+cant-be-used-to-draw-blood = { $a1 } can't be used to draw blood!
+is-full = { $a1 } is full.
+is-empty = { $a1 } is empty!
+you-cannot-directly-remove-reagents-from = You cannot directly remove reagents from { $a1 }!
+you-fill-with-units-of-the-solution = You fill { $a1 } with { $a2 } units of the solution. It now contains { $a3 } units.
+tip-is-broken-and-is-now-unusable = { $a1 } tip is broken and is now unusable!
+you-feel-a-tiny-prick = You feel a tiny prick!
+you-inject-with = You inject { $a1 } with { $a2 }.
+unit-injected-unit-remaining-in = { $a1 } unit\s injected. { $a2 } unit\s remaining in { $a3 }.
+begins-to-choke-on-it-looks-like = { $a1 } begins to choke on \the { $a2 }! It looks like { $a3 } trying to commit suicide!
+there-is-a-sticker-pasted-onto-the = There is a sticker pasted onto the side which reads, 'WARNING: This medipen contains { $a1 }, do not use if allergic to any listed chemicals.
+it-is-loaded = It is loaded.
+it-is-spent = It is spent.
+you-are-too-busy-to-use = You are too busy to use \the { $a1 }!
+you-start-manually-releasing-the-low-pre = You start manually releasing the low-pressure gauge...
+luxury-ourple-medipen = luxury ourple medipen

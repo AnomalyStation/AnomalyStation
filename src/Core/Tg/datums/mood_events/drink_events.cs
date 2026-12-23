@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mood_events_drink_events;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,32 +38,32 @@ public partial class datum_mood_event_drunk : datum_mood_event
         if (sw__1 >= 0 && sw__1 <= 30)
         {
             mood_change = 3;
-            description = I18n.T("Everything just feels better after a drink or two.");
+            description = I18n.T(Tx.everything_just_feels_better_after_a_dri);
         }
         else if (sw__1 >= 30 && sw__1 <= 45)
         {
             mood_change = 4;
-            description = I18n.T("Is it getting hotter, or is it just me? I need another drink to cool down.");
+            description = I18n.T(Tx.is_it_getting_hotter_or_is_it);
         }
         else if (sw__1 >= 45 && sw__1 <= 60)
         {
             mood_change = 5;
-            description = I18n.T("Who keeps moving the floor? I'm going to talk to them... after this drink.");
+            description = I18n.T(Tx.who_keeps_moving_the_floor_im_going);
         }
         else if (sw__1 >= 60 && sw__1 <= 90)
         {
             mood_change = 6;
-            description = I18n.T("I'm noooot drunk, you're drunk! In fact... I need another drink!");
+            description = I18n.T(Tx.im_noooot_drunk_youre_drunk_in_fact);
         }
         else if (sw__1 >= 90)
         {
             mood_change = 3; // crash out
-            description = I18n.T("You're my BESSST frien'... You and me agains' th' world, buddy. Le's get another drink.");
+            description = I18n.T(Tx.youre_my_bessst_frien_you_and_me);
         }
         if (Dm.truthy(LAZYACCESS(owner.personalities, typeof(datum_personality_teetotal)))) // HAS_PERSONALITY (__DEFINES/mood.dm:109)
         {
             mood_change *= -1.5f;
-            description = I18n.T("I don't like drinking... It makes me feel horrible.");
+            description = I18n.T(Tx.i_dont_like_drinking_it_makes_me);
         }
         if (Dm.truthy(LAZYACCESS(owner.personalities, typeof(datum_personality_bibulous))))
             mood_change *= 1.5f;

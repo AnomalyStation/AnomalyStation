@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_insanity;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class datum_quirk_insanity : datum_quirk
     {
         object rds_policy = get_policy(Dm.str(type));
         if (!Dm.truthy(rds_policy))
-            rds_policy = I18n.T("Please note that your [] does NOT give you any additional right to attack people or cause chaos.", LOWER_TEXT(name));
+            rds_policy = I18n.T(Tx.please_note_that_your_does_not_give, LOWER_TEXT(name));
         // I don't /think/ we'll need this, but for newbies who think "roleplay as insane" = "license to kill", it's probably a good thing to have.
         to_chat(quirk_holder, span_big(span_info(Dm.str(rds_policy))));
         return DmTask.CompletedTask;

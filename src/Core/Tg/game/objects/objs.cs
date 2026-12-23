@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_objs;
 
 namespace Anomaly.Core.Tg;
 
@@ -200,8 +201,8 @@ public partial class obj : atom_movable
             }
 
             user.visible_message(
-                span_danger(I18n.T("[] [] [] with [][]", user, message_verb_continuous, this, attacking_item, Dm.truthy(damage) ? "." : Dm.text(", []!", no_damage_feedback))),
-                span_danger(I18n.T("You [] [] with [][]", message_verb_simple, this, attacking_item, Dm.truthy(damage) ? "." : Dm.text(", []!", no_damage_feedback))),
+                span_danger(I18n.T(Tx.with, user, message_verb_continuous, this, attacking_item, Dm.truthy(damage) ? "." : Dm.text(", []!", no_damage_feedback))),
+                span_danger(I18n.T(Tx.you_with, message_verb_simple, this, attacking_item, Dm.truthy(damage) ? "." : Dm.text(", []!", no_damage_feedback))),
                 null,
                 COMBAT_MESSAGE_RANGE
             );
@@ -351,9 +352,9 @@ public partial class obj : atom_movable
     {
         DmList dot = base.examine_tags(user) as DmList;
         if (Dm.truthy(Dm.bitand(obj_flags, UNIQUE_RENAME)))
-            dot[I18n.T("renameable")] = I18n.T("Use a pen on it to rename it or change its description.");
+            dot[I18n.T(Tx.renameable)] = I18n.T(Tx.use_a_pen_on_it_to_rename);
         if (Dm.truthy(Dm.bitand(obj_flags, CONDUCTS_ELECTRICITY)))
-            dot[I18n.T("conductive")] = I18n.T("It appears to be a good conductor of electricity.");
+            dot[I18n.T(Tx.conductive)] = I18n.T(Tx.it_appears_to_be_a_good_conductor);
         return dot;
     }
 
@@ -445,7 +446,7 @@ public partial class obj : atom_movable
         if (!(isfloorturf(loc) || isindestructiblefloor__s7(loc)) && !Dm.truthy(anchored)) // is_anchorable_floor (__DEFINES/is_helpers.dm:74)
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("[] needs to be on the floor to be secured!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.needs_to_be_on_the_floor_to, this)));
             return FAILED_UNFASTEN;
         }
         return SUCCESSFUL_UNFASTEN;
@@ -466,14 +467,14 @@ public partial class obj : atom_movable
         turf ground = get_turf(this) as turf;
         if (!Dm.truthy(anchored) && Dm.truthy(await ground.is_blocked_turf(exclude_mobs: TRUE, source_atom: this)))
         {
-            to_chat(user, span_notice(I18n.T("You fail to secure [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_fail_to_secure, this)));
             return CANT_UNFASTEN;
         }
         object can_be_unfasten = can_be_unfasten_wrench(user);
         if (!Dm.truthy(can_be_unfasten) || Dm.eq(can_be_unfasten, FAILED_UNFASTEN))
             return can_be_unfasten;
         if (Dm.truthy(time))
-            to_chat(user, span_notice(I18n.T("You begin []securing []...", Dm.truthy(anchored) ? "un" : "", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_securing, Dm.truthy(anchored) ? "un" : "", this)));
         wrench.play_tool_sound(this, 50);
         float prev_anchored = anchored;
         //as long as we're the same anchored state and we're either on a floor or are anchored, toggle our anchored state
@@ -481,10 +482,10 @@ public partial class obj : atom_movable
             return FAILED_UNFASTEN;
         if (!Dm.truthy(anchored) && Dm.truthy(await ground.is_blocked_turf(exclude_mobs: TRUE, source_atom: this)))
         {
-            to_chat(user, span_notice(I18n.T("You fail to secure [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_fail_to_secure, this)));
             return CANT_UNFASTEN;
         }
-        to_chat(user, span_notice(I18n.T("You []secure [].", Dm.truthy(anchored) ? "un" : "", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_secure, Dm.truthy(anchored) ? "un" : "", this)));
         await set_anchored(Dm.truthy(anchored) ? FALSE : TRUE);
         check_on_table();
         playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE); // tg: code/game/objects/objs.dm:311

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_botpad_remote;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_item_botpad_remote : obj_item
             await connected_botpad.recall(user as mob_living);
             return null;
         }
-        user?.balloon_alert(user, I18n.T("no connected pad!"));
+        user?.balloon_alert(user, I18n.T(Tx.no_connected_pad));
         return null;
     }
 
@@ -59,7 +60,7 @@ public partial class obj_item_botpad_remote : obj_item
         obj_machinery_botpad buffered_remote = ((obj_item_multitool)multitool).buffer as obj_machinery_botpad;
         if (buffered_remote == connected_botpad)
         {
-            to_chat(user, span_warning(I18n.T("Controller cannot connect to its own botpad!")));
+            to_chat(user, span_warning(I18n.T(Tx.controller_cannot_connect_to_its_own_bot)));
             return DmTask<object>.FromResult(ITEM_INTERACT_BLOCKING);
         }
 
@@ -69,7 +70,7 @@ public partial class obj_item_botpad_remote : obj_item
             connected_botpad.connected_remote = this;
             connected_botpad.id = id;
             ((obj_item_multitool)multitool).set_buffer(null);
-            to_chat(user, span_notice(I18n.T("You connect the controller to the pad with data from \\the []'s buffer.", multitool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_connect_the_controller_to_the_pad, multitool)));
             return DmTask<object>.FromResult(ITEM_INTERACT_SUCCESS);
         }
         return DmTask<object>.FromResult(dot);
@@ -80,17 +81,17 @@ public partial class obj_item_botpad_remote : obj_item
     {
         if (connected_botpad == null)
         {
-            user?.balloon_alert(user, I18n.T("no connected pad!"));
+            user?.balloon_alert(user, I18n.T(Tx.no_connected_pad));
             return;
         }
         if (Dm.truthy(connected_botpad.panel_open))
         {
-            user?.balloon_alert(user, I18n.T("close the panel!"));
+            user?.balloon_alert(user, I18n.T(Tx.close_the_panel));
             return;
         }
         if (!Dm.truthy(Dm.locate_type(typeof(mob_living), get_turf(connected_botpad))))
         {
-            user?.balloon_alert(user, I18n.T("no bots detected on the pad!"));
+            user?.balloon_alert(user, I18n.T(Tx.no_bots_detected_on_the_pad));
             return;
         }
         await connected_botpad.launch(user);

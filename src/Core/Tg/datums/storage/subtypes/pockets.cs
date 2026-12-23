@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_storage_subtypes_pockets;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,9 +29,9 @@ public partial class datum_storage_pockets : datum_storage
             return dot;
 
         if (Dm.truthy(quickdraw))
-            to_chat(user, span_notice(I18n.T("You discreetly slip [] into []. Right-click to remove it.", to_insert, parent)));
+            to_chat(user, span_notice(I18n.T(Tx.you_discreetly_slip_into_right_click_to, to_insert, parent)));
         else
-            to_chat(user, span_notice(I18n.T("You discreetly slip [] into [].", to_insert, parent)));
+            to_chat(user, span_notice(I18n.T(Tx.you_discreetly_slip_into, to_insert, parent)));
         return dot;
     }
 }

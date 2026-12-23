@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_watcher_watcher;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class mob_living_basic_mining_watcher : mob_living_basic_mining
     // tg: code/modules/mob/living/basic/lavaland/watcher/watcher.dm:76
     public virtual void consume(atom_movable thing = null)
     {
-        visible_message(span_warning(I18n.T("[] seems to vanish into []'s body!", thing, this)));
+        visible_message(span_warning(I18n.T(Tx.seems_to_vanish_into_s_body, thing, this)));
         Waiting.NoSleep(thing.forceMove(this));
     }
 }

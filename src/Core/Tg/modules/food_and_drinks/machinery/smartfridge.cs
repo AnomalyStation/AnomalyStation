@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_smartfridge;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,22 +64,22 @@ public partial class obj_machinery_smartfridge : obj_machinery
                 return ITEM_INTERACT_BLOCKING;
 
             user.visible_message(
-                span_notice(I18n.T("[] starts to cut \\the [] free from the floor.", user.name, this)),
-                span_notice(I18n.T("You start to cut [] free from the floor...", this)),
-                span_hear(I18n.T("You hear welding."))
+                span_notice(I18n.T(Tx.starts_to_cut_free_from_the_floor, user.name, this)),
+                span_notice(I18n.T(Tx.you_start_to_cut_free_from_the, this)),
+                span_hear(I18n.T(Tx.you_hear_welding))
             );
 
             if (!Dm.truthy(await tool.use_tool(this, user, delay: 100, volume: 100)))
                 return ITEM_INTERACT_BLOCKING;
 
             welded_down = FALSE;
-            to_chat(user, span_notice(I18n.T("You cut [] free from the floor.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_cut_free_from_the_floor, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("wrench it first!"));
+            balloon_alert(user, I18n.T(Tx.wrench_it_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -86,16 +87,16 @@ public partial class obj_machinery_smartfridge : obj_machinery
             return ITEM_INTERACT_BLOCKING;
 
         user.visible_message(
-            span_notice(I18n.T("[] starts to weld \\the [] to the floor.", user.name, this)),
-            span_notice(I18n.T("You start to weld [] to the floor...", this)),
-            span_hear(I18n.T("You hear welding."))
+            span_notice(I18n.T(Tx.starts_to_weld_to_the_floor, user.name, this)),
+            span_notice(I18n.T(Tx.you_start_to_weld_to_the_floor, this)),
+            span_hear(I18n.T(Tx.you_hear_welding))
         );
 
         if (!Dm.truthy(await tool.use_tool(this, user, delay: 100, volume: 100)))
             return ITEM_INTERACT_BLOCKING;
 
         welded_down = TRUE;
-        to_chat(user, span_notice(I18n.T("You weld [] to the floor.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_weld_to_the_floor, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -104,7 +105,7 @@ public partial class obj_machinery_smartfridge : obj_machinery
     {
         if (!Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            balloon_alert(user, I18n.T("no repair needed!"));
+            balloon_alert(user, I18n.T(Tx.no_repair_needed));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -112,16 +113,16 @@ public partial class obj_machinery_smartfridge : obj_machinery
             return ITEM_INTERACT_BLOCKING;
 
         user.visible_message(
-            span_notice(I18n.T("[] is repairing [].", user, this)),
-            span_notice(I18n.T("You begin repairing []...", this)),
-            span_hear(I18n.T("You hear welding."))
+            span_notice(I18n.T(Tx.is_repairing, user, this)),
+            span_notice(I18n.T(Tx.you_begin_repairing, this)),
+            span_hear(I18n.T(Tx.you_hear_welding))
         );
 
         if (Dm.truthy(await tool.use_tool(this, user, delay: 40, volume: 50)))
         {
             if (!Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You repair []", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_repair, this)));
             atom_integrity = max_integrity;
             await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(BROKEN)));
             await update_icon();
@@ -140,7 +141,7 @@ public partial class obj_machinery_smartfridge : obj_machinery
     {
         if (Dm.truthy(welded_down))
         {
-            balloon_alert(user, I18n.T("unweld first!"));
+            balloon_alert(user, I18n.T(Tx.unweld_first));
             return FAILED_UNFASTEN;
         }
         return base.can_be_unfasten_wrench(user, silent);
@@ -267,14 +268,14 @@ public partial class obj_machinery_smartfridge : obj_machinery
         object dot = Dm.list();
 
         if (Dm.truthy(welded_down))
-            Dm.append(ref dot, span_info(I18n.T("It's moorings are firmly [] to the floor.", EXAMINE_HINT(I18n.T("welded")))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_moorings_are_firmly_to_the_floor, EXAMINE_HINT(I18n.T(Tx.welded)))));
         else if (Dm.truthy(can_be_welded_down))
-            Dm.append(ref dot, span_info(I18n.T("It's moorings are loose and can be [] down.", EXAMINE_HINT(I18n.T("welded")))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_moorings_are_loose_and_can_be, EXAMINE_HINT(I18n.T(Tx.welded)))));
 
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_info(I18n.T("It is [] down on the floor.", EXAMINE_HINT(I18n.T("wrenched")))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_is_down_on_the_floor, EXAMINE_HINT(I18n.T(Tx.wrenched)))));
         else
-            Dm.append(ref dot, span_info(I18n.T("It could be [] down.", EXAMINE_HINT(I18n.T("wrenched")))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_could_be_down, EXAMINE_HINT(I18n.T(Tx.wrenched)))));
         return dot;
     }
 
@@ -284,7 +285,7 @@ public partial class obj_machinery_smartfridge : obj_machinery
     {
         object dot = Dm.list();
 
-        Dm.append(ref dot, span_notice(I18n.T("The status display reads: This unit can hold a maximum of <b>[]</b> items.", max_n_of_items)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_this_unit_can, max_n_of_items)));
         return dot;
     }
 
@@ -379,14 +380,14 @@ public partial class obj_machinery_smartfridge : obj_machinery
         if (Dm.truthy(machine_stat))
         {
             if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
-                to_chat(user, span_warning(I18n.T("\\The []'s magnetic door won't open without power!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_magnetic_door_wont_open_without_power, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         float loaded_count = Dm.num(visible_items());
         if (loaded_count >= max_n_of_items)
         {
-            balloon_alert(user, I18n.T("no space!"));
+            balloon_alert(user, I18n.T(Tx.no_space));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -395,8 +396,8 @@ public partial class obj_machinery_smartfridge : obj_machinery
         {
             await load(tool, user);
             user.visible_message(
-                span_notice(I18n.T("[] adds \\the [] to \\the [].", user, tool, this)),
-                span_notice(I18n.T("You add \\the [] to \\the [].", tool, this))
+                span_notice(I18n.T(Tx.adds_to, user, tool, this)),
+                span_notice(I18n.T(Tx.you_add_to, tool, this))
             );
             SStgui.update_uis(this);
             if (Dm.truthy(visible_contents))
@@ -423,23 +424,23 @@ public partial class obj_machinery_smartfridge : obj_machinery
 
             if (!Dm.truthy(loaded))
             {
-                to_chat(user, span_warning(I18n.T("There is nothing in [] to put in []!", tool, this)));
+                to_chat(user, span_warning(I18n.T(Tx.there_is_nothing_in_to_put_in, tool, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             bool filled = loaded_count >= max_n_of_items;
             user.visible_message(
-                span_notice(I18n.T("[] loads \\the [] with \\the [].", user, this, tool)),
-                span_notice(I18n.T("You [] \\the [] with \\the [].", filled ? I18n.T("fill") : I18n.T("load"), this, tool))
+                span_notice(I18n.T(Tx.loads_with, user, this, tool)),
+                span_notice(I18n.T(Tx.you_with, filled ? I18n.T(Tx.fill) : I18n.T(Tx.load), this, tool))
             );
             if (Dm.truthy(Dm.length(tool.contents)))
-                to_chat(user, span_warning(I18n.T("Some items are refused.")));
+                to_chat(user, span_warning(I18n.T(Tx.some_items_are_refused)));
             if (Dm.truthy(visible_contents))
                 update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
 
-        to_chat(user, span_warning(I18n.T("\\The [] smartly refuses [].", this, tool)));
+        to_chat(user, span_warning(I18n.T(Tx.smartly_refuses, this, tool)));
         return ITEM_INTERACT_BLOCKING;
     }
 
@@ -476,7 +477,7 @@ public partial class obj_machinery_smartfridge : obj_machinery
             mob owner = (mob)weapon.loc;
             if (!Dm.truthy(await owner.transferItemToLoc(weapon, this)))
             {
-                to_chat(owner, span_warning(I18n.T("\\the [] is stuck to your hand, you cannot put it in \\the []!", weapon, this)));
+                to_chat(owner, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, weapon, this)));
                 return FALSE;
             }
             return TRUE;
@@ -570,7 +571,7 @@ public partial class obj_machinery_smartfridge : obj_machinery
 
             if (isAI(living_mob))
             {
-                to_chat(living_mob, span_warning(I18n.T("[] does not respect your authority!", this)));
+                to_chat(living_mob, span_warning(I18n.T(Tx.does_not_respect_your_authority, this)));
                 return TRUE;
             }
 
@@ -809,7 +810,7 @@ public partial class obj_machinery_smartfridge_drying_rack : obj_machinery_smart
     public override object status_examine()
     {
         object dot = Dm.list();
-        Dm.append(ref dot, span_notice(I18n.T("It looks like this unit can hold a maximum of <b>[]</b> items.", max_n_of_items)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_this_unit_can_hold, max_n_of_items)));
         return dot;
     }
 
@@ -817,7 +818,7 @@ public partial class obj_machinery_smartfridge_drying_rack : obj_machinery_smart
     public override object structure_examine()
     {
         object dot = base.structure_examine();
-        Dm.append(ref dot, span_info(I18n.T("The whole rack can be [] apart.", EXAMINE_HINT(I18n.T("pried")))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.the_whole_rack_can_be_apart, EXAMINE_HINT(I18n.T(Tx.pried)))));
         return dot;
     }
 

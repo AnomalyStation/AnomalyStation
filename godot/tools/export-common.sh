@@ -85,7 +85,7 @@ ensure_tg_data() {
 # sources and READMEs (docs/ai/specs/models.md), and the maps.
 copy_client_data() {
     mkdir -p "$1/assets"
-    rm -rf "$1/assets/tg" "$1/assets/models" "$1/maps" "$1/map_patches" # (map_patches: a folder of an export from before 2026-11-17)
+    rm -rf "$1/assets/tg" "$1/assets/models" "$1/assets/locale" "$1/maps" "$1/map_patches" # (map_patches: a folder of an export from before 2026-11-17)
     cp -R "$repo/godot/assets/tg" "$1/assets/tg"
     # D345: a free build keeps the non-commercial sounds; ANOMALY_SKIP_NC=1 leaves them out (before any commercial release or paid perks)
     if [ "${ANOMALY_SKIP_NC:-0}" = 1 ]; then rm -rf "$1/assets/tg/sound-nc"; fi
@@ -93,6 +93,11 @@ copy_client_data() {
         cp -R "$repo/godot/assets/models" "$1/assets/models"
         find "$1/assets/models" \( -name "*.blend" -o -name "*.blend1" -o -name "*.md" \) -delete
     fi
+    # the interface languages and their fallback fonts, read as plain files (the English templates are for translators, not the game)
+    cp -R "$repo/godot/assets/locale" "$1/assets/locale"
+    # the game's messages by key, a folder of Fluent files per language (English is built into the program too)
+    rm -rf "$1/locale" && cp -R "$repo/locale" "$1/locale"
+    rm -rf "$1/assets/locale/templates"
     cp -R "$repo/maps" "$1/maps"
     # tg's name lists and config files: the editor's Play runs the server in the program, and its boot reads them (TgStrings.Locate finds this folder)
     tg=${ANOMALY_TGSTATION:-$repo/../tgstation}

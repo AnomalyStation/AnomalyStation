@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_style_style;
 
 namespace Anomaly.Core.Tg;
 
@@ -221,9 +222,9 @@ public partial class datum_component_style : datum_component
                     mob_parent.playsound_local(get_turf(mob_parent), pick((DmList)rankup_sounds[new_rank]), 70, vary: FALSE);
 
                 if (rank < hotswap_rank && new_rank >= hotswap_rank)
-                    mob_parent.balloon_alert(mob_parent, I18n.T("hotswapping enabled"));
+                    mob_parent.balloon_alert(mob_parent, I18n.T(Tx.hotswapping_enabled));
                 else if (rank >= hotswap_rank && new_rank < hotswap_rank)
-                    mob_parent.balloon_alert(mob_parent, I18n.T("hotswapping disabled"));
+                    mob_parent.balloon_alert(mob_parent, I18n.T(Tx.hotswapping_disabled));
 
                 rank = new_rank;
             }
@@ -271,11 +272,11 @@ public partial class datum_component_style : datum_component
     // tg: code/datums/components/style/style.dm:247
     public virtual string rank_to_string(int new_rank) => new_rank switch
     {
-        STYLE_DULL => I18n.T("DULL"),
-        STYLE_COOL => I18n.T("COOL"),
-        STYLE_BRUTAL => I18n.T("BRUTAL"),
-        STYLE_ABSOLUTE => I18n.T("ABSOLUTE"),
-        STYLE_SPACED => I18n.T("SPACED!"),
+        STYLE_DULL => I18n.T(Tx.dull),
+        STYLE_COOL => I18n.T(Tx.cool),
+        STYLE_BRUTAL => I18n.T(Tx.brutal),
+        STYLE_ABSOLUTE => I18n.T(Tx.absolute),
+        STYLE_SPACED => I18n.T(Tx.spaced),
         _ => null,
     };
 
@@ -283,7 +284,7 @@ public partial class datum_component_style : datum_component
     public virtual string format_rank_string(int new_rank) => MAPTEXT_PIXELLARI(Dm.text("<font color='[]'>[]</font>", rank_to_color(new_rank), rank_to_string(new_rank)));
 
     // tg: code/datums/components/style/style.dm:263
-    public virtual string generate_multiplier() => "<br>" + MAPTEXT_GRAND9K(I18n.T("MULTIPLIER: []X", permanent_multiplier + point_multiplier));
+    public virtual string generate_multiplier() => "<br>" + MAPTEXT_GRAND9K(I18n.T(Tx.multiplier_x, permanent_multiplier + point_multiplier));
 
     // tg: code/datums/components/style/style.dm:266
     public virtual string generate_actions()
@@ -341,14 +342,14 @@ public partial class datum_component_style : datum_component
         datum_storage atom_storage = target.loc.atom_storage;
         if (!Dm.truthy(atom_storage.can_insert(weapon, source, messages: FALSE)))
         {
-            source.balloon_alert(source, I18n.T("unable to hotswap!"));
+            source.balloon_alert(source, I18n.T(Tx.unable_to_hotswap));
             return;
         }
 
         if (Dm.truthy(atom_storage.attempt_insert(weapon, source, @override: TRUE)) && Dm.truthy(await source.put_in_hands(target)))
-            source.visible_message(span_notice(I18n.T("[] quickly swaps [] out with []!", source, weapon, target)), span_notice(I18n.T("You quickly swap [] with [].", weapon, target)));
+            source.visible_message(span_notice(I18n.T(Tx.quickly_swaps_out_with, source, weapon, target)), span_notice(I18n.T(Tx.you_quickly_swap_with, weapon, target)));
         else
-            source.balloon_alert(source, I18n.T("unable to hotswap!"));
+            source.balloon_alert(source, I18n.T(Tx.unable_to_hotswap));
     }
 
     /// Increase our permanent multiplier based on the modifier.

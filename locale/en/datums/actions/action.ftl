@@ -1,0 +1,11 @@
+dead = dead!
+unconscious = unconscious!
+in-critical = in critical!
+hands-blocked = hands blocked!
+cant-move = can't move!
+incapacitated = incapacitated!
+must-stand-up = must stand up!
+incorporeal = incorporeal!
+not-enough-space = not enough space!
+please-bind-a-key-for-this-action = Please bind a key for this action.
+not-ported-yet = not ported yet

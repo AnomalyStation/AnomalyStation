@@ -1,0 +1,20 @@
+# machine draft
+its-current-color-and-layer-are-and = Его текущие цвет и слой: { $a1 } и { $a2 }. Используйте в руке, чтобы изменить.
+# machine draft
+it-can-be-apart = Можно { $a1 } по частям.
+# BandaStation: code/modules/food_and_drinks/machinery/smartfridge.dm
+wrenched = прикручена
+# machine draft
+ununfastens = { CAPITALIZE(CASE($a1, "nom")) } раскручивает { CASE($a2, "acc") }.
+# machine draft
+you-unfasten = Вы откручиваете { CASE($a1, "acc") }.
+# machine draft
+you-hear-ratcheting = Вы слышите щелчки трещотки.
+# machine draft
+wrench-duct = Открутить трубу
+# machine draft
+pick-duct = Выбрать трубу
+# machine draft
+place-on-ground-to-create-duct = Положите на землю и { $a1 }, чтобы создать трубу.
+# machine draft
+wrench = гаечный ключ

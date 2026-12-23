@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tanks_tanks;
 
 namespace Anomaly.Core.Tg;
 
@@ -155,32 +156,32 @@ public partial class obj_item_tank : obj_item
         if (!in_range(this, user) && !isobserver(user))
         {
             if (icon == this)
-                Dm.append(ref dot, span_notice(I18n.T("If you want any more information you'll need to get closer.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.if_you_want_any_more_information_youll)));
             return dot;
         }
 
-        Dm.append(ref dot, span_notice(I18n.T("The pressure gauge reads [] kPa.", round(Dm.num(air_contents.return_pressure()), 0.01f))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_pressure_gauge_reads_kpa, round(Dm.num(air_contents.return_pressure()), 0.01f))));
 
         float celsius_temperature = air_contents.temperature - T0C;
         string descriptive = null;
 
         if (celsius_temperature < 20)
-            descriptive = I18n.T("cold");
+            descriptive = I18n.T(Tx.cold);
         else if (celsius_temperature < 40)
-            descriptive = I18n.T("room temperature");
+            descriptive = I18n.T(Tx.room_temperature);
         else if (celsius_temperature < 80)
-            descriptive = I18n.T("lukewarm");
+            descriptive = I18n.T(Tx.lukewarm);
         else if (celsius_temperature < 100)
-            descriptive = I18n.T("warm");
+            descriptive = I18n.T(Tx.warm);
         else if (celsius_temperature < 300)
-            descriptive = I18n.T("hot");
+            descriptive = I18n.T(Tx.hot);
         else
-            descriptive = I18n.T("furiously hot");
+            descriptive = I18n.T(Tx.furiously_hot);
 
-        Dm.append(ref dot, span_notice(I18n.T("It feels [].", descriptive)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_feels, descriptive)));
 
         if (tank_assembly != null)
-            Dm.append(ref dot, span_warning(I18n.T("There is some kind of device [] to the tank!", EXAMINE_HINT(I18n.T("rigged")))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.there_is_some_kind_of_device_to, EXAMINE_HINT(I18n.T(Tx.rigged)))));
         return dot;
     }
 
@@ -203,7 +204,7 @@ public partial class obj_item_tank : obj_item
     {
         // tg's typed var holds any mob; the cast keeps a non-human off the human-only procs below (it gets the SHAME).
         mob_living_carbon_human human_user = user as mob_living_carbon_human;
-        user.visible_message(span_suicide(I18n.T("[] is putting []'s valve to [] lips! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_putting_s_valve_to_lips_it, user, this, user.p_their(), user.p_theyre())));
         playsound(loc, Dm.resource("sound/effects/spray.ogg"), 10, TRUE, -3);
         if (!QDELETED(human_user) && air_contents != null && Dm.num(air_contents.return_pressure()) >= 1000)
         {
@@ -213,7 +214,7 @@ public partial class obj_item_tank : obj_item
             human_user.inflate_gib();
             return MANUAL_SUICIDE;
         }
-        to_chat(user, span_warning(I18n.T("There isn't enough pressure in [] to commit suicide with...", this)));
+        to_chat(user, span_warning(I18n.T(Tx.there_isnt_enough_pressure_in_to_commit, this)));
         return SHAME;
     }
 
@@ -226,7 +227,7 @@ public partial class obj_item_tank : obj_item
             return NONE;
         if (tank_assembly != null)
         {
-            balloon_alert(user, I18n.T("something already attached!"));
+            balloon_alert(user, I18n.T(Tx.something_already_attached));
             return ITEM_INTERACT_BLOCKING;
         }
         await bomb_assemble(tool as obj_item_assembly_holder, user);
@@ -250,13 +251,13 @@ public partial class obj_item_tank : obj_item
     {
         if (Dm.truthy(bomb_status))
         {
-            balloon_alert(user, I18n.T("already welded!"));
+            balloon_alert(user, I18n.T(Tx.already_welded));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(await tool.use_tool(this, user, 0, volume: 40)))
         {
             bomb_status = TRUE;
-            balloon_alert(user, I18n.T("bomb armed"));
+            balloon_alert(user, I18n.T(Tx.bomb_armed));
             log_bomber(user, "welded a single tank bomb,", this, Dm.text("| Temp: [] Pressure: []", air_contents.temperature, air_contents.return_pressure()));
             // tg: code/game/objects/items/tanks/tanks.dm:227
             add_fingerprint(user);
@@ -478,7 +479,7 @@ public partial class obj_item_tank : obj_item
 
         if (Dm.num(atom_integrity) < 0) // So we don't play the alerts while we are exploding or rupturing.
             return dot;
-        visible_message(span_warning(I18n.T("[] springs a leak!", this)));
+        visible_message(span_warning(I18n.T(Tx.springs_a_leak, this)));
         playsound(this, Dm.resource("sound/effects/spray.ogg"), 10, TRUE, -3); // tg: code/game/objects/items/tanks/tanks.dm:384
         return dot;
     }
@@ -593,7 +594,7 @@ public partial class obj_item_tank : obj_item
     // tg: code/game/objects/items/tanks/tanks.dm:448
     public override object receive_signal(datum_signal signal = null) //This is mainly called by the sensor through sense() to the holder, and from the holder to here.
     {
-        audible_message(span_warning(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T("*beep* *beep* *beep*"))));
+        audible_message(span_warning(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T(Tx.beep_beep_beep))));
         playsound(this, Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(ignite)), 1 * SECONDS, file: "code/game/objects/items/tanks/tanks.dm", line: 451);
         return null;
@@ -613,25 +614,25 @@ public partial class obj_item_tank : obj_item
 
         if (isitem(loc)) // we are in a storage item
         {
-            balloon_alert(user, I18n.T("can't reach!"));
+            balloon_alert(user, I18n.T(Tx.cant_reach));
             return;
         }
 
         if (Dm.@in(this, user.get_equipped_items(Dm.bitor(INCLUDE_POCKETS, INCLUDE_ACCESSORIES))) && !Dm.truthy(user.canUnEquip(this)))
         {
-            balloon_alert(user, I18n.T("it's stuck!"));
+            balloon_alert(user, I18n.T(Tx.its_stuck));
             return;
         }
 
         if (!Dm.truthy(user.canUnEquip(assembly)))
         {
-            balloon_alert(user, I18n.T("it's stuck!"));
+            balloon_alert(user, I18n.T(Tx.its_stuck));
             return;
         }
 
         if (!Dm.truthy(await user.transferItemToLoc(assembly, this)))
         {
-            balloon_alert(user, I18n.T("it's stuck!"));
+            balloon_alert(user, I18n.T(Tx.its_stuck));
             return;
         }
 
@@ -640,7 +641,7 @@ public partial class obj_item_tank : obj_item
         await assembly.on_attach();
         update_weight_class(WEIGHT_CLASS_BULKY);
 
-        balloon_alert(user, I18n.T("bomb assembled"));
+        balloon_alert(user, I18n.T(Tx.bomb_assembled));
         update_appearance(UPDATE_OVERLAYS);
     }
 
@@ -649,7 +650,7 @@ public partial class obj_item_tank : obj_item
     public virtual async DmTask bomb_disassemble(mob user = null)
     {
         bomb_status = FALSE;
-        balloon_alert(user, I18n.T("bomb disarmed"));
+        balloon_alert(user, I18n.T(Tx.bomb_disarmed));
         if (tank_assembly == null)
             throw Dm.CRASH("bomb_disassemble() called on a tank with no assembly!", "code/game/objects/items/tanks/tanks.dm", 492);
         await user.put_in_hands(tank_assembly);

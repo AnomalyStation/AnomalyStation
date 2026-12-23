@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_embedded_controller_access_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class obj_machinery_door_buttons : obj_machinery
         req_access = Dm.list();
         req_one_access = Dm.list();
         playsound(this, SFX_SPARKS, 100, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        balloon_alert(user, I18n.T("access controller shorted"));
+        balloon_alert(user, I18n.T(Tx.access_controller_shorted));
         return TRUE;
     }
 }
@@ -105,7 +106,7 @@ public partial class obj_machinery_door_buttons_access_button : obj_machinery_do
             return null;
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            to_chat(user, span_warning(I18n.T("Access denied.")));
+            to_chat(user, span_warning(I18n.T(Tx.access_denied)));
             return null;
         }
         if (controller != null && !Dm.truthy(controller.busy) && door != null)

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_supermatter_supermatter_delamination__sm_delam;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,11 +87,11 @@ public partial class datum_sm_delam : datum
         {
             if (Dm.truthy(sm.should_alert_common())) // We alert common once per cooldown period, otherwise alert engineering
             {
-                sm.radio.talk_into(sm, I18n.T("Crystalline hyperstructure returning to safe operating parameters. Integrity: []%", round(Dm.num(sm.get_integrity_percent()), 0.01f)), sm.emergency_channel);
+                sm.radio.talk_into(sm, I18n.T(Tx.crystalline_hyperstructure_returning_to, round(Dm.num(sm.get_integrity_percent()), 0.01f)), sm.emergency_channel);
             }
             else
             {
-                sm.radio.talk_into(sm, I18n.T("Crystalline hyperstructure returning to safe operating parameters. Integrity: []%", round(Dm.num(sm.get_integrity_percent()), 0.01f)), sm.warning_channel);
+                sm.radio.talk_into(sm, I18n.T(Tx.crystalline_hyperstructure_returning_to, round(Dm.num(sm.get_integrity_percent()), 0.01f)), sm.warning_channel);
             }
             playsound(sm, Dm.resource("sound/machines/terminal/terminal_alert.ogg"), 75);
             return FALSE;
@@ -114,17 +115,17 @@ public partial class datum_sm_delam : datum
 
         if (Dm.num(sm.damage) >= sm.emergency_point) // In emergency
         {
-            sm.radio.talk_into(sm, I18n.T("CRYSTAL DELAMINATION IMMINENT! Integrity: []%", round(Dm.num(sm.get_integrity_percent()), 0.01f)), sm.emergency_channel);
+            sm.radio.talk_into(sm, I18n.T(Tx.crystal_delamination_imminent_integrity, round(Dm.num(sm.get_integrity_percent()), 0.01f)), sm.emergency_channel);
             sm.lastwarning = REALTIMEOFDAY() - (SUPERMATTER_WARNING_DELAY / 2); // Cut the time to next announcement in half.
         }
         else if (sm.damage_archived > Dm.num(sm.damage)) // Healing, in warning
         {
-            sm.radio.talk_into(sm, I18n.T("Crystalline hyperstructure returning to safe operating parameters. Integrity: []%", round(Dm.num(sm.get_integrity_percent()), 0.01f)), sm.warning_channel);
+            sm.radio.talk_into(sm, I18n.T(Tx.crystalline_hyperstructure_returning_to, round(Dm.num(sm.get_integrity_percent()), 0.01f)), sm.warning_channel);
             return FALSE;
         }
         else // Taking damage, in warning
         {
-            sm.radio.talk_into(sm, I18n.T("Danger! Crystal hyperstructure integrity faltering! Integrity: []%", round(Dm.num(sm.get_integrity_percent()), 0.01f)), sm.warning_channel);
+            sm.radio.talk_into(sm, I18n.T(Tx.danger_crystal_hyperstructure_integrity, round(Dm.num(sm.get_integrity_percent()), 0.01f)), sm.warning_channel);
         }
 
         if (Dm.truthy(sm._listen_lookup?[COMSIG_SUPERMATTER_DELAM_ALARM]))
@@ -224,9 +225,9 @@ public partial class datum_sm_delam : datum
     public virtual object count_down_messages(obj_machinery_power_supermatter_crystal sm = null)
     {
         DmList messages = Dm.list();
-        Dm.append(messages, I18n.T("CRYSTAL DELAMINATION IMMINENT. The supermatter has reached critical integrity failure. Emergency causality destabilization field has been activated."));
-        Dm.append(messages, I18n.T("Crystalline hyperstructure returning to safe operating parameters. Failsafe has been disengaged."));
-        Dm.append(messages, I18n.T("remain before causality stabilization."));
+        Dm.append(messages, I18n.T(Tx.crystal_delamination_imminent_the_superm));
+        Dm.append(messages, I18n.T(Tx.crystalline_hyperstructure_returning_to_2));
+        Dm.append(messages, I18n.T(Tx.remain_before_causality_stabilization));
         return messages;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_conjure_item__conjure_item;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class datum_action_cooldown_spell_conjure_item : datum_action_coo
         if (living_owner.usable_hands < 1)
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("no free hands!"));
+                owner.balloon_alert(owner, I18n.T(Tx.no_free_hands));
             return FALSE;
         }
 

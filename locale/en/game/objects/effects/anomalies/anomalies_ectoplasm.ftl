@@ -1,0 +1,10 @@
+orbiting-this-anomaly-will-increase-the = Orbiting this anomaly will increase the size and intensity of its effects.
+the-space-around-the-anomaly-faintly-res = The space around the anomaly faintly resonates. It doesn't seem very powerful at the moment.
+the-space-around-the-anomaly-seems-to = The space around the anomaly seems to vibrate, letting out a noise that sounds like ghastly moaning. Someone should probably do something about that.
+the-anomaly-pulsates-heavily-about-to-bu = The anomaly pulsates heavily, about to burst with unearthly energy. This can't be good.
+a-cacophony-of-ghostly-wailing-floods-yo = A cacophony of ghostly wailing floods your ears for a moment. The noise subsides, but a distant whispering continues echoing inside of your head...
+would-you-like-to-participate-in-a = Would you like to participate in a spooky ghost swarm? (Warning: you will not be able to return to your body!)
+you-are-a-lost-soul-brought-back = You are a lost soul, brought back to the realm of the living. Your time on this plane is limited, and you will soon be dragged back into the void!
+the-wails-as-it-is-torn-back = The { $a1 } wails as it is torn back into the void!
+you-let-out-one-last-wail-as = You let out one last wail as you are sucked back into the realm of the dead. Then suddenly, you're back in the comforting embrace of the afterlife.
+you-hear-ethereal-wailing = You hear ethereal wailing.

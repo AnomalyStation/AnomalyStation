@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_machinery_chem_dispenser;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,10 +96,10 @@ public partial class obj_machinery_chem_dispenser : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(panel_open))
-            Dm.append(dot, span_notice(I18n.T("[]'s maintenance hatch is open!", this)));
+            Dm.append(dot, span_notice(I18n.T(Tx.s_maintenance_hatch_is_open, this)));
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
-            Dm.append(dot, span_notice(I18n.T("The status display reads:\nRecharge rate: <b>[]</b>.\nEnergy cost: <b>[]</b>.", display_power(recharge_amount, convert: FALSE), siunit(power_cost, "J/u", 3))));
-        Dm.append(dot, span_notice(I18n.T("Use <b>RMB</b> to eject a stored beaker.")));
+            Dm.append(dot, span_notice(I18n.T(Tx.the_status_display_reads_recharge_rate_e, display_power(recharge_amount, convert: FALSE), siunit(power_cost, "J/u", 3))));
+        Dm.append(dot, span_notice(I18n.T(Tx.use_rmb_to_eject_a_stored_beaker)));
         return dot;
     }
 
@@ -476,8 +477,8 @@ public partial class obj_machinery_chem_dispenser : obj_machinery
                         object reagent_id = GLOB.name2reagent[reagent];
                         if (!Dm.truthy(dispensable_reagents.Find(reagent_id)))
                         {
-                            visible_message(span_warning(I18n.T("[] buzzes.", this)), span_hear(I18n.T("You hear a faint buzz.")));
-                            to_chat(ui.user, span_warning(I18n.T("[] cannot find <b>[]</b>!", this, reagent)));
+                            visible_message(span_warning(I18n.T(Tx.buzzes, this)), span_hear(I18n.T(Tx.you_hear_a_faint_buzz)));
+                            to_chat(ui.user, span_warning(I18n.T(Tx.cannot_find, this, reagent)));
                             playsound(this, Dm.resource("sound/machines/buzz/buzz-two.ogg"), 50, TRUE);
                             return null;
                         }
@@ -576,7 +577,7 @@ public partial class obj_machinery_chem_dispenser : obj_machinery
         await cell.use(total * power_cost);
         await cell.emp_act(severity);
         work_animation();
-        visible_message(span_danger(I18n.T("[] malfunctions, spraying chemicals everywhere!", this)));
+        visible_message(span_danger(I18n.T(Tx.malfunctions_spraying_chemicals_everywhe, this)));
         return dot;
     }
 

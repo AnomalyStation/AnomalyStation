@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_magic_assortment;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,10 +24,10 @@ public partial class obj_projectile_magic_death : obj_projectile_magic
                 if (Dm.truthy(await victim.revive(ADMIN_HEAL_ALL & ~HEAL_REFRESH_ORGANS, force_grab_ghost: TRUE)))
                 {
                     victim.grab_ghost(force: TRUE);
-                    to_chat(victim, span_notice(I18n.T("You rise with a start, you're undead!!!")));
+                    to_chat(victim, span_notice(I18n.T(Tx.you_rise_with_a_start_youre_undead)));
                 }
                 else if (!Dm.eq(victim.stat, DEAD))
-                    to_chat(victim, span_notice(I18n.T("You feel great!")));
+                    to_chat(victim, span_notice(I18n.T(Tx.you_feel_great)));
                 return result;
             }
             victim.investigate_log("has been killed by a bolt of death.", INVESTIGATE_DEATHS);

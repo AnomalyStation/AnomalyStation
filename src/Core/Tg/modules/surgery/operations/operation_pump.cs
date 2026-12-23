@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_pump;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_surgery_operation_organ_stomach_pump : datum_surgery_
     // tg: code/modules/surgery/operations/operation_pump.dm:18
     public override object all_required_strings()
     {
-        return Dm.add(base.all_required_strings(), Dm.list(I18n.T("the patient must not be husked")));
+        return Dm.add(base.all_required_strings(), Dm.list(I18n.T(Tx.the_patient_must_not_be_husked)));
     }
 
     // tg: code/modules/surgery/operations/operation_pump.dm:21
@@ -40,10 +41,10 @@ public partial class datum_surgery_operation_organ_stomach_pump : datum_surgery_
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("You begin to pump []'s stomach...", organ.owner)),
-            span_notice(I18n.T("[] begins to pump []'s stomach.", surgeon, organ.owner)),
-            span_notice(I18n.T("[] begins to press on []'s abdomen.", surgeon, organ.owner)));
-        await display_pain(organ.owner, I18n.T("You feel a horrible sloshing feeling in your gut! You're going to be sick!"));
+            span_notice(I18n.T(Tx.you_begin_to_pump_s_stomach, organ.owner)),
+            span_notice(I18n.T(Tx.begins_to_pump_s_stomach, surgeon, organ.owner)),
+            span_notice(I18n.T(Tx.begins_to_press_on_s_abdomen, surgeon, organ.owner)));
+        await display_pain(organ.owner, I18n.T(Tx.you_feel_a_horrible_sloshing_feeling_in));
     }
 
     // tg: code/modules/surgery/operations/operation_pump.dm:34
@@ -53,9 +54,9 @@ public partial class datum_surgery_operation_organ_stomach_pump : datum_surgery_
         display_results(
             surgeon,
             organ.owner,
-            span_notice(I18n.T("[] forces [] to vomit, cleansing their stomach of some chemicals!", surgeon, organ.owner)),
-            span_notice(I18n.T("[] forces [] to vomit, cleansing their stomach of some chemicals!", surgeon, organ.owner)),
-            span_notice(I18n.T("[] forces [] to vomit!", surgeon, organ.owner)));
+            span_notice(I18n.T(Tx.forces_to_vomit_cleansing_their_stomach, surgeon, organ.owner)),
+            span_notice(I18n.T(Tx.forces_to_vomit_cleansing_their_stomach, surgeon, organ.owner)),
+            span_notice(I18n.T(Tx.forces_to_vomit, surgeon, organ.owner)));
         await organ.owner.vomit(Dm.bitor(MOB_VOMIT_MESSAGE, MOB_VOMIT_STUN), lost_nutrition: 20, purge_ratio: 0.67f);
         return null;
     }
@@ -67,9 +68,9 @@ public partial class datum_surgery_operation_organ_stomach_pump : datum_surgery_
         display_results(
             surgeon,
             organ.owner,
-            span_warning(I18n.T("You screw up, bruising []'s chest!", organ.owner)),
-            span_warning(I18n.T("[] screws up, bruising []'s chest!", surgeon, organ.owner)),
-            span_warning(I18n.T("[] screws up!", surgeon)));
+            span_warning(I18n.T(Tx.you_screw_up_bruising_s_chest, organ.owner)),
+            span_warning(I18n.T(Tx.screws_up_bruising_s_chest, surgeon, organ.owner)),
+            span_warning(I18n.T(Tx.screws_up, surgeon)));
         await organ.apply_organ_damage(5);
         await organ.bodypart_owner.receive_damage(5);
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding__mobs;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class mob_living_basic_slime_transformed_slime : mob_living_basic
     public override async DmTask<object> reproduce()
     {
         await DmTask.CompletedTask;
-        to_chat(this, span_warning(I18n.T("I can't reproduce..."))); // Mood
+        to_chat(this, span_warning(I18n.T(Tx.i_cant_reproduce))); // Mood
         return null;
     }
 }

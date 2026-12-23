@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_hat_stabilizer;
 
 namespace Anomaly.Core.Tg;
 
@@ -116,7 +117,7 @@ public partial class datum_component_hat_stabilizer : datum_component
         obj_item hat = Waiting.NoSleep(remove_hat()) as obj_item;
         if (hat == null)
             return;
-        hat.visible_message(span_danger(I18n.T("[] goes flying off []'s head!", hat, hatless)));
+        hat.visible_message(span_danger(I18n.T(Tx.goes_flying_off_s_head, hat, hatless)));
         Waiting.NoSleep(hat.throw_at(get_edge_target_turf(get_turf(hat), pick(GLOB.alldirs)) as atom, 2, 1, spin: TRUE));
     }
 
@@ -134,9 +135,9 @@ public partial class datum_component_hat_stabilizer : datum_component
     public virtual void on_examine(datum source = null, mob user = null, DmList base_examine = null)
     {
         if (attached_hat != null)
-            Dm.append(ref base_examine, span_notice(I18n.T("There's \\a [] [] placed on [].", attached_hat, Dm.truthy(loose_hat) ? I18n.T("loosely") : "", parent)));
+            Dm.append(ref base_examine, span_notice(I18n.T(Tx.theres_placed_on, attached_hat, Dm.truthy(loose_hat) ? I18n.T(Tx.loosely) : "", parent)));
         else
-            Dm.append(ref base_examine, span_notice(I18n.T("There's nothing placed on []. Yet.", parent)));
+            Dm.append(ref base_examine, span_notice(I18n.T(Tx.theres_nothing_placed_on_yet, parent)));
     }
 
     // tg: code/datums/components/hat_stabilizer.dm:107
@@ -204,7 +205,7 @@ public partial class datum_component_hat_stabilizer : datum_component
 
         if (attached_hat != null)
         {
-            movable_parent.balloon_alert(user, I18n.T("hat already attached!"));
+            movable_parent.balloon_alert(user, I18n.T(Tx.hat_already_attached));
             return;
         }
         if (isclothing(hitting_item))
@@ -212,7 +213,7 @@ public partial class datum_component_hat_stabilizer : datum_component
             obj_item_clothing hat = hitting_item as obj_item_clothing;
             if (Dm.truthy(Dm.bitand(hat.clothing_flags, STACKABLE_HELMET_EXEMPT)))
             {
-                movable_parent.balloon_alert(user, I18n.T("invalid hat!"));
+                movable_parent.balloon_alert(user, I18n.T(Tx.invalid_hat));
                 return;
             }
         }
@@ -232,7 +233,7 @@ public partial class datum_component_hat_stabilizer : datum_component
         head_angle = Dm.num(pick(1, -1));
 
         if ((user != null))
-            movable_parent.balloon_alert(user, I18n.T("hat attached"));
+            movable_parent.balloon_alert(user, I18n.T(Tx.hat_attached));
 
         if (!isclothing(parent))
         {
@@ -275,9 +276,9 @@ public partial class datum_component_hat_stabilizer : datum_component
             return dot;
         atom_movable movable_parent = parent as atom_movable;
         if (Dm.truthy(Waiting.NoSleep(remove_hat(user))))
-            movable_parent.balloon_alert(user, I18n.T("hat removed"));
+            movable_parent.balloon_alert(user, I18n.T(Tx.hat_removed));
         else
-            movable_parent.balloon_alert_to_viewers(I18n.T("the hat falls to the floor!"));
+            movable_parent.balloon_alert_to_viewers(I18n.T(Tx.the_hat_falls_to_the_floor));
         return dot;
     }
 
@@ -302,7 +303,7 @@ public partial class datum_component_hat_stabilizer : datum_component
         if ((user != null))
             dot = await user.put_in_active_hand(attached_hat);
         else
-            movable_parent.balloon_alert_to_viewers(I18n.T("the hat falls to the floor!"));
+            movable_parent.balloon_alert_to_viewers(I18n.T(Tx.the_hat_falls_to_the_floor));
 
         if (!isclothing(parent))
         {
@@ -338,13 +339,13 @@ public partial class datum_component_hat_stabilizer : datum_component
     {
         if (attached_hat != null && held_item == null)
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Remove hat");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.remove_hat);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (istype(held_item, typeof(obj_item_clothing_head)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach hat");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.attach_hat);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 

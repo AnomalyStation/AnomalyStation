@@ -1,0 +1,16 @@
+the-voltaic-boost-will-avoid-healing-tox = The voltaic boost will avoid healing toxin damage at all in slime-based humanoids, to prevent harmful side effects.
+this-will-hurt = this will hurt...
+black-cyberveins-tear-your-skin-apart-pu = Black cyberveins tear your skin apart, pulling the heart into your ribcage. This feels unwise..
+your-heart-strengthtens = your heart strengthtens
+core-already-in = core already in!
+core-installed = core installed
+no-core = no core!
+cant-remove-core = can't remove core!
+removing-core = removing core...
+interrupted = interrupted!
+core-removed = core removed
+yeah-press-a-metal-disk-to-the = Yeah. Press a metal disk to the chest of a living arc flash hazard. See what that gets you.
+an-electrical-arc-strikes-your-stethosco = An electrical arc strikes your stethoscope, conducting into you!
+heart-produces = { $a1 } heart produces { $a2 }.
+you-feel-a-burst-of-energy-its = You feel a burst of energy! It's do or die!
+your-heart-weakens = your heart weakens

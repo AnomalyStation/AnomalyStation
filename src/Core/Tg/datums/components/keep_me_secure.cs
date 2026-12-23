@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_keep_me_secure;
 
 namespace Anomaly.Core.Tg;
 
@@ -98,12 +99,12 @@ public partial class datum_component_keep_me_secure : datum_component
     [SignalHandler]
     public virtual void on_examine(mob_living source = null, mob examiner = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_boldnotice(I18n.T("[] should be secured at all times.", parent)));
+        Dm.append(examine_list, span_boldnotice(I18n.T(Tx.should_be_secured_at_all_times, parent)));
         if (is_secured())
-            Dm.append(examine_list, span_notice(I18n.T("Right now, it is.")));
+            Dm.append(examine_list, span_notice(I18n.T(Tx.right_now_it_is)));
         else
-            Dm.append(examine_list, span_warning(I18n.T("Right now, it isn't...")));
-        Dm.append(examine_list, span_notice(I18n.T("Examine closer for more info.")));
+            Dm.append(examine_list, span_warning(I18n.T(Tx.right_now_it_isnt)));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.examine_closer_for_more_info)));
     }
 
     /// signal sent when parent is examined more
@@ -111,8 +112,8 @@ public partial class datum_component_keep_me_secure : datum_component
     [SignalHandler]
     public virtual void on_examine_more(mob_living source = null, mob examiner = null, DmList examine_list = null)
     {
-        Dm.append(examine_list, span_notice(I18n.T("For [] to be secure, it needs to be:", parent)));
-        Dm.append(examine_list, span_notice(I18n.T("1. Always on the move, and...")));
-        Dm.append(examine_list, span_notice(I18n.T("2. Held or dragged by someone.")));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.for_to_be_secure_it_needs_to, parent)));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.n1_always_on_the_move_and)));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.n2_held_or_dragged_by_someone)));
     }
 }

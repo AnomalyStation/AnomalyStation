@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_lighting_light_wallframes;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_wallframe_light_fixture : obj_item_wallframe
         area A = get_area(user) as area;
         if (Dm.truthy(A.always_unpowered))
         {
-            balloon_alert(user, I18n.T("cannot place in this area!"));
+            balloon_alert(user, I18n.T(Tx.cannot_place_in_this_area));
             return FALSE;
         }
         return await base.try_build(support, user);
@@ -43,7 +44,7 @@ public partial class obj_item_wallframe_light_fixture : obj_item_wallframe
         area local_area = get_area(user) as area;
         if (!Dm.truthy(local_area.static_lighting))
         {
-            to_chat(user, span_warning(I18n.T("You cannot place [] in this area!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_place_in_this_area, this)));
             return null;
         }
         return TRUE;
@@ -60,42 +61,42 @@ public partial class obj_item_wallframe_light_fixture_small : obj_item_wallframe
         area local_area = get_area(user) as area;
         if (!isturf(user.loc) || !isfloorturf(local_turf))
         {
-            balloon_alert(user, I18n.T("cannot place here!"));
+            balloon_alert(user, I18n.T(Tx.cannot_place_here));
             return null;
         }
         if (Dm.truthy(local_area.always_unpowered) || !Dm.truthy(local_area.static_lighting))
         {
-            balloon_alert(user, I18n.T("cannot place in this area!"));
+            balloon_alert(user, I18n.T(Tx.cannot_place_in_this_area));
             return null;
         }
         foreach (obj @object in Dm.each<obj>(local_turf))
         {
             if ((Dm.truthy(@object.density) && !Dm.truthy(Dm.bitand(@object.obj_flags, IGNORE_DENSITY))) || Dm.truthy(Dm.bitand(@object.obj_flags, BLOCKS_CONSTRUCTION)))
             {
-                balloon_alert(user, I18n.T("something is in the way!"));
+                balloon_alert(user, I18n.T(Tx.something_is_in_the_way));
                 return null;
             }
         }
         if (local_turf.underfloor_accessibility < UNDERFLOOR_INTERACTABLE)
         {
-            balloon_alert(user, I18n.T("remove the floor plating!"));
+            balloon_alert(user, I18n.T(Tx.remove_the_floor_plating));
             return null;
         }
         if (Dm.locate<obj_structure_light_construct_floor>(local_turf) != null)
         {
-            balloon_alert(user, I18n.T("already has a light!"));
+            balloon_alert(user, I18n.T(Tx.already_has_a_light));
             return null;
         }
         if (Dm.locate<obj_machinery_light_floor>(local_turf) != null)
         {
-            balloon_alert(user, I18n.T("already has a light!"));
+            balloon_alert(user, I18n.T(Tx.already_has_a_light));
             return null;
         }
 
         playsound(loc, Dm.resource("sound/machines/click.ogg"), 75, TRUE); // tg: code/modules/power/lighting/light_wallframes.dm:57
-        user.visible_message(span_notice(I18n.T("[] attaches [] to the floor.", user.name, this)),
-            span_notice(I18n.T("You attach [] to the floor.", this)),
-            span_hear(I18n.T("You hear clicking.")));
+        user.visible_message(span_notice(I18n.T(Tx.attaches_to_the_floor, user.name, this)),
+            span_notice(I18n.T(Tx.you_attach_to_the_floor, this)),
+            span_hear(I18n.T(Tx.you_hear_clicking)));
 
         Dm.@new<obj_structure_light_construct_floor>(local_turf);
         qdel(this);

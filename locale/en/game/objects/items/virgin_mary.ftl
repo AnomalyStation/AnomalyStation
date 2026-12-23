@@ -1,0 +1,11 @@
+you-have-already-been-initiated-into-the = You have already been initiated into the mafioso life.
+as-you-burn-the-picture-a-nickname = As you burn the picture, a nickname comes to mind...
+pick-a-nickname = Pick a nickname
+mafioso-nicknames = Mafioso Nicknames
+text = { $a1 } "{ $a2 }" { $a3 }
+text-2 = { $a1 } "{ $a2 }"
+my-soul-will-burn-like-this-saint = My soul will burn like this saint if I betray my family. I enter alive and I will have to get out dead.
+being-inducted-into-the-mafia-does-not = Being inducted into the mafia does not grant antagonist status.
+starts-saying-their-hail-marys-at-a = { $a1 } starts saying their Hail Mary's at a terrifying pace! It looks like { $a2 } trying to enter the afterlife!
+hail-mary-full-of-grace-the-lord = Hail Mary, full of grace, the Lord is with thee. Blessed are thou amongst women, and blessed is the fruit of thy womb, Jesus. Holy Mary, mother of God, pray for us sinners, now and at the hour of our death. Amen.{" "}
+o-my-mother-preserve-me-this-day = O my Mother, preserve me this day from mortal sin...

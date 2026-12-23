@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_bounties_virus;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,13 +22,13 @@ public partial class datum_bounty_virus : datum_bounty
         stat_value = rand(4, 11);
         if (rand(3) == 1)
             stat_value *= -1;
-        name = I18n.T("Virus ([] of [])", stat_name, stat_value);
-        description = I18n.T("Nanotrasen is interested in a virus with a [] stat of exactly []. Central Command will pay handsomely for such a virus.", stat_name, stat_value);
+        name = I18n.T(Tx.virus_of, stat_name, stat_value);
+        description = I18n.T(Tx.nanotrasen_is_interested_in_a_virus_with, stat_name, stat_value);
         reward = Dm.num(reward) + rand(0, 4) * CARGO_CRATE_VALUE;
     }
 
     // tg: code/modules/cargo/bounties/virus.dm:16
-    public override object print_required() => I18n.T("At least 1u");
+    public override object print_required() => I18n.T(Tx.at_least_1u);
 
     // tg: code/modules/cargo/bounties/virus.dm:19
     public override object can_claim() => shipped;

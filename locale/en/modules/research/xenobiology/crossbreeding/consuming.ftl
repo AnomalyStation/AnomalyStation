@@ -1,0 +1,14 @@
+is-still-digesting-after-its-last-meal = { $a1 } is still digesting after its last meal!
+burbles-unhappily-at-the-offering = { $a1 } burbles unhappily at the offering.
+opens-up-and-swallows-whole = { $a1 } opens up and swallows { $a2 } whole!
+swells-up-and-produces-a-small-pile = { $a1 } swells up and produces a small pile of cookies!
+eats = { $a1 } eats { $a2 }!
+you-eat = You eat { $a1 }.
+tries-to-force-to-eat = { $a1 } tries to force { $a2 } to eat { $a3 }!
+tries-to-force-you-to-eat = { $a1 } tries to force you to eat { $a2 }!
+forces-to-eat = { $a1 } forces { $a2 } to eat { $a3 }!
+forces-you-to-eat = { $a1 } forces you to eat { $a2 }.
+you-can-taste = You can taste { $a1 }.
+briefly-vanishes-then-slams-forcefully-i = { $a1 } briefly vanishes... then slams forcefully into the ground
+you-briefly-vanish-and-are-returned-forc = You briefly vanish... and are returned forcefully to the ground.
+a-piece-of-breaks-off-while-you = A piece of { $a1 } breaks off while you chew, and falls to the ground.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_virtual_pet;
 
 namespace Anomaly.Core.Tg;
 
@@ -166,7 +167,7 @@ public partial class datum_computer_file_program_virtual_pet : datum_computer_fi
     [SignalHandler]
     public virtual void on_message_receive(datum source = null, object sender_title = null, object inbound_message = null, object photo_message = null)
     {
-        string message_to_display = I18n.T("[] has sent you a message []: []!", sender_title, Dm.truthy(photo_message) ? I18n.T("with a photo attached") : "", inbound_message);
+        string message_to_display = I18n.T(Tx.has_sent_you_a_message, sender_title, Dm.truthy(photo_message) ? I18n.T(Tx.with_a_photo_attached) : "", inbound_message);
         (pet.ai_controller as datum_ai_controller)?.set_blackboard_key(BB_LAST_RECEIVED_MESSAGE, message_to_display);
     }
 
@@ -176,7 +177,7 @@ public partial class datum_computer_file_program_virtual_pet : datum_computer_fi
     {
         if (!(on_clean_cooldown <= world.time)) // COOLDOWN_FINISHED(src, on_clean_cooldown)
         {
-            source.balloon_alert(user, I18n.T("already clean!"));
+            source.balloon_alert(user, I18n.T(Tx.already_clean));
             return COMSIG_ATOM_CANCEL_CLEAN;
         }
         return null;
@@ -349,7 +350,7 @@ public partial class datum_computer_file_program_virtual_pet : datum_computer_fi
         steps_counter = Math.Min(steps_counter + 1, PET_MAX_STEPS_RECORD);
         increment_exp();
         if (steps_counter % 2000 == 0) //every 2000 steps, announce the milestone to the world!
-            announce_global_updates(message: I18n.T("has walked [] steps!", steps_counter));
+            announce_global_updates(message: I18n.T(Tx.has_walked_steps, steps_counter));
     }
 
     // tg: code/modules/modular_computers/file_system/programs/virtual_pet.dm:298
@@ -381,7 +382,7 @@ public partial class datum_computer_file_program_virtual_pet : datum_computer_fi
         to_next_level += MathF.Pow(Dm.num(level), 2) + 500;
         if (Dm.truthy(pet._listen_lookup?[COMSIG_VIRTUAL_PET_LEVEL_UP])) //its a signal so different path types of virtual pets can handle leveling up differently
             pet._SendSignal(COMSIG_VIRTUAL_PET_LEVEL_UP, Dm.list(pet, level));
-        announce_global_updates(message: I18n.T("has reached level []!", level));
+        announce_global_updates(message: I18n.T(Tx.has_reached_level, level));
     }
 
     // tg: code/modules/modular_computers/file_system/programs/virtual_pet.dm:324
@@ -610,7 +611,7 @@ public partial class datum_computer_file_program_virtual_pet : datum_computer_fi
                 {
                     object required_cheevo = cheevo_hats[chosen_type];
                     if (Dm.truthy(length(SSachievements?.achievements)) && required_cheevo != null && !Dm.truthy(ui.user.client?.get_award_status(required_cheevo)))
-                        to_chat(ui.user, span_info(I18n.T("This customization requires the \"[]\" achievement to be unlocked.", span_bold(Dm.text("[]", Dm.initial(required_cheevo as Type, (datum_award aw) => aw.name))))));
+                        to_chat(ui.user, span_info(I18n.T(Tx.this_customization_requires_the_achievem, span_bold(Dm.text("[]", Dm.initial(required_cheevo as Type, (datum_award aw) => aw.name))))));
                     else
                     {
                         selected_hat["type"] = chosen_type;
@@ -721,7 +722,7 @@ public partial class datum_computer_file_program_virtual_pet : datum_computer_fi
     {
         if (selected_area == null || get_area(computer)?.GetType().IsAssignableTo(selected_area.GetType()) != true) // istype(get_area(computer), selected_area)
             return;
-        announce_global_updates(message: I18n.T("has found a chocolate at []", selected_area.name));
+        announce_global_updates(message: I18n.T(Tx.has_found_a_chocolate_at, selected_area.name));
         selected_area = null;
         obj_item_food_virtual_chocolate chocolate = Dm.@new<obj_item_food_virtual_chocolate>(get_turf(computer));
         chocolate.fade_into_nothing(life_time: 30 * SECONDS); //we cant maintain its existence for too long!

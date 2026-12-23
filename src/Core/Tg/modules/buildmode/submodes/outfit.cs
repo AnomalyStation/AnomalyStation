@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_outfit;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,8 +35,8 @@ public partial class datum_buildmode_mode_outfit : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Right Mouse Button on buildmode button\n[] -> Left Mouse Button on mob/living/carbon/human\n[] -> Right Mouse Button on mob/living/carbon/human",
-                span_bold(I18n.T("Select outfit to equip")), span_bold(I18n.T("Equip the selected outfit")), span_bold(I18n.T("Strip and delete current outfit"))))));
+            I18n.T(Tx.right_mouse_button_on_buildmode_button_l,
+                span_bold(I18n.T(Tx.select_outfit_to_equip)), span_bold(I18n.T(Tx.equip_the_selected_outfit)), span_bold(I18n.T(Tx.strip_and_delete_current_outfit))))));
     }
 
     // tg: code/modules/buildmode/submodes/outfit.dm:16
@@ -64,7 +65,7 @@ public partial class datum_buildmode_mode_outfit : datum_buildmode_mode
         {
             if (dressuptime == null)
             {
-                to_chat(c, span_warning(I18n.T("Pick an outfit first.")));
+                to_chat(c, span_warning(I18n.T(Tx.pick_an_outfit_first)));
                 return null;
             }
 

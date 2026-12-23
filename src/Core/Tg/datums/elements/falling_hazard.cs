@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_falling_hazard;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,9 +60,9 @@ public partial class datum_element_falling_hazard : datum_element
         if (Dm.truthy(obeys_hardhats) && target_head_armor >= 15) // 15 melee armor is enough that most head items dont have this, but anything above a hardhat should protect you
         {
             poor_target.visible_message(
-                span_warning(I18n.T("[] falls on [], thankfully [] had a helmet on!", source, poor_target, poor_target.p_they())),
-                span_userdanger(I18n.T("You are hit on the head by [], good thing you had a helmet on!", source)),
-                span_hear(I18n.T("You hear a []!", Dm.truthy(crushes_people) ? "crash" : "bonk")));
+                span_warning(I18n.T(Tx.falls_on_thankfully_had_a_helmet_on, source, poor_target, poor_target.p_they())),
+                span_userdanger(I18n.T(Tx.you_are_hit_on_the_head_by, source)),
+                span_hear(I18n.T(Tx.you_hear_a, Dm.truthy(crushes_people) ? "crash" : "bonk")));
 
             if (Dm.truthy(crushes_people))
                 Waiting.NoSleep(poor_target.Knockdown(0.25f * SECONDS * fall_damage)); // For a piano, that would be 15 seconds
@@ -79,9 +80,9 @@ public partial class datum_element_falling_hazard : datum_element
             Waiting.NoSleep(poor_target.apply_damage(fall_damage * Dm.num(levels), spread_damage: TRUE, wound_bonus: fall_wound_bonus));
 
         poor_target.visible_message(
-            span_userdanger(I18n.T("[] falls on [], [] []", source, poor_target, Dm.truthy(crushes_people) ? Dm.text("crushing []", poor_target.p_them()) : Dm.text("hitting []", poor_target.p_them()), target_head != null ? "on the head!" : "!")),
-            span_userdanger(I18n.T("You are [] by []!", Dm.truthy(crushes_people) ? "crushed" : "hit", source)),
-            span_hear(I18n.T("You hear a []!", Dm.truthy(crushes_people) ? "crash" : "bonk")));
+            span_userdanger(I18n.T(Tx.falls_on, source, poor_target, Dm.truthy(crushes_people) ? Dm.text("crushing []", poor_target.p_them()) : Dm.text("hitting []", poor_target.p_them()), target_head != null ? "on the head!" : "!")),
+            span_userdanger(I18n.T(Tx.you_are_by, Dm.truthy(crushes_people) ? "crushed" : "hit", source)),
+            span_hear(I18n.T(Tx.you_hear_a, Dm.truthy(crushes_people) ? "crash" : "bonk")));
 
         playsound(poor_target, impact_sound, 50, TRUE);
 

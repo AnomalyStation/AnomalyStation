@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_morph;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class mob_living_basic_morph : mob_living_basic, IShownAsType
         // always add this because if the form_reference somehow nulls out we still want to have something look "weird" about an
         // item when someone is close
         if (get_dist(user, this) <= 3)
-            dot = Dm.add(dot ?? Dm.list(), span_warning(I18n.T("It doesn't look quite right...")));
+            dot = Dm.add(dot ?? Dm.list(), span_warning(I18n.T(Tx.it_doesnt_look_quite_right)));
         return dot;
     }
 
@@ -84,8 +85,8 @@ public partial class mob_living_basic_morph : mob_living_basic, IShownAsType
         if (HAS_TRAIT(this, TRAIT_DISGUISED))
         {
             visible_message(
-                span_warning(I18n.T("[] twists and dissolves into a pile of green flesh!", this)),
-                span_userdanger(I18n.T("Your skin ruptures! Your flesh breaks apart! No disguise can ward off de--")));
+                span_warning(I18n.T(Tx.twists_and_dissolves_into_a_pile_of, this)),
+                span_userdanger(I18n.T(Tx.your_skin_ruptures_your_flesh_breaks_apa)));
         }
 
         return await base.death(gibbed, __extra);
@@ -113,8 +114,8 @@ public partial class mob_living_basic_morph : mob_living_basic, IShownAsType
         med_hud_set_status(); //we're an object honest
 
         visible_message(
-            span_warning(I18n.T("[] suddenly twists and changes shape, becoming a copy of []!", this, target)),
-            span_notice(I18n.T("You twist your body and assume the form of [].", target)));
+            span_warning(I18n.T(Tx.suddenly_twists_and_changes_shape_becomi, this, target)),
+            span_notice(I18n.T(Tx.you_twist_your_body_and_assume_the, target)));
 
         form_weakref = WEAKREF(target) as datum_weakref;
         form_typepath = target.GetType();
@@ -126,8 +127,8 @@ public partial class mob_living_basic_morph : mob_living_basic, IShownAsType
     public virtual void on_undisguise()
     {
         visible_message(
-            span_warning(I18n.T("[] suddenly collapses in on itself, dissolving into a pile of green flesh!", this)),
-            span_notice(I18n.T("You reform to your normal body.")));
+            span_warning(I18n.T(Tx.suddenly_collapses_in_on_itself_dissolvi, this)),
+            span_notice(I18n.T(Tx.you_reform_to_your_normal_body)));
 
         //Baseline stats
         melee_damage_lower = Dm.initial(this, (mob_living_basic p) => p.melee_damage_lower);
@@ -161,7 +162,7 @@ public partial class mob_living_basic_morph : mob_living_basic, IShownAsType
 
         if (HAS_TRAIT(this, TRAIT_DISGUISED) && (melee_damage_disguised <= 0))
         {
-            balloon_alert(this, I18n.T("can't attack while disguised!"));
+            balloon_alert(this, I18n.T(Tx.cant_attack_while_disguised));
             return BASIC_MOB_END_ATTACK_CHAIN_COOLDOWN;
         }
 
@@ -196,16 +197,16 @@ public partial class mob_living_basic_morph : mob_living_basic, IShownAsType
 
         if (HAS_TRAIT(this, TRAIT_DISGUISED) && !Dm.truthy(eat_while_disguised))
         {
-            balloon_alert(this, I18n.T("can't eat while disguised!"));
+            balloon_alert(this, I18n.T(Tx.cant_eat_while_disguised));
             return FALSE;
         }
 
-        balloon_alert(this, I18n.T("eating..."));
+        balloon_alert(this, I18n.T(Tx.eating));
         if ((delay > 0) && !Dm.truthy(await do_after(this, delay, target: eatable)))
             return FALSE;
 
         log_combat(this, eatable, "ate", addition: "as morph");
-        visible_message(span_warning(I18n.T("[] swallows [] whole!", this, eatable)));
+        visible_message(span_warning(I18n.T(Tx.swallows_whole, this, eatable)));
         await eatable.forceMove(this);
         if (update_health != 0)
             await adjust_brute_loss(update_health);

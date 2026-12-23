@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_chaplain_chaplain;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class datum_job_chaplain : datum_job
                 holy_bible.icon_state = Dm.str(GLOB.bible_icon_state);
             if (Dm.truthy(GLOB.bible_inhand_icon_state))
                 holy_bible.inhand_icon_state = Dm.str(GLOB.bible_inhand_icon_state);
-            to_chat(human_spawned, span_boldnotice(I18n.T("There is already an established religion onboard the station. You are an acolyte of []. Defer to the Chaplain.", GLOB.deity)));
+            to_chat(human_spawned, span_boldnotice(I18n.T(Tx.there_is_already_an_established_religion, GLOB.deity)));
             human_spawned.equip_to_storage(holy_bible, ITEM_SLOT_BACK, indirect_action: TRUE, del_on_fail: TRUE);
             Type nrt = GLOB.holy_weapon_type ?? typeof(obj_item_nullrod);
             obj_item nullrod = Dm.@new(nrt, human_spawned) as obj_item;

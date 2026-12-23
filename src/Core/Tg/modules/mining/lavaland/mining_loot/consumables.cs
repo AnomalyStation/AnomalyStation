@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_consumables;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_wisp_lantern : obj_item
 
         if (wisp == null)
         {
-            to_chat(user, span_warning(I18n.T("The wisp has gone missing!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_wisp_has_gone_missing)));
             icon_state = "lantern-blue";
             inhand_icon_state = "lantern-blue";
             return dot;
@@ -30,7 +31,7 @@ public partial class obj_item_wisp_lantern : obj_item
 
         if (wisp.loc == this)
         {
-            to_chat(user, span_notice(I18n.T("You release the wisp. It begins to bob around your head.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_release_the_wisp_it_begins_to)));
             icon_state = "lantern-blue";
             inhand_icon_state = "lantern-blue";
             await wisp.orbit(user, 20);
@@ -38,7 +39,7 @@ public partial class obj_item_wisp_lantern : obj_item
             return dot;
         }
 
-        to_chat(user, span_notice(I18n.T("You return the wisp to the lantern.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_return_the_wisp_to_the_lantern)));
         icon_state = "lantern-blue-on";
         inhand_icon_state = "lantern-blue-on";
         await wisp.forceMove(this);
@@ -62,7 +63,7 @@ public partial class obj_item_wisp_lantern : obj_item
             if (wisp.loc == this)
                 qdel(wisp);
             else
-                wisp.visible_message(span_notice(I18n.T("[] has a sad feeling for a moment, then it passes.", wisp)));
+                wisp.visible_message(span_notice(I18n.T(Tx.has_a_sad_feeling_for_a_moment, wisp)));
         }
         return base.Destroy(force);
     }
@@ -82,7 +83,7 @@ public partial class obj_effect_wisp : obj_effect
             return dot;
         mob being = thing as mob;
         RegisterSignal(being, COMSIG_MOB_UPDATE_SIGHT, nameof(update_user_sight));
-        to_chat(being, span_notice(I18n.T("The wisp enhances your vision.")));
+        to_chat(being, span_notice(I18n.T(Tx.the_wisp_enhances_your_vision)));
         ADD_TRAIT(being, TRAIT_THERMAL_VISION, REF(this));
         return dot;
     }
@@ -98,7 +99,7 @@ public partial class obj_effect_wisp : obj_effect
         }
         mob being = orbit_target as mob;
         UnregisterSignal(being, COMSIG_MOB_UPDATE_SIGHT);
-        to_chat(being, span_notice(I18n.T("Your vision returns to normal.")));
+        to_chat(being, span_notice(I18n.T(Tx.your_vision_returns_to_normal)));
         REMOVE_TRAIT(being, TRAIT_THERMAL_VISION, REF(this));
         await base.stop_orbit(orbits, refreshing);
     }
@@ -123,7 +124,7 @@ public partial class obj_item_jacobs_ladder : obj_item
         turf our_loc = get_turf(this);
         float ladder_x = our_loc.x;
         float ladder_y = our_loc.y;
-        to_chat(user, span_notice(I18n.T("You unfold the ladder. It extends much farther than you were expecting.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_unfold_the_ladder_it_extends_much)));
         object last_ladder = null;
         for (float i = 1, i__end = world.maxz; i <= i__end; i++)
         {
@@ -147,12 +148,12 @@ public partial class obj_item_book_of_babel : obj_item
     {
         if (Dm.truthy(user.is_blind()))
         {
-            to_chat(user, span_warning(I18n.T("You are blind and can't read anything!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_blind_and_cant_read_anything)));
             return FALSE;
         }
         if (!Dm.truthy(user.can_read(this)))
             return FALSE;
-        to_chat(user, span_notice(I18n.T("You flip through the pages of the book, quickly and conveniently learning every language in existence. Somewhat less conveniently, the aging book crumbles to dust in the process. Whoops.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_flip_through_the_pages_of_the)));
         cure_curse_of_babel(user as mob_living_carbon); // removes tower of babel if we have it
         user.grant_all_languages(source: LANGUAGE_BABEL);
         user.remove_blocked_language(GLOB.all_languages, source: LANGUAGE_ALL);
@@ -198,7 +199,7 @@ public partial class datum_reagent_flightpotion : datum_reagent
         if (!Dm.truthy(chest.wing_types) || Dm.num(reac_volume) < 5 || exposed_human.dna == null)
         {
             if (Dm.truthy(Dm.bitand(methods, INGEST)) && Dm.truthy(show_message))
-                to_chat(exposed_human, span_notice(I18n.T("<i>You feel nothing but a terrible aftertaste.</i>")));
+                to_chat(exposed_human, span_notice(I18n.T(Tx.you_feel_nothing_but_a_terrible_aftertas)));
             return;
         }
         object had_wings = exposed_human.get_organ_slot(ORGAN_SLOT_EXTERNAL_WINGS);
@@ -208,9 +209,9 @@ public partial class datum_reagent_flightpotion : datum_reagent
         obj_item_organ_wings wings = Dm.@new((Type)wing_type) as obj_item_organ_wings;
         await wings.Insert(exposed_human);
         if (Dm.truthy(had_wings))
-            to_chat(exposed_human, span_userdanger(I18n.T("A terrible pain travels down your back as your wings change shape!")));
+            to_chat(exposed_human, span_userdanger(I18n.T(Tx.a_terrible_pain_travels_down_your_back)));
         else
-            to_chat(exposed_human, span_userdanger(I18n.T("A terrible pain travels down your back as wings burst out!")));
+            to_chat(exposed_human, span_userdanger(I18n.T(Tx.a_terrible_pain_travels_down_your_back_2)));
         playsound(exposed_human.loc, Dm.resource("sound/items/poster/poster_ripped.ogg"), 50, TRUE, -1);
         await exposed_human.apply_damage(20, def_zone: BODY_ZONE_CHEST, wound_bonus: CANT_WOUND);
         await exposed_human.emote("scream");

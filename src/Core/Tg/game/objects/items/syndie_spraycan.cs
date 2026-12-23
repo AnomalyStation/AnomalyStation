@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_syndie_spraycan;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,13 +31,13 @@ public partial class obj_item_traitor_spraycan : obj_item
 
         if (Dm.truthy(expended))
         {
-            user.balloon_alert(user, I18n.T("all out of paint..."));
+            user.balloon_alert(user, I18n.T(Tx.all_out_of_paint));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(drawing_rune))
         {
-            user.balloon_alert(user, I18n.T("already busy!"));
+            user.balloon_alert(user, I18n.T(Tx.already_busy));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -70,7 +71,7 @@ public partial class obj_item_traitor_spraycan : obj_item
         {
             if (!isopenturf(nearby_turf) || Dm.truthy(is_type_in_typecache(nearby_turf, no_draw_turfs)))
             {
-                user.balloon_alert(user, I18n.T("you need a clear 3x3 area!"));
+                user.balloon_alert(user, I18n.T(Tx.you_need_a_clear_3x3_area));
                 return;
             }
         }
@@ -88,7 +89,7 @@ public partial class obj_item_traitor_spraycan : obj_item
     // tg: code/game/objects/items/syndie_spraycan.dm:66
     public virtual async DmTask draw_rune(mob_living user = null, turf target_turf = null)
     {
-        if (!Dm.truthy(await try_draw_step(I18n.T("drawing outline..."), user, target_turf)))
+        if (!Dm.truthy(await try_draw_step(I18n.T(Tx.drawing_outline), user, target_turf)))
             return;
         await try_complete_rune(user, await Dm.new_async<obj_effect_decal_cleanable_traitor_rune>(target_turf));
     }
@@ -113,7 +114,7 @@ public partial class obj_item_traitor_spraycan : obj_item
 
         if (!Dm.truthy(await do_after(user, wait_time, target, cog_icon: null, extra_checks: Dm.@new<datum_callback>(this, nameof(adjacency_check), user, target))))
         {
-            user.balloon_alert(user, I18n.T("interrupted!"));
+            user.balloon_alert(user, I18n.T(Tx.interrupted));
             drawing_rune = FALSE;
             return FALSE;
         }
@@ -136,11 +137,11 @@ public partial class obj_item_traitor_spraycan : obj_item
         switch (rune.drawn_stage)
         {
             case obj_effect_decal_cleanable_traitor_rune.RUNE_STAGE_OUTLINE:
-                if (!Dm.truthy(await try_draw_step(I18n.T("... finalising design..."), user, rune)))
+                if (!Dm.truthy(await try_draw_step(I18n.T(Tx.finalising_design), user, rune)))
                     return;
                 if (QDELETED(rune))
                 {
-                    user.balloon_alert(user, I18n.T("graffiti was destroyed!"));
+                    user.balloon_alert(user, I18n.T(Tx.graffiti_was_destroyed));
                     return;
                 }
                 rune.set_stage(obj_effect_decal_cleanable_traitor_rune.RUNE_STAGE_COLOURED);
@@ -148,24 +149,24 @@ public partial class obj_item_traitor_spraycan : obj_item
                 break;
 
             case obj_effect_decal_cleanable_traitor_rune.RUNE_STAGE_COLOURED:
-                if (!Dm.truthy(await try_draw_step(I18n.T("... applying final coating..."), user, rune)))
+                if (!Dm.truthy(await try_draw_step(I18n.T(Tx.applying_final_coating), user, rune)))
                     return;
                 if (QDELETED(rune))
                 {
-                    user.balloon_alert(user, I18n.T("graffiti was destroyed!"));
+                    user.balloon_alert(user, I18n.T(Tx.graffiti_was_destroyed));
                     return;
                 }
-                user.balloon_alert(user, I18n.T("finished!"));
+                user.balloon_alert(user, I18n.T(Tx.finished));
                 rune.set_stage(obj_effect_decal_cleanable_traitor_rune.RUNE_STAGE_COMPLETE);
                 expended = TRUE;
-                desc = I18n.T("A suspicious looking spraycan, it's all out of paint.");
+                desc = I18n.T(Tx.a_suspicious_looking_spraycan_its_all_ou);
                 if (Dm.truthy(this._listen_lookup?[COMSIG_TRAITOR_GRAFFITI_DRAWN]))
                     this._SendSignal(COMSIG_TRAITOR_GRAFFITI_DRAWN, Dm.list(this, rune));
                 break;
 
             case obj_effect_decal_cleanable_traitor_rune.RUNE_STAGE_COMPLETE:
             case obj_effect_decal_cleanable_traitor_rune.RUNE_STAGE_REMOVABLE:
-                user.balloon_alert(user, I18n.T("all done!"));
+                user.balloon_alert(user, I18n.T(Tx.all_done));
                 break;
         }
     }
@@ -176,14 +177,14 @@ public partial class obj_item_traitor_spraycan : obj_item
     {
         if (Dm.truthy(expended))
         {
-            user.visible_message(span_suicide(I18n.T("[] shakes up [] with a rattle and lifts it to [] mouth, but nothing happens!", user, this, user.p_their())));
-            await user.say(I18n.T("MEDIOCRE!!"), forced: "spraycan suicide");
+            user.visible_message(span_suicide(I18n.T(Tx.shakes_up_with_a_rattle_and_lifts, user, this, user.p_their())));
+            await user.say(I18n.T(Tx.mediocre), forced: "spraycan suicide");
             return SHAME;
         }
 
         mob_living_carbon_human suicider = user as mob_living_carbon_human;
-        user.visible_message(span_suicide(I18n.T("[] shakes up [] with a rattle and lifts it to [] mouth, spraying paint across [] teeth!", user, this, user.p_their(), user.p_their())));
-        await user.say(I18n.T("WITNESS ME!!"), forced: "spraycan suicide");
+        user.visible_message(span_suicide(I18n.T(Tx.shakes_up_with_a_rattle_and_lifts_2, user, this, user.p_their(), user.p_their())));
+        await user.say(I18n.T(Tx.witness_me), forced: "spraycan suicide");
         playsound(this, Dm.resource("sound/effects/spray.ogg"), 5, TRUE, 5);
         await suicider.AddComponent(typeof(datum_component_face_decal), "spray", Dm.list(Dm.kv(EXTERNAL_ADJACENT, BODY_ADJ_LAYER)), paint_color);
         return OXYLOSS;
@@ -195,7 +196,7 @@ public partial class obj_item_traitor_spraycan : obj_item
     {
         if (!Dm.truthy(Waiting.NoSleep(user.Adjacent(target))))
         {
-            user.balloon_alert(user, I18n.T("moved too far away!"));
+            user.balloon_alert(user, I18n.T(Tx.moved_too_far_away));
             return FALSE;
         }
         return TRUE;
@@ -259,19 +260,19 @@ public partial class obj_effect_decal_cleanable_traitor_rune : obj_effect_decal_
         {
             case RUNE_STAGE_OUTLINE:
                 icon_state = "traitor_rune_outline";
-                desc = I18n.T("It looks like it's going to be... the Syndicate logo?");
+                desc = I18n.T(Tx.it_looks_like_its_going_to_be);
                 break;
 
             case RUNE_STAGE_COLOURED:
             case RUNE_STAGE_REMOVABLE:
                 icon_state = "traitor_rune_done";
-                desc = I18n.T("A large depiction of the Syndicate logo.");
+                desc = I18n.T(Tx.a_large_depiction_of_the_syndicate_logo);
                 clean_proof = FALSE;
                 break;
 
             case RUNE_STAGE_COMPLETE:
                 icon_state = "traitor_rune_sheen";
-                desc = I18n.T("A large depiction of the Syndicate logo. It looks slippery.");
+                desc = I18n.T(Tx.a_large_depiction_of_the_syndicate_logo_2);
                 datum_demoralise_moods_graffiti mood_category = Dm.@new<datum_demoralise_moods_graffiti>();
                 demoraliser = Dm.@new<datum_proximity_monitor_advanced_demoraliser>(this, 7, TRUE, mood_category);
                 clean_proof = TRUE;

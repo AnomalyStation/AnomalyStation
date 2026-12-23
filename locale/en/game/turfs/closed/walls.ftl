@@ -1,0 +1,15 @@
+you-could-adjust-its-corners-with-a = You could adjust its corners with a <b>wrench</b>.
+the-outer-plating-is-welded-firmly-in = The outer plating is <b>welded</b> firmly in place.
+smashes = { $a1 } smashes \the { $a2 }!
+you-smash = You smash \the { $a1 }!
+you-hear-a-booming-smash = You hear a booming smash!
+you-push-the-wall-but-nothing-happens = You push the wall but nothing happens!
+you-dont-have-the-dexterity-to-do = You don't have the dexterity to do this!
+you-begin-fixing-dents-on-the-wall = You begin fixing dents on the wall...
+you-fix-some-dents-on-the-wall = You fix some dents on the wall.
+you-begin-slicing-through-the-outer-plat = You begin slicing through the outer plating...
+you-remove-the-outer-plating = You remove the outer plating.
+you-need-at-least-rods-for-that = You need at least { $a1 } rods for that!
+you-start-constructing-wall-support = You start constructing wall support...
+you-place-on = You place { $a1 } on { $a2 }.
+you-adjust = You adjust { $a1 }.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_magic_mindswap;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_book_granter_action_spell_mindswap : obj_item_book
     public override async DmTask on_reading_finished(mob_living user = null)
     {
         await base.on_reading_finished(user);
-        visible_message(span_notice(I18n.T("[] begins to shake and shift.", this)));
+        visible_message(span_notice(I18n.T(Tx.begins_to_shake_and_shift, this)));
         action_name = (string)pick(
             "fireball",
             "smoke",
@@ -29,7 +30,7 @@ public partial class obj_item_book_granter_action_spell_mindswap : obj_item_book
             "barnyard",
             "charge");
         icon_state = Dm.text("book[]", action_name);
-        name = I18n.T("spellbook of []", action_name);
+        name = I18n.T(Tx.spellbook_of, action_name);
     }
 
     // tg: code/game/objects/items/granters/magic/mindswap.dm:33
@@ -40,7 +41,7 @@ public partial class obj_item_book_granter_action_spell_mindswap : obj_item_book
         if (QDELETED(real_stored_swap))
         {
             stored_swap_ref = WEAKREF(user) as datum_weakref;
-            to_chat(user, span_warning(I18n.T("For a moment you feel like you don't even know who you are anymore.")));
+            to_chat(user, span_warning(I18n.T(Tx.for_a_moment_you_feel_like_you)));
             return;
         }
         if (real_stored_swap.stat == DEAD)
@@ -50,7 +51,7 @@ public partial class obj_item_book_granter_action_spell_mindswap : obj_item_book
         }
         if (real_stored_swap == user)
         {
-            to_chat(user, span_notice(I18n.T("You stare at the book some more, but there doesn't seem to be anything else to learn...")));
+            to_chat(user, span_notice(I18n.T(Tx.you_stare_at_the_book_some_more)));
             return;
         }
 
@@ -58,13 +59,13 @@ public partial class obj_item_book_granter_action_spell_mindswap : obj_item_book
 
         if (Dm.truthy(await swapper.swap_minds(user, real_stored_swap)))
         {
-            to_chat(user, span_warning(I18n.T("You're suddenly somewhere else... and someone else?!")));
-            to_chat(real_stored_swap, span_warning(I18n.T("Suddenly you're staring at [] again... where are you, who are you?!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.youre_suddenly_somewhere_else_and_someon)));
+            to_chat(real_stored_swap, span_warning(I18n.T(Tx.suddenly_youre_staring_at_again_where_ar, this)));
         }
         else
         {
             // if the mind_transfer failed to transfer mobs (likely due to the target being catatonic).
-            user.visible_message(span_warning(I18n.T("[] fizzles slightly as it stops glowing!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.fizzles_slightly_as_it_stops_glowing, this)));
         }
 
         stored_swap_ref = null;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_atmosmachinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,12 +87,12 @@ public partial class obj_machinery_atmospherics : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("[] is on layer [].", this, piping_layer)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_on_layer, this, piping_layer)));
         if (Dm.truthy(Dm.bitand(vent_movement, VENTCRAWL_ENTRANCE_ALLOWED)) && isliving(user))
         {
             mob_living L = (mob_living)user;
             if (HAS_TRAIT(L, TRAIT_VENTCRAWLER_NUDE) || HAS_TRAIT(L, TRAIT_VENTCRAWLER_ALWAYS))
-                Dm.append(ref dot, span_notice(I18n.T("Alt-click to crawl through it.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_crawl_through_it)));
         }
         return dot;
     }
@@ -496,20 +497,20 @@ public partial class obj_machinery_atmospherics : obj_machinery
             empty_pipe = TRUE;
 
         if (!Dm.truthy(empty_pipe))
-            to_chat(user, span_notice(I18n.T("You begin to unfasten \\the []...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_begin_to_unfasten, this)));
 
         if (internal_pressure > 2 * ONE_ATMOSPHERE)
         {
-            to_chat(user, span_warning(I18n.T("As you begin unwrenching \\the [] a gush of air blows in your face... maybe you should reconsider?", this)));
+            to_chat(user, span_warning(I18n.T(Tx.as_you_begin_unwrenching_a_gush_of, this)));
             unsafe_wrenching = TRUE; //Oh dear oh dear
         }
 
         if (Dm.truthy(await I.use_tool(this, user, Dm.truthy(empty_pipe) ? 0 : 2 * SECONDS, volume: 50)))
         {
             user.visible_message(
-                I18n.T("[] unfastens \\the [].", user, this),
-                span_notice(I18n.T("You unfasten \\the [].", this)),
-                span_hear(I18n.T("You hear ratchet.")));
+                I18n.T(Tx.unfastens, user, this),
+                span_notice(I18n.T(Tx.you_unfasten, this)),
+                span_hear(I18n.T(Tx.you_hear_ratchet)));
             investigate_log(Dm.text("was [] by []", span_warning("REMOVED"), key_name(usr)), INVESTIGATE_ATMOS);
 
             //You unwrenched a pipe full of pressure? Let's splat you into the wall, silly.
@@ -557,7 +558,7 @@ public partial class obj_machinery_atmospherics : obj_machinery
             pressures = Dm.num(int_air.return_pressure()) - Dm.num(env_air.return_pressure());
         }
 
-        user.visible_message(span_danger(I18n.T("[] is sent flying by pressure!", user)), span_userdanger(I18n.T("The pressure sends you flying!")));
+        user.visible_message(span_danger(I18n.T(Tx.is_sent_flying_by_pressure, user)), span_userdanger(I18n.T(Tx.the_pressure_sends_you_flying)));
 
         // if get_dir(src, user) is not 0, target is the edge_target_turf on that dir
         // otherwise, edge_target_turf uses a random cardinal direction

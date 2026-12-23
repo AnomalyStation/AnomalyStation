@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_secway;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,21 +54,21 @@ public partial class obj_vehicle_ridden_secway : obj_vehicle_ridden
 
         if (Dm.truthy(DOING_INTERACTION(user, this)))
         {
-            balloon_alert(user, I18n.T("you're already repairing it!"));
+            balloon_alert(user, I18n.T(Tx.youre_already_repairing_it));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.num(atom_integrity) >= max_integrity)
         {
-            balloon_alert(user, I18n.T("it's not damaged!"));
+            balloon_alert(user, I18n.T(Tx.its_not_damaged));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return ITEM_INTERACT_BLOCKING;
 
-        user.balloon_alert_to_viewers(I18n.T("started welding []", this), I18n.T("started repairing []", this));
-        audible_message(span_hear(I18n.T("You hear welding.")));
+        user.balloon_alert_to_viewers(I18n.T(Tx.started_welding, this), I18n.T(Tx.started_repairing, this));
+        audible_message(span_hear(I18n.T(Tx.you_hear_welding)));
         bool did_the_thing = false;
         while (Dm.num(atom_integrity) < max_integrity)
         {
@@ -75,7 +76,7 @@ public partial class obj_vehicle_ridden_secway : obj_vehicle_ridden
             {
                 did_the_thing = true;
                 atom_integrity = Dm.num(atom_integrity) + Dm.min(10, max_integrity - Dm.num(atom_integrity));
-                audible_message(span_hear(I18n.T("You hear welding.")));
+                audible_message(span_hear(I18n.T(Tx.you_hear_welding)));
             }
             else
                 break;
@@ -83,11 +84,11 @@ public partial class obj_vehicle_ridden_secway : obj_vehicle_ridden
 
         if (did_the_thing)
         {
-            user.balloon_alert_to_viewers(I18n.T("[] repaired []", Dm.num(atom_integrity) >= max_integrity ? I18n.T("fully") : I18n.T("partially"), this));
+            user.balloon_alert_to_viewers(I18n.T(Tx.repaired, Dm.num(atom_integrity) >= max_integrity ? I18n.T(Tx.fully) : I18n.T(Tx.partially), this));
             return ITEM_INTERACT_SUCCESS;
         }
 
-        user.balloon_alert_to_viewers(I18n.T("stopped welding []", this), I18n.T("interrupted the repair!"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.stopped_welding, this), I18n.T(Tx.interrupted_the_repair));
         return ITEM_INTERACT_BLOCKING;
     }
 
@@ -100,12 +101,12 @@ public partial class obj_vehicle_ridden_secway : obj_vehicle_ridden
         if (tool is not obj_item_food_grown_banana)
             return NONE;
         // ignore the occupants because they're presumably too distracted to notice the guy stuffing fruit into their vehicle's exhaust. do segways have exhausts? they do now!
-        user.visible_message(span_warning(I18n.T("[] begins stuffing [] into []'s tailpipe.", user, tool, this)), span_warning(I18n.T("You begin stuffing [] into []'s tailpipe...", tool, this)), ignored_mobs: occupants);
+        user.visible_message(span_warning(I18n.T(Tx.begins_stuffing_into_s_tailpipe, user, tool, this)), span_warning(I18n.T(Tx.you_begin_stuffing_into_s_tailpipe, tool, this)), ignored_mobs: occupants);
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
-        user.visible_message(span_warning(I18n.T("[] stuffs [] into []'s tailpipe.", user, tool, this)), span_warning(I18n.T("You stuff [] into []'s tailpipe.", tool, this)), ignored_mobs: occupants);
+        user.visible_message(span_warning(I18n.T(Tx.stuffs_into_s_tailpipe, user, tool, this)), span_warning(I18n.T(Tx.you_stuff_into_s_tailpipe, tool, this)), ignored_mobs: occupants);
         eddie_murphy = (obj_item_food_grown_banana)tool;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -115,10 +116,10 @@ public partial class obj_vehicle_ridden_secway : obj_vehicle_ridden
     {
         if (eddie_murphy == null)
             return await base.attack_hand(user, modifiers, __extra);
-        user.visible_message(span_warning(I18n.T("[] begins cleaning [] out of [].", user, eddie_murphy, this)), span_warning(I18n.T("You begin cleaning [] out of []...", eddie_murphy, this)));
+        user.visible_message(span_warning(I18n.T(Tx.begins_cleaning_out_of, user, eddie_murphy, this)), span_warning(I18n.T(Tx.you_begin_cleaning_out_of, eddie_murphy, this)));
         if (!Dm.truthy(await do_after(user, 6 * SECONDS, target: this)))
             return await base.attack_hand(user, modifiers, __extra);
-        user.visible_message(span_warning(I18n.T("[] cleans [] out of [].", user, eddie_murphy, this)), span_warning(I18n.T("You manage to get [] out of [].", eddie_murphy, this)));
+        user.visible_message(span_warning(I18n.T(Tx.cleans_out_of, user, eddie_murphy, this)), span_warning(I18n.T(Tx.you_manage_to_get_out_of, eddie_murphy, this)));
         await eddie_murphy.forceMove(drop_location() as atom);
         eddie_murphy = null;
         return null;
@@ -129,7 +130,7 @@ public partial class obj_vehicle_ridden_secway : obj_vehicle_ridden
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (eddie_murphy != null)
-            Dm.append(ref dot, span_warning(I18n.T("Something appears to be stuck in its exhaust...")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.something_appears_to_be_stuck_in_its)));
         return dot;
     }
 

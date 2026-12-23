@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_sacrifice_knowledge_sacrifice_knowledge;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,7 +93,7 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         // Hunt and sacrifice should always be invokable for clarity's sake, even if it'll fail immediately.
         if (!Dm.eq(heretic_datum.has_living_heart(), HERETIC_HAS_LIVING_HEART))
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, no living heart!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_living_heart));
             return FALSE;
         }
 
@@ -106,32 +107,32 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
 
         if (Dm.istype(get_area(loc), typeof(area_centcom_heretic_backdoor)))
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, invalid location!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_invalid_location));
             switch (backdoor_sacrifice_attempts)
             {
                 case 0:
-                    to_chat(user, span_mansus(I18n.T("Attempting a sacrifice so close to the gods is risky...")));
+                    to_chat(user, span_mansus(I18n.T(Tx.attempting_a_sacrifice_so_close_to_the)));
                     break;
                 case 1:
-                    to_chat(user, span_mansus(I18n.T("<i>You hear a knocking sound[]...</i>", HAS_TRAIT(user, TRAIT_DEAF) ? I18n.T(", despite your deafness") : "")));
+                    to_chat(user, span_mansus(I18n.T(Tx.you_hear_a_knocking_sound, HAS_TRAIT(user, TRAIT_DEAF) ? I18n.T(Tx.despite_your_deafness) : "")));
                     break;
                 case 2:
-                    to_chat(user, span_mansus(I18n.T("<i>The knocking grows louder...")));
+                    to_chat(user, span_mansus(I18n.T(Tx.the_knocking_grows_louder)));
                     await user.soundbang_act(SOUNDBANG_NORMAL, deafen_pwr: 10 * SECONDS, stun_pwr: 1 * SECONDS, damage_pwr: 10, ignore_deafness: TRUE);
                     break;
                 case 3:
-                    to_chat(user, span_mansus(I18n.T("<i>The knocking becomes deafening!</i>")));
+                    to_chat(user, span_mansus(I18n.T(Tx.the_knocking_becomes_deafening)));
                     await user.soundbang_act(SOUNDBANG_OVERWHELMING, deafen_pwr: 20 * SECONDS, stun_pwr: 4 * SECONDS, damage_pwr: 20, ignore_deafness: TRUE);
                     break;
                 case 4:
                     if (Dm.truthy(await begin_sacrifice(user as mob_living_carbon_human)))
-                        to_chat(user, span_mansus(I18n.T("<b><i>Your insolence is punished!</i></b>")));
+                        to_chat(user, span_mansus(I18n.T(Tx.your_insolence_is_punished)));
                     else
-                        to_chat(user, span_mansus(I18n.T("The knocking stops - but you can't help but feel like you've dodged a bullet, somehow.")));
+                        to_chat(user, span_mansus(I18n.T(Tx.the_knocking_stops_but_you_cant_help)));
                     break;
                 default:
                     if (backdoor_sacrifice_attempts >= 5)
-                        to_chat(user, span_mansus(I18n.T("You don't think trying it again would provide any more insight...")));
+                        to_chat(user, span_mansus(I18n.T(Tx.you_dont_think_trying_it_again_would)));
                     break;
             }
 
@@ -156,7 +157,7 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
             return TRUE;
 
         // or FALSE if we don't
-        loc.balloon_alert(user, I18n.T("ritual failed, no sacrifice found!"));
+        loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_sacrifice_found));
         return FALSE;
     }
 
@@ -172,7 +173,7 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
                 return TRUE;
             else
             {
-                loc.balloon_alert(user, I18n.T("ritual failed, no targets found!"));
+                loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_targets_found));
                 return FALSE;
             }
         }
@@ -211,7 +212,7 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         if (valid_targets.len == 0)
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_mansus(I18n.T("No sacrifice targets could be found!")));
+                to_chat(user, span_mansus(I18n.T(Tx.no_sacrifice_targets_could_be_found)));
             return FALSE;
         }
 
@@ -264,13 +265,13 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         }
 
         if (!Dm.truthy(silent))
-            to_chat(user, span_danger(I18n.T("Your targets have been determined. Your Living Heart will allow you to track their position. Go and sacrifice them!")));
+            to_chat(user, span_danger(I18n.T(Tx.your_targets_have_been_determined_your_l)));
 
         foreach (datum_mind chosen_mind in Dm.each_cast<datum_mind>(final_targets))
         {
             heretic_datum.add_sacrifice_target(chosen_mind.current as mob_living_carbon_human);
             if (!Dm.truthy(silent))
-                to_chat(user, span_danger(I18n.T("[], the [].", chosen_mind.current.real_name, chosen_mind.assigned_role?.title)));
+                to_chat(user, span_danger(I18n.T(Tx.the, chosen_mind.current.real_name, chosen_mind.assigned_role?.title)));
         }
 
         return TRUE;
@@ -299,7 +300,7 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         foreach (datum_antagonist_heretic all_heretic in Dm.each<datum_antagonist_heretic>(GLOB.antagonists))
             all_heretic.remove_sacrifice_target(sacrifice);
 
-        string feedback = I18n.T("Your patrons accept your offer");
+        string feedback = I18n.T(Tx.your_patrons_accept_your_offer);
         object sac_job_flag = Dm.bitor(sacrifice.mind?.assigned_role?.job_flags, sacrifice.last_mind?.assigned_role?.job_flags);
         var cultist_datum = GET_CULTIST(sacrifice);
         // Heads give 3 points, cultists give 1 point (and a special reward), normal sacrifices give 2 points.
@@ -309,7 +310,7 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         {
             await heretic_datum.adjust_knowledge_points(3);
             heretic_datum.high_value_sacrifices++;
-            feedback += I18n.T(" <i>graciously</i>");
+            feedback += I18n.T(Tx.graciously);
         }
         if (cultist_datum != null)
         {
@@ -325,15 +326,15 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
                     if (mind.current != null)
                     {
                         Dm.output_to(mind.current, sound(Dm.resource("sound/effects/magic/clockwork/narsie_attack.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-                        string message = span_narsie(I18n.T("A vile heretic has ")) +
-                            span_cult_large(span_hypnophrase(I18n.T("sacrificed"))) +
-                            span_narsie(I18n.T(" one of our own. Destroy and sacrifice the infidel before it claims more!"));
+                        string message = span_narsie(I18n.T(Tx.a_vile_heretic_has)) +
+                            span_cult_large(span_hypnophrase(I18n.T(Tx.sacrificed))) +
+                            span_narsie(I18n.T(Tx.one_of_our_own_destroy_and_sacrifice));
                         to_chat(mind.current, message);
                     }
                 }
                 // he(retic) gets a warn too
-                to_chat(user, span_narsiesmall(I18n.T("How DARE you!? I will see you destroyed for this.")));
-                string non_flavor_warning = span_cult_bold(I18n.T("You feel that your action has attracted ")) + span_hypnophrase(I18n.T("attention")) + span_cult_bold(".");
+                to_chat(user, span_narsiesmall(I18n.T(Tx.how_dare_you_i_will_see_you)));
+                string non_flavor_warning = span_cult_bold(I18n.T(Tx.you_feel_that_your_action_has_attracted)) + span_hypnophrase(I18n.T(Tx.attention)) + span_cult_bold(".");
                 to_chat(user, non_flavor_warning);
             }
             return;
@@ -355,8 +356,8 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
     public virtual async DmTask grant_reward(mob_living user = null, mob_living sacrifice = null, turf loc = null)
     {
         // Visible and audible encouragement!
-        to_chat(user, span_big(span_hypnophrase(I18n.T("A servant of the Sanguine Apostate!"))));
-        to_chat(user, span_mansus(I18n.T("Your patrons are rapturous!")));
+        to_chat(user, span_big(span_hypnophrase(I18n.T(Tx.a_servant_of_the_sanguine_apostate))));
+        to_chat(user, span_mansus(I18n.T(Tx.your_patrons_are_rapturous)));
         playsound(sacrifice, Dm.resource("sound/effects/magic/disintegrate.ogg"), 75, TRUE);
 
         // Drop all items and splatter them around messily.
@@ -456,7 +457,7 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
 
         turf destination = get_turf(destination_landmark);
 
-        sac_target.visible_message(span_danger(I18n.T("[] begins to shudder violenty as dark tendrils begin to drag them into thin air!", sac_target)));
+        sac_target.visible_message(span_danger(I18n.T(Tx.begins_to_shudder_violenty_as_dark_tendr, sac_target)));
         await sac_target.equip_to_slot_or_del(await Dm.new_async<obj_item_restraints_handcuffs_cult>(), ITEM_SLOT_HANDCUFFED, indirect_action: TRUE);
         await sac_target.dropItemToGround(sac_target.legcuffed as obj_item, TRUE);
 
@@ -470,13 +471,13 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         // If our target is dead, try to revive them
         // and if we fail to revive them, don't proceede the chain
         await sac_target.adjust_oxy_loss(-100, FALSE);
-        if (!Dm.truthy(await sac_target.heal_and_revive(50, span_danger(I18n.T("[]'s heart begins to beat with an unholy force as they return from death!", sac_target)))))
+        if (!Dm.truthy(await sac_target.heal_and_revive(50, span_danger(I18n.T(Tx.s_heart_begins_to_beat_with_an, sac_target)))))
             return FALSE;
 
         if (Dm.truthy(await sac_target.AdjustUnconscious(SACRIFICE_SLEEP_DURATION)))
-            to_chat(sac_target, span_hypnophrase(I18n.T("Your mind feels torn apart as you fall into a shallow slumber...")));
+            to_chat(sac_target, span_hypnophrase(I18n.T(Tx.your_mind_feels_torn_apart_as_you)));
         else
-            to_chat(sac_target, span_hypnophrase(I18n.T("Your mind begins to tear apart as you watch dark tendrils envelop you.")));
+            to_chat(sac_target, span_hypnophrase(I18n.T(Tx.your_mind_begins_to_tear_apart_as)));
 
         await sac_target.AdjustParalyzed(SACRIFICE_SLEEP_DURATION * 1.2f);
         await sac_target.AdjustImmobilized(SACRIFICE_SLEEP_DURATION * 1.2f);
@@ -522,13 +523,13 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         // and we fail to revive them (using a lower number than before),
         // just disembowel them and stop the chain
         await sac_target.adjust_oxy_loss(-100, FALSE);
-        if (!Dm.truthy(await sac_target.heal_and_revive(60, span_danger(I18n.T("[]'s heart begins to beat with an unholy force as they return from death!", sac_target)))))
+        if (!Dm.truthy(await sac_target.heal_and_revive(60, span_danger(I18n.T(Tx.s_heart_begins_to_beat_with_an, sac_target)))))
         {
             await disembowel_target(sac_target);
             return;
         }
 
-        to_chat(sac_target, span_big(span_hypnophrase(I18n.T("Unnatural forces begin to claw at your every being from beyond the veil."))));
+        to_chat(sac_target, span_big(span_hypnophrase(I18n.T(Tx.unnatural_forces_begin_to_claw_at_your))));
 
         playsound(sac_target, Dm.resource("sound/music/antag/heretic/heretic_sacrifice.ogg"), 50, FALSE); // play theme
 
@@ -559,7 +560,7 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         }
 
         await Dm.new_async<obj_effect_gibspawner_human_bodypartless>(get_turf(sac_target), sac_target);
-        sac_target.visible_message(span_boldwarning(I18n.T("Several organs force themselves out of []!", sac_target)));
+        sac_target.visible_message(span_boldwarning(I18n.T(Tx.several_organs_force_themselves_out_of, sac_target)));
     }
 
     /**
@@ -593,8 +594,8 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         await sac_target.adjust_hallucinations(24 * SECONDS);
         Waiting.Detach(sac_target.emote("scream"));
 
-        to_chat(sac_target, span_reallybig(span_hypnophrase(I18n.T("The grasp of the Mansus reveal themselves to you!"))));
-        to_chat(sac_target, span_hypnophrase(I18n.T("You feel invigorated! Fight to survive!")));
+        to_chat(sac_target, span_reallybig(span_hypnophrase(I18n.T(Tx.the_grasp_of_the_mansus_reveal_themselve))));
+        to_chat(sac_target, span_hypnophrase(I18n.T(Tx.you_feel_invigorated_fight_to_survive)));
         // When it runs out, let them know they're almost home free
         _addtimer(Dm.@new<datum_callback>(this, nameof(after_helgrasp_ends), sac_target), helgrasp_time, file: "code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm", line: 484);
         // Win condition
@@ -614,7 +615,7 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         if (QDELETED(sac_target) || Dm.eq(sac_target.stat, DEAD))
             return;
 
-        to_chat(sac_target, span_hypnophrase(I18n.T("The worst is behind you... Not much longer! Hold fast, or expire!")));
+        to_chat(sac_target, span_hypnophrase(I18n.T(Tx.the_worst_is_behind_you_not_much)));
     }
 
     /**
@@ -688,13 +689,13 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
         if (heretic_mind?.current != null)
         {
             string composed_return_message = "";
-            composed_return_message += span_notice(I18n.T("Your victim, [], was returned to the station - ", sac_target));
+            composed_return_message += span_notice(I18n.T(Tx.your_victim_was_returned_to_the_station, sac_target));
             if (Dm.eq(sac_target.stat, DEAD))
-                composed_return_message += span_red(I18n.T("dead. "));
+                composed_return_message += span_red(I18n.T(Tx.dead));
             else
-                composed_return_message += span_green(I18n.T("alive, but with a shattered mind. "));
+                composed_return_message += span_green(I18n.T(Tx.alive_but_with_a_shattered_mind));
 
-            composed_return_message += span_notice(I18n.T("You hear a whisper... "));
+            composed_return_message += span_notice(I18n.T(Tx.you_hear_a_whisper));
             composed_return_message += span_mansus(Dm.text("[]", get_area_name(safe_turf, TRUE)));
             to_chat(heretic_mind.current, composed_return_message);
         }
@@ -720,7 +721,7 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
     [SignalHandler]
     public virtual void on_target_escape(mob_living_carbon_human sac_target = null, object old_z = null, object new_z = null)
     {
-        to_chat(sac_target, span_boldwarning(I18n.T("Your attempt to escape the Mansus is not taken kindly!")));
+        to_chat(sac_target, span_boldwarning(I18n.T(Tx.your_attempt_to_escape_the_mansus_is)));
         // Ends up calling return_target() via death signal to clean up.
         Waiting.NoSleep(disembowel_target(sac_target));
     }
@@ -733,11 +734,11 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:601
     public virtual async DmTask after_return_live_target(mob_living_carbon_human sac_target = null)
     {
-        to_chat(sac_target, span_hypnophrase(I18n.T("The fight is over, but at great cost. You have been returned to the station in one piece.")));
+        to_chat(sac_target, span_hypnophrase(I18n.T(Tx.the_fight_is_over_but_at_great)));
         if (IS_HERETIC(sac_target))
-            to_chat(sac_target, span_big(span_hypnophrase(I18n.T("You don't remember anything leading up to the experience, but you feel your connection with the Mansus weakened - Knowledge once known, forgotten..."))));
+            to_chat(sac_target, span_big(span_hypnophrase(I18n.T(Tx.you_dont_remember_anything_leading_up_to))));
         else
-            to_chat(sac_target, span_big(span_hypnophrase(I18n.T("You don't remember anything leading up to the experience - All you can think about are those horrific hands..."))));
+            to_chat(sac_target, span_big(span_hypnophrase(I18n.T(Tx.you_dont_remember_anything_leading_up_to_2))));
 
         // Oh god where are we?
         await sac_target.flash_act();
@@ -772,12 +773,12 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
     // tg: code/modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_knowledge.dm:634
     public virtual async DmTask after_return_dead_target(mob_living_carbon_human sac_target = null)
     {
-        to_chat(sac_target, span_hypnophrase(I18n.T("You failed to resist the horrors of the Mansus! Your ruined body has been returned to the station.")));
-        to_chat(sac_target, span_big(span_hypnophrase(I18n.T("The experience leaves your mind torn and memories tattered. You will not remember anything leading up to the experience if revived."))));
+        to_chat(sac_target, span_hypnophrase(I18n.T(Tx.you_failed_to_resist_the_horrors_of)));
+        to_chat(sac_target, span_big(span_hypnophrase(I18n.T(Tx.the_experience_leaves_your_mind_torn_and))));
 
         var illusion = await Dm.new_async<obj_effect_visible_heretic_influence>(get_turf(sac_target));
-        illusion.name = I18n.T("weakened rift in reality");
-        illusion.desc = I18n.T("A rift wide enough for something... or someone... to come through.");
+        illusion.name = I18n.T(Tx.weakened_rift_in_reality);
+        illusion.desc = I18n.T(Tx.a_rift_wide_enough_for_something_or);
         illusion.color = COLOR_DARK_RED;
     }
 
@@ -798,8 +799,8 @@ public partial class datum_heretic_knowledge_hunt_and_sacrifice : datum_heretic_
             await sac_target.death();
         }
         sac_target.visible_message(
-            span_danger(I18n.T("[]'s organs are pulled out of [] chest by shadowy hands!", sac_target, sac_target.p_their())),
-            span_userdanger(I18n.T("Your organs are violently pulled out of your chest by shadowy hands!")));
+            span_danger(I18n.T(Tx.s_organs_are_pulled_out_of_chest, sac_target, sac_target.p_their())),
+            span_userdanger(I18n.T(Tx.your_organs_are_violently_pulled_out_of)));
 
         await Dm.new_async<obj_effect_gibspawner_human_bodypartless>(get_turf(sac_target), sac_target);
     }

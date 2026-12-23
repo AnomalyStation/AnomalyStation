@@ -1,0 +1,3 @@
+emptying = emptying...
+is-processed-by = { $a1 } is processed by { $a2 }!
+you-get-melted-into-rock-by = You get melted into rock by { $a1 }!

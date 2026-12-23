@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_reagents_item_heatable;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class datum_element_reagents_item_heatable : datum_element
         if (Dm.truthy(hotness))
         {
             Waiting.NoSleep(holder.expose_temperature(hotness));
-            source.balloon_alert(user, I18n.T("heated []", source));
+            source.balloon_alert(user, I18n.T(Tx.heated, source));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -55,12 +56,12 @@ public partial class datum_element_reagents_item_heatable : datum_element
                 return NONE;
             if ((extinguisher.reagents as datum_reagents)?.total_volume < 1)
             {
-                extinguisher.balloon_alert(user, I18n.T("extinguisher is empty!")); // being a bit more verbose to clarify the extinguisher - not source - is empty
+                extinguisher.balloon_alert(user, I18n.T(Tx.extinguisher_is_empty)); // being a bit more verbose to clarify the extinguisher - not source - is empty
                 return ITEM_INTERACT_BLOCKING;
             }
             float cooling = (0 - holder.chem_temp) * Dm.num(extinguisher.cooling_power) * 2;
             Waiting.NoSleep(holder.expose_temperature(cooling));
-            source.balloon_alert(user, I18n.T("cooled []", source));
+            source.balloon_alert(user, I18n.T(Tx.cooled, source));
             playsound(source, Dm.resource("sound/effects/extinguish.ogg"), 75, TRUE, -3);
             Waiting.NoSleep(((datum_reagents)extinguisher.reagents).remove_all(1));
             return ITEM_INTERACT_SUCCESS;

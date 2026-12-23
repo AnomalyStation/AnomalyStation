@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_mob;
 
 namespace Anomaly.Core.Tg;
 
@@ -854,7 +855,7 @@ public partial class mob : atom_movable
             {
                 DmList result = await examinify.examine_more(this) as DmList;
                 if (!Dm.truthy(length(result)))
-                    Dm.append(ref result, span_notice(I18n.T("<i>You examine [] closer, but find nothing of interest...</i>", examinify)));
+                    Dm.append(ref result, span_notice(I18n.T(Tx.you_examine_closer_but_find_nothing_of, examinify)));
                 result_combined = boxed_message(jointext(result, "<br>"));
             }
             else
@@ -876,7 +877,7 @@ public partial class mob : atom_movable
             if (Dm.truthy(length(overrides)))
                 result = overrides[max(overrides)] as DmList;
             if (Dm.truthy(removes_double_click))
-                Dm.append(ref result, span_notice(I18n.T("<i>You can <a href=byond://?src=[];run_examinate=[]>examine</a> [] closer...</i>", REF(this), REF(examinify), examinify)));
+                Dm.append(ref result, span_notice(I18n.T(Tx.you_can_examine_closer, REF(this), REF(examinify), examinify)));
             result_combined = Dm.truthy(atom_title) ? fieldset_block(Dm.text("[].", atom_title), jointext(result, "<br>"), "boxed_message") : boxed_message(jointext(result, "<br>"));
         }
 
@@ -925,7 +926,7 @@ public partial class mob_living : mob
         //need to be next to something and awake
         if (!Dm.truthy(await Adjacent(examined_thing)) || Dm.truthy(incapacitated))
         {
-            to_chat(this, span_warning(I18n.T("Something is there, but you can't see it!")));
+            to_chat(this, span_warning(I18n.T(Tx.something_is_there_but_you_cant_see)));
             return FALSE;
         }
 
@@ -939,7 +940,7 @@ public partial class mob_living : mob
                 boosted = true;
             else if (active_item != examined_thing)
             {
-                to_chat(this, span_warning(I18n.T("Your hands are too full to examine this!")));
+                to_chat(this, span_warning(I18n.T(Tx.your_hands_are_too_full_to_examine)));
                 return FALSE;
             }
         }
@@ -949,7 +950,7 @@ public partial class mob_living : mob
         obj_item_bodypart active_hand = Dm.truthy(has_active_hand()) ? get_active_hand() as obj_item_bodypart : null;
         if (active_hand == null || Dm.truthy(active_hand.bodypart_disabled) || Dm.num(do_after_count()) >= usable_hands)
         {
-            to_chat(this, span_warning(I18n.T("You don't have a free hand to examine this!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_dont_have_a_free_hand_to)));
             return FALSE;
         }
 
@@ -957,8 +958,8 @@ public partial class mob_living : mob
         if (Dm.truthy(DOING_INTERACTION_WITH_TARGET(this, examined_thing)))
             return FALSE;
 
-        to_chat(this, span_notice(I18n.T("You start feeling around for something...")));
-        visible_message(span_notice(I18n.T(" [] begins feeling around for \\the []...", name, examined_thing.name)));
+        to_chat(this, span_notice(I18n.T(Tx.you_start_feeling_around_for_something)));
+        visible_message(span_notice(I18n.T(Tx.begins_feeling_around_for, name, examined_thing.name)));
 
         /// how long it takes for the blind person to find the thing they're examining
         float examine_delay_length = rand(1 * SECONDS, 2 * SECONDS);
@@ -973,7 +974,7 @@ public partial class mob_living : mob
 
         if (examine_delay_length > 0 && !Dm.truthy(await do_after(this, examine_delay_length, target: examined_thing)))
         {
-            to_chat(this, span_notice(I18n.T("You can't get a good feel for what is there.")));
+            to_chat(this, span_notice(I18n.T(Tx.you_cant_get_a_good_feel_for)));
             return FALSE;
         }
 
@@ -1041,7 +1042,7 @@ public partial class mob_living : mob
             obj_item_clothing eye_cover = examined_mob.is_eyes_covered() as obj_item_clothing;
             if (!Dm.truthy(eye_cover) || (!Dm.truthy(eye_cover.tint) && !Dm.truthy(eye_cover.flash_protect)))
             {
-                string msg = span_smallnotice(I18n.T("You make eye contact with [].", examined_mob));
+                string msg = span_smallnotice(I18n.T(Tx.you_make_eye_contact_with, examined_mob));
                 _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), this, msg), 0.3f * SECONDS, file: "code/modules/mob/mob.dm", line: 716); // so the examine signal has time to fire and this will print after
             }
         }
@@ -1051,7 +1052,7 @@ public partial class mob_living : mob
             obj_item_clothing eye_cover = is_eyes_covered() as obj_item_clothing;
             if (!Dm.truthy(eye_cover) || (!Dm.truthy(eye_cover.tint) && !Dm.truthy(eye_cover.flash_protect)))
             {
-                string msg = span_smallnotice(I18n.T("[] makes eye contact with you.", this));
+                string msg = span_smallnotice(I18n.T(Tx.makes_eye_contact_with_you, this));
                 _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.to_chat), examined_mob, msg), 0.3f * SECONDS, file: "code/modules/mob/mob.dm", line: 722);
             }
         }
@@ -1213,11 +1214,11 @@ public partial class mob : atom_movable
         {
             if (!Dm.truthy(check_rights_for(usr.client, R_ADMIN)))
             {
-                to_chat(usr, I18n.T("You have been dead for [].", DisplayTimeText(death_time, 1)));
-                to_chat(usr, span_warning(I18n.T("You must wait [] to respawn!", DisplayTimeText(required_delay, 1))));
+                to_chat(usr, I18n.T(Tx.you_have_been_dead_for, DisplayTimeText(death_time, 1)));
+                to_chat(usr, span_warning(I18n.T(Tx.you_must_wait_to_respawn, DisplayTimeText(required_delay, 1))));
                 return FALSE;
             }
-            if (!Dm.eq(await tgui_alert(usr, I18n.T("You have been dead for [] out of required []. Do you want to use your permissions to circumvent it?", DisplayTimeText(death_time, 1), DisplayTimeText(required_delay, 1)), "Respawn", Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.you_have_been_dead_for_out_of, DisplayTimeText(death_time, 1), DisplayTimeText(required_delay, 1)), "Respawn", Dm.list("Yes", "No")), "Yes"))
                 return FALSE;
         }
         return TRUE;
@@ -1245,7 +1246,7 @@ public partial class mob : atom_movable
         if (Dm.truthy(Dm.bitand((!Dm.truthy(this._listen_lookup?[COMSIG_MOB_SWAPPING_HANDS]) ? NONE : this._SendSignal(COMSIG_MOB_SWAPPING_HANDS, Dm.list(this, held_item))), COMPONENT_BLOCK_SWAP)))
         {
             if (!Dm.truthy(silent))
-                to_chat(this, span_warning(I18n.T("Your other hand is too busy holding [].", held_item)));
+                to_chat(this, span_warning(I18n.T(Tx.your_other_hand_is_too_busy_holding, held_item)));
             return FALSE;
         }
 
@@ -1336,7 +1337,7 @@ public partial class mob : atom_movable
     // tg: code/modules/mob/mob.dm:970
     public virtual object notify_revival(string message = null, object sound = null, atom source = null, float? flashwindow = null)
     {
-        message ??= I18n.T("Someone is trying to revive you. Re-enter your corpse if you want to be revived!");
+        message ??= I18n.T(Tx.someone_is_trying_to_revive_you_re);
         sound ??= Dm.resource("sound/effects/genetics.ogg");
         flashwindow ??= TRUE;
         mob_dead_observer ghost = get_ghost() as mob_dead_observer;
@@ -1420,24 +1421,24 @@ public partial class mob_living : mob
 
         if (Dm.truthy(Dm.bitand(magic_flags, MAGIC_RESISTANCE)))
         {
-            visible_message(span_warning(I18n.T("[] pulses red as [] absorbs magic energy!", this, ismob(antimagic_source) ? p_they() : antimagic_source)),
-                span_userdanger(I18n.T("An intense magical aura pulses around [] as it dissipates into the air!", ismob(antimagic_source) ? I18n.T("you") : antimagic_source)));
+            visible_message(span_warning(I18n.T(Tx.pulses_red_as_absorbs_magic_energy, this, ismob(antimagic_source) ? p_they() : antimagic_source)),
+                span_userdanger(I18n.T(Tx.an_intense_magical_aura_pulses_around_as, ismob(antimagic_source) ? I18n.T(Tx.you) : antimagic_source)));
             antimagic_effect = mutable_appearance(Dm.resource("icons/effects/effects.dmi"), "shield-red", MOB_SHIELD_LAYER) as mutable_appearance;
             antimagic_color = LIGHT_COLOR_BLOOD_MAGIC;
             playsound(this, Dm.resource("sound/effects/magic/magic_block.ogg"), 50, TRUE);
         }
         else if (Dm.truthy(Dm.bitand(magic_flags, MAGIC_RESISTANCE_HOLY)))
         {
-            visible_message(span_warning(I18n.T("[] starts to glow as [] emits a halo of light!", this, ismob(antimagic_source) ? p_they() : antimagic_source)),
-                span_userdanger(I18n.T("A feeling of warmth washes over [] as rays of light surround your body and protect you!", ismob(antimagic_source) ? I18n.T("you") : antimagic_source)));
+            visible_message(span_warning(I18n.T(Tx.starts_to_glow_as_emits_a_halo, this, ismob(antimagic_source) ? p_they() : antimagic_source)),
+                span_userdanger(I18n.T(Tx.a_feeling_of_warmth_washes_over_as, ismob(antimagic_source) ? I18n.T(Tx.you) : antimagic_source)));
             antimagic_effect = mutable_appearance(Dm.resource("icons/mob/effects/genetics.dmi"), "servitude", -MUTATIONS_LAYER) as mutable_appearance;
             antimagic_color = LIGHT_COLOR_HOLY_MAGIC;
             playsound(this, Dm.resource("sound/effects/magic/magic_block_holy.ogg"), 50, TRUE);
         }
         else if (Dm.truthy(Dm.bitand(magic_flags, MAGIC_RESISTANCE_MIND)))
         {
-            visible_message(span_warning(I18n.T("[] forehead shines as [] repulses magic from their mind!", this, ismob(antimagic_source) ? p_they() : antimagic_source)),
-                span_userdanger(I18n.T("A feeling of cold splashes on [] as your forehead reflects magic usering your mind!", ismob(antimagic_source) ? I18n.T("you") : antimagic_source)));
+            visible_message(span_warning(I18n.T(Tx.forehead_shines_as_repulses_magic_from_t, this, ismob(antimagic_source) ? p_they() : antimagic_source)),
+                span_userdanger(I18n.T(Tx.a_feeling_of_cold_splashes_on_as, ismob(antimagic_source) ? I18n.T(Tx.you) : antimagic_source)));
             antimagic_effect = mutable_appearance(Dm.resource("icons/mob/effects/genetics.dmi"), "telekinesishead", MOB_SHIELD_LAYER) as mutable_appearance;
             antimagic_color = LIGHT_COLOR_DARK_BLUE;
             playsound(this, Dm.resource("sound/effects/magic/magic_block_mind.ogg"), 50, TRUE);
@@ -1721,7 +1722,7 @@ public partial class mob : atom_movable
     // tg: code/modules/mob/mob.dm:221  (gaps J3: the camera's description)
     public virtual object get_photo_description(obj_item_camera camera = null)
     {
-        return I18n.T("a ... thing?");
+        return I18n.T(Tx.a_thing);
     }
 
     /// This mob is abile to read books
@@ -1748,19 +1749,19 @@ public partial class mob : atom_movable
         if (!IS_WRITING_UTENSIL(writing_instrument))
         {
             if (!Dm.truthy(silent_if_not_writing_tool))
-                to_chat(this, span_warning(I18n.T("You can't write with \\the []!", writing_instrument)));
+                to_chat(this, span_warning(I18n.T(Tx.you_cant_write_with, writing_instrument)));
             return FALSE;
         }
 
         if (!Dm.truthy(is_literate()))
         {
-            to_chat(this, span_warning(I18n.T("You try to write, but don't know how to spell anything!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_try_to_write_but_dont_know)));
             return FALSE;
         }
 
         if (!Dm.truthy(has_light_nearby()) && !Dm.truthy(has_nightvision()))
         {
-            to_chat(this, span_warning(I18n.T("It's too dark in here to write anything!")));
+            to_chat(this, span_warning(I18n.T(Tx.its_too_dark_in_here_to_write)));
             return FALSE;
         }
 
@@ -1771,7 +1772,7 @@ public partial class mob : atom_movable
 
         if (pen != null && Dm.truthy(pen.requires_gravity))
         {
-            to_chat(this, span_warning(I18n.T("You try to write, but \\the [] doesn't work in zero gravity!", writing_instrument)));
+            to_chat(this, span_warning(I18n.T(Tx.you_try_to_write_but_doesnt_work, writing_instrument)));
             return FALSE;
         }
 
@@ -1808,14 +1809,14 @@ public partial class mob : atom_movable
         if ((Dm.truthy(Dm.bitand(reading_check_flags, READING_CHECK_LITERACY))) && !Dm.truthy(is_literate()))
         {
             if (!Dm.truthy(silent))
-                to_chat(this, span_warning(I18n.T("You try to read [], but can't comprehend any of it.", viewed_atom)));
+                to_chat(this, span_warning(I18n.T(Tx.you_try_to_read_but_cant_comprehend, viewed_atom)));
             return FALSE;
         }
 
         if ((Dm.truthy(Dm.bitand(reading_check_flags, READING_CHECK_LIGHT))) && !Dm.truthy(has_light_nearby()) && !Dm.truthy(has_nightvision()))
         {
             if (!Dm.truthy(silent))
-                to_chat(this, span_warning(I18n.T("It's too dark in here to read!")));
+                to_chat(this, span_warning(I18n.T(Tx.its_too_dark_in_here_to_read)));
             return FALSE;
         }
 
@@ -2178,9 +2179,9 @@ public partial class mob : atom_movable
     {
         if (mind == null)
         {
-            string fail_message = I18n.T("You have no mind!");
+            string fail_message = I18n.T(Tx.you_have_no_mind);
             if (isobserver(this))
-                fail_message += I18n.T(" You have to be in the current round at some point to have one.");
+                fail_message += I18n.T(Tx.you_have_to_be_in_the_current);
             to_chat(this, span_warning(fail_message));
             return;
         }

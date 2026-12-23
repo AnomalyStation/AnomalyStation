@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_singularity_field_generator;
 
 namespace Anomaly.Core.Tg;
 
@@ -91,21 +92,21 @@ public partial class obj_machinery_field_generator : obj_machinery_field
     {
         if (state != FG_WELDED)
         {
-            to_chat(user, span_warning(I18n.T("[] needs to be firmly secured to the floor first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_be_firmly_secured_to_the, this)));
             return null;
         }
         if (get_dist(this, user) > 1)//Need to actually touch the thing to turn it on
             return null;
         if (Dm.num(active) >= FG_CHARGING)
         {
-            to_chat(user, span_warning(I18n.T("You are unable to turn off [] once it is online!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_unable_to_turn_off_once, this)));
             return TRUE;
         }
 
         user.visible_message(
-            span_notice(I18n.T("[] turns on [].", user, this)),
-            span_notice(I18n.T("You turn on [].", this)),
-            span_hear(I18n.T("You hear heavy droning.")));
+            span_notice(I18n.T(Tx.turns_on, user, this)),
+            span_notice(I18n.T(Tx.you_turn_on, this)),
+            span_hear(I18n.T(Tx.you_hear_heavy_droning)));
         await turn_on();
         investigate_log(Dm.text("activated by [].", key_name(user)), INVESTIGATE_ENGINE);
 
@@ -132,14 +133,14 @@ public partial class obj_machinery_field_generator : obj_machinery_field
         if (Dm.truthy(active))
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("Turn \\the [] off first!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.turn_off_first, this)));
             return FAILED_UNFASTEN;
         }
 
         else if (state == FG_WELDED)
         {
             if (!Dm.truthy(silent))
-                to_chat(user, span_warning(I18n.T("[] is welded to the floor!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_welded_to_the_floor, this)));
             return FAILED_UNFASTEN;
         }
 
@@ -162,25 +163,25 @@ public partial class obj_machinery_field_generator : obj_machinery_field
         await base.welder_act(user, welder);
         if (Dm.truthy(active))
         {
-            to_chat(user, span_warning(I18n.T("[] needs to be off!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_be_off, this)));
             return TRUE;
         }
 
         if (state == FG_UNSECURED)
-            to_chat(user, span_warning(I18n.T("[] needs to be wrenched to the floor!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.needs_to_be_wrenched_to_the_floor, this)));
 
         else if (state == FG_SECURED)
         {
             if (!Dm.truthy(welder.tool_start_check(user, amount: 1)))
                 return TRUE;
             user.visible_message(
-                span_notice(I18n.T("[] starts to weld [] to the floor.", user, this)),
-                span_notice(I18n.T("You start to weld \\the [] to the floor...", this)),
-                span_hear(I18n.T("You hear welding.")));
+                span_notice(I18n.T(Tx.starts_to_weld_to_the_floor, user, this)),
+                span_notice(I18n.T(Tx.you_start_to_weld_to_the_floor, this)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
             if (Dm.truthy(await welder.use_tool(this, user, 20, volume: 50)) && state == FG_SECURED)
             {
                 state = FG_WELDED;
-                to_chat(user, span_notice(I18n.T("You weld the field generator to the floor.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_weld_the_field_generator_to_the)));
             }
         }
 
@@ -189,13 +190,13 @@ public partial class obj_machinery_field_generator : obj_machinery_field
             if (!Dm.truthy(welder.tool_start_check(user, amount: 1)))
                 return TRUE;
             user.visible_message(
-                span_notice(I18n.T("[] starts to cut [] free from the floor.", user, this)),
-                span_notice(I18n.T("You start to cut \\the [] free from the floor...", this)),
-                span_hear(I18n.T("You hear welding.")));
+                span_notice(I18n.T(Tx.starts_to_cut_free_from_the_floor, user, this)),
+                span_notice(I18n.T(Tx.you_start_to_cut_free_from_the, this)),
+                span_hear(I18n.T(Tx.you_hear_welding)));
             if (Dm.truthy(await welder.use_tool(this, user, 20, volume: 50)) && state == FG_WELDED)
             {
                 state = FG_SECURED;
-                to_chat(user, span_notice(I18n.T("You cut \\the [] free from the floor.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_cut_free_from_the_floor, this)));
             }
         }
 
@@ -208,7 +209,7 @@ public partial class obj_machinery_field_generator : obj_machinery_field
         if (((mob_living_simple_animal)user).environment_smash == ENVIRONMENT_SMASH_RWALLS && active == FG_OFFLINE && state != FG_UNSECURED)
         {
             await set_anchored(FALSE);
-            user.visible_message(span_warning(I18n.T("[] rips [] free from its moorings!", user, this)));
+            user.visible_message(span_warning(I18n.T(Tx.rips_free_from_its_moorings, user, this)));
         }
         else
             await base.attack_animal(user, modifiers);
@@ -323,7 +324,7 @@ public partial class obj_machinery_field_generator : obj_machinery_field
         }
         else
         {
-            visible_message(span_danger(I18n.T("\\The [] shuts down!", this)), span_hear(I18n.T("You hear something shutting down.")));
+            visible_message(span_danger(I18n.T(Tx.shuts_down, this)), span_hear(I18n.T(Tx.you_hear_something_shutting_down)));
             turn_off();
             investigate_log("ran out of power and DEACTIVATED.", INVESTIGATE_ENGINE);
             power = 0;

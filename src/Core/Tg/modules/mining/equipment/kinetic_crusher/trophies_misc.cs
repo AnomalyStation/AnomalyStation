@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_kinetic_crusher_trophies_misc;
 
 namespace Anomaly.Core.Tg;
 
@@ -128,7 +129,7 @@ public partial class obj_item_crusher_trophy_retool_kit : obj_item_crusher_troph
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_misc.dm:133
     public override string effect_desc()
     {
-        return I18n.T("the crusher to have the appearance of \\a []", Dm.initial(forced_skin, (datum_atom_skin s) => s.preview_name));
+        return I18n.T(Tx.the_crusher_to_have_the_appearance_of, Dm.initial(forced_skin, (datum_atom_skin s) => s.preview_name));
     }
 
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_misc.dm:136
@@ -156,6 +157,6 @@ public partial class obj_item_crusher_trophy_retool_kit_ashenskull : obj_item_cr
     // tg: code/modules/mining/equipment/kinetic_crusher/trophies_misc.dm:153
     public override string effect_desc()
     {
-        return I18n.T("the crusher to appear corrupted by infernal powers");
+        return I18n.T(Tx.the_crusher_to_appear_corrupted_by_infer);
     }
 }

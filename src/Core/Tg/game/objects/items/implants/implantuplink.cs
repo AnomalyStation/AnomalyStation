@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implantuplink;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class obj_item_implant_uplink : obj_item_implant
             Dm.named("enabled", FALSE),
             Dm.named("uplink_handler_override", uplink_handler),
             Dm.named("starting_tc", starting_tc)) as datum_component_uplink;
-        new_uplink.unlock_text = I18n.T("Your Syndicate Uplink has been cunningly implanted in you, for a small TC fee. Simply trigger the uplink to access it.");
+        new_uplink.unlock_text = I18n.T(Tx.your_syndicate_uplink_has_been_cunningly);
         if (!Dm.truthy(uplink_handler))
         {
             new_uplink.uplink_handler.owner = target.mind;

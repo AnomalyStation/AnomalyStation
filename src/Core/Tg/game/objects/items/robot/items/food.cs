@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_robot_items_food;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,7 +61,7 @@ public partial class obj_item_borg_lollipop : obj_item_borg
     {
         if (candy <= 0)
         {
-            to_chat(user, span_warning(I18n.T("No treats left in storage!")));
+            to_chat(user, span_warning(I18n.T(Tx.no_treats_left_in_storage)));
             return FALSE;
         }
         turf turf_to_dispense_to = get_turf(atom_dispensed_to);
@@ -80,7 +81,7 @@ public partial class obj_item_borg_lollipop : obj_item_borg
                 break;
             case DISPENSE_ICECREAM_MODE:
                 food_item = Dm.@new<obj_item_food_icecream>(turf_to_dispense_to, Dm.list(ICE_CREAM_VANILLA));
-                food_item.desc = I18n.T("Eat the ice cream.");
+                food_item.desc = I18n.T(Tx.eat_the_ice_cream);
                 break;
         }
 
@@ -92,9 +93,9 @@ public partial class obj_item_borg_lollipop : obj_item_borg
         check_amount();
 
         if (Dm.truthy(into_hands))
-            user.visible_message(span_notice(I18n.T("[] dispenses a treat into the hands of [].", user, atom_dispensed_to)), span_notice(I18n.T("You dispense a treat into the hands of [].", atom_dispensed_to)), span_hear(I18n.T("You hear a click.")));
+            user.visible_message(span_notice(I18n.T(Tx.dispenses_a_treat_into_the_hands_of, user, atom_dispensed_to)), span_notice(I18n.T(Tx.you_dispense_a_treat_into_the_hands, atom_dispensed_to)), span_hear(I18n.T(Tx.you_hear_a_click)));
         else
-            user.visible_message(span_notice(I18n.T("[] dispenses a treat.", user)), span_notice(I18n.T("You dispense a treat.")), span_hear(I18n.T("You hear a click.")));
+            user.visible_message(span_notice(I18n.T(Tx.dispenses_a_treat, user)), span_notice(I18n.T(Tx.you_dispense_a_treat)), span_hear(I18n.T(Tx.you_hear_a_click)));
 
         playsound(loc, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         return TRUE;
@@ -106,7 +107,7 @@ public partial class obj_item_borg_lollipop : obj_item_borg
     {
         if (candy <= 0)
         {
-            to_chat(user, span_warning(I18n.T("Not enough lollipops left!")));
+            to_chat(user, span_warning(I18n.T(Tx.not_enough_lollipops_left)));
             return FALSE;
         }
         candy--;
@@ -119,7 +120,7 @@ public partial class obj_item_borg_lollipop : obj_item_borg
 
         playsound(loc, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         await lollipop.fire_casing(target, user, @params, 0, 0, null, 0, this);
-        user.visible_message(span_warning(I18n.T("[] blasts a flying lollipop at []!", user, target)));
+        user.visible_message(span_warning(I18n.T(Tx.blasts_a_flying_lollipop_at, user, target)));
         check_amount();
         return null;
     }
@@ -130,7 +131,7 @@ public partial class obj_item_borg_lollipop : obj_item_borg
     {
         if (candy <= 0)
         {
-            to_chat(user, span_warning(I18n.T("Not enough gumballs left!")));
+            to_chat(user, span_warning(I18n.T(Tx.not_enough_gumballs_left)));
             return FALSE;
         }
         candy--;
@@ -143,7 +144,7 @@ public partial class obj_item_borg_lollipop : obj_item_borg
         gumball.loaded_projectile.color = rgb(rand(0, 255), rand(0, 255), rand(0, 255));
         playsound(loc, Dm.resource("sound/items/weapons/bulletflyby3.ogg"), 50, TRUE);
         await gumball.fire_casing(target, user, @params, 0, 0, null, 0, this);
-        user.visible_message(span_warning(I18n.T("[] shoots a high-velocity gumball at []!", user, target)));
+        user.visible_message(span_warning(I18n.T(Tx.shoots_a_high_velocity_gumball_at, user, target)));
         check_amount();
         return null;
     }
@@ -158,7 +159,7 @@ public partial class obj_item_borg_lollipop : obj_item_borg
             obj_item_stock_parts_power_store robot_cell = robot_user.cell as obj_item_stock_parts_power_store;
             if (robot_cell == null || !Dm.truthy(await robot_cell.use(0.012f * STANDARD_CELL_CHARGE)))
             {
-                to_chat(user, span_warning(I18n.T("Not enough power.")));
+                to_chat(user, span_warning(I18n.T(Tx.not_enough_power)));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -187,7 +188,7 @@ public partial class obj_item_borg_lollipop : obj_item_borg
             obj_item_stock_parts_power_store robot_cell = robot_user.cell as obj_item_stock_parts_power_store;
             if (robot_cell == null || !Dm.truthy(await robot_cell.use(0.012f * STANDARD_CELL_CHARGE)))
             {
-                to_chat(user, span_warning(I18n.T("Not enough power.")));
+                to_chat(user, span_warning(I18n.T(Tx.not_enough_power)));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -217,19 +218,19 @@ public partial class obj_item_borg_lollipop : obj_item_borg
         {
             case DISPENSE_LOLLIPOP_MODE:
                 mode = THROW_LOLLIPOP_MODE;
-                to_chat(user, span_notice(I18n.T("Module is now throwing lollipops.")));
+                to_chat(user, span_notice(I18n.T(Tx.module_is_now_throwing_lollipops)));
                 break;
             case THROW_LOLLIPOP_MODE:
                 mode = THROW_GUMBALL_MODE;
-                to_chat(user, span_notice(I18n.T("Module is now blasting gumballs.")));
+                to_chat(user, span_notice(I18n.T(Tx.module_is_now_blasting_gumballs)));
                 break;
             case THROW_GUMBALL_MODE:
                 mode = DISPENSE_ICECREAM_MODE;
-                to_chat(user, span_notice(I18n.T("Module is now dispensing ice cream.")));
+                to_chat(user, span_notice(I18n.T(Tx.module_is_now_dispensing_ice_cream)));
                 break;
             case DISPENSE_ICECREAM_MODE:
                 mode = DISPENSE_LOLLIPOP_MODE;
-                to_chat(user, span_notice(I18n.T("Module is now dispensing lollipops.")));
+                to_chat(user, span_notice(I18n.T(Tx.module_is_now_dispensing_lollipops)));
                 break;
         }
     }

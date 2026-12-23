@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_arcade_amputation;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,13 +28,13 @@ public partial class obj_machinery_computer_arcade_amputation : obj_machinery_co
         if (!iscarbon(user))
             return dot;
         var player = (mob_living)user;
-        to_chat(player, span_warning(I18n.T("You move your hand towards the machine, and begin to hesitate as a bloodied guillotine emerges from inside of it...")));
+        to_chat(player, span_warning(I18n.T(Tx.you_move_your_hand_towards_the_machine)));
         await player.played_game();
         var chopchop = player.get_active_hand() as obj_item_bodypart;
         if (Dm.truthy(await do_after(player, 5 * SECONDS, target: this, extra_checks: Dm.@new<datum_callback>(this, nameof(do_they_still_have_that_hand), player, chopchop))))
         {
             playsound(this, Dm.resource("sound/items/weapons/slice.ogg"), 25, TRUE, -1);
-            to_chat(player, span_userdanger(I18n.T("The guillotine drops on your arm, and the machine sucks it in!")));
+            to_chat(player, span_userdanger(I18n.T(Tx.the_guillotine_drops_on_your_arm_and)));
             await chopchop.dismember();
             qdel(chopchop);
             player.mind?.adjust_experience(typeof(datum_skill_gaming), 100);
@@ -43,11 +44,11 @@ public partial class obj_machinery_computer_arcade_amputation : obj_machinery_co
         }
         if (!Dm.truthy(do_they_still_have_that_hand(player, chopchop)))
         {
-            to_chat(player, span_warning(I18n.T("The guillotine drops, but your hand seems to be gone already!")));
+            to_chat(player, span_warning(I18n.T(Tx.the_guillotine_drops_but_your_hand_seems)));
             playsound(this, Dm.resource("sound/items/weapons/slice.ogg"), 25, TRUE, -1);
         }
         else
-            to_chat(player, span_notice(I18n.T("You (wisely) decide against putting your hand in the machine.")));
+            to_chat(player, span_notice(I18n.T(Tx.you_wisely_decide_against_putting_your_h)));
         player.lost_game();
         return dot;
     }

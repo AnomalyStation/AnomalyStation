@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_mining_mobs_elites_legionnaire;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,7 +95,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_legionnaire
             T = get_step(T, Dm.num(dir_to_target));
         }
         playsound(this, Dm.resource("sound/effects/magic/demon_attack1.ogg"), 200, 1);
-        visible_message(span_boldwarning(I18n.T("[] prepares to charge!", this)));
+        visible_message(span_boldwarning(I18n.T(Tx.prepares_to_charge, this)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(legionnaire_charge_2), dir_to_target, 0), 0.4f * SECONDS, file: "code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/legionnaire.dm", line: 128);
     }
 
@@ -140,8 +141,8 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_legionnaire
             Dm.append(hit_things, trample_target);
             if (Dm.truthy(faction_check_atom(trample_target)))
                 continue;
-            visible_message(span_boldwarning(I18n.T("[] tramples and kicks []!", this, trample_target)));
-            to_chat(trample_target, span_userdanger(I18n.T("[] tramples you and kicks you away!", this)));
+            visible_message(span_boldwarning(I18n.T(Tx.tramples_and_kicks, this, trample_target)));
+            to_chat(trample_target, span_userdanger(I18n.T(Tx.tramples_you_and_kicks_you_away, this)));
             await trample_target.safe_throw_at(throwtarget as atom, 10, 1, this);
             await trample_target.Paralyze(20);
             await trample_target.adjust_brute_loss(melee_damage_upper);
@@ -164,7 +165,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_legionnaire
             icon_state = "legionnaire_headless";
             icon_living = "legionnaire_headless";
             icon_aggro = "legionnaire_headless";
-            visible_message(span_boldwarning(I18n.T("[]'s head flies off!", this)));
+            visible_message(span_boldwarning(I18n.T(Tx.s_head_flies_off, this)));
             mob_living_simple_animal_hostile_asteroid_elite_legionnairehead newhead = Dm.@new<mob_living_simple_animal_hostile_asteroid_elite_legionnairehead>(loc);
             newhead.GiveTarget(target);
             // SET_FACTION_AND_ALLIES_FROM(newhead, src) (__DEFINES/mobfactions.dm:119), inline
@@ -201,7 +202,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_legionnaire
         icon_state = "legionnaire";
         icon_living = "legionnaire";
         icon_aggro = "legionnaire";
-        visible_message(span_boldwarning(I18n.T("The top of []'s spine leaks a black liquid, forming into a skull!", this)));
+        visible_message(span_boldwarning(I18n.T(Tx.the_top_of_s_spine_leaks_a, this)));
     }
 
     // tg: code/modules/mob/living/simple_animal/hostile/mining_mobs/elites/legionnaire.dm:198
@@ -214,7 +215,7 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_legionnaire
             mypile = newpile;
             mypile.myowner = this;
             playsound(get_turf(this), Dm.resource("sound/items/fulton/fultext_deploy.ogg"), 200, 1);
-            visible_message(span_boldwarning(I18n.T("[] summons a bonfire on []!", this, get_turf(this))));
+            visible_message(span_boldwarning(I18n.T(Tx.summons_a_bonfire_on, this, get_turf(this))));
             return;
         }
         else
@@ -229,9 +230,9 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_legionnaire
             }
             playsound(pileturf, Dm.resource("sound/items/fulton/fultext_deploy.ogg"), 200, 1);
             playsound(legionturf, Dm.resource("sound/items/fulton/fultext_deploy.ogg"), 200, 1);
-            visible_message(span_boldwarning(I18n.T("[] melts down into a burning pile of bones!", this)));
+            visible_message(span_boldwarning(I18n.T(Tx.melts_down_into_a_burning_pile_of, this)));
             await forceMove(pileturf);
-            visible_message(span_boldwarning(I18n.T("[] forms from the bonfire!", this)));
+            visible_message(span_boldwarning(I18n.T(Tx.forms_from_the_bonfire, this)));
             await mypile.forceMove(legionturf);
         }
     }
@@ -246,11 +247,11 @@ public partial class mob_living_simple_animal_hostile_asteroid_elite_legionnaire
         else
             smoke_location = get_turf(this);
         if (myhead != null)
-            myhead.visible_message(span_boldwarning(I18n.T("[] spews smoke from its maw!", myhead)));
+            myhead.visible_message(span_boldwarning(I18n.T(Tx.spews_smoke_from_its_maw, myhead)));
         else if (!Dm.truthy(has_head))
-            visible_message(span_boldwarning(I18n.T("[] spews smoke from the tip of their spine!", this)));
+            visible_message(span_boldwarning(I18n.T(Tx.spews_smoke_from_the_tip_of_their, this)));
         else
-            visible_message(span_boldwarning(I18n.T("[] spews smoke from its maw!", this)));
+            visible_message(span_boldwarning(I18n.T(Tx.spews_smoke_from_its_maw, this)));
         await do_smoke(2, this, smoke_location);
     }
 }

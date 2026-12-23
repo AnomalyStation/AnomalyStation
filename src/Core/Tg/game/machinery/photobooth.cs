@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_photobooth;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_machinery_photobooth : obj_machinery
         object dot = await base.interact(user, __extra);
         if (Dm.truthy(taking_pictures))
         {
-            balloon_alert(user, I18n.T("machine busy!"));
+            balloon_alert(user, I18n.T(Tx.machine_busy));
             return dot;
         }
         if (Dm.truthy(state_open))
@@ -47,7 +48,7 @@ public partial class obj_machinery_photobooth : obj_machinery
     {
         if (Dm.truthy(taking_pictures))
         {
-            balloon_alert(user, I18n.T("machine busy!"));
+            balloon_alert(user, I18n.T(Tx.machine_busy));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (occupant != null)
@@ -55,7 +56,7 @@ public partial class obj_machinery_photobooth : obj_machinery
             if (Dm.truthy(await allowed__proc(user)))
                 Waiting.Detach(start_taking_pictures());
             else
-                balloon_alert(user, I18n.T("access denied!"));
+                balloon_alert(user, I18n.T(Tx.access_denied));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         return await base.attack_hand_secondary(user, modifiers);
@@ -67,7 +68,7 @@ public partial class obj_machinery_photobooth : obj_machinery
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(BROKEN, NOPOWER))) || held_item != null)
             return NONE;
 
-        context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] Machine", Dm.truthy(state_open) ? "Close" : "Open");
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.machine, Dm.truthy(state_open) ? "Close" : "Open");
         if (occupant != null)
             context[SCREENTIP_CONTEXT_RMB] = "Take Pictures";
 
@@ -81,7 +82,7 @@ public partial class obj_machinery_photobooth : obj_machinery
         mob user = target as mob;
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("close panel first!"));
+            balloon_alert(user, I18n.T(Tx.close_panel_first));
             return null;
         }
         playsound(this, Dm.resource("sound/effects/curtain.ogg"), 50, TRUE);
@@ -138,7 +139,7 @@ public partial class obj_machinery_photobooth : obj_machinery
             return FALSE;
         req_access = Dm.list(); //in case someone sets this to something
         req_one_access = Dm.list();
-        balloon_alert(user, I18n.T("beeps softly"));
+        balloon_alert(user, I18n.T(Tx.beeps_softly));
         Dm.combine(ref obj_flags, EMAGGED);
         return TRUE;
     }
@@ -195,10 +196,10 @@ public partial class obj_machinery_photobooth : obj_machinery
         taking_pictures = FALSE;
         if (!Dm.truthy(GLOB.manifest.change_pictures(occupant.name, occupant as mob_living, add_height_chart: add_height_chart)))
         {
-            balloon_alert(occupant as mob, I18n.T("record not found!"));
+            balloon_alert(occupant as mob, I18n.T(Tx.record_not_found));
             return;
         }
-        balloon_alert(occupant as mob, I18n.T("records updated"));
+        balloon_alert(occupant as mob, I18n.T(Tx.records_updated));
         Waiting.NoSleep(open_machine());
     }
 
@@ -244,7 +245,7 @@ public partial class obj_machinery_button_photobooth : obj_machinery_button
         controller.booth_machine_ref = WEAKREF(multitool.buffer) as datum_weakref;
         id = null;
         controller.id = null;
-        balloon_alert(user, I18n.T("linked to []", multitool.buffer));
+        balloon_alert(user, I18n.T(Tx.linked_to, multitool.buffer));
         return dot;
     }
 }
@@ -289,7 +290,7 @@ public partial class obj_item_assembly_control_photobooth_control : obj_item_ass
             return null;
         if (Dm.truthy(machine.taking_pictures))
         {
-            balloon_alert(activator, I18n.T("machine busy!"));
+            balloon_alert(activator, I18n.T(Tx.machine_busy));
             return null;
         }
         await machine.start_taking_pictures();

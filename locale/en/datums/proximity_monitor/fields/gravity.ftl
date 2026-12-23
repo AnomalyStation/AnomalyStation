@@ -1,0 +1,3 @@
+gravity = gravity { $a1 }
+shifts = shifts!
+reverts = reverts...

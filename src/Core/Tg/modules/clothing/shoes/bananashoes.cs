@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_shoes_bananashoes;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class obj_item_clothing_shoes_clown_shoes_banana_shoes : obj_item
         }
 
         toggle_clowning_action();
-        to_chat(wearer, span_warning(I18n.T("You ran out of bananium!")));
+        to_chat(wearer, span_warning(I18n.T(Tx.you_ran_out_of_bananium)));
     }
 
     // tg: code/modules/clothing/shoes/bananashoes.dm:63
@@ -78,9 +79,9 @@ public partial class obj_item_clothing_shoes_clown_shoes_banana_shoes : obj_item
     {
         float sheet_amount = await bananium.retrieve_all();
         if (Dm.truthy(sheet_amount))
-            to_chat(user, span_notice(I18n.T("You retrieve [] sheets of bananium from the prototype shoes.", sheet_amount)));
+            to_chat(user, span_notice(I18n.T(Tx.you_retrieve_sheets_of_bananium_from_the, sheet_amount)));
         else
-            to_chat(user, span_warning(I18n.T("You cannot retrieve any bananium from the prototype shoes!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_retrieve_any_bananium_from_th)));
         return null;
     }
 
@@ -88,7 +89,7 @@ public partial class obj_item_clothing_shoes_clown_shoes_banana_shoes : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(dot, span_notice(I18n.T("The shoes are [].", Dm.truthy(on) ? I18n.T("enabled") : I18n.T("disabled"))));
+        Dm.append(dot, span_notice(I18n.T(Tx.the_shoes_are, Dm.truthy(on) ? I18n.T(Tx.enabled) : I18n.T(Tx.disabled))));
         return dot;
     }
 
@@ -98,10 +99,10 @@ public partial class obj_item_clothing_shoes_clown_shoes_banana_shoes : obj_item
         if (await bananium.get_material_amount(typeof(datum_material_bananium)) >= material_per_banana)
         {
             toggle_clowning_action();
-            to_chat(user, span_notice(I18n.T("You [] the prototype shoes.", Dm.truthy(on) ? I18n.T("activate") : I18n.T("deactivate"))));
+            to_chat(user, span_notice(I18n.T(Tx.you_the_prototype_shoes, Dm.truthy(on) ? I18n.T(Tx.activate) : I18n.T(Tx.deactivate))));
         }
         else
-            to_chat(user, span_warning(I18n.T("You need bananium to turn the prototype shoes on!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_bananium_to_turn_the_prototype)));
         return null;
     }
 

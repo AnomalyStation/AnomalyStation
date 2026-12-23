@@ -1,0 +1,3 @@
+there-is-a-hole-in-this = there is a hole in this { $a1 }!
+pulling-out = pulling out { $a1 }...
+that-apple-was-wormy = That apple was wormy!

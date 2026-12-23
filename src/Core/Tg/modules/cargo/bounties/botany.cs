@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_bounties_botany;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class datum_bounty_item_botany : datum_bounty_item
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        description = I18n.T("Central Command's head chef is looking to prepare a fine [] with []. []", foodtype, name, bonus_desc);
+        description = I18n.T(Tx.central_commands_head_chef_is_looking_to, foodtype, name, bonus_desc);
         reward = Dm.num(reward) + multiplier * (CARGO_CRATE_VALUE * 2);
         required_count = rand(5, 10);
     }

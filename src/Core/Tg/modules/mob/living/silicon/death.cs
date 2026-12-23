@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_death;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,13 +55,13 @@ public partial class mob_living_silicon : mob_living
     // tg: code/modules/mob/living/silicon/death.dm:25
     public override object get_visible_suicide_message()
     {
-        return I18n.T("[] is powering down. It looks like [] trying to commit suicide.", this, p_theyre());
+        return I18n.T(Tx.is_powering_down_it_looks_like_trying, this, p_theyre());
     }
 
     // tg: code/modules/mob/living/silicon/death.dm:28
     public override object get_blind_suicide_message()
     {
-        return I18n.T("You hear a long, hissing electronic whine.");
+        return I18n.T(Tx.you_hear_a_long_hissing_electronic_whine);
     }
 
     /// Plays an animation of the player's hud flavored about their death somewhat
@@ -69,9 +70,9 @@ public partial class mob_living_silicon : mob_living
     {
         string cause_of_death = null;
         if (Dm.gt(Dm.add(get_brute_loss(), get_fire_loss()), 100))
-            cause_of_death = I18n.T("Critical damage sustained.");
+            cause_of_death = I18n.T(Tx.critical_damage_sustained);
         if (Dm.gt(get_oxy_loss(), 100))
-            cause_of_death = I18n.T("Critically low power.");
+            cause_of_death = I18n.T(Tx.critically_low_power);
 
         atom_movable_screen_cyborg_death deathhud = await hud_used.add_screen_object(typeof(atom_movable_screen_cyborg_death), HUD_CYBORG_DEATH, HUD_GROUP_SCREEN_OVERLAYS, update_screen: TRUE) as atom_movable_screen_cyborg_death;
         deathhud.run_animation(cause_of_death);
@@ -94,9 +95,9 @@ public partial class atom_movable_screen_cyborg_death : atom_movable_screen
 
     private async DmTask run_animation__body(string cause_of_death)
     {
-        cause_of_death ??= I18n.T("Unidentified kernel error.");
+        cause_of_death ??= I18n.T(Tx.unidentified_kernel_error);
 
-        messages.Insert(1, WARNING_ROBOT(I18n.T("WARNING: []", cause_of_death)));
+        messages.Insert(1, WARNING_ROBOT(I18n.T(Tx.warning, cause_of_death)));
         if (prob(1))
             messages[Dm.length(messages)] = SENTIENT_ROBOT(pick("I don't want to go.", "I don't feel good.", "I don't want to die.") as string);
 

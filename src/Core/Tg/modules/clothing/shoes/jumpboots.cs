@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_shoes_jumpboots;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_item_clothing_shoes_bhop : obj_item_clothing_shoes
 
         if (recharging_time > world.time)
         {
-            to_chat(user, span_warning(I18n.T("The boot's internal propulsion needs to recharge still!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_boots_internal_propulsion_needs_to_r)));
             return null;
         }
 
@@ -43,13 +44,13 @@ public partial class obj_item_clothing_shoes_bhop : obj_item_clothing_shoes
         if (Dm.truthy(await user.throw_at(target, jumpdistance, jumpspeed, spin: FALSE, diagonals_first: TRUE, callback: TRAIT_CALLBACK_REMOVE(user, TRAIT_MOVE_FLOATING, LEAPING_TRAIT))))
         {
             playsound(this, Dm.resource("sound/effects/stealthoff.ogg"), 50, TRUE, TRUE);
-            user.visible_message(span_warning(I18n.T("[] dashes forward into the air!", usr)));
+            user.visible_message(span_warning(I18n.T(Tx.dashes_forward_into_the_air, usr)));
             recharging_time = world.time + recharging_rate;
         }
         else
         {
             REMOVE_TRAIT(user, TRAIT_MOVE_FLOATING, LEAPING_TRAIT);
-            to_chat(user, span_warning(I18n.T("Something prevents you from dashing forward!")));
+            to_chat(user, span_warning(I18n.T(Tx.something_prevents_you_from_dashing_forw)));
         }
         return null;
     }

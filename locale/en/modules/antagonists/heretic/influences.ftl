@@ -1,0 +1,11 @@
+already-being-drained = already being drained!
+draining-influence = draining influence...
+interrupted = interrupted!
+influence-drained = influence drained
+begins-to-fade-into-reality = { $a1 } begins to fade into reality!
+you-know-better-than-to-tempt-forces = You know better than to tempt forces out of your control!
+an-otherwordly-presence-tears-and-atomiz = An otherwordly presence tears and atomizes your { $a1 } as you try to touch the hole in the very fabric of reality!
+you-pull-your-hand-away-from-the = You pull your hand away from the hole as the eldritch energy flails, trying to latch onto existence itself!
+psychic-endrils-lash-out-from-batting-in = Psychic endrils lash out from { $a1 }, batting ineffectively at { $a2 }'s head.
+psychic-tendrils-lash-out-from-psychical = Psychic tendrils lash out from { $a1 }, psychically grabbing onto { $a2 }'s psychically sensitive mind and tearing { $a3 } head off!
+your-mind-burns-as-you-stare-at = Your mind burns as you stare at the tear!

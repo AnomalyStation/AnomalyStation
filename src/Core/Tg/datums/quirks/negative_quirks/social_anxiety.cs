@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_social_anxiety;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,11 +70,11 @@ public partial class datum_quirk_social_anxiety : datum_quirk
             {
                 if (prob(max(5, moodmod)) && !Dm.eq(word, message_split[1])) //Minimum 1/20 chance of filler
                 {
-                    Dm.append(ref new_message, pick(I18n.T("uh,"), I18n.T("erm,"), I18n.T("um,")));
+                    Dm.append(ref new_message, pick(I18n.T(Tx.uh), I18n.T(Tx.erm), I18n.T(Tx.um)));
                     if (prob(min(5, moodmod))) //Max 1 in 20 chance of cutoff after a successful filler roll, for 50% odds in a 15 word sentence
                     {
                         Waiting.NoSleep(quirk_holder.set_silence_if_lower(6 * SECONDS));
-                        to_chat(quirk_holder, span_danger(I18n.T("You feel self-conscious and stop talking. You need a moment to recover!")));
+                        to_chat(quirk_holder, span_danger(I18n.T(Tx.you_feel_self_conscious_and_stop_talking)));
                         break;
                     }
                 }
@@ -87,22 +88,22 @@ public partial class datum_quirk_social_anxiety : datum_quirk
         {
             if (Dm.truthy(dumb_thing))
             {
-                to_chat(quirk_holder, span_userdanger(I18n.T("You think of a dumb thing you said a long time ago and scream internally.")));
+                to_chat(quirk_holder, span_userdanger(I18n.T(Tx.you_think_of_a_dumb_thing_you)));
                 dumb_thing = FALSE; //only once per life
                 if (prob(1))
                     Dm.@new<obj_item_food_spaghetti_pastatomato>(get_turf(quirk_holder)); //now that's what I call spaghetti code
             }
             else
             {
-                to_chat(quirk_holder, span_warning(I18n.T("You think that wouldn't add much to the conversation and decide not to say it.")));
+                to_chat(quirk_holder, span_warning(I18n.T(Tx.you_think_that_wouldnt_add_much_to)));
                 if (prob(min(25, (0.25f * moodmod)))) //Max 25% chance of silence stacks after successful not talking roll
                 {
-                    to_chat(quirk_holder, span_danger(I18n.T("You retreat into yourself. You <i>really</i> don't feel up to talking.")));
+                    to_chat(quirk_holder, span_danger(I18n.T(Tx.you_retreat_into_yourself_you_really_don)));
                     Waiting.NoSleep(quirk_holder.set_silence_if_lower(10 * SECONDS));
                 }
             }
 
-            speech_args[SPEECH_MESSAGE] = pick(I18n.T("Uh."), I18n.T("Erm."), I18n.T("Um."));
+            speech_args[SPEECH_MESSAGE] = pick(I18n.T(Tx.uh_2), I18n.T(Tx.erm_2), I18n.T(Tx.um_2));
         }
         else
             speech_args[SPEECH_MESSAGE] = message;
@@ -116,7 +117,7 @@ public partial class datum_quirk_social_anxiety : datum_quirk
         if (prob(85) || (mind_check != null && mind_check.mind != null))
             return;
 
-        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, nameof(to_chat), quirk_holder, span_smallnotice(I18n.T("You make eye contact with [].", A))), 0.3f * SECONDS, file: "code/datums/quirks/negative_quirks/social_anxiety.dm", line: 90);
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, nameof(to_chat), quirk_holder, span_smallnotice(I18n.T(Tx.you_make_eye_contact_with, A))), 0.3f * SECONDS, file: "code/datums/quirks/negative_quirks/social_anxiety.dm", line: 90);
     }
 
     // tg: code/datums/quirks/negative_quirks/social_anxiety.dm:92
@@ -126,23 +127,23 @@ public partial class datum_quirk_social_anxiety : datum_quirk
             return null;
         string msg;
         if (Dm.truthy(triggering_examiner))
-            msg = I18n.T("You make eye contact with [], ", other_mob);
+            msg = I18n.T(Tx.you_make_eye_contact_with_2, other_mob);
         else
-            msg = I18n.T("[] makes eye contact with you, ", other_mob);
+            msg = I18n.T(Tx.makes_eye_contact_with_you, other_mob);
 
         switch ((int)rand(1, 3))
         {
             case 1:
                 Waiting.NoSleep(quirk_holder.set_jitter_if_lower(20 * SECONDS));
-                msg += I18n.T("causing you to start fidgeting!");
+                msg += I18n.T(Tx.causing_you_to_start_fidgeting);
                 break;
             case 2:
                 Waiting.NoSleep(quirk_holder.set_stutter_if_lower(6 * SECONDS));
-                msg += I18n.T("causing you to start stuttering!");
+                msg += I18n.T(Tx.causing_you_to_start_stuttering);
                 break;
             case 3:
                 Waiting.NoSleep(quirk_holder.Stun(2 * SECONDS));
-                msg += I18n.T("causing you to freeze up!");
+                msg += I18n.T(Tx.causing_you_to_freeze_up);
                 break;
         }
 

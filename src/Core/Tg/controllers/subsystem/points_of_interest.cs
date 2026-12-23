@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_points_of_interest;
 
 namespace Anomaly.Core.Tg;
 
@@ -204,9 +205,9 @@ public partial class datum_controller_subsystem_points_of_interest : datum_contr
             if (Dm.truthy(append_dead_role) && target_mob.stat == DEAD)
             {
                 if (isobserver(target_mob))
-                    name = Dm.add(name, I18n.T(" \\[ghost\\]"));
+                    name = Dm.add(name, I18n.T(Tx.ghost));
                 else
-                    name = Dm.add(name, I18n.T(" \\[dead\\]"));
+                    name = Dm.add(name, I18n.T(Tx.dead));
             }
 
             pois[name] = target_mob;

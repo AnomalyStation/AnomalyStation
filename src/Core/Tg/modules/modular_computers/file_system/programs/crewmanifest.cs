@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_crewmanifest;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,11 +35,11 @@ public partial class datum_computer_file_program_crew_manifest : datum_computer_
                 string contents = Dm.text("<h4>Crew Manifest</h4>\n\t\t\t\t\t\t\t\t<br>\n\t\t\t\t\t\t\t\t[]\n\t\t\t\t\t\t\t\t", GLOB.manifest != null ? GLOB.manifest.get_html(0) : "");
                 if (!Dm.truthy(computer.print_text(contents, Dm.text("crew manifest ([])", round_timestamp()))))
                 {
-                    to_chat(usr, span_notice(I18n.T("Printer is out of paper.")));
+                    to_chat(usr, span_notice(I18n.T(Tx.printer_is_out_of_paper)));
                     return null;
                 }
                 else
-                    computer.visible_message(span_notice(I18n.T("\\The [] prints out a paper.", computer)));
+                    computer.visible_message(span_notice(I18n.T(Tx.prints_out_a_paper, computer)));
             }
         }
         return null;

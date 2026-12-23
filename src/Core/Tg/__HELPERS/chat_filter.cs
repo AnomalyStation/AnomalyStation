@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_chat_filter;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public static partial class GlobalProcs
     // tg: code/__DEFINES/chat_filter.dm:8  #define REPORT_CHAT_FILTER_TO_USER(user, filter_result)
     /// Given a chat filter result, will send a to_chat to the user telling them about why their message was blocked
     public static void REPORT_CHAT_FILTER_TO_USER(object user, DmList filter_result)
-        => to_chat(user, span_warning(I18n.T("The word <b>[]</b> is prohibited: []", html_encode(filter_result[CHAT_FILTER_INDEX_WORD]), html_encode(filter_result[CHAT_FILTER_INDEX_REASON]))));
+        => to_chat(user, span_warning(I18n.T(Tx.the_word_is_prohibited, html_encode(filter_result[CHAT_FILTER_INDEX_WORD]), html_encode(filter_result[CHAT_FILTER_INDEX_REASON]))));
 
     // tg: code/__DEFINES/chat_filter.dm:12  #define CAN_BYPASS_FILTER(user) (!isnull(user?.client?.holder))
     /// Given a user, returns TRUE if they are allowed to bypass the filter.
@@ -106,7 +107,7 @@ public static partial class GlobalProcs
         DmList soft_filter_result = CAN_BYPASS_FILTER(user) ? null : is_soft_ic_filtered_for_pdas(message);
         if (soft_filter_result != null)
         {
-            if (!Dm.eq(await tgui_alert(user, I18n.T("Your message contains \"[]\". \"[]\", Are you sure you want to send it?", soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T("Soft Blocked Word"), Dm.list("Yes", "No")), "Yes"))
+            if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.your_message_contains_are_you_sure_you, soft_filter_result[CHAT_FILTER_INDEX_WORD], soft_filter_result[CHAT_FILTER_INDEX_REASON]), I18n.T(Tx.soft_blocked_word), Dm.list("Yes", "No")), "Yes"))
                 return FALSE;
             message_admins(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term in PDA messages. Message: \"[]\"", ADMIN_LOOKUPFLW(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], message));
             log_admin_private(Dm.text("[] has passed the soft filter for \"[]\" they may be using a disallowed term in PDA messages. Message: \"[]\"", key_name(user), soft_filter_result[CHAT_FILTER_INDEX_WORD], message));

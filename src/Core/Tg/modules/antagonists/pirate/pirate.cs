@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_pirate_pirate;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_antagonist_pirate : datum_antagonist
     public override async DmTask greet()
     {
         await base.greet();
-        to_chat(owner, "<B>" + I18n.T("The station refused to pay for your protection. Protect the ship, siphon the [] from the station, and raid it for even more loot.", MONEY_NAME) + "</B>");
+        to_chat(owner, "<B>" + I18n.T(Tx.the_station_refused_to_pay_for_your, MONEY_NAME) + "</B>");
         await owner.announce_objectives();
     }
 
@@ -119,7 +120,7 @@ public partial class datum_team_pirate : datum_team
     {
         DmList parts = Dm.list();
 
-        Dm.append(parts, span_header(I18n.T("Space Pirates were:")));
+        Dm.append(parts, span_header(I18n.T(Tx.space_pirates_were)));
 
         bool all_dead = true;
         foreach (datum_mind M in Dm.each_cast<datum_mind>(members))
@@ -129,15 +130,15 @@ public partial class datum_team_pirate : datum_team
         }
         Dm.append(parts, printplayerlist(members));
 
-        Dm.append(parts, I18n.T("Loot stolen: "));
+        Dm.append(parts, I18n.T(Tx.loot_stolen));
         var L = Dm.locate<datum_objective_loot>(objectives);
         Dm.append(parts, L.loot_listing());
-        Dm.append(parts, I18n.T("Total loot value : []/[] []", L.get_loot_value(), L.target_value, MONEY_NAME));
+        Dm.append(parts, I18n.T(Tx.total_loot_value, L.get_loot_value(), L.target_value, MONEY_NAME));
 
         if (Dm.truthy(L.check_completion()) && !all_dead)
-            Dm.append(parts, "<span class='greentext big'>" + I18n.T("The pirate crew was successful!") + "</span>");
+            Dm.append(parts, "<span class='greentext big'>" + I18n.T(Tx.the_pirate_crew_was_successful) + "</span>");
         else
-            Dm.append(parts, "<span class='redtext big'>" + I18n.T("The pirate crew has failed.") + "</span>");
+            Dm.append(parts, "<span class='redtext big'>" + I18n.T(Tx.the_pirate_crew_has_failed) + "</span>");
 
         return Dm.text("<div class='panel redborder'>[]</div>", parts.Join("<br>"));
     }
@@ -152,7 +153,7 @@ public partial class datum_objective_loot : datum_objective
         if (cargo_hold != null)
         {
             var storage_area = (area)get_area(cargo_hold);
-            explanation_text = I18n.T("Acquire loot and store [] of [] worth in [] cargo hold.", target_value, MONEY_NAME, storage_area.name);
+            explanation_text = I18n.T(Tx.acquire_loot_and_store_of_worth_in, target_value, MONEY_NAME, storage_area.name);
         }
     }
 
@@ -161,7 +162,7 @@ public partial class datum_objective_loot : datum_objective
     public virtual object loot_listing()
     {
         if (cargo_hold == null || cargo_hold.total_report == null)
-            return I18n.T("Nothing");
+            return I18n.T(Tx.nothing);
         sortTim(cargo_hold.total_report.total_value, "/proc/" + nameof(GlobalProcs.cmp_numeric_dsc), associative: TRUE);
         int count = 0;
         DmList loot_texts = Dm.list();

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_syringes;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,19 +65,19 @@ public partial class obj_item_reagent_containers_syringe : obj_item_reagent_cont
 
         if (!Dm.truthy(holder.total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty! Right-click to draw.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty_right_click_to_draw, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!isliving(target) && !Dm.truthy(target.is_injectable(user)))
         {
-            to_chat(user, span_warning(I18n.T("You cannot directly fill []!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_directly_fill, target)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(target_holder.holder_full()))
         {
-            to_chat(user, span_notice(I18n.T("[] is full.", target)));
+            to_chat(user, span_notice(I18n.T(Tx.is_full, target)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -86,8 +87,8 @@ public partial class obj_item_reagent_containers_syringe : obj_item_reagent_cont
             if (living_target != user)
             {
                 living_target.visible_message(
-                    span_danger(I18n.T("[] is trying to inject []!", user, living_target)),
-                    span_userdanger(I18n.T("[] is trying to inject you!", user))
+                    span_danger(I18n.T(Tx.is_trying_to_inject, user, living_target)),
+                    span_userdanger(I18n.T(Tx.is_trying_to_inject_you, user))
                 );
                 if (!Dm.truthy(await do_after(user, CHEM_INTERACT_DELAY(3 * SECONDS, user), living_target, extra_checks: Dm.@new<datum_callback>(this, nameof(try_syringe), living_target, user))))
                     return ITEM_INTERACT_BLOCKING;
@@ -96,8 +97,8 @@ public partial class obj_item_reagent_containers_syringe : obj_item_reagent_cont
                 if (Dm.truthy(((datum_reagents)living_target.reagents).holder_full()))
                     return ITEM_INTERACT_BLOCKING;
                 living_target.visible_message(
-                    span_danger(I18n.T("[] injects [] with the syringe!", user, living_target)),
-                    span_userdanger(I18n.T("[] injects you with the syringe!", user))
+                    span_danger(I18n.T(Tx.injects_with_the_syringe, user, living_target)),
+                    span_userdanger(I18n.T(Tx.injects_you_with_the_syringe, user))
                 );
             }
 
@@ -111,7 +112,7 @@ public partial class obj_item_reagent_containers_syringe : obj_item_reagent_cont
 
         if (Dm.truthy(await holder.trans_to(target, amount_per_transfer_from_this, transferred_by: user, methods: INJECT)))
         {
-            to_chat(user, span_notice(I18n.T("You inject [] units of the solution. The syringe now contains [] units.", amount_per_transfer_from_this, holder.total_volume)));
+            to_chat(user, span_notice(I18n.T(Tx.you_inject_units_of_the_solution_the, amount_per_transfer_from_this, holder.total_volume)));
             target.update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -133,7 +134,7 @@ public partial class obj_item_reagent_containers_syringe : obj_item_reagent_cont
         datum_reagents holder = (datum_reagents)reagents;
         if (Dm.truthy(holder.holder_full()))
         {
-            to_chat(user, span_notice(I18n.T("[] is full.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_full, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -144,8 +145,8 @@ public partial class obj_item_reagent_containers_syringe : obj_item_reagent_cont
             if (target != user)
             {
                 target.visible_message(
-                    span_danger(I18n.T("[] is trying to take a blood sample from []!", user, target)),
-                    span_userdanger(I18n.T("[] is trying to take a blood sample from you!", user))
+                    span_danger(I18n.T(Tx.is_trying_to_take_a_blood_sample, user, target)),
+                    span_userdanger(I18n.T(Tx.is_trying_to_take_a_blood_sample_2, user))
                 );
                 if (!Dm.truthy(await do_after(user, CHEM_INTERACT_DELAY(3 * SECONDS, user), target, extra_checks: Dm.@new<datum_callback>(this, nameof(try_syringe), living_target, user))))
                     return ITEM_INTERACT_BLOCKING;
@@ -153,28 +154,28 @@ public partial class obj_item_reagent_containers_syringe : obj_item_reagent_cont
                     return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(await living_target.transfer_blood_to(this, drawn_amount)))
-                user.visible_message(span_notice(I18n.T("[] takes a blood sample from [].", user, living_target)));
+                user.visible_message(span_notice(I18n.T(Tx.takes_a_blood_sample_from, user, living_target)));
             else
-                to_chat(user, span_warning(I18n.T("You are unable to draw any blood from []!", living_target)));
+                to_chat(user, span_warning(I18n.T(Tx.you_are_unable_to_draw_any_blood, living_target)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         datum_reagents target_holder = (datum_reagents)target.reagents;
         if (!Dm.truthy(target_holder.total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, target)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(target.is_drawable(user)))
         {
-            to_chat(user, span_warning(I18n.T("You cannot directly remove reagents from []!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_directly_remove_reagents_from, target)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         object trans = await target_holder.trans_to(this, amount_per_transfer_from_this, transferred_by: user); // transfer from, transfer to - who cares?
         if (Dm.truthy(trans))
-            to_chat(user, span_notice(I18n.T("You fill [] with [] units of the solution. It now contains [] units.", this, trans, holder.total_volume)));
+            to_chat(user, span_notice(I18n.T(Tx.you_fill_with_units_of_the_solution, this, trans, holder.total_volume)));
         target.update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -187,9 +188,9 @@ public partial class obj_item_reagent_containers_syringe : obj_item_reagent_cont
     {
         discover_after ??= TRUE;
         if (source_item != null)
-            to_chat(victim, span_boldwarning(I18n.T("There's \\a [] in []!!", this, source_item)));
+            to_chat(victim, span_boldwarning(I18n.T(Tx.theres_in, this, source_item)));
         else
-            to_chat(victim, span_boldwarning(I18n.T("[] injects you!", this)));
+            to_chat(victim, span_boldwarning(I18n.T(Tx.injects_you, this)));
 
         await victim.apply_damage(5, BRUTE, BODY_ZONE_HEAD);
         if (reagents is datum_reagents holder)
@@ -263,7 +264,7 @@ public partial class obj_item_reagent_containers_syringe : obj_item_reagent_cont
     {
         if (!Dm.truthy(((datum_reagents)reagents).total_volume) || user.reagents == null || !Dm.truthy(user.try_inject(user, user.get_active_hand())))
             return null;
-        to_chat(user, span_danger(I18n.T("As you open [], you prick yourself on a syringe inside!", letter)));
+        to_chat(user, span_danger(I18n.T(Tx.as_you_open_you_prick_yourself_on, letter)));
         Waiting.NoSleep(((datum_reagents)reagents).trans_to(user, min(((datum_reagents)reagents).total_volume, 5)));
         Waiting.NoSleep(forceMove(user.loc));
         return COMPONENT_TRAITOR_MAIL_HANDLED;

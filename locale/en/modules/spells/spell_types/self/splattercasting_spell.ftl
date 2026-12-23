@@ -1,0 +1,3 @@
+you-focus-your-arcane-knowledge-into-you = You focus your arcane knowledge into your lifeforce, your blood simmering with new potential...
+your-focus-is-broken-and-the-simmering = Your focus is broken, and the simmering slowly fades.
+you-feel-your-very-essense-binding-to = You feel your very essense binding to your magic! A stabbing pain within brings unimaginable momentary torment as your heart stops, and your skin grows cold. You are now merely a vessel for the arcane flow. Soon, all that is left is not pain, but hunger.

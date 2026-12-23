@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_voucher_redeemer;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class datum_element_voucher_redeemer : datum_element
         if (Dm.truthy(chosen_set.blackbox_key))
             SSblackbox.record_feedback("tally", chosen_set.blackbox_key, 1, selection);
         playsound(source, Dm.resource("sound/machines/card_slide.ogg"), 33, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
-        source.balloon_alert(redeemer, I18n.T("redeemed []", LOWER_TEXT(selection)));
+        source.balloon_alert(redeemer, I18n.T(Tx.redeemed, LOWER_TEXT(selection)));
         qdel(voucher);
     }
 

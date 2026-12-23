@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_inventory;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,7 +57,7 @@ public partial class mob_living_carbon : mob_living
     {
         if (external == null && @internal == null)
             return;
-        to_chat(this, span_notice(I18n.T("Your internals disconnect from [] and the valve closes.", (external is var or__1 && Dm.truthy(or__1) ? (object)or__1 : @internal))));
+        to_chat(this, span_notice(I18n.T(Tx.your_internals_disconnect_from_and_the_v, (external is var or__1 && Dm.truthy(or__1) ? (object)or__1 : @internal))));
         await close_all_airtanks();
     }
 }
@@ -391,9 +392,9 @@ public partial class mob_living_carbon : mob_living
         if (target_tank == null)
             return null;
         if (@internal != null || (Dm.truthy(is_external) && external != null))
-            to_chat(this, span_notice(I18n.T("You switch your internals to [].", target_tank)));
+            to_chat(this, span_notice(I18n.T(Tx.you_switch_your_internals_to, target_tank)));
         else
-            to_chat(this, span_notice(I18n.T("You open [] valve.", target_tank)));
+            to_chat(this, span_notice(I18n.T(Tx.you_open_valve, target_tank)));
         return await open_internals(target_tank, is_external);
     }
 
@@ -411,7 +412,7 @@ public partial class mob_living_carbon : mob_living
         is_external ??= FALSE;
         if (@internal == null && external == null)
             return null;
-        to_chat(this, span_notice(I18n.T("You close [] valve.", Dm.truthy(is_external) ? external : @internal)));
+        to_chat(this, span_notice(I18n.T(Tx.you_close_valve, Dm.truthy(is_external) ? external : @internal)));
         return await close_internals(is_external);
     }
 

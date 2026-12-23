@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_fusion_hfr_parts;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus : ob
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("[] can be rotated by first opening the panel with a screwdriver and then using a wrench on it.", this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_rotated_by_first_opening_the, this)));
         return dot;
     }
 
@@ -56,10 +57,10 @@ public partial class obj_machinery_atmospherics_components_unary_hypertorus : ob
             return FALSE;
         if (Dm.truthy(user.combat_mode))
             return FALSE;
-        balloon_alert(user, I18n.T("repairing..."));
+        balloon_alert(user, I18n.T(Tx.repairing));
         if (Dm.truthy(await tool.use_tool(this, user, 10 * SECONDS, volume: 30)))
         {
-            balloon_alert(user, I18n.T("repaired"));
+            balloon_alert(user, I18n.T(Tx.repaired));
             cracked = FALSE;
             update_appearance(UPDATE_ICON);
         }
@@ -115,7 +116,7 @@ public partial class obj_machinery_hypertorus : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("[] can be rotated by first opening the panel with a screwdriver and then using a wrench on it.", this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_rotated_by_first_opening_the, this)));
         return dot;
     }
 
@@ -182,7 +183,7 @@ public partial class obj_machinery_hypertorus_interface : obj_machinery_hypertor
 
         if (centre == null || !Dm.truthy(centre.check_part_connectivity()))
         {
-            to_chat(user, span_notice(I18n.T("Check all parts and then try again.")));
+            to_chat(user, span_notice(I18n.T(Tx.check_all_parts_and_then_try_again)));
             return TRUE;
         }
 
@@ -211,7 +212,7 @@ public partial class obj_machinery_hypertorus_interface : obj_machinery_hypertor
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("Activate the machine first by using a multitool on the interface.")));
+            to_chat(user, span_notice(I18n.T(Tx.activate_the_machine_first_by_using_a)));
             // ui.close(): ui is null when the window is not open yet (a runtime in tg, "Cannot execute null.close()", at the proc's last line)
             if (ui != null)
                 ui.close();

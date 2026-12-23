@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mind_skills;
 
 namespace Anomaly.Core.Tg;
 
@@ -126,14 +127,14 @@ public partial class datum_mind : datum
         }
         if (!Dm.truthy(length(shown_skills)))
         {
-            to_chat(user, span_notice(I18n.T("You don't seem to have any particularly outstanding skills.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_dont_seem_to_have_any_particularly)));
             return;
         }
-        string msg = I18n.T("[]\n<span class='notice'>", span_info(I18n.T("<EM>Your skills</EM>")));
+        string msg = I18n.T(Tx.text, span_info(I18n.T(Tx.your_skills)));
         foreach (object i in Dm.each(shown_skills))
         {
             Type the_skill = i as Type;
-            msg += I18n.T("[] - []\n", Dm.initial(the_skill, (datum_skill p) => p.name), get_skill_level_name(the_skill));
+            msg += I18n.T(Tx.text_2, Dm.initial(the_skill, (datum_skill p) => p.name), get_skill_level_name(the_skill));
         }
         msg += "</span>";
         to_chat(user, boxed_message(msg));

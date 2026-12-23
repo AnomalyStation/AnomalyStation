@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_aquarium_aquarium;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,16 +81,16 @@ public partial class obj_structure_aquarium : obj_structure
             return null;
         if (!Dm.truthy(broken))
         {
-            balloon_alert(user, I18n.T("aquarium not broken!"));
+            balloon_alert(user, I18n.T(Tx.aquarium_not_broken));
             return ITEM_INTERACT_BLOCKING;
         }
         obj_item_stack_sheet_glass glass = (obj_item_stack_sheet_glass)tool;
         if (Dm.num(glass.get_amount()) < 2)
         {
-            balloon_alert(user, I18n.T("it needs two sheets!"));
+            balloon_alert(user, I18n.T(Tx.it_needs_two_sheets));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("fixing the aquarium..."));
+        balloon_alert(user, I18n.T(Tx.fixing_the_aquarium));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
         await glass.use(2);
@@ -216,12 +217,12 @@ public partial class obj_item_fish_tank : obj_item
         obj_item_fish fish = (obj_item_fish)item;
         if (Dm.num(fish.size) > maximum_relative_size)
         {
-            balloon_alert(user, I18n.T("fish is too big!"));
+            balloon_alert(user, I18n.T(Tx.fish_is_too_big));
             return COMSIG_CANNOT_INSERT_IN_AQUARIUM;
         }
         if (current_summed_size > max_total_size)
         {
-            balloon_alert(user, I18n.T("fish tank is full!"));
+            balloon_alert(user, I18n.T(Tx.fish_tank_is_full));
             return COMSIG_CANNOT_INSERT_IN_AQUARIUM;
         }
         return COMSIG_CAN_INSERT_IN_AQUARIUM;
@@ -299,7 +300,7 @@ public partial class obj_item_fish_tank : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (HAS_TRAIT_FROM(this, TRAIT_STOP_FISH_REPRODUCTION_AND_GROWTH, INNATE_TRAIT))
-            Dm.append(ref dot, span_warning(I18n.T("It's cramped in there. There's no more room for fish to reproduce and grow!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_cramped_in_there_theres_no_more)));
         return dot;
     }
 }

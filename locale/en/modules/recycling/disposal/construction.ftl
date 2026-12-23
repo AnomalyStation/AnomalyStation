@@ -1,0 +1,10 @@
+you-detach-the-from-the-underfloor = You detach the { $a1 } from the underfloor.
+you-can-only-attach-the-if-the = You can only attach the { $a1 } if the floor plating is removed!
+you-cant-build-s-on-walls-only = You can't build { $a1 }s on walls, only disposal pipes!
+there-is-already-a-disposal-pipe-at = There is already a disposal pipe at that location!
+the-requires-a-trunk-underneath-it-in = The { $a1 } requires a trunk underneath it in order to work!
+you-attach-the-to-the-underfloor = You attach the { $a1 } to the underfloor.
+a-disposals-machine-already-exists-here = A disposals machine already exists here!
+you-start-welding-the-in-place = You start welding the { $a1 } in place...
+the-has-been-welded-in-place = The { $a1 } has been welded in place.
+you-need-to-attach-it-to-the = You need to attach it to the plating first!

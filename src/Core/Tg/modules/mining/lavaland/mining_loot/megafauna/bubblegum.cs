@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_lavaland_mining_loot_megafauna_bubblegum;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_mayhem : obj_item
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/bubblegum.dm:9
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        if (!Dm.eq(await tgui_alert(user, I18n.T("Breaking the bottle will cause nearby crewmembers to go into a murderous frenzy. Be sure you know what you are doing..."), I18n.T("Break the bottle?"), Dm.list("Break it!", "DON'T")), "Break it!"))
+        if (!Dm.eq(await tgui_alert(user, I18n.T(Tx.breaking_the_bottle_will_cause_nearby_cr), I18n.T(Tx.break_the_bottle), Dm.list("Break it!", "DON'T")), "Break it!"))
             return null;
 
         if (QDELETED(this) || !Dm.truthy(user.is_holding(this)) || Dm.truthy(user.incapacitated))
@@ -28,7 +29,7 @@ public partial class obj_item_mayhem : obj_item
         foreach (mob_living_carbon_human target in Dm.each<mob_living_carbon_human>(range(7, user)))
             await target.apply_status_effect(typeof(datum_status_effect_mayhem));
 
-        to_chat(user, span_notice(I18n.T("You shatter the bottle!")));
+        to_chat(user, span_notice(I18n.T(Tx.you_shatter_the_bottle)));
         playsound(user.loc, Dm.resource("sound/effects/glass/glassbr1.ogg"), 100, TRUE);
         message_admins(span_adminnotice(Dm.text("[] has activated a bottle of mayhem!", ADMIN_LOOKUPFLW(user))));
         user.log_message("activated a bottle of mayhem", LOG_ATTACK);
@@ -62,9 +63,9 @@ public partial class obj_item_clothing_suit_hooded_hostile_environment : obj_ite
             else
             {
                 if (HAS_TRAIT(wearer, TRAIT_ANOSMIA)) //Anosmia quirk holder cannot fell any smell
-                    to_chat(wearer, span_warning(Dm.text("[]", pick(I18n.T("You hear faint whispers."), I18n.T("You feel hot."), I18n.T("You hear a roar in the distance.")))));
+                    to_chat(wearer, span_warning(Dm.text("[]", pick(I18n.T(Tx.you_hear_faint_whispers), I18n.T(Tx.you_feel_hot), I18n.T(Tx.you_hear_a_roar_in_the_distance)))));
                 else
-                    to_chat(wearer, span_warning(Dm.text("[]", pick(I18n.T("You hear faint whispers."), I18n.T("You smell ash."), I18n.T("You feel hot."), I18n.T("You hear a roar in the distance.")))));
+                    to_chat(wearer, span_warning(Dm.text("[]", pick(I18n.T(Tx.you_hear_faint_whispers), I18n.T(Tx.you_smell_ash), I18n.T(Tx.you_feel_hot), I18n.T(Tx.you_hear_a_roar_in_the_distance)))));
             }
         }
         return null;
@@ -97,7 +98,7 @@ public partial class obj_item_clothing_head_hooded_hostile_environment : obj_ite
     {
         initial ??= FALSE;
         await base.equipped__proc(user, slot, initial);
-        to_chat(user, span_notice(I18n.T("You feel a bloodlust. You can now butcher corpses with your bare arms.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_feel_a_bloodlust_you_can_now)));
     }
 
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/bubblegum.dm:117
@@ -105,7 +106,7 @@ public partial class obj_item_clothing_head_hooded_hostile_environment : obj_ite
     {
         silent ??= FALSE;
         object dot = await base.dropped(user, silent, __extra);
-        to_chat(user, span_notice(I18n.T("You lose your bloodlust.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_lose_your_bloodlust)));
         return dot;
     }
 
@@ -116,7 +117,7 @@ public partial class obj_item_clothing_head_hooded_hostile_environment : obj_ite
             return;
         float health_consumed = Dm.num(butchered.maxHealth) * 0.1f;
         await user.heal_ordered_damage(health_consumed, Dm.list(BRUTE, BURN, TOX));
-        to_chat(user, span_notice(I18n.T("You heal from the corpse of [].", butchered)));
+        to_chat(user, span_notice(I18n.T(Tx.you_heal_from_the_corpse_of, butchered)));
         object color_effect = user.add_client_colour(typeof(datum_client_colour_bloodlust), HELMET_TRAIT);
         _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), 1 * SECONDS > GC_FILTER_QUEUE ? WEAKREF(color_effect as datum) : color_effect), 1 * SECONDS, file: "code/modules/mining/lavaland/mining_loot/megafauna/bubblegum.dm", line: 129); // QDEL_IN(color_effect, 1 SECONDS)
     }

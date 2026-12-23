@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_tongue__tongue;
 
 namespace Anomaly.Core.Tg;
 
@@ -125,11 +126,11 @@ public partial class obj_item_organ_tongue : obj_item_organ
             // FOOD_FLAGS_IC (__DEFINES/food.dm:76): a list literal, a new list at every use
             DmList FOOD_FLAGS_IC = Dm.list("Meat", "Vegetables", "Raw food", "Junk food", "Grain", "Fruits", "Dairy products", "Fried food", "Alcohol", "Sugary food", "Gross food", "Toxic food", "Pineapples", "Breakfast food", "Clothing", "Nuts", "Seafood", "Oranges", "Bugs", "Gore", "Rocks", "Eggs");
             if (Dm.truthy(liked_foodtypes))
-                Dm.append(ref dot, span_info(I18n.T("This tongue has an affinity for the taste of [].", english_list(bitfield_to_list(liked_foodtypes, FOOD_FLAGS_IC) as DmList))));
+                Dm.append(ref dot, span_info(I18n.T(Tx.this_tongue_has_an_affinity_for_the, english_list(bitfield_to_list(liked_foodtypes, FOOD_FLAGS_IC) as DmList))));
             if (Dm.truthy(disliked_foodtypes))
-                Dm.append(ref dot, span_info(I18n.T("This tongue has an aversion for the taste of [].", english_list(bitfield_to_list(disliked_foodtypes, FOOD_FLAGS_IC) as DmList))));
+                Dm.append(ref dot, span_info(I18n.T(Tx.this_tongue_has_an_aversion_for_the, english_list(bitfield_to_list(disliked_foodtypes, FOOD_FLAGS_IC) as DmList))));
             if (Dm.truthy(toxic_foodtypes))
-                Dm.append(ref dot, span_info(I18n.T("This tongue's physiology makes [] toxic.", english_list(bitfield_to_list(toxic_foodtypes, FOOD_FLAGS_IC) as DmList))));
+                Dm.append(ref dot, span_info(I18n.T(Tx.this_tongues_physiology_makes_toxic, english_list(bitfield_to_list(toxic_foodtypes, FOOD_FLAGS_IC) as DmList))));
         }
         return dot;
     }
@@ -352,7 +353,7 @@ public partial class obj_item_organ_tongue_robot : obj_item_organ_tongue
     {
         object dot = await base.on_mob_insert(organ_owner, special, movement_flags);
         organ_owner.grant_language(typeof(datum_language_machine), source: LANGUAGE_TONGUE);
-        to_chat(organ_owner, span_boldnotice(I18n.T("You gain a new understanding of [].", Dm.initial(typeof(datum_language_machine), (datum_language l) => l.name))));
+        to_chat(organ_owner, span_boldnotice(I18n.T(Tx.you_gain_a_new_understanding_of, Dm.initial(typeof(datum_language_machine), (datum_language l) => l.name))));
         return dot;
     }
 
@@ -364,7 +365,7 @@ public partial class obj_item_organ_tongue_robot : obj_item_organ_tongue
         if (QDELING(owner))
             return;
         owner.remove_language(typeof(datum_language_machine), source: LANGUAGE_TONGUE);
-        to_chat(owner, span_boldnotice(I18n.T("You're not really sure what beeps and boops mean anymore.")));
+        to_chat(owner, span_boldnotice(I18n.T(Tx.youre_not_really_sure_what_beeps_and)));
     }
 }
 
@@ -421,13 +422,13 @@ public partial class datum_action_cooldown_turn_to_statue : datum_action_cooldow
         if (statue == null)
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("you can't seem to statue-ize!"));
+                owner.balloon_alert(owner, I18n.T(Tx.you_cant_seem_to_statue_ize));
             return FALSE; // permanently bricked
         }
         if (IS_UNCONSCIOUS_OR_CRIT(owner))
         {
             if (Dm.truthy(feedback))
-                owner.balloon_alert(owner, I18n.T("you're too weak!"));
+                owner.balloon_alert(owner, I18n.T(Tx.youre_too_weak));
             return FALSE;
         }
 
@@ -443,25 +444,25 @@ public partial class datum_action_cooldown_turn_to_statue : datum_action_cooldow
         if (!is_statue)
         {
             owner.visible_message(
-                span_notice(I18n.T("[] strikes a glorious pose.", owner)),
-                span_notice(I18n.T("You strike a glorious pose as you become a statue!")));
+                span_notice(I18n.T(Tx.strikes_a_glorious_pose, owner)),
+                span_notice(I18n.T(Tx.you_strike_a_glorious_pose_as_you)));
         }
 
-        owner.balloon_alert(owner, is_statue ? I18n.T("breaking free...") : I18n.T("striking a pose..."));
+        owner.balloon_alert(owner, is_statue ? I18n.T(Tx.breaking_free) : I18n.T(Tx.striking_a_pose));
         if (!Dm.truthy(await do_after(owner, (is_statue ? 0.5f * SECONDS : 3 * SECONDS), target: get_turf(owner))))
         {
-            owner.balloon_alert(owner, I18n.T("interrupted!"));
+            owner.balloon_alert(owner, I18n.T(Tx.interrupted));
             return null;
         }
 
         StartCooldown();
 
-        statue.name = I18n.T("statue of []", owner.real_name);
-        statue.desc = I18n.T("statue depicting []", owner.real_name);
+        statue.name = I18n.T(Tx.statue_of, owner.real_name);
+        statue.desc = I18n.T(Tx.statue_depicting, owner.real_name);
 
         if (is_statue)
         {
-            statue.visible_message(span_danger(I18n.T("[] becomes animated!", statue)));
+            statue.visible_message(span_danger(I18n.T(Tx.becomes_animated, statue)));
             await owner.forceMove(get_turf(statue));
             await statue.moveToNullspace();
             UnregisterSignal(owner, COMSIG_MOVABLE_MOVED);
@@ -469,8 +470,8 @@ public partial class datum_action_cooldown_turn_to_statue : datum_action_cooldow
         else
         {
             owner.visible_message(
-                span_notice(I18n.T("[] hardens into a silver statue.", owner)),
-                span_notice(I18n.T("You have become a silver statue!")));
+                span_notice(I18n.T(Tx.hardens_into_a_silver_statue, owner)),
+                span_notice(I18n.T(Tx.you_have_become_a_silver_statue)));
             statue.set_visuals(owner.appearance);
             await statue.forceMove(get_turf(owner));
             await owner.forceMove(statue);
@@ -502,7 +503,7 @@ public partial class datum_action_cooldown_turn_to_statue : datum_action_cooldow
         mob_living_carbon carbon_owner = owner as mob_living_carbon;
         UnregisterSignal(carbon_owner, COMSIG_MOVABLE_MOVED);
 
-        to_chat(carbon_owner, span_userdanger(I18n.T("Your existence as a living creature snaps as your statue form crumbles!")));
+        to_chat(carbon_owner, span_userdanger(I18n.T(Tx.your_existence_as_a_living_creature_snap)));
         Waiting.NoSleep(carbon_owner.forceMove(get_turf(statue)));
         Waiting.NoSleep(carbon_owner.dust(just_ash: TRUE, drop_items: TRUE));
         carbon_owner.investigate_log("has been dusted from having their Silverscale Statue deconstructed / destroyed.", INVESTIGATE_DEATHS);
@@ -562,12 +563,12 @@ public partial class obj_item_organ_tongue_abductor : obj_item_organ_tongue
             return null;
 
         if (Dm.eq(tongue.mothership, mothership))
-            to_chat(tongue_holder, span_notice(I18n.T("[] is already attuned to the same channel as your own.", this)));
+            to_chat(tongue_holder, span_notice(I18n.T(Tx.is_already_attuned_to_the_same_channel, this)));
 
-        tongue_holder.visible_message(span_notice(I18n.T("[] holds [] in their hands, and concentrates for a moment.", tongue_holder, this)), span_notice(I18n.T("You attempt to modify the attenuation of [].", this)));
+        tongue_holder.visible_message(span_notice(I18n.T(Tx.holds_in_their_hands_and_concentrates_fo, tongue_holder, this)), span_notice(I18n.T(Tx.you_attempt_to_modify_the_attenuation_of, this)));
         if (Dm.truthy(await do_after(tongue_holder, delay: 15, target: this)))
         {
-            to_chat(tongue_holder, span_notice(I18n.T("You attune [] to your own channel.", this)));
+            to_chat(tongue_holder, span_notice(I18n.T(Tx.you_attune_to_your_own_channel, this)));
             mothership = tongue.mothership;
         }
         return null;
@@ -580,11 +581,11 @@ public partial class obj_item_organ_tongue_abductor : obj_item_organ_tongue
         object dot = await base.examine(user, __extra);
         if (HAS_MIND_TRAIT(user, TRAIT_ABDUCTOR_TRAINING) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("It can be attuned to a different channel by using it inhand.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_attuned_to_a_different)));
             if (!Dm.truthy(mothership))
-                Dm.append(ref dot, span_notice(I18n.T("It is not attuned to a specific mothership.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_not_attuned_to_a_specific)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("It is attuned to [].", mothership)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_attuned_to, mothership)));
         }
         return dot;
     }

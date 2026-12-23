@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_wands_wand_repulse_self;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class obj_item_gun_magic_wand_repulse : obj_item_gun_magic_wand
     public override async DmTask zap_self(mob_living user = null, float? suicide = null)
     {
         await base.zap_self(user, suicide);
-        user.visible_message(span_warning(I18n.T("[] blasts [] into the ground!", user, user.p_themselves())));
+        user.visible_message(span_warning(I18n.T(Tx.blasts_into_the_ground, user, user.p_themselves())));
         await user.adjust_brute_loss(30);
         await user.Paralyze(100);
     }

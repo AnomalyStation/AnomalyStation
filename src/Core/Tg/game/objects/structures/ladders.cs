@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_ladders;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class obj_structure_ladder : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_info(I18n.T("[] it to start moving up; [] to start moving down.", EXAMINE_HINT(I18n.T("Left-click")), EXAMINE_HINT(I18n.T("Right-click")))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.it_to_start_moving_up_to_start, EXAMINE_HINT(I18n.T(Tx.left_click)), EXAMINE_HINT(I18n.T(Tx.right_click)))));
         return dot;
     }
 
@@ -197,7 +198,7 @@ public partial class obj_structure_ladder : obj_structure
     {
         if (!Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
         {
-            visible_message(span_danger(I18n.T("[] is torn to pieces by the gravitational pull!", this)));
+            visible_message(span_danger(I18n.T(Tx.is_torn_to_pieces_by_the_gravitational, this)));
             qdel(this);
         }
         return null;
@@ -212,17 +213,17 @@ public partial class obj_structure_ladder : obj_structure
 
         if (up == null && down == null)
         {
-            balloon_alert(user, I18n.T("doesn't lead anywhere!"));
+            balloon_alert(user, I18n.T(Tx.doesnt_lead_anywhere));
             return;
         }
         if (Dm.truthy(going_up) ? up == null : down == null)
         {
-            balloon_alert(user, I18n.T("can't go any further []", Dm.truthy(going_up) ? "up" : "down"));
+            balloon_alert(user, I18n.T(Tx.cant_go_any_further, Dm.truthy(going_up) ? "up" : "down"));
             return;
         }
         if (user.buckled != null && Dm.truthy(user.buckled.anchored))
         {
-            balloon_alert(user, I18n.T("buckled to something anchored!"));
+            balloon_alert(user, I18n.T(Tx.buckled_to_something_anchored));
             return;
         }
         if (Dm.truthy(travel_time))
@@ -262,7 +263,7 @@ public partial class obj_structure_ladder : obj_structure
     public virtual void show_initial_fluff_message(mob user = null, object going_up = null)
     {
         string up_down = Dm.truthy(going_up) ? "up" : "down";
-        user.balloon_alert_to_viewers(I18n.T("climbing []...", up_down));
+        user.balloon_alert_to_viewers(I18n.T(Tx.climbing, up_down));
     }
 
     // tg: code/game/objects/structures/ladders.dm:274
@@ -274,7 +275,7 @@ public partial class obj_structure_ladder : obj_structure
         obj_structure_ladder ladder = Dm.truthy(going_up) ? up : down;
         if (ladder == null)
         {
-            balloon_alert(user, I18n.T("there's nothing that way!"));
+            balloon_alert(user, I18n.T(Tx.theres_nothing_that_way));
             return;
         }
         object response = user.SEND_SIGNAL(COMSIG_LADDER_TRAVEL, Dm.list(user, this, ladder, going_up));
@@ -308,9 +309,9 @@ public partial class obj_structure_ladder : obj_structure
         string up_down = Dm.truthy(going_up) ? "up" : "down";
 
         //POV of players around the source
-        visible_message(span_notice(I18n.T("[] climbs [] [].", user, up_down, this)));
+        visible_message(span_notice(I18n.T(Tx.climbs, user, up_down, this)));
         //POV of players around the destination
-        user.balloon_alert_to_viewers(I18n.T("climbed []", up_down));
+        user.balloon_alert_to_viewers(I18n.T(Tx.climbed, up_down));
     }
 
     /// Shows a radial menu that players can use to climb up and down a stair.
@@ -500,7 +501,7 @@ public partial class obj_structure_ladder : obj_structure
     {
         if (up == null && down == null)
         {
-            balloon_alert(user, I18n.T("doesn't lead anywhere!"));
+            balloon_alert(user, I18n.T(Tx.doesnt_lead_anywhere));
             return;
         }
         if (up == null) //only goes down

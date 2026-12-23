@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vending_vendor__vending;
 
 namespace Anomaly.Core.Tg;
 
@@ -217,7 +218,7 @@ public partial class obj_machinery_vending : obj_machinery
 
         if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] Panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -241,7 +242,7 @@ public partial class obj_machinery_vending : obj_machinery
 
         if (Dm.truthy(panel_open) && istype(held_item, refill_canister))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Restock vending machine[]", Dm.truthy(credits_contained) ? I18n.T(" and collect []", MONEY_NAME) : null);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.restock_vending_machine, Dm.truthy(credits_contained) ? I18n.T(Tx.and_collect, MONEY_NAME) : null);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -278,23 +279,23 @@ public partial class obj_machinery_vending : obj_machinery
         if (refill_canister == null)
             return dot; // you can add the comment here instead
 
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("The machine may be [] apart.", EXAMINE_HINT("pried"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_machine_may_be_apart, EXAMINE_HINT("pried"))));
 
         DmList total_stock = this.total_stock();
         if (Dm.truthy(total_stock[2]))
         {
             if (Dm.num(total_stock[1]) < Dm.num(total_stock[2]))
-                Dm.append(ref dot, span_notice(I18n.T("\\The [] can be restocked with [] with the panel open.", this,
-                    span_boldnotice(I18n.T("\\a [] []", Dm.initial(refill_canister, (obj_item_vending_refill p) => p.machine_name), Dm.initial(refill_canister, (obj_item_vending_refill p) => p.name))))));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_restocked_with_with_the_panel, this,
+                    span_boldnotice(I18n.T(Tx.text, Dm.initial(refill_canister, (obj_item_vending_refill p) => p.machine_name), Dm.initial(refill_canister, (obj_item_vending_refill p) => p.name))))));
             else
-                Dm.append(ref dot, span_notice(I18n.T("\\The [] is fully stocked.", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.is_fully_stocked, this)));
         }
         if (credits_contained < CREDITS_DUMP_THRESHOLD && credits_contained > 0)
-            Dm.append(ref dot, span_notice(I18n.T("It should have a handfull of [] stored based on the missing items.", MONEY_NAME)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_should_have_a_handfull_of_stored, MONEY_NAME)));
         else if (credits_contained > PAYCHECK_CREW)
-            Dm.append(ref dot, span_notice(I18n.T("It should have at least a full paycheck worth of [] inside!", MONEY_NAME)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_should_have_at_least_a_full, MONEY_NAME)));
         return dot;
     }
 

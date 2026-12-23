@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_caretaker;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class datum_action_cooldown_spell_caretaker : datum_action_cooldo
         {
             if (alive.stat != DEAD && alive.client != null && Dm.@in(owner, view(alive)))
             {
-                (owner as atom).balloon_alert(owner as mob, I18n.T("other minds nearby!"));
+                (owner as atom).balloon_alert(owner as mob, I18n.T(Tx.other_minds_nearby));
                 return Dm.bitor(dot, SPELL_CANCEL_CAST);
             }
         }

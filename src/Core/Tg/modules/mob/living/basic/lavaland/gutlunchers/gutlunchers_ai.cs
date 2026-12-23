@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_gutlunchers_gutlunchers_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class datum_pet_command_mine_walls : datum_pet_command
     // tg: code/modules/mob/living/basic/lavaland/gutlunchers/gutlunchers_ai.dm:49
     public override object retrieve_command_text(atom living_pet = null, atom target = null)
     {
-        return I18n.T("signals [] to start mining!", living_pet);
+        return I18n.T(Tx.signals_to_start_mining, living_pet);
     }
 }
 
@@ -88,7 +89,7 @@ public partial class datum_bt_node_ai_behavior_befriend_ashwalkers : datum_bt_no
             if (living_pawn.client == null || !Dm.truthy(living_pawn.faction_check_atom(potential_friend)) || Dm.truthy(living_pawn.has_ally(REF(potential_friend))))
                 continue;
             Waiting.NoSleep(living_pawn.befriend(potential_friend));
-            to_chat(potential_friend, span_nicegreen(I18n.T("[] looks at you with endearing eyes!", living_pawn)));
+            to_chat(potential_friend, span_nicegreen(I18n.T(Tx.looks_at_you_with_endearing_eyes, living_pawn)));
             return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_SUCCEEDED;
         }
         return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;

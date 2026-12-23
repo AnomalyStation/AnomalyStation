@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_dejavu;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,7 +87,7 @@ public partial class datum_component_dejavu : datum_component
         if (starting_turf != null)
         {
             if (!Dm.truthy(check_teleport_valid(parent as atom, starting_turf)))
-                to_chat(parent, span_warning(I18n.T("For some reason, your head aches and fills with mental fog when you try to think of where you were... It feels like you're now going against some dull, unstoppable universal force.")));
+                to_chat(parent, span_warning(I18n.T(Tx.for_some_reason_your_head_aches_and)));
             else
             {
                 atom_movable master = parent as atom_movable;

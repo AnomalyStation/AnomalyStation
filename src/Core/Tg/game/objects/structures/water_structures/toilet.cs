@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_water_structures_toilet;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,14 +82,14 @@ public partial class obj_structure_toilet : obj_structure
         if (Dm.truthy(cover_open))
         {
             if (Dm.truthy(LAZYLEN(fishes)))
-                Dm.append(ref dot, span_notice(I18n.T("You can see fish in the toilet, you can probably take one out.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_see_fish_in_the_toilet)));
             if (stuck_item != null)
-                Dm.append(ref dot, span_notice(I18n.T("There seems to be something small in []'s bowl...", this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.there_seems_to_be_something_small_in, this)));
         }
         if (Dm.truthy(cistern_open) && Dm.truthy(has_water_reclaimer))
         {
-            Dm.append(ref dot, span_notice(I18n.T("A water recycler is installed. Its attached by a pair of screws.")));
-            Dm.append(ref dot, span_notice(I18n.T("Its display states: []/[] liquids remaining.", ((datum_reagents)reagents).total_volume, ((datum_reagents)reagents).maximum_volume)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_water_recycler_is_installed_its_attach)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_display_states_liquids_remaining, ((datum_reagents)reagents).total_volume, ((datum_reagents)reagents).maximum_volume)));
         }
         return dot;
     }
@@ -98,7 +99,7 @@ public partial class obj_structure_toilet : obj_structure
     {
         DmList dot = await base.examine_more(user) as DmList;
         if (Dm.truthy(cistern_open) && Dm.truthy(LAZYLEN(cistern_items)))
-            Dm.append(ref dot, span_notice(I18n.T("You can see [] items inside of the cistern.", cistern_items.len)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_see_items_inside_of_the, cistern_items.len)));
         return dot;
     }
 
@@ -143,7 +144,7 @@ public partial class obj_structure_toilet : obj_structure
         {
             living.changeNext_move(CLICK_CD_MELEE);
             playsound(loc, SFX_SWING_HIT, 25, TRUE);
-            swirlie.visible_message(span_danger(I18n.T("[] slams the toilet seat onto []'s head!", living, swirlie)), span_userdanger(I18n.T("[] slams the toilet seat onto your head!", living)), span_hear(I18n.T("You hear reverberating porcelain.")));
+            swirlie.visible_message(span_danger(I18n.T(Tx.slams_the_toilet_seat_onto_s_head, living, swirlie)), span_userdanger(I18n.T(Tx.slams_the_toilet_seat_onto_your_head, living)), span_hear(I18n.T(Tx.you_hear_reverberating_porcelain)));
             log_combat(living, swirlie, "swirlied (brute)");
             await swirlie.adjust_brute_loss(5);
             return dot;
@@ -155,12 +156,12 @@ public partial class obj_structure_toilet : obj_structure
             var grabbed_mob = (mob_living)living.pulling;
             if (living.grab_state < GRAB_AGGRESSIVE)
             {
-                to_chat(living, span_warning(I18n.T("You need a tighter grip!")));
+                to_chat(living, span_warning(I18n.T(Tx.you_need_a_tighter_grip)));
                 return dot;
             }
             if (grabbed_mob.loc != get_turf(this))
             {
-                to_chat(living, span_warning(I18n.T("[] needs to be on []!", grabbed_mob, this)));
+                to_chat(living, span_warning(I18n.T(Tx.needs_to_be_on, grabbed_mob, this)));
                 return dot;
             }
             if (swirlie != null)
@@ -169,10 +170,10 @@ public partial class obj_structure_toilet : obj_structure
             {
                 if (!Dm.truthy(((datum_reagents)reagents).total_volume))
                 {
-                    to_chat(living, span_notice(I18n.T("\\The [] is dry!", this)));
+                    to_chat(living, span_notice(I18n.T(Tx.is_dry, this)));
                     return dot;
                 }
-                grabbed_mob.visible_message(span_danger(I18n.T("[] starts to give [] a swirlie!", living, grabbed_mob)), span_userdanger(I18n.T("[] starts to give you a swirlie...", living)));
+                grabbed_mob.visible_message(span_danger(I18n.T(Tx.starts_to_give_a_swirlie, living, grabbed_mob)), span_userdanger(I18n.T(Tx.starts_to_give_you_a_swirlie, living)));
                 swirlie = grabbed_mob;
                 bool was_alive = swirlie.stat != DEAD;
                 if (!Dm.truthy(await do_after(living, 3 * SECONDS, target: this, timed_action_flags: IGNORE_HELD_ITEM)))
@@ -182,10 +183,10 @@ public partial class obj_structure_toilet : obj_structure
                 }
                 if (!Dm.truthy(((datum_reagents)reagents).total_volume))
                 {
-                    to_chat(living, span_notice(I18n.T("\\The [] is dry!", this)));
+                    to_chat(living, span_notice(I18n.T(Tx.is_dry, this)));
                     return dot;
                 }
-                grabbed_mob.visible_message(span_danger(I18n.T("[] gives [] a swirlie!", living, grabbed_mob)), span_userdanger(I18n.T("[] gives you a swirlie!", living)), span_hear(I18n.T("You hear a toilet flushing.")));
+                grabbed_mob.visible_message(span_danger(I18n.T(Tx.gives_a_swirlie, living, grabbed_mob)), span_userdanger(I18n.T(Tx.gives_you_a_swirlie, living)), span_hear(I18n.T(Tx.you_hear_a_toilet_flushing)));
                 if (grabbed_mob is mob_living_carbon carbon_grabbed)
                 {
                     if (carbon_grabbed.@internal == null)
@@ -206,7 +207,7 @@ public partial class obj_structure_toilet : obj_structure
             else
             {
                 playsound(loc, Dm.resource("sound/effects/bang.ogg"), 25, TRUE);
-                grabbed_mob.visible_message(span_danger(I18n.T("[] slams [] into []!", living, grabbed_mob.name, this)), span_userdanger(I18n.T("[] slams you into []!", living, this)));
+                grabbed_mob.visible_message(span_danger(I18n.T(Tx.slams_into, living, grabbed_mob.name, this)), span_userdanger(I18n.T(Tx.slams_you_into, living, this)));
                 log_combat(living, grabbed_mob, "toilet slammed");
                 await grabbed_mob.adjust_brute_loss(5);
             }
@@ -217,7 +218,7 @@ public partial class obj_structure_toilet : obj_structure
         {
             if (!Dm.truthy(LAZYLEN(cistern_items)))
             {
-                to_chat(living, span_notice(I18n.T("The cistern is empty.")));
+                to_chat(living, span_notice(I18n.T(Tx.the_cistern_is_empty)));
                 return dot;
             }
             var random_cistern_item = (obj_item)pick(cistern_items);
@@ -225,7 +226,7 @@ public partial class obj_structure_toilet : obj_structure
                 await living.put_in_hands(random_cistern_item);
             else
                 await random_cistern_item.forceMove(drop_location() as atom);
-            to_chat(living, span_notice(I18n.T("You find [] in the cistern.", random_cistern_item)));
+            to_chat(living, span_notice(I18n.T(Tx.you_find_in_the_cistern, random_cistern_item)));
             return dot;
         }
 
@@ -236,7 +237,7 @@ public partial class obj_structure_toilet : obj_structure
                 await living.put_in_hands(random_fish);
             else
                 await random_fish.forceMove(drop_location() as atom);
-            to_chat(living, span_notice(I18n.T("You take [] out of the toilet, poor thing.", random_fish)));
+            to_chat(living, span_notice(I18n.T(Tx.you_take_out_of_the_toilet_poor, random_fish)));
         }
         return dot;
     }
@@ -260,7 +261,7 @@ public partial class obj_structure_toilet : obj_structure
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         if (((datum_reagents)reagents).total_volume <= 50)
         {
-            to_chat(user, span_notice(I18n.T("You press the flush lever, but nothing happens.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_press_the_flush_lever_but_nothing)));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
@@ -279,7 +280,7 @@ public partial class obj_structure_toilet : obj_structure
         }
 
         if (something_stuck)
-            await ((datum_reagents)reagents).create_foam(typeof(datum_effect_system_fluid_spread_foam), 10, notification: span_danger(I18n.T("[] overflows, spilling its cistern's contents everywhere!", this)), log: TRUE);
+            await ((datum_reagents)reagents).create_foam(typeof(datum_effect_system_fluid_spread_foam), 10, notification: span_danger(I18n.T(Tx.overflows_spilling_its_cisterns_contents, this)), log: TRUE);
         else
             await ((datum_reagents)reagents).remove_all(50);
 
@@ -340,18 +341,18 @@ public partial class obj_structure_toilet : obj_structure
         {
             if (LAZYLEN(fishes) >= 3)
             {
-                to_chat(user, span_warning(I18n.T("There's too many fishes, flush them down first.")));
+                to_chat(user, span_warning(I18n.T(Tx.theres_too_many_fishes_flush_them_down)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("\\The [] is stuck to your hand!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.eq(the_fish.status, FISH_DEAD))
-                to_chat(user, span_warning(I18n.T("You place [] into [], may it rest in peace.", tool, this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_place_into_may_it_rest_in, tool, this)));
             else
-                to_chat(user, span_notice(I18n.T("You place [] into [], hopefully no one will miss it!", tool, this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_place_into_hopefully_no_one_will, tool, this)));
             LAZYADD(ref fishes, tool);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -362,7 +363,7 @@ public partial class obj_structure_toilet : obj_structure
             {
                 if (Dm.truthy(has_water_reclaimer))
                 {
-                    to_chat(user, span_warning(I18n.T("[] already has a water recycler installed.", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.already_has_a_water_recycler_installed, this)));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
@@ -375,21 +376,21 @@ public partial class obj_structure_toilet : obj_structure
 
             if (tool.w_class > WEIGHT_CLASS_NORMAL)
             {
-                to_chat(user, span_warning(I18n.T("[] does not fit!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.does_not_fit, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (w_items + tool.w_class > WEIGHT_CLASS_HUGE)
             {
-                to_chat(user, span_warning(I18n.T("The cistern is full!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_cistern_is_full)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("\\The [] is stuck to your hand, you cannot put it in the cistern!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
             add_cistern_item(tool);
-            to_chat(user, span_notice(I18n.T("You carefully place [] into the cistern.", tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_carefully_place_into_the_cistern, tool)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -403,24 +404,24 @@ public partial class obj_structure_toilet : obj_structure
 
             if (stuck_item != null)
             {
-                to_chat(user, span_warning(I18n.T("There's already something blocking []'s drain pipe!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.theres_already_something_blocking_s_drai, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("\\The [] is stuck to your hand!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             stuck_item = tool;
-            to_chat(user, span_notice(I18n.T("You drop [] into []'s bowl.", tool, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_drop_into_s_bowl, tool, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (((datum_reagents)reagents).total_volume <= 0)
         {
-            to_chat(user, span_notice(I18n.T("\\The [] is dry.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_dry_2, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -437,13 +438,13 @@ public partial class obj_structure_toilet : obj_structure
 
         if (Dm.truthy(((datum_reagents)container.reagents).holder_full()))
         {
-            to_chat(user, span_notice(I18n.T("\\The [] is full.", container)));
+            to_chat(user, span_notice(I18n.T(Tx.is_full, container)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         await ((datum_reagents)reagents).trans_to(container, container.amount_per_transfer_from_this, transferred_by: user);
         begin_reclamation();
-        to_chat(user, span_notice(I18n.T("You fill [] from []. Gross.", container, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_fill_from_gross, container, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -459,14 +460,14 @@ public partial class obj_structure_toilet : obj_structure
     // tg: code/game/objects/structures/water_structures/toilet.dm:338
     public override async DmTask<object> crowbar_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(Dm.truthy(cistern_open) ? I18n.T("You start to replace the lid on the cistern...") : I18n.T("You start to lift the lid off the cistern...")));
+        to_chat(user, span_notice(Dm.truthy(cistern_open) ? I18n.T(Tx.you_start_to_replace_the_lid_on) : I18n.T(Tx.you_start_to_lift_the_lid_off)));
         playsound(loc, Dm.resource("sound/effects/stonedoor_openclose.ogg"), 50, TRUE);
         if (Dm.truthy(await tool.use_tool(this, user, 30)))
         {
             user.visible_message(
-                span_notice(Dm.truthy(cistern_open) ? I18n.T("[] replaces the lid on the cistern!", user) : I18n.T("[] lifts the lid off the cistern!", user)),
-                span_notice(Dm.truthy(cistern_open) ? I18n.T("You replace the lid on the cistern!") : I18n.T("You lift the lid off the cistern!")),
-                span_hear(I18n.T("You hear grinding porcelain.")));
+                span_notice(Dm.truthy(cistern_open) ? I18n.T(Tx.replaces_the_lid_on_the_cistern, user) : I18n.T(Tx.lifts_the_lid_off_the_cistern, user)),
+                span_notice(Dm.truthy(cistern_open) ? I18n.T(Tx.you_replace_the_lid_on_the_cistern) : I18n.T(Tx.you_lift_the_lid_off_the_cistern)),
+                span_hear(I18n.T(Tx.you_hear_grinding_porcelain)));
             cistern_open = Dm.truthy(cistern_open) ? FALSE : TRUE;
             update_appearance(UPDATE_ICON_STATE);
         }
@@ -478,20 +479,20 @@ public partial class obj_structure_toilet : obj_structure
     {
         if (!Dm.truthy(cistern_open))
         {
-            to_chat(user, span_warning(I18n.T("You need to open []'s cistern first!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_open_s_cistern_first, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(has_water_reclaimer))
         {
-            to_chat(user, span_warning(I18n.T("\\the [] doesn't have a water reclaimer installed.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_have_a_water_reclaimer_installed, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         tool.play_tool_sound(this);
         has_water_reclaimer = FALSE;
         Dm.@new<obj_item_stock_parts_water_recycler>(drop_location());
-        to_chat(user, span_notice(I18n.T("You remove the water reclaimer from \\the [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_water_reclaimer_from, this)));
         await DmTask.CompletedTask;
         return ITEM_INTERACT_SUCCESS;
     }

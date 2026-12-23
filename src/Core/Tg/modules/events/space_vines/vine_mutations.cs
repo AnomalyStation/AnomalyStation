@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_space_vines_vine_mutations;
 
 namespace Anomaly.Core.Tg;
 
@@ -150,7 +151,7 @@ public partial class datum_spacevine_mutation_toxicity : datum_spacevine_mutatio
 
         if (thorns != null)
         {
-            to_chat(crosser, span_alert(I18n.T("You are pricked by thorns and feel a strange sensation.")));
+            to_chat(crosser, span_alert(I18n.T(Tx.you_are_pricked_by_thorns_and_feel)));
             await ((mob_living)crosser).apply_damage(20, TOX);
             return;
         }
@@ -166,7 +167,7 @@ public partial class datum_spacevine_mutation_toxicity : datum_spacevine_mutatio
                 return;
         }
 
-        to_chat(crosser, span_alert(I18n.T("You accidentally touch the vine and feel a strange sensation.")));
+        to_chat(crosser, span_alert(I18n.T(Tx.you_accidentally_touch_the_vine_and_feel)));
         await ((mob_living)crosser).apply_damage(20, TOX);
     }
 
@@ -367,8 +368,8 @@ public partial class datum_spacevine_mutation_aggressive_spread : datum_spacevin
         {
             await living_mob.apply_damage(75, BRUTE, blocked: Dm.num(living_mob.run_armor_check(attack_flag: MELEE, silent: TRUE)));
             playsound(living_mob, Dm.resource("sound/items/weapons/whip.ogg"), 50, TRUE, -1);
-            living_mob.visible_message(span_danger(I18n.T("[] is brutally threshed by []!", living_mob, vine)),
-                span_userdanger(I18n.T("You are brutally threshed by []!", vine)));
+            living_mob.visible_message(span_danger(I18n.T(Tx.is_brutally_threshed_by, living_mob, vine)),
+                span_userdanger(I18n.T(Tx.you_are_brutally_threshed_by, vine)));
             log_combat(vine, living_mob, "aggressively spread into"); //You aren't being attacked by the vines. You just happen to stand in their way.
             return;
         }
@@ -386,8 +387,8 @@ public partial class datum_spacevine_mutation_aggressive_spread : datum_spacevin
                 await victim.apply_damage(50, BRUTE, def_zone: limb, wound_bonus: rand(-20, 10), sharpness: SHARP_POINTY); //This one gets a bit lower damage because it ignores armor.
                 await victim.Stun(1 * SECONDS); //Stopped in place for a moment.
                 playsound(living_mob, Dm.resource("sound/items/weapons/pierce.ogg"), 50, TRUE, -1);
-                living_mob.visible_message(span_danger(I18n.T("[] is nailed by a sharp thorn!", living_mob)),
-                    span_userdanger(I18n.T("You are nailed by a sharp thorn!")));
+                living_mob.visible_message(span_danger(I18n.T(Tx.is_nailed_by_a_sharp_thorn, living_mob)),
+                    span_userdanger(I18n.T(Tx.you_are_nailed_by_a_sharp_thorn)));
                 log_combat(vine, living_mob, "aggressively pierced"); //"Aggressively" for easy ctrl+F'ing in the attack logs.
                 return;
             }
@@ -397,8 +398,8 @@ public partial class datum_spacevine_mutation_aggressive_spread : datum_spacevin
                 await victim.apply_damage(60, BRUTE, def_zone: limb, blocked: Dm.num(armor), wound_bonus: rand(-20, 10), sharpness: SHARP_EDGED);
                 await victim.Knockdown(2 * SECONDS);
                 playsound(victim, Dm.resource("sound/items/weapons/whip.ogg"), 50, TRUE, -1);
-                living_mob.visible_message(span_danger(I18n.T("[] is lacerated by an outburst of vines!", living_mob)),
-                    span_userdanger(I18n.T("You are lacerated by an outburst of vines!")));
+                living_mob.visible_message(span_danger(I18n.T(Tx.is_lacerated_by_an_outburst_of_vines, living_mob)),
+                    span_userdanger(I18n.T(Tx.you_are_lacerated_by_an_outburst_of)));
                 log_combat(vine, living_mob, "aggressively lacerated");
                 return;
             }
@@ -409,8 +410,8 @@ public partial class datum_spacevine_mutation_aggressive_spread : datum_spacevin
         atom throw_target = get_edge_target_turf(living_mob, get_dir(vine, get_step_away(living_mob, vine))) as atom;
         await victim.throw_at(throw_target, 3, 6);
         playsound(victim, Dm.resource("sound/effects/hit_kick.ogg"), 50, TRUE, -1);
-        living_mob.visible_message(span_danger(I18n.T("[] is smashed by a large vine!", living_mob)),
-            span_userdanger(I18n.T("You are smashed by a large vine!")));
+        living_mob.visible_message(span_danger(I18n.T(Tx.is_smashed_by_a_large_vine, living_mob)),
+            span_userdanger(I18n.T(Tx.you_are_smashed_by_a_large_vine)));
         log_combat(vine, living_mob, "aggressively smashed");
     }
 
@@ -479,7 +480,7 @@ public partial class datum_spacevine_mutation_thorns : datum_spacevine_mutation
         {
             mob_living victim = crosser as mob_living;
             if (Dm.truthy(await victim.apply_damage(15, BRUTE, blocked: Dm.num(victim.run_armor_check(attack_flag: MELEE, silent: TRUE)), spread_damage: TRUE)))
-                to_chat(victim, span_danger(I18n.T("You cut yourself on the thorny vines.")));
+                to_chat(victim, span_danger(I18n.T(Tx.you_cut_yourself_on_the_thorny_vines)));
         }
     }
 
@@ -504,7 +505,7 @@ public partial class datum_spacevine_mutation_thorns : datum_spacevine_mutation
         {
             mob_living victim = hitter as mob_living;
             if (Dm.truthy(await victim.apply_damage(15, BRUTE, blocked: Dm.num(victim.run_armor_check(attack_flag: MELEE, silent: TRUE)), spread_damage: TRUE)))
-                to_chat(victim, span_danger(I18n.T("You cut yourself on the thorny vines.")));
+                to_chat(victim, span_danger(I18n.T(Tx.you_cut_yourself_on_the_thorny_vines)));
         }
     }
 

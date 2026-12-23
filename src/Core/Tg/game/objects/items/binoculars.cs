@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_binoculars;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_binoculars : obj_item
     // tg: code/game/objects/items/binoculars.dm:18
     public virtual async DmTask on_wield(obj_item source = null, mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] holds [] up to [] eyes.", user, this, user.p_their())), span_notice(I18n.T("You hold [] up to your eyes.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.holds_up_to_eyes, user, this, user.p_their())), span_notice(I18n.T(Tx.you_hold_up_to_your_eyes, this)));
         inhand_icon_state = "binoculars_wielded";
         await user.regenerate_icons();
         //Have you ever tried running with binocs on? It takes some willpower not to stop as things appear way too close than they're.
@@ -36,7 +37,7 @@ public partial class obj_item_binoculars : obj_item
     // tg: code/game/objects/items/binoculars.dm:25
     public virtual async DmTask on_unwield(obj_item source = null, mob user = null)
     {
-        user.visible_message(span_notice(I18n.T("[] lowers [].", user, this)), span_notice(I18n.T("You lower [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.lowers, user, this)), span_notice(I18n.T(Tx.you_lower, this)));
         inhand_icon_state = "binoculars";
         await user.regenerate_icons();
         user.remove_movespeed_modifier(typeof(datum_movespeed_modifier_binocs_wielded));

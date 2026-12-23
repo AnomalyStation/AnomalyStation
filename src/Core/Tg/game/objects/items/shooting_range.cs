@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_shooting_range;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_target : obj_item
         if (Dm.truthy(await tool.use_tool(this, user, 0 * SECONDS, volume: 40)))
         {
             LAZYNULL(ref bullethole_overlays);
-            balloon_alert(user, I18n.T("target repaired"));
+            balloon_alert(user, I18n.T(Tx.target_repaired));
             update_appearance(UPDATE_OVERLAYS);
         }
         return TRUE;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_restaurant_custom_order;
 
 namespace Anomaly.Core.Tg;
 
@@ -180,7 +181,7 @@ public partial class datum_custom_order_icecream : datum_custom_order
     // tg: code/modules/food_and_drinks/restaurant/custom_order.dm:115
     public override object get_order_line(params object[] __extra)
     {
-        return I18n.T("I'll take \\a []", icecream_name);
+        return I18n.T(Tx.ill_take, icecream_name);
     }
 
     // tg: code/modules/food_and_drinks/restaurant/custom_order.dm:118
@@ -220,7 +221,7 @@ public partial class datum_custom_order_reagent : datum_custom_order
     // tg: code/modules/food_and_drinks/restaurant/custom_order.dm:145
     public override object get_order_line(params object[] __extra)
     {
-        return I18n.T("I'll take []u of []", reagents_needed, Dm.initial(reagent_type, (datum_reagent r) => r.name));
+        return I18n.T(Tx.ill_take_u_of, reagents_needed, Dm.initial(reagent_type, (datum_reagent r) => r.name));
     }
 
     // tg: code/modules/food_and_drinks/restaurant/custom_order.dm:148
@@ -293,8 +294,8 @@ public partial class datum_custom_order_reagent_drink : datum_custom_order_reage
     public override async DmTask<object> handle_get_order(mob_living_basic_robot_customer customer_pawn = null, obj_item order_item = null)
     {
         customer_pawn.visible_message(
-            span_danger(I18n.T("[] slurps up [] in one go!", customer_pawn, order_item)),
-            span_danger(I18n.T("You slurp up [] in one go.", order_item))
+            span_danger(I18n.T(Tx.slurps_up_in_one_go, customer_pawn, order_item)),
+            span_danger(I18n.T(Tx.you_slurp_up_in_one_go, order_item))
         );
         return await base.handle_get_order(customer_pawn, order_item);
     }
@@ -320,15 +321,15 @@ public partial class datum_custom_order_reagent_soup : datum_custom_order_reagen
     // tg: code/modules/food_and_drinks/restaurant/custom_order.dm:213
     public override object get_order_line(params object[] __extra)
     {
-        return I18n.T("I'll take a [] of []", picked_serving, Dm.initial(reagent_type, (datum_reagent r) => r.name));
+        return I18n.T(Tx.ill_take_a_of, picked_serving, Dm.initial(reagent_type, (datum_reagent r) => r.name));
     }
 
     // tg: code/modules/food_and_drinks/restaurant/custom_order.dm:216
     public override async DmTask<object> handle_get_order(mob_living_basic_robot_customer customer_pawn = null, obj_item order_item = null)
     {
         customer_pawn.visible_message(
-            span_danger(I18n.T("[] pours [] right down [] hatch!", customer_pawn, order_item, customer_pawn.p_their())),
-            span_danger(I18n.T("You pour [] down your hatch in one go.", order_item))
+            span_danger(I18n.T(Tx.pours_right_down_hatch, customer_pawn, order_item, customer_pawn.p_their())),
+            span_danger(I18n.T(Tx.you_pour_down_your_hatch_in_one, order_item))
         );
         return await base.handle_get_order(customer_pawn, order_item);
     }

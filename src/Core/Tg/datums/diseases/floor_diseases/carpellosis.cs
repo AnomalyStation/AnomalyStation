@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_floor_diseases_carpellosis;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,23 +32,23 @@ public partial class datum_disease_carpellosis : datum_disease
         {
             if (SPT_PROB(1, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(affected_mob) && Dm.truthy(affected_mob.get_organ_slot(ORGAN_SLOT_EXTERNAL_TAIL)))
             {
-                to_chat(affected_mob, span_warning(I18n.T("You want to wag your tail...")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.you_want_to_wag_your_tail)));
                 await affected_mob.emote("wag");
             }
         }
         else if (stage == 3)
         {
             if (SPT_PROB(1, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(affected_mob))
-                to_chat(affected_mob, span_warning(I18n.T("You suddenly feel like swimming in space...")));
+                to_chat(affected_mob, span_warning(I18n.T(Tx.you_suddenly_feel_like_swimming_in_space)));
             else if (SPT_PROB(1, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(affected_mob))
-                affected_mob.visible_message(I18n.T("gnashes."), visible_message_flags: EMOTE_MESSAGE);
+                affected_mob.visible_message(I18n.T(Tx.gnashes), visible_message_flags: EMOTE_MESSAGE);
         }
         else if (stage == 4)
         {
             if (SPT_PROB(1, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(affected_mob))
                 await gnash_someone();
             else if (SPT_PROB(1, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(affected_mob))
-                affected_mob.visible_message(I18n.T("gnashes."), visible_message_flags: EMOTE_MESSAGE);
+                affected_mob.visible_message(I18n.T(Tx.gnashes), visible_message_flags: EMOTE_MESSAGE);
         }
         else if (stage == 5)
         {
@@ -56,7 +57,7 @@ public partial class datum_disease_carpellosis : datum_disease
             if (SPT_PROB(2, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(affected_mob))
                 await gnash_someone();
             else if (SPT_PROB(2, seconds_per_tick) && !IS_UNCONSCIOUS_OR_CRIT(affected_mob))
-                affected_mob.visible_message(I18n.T("gnashes."), visible_message_flags: EMOTE_MESSAGE);
+                affected_mob.visible_message(I18n.T(Tx.gnashes), visible_message_flags: EMOTE_MESSAGE);
         }
         return dot;
     }
@@ -77,7 +78,7 @@ public partial class datum_disease_carpellosis : datum_disease
             await rift_ability.Remove(affected_mob);
         if (Dm.truthy(max_stage_reached) && prob(ella_spawn_chance))
         {
-            to_chat(affected_mob, span_warning(I18n.T("Something comes out of you!")));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.something_comes_out_of_you)));
             Dm.@new<mob_living_basic_carp_ella>(affected_mob.loc);
         }
         await base.cure(add_resistance);
@@ -112,10 +113,10 @@ public partial class datum_disease_carpellosis : datum_disease
         mob_living_carbon_human target = find_nearby_human() as mob_living_carbon_human;
         if (target == null || !Dm.truthy(affected_mob.get_bodypart(BODY_ZONE_HEAD))) // Need mouth to gnash
         {
-            to_chat(affected_mob, span_warning(I18n.T("You want to gnash at someone...")));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.you_want_to_gnash_at_someone)));
             return;
         }
-        to_chat(affected_mob, span_warning(I18n.T("[] makes you angry for some reason...", target.name)));
+        to_chat(affected_mob, span_warning(I18n.T(Tx.makes_you_angry_for_some_reason, target.name)));
         if (Dm.truthy(ability_granted) && !Dm.truthy(await affected_mob.Adjacent(target)))
             await rift_ability.Trigger(null, null, target);
         affected_mob.face_atom(target);
@@ -125,6 +126,6 @@ public partial class datum_disease_carpellosis : datum_disease
             await target.attack_paw(affected_mob);
         }
         else
-            affected_mob.visible_message(I18n.T("gnashes at [].", target.name), visible_message_flags: EMOTE_MESSAGE);
+            affected_mob.visible_message(I18n.T(Tx.gnashes_at, target.name), visible_message_flags: EMOTE_MESSAGE);
     }
 }

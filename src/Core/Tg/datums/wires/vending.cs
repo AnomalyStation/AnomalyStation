@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_vending;
 
 namespace Anomaly.Core.Tg;
 
@@ -79,12 +80,12 @@ public partial class datum_wires_vending : datum_wires
         datum_language_holder vending_languages = vending_machine.get_language_holder();
         datum_language current_language = GLOB.language_datum_instances[vending_languages.get_selected_language()] as datum_language;
         DmList status = Dm.list();
-        Dm.append(ref status, I18n.T("The orange light is [].", vending_machine.seconds_electrified != 0 ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The red light is [].", Dm.truthy(vending_machine.shoot_inventory) ? "off" : "blinking"));
-        Dm.append(ref status, I18n.T("The green light is [].", Dm.truthy(vending_machine.extended_inventory) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("A [] light is on.", Dm.truthy(vending_machine.scan_id) ? "purple" : "yellow"));
-        Dm.append(ref status, I18n.T("A white light is [].", Dm.truthy(vending_machine.age_restrictions) ? "on" : "off"));
-        Dm.append(ref status, I18n.T("The speaker light is []. The language is set to [].", Dm.truthy(vending_machine.shut_up) ? "off" : "on", current_language?.name));
+        Dm.append(ref status, I18n.T(Tx.the_orange_light_is, vending_machine.seconds_electrified != 0 ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_red_light_is, Dm.truthy(vending_machine.shoot_inventory) ? "off" : "blinking"));
+        Dm.append(ref status, I18n.T(Tx.the_green_light_is, Dm.truthy(vending_machine.extended_inventory) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.a_light_is_on, Dm.truthy(vending_machine.scan_id) ? "purple" : "yellow"));
+        Dm.append(ref status, I18n.T(Tx.a_white_light_is, Dm.truthy(vending_machine.age_restrictions) ? "on" : "off"));
+        Dm.append(ref status, I18n.T(Tx.the_speaker_light_is_the_language_is, Dm.truthy(vending_machine.shut_up) ? "off" : "on", current_language?.name));
         return status;
     }
 

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_panacea;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_action_changeling_panacea : datum_action_changeling
     [DmParams("user")]
     public override async DmTask<object> sting_action(mob_living user = null, mob_living target = null)
     {
-        to_chat(user, span_notice(I18n.T("We cleanse impurities from our form.")));
+        to_chat(user, span_notice(I18n.T(Tx.we_cleanse_impurities_from_our_form)));
         await base.sting_action(user, target);
         DmList bad_organs = Dm.list(
             user.get_organ_by_type(typeof(obj_item_organ_body_egg)),

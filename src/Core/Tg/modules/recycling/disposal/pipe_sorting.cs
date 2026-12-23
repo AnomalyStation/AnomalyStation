@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_recycling_disposal_pipe_sorting;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,12 +75,12 @@ public partial class obj_structure_disposalpipe_sorting_mail : obj_structure_dis
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(length(sortTypes)))
         {
-            Dm.append(ref dot, I18n.T("It is tagged with the following tags:"));
+            Dm.append(ref dot, I18n.T(Tx.it_is_tagged_with_the_following_tags));
             foreach (object t in Dm.each(sortTypes))
-                Dm.append(ref dot, I18n.T("\t[].", GLOB.TAGGERLOCATIONS[t]));
+                Dm.append(ref dot, I18n.T(Tx.text, GLOB.TAGGERLOCATIONS[t]));
         }
         else
-            Dm.append(ref dot, I18n.T("It has no sorting tags set."));
+            Dm.append(ref dot, I18n.T(Tx.it_has_no_sorting_tags_set));
         return dot;
     }
 
@@ -95,12 +96,12 @@ public partial class obj_structure_disposalpipe_sorting_mail : obj_structure_dis
         if (Dm.@in(relevant_tag, sortTypes))
         {
             Dm.remove(sortTypes, relevant_tag);
-            to_chat(user, span_notice(I18n.T("Removed \"[]\" filter.", GLOB.TAGGERLOCATIONS[relevant_tag])));
+            to_chat(user, span_notice(I18n.T(Tx.removed_filter, GLOB.TAGGERLOCATIONS[relevant_tag])));
         }
         else
         {
             Dm.combine(ref sortTypes, relevant_tag);
-            to_chat(user, span_notice(I18n.T("Added \"[]\" filter.", GLOB.TAGGERLOCATIONS[relevant_tag])));
+            to_chat(user, span_notice(I18n.T(Tx.added_filter, GLOB.TAGGERLOCATIONS[relevant_tag])));
         }
         playsound(this, Dm.resource("sound/machines/beep/twobeep_high.ogg"), 100, TRUE);
         return ITEM_INTERACT_SUCCESS;

@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_realignment;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_action_cooldown_spell_realignment : datum_action_cool
         object dot = await base.cast(cast_on);
         var living = (mob_living)cast_on;
         await living.apply_status_effect(typeof(datum_status_effect_realignment));
-        to_chat(living, span_notice(I18n.T("We begin to realign ourselves.")));
+        to_chat(living, span_notice(I18n.T(Tx.we_begin_to_realign_ourselves)));
         return dot;
     }
 
@@ -76,7 +77,7 @@ public partial class datum_status_effect_realignment : datum_status_effect
     // tg: code/modules/antagonists/heretic/magic/realignment.dm:60
     public override object get_examine_text(mob examiner = null)
     {
-        return span_notice(I18n.T("[] glowing a soft white.", owner.p_Theyre()));
+        return span_notice(I18n.T(Tx.glowing_a_soft_white, owner.p_Theyre()));
     }
 
     // tg: code/modules/antagonists/heretic/magic/realignment.dm:63

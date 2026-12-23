@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_throwing;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class datum_buildmode_mode_throwing : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Left Mouse Button on turf/obj/mob\n[] -> Right Mouse Button on turf/obj/mob", span_bold(I18n.T("Select")), span_bold(I18n.T("Throw"))))));
+            I18n.T(Tx.left_mouse_button_on_turf_obj_mob, span_bold(I18n.T(Tx.select)), span_bold(I18n.T(Tx.@throw))))));
     }
 
     // tg: code/modules/buildmode/submodes/throwing.dm:16
@@ -38,7 +39,7 @@ public partial class datum_buildmode_mode_throwing : datum_buildmode_mode
             if (isturf(@object))
                 return null;
             throw_atom = @object as atom_movable;
-            to_chat(c, I18n.T("Selected object '[]'", throw_atom));
+            to_chat(c, I18n.T(Tx.selected_object, throw_atom));
         }
         if (Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK)))
         {

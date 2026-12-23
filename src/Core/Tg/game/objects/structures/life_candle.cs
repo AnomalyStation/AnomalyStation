@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_life_candle;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class obj_structure_life_candle : obj_structure
             return dot;
         if (Dm.@in(user.mind, linked_minds))
         {
-            user.visible_message(span_notice(I18n.T("[] reaches out and pinches the flame of [].", user, this)), span_warning(I18n.T("You sever the connection between yourself and [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.reaches_out_and_pinches_the_flame_of, user, this)), span_warning(I18n.T(Tx.you_sever_the_connection_between_yoursel, this)));
             Dm.remove(ref linked_minds, user.mind);
             if (Dm.length(linked_minds) == 0)
                 REMOVE_TRAIT(this, TRAIT_MOVE_FLOATING, LIFECANDLE_TRAIT);
@@ -58,7 +59,7 @@ public partial class obj_structure_life_candle : obj_structure
         {
             if (Dm.length(linked_minds) == 0)
                 ADD_TRAIT(this, TRAIT_MOVE_FLOATING, LIFECANDLE_TRAIT);
-            user.visible_message(span_notice(I18n.T("[] touches []. It seems to respond to [] presence!", user, this, user.p_their())), span_warning(I18n.T("You create a connection between you and [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.touches_it_seems_to_respond_to_presence, user, this, user.p_their())), span_warning(I18n.T(Tx.you_create_a_connection_between_you_and, this)));
             Dm.combine(ref linked_minds, user.mind);
         }
 
@@ -88,9 +89,9 @@ public partial class obj_structure_life_candle : obj_structure
     {
         object dot = await base.examine(user, __extra);
         if (Dm.length(linked_minds) > 0)
-            Dm.append(ref dot, I18n.T("[] is active, and linked to [] souls.", this, Dm.length(linked_minds)));
+            Dm.append(ref dot, I18n.T(Tx.is_active_and_linked_to_souls, this, Dm.length(linked_minds)));
         else
-            Dm.append(ref dot, I18n.T("It is static, still, unmoving."));
+            Dm.append(ref dot, I18n.T(Tx.it_is_static_still_unmoving));
         return dot;
     }
 

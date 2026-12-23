@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_neck_horrific_necktie;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_clothing_neck_tie_disco : obj_item_clothing_neck_t
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!Dm.truthy(length(possessed_souls)))
-            Dm.append(ref dot, span_notice(I18n.T("It may be given sentience by [].", EXAMINE_HINT(I18n.T("using it in hand")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_may_be_given_sentience_by, EXAMINE_HINT(I18n.T(Tx.using_it_in_hand)))));
         return dot;
     }
 
@@ -67,19 +68,19 @@ public partial class obj_item_clothing_neck_tie_disco : obj_item_clothing_neck_t
             return await base.attack_self(user, modifiers, __extra);
 
         @using = TRUE;
-        to_chat(user, span_notice(I18n.T("You plumb the depths of your Inland Empire. Whispers seem to emaninate from [], as though it had somehow come to life; could it be?", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_plumb_the_depths_of_your_inland, this)));
 
         DmList candidates = await SSpolling.poll_ghost_candidates(
-            question: I18n.T("Do you want to play as the spirit of [] []?", span_danger(I18n.T("[]'s", (user as mob_living)?.real_name)), span_notice(I18n.T("horrific necktie"))),
+            question: I18n.T(Tx.do_you_want_to_play_as_the, span_danger(I18n.T(Tx.s, (user as mob_living)?.real_name)), span_notice(I18n.T(Tx.horrific_necktie))),
             check_jobban: ROLE_PAI,
             poll_time: 20 * SECONDS,
             alert_pic: user,
             jump_target: user,
-            role_name_text: I18n.T("Necktie of []", (user as mob_living)?.real_name),
+            role_name_text: I18n.T(Tx.necktie_of, (user as mob_living)?.real_name),
             ignore_category: POLL_IGNORE_HORRIFIC_NECKTIE) as DmList;
         if (!Dm.truthy(length(candidates)))
         {
-            to_chat(user, span_warning(I18n.T("The whispers coming from [] fade and are silent again... Was it all your imagination? Maybe you can try again later.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_whispers_coming_from_fade_and_are, this)));
             @using = FALSE;
             return null;
         }
@@ -101,12 +102,12 @@ public partial class obj_item_clothing_neck_tie_disco : obj_item_clothing_neck_t
         object dot = await base.attack_ghost(hopeful_ghost);
         if (!Dm.truthy(Dm.bitand(GLOB.ghost_role_flags, GHOSTROLE_SPAWNER)))
         {
-            to_chat(hopeful_ghost, span_warning(I18n.T("Ghost roles have been temporarily disabled!")));
+            to_chat(hopeful_ghost, span_warning(I18n.T(Tx.ghost_roles_have_been_temporarily_disabl)));
             return dot;
         }
         if (!Dm.truthy(SSticker.HasRoundStarted()))
         {
-            to_chat(hopeful_ghost, span_warning(I18n.T("You cannot assume control of this until after the round has started!")));
+            to_chat(hopeful_ghost, span_warning(I18n.T(Tx.you_cannot_assume_control_of_this_until)));
             return COMPONENT_CANCEL_ATTACK_CHAIN;
         }
         await became_player_controlled(hopeful_ghost);
@@ -133,7 +134,7 @@ public partial class obj_item_clothing_neck_tie_disco : obj_item_clothing_neck_t
     public virtual void on_deleting(datum source = null, object force = null)
     {
         possessed_souls.Remove(source);
-        to_chat(hears_us.current, span_notice(I18n.T("You feel like a voice just exited your mind.")));
+        to_chat(hears_us.current, span_notice(I18n.T(Tx.you_feel_like_a_voice_just_exited)));
     }
 
     ///Creates the ghost itself and adds them to the list of possessed souls in the tie.
@@ -145,7 +146,7 @@ public partial class obj_item_clothing_neck_tie_disco : obj_item_clothing_neck_t
         RegisterSignal(new_soul, COMSIG_LIVING_SEND_SPEECH, nameof(on_speech_sent));
         RegisterSignal(new_soul, COMSIG_QDELETING, nameof(on_deleting));
         Dm.append(ref possessed_souls, new_soul);
-        to_chat(hears_us.current, span_notice(I18n.T("You look down at [] and feel like there's another thought process entering your mind.", this)));
+        to_chat(hears_us.current, span_notice(I18n.T(Tx.you_look_down_at_and_feel_like, this)));
         await DmTask.CompletedTask;
     }
 
@@ -176,7 +177,7 @@ public partial class mob_living_basic_tie : mob_living_basic
     public override async DmTask<object> Login()
     {
         object dot = await base.Login();
-        to_chat(this, span_notice(I18n.T("You are the horrific necktie of the person who summoned you, the only person who is able to hear you. Like a voice in their head, you are their reasoning, their second-in-command. Take good care of them.")));
+        to_chat(this, span_notice(I18n.T(Tx.you_are_the_horrific_necktie_of_the)));
         return dot;
     }
 

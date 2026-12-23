@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_larva_larva_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,9 +25,9 @@ public partial class mob_living_carbon_alien_larva : mob_living_carbon_alien
         if (prob(90))
         {
             playsound(loc, SFX_PUNCH, 25, TRUE, -1);
-            visible_message(span_danger(I18n.T("[] kicks []!", user, this)),
-                            span_userdanger(I18n.T("[] kicks you!", user)), span_hear(I18n.T("You hear a sickening sound of flesh hitting flesh!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_danger(I18n.T("You kick []!", this)));
+            visible_message(span_danger(I18n.T(Tx.kicks, user, this)),
+                            span_userdanger(I18n.T(Tx.kicks_you, user)), span_hear(I18n.T(Tx.you_hear_a_sickening_sound_of_flesh)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_danger(I18n.T(Tx.you_kick, this)));
             if ((stat != DEAD) && (damage > 4.9f))
                 await Unconscious(rand(100, 200));
 
@@ -38,9 +39,9 @@ public partial class mob_living_carbon_alien_larva : mob_living_carbon_alien
         else
         {
             playsound(loc, Dm.resource("sound/items/weapons/punchmiss.ogg"), 25, TRUE, -1);
-            visible_message(span_danger(I18n.T("[]'s kick misses []!", user, this)),
-                            span_danger(I18n.T("You avoid []'s kick!", user)), span_hear(I18n.T("You hear a swoosh!")), COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_warning(I18n.T("Your kick misses []!", this)));
+            visible_message(span_danger(I18n.T(Tx.s_kick_misses, user, this)),
+                            span_danger(I18n.T(Tx.you_avoid_s_kick, user)), span_hear(I18n.T(Tx.you_hear_a_swoosh)), COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_warning(I18n.T(Tx.your_kick_misses, this)));
             log_combat(user, this, "attacked and missed");
         }
         return dot;

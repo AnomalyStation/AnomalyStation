@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_wheelchair;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,10 +77,10 @@ public partial class obj_vehicle_ridden_wheelchair : obj_vehicle_ridden
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
         await base.wrench_act(user, tool);
-        balloon_alert(user, I18n.T("disassembling"));
+        balloon_alert(user, I18n.T(Tx.disassembling));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
             return ITEM_INTERACT_SUCCESS;
-        to_chat(user, span_notice(I18n.T("You detach the wheels and deconstruct the chair.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_detach_the_wheels_and_deconstruct_th)));
         await deconstruct(disassembled: TRUE);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -127,7 +128,7 @@ public partial class obj_vehicle_ridden_wheelchair : obj_vehicle_ridden
             return FALSE;
         remove_bell();
         remove_bomb();
-        user.visible_message(span_notice(I18n.T("[] collapses [].", user, this)), span_notice(I18n.T("You collapse [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.collapses, user, this)), span_notice(I18n.T(Tx.you_collapse, this)));
         var wheelchair_folded = Dm.@new(foldabletype, get_turf(this)) as obj_item;
         await user.put_in_hands(wheelchair_folded);
         qdel(this);
@@ -160,9 +161,9 @@ public partial class obj_vehicle_ridden_wheelchair : obj_vehicle_ridden
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (bell_attached != null)
-            Dm.append(ref dot, span_notice(I18n.T("There is \\a [] attached to the handle.", bell_attached)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_attached_to_the_handle, bell_attached)));
         if (bomb_attached != null)
-            Dm.append(ref dot, span_warning(I18n.T("There are a pair of gas tanks attached to the frame.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.there_are_a_pair_of_gas_tanks)));
         return dot;
     }
 
@@ -172,7 +173,7 @@ public partial class obj_vehicle_ridden_wheelchair : obj_vehicle_ridden
         if (bell_attached == null)
             return;
         Waiting.NoSleep(bell_attached.forceMove(get_turf(this)));
-        visible_message(span_notice(I18n.T("[] falls off!", bell_attached)));
+        visible_message(span_notice(I18n.T(Tx.falls_off, bell_attached)));
         bell_attached = null;
         update_appearance();
     }
@@ -183,7 +184,7 @@ public partial class obj_vehicle_ridden_wheelchair : obj_vehicle_ridden
         if (bomb_attached == null)
             return;
         Waiting.NoSleep(bomb_attached.forceMove(get_turf(this)));
-        visible_message(span_notice(I18n.T("[] falls off!", bomb_attached)));
+        visible_message(span_notice(I18n.T(Tx.falls_off, bomb_attached)));
         bomb_attached = null;
         update_appearance();
     }

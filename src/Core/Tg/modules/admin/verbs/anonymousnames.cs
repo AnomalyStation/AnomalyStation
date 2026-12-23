@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_verbs_anonymousnames;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,8 +81,8 @@ public partial class datum_anonymous_theme : datum
 
     // tg: code/modules/admin/verbs/anonymousnames.dm:78
     public virtual void announce_to_all_players() =>
-        priority_announce(I18n.T("A recent bureaucratic error in the Organic Resources Department has resulted in a necessary full recall of all identities and names until further notice."),
-            I18n.T("Identity Loss"), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
+        priority_announce(I18n.T(Tx.a_recent_bureaucratic_error_in_the_organ),
+            I18n.T(Tx.identity_loss), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
 
     // tg: code/modules/admin/verbs/anonymousnames.dm:86
     public async DmTask anonymous_all_players()
@@ -108,7 +109,7 @@ public partial class datum_anonymous_theme : datum
     // tg: code/modules/admin/verbs/anonymousnames.dm:106
     public async DmTask restore_all_players()
     {
-        priority_announce(I18n.T("Names and Identities have been restored."), I18n.T("Identity Restoration"), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
+        priority_announce(I18n.T(Tx.names_and_identities_have_been_restored), I18n.T(Tx.identity_restoration), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
         foreach (var player in Dm.each<mob_living>(GLOB.player_list))
         {
             if (player.mind == null || (!ishuman(player) && !issilicon(player)) || !Dm.eq(player.mind.assigned_role.faction, FACTION_STATION))
@@ -146,8 +147,8 @@ public partial class datum_anonymous_theme_wizards : datum_anonymous_theme
 
     // tg: code/modules/admin/verbs/anonymousnames.dm:184
     public override void announce_to_all_players() =>
-        priority_announce(I18n.T("Your station has been caught by a Wizard Federation Memetic Hazard. You are not y0urself, and yo% a2E 34!NOT4--- Welcome to the Academy, apprentices!"),
-            I18n.T("Memetic Hazard"), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
+        priority_announce(I18n.T(Tx.your_station_has_been_caught_by_a),
+            I18n.T(Tx.memetic_hazard), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
 
     // tg: code/modules/admin/verbs/anonymousnames.dm:187
     public override object anonymous_name(mob target) => Dm.text("[] []", pick(GLOB.wizard_first), pick(GLOB.wizard_second));
@@ -162,8 +163,8 @@ public partial class datum_anonymous_theme_employees : datum_anonymous_theme
 {
     // tg: code/modules/admin/verbs/anonymousnames.dm:151
     public override void announce_to_all_players() =>
-        priority_announce(I18n.T("As punishment for this station's poor productivity when compared to neighbor stations, names and identities will be restricted until further notice."),
-            I18n.T("Finance Report"), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
+        priority_announce(I18n.T(Tx.as_punishment_for_this_stations_poor_pro),
+            I18n.T(Tx.finance_report), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
 
     // tg: code/modules/admin/verbs/anonymousnames.dm:154
     public override object anonymous_name(mob target)
@@ -187,8 +188,8 @@ public partial class datum_anonymous_theme_spider_clan : datum_anonymous_theme
 
     // tg: code/modules/admin/verbs/anonymousnames.dm:201
     public override void announce_to_all_players() =>
-        priority_announce(I18n.T("Your station has been sold out to the Spider Clan. Your new designations will be applied now."),
-            I18n.T("New Management"), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
+        priority_announce(I18n.T(Tx.your_station_has_been_sold_out_to),
+            I18n.T(Tx.new_management), ((datum_centcom_announcer)SSstation.announcer).get_rand_alert_sound());
 
     // tg: code/modules/admin/verbs/anonymousnames.dm:204
     public override object anonymous_ai_name(float is_ai = FALSE)
@@ -210,8 +211,8 @@ public partial class datum_anonymous_theme_station : datum_anonymous_theme
 
     // tg: code/modules/admin/verbs/anonymousnames.dm:220
     public override void announce_to_all_players() =>
-        priority_announce(I18n.T("Confirmed level 9 reality error event near []. All personnel must try their best to carry on, as to not trigger more reality events by accident.", station_name()),
-            I18n.T("Central Command Higher Dimensional Affairs"), Dm.resource("sound/announcer/notice/notice1.ogg"));
+        priority_announce(I18n.T(Tx.confirmed_level_9_reality_error_event_ne, station_name()),
+            I18n.T(Tx.central_command_higher_dimensional_affai), Dm.resource("sound/announcer/notice/notice1.ogg"));
 
     // tg: code/modules/admin/verbs/anonymousnames.dm:223
     public override object anonymous_name(mob target) => new_station_name();

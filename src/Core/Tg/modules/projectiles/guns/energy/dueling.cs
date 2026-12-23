@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_energy_dueling;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,7 +57,7 @@ public partial class datum_duel : datum
         mob_living B = get_duelist(gun_B) as mob_living;
         if (A == null || B == null)
         {
-            message_duelists(span_warning(I18n.T("To begin the duel, both participants need to be holding paired dueling pistols.")));
+            message_duelists(span_warning(I18n.T(Tx.to_begin_the_duel_both_participants_need)));
             return;
         }
         begin();
@@ -70,7 +71,7 @@ public partial class datum_duel : datum
         fired.Cut();
         countdown_step = countdown_length;
 
-        message_duelists(span_notice(I18n.T("Set your gun setting and move [] steps away from your opponent.", required_distance)));
+        message_duelists(span_notice(I18n.T(Tx.set_your_gun_setting_and_move_steps, required_distance)));
 
         START_PROCESSING(SSobj, this);
     }
@@ -104,7 +105,7 @@ public partial class datum_duel : datum
     // tg: code/modules/projectiles/guns/energy/dueling.dm:69
     public virtual void end()
     {
-        message_duelists(span_notice(I18n.T("Duel finished. Re-engaging safety.")));
+        message_duelists(span_notice(I18n.T(Tx.duel_finished_re_engaging_safety)));
         STOP_PROCESSING(SSobj, this);
         state = DUEL_IDLE;
     }
@@ -145,7 +146,7 @@ public partial class datum_duel : datum
     // tg: code/modules/projectiles/guns/energy/dueling.dm:96
     public virtual void back_to_prep()
     {
-        message_duelists(span_notice(I18n.T("Positions invalid. Please move to valid positions exactly [] steps away from each other to continue.", required_distance)));
+        message_duelists(span_notice(I18n.T(Tx.positions_invalid_please_move_to_valid_p, required_distance)));
         state = DUEL_PREPARATION;
         confirmations.Cut();
         countdown_step = countdown_length;
@@ -154,14 +155,14 @@ public partial class datum_duel : datum
     // tg: code/modules/projectiles/guns/energy/dueling.dm:102
     public virtual void confirm_positioning()
     {
-        message_duelists(span_notice(I18n.T("Position confirmed. Confirm readiness by pulling the trigger once.")));
+        message_duelists(span_notice(I18n.T(Tx.position_confirmed_confirm_readiness_by)));
         state = DUEL_READY;
     }
 
     // tg: code/modules/projectiles/guns/energy/dueling.dm:106
     public virtual void confirm_ready()
     {
-        message_duelists(span_notice(I18n.T("Readiness confirmed. Starting countdown. Commence firing at zero mark.")));
+        message_duelists(span_notice(I18n.T(Tx.readiness_confirmed_starting_countdown_c)));
         state = DUEL_COUNTDOWN;
     }
 
@@ -172,10 +173,10 @@ public partial class datum_duel : datum
         if (countdown_step == 0)
         {
             state = DUEL_FIRING;
-            message_duelists(span_userdanger(I18n.T("Fire!")));
+            message_duelists(span_userdanger(I18n.T(Tx.fire)));
         }
         else
-            message_duelists(span_userdanger(I18n.T("[]!", countdown_step)));
+            message_duelists(span_userdanger(I18n.T(Tx.text, countdown_step)));
     }
 
     // tg: code/modules/projectiles/guns/energy/dueling.dm:118
@@ -243,7 +244,7 @@ public partial class obj_item_gun_energy_dueling : obj_item_gun_energy
         if (Dm.truthy(check_valid_duel(user, FALSE)) || Dm.truthy(other_gun.check_valid_duel(user, FALSE)))
             return ITEM_INTERACT_BLOCKING;
         datum_duel newduel = Dm.@new<datum_duel>(this, other_gun);
-        to_chat(user, span_notice(I18n.T("Pairing established. Pairing code: []", newduel.pairing_code)));
+        to_chat(user, span_notice(I18n.T(Tx.pairing_established_pairing_code, newduel.pairing_code)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -252,9 +253,9 @@ public partial class obj_item_gun_energy_dueling : obj_item_gun_energy
     {
         object dot = await base.examine_more(user);
         if (Dm.truthy(check_valid_duel(user as mob_living, FALSE)))
-            Dm.append(ref dot, I18n.T("The pairing code is: []", duel.pairing_code));
+            Dm.append(ref dot, I18n.T(Tx.the_pairing_code_is, duel.pairing_code));
         else
-            Dm.append(ref dot, I18n.T("[] is currently unpaired.", this));
+            Dm.append(ref dot, I18n.T(Tx.is_currently_unpaired, this));
         return dot;
     }
 
@@ -302,7 +303,7 @@ public partial class obj_item_gun_energy_dueling : obj_item_gun_energy
                 setting = datum_duel.DUEL_SETTING_A;
                 break;
         }
-        to_chat(user, span_notice(I18n.T("You switch [] setting to [] mode.", this, setting)));
+        to_chat(user, span_notice(I18n.T(Tx.you_switch_setting_to_mode, this, setting)));
         update_appearance();
     }
 
@@ -345,7 +346,7 @@ public partial class obj_item_gun_energy_dueling : obj_item_gun_energy
             return dot;
         else
         {
-            to_chat(user, span_warning(I18n.T("[] is locked. Wait for FIRE signal before shooting.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_locked_wait_for_fire_signal_before, this)));
             return FALSE;
         }
     }
@@ -369,12 +370,12 @@ public partial class obj_item_gun_energy_dueling : obj_item_gun_energy
         if (Dm.eq(duel.state, datum_duel.DUEL_READY))
         {
             duel.confirmations[this] = TRUE;
-            to_chat(user, span_notice(I18n.T("You confirm your readiness.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_confirm_your_readiness)));
             return dot;
         }
         else if (!Dm.truthy(is_duelist(target as mob_living))) //I kinda want to leave this out just to see someone shoot a bystander or missing.
         {
-            to_chat(user, span_warning(I18n.T("[] safety system prevents shooting anyone but your designated opponent.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.safety_system_prevents_shooting_anyone_b, this)));
             return dot;
         }
         else
@@ -399,7 +400,7 @@ public partial class obj_item_gun_energy_dueling : obj_item_gun_energy
         if (duel == null)
         {
             if (Dm.truthy(do_warn))
-                to_chat(user, span_warning(I18n.T("[] is currently unpaired.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_currently_unpaired, this)));
             return FALSE;
         }
         return TRUE;

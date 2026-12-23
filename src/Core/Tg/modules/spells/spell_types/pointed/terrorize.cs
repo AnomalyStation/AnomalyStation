@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_pointed_terrorize;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_action_cooldown_spell_pointed_terrorize : datum_actio
         object dot = await base.is_valid_target(cast_on);
         if (!ishuman(cast_on))
         {
-            cast_on.balloon_alert(owner, I18n.T("cannot be terrorized!"));
+            cast_on.balloon_alert(owner, I18n.T(Tx.cannot_be_terrorized));
             return FALSE;
         }
 
@@ -37,7 +38,7 @@ public partial class datum_action_cooldown_spell_pointed_terrorize : datum_actio
 
         if (lit_tiles > unlit_tiles)
         {
-            cast_on.balloon_alert(owner, I18n.T("must be in the dark!"));
+            cast_on.balloon_alert(owner, I18n.T(Tx.must_be_in_the_dark));
             return FALSE; //Having a light on you will usually block this, meaning you'll probably need to get an initial hit on the victim with the light eater
         }
         return dot;

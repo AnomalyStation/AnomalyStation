@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_recycling_sortingmachinery;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,7 +32,7 @@ public partial class obj_item_delivery : obj_item
     public virtual async DmTask<object> attempt_pre_unwrap_contents(mob user = null, object time = null)
     {
         time ??= 1.5f * SECONDS;
-        to_chat(user, span_notice(I18n.T("You start to unwrap the package...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_to_unwrap_the_package)));
         return await do_after(user, time, target: user);
     }
 
@@ -103,17 +104,17 @@ public partial class obj_item_delivery : obj_item
         if (note != null)
         {
             if (!in_range(user, this))
-                Dm.append(ref dot, span_info(I18n.T("There's a [] attached to it. You can't read it from here.", EXAMINE_HINT(note.name))));
+                Dm.append(ref dot, span_info(I18n.T(Tx.theres_a_attached_to_it_you_cant, EXAMINE_HINT(note.name))));
             else
             {
-                Dm.append(ref dot, span_info(I18n.T("There's a [] attached to it...", EXAMINE_HINT(note.name))));
+                Dm.append(ref dot, span_info(I18n.T(Tx.theres_a_attached_to_it, EXAMINE_HINT(note.name))));
                 Dm.append(ref dot, await note.examine(user));
             }
         }
         if (sticker != null)
-            Dm.append(ref dot, span_notice(I18n.T("There's a [] attached to the side. The package is marked for []", EXAMINE_HINT("barcode"), EXAMINE_HINT("export."))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_attached_to_the_side_the, EXAMINE_HINT("barcode"), EXAMINE_HINT("export."))));
         if (Dm.truthy(sort_tag))
-            Dm.append(ref dot, span_notice(I18n.T("There's a [] with the destination set to []", EXAMINE_HINT("sorting tag"), EXAMINE_HINT(Dm.text("[].", GLOB.TAGGERLOCATIONS[sort_tag])))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.theres_a_with_the_destination_set_to, EXAMINE_HINT("sorting tag"), EXAMINE_HINT(Dm.text("[].", GLOB.TAGGERLOCATIONS[sort_tag])))));
         return dot;
     }
 
@@ -133,12 +134,12 @@ public partial class obj_item_delivery : obj_item
             await movable_loc.relay_container_resist_act(user, container);
             return null;
         }
-        to_chat(user, span_notice(I18n.T("You lean on the back of [] and start pushing to rip the wrapping around it.", container)));
+        to_chat(user, span_notice(I18n.T(Tx.you_lean_on_the_back_of_and, container)));
         if (Dm.truthy(await do_after(user, 5 * SECONDS, target: container)))
         {
             if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || user.loc != container || container.loc != this)
                 return null;
-            to_chat(user, span_notice(I18n.T("You successfully removed []'s wrapping!", container)));
+            to_chat(user, span_notice(I18n.T(Tx.you_successfully_removed_s_wrapping, container)));
             await container.forceMove(loc);
             unwrap_contents();
             await post_unwrap_contents(user);
@@ -146,7 +147,7 @@ public partial class obj_item_delivery : obj_item
         else
         {
             if (user.loc == this) //so we don't get the message if we resisted multiple times and succeeded.
-                to_chat(user, span_warning(I18n.T("You fail to remove []'s wrapping!", container)));
+                to_chat(user, span_warning(I18n.T(Tx.you_fail_to_remove_s_wrapping, container)));
         }
         return null;
     }
@@ -195,10 +196,10 @@ public partial class obj_item_delivery : obj_item
             obj_item_stack_wrapping_paper wrapping_paper = tool as obj_item_stack_wrapping_paper;
             if (!Dm.truthy(await wrapping_paper.use(3)))
             {
-                to_chat(user, span_warning(I18n.T("You need more paper!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_more_paper)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            user.visible_message(span_notice(I18n.T("[] wraps the package in festive paper!", user)));
+            user.visible_message(span_notice(I18n.T(Tx.wraps_the_package_in_festive_paper, user)));
             giftwrapped = TRUE;
             greyscale_config = text2path(Dm.text("/datum/greyscale_config/gift[]", icon_state));
             await set_greyscale(colors: wrapping_paper.greyscale_colors);
@@ -210,15 +211,15 @@ public partial class obj_item_delivery : obj_item
         {
             if (note != null)
             {
-                to_chat(user, span_warning(I18n.T("This package already has a note attached!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_package_already_has_a_note_attached)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("For some reason, you can't attach []!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.for_some_reason_you_cant_attach, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            user.visible_message(span_notice(I18n.T("[] attaches [] to [].", user, tool, this)), span_notice(I18n.T("You attach [] to [].", tool, this)));
+            user.visible_message(span_notice(I18n.T(Tx.attaches_to, user, tool, this)), span_notice(I18n.T(Tx.you_attach_to, tool, this)));
             note = tool as obj_item_paper;
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -231,20 +232,20 @@ public partial class obj_item_delivery : obj_item
                 return ITEM_INTERACT_BLOCKING;
             if (sticker != null)
             {
-                to_chat(user, span_warning(I18n.T("This package already has a barcode attached!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_package_already_has_a_barcode_attac)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(sales_tagger.payments_acc))
             {
-                to_chat(user, span_warning(I18n.T("Swipe an ID on [] first!", sales_tagger)));
+                to_chat(user, span_warning(I18n.T(Tx.swipe_an_id_on_first, sales_tagger)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.num(sales_tagger.paper_count) <= 0)
             {
-                to_chat(user, span_warning(I18n.T("[] is out of paper!", sales_tagger)));
+                to_chat(user, span_warning(I18n.T(Tx.is_out_of_paper, sales_tagger)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            user.visible_message(span_notice(I18n.T("[] attaches a barcode to [].", user, this)), span_notice(I18n.T("You attach a barcode to [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.attaches_a_barcode_to, user, this)), span_notice(I18n.T(Tx.you_attach_a_barcode_to, this)));
             sales_tagger.paper_count = Dm.num(sales_tagger.paper_count) - 1;
             sticker = Dm.@new<obj_item_barcode>(this);
             sticker.payments_acc = sales_tagger.payments_acc; //new tag gets the tagger's current account.
@@ -265,17 +266,17 @@ public partial class obj_item_delivery : obj_item
             obj_item_barcode stickerA = tool as obj_item_barcode;
             if (sticker != null)
             {
-                to_chat(user, span_warning(I18n.T("This package already has a barcode attached!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_package_already_has_a_barcode_attac)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(stickerA.payments_acc))
             {
-                to_chat(user, span_warning(I18n.T("This barcode seems to be invalid. Guess it's trash now.")));
+                to_chat(user, span_warning(I18n.T(Tx.this_barcode_seems_to_be_invalid_guess)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("For some reason, you can't attach []!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.for_some_reason_you_cant_attach, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
             sticker = stickerA;
@@ -294,7 +295,7 @@ public partial class obj_item_delivery : obj_item
             obj_item_boxcutter boxcutter_item = tool as obj_item_boxcutter;
             if (!HAS_TRAIT(boxcutter_item, TRAIT_TRANSFORM_ACTIVE))
             {
-                balloon_alert(user, I18n.T("prime the boxcutter!"));
+                balloon_alert(user, I18n.T(Tx.prime_the_boxcutter));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await attempt_pre_unwrap_contents(user, time: 0.5f * SECONDS)))
@@ -380,11 +381,11 @@ public partial class obj_item_dest_tagger : obj_item
     // tg: code/modules/recycling/sortingmachinery.dm:281
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins tagging [] final destination! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_tagging_final_destination_it_look, user, user.p_their(), user.p_theyre())));
         if (Dm.truthy(is_species(user, typeof(datum_species_lizard)))) // islizard (__DEFINES/is_helpers.dm:138)
-            to_chat(user, span_notice(I18n.T("*HELL*"))); //lizard nerf
+            to_chat(user, span_notice(I18n.T(Tx.hell))); //lizard nerf
         else
-            to_chat(user, span_notice(I18n.T("*HEAVEN*")));
+            to_chat(user, span_notice(I18n.T(Tx.heaven)));
         playsound(this, Dm.resource("sound/machines/beep/twobeep_high.ogg"), 100, TRUE);
         await DmTask.CompletedTask;
         return BRUTELOSS;
@@ -462,10 +463,10 @@ public partial class obj_item_sales_tagger : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("[] has []/[] available barcodes. Refill with paper.", this, paper_count, max_paper_count)));
-        Dm.append(ref dot, span_notice(I18n.T("Profit split on sale is currently set to []%. <b>Alt-click</b> to change.", round(Dm.num(cut_multiplier) * 100))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.has_available_barcodes_refill_with_paper, this, paper_count, max_paper_count)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.profit_split_on_sale_is_currently_set, round(Dm.num(cut_multiplier) * 100))));
         if (Dm.truthy(payments_acc))
-            Dm.append(ref dot, span_notice(I18n.T("<b>Ctrl-click</b> to clear the registered account.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.ctrl_click_to_clear_the_registered_accou)));
         return dot;
     }
 
@@ -477,17 +478,17 @@ public partial class obj_item_sales_tagger : obj_item
             obj_item_card_id potential_acc = tool as obj_item_card_id;
             if (potential_acc.registered_account == null)
             {
-                to_chat(user, span_warning(I18n.T("This ID card has no account registered!")));
+                to_chat(user, span_warning(I18n.T(Tx.this_id_card_has_no_account_registered)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (payments_acc == potential_acc.registered_account)
             {
-                to_chat(user, span_notice(I18n.T("ID card already registered.")));
+                to_chat(user, span_notice(I18n.T(Tx.id_card_already_registered)));
                 return ITEM_INTERACT_BLOCKING;
             }
             payments_acc = potential_acc.registered_account;
             playsound(this, Dm.resource("sound/machines/ping.ogg"), 40, TRUE);
-            to_chat(user, span_notice(I18n.T("[] registers the ID card. Tag a wrapped item to create a barcode.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.registers_the_id_card_tag_a_wrapped, this)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -495,7 +496,7 @@ public partial class obj_item_sales_tagger : obj_item
         {
             if (Dm.num(paper_count) >= Dm.num(max_paper_count))
             {
-                to_chat(user, span_notice(I18n.T("[]'s paper supply is full.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.s_paper_supply_is_full, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             paper_count = Dm.num(paper_count) + 10;
@@ -503,10 +504,10 @@ public partial class obj_item_sales_tagger : obj_item
             if (Dm.num(paper_count) >= Dm.num(max_paper_count))
             {
                 paper_count = max_paper_count;
-                to_chat(user, span_notice(I18n.T("[]'s paper supply is now full.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.s_paper_supply_is_now_full, this)));
                 return ITEM_INTERACT_SUCCESS;
             }
-            to_chat(user, span_notice(I18n.T("You refill []'s paper supply, you have [] left.", this, paper_count)));
+            to_chat(user, span_notice(I18n.T(Tx.you_refill_s_paper_supply_you_have, this, paper_count)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -520,17 +521,17 @@ public partial class obj_item_sales_tagger : obj_item
         object dot = await base.attack_self(user, modifiers, __extra);
         if (Dm.num(paper_count) <= 0)
         {
-            to_chat(user, span_warning(I18n.T("You're out of paper!'.")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_out_of_paper)));
             return dot;
         }
         if (!Dm.truthy(payments_acc))
         {
-            to_chat(user, span_warning(I18n.T("You need to swipe [] with an ID card first.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_swipe_with_an_id, this)));
             return dot;
         }
         paper_count = Dm.num(paper_count) - 1;
         playsound(this, Dm.resource("sound/machines/click.ogg"), 40, TRUE);
-        to_chat(user, span_notice(I18n.T("You print a new barcode.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_print_a_new_barcode)));
         obj_item_barcode new_barcode = Dm.@new<obj_item_barcode>(this);
         new_barcode.payments_acc = payments_acc; // The sticker gets the scanner's registered account.
         new_barcode.cut_multiplier = cut_multiplier; // Also the registered percent cut.
@@ -542,7 +543,7 @@ public partial class obj_item_sales_tagger : obj_item
     public override async DmTask<object> item_ctrl_click(mob user = null)
     {
         payments_acc = null;
-        to_chat(user, span_notice(I18n.T("You clear the registered account.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_clear_the_registered_account)));
         await DmTask.CompletedTask;
         return CLICK_ACTION_SUCCESS;
     }
@@ -555,7 +556,7 @@ public partial class obj_item_sales_tagger : obj_item
         if (!Dm.truthy(potential_cut))
             cut_multiplier = Dm.num(Dm.initial(this, nameof(cut_multiplier)));
         cut_multiplier = Dm.clamp(round(Dm.num(potential_cut) / 100, Dm.num(cut_min)), Dm.num(cut_min), Dm.num(cut_max));
-        to_chat(user, span_notice(I18n.T("[]% profit will be received if a package with a barcode is sold.", round(Dm.num(cut_multiplier) * 100))));
+        to_chat(user, span_notice(I18n.T(Tx.profit_will_be_received_if_a_package, round(Dm.num(cut_multiplier) * 100))));
         return CLICK_ACTION_SUCCESS;
     }
 }

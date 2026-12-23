@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_tattoo;
 
 namespace Anomaly.Core.Tg;
 
@@ -101,7 +102,7 @@ public partial class datum_component_tattoo : datum_component
                 return;
         }
 
-        Dm.append(examine_list, span_notice(I18n.T("[] of [] has a tattoo!", tatted_limb, bodypart_owner)));
+        Dm.append(examine_list, span_notice(I18n.T(Tx.of_has_a_tattoo, tatted_limb, bodypart_owner)));
         Dm.append(examine_list, span_boldnotice(Dm.str(tattoo_description)));
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_splattercasting_spell;
 
 namespace Anomaly.Core.Tg;
 
@@ -17,15 +18,15 @@ public partial class datum_action_cooldown_spell_splattercasting : datum_action_
     {
         var result = await base.cast(cast_on);
         var target = (mob_living)cast_on;
-        to_chat(target, span_green(I18n.T("You focus your arcane knowledge into your lifeforce, your blood simmering with new potential...")));
+        to_chat(target, span_green(I18n.T(Tx.you_focus_your_arcane_knowledge_into_you)));
         if (!Dm.truthy(await do_after(target, 5 * SECONDS)))
         {
-            to_chat(target, span_warning(I18n.T("Your focus is broken, and the simmering slowly fades.")));
+            to_chat(target, span_warning(I18n.T(Tx.your_focus_is_broken_and_the_simmering)));
             return result;
         }
 
         playsound(target, Dm.resource("sound/effects/pope_entry.ogg"), 100);
-        to_chat(target, span_danger(I18n.T("You feel your very essense binding to your magic! A stabbing pain within brings unimaginable momentary torment as your heart stops, and your skin grows cold. You are now merely a vessel for the arcane flow. Soon, all that is left is not pain, but hunger.")));
+        to_chat(target, span_danger(I18n.T(Tx.you_feel_your_very_essense_binding_to)));
         target.set_species(typeof(datum_species_human_vampire));
         target.set_blood_volume(BLOOD_VOLUME_NORMAL);
         await target.AddComponent(typeof(datum_component_splattercasting));

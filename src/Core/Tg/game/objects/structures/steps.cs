@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_steps;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class obj_structure_steps : obj_structure
     // tg: code/game/objects/structures/steps.dm:40
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(I18n.T("You start disassembling []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_disassembling, this)));
         if (Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
             await deconstruct(TRUE);
         return ITEM_INTERACT_SUCCESS;
@@ -87,7 +88,7 @@ public partial class obj_structure_steps : obj_structure
         if (Dm.eq(entered_dir, dir))
         {
             Waiting.NoSleep(arrived_mob.Knockdown(1 * SECONDS));
-            to_chat(arrived_mob, span_warning(I18n.T("You tripped over \\the []!", this)));
+            to_chat(arrived_mob, span_warning(I18n.T(Tx.you_tripped_over, this)));
         }
     }
 }

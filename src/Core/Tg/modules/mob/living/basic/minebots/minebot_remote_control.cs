@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_minebots_minebot_remote_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class obj_item_minebot_remote_control : obj_item
 
         if (!(bomb_timer <= world.time)) // !COOLDOWN_FINISHED(src, bomb_timer)
         {
-            balloon_alert(user, I18n.T("on cooldown!"));
+            balloon_alert(user, I18n.T(Tx.on_cooldown));
             return TRUE;
         }
 
@@ -81,13 +82,13 @@ public partial class obj_item_minebot_remote_control : obj_item
         await DmTask.CompletedTask;
         if (!Dm.truthy(primed))
         {
-            user.balloon_alert(user, I18n.T("not primed!"));
+            user.balloon_alert(user, I18n.T(Tx.not_primed));
             return ITEM_INTERACT_BLOCKING;
         }
         turf target_turf = get_turf(interacting_with) as turf;
         if (target_turf == null || isclosedturf(target_turf) || isgroundlessturf(target_turf))
         {
-            user.balloon_alert(user, I18n.T("invalid target!"));
+            user.balloon_alert(user, I18n.T(Tx.invalid_target));
             return ITEM_INTERACT_BLOCKING;
         }
         playsound(this, Dm.resource("sound/machines/beep/beep.ogg"), 30);

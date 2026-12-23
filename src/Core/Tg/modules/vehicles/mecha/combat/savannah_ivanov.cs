@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_combat_savannah_ivanov;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class obj_vehicle_sealed_mecha_savannah_ivanov : obj_vehicle_seal
         bool dot = base.can_interact_with(target, user, modifiers);
         if (!dot || !Dm.truthy(flying))
             return dot;
-        balloon_alert(user, I18n.T("not while airborne!"));
+        balloon_alert(user, I18n.T(Tx.not_while_airborne));
         return false;
     }
 }
@@ -96,13 +97,13 @@ public partial class datum_action_vehicle_sealed_mecha_skyfall : datum_action_ve
         obj_vehicle_sealed_mecha_savannah_ivanov savannah = chassis as obj_vehicle_sealed_mecha_savannah_ivanov;
         if (Dm.truthy(savannah.flying))
         {
-            to_chat(owner, span_warning(I18n.T("You're already airborne!")));
+            to_chat(owner, span_warning(I18n.T(Tx.youre_already_airborne)));
             return dot;
         }
         if (Dm.truthy(TIMER_COOLDOWN_RUNNING(savannah, COOLDOWN_MECHA_SKYFALL)))
         {
             object timeleft = S_TIMER_COOLDOWN_TIMELEFT(savannah, COOLDOWN_MECHA_SKYFALL);
-            to_chat(owner, span_warning(I18n.T("You need to wait [] before attempting to Skyfall.", DisplayTimeText(timeleft, 1))));
+            to_chat(owner, span_warning(I18n.T(Tx.you_need_to_wait_before_attempting_to, DisplayTimeText(timeleft, 1))));
             return dot;
         }
         if (Dm.truthy(skyfall_charge_level))
@@ -110,7 +111,7 @@ public partial class datum_action_vehicle_sealed_mecha_skyfall : datum_action_ve
             abort_skyfall();
             return dot;
         }
-        savannah.balloon_alert(owner, I18n.T("charging skyfall..."));
+        savannah.balloon_alert(owner, I18n.T(Tx.charging_skyfall));
         Waiting.Detach(skyfall_charge_loop());
         return dot;
     }
@@ -133,27 +134,27 @@ public partial class datum_action_vehicle_sealed_mecha_skyfall : datum_action_ve
         switch (skyfall_charge_level)
         {
             case 1:
-                chassis.visible_message(span_warning(I18n.T("[] clicks and whirrs for a moment, with a low hum emerging from the legs.", chassis)));
+                chassis.visible_message(span_warning(I18n.T(Tx.clicks_and_whirrs_for_a_moment_with, chassis)));
                 playsound(chassis, Dm.resource("sound/items/tools/rped.ogg"), 50, TRUE);
                 break;
             case 2:
-                chassis.visible_message(span_warning(I18n.T("[] begins to shake, the sounds of electricity growing louder.", chassis)));
+                chassis.visible_message(span_warning(I18n.T(Tx.begins_to_shake_the_sounds_of_electricit, chassis)));
                 chassis.Shake(1, 1, obj_vehicle_sealed_mecha_savannah_ivanov.SKYFALL_SINGLE_CHARGE_TIME - 1); // -1 gives space between the animates, so they don't interrupt eachother
                 break;
             case 3:
-                chassis.visible_message(span_warning(I18n.T("[] assumes a pose as it rattles violently.", chassis)));
+                chassis.visible_message(span_warning(I18n.T(Tx.assumes_a_pose_as_it_rattles_violently, chassis)));
                 chassis.Shake(2, 2, obj_vehicle_sealed_mecha_savannah_ivanov.SKYFALL_SINGLE_CHARGE_TIME - 1);
                 await chassis.spark_system.start();
                 chassis.update_appearance(UPDATE_ICON_STATE);
                 break;
             case 4:
-                chassis.visible_message(span_warning(I18n.T("[] sparks and shutters as it finalizes preparation.", chassis)));
+                chassis.visible_message(span_warning(I18n.T(Tx.sparks_and_shutters_as_it_finalizes_prep, chassis)));
                 playsound(chassis, Dm.resource("sound/vehicles/mecha/skyfall_power_up.ogg"), 50, TRUE);
                 chassis.Shake(3, 3, obj_vehicle_sealed_mecha_savannah_ivanov.SKYFALL_SINGLE_CHARGE_TIME - 1);
                 await chassis.spark_system.start();
                 break;
             case obj_vehicle_sealed_mecha_savannah_ivanov.SKYFALL_CHARGELEVEL_LAUNCH:
-                chassis.visible_message(span_danger(I18n.T("[] leaps into the air!", chassis)));
+                chassis.visible_message(span_danger(I18n.T(Tx.leaps_into_the_air, chassis)));
                 playsound(chassis, Dm.resource("sound/items/weapons/gun/general/rocket_launch.ogg"), 50, TRUE);
                 break;
         }
@@ -209,7 +210,7 @@ public partial class datum_action_vehicle_sealed_mecha_skyfall : datum_action_ve
     public virtual async DmTask land()
     {
         turf landed_on = get_turf(chassis);
-        chassis.visible_message(span_danger(I18n.T("[] lands from above!", chassis)));
+        chassis.visible_message(span_danger(I18n.T(Tx.lands_from_above, chassis)));
         playsound(chassis, Dm.resource("sound/effects/explosion/explosion1.ogg"), 50, 1);
         chassis.resistance_flags = Dm.bitand(chassis.resistance_flags, Dm.bitnot(INDESTRUCTIBLE));
         chassis.mecha_flags = Dm.bitand(chassis.mecha_flags, Dm.bitnot(Dm.bitor(QUIET_STEPS, Dm.bitor(QUIET_TURNS, CANNOT_INTERACT))));
@@ -250,13 +251,13 @@ public partial class datum_action_vehicle_sealed_mecha_skyfall : datum_action_ve
                     continue;
                 if (!Dm.@in(crushed_victim, landed_on.contents))
                 {
-                    to_chat(crushed_victim, span_userdanger(I18n.T("The tremors from [] landing sends you flying!", chassis)));
+                    to_chat(crushed_victim, span_userdanger(I18n.T(Tx.the_tremors_from_landing_sends_you_flyin, chassis)));
                     object fly_away_direction = get_dir(chassis, crushed_victim);
                     await crushed_victim.throw_at(get_edge_target_turf(crushed_victim, fly_away_direction) as atom, 4, 3);
                     await crushed_victim.adjust_brute_loss(15);
                     continue;
                 }
-                to_chat(crushed_victim, span_userdanger(I18n.T("[] crashes down on you from above!", chassis)));
+                to_chat(crushed_victim, span_userdanger(I18n.T(Tx.crashes_down_on_you_from_above, chassis)));
                 if (IS_UNCONSCIOUS_OR_CRIT(crushed_victim))
                 {
                     crushed_victim.investigate_log("has been gibbed by a falling Savannah Ivanov mech.", INVESTIGATE_DEATHS);
@@ -277,7 +278,7 @@ public partial class datum_action_vehicle_sealed_mecha_skyfall : datum_action_ve
     // tg: code/modules/vehicles/mecha/combat/savannah_ivanov.dm:246
     public virtual void abort_skyfall()
     {
-        chassis.balloon_alert(owner, I18n.T("skyfall aborted"));
+        chassis.balloon_alert(owner, I18n.T(Tx.skyfall_aborted));
         chassis.timer_cooldown_start(COOLDOWN_MECHA_MISSILE_STRIKE, skyfall_charge_level * 10 * SECONDS); //so aborting skyfall later in the process imposes a longer cooldown
         skyfall_charge_level = 0;
         chassis.update_appearance(UPDATE_ICON_STATE);
@@ -318,7 +319,7 @@ public partial class datum_action_vehicle_sealed_mecha_ivanov_strike : datum_act
         if (Dm.truthy(TIMER_COOLDOWN_RUNNING(chassis, COOLDOWN_MECHA_MISSILE_STRIKE)))
         {
             object timeleft = S_TIMER_COOLDOWN_TIMELEFT(chassis, COOLDOWN_MECHA_MISSILE_STRIKE);
-            to_chat(owner, span_warning(I18n.T("You need to wait [] before firing another Ivanov Strike.", DisplayTimeText(timeleft, 1))));
+            to_chat(owner, span_warning(I18n.T(Tx.you_need_to_wait_before_firing_another, DisplayTimeText(timeleft, 1))));
             return dot;
         }
         if (Dm.truthy(aiming_missile))
@@ -338,7 +339,7 @@ public partial class datum_action_vehicle_sealed_mecha_ivanov_strike : datum_act
     // tg: code/modules/vehicles/mecha/combat/savannah_ivanov.dm:305
     public virtual void start_missile_targeting()
     {
-        chassis.balloon_alert(owner, I18n.T("missile mode on (click to target)"));
+        chassis.balloon_alert(owner, I18n.T(Tx.missile_mode_on_click_to_target));
         aiming_missile = TRUE;
         rockets_left = 3;
         RegisterSignal(chassis, COMSIG_MECHA_MELEE_CLICK, nameof(on_melee_click));

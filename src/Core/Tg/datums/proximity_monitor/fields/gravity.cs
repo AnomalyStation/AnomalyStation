@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_proximity_monitor_fields_gravity;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,7 +95,7 @@ public partial class datum_proximity_monitor_advanced_gravity_warns_on_entrance 
         if (Dm.@in(mob_ref_key, recently_warned))
             return;
 
-        location.balloon_alert(to_warn, I18n.T("gravity []", Dm.@in(location, modified_turfs) ? I18n.T("shifts!") : I18n.T("reverts...")));
+        location.balloon_alert(to_warn, I18n.T(Tx.gravity, Dm.@in(location, modified_turfs) ? I18n.T(Tx.shifts) : I18n.T(Tx.reverts)));
         LAZYADD(ref recently_warned, mob_ref_key);
         _addtimer(Dm.@new<datum_callback>(this, nameof(clear_recent_warning), mob_ref_key), 3 * SECONDS, file: "code/datums/proximity_monitor/fields/gravity.dm", line: 62);
     }

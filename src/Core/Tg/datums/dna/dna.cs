@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_dna_dna;
 
 namespace Anomaly.Core.Tg;
 
@@ -346,7 +347,7 @@ public partial class datum_dna : datum
         {
             if (!Dm.truthy(await actual_mutation.on_acquiring(holder as mob_living_carbon_human)))
             {
-                to_chat(holder, span_warning(I18n.T("You feel your genes resisting something.")));
+                to_chat(holder, span_warning(I18n.T(Tx.you_feel_your_genes_resisting_something)));
                 qdel(actual_mutation);
                 return;
             }
@@ -558,17 +559,17 @@ public partial class datum_dna : datum
             if (Dm.truthy(alert))
             {
                 if (stability >= 70 && stability <= 90)
-                    message = span_warning(I18n.T("You shiver."));
+                    message = span_warning(I18n.T(Tx.you_shiver));
                 else if (stability >= 60 && stability <= 69)
-                    message = span_warning(I18n.T("You feel cold."));
+                    message = span_warning(I18n.T(Tx.you_feel_cold));
                 else if (stability >= 40 && stability <= 59)
-                    message = span_warning(I18n.T("You feel sick."));
+                    message = span_warning(I18n.T(Tx.you_feel_sick));
                 else if (stability >= 20 && stability <= 39)
-                    message = span_warning(I18n.T("It feels like your skin is moving."));
+                    message = span_warning(I18n.T(Tx.it_feels_like_your_skin_is_moving));
                 else if (stability >= 1 && stability <= 19)
-                    message = span_warning(I18n.T("You can feel your cells burning."));
+                    message = span_warning(I18n.T(Tx.you_can_feel_your_cells_burning));
                 else if (stability <= 0)
-                    message = span_boldwarning(I18n.T("You can feel your DNA exploding, we need to do something fast!"));
+                    message = span_boldwarning(I18n.T(Tx.you_can_feel_your_dna_exploding_we));
             }
             if (stability <= 0)
                 await holder.apply_status_effect(typeof(datum_status_effect_dna_melt));
@@ -987,7 +988,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 return;
             await eyes.Remove(this);
             qdel(eyes);
-            visible_message(span_notice(I18n.T("[] looks up and their eyes melt away!", this)), span_userdanger(I18n.T("I understand now.")));
+            visible_message(span_notice(I18n.T(Tx.looks_up_and_their_eyes_melt_away, this)), span_userdanger(I18n.T(Tx.i_understand_now)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(adjust_organ_loss), ORGAN_SLOT_BRAIN, 200), 2 * SECONDS, file: "code/datums/dna/dna.dm", line: 717);
         }
     }

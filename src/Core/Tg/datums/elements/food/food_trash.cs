@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_food_food_trash;
 
 namespace Anomaly.Core.Tg;
 
@@ -126,7 +127,7 @@ public partial class datum_element_food_trash : datum_element
 
         playsound((atom)source, Dm.resource("sound/effects/chipbagpop.ogg"), 100);
 
-        popper.visible_message(span_danger(I18n.T("[] steps on \\the [], popping the bag!", popper, source)), span_danger(I18n.T("You step on \\the [], popping the bag!", source)), span_danger(I18n.T("You hear a sharp crack!")), COMBAT_MESSAGE_RANGE);
+        popper.visible_message(span_danger(I18n.T(Tx.steps_on_popping_the_bag, popper, source)), span_danger(I18n.T(Tx.you_step_on_popping_the_bag, source)), span_danger(I18n.T(Tx.you_hear_a_sharp_crack)), COMBAT_MESSAGE_RANGE);
         Waiting.Detach(async_generate_trash(source));
         qdel(source);
     }
@@ -135,7 +136,7 @@ public partial class datum_element_food_trash : datum_element
     [SignalHandler]
     public virtual void open_trash(datum source = null, mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("You open \\the [], revealing \\a [].", source, Dm.initial(trash, (atom p) => p.name))));
+        to_chat(user, span_notice(I18n.T(Tx.you_open_revealing, source, Dm.initial(trash, (atom p) => p.name))));
 
         Waiting.Detach(async_generate_trash(source));
         qdel(source);

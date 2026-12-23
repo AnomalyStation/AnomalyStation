@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_security_levels_keycard_authentication;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,7 +111,7 @@ public partial class obj_machinery_keycard_auth : obj_machinery
             return await base.ui_status(user, state);
         if (!HAS_TRAIT(user, TRAIT_CAN_HOLD_ITEMS))
         {
-            balloon_alert(user, I18n.T("no hands!"));
+            balloon_alert(user, I18n.T(Tx.no_hands));
             return UI_CLOSE;
         }
         return await base.ui_status(user, state);
@@ -162,7 +163,7 @@ public partial class obj_machinery_keycard_auth : obj_machinery
                     return TRUE;
                 if (access_grant_cooldown > Dm.num(world.time)) // COOLDOWN_FINISHED, inline
                 {
-                    balloon_alert(usr, I18n.T("on cooldown!"));
+                    balloon_alert(usr, I18n.T(Tx.on_cooldown));
                     return TRUE;
                 }
                 obj_item_card_id_advanced card = living_user.get_idcard(hand_first: TRUE) as obj_item_card_id_advanced;
@@ -176,7 +177,7 @@ public partial class obj_machinery_keycard_auth : obj_machinery
                     access_grant_cooldown = Dm.num(world.time) + ACCESS_GRANTING_COOLDOWN; // COOLDOWN_START, inline
                     // SEND_GLOBAL_SIGNAL(COMSIG_ON_DEPARTMENT_ACCESS, info["regions"])
                     SSdcs._SendSignal(COMSIG_ON_DEPARTMENT_ACCESS, Dm.list(SSdcs, info["regions"]));
-                    balloon_alert(usr, I18n.T("key access sent"));
+                    balloon_alert(usr, I18n.T(Tx.key_access_sent));
                     return dot;
                 }
                 break;
@@ -289,7 +290,7 @@ public static partial class GlobalProcs
             }
         }
 
-        minor_announce(I18n.T("Access restrictions on maintenance and external airlocks have been lifted."), I18n.T("Attention! Station-wide emergency declared!"), 1);
+        minor_announce(I18n.T(Tx.access_restrictions_on_maintenance_and_e), I18n.T(Tx.attention_station_wide_emergency_declare), 1);
         GLOB.emergency_access = TRUE;
         SSblackbox.record_feedback("nested tally", "keycard_auths", 1, Dm.list("emergency maintenance access", "enabled"));
     }
@@ -311,7 +312,7 @@ public static partial class GlobalProcs
             }
         }
 
-        minor_announce(I18n.T("Access restrictions in maintenance areas have been restored."), I18n.T("Attention! Station-wide emergency rescinded:"));
+        minor_announce(I18n.T(Tx.access_restrictions_in_maintenance_areas), I18n.T(Tx.attention_station_wide_emergency_rescind));
         GLOB.emergency_access = FALSE;
         SSblackbox.record_feedback("nested tally", "keycard_auths", 1, Dm.list("emergency maintenance access", "disabled"));
     }
@@ -320,7 +321,7 @@ public static partial class GlobalProcs
     public static void toggle_bluespace_artillery()
     {
         GLOB.bsa_unlock = Dm.truthy(GLOB.bsa_unlock) ? FALSE : TRUE;
-        minor_announce(I18n.T("Bluespace Artillery firing protocols have been []", Dm.truthy(GLOB.bsa_unlock) ? I18n.T("unlocked") : I18n.T("locked")), I18n.T("Weapons Systems Update:"));
+        minor_announce(I18n.T(Tx.bluespace_artillery_firing_protocols_hav, Dm.truthy(GLOB.bsa_unlock) ? I18n.T(Tx.unlocked) : I18n.T(Tx.locked)), I18n.T(Tx.weapons_systems_update));
         SSblackbox.record_feedback("nested tally", "keycard_auths", 1, Dm.list("bluespace artillery", Dm.truthy(GLOB.bsa_unlock) ? "unlocked" : "locked"));
     }
 }

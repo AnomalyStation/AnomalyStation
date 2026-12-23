@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_satellite_satellite;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,11 +75,11 @@ public partial class obj_machinery_satellite : obj_machinery
         if (!Dm.truthy(active) && !Dm.truthy(isinspace()))
         {
             if (user != null)
-                to_chat(user, span_warning(I18n.T("You can only activate [] in space.", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_can_only_activate_in_space, this)));
             return FALSE;
         }
         if (user != null)
-            to_chat(user, span_notice(I18n.T("You [] [].", Dm.truthy(active) ? I18n.T("deactivate") : I18n.T("activate"), this)));
+            to_chat(user, span_notice(I18n.T(Tx.you, Dm.truthy(active) ? I18n.T(Tx.deactivate) : I18n.T(Tx.activate), this)));
         await set_anchored(Dm.truthy(anchored) ? FALSE : TRUE);
         return TRUE;
     }
@@ -94,7 +95,7 @@ public partial class obj_machinery_satellite : obj_machinery
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
         await base.multitool_act(user, tool);
-        to_chat(user, span_notice(I18n.T("// NTSAT-[] // Mode : [] //[]", id, Dm.truthy(active) ? "PRIMARY" : "STANDBY", Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) ? "DEBUG_MODE //" : "")));
+        to_chat(user, span_notice(I18n.T(Tx.ntsat_mode, id, Dm.truthy(active) ? "PRIMARY" : "STANDBY", Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) ? "DEBUG_MODE //" : "")));
         return TRUE;
     }
 }

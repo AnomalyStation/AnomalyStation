@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_turfs_open_floor;
 
 namespace Anomaly.Core.Tg;
 
@@ -265,12 +266,12 @@ public partial class turf_open_floor : turf_open
             broken = FALSE;
             burnt = FALSE;
             if (Dm.truthy(user) && !Dm.truthy(silent))
-                to_chat(user, span_notice(I18n.T("You remove the broken plating.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_broken_plating)));
         }
         else
         {
             if (Dm.truthy(user) && !Dm.truthy(silent))
-                to_chat(user, span_notice(I18n.T("You remove the floor tile.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_floor_tile)));
             if (Dm.truthy(make_tile))
                 await spawn_tile();
         }
@@ -423,7 +424,7 @@ public partial class turf_open_floor : turf_open
             {
                 if (!Dm.truthy(valid_build_direction(this, user.dir, is_fulltile: FALSE)))
                 {
-                    balloon_alert(user, I18n.T("window already here!"));
+                    balloon_alert(user, I18n.T(Tx.window_already_here));
                     return FALSE;
                 }
                 obj_structure_window WD = await Dm.new_async(window_path, this, user.dir) as obj_structure_window;
@@ -444,14 +445,14 @@ public partial class turf_open_floor : turf_open
             {
                 if (!Dm.truthy(valid_build_direction(this, user.dir, is_fulltile: FALSE)))
                 {
-                    balloon_alert(user, I18n.T("there's already a windoor!"));
+                    balloon_alert(user, I18n.T(Tx.theres_already_a_windoor));
                     return FALSE;
                 }
                 foreach (obj_machinery_door door in Dm.each<obj_machinery_door>(this))
                 {
                     if (istype(door, typeof(obj_machinery_door_window)))
                         continue;
-                    balloon_alert(user, I18n.T("there's already a door!"));
+                    balloon_alert(user, I18n.T(Tx.theres_already_a_door));
                     return FALSE;
                 }
                 //create the assembly and let it finish itself
@@ -466,7 +467,7 @@ public partial class turf_open_floor : turf_open
             {
                 if (Dm.truthy(door.sub_door))
                     continue;
-                balloon_alert(user, I18n.T("there's already a door!"));
+                balloon_alert(user, I18n.T(Tx.theres_already_a_door));
                 return FALSE;
             }
             //create the assembly and let it finish itself
@@ -506,7 +507,7 @@ public partial class turf_open_floor : turf_open
         {
             if (Dm.truthy(rcd_proof))
             {
-                balloon_alert(user, I18n.T("it's too thick!"));
+                balloon_alert(user, I18n.T(Tx.its_too_thick));
                 return FALSE;
             }
             if (!Dm.truthy(await ScrapeAway(flags: CHANGETURF_INHERIT_AIR)))

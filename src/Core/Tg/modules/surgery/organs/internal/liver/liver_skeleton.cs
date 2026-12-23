@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_liver_liver_skeleton;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,11 +35,11 @@ public partial class obj_item_organ_liver_bone : obj_item_organ_liver
             {
                 float sw__1 = Dm.num(rand(1, 3));
                 if (sw__1 == 1)
-                    Waiting.Detach(organ_owner.say(pick(I18n.T("oof."), I18n.T("ouch."), I18n.T("my bones."), I18n.T("oof ouch."), I18n.T("oof ouch my bones.")), forced: chem.type)); // INVOKE_ASYNC
+                    Waiting.Detach(organ_owner.say(pick(I18n.T(Tx.oof), I18n.T(Tx.ouch), I18n.T(Tx.my_bones), I18n.T(Tx.oof_ouch), I18n.T(Tx.oof_ouch_my_bones)), forced: chem.type)); // INVOKE_ASYNC
                 else if (sw__1 == 2)
-                    organ_owner.manual_emote(pick(I18n.T("oofs silently."), I18n.T("looks like [] bones hurt.", organ_owner.p_their()), I18n.T("grimaces, as though [] bones hurt.", organ_owner.p_their())));
+                    organ_owner.manual_emote(pick(I18n.T(Tx.oofs_silently), I18n.T(Tx.looks_like_bones_hurt, organ_owner.p_their()), I18n.T(Tx.grimaces_as_though_bones_hurt, organ_owner.p_their())));
                 else if (sw__1 == 3)
-                    to_chat(organ_owner, span_warning(I18n.T("Your bones hurt!")));
+                    to_chat(organ_owner, span_warning(I18n.T(Tx.your_bones_hurt)));
             }
             if (Dm.truthy(chem.overdosed))
             {
@@ -49,13 +50,13 @@ public partial class obj_item_organ_liver_bone : obj_item_organ_liver
                     if (bodypart != null)
                     {
                         playsound(organ_owner, SFX_DESECRATION, 50, vary: TRUE); //You just want to socialize
-                        organ_owner.visible_message(span_warning(I18n.T("[] rattles loudly and flails around!!", organ_owner)), span_danger(I18n.T("Your bones hurt so much that your missing muscles spasm!!")));
-                        Waiting.Detach(organ_owner.say(I18n.T("OOF!!"), forced: chem.type)); // INVOKE_ASYNC
+                        organ_owner.visible_message(span_warning(I18n.T(Tx.rattles_loudly_and_flails_around, organ_owner)), span_danger(I18n.T(Tx.your_bones_hurt_so_much_that_your)));
+                        Waiting.Detach(organ_owner.say(I18n.T(Tx.oof_2), forced: chem.type)); // INVOKE_ASYNC
                         Waiting.NoSleep(organ_owner.apply_damage(200, BRUTE, bodypart));
                     }
                     else
                     {
-                        to_chat(organ_owner, span_warning(I18n.T("Your missing [] aches from wherever you left it.", parse_zone(selected_part))));
+                        to_chat(organ_owner, span_warning(I18n.T(Tx.your_missing_aches_from_wherever_you_lef, parse_zone(selected_part))));
                         Waiting.Detach(organ_owner.emote("sigh")); // INVOKE_ASYNC
                     }
                 }
@@ -68,7 +69,7 @@ public partial class obj_item_organ_liver_bone : obj_item_organ_liver
             if (Dm.num(chem.volume) > 50)
             {
                 Waiting.NoSleep(((datum_reagents)organ_owner.reagents).remove_reagent(chem.type, Dm.num(chem.volume) - 50));
-                to_chat(organ_owner, span_warning(I18n.T("The excess milk is dripping off your bones!")));
+                to_chat(organ_owner, span_warning(I18n.T(Tx.the_excess_milk_is_dripping_off_your)));
             }
             Waiting.NoSleep(organ_owner.heal_bodypart_damage(0.5f * milk_brute_healing * Dm.num(seconds_per_tick), 0.5f * milk_burn_healing * Dm.num(seconds_per_tick)));
             foreach (datum_wound iter_wound in Dm.each_cast<datum_wound>(organ_owner.all_wounds))

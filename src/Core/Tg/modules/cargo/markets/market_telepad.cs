@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_markets_market_telepad;
 
 namespace Anomaly.Core.Tg;
 
@@ -103,10 +104,10 @@ public partial class obj_machinery_ltsrbt : obj_machinery
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
-            Dm.append(ref dot, span_info(I18n.T("A small display reads:")));
-            Dm.append(ref dot, span_tinynoticeital(I18n.T("Current market restock price: [].", EXAMINE_HINT(Dm.text("[] []", restock_cost, MONEY_SYMBOL)))));
-            Dm.append(ref dot, span_tinynoticeital(I18n.T("Market placement fee: [].", EXAMINE_HINT(Dm.text("[] []", PLACE_ON_MARKET_COST, MONEY_SYMBOL)))));
-            Dm.append(ref dot, span_tinynoticeital(I18n.T("Withholding tax on local items: [].", EXAMINE_HINT(Dm.text("[]%", MARKET_WITHHOLDING_TAX * 100)))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.a_small_display_reads)));
+            Dm.append(ref dot, span_tinynoticeital(I18n.T(Tx.current_market_restock_price, EXAMINE_HINT(Dm.text("[] []", restock_cost, MONEY_SYMBOL)))));
+            Dm.append(ref dot, span_tinynoticeital(I18n.T(Tx.market_placement_fee, EXAMINE_HINT(Dm.text("[] []", PLACE_ON_MARKET_COST, MONEY_SYMBOL)))));
+            Dm.append(ref dot, span_tinynoticeital(I18n.T(Tx.withholding_tax_on_local_items, EXAMINE_HINT(Dm.text("[]%", MARKET_WITHHOLDING_TAX * 100)))));
         }
         return dot;
     }
@@ -202,22 +203,22 @@ public partial class obj_machinery_ltsrbt : obj_machinery
             return dot;
         if (Dm.truthy(state_open))
         {
-            balloon_alert(user, I18n.T("close it first!"));
+            balloon_alert(user, I18n.T(Tx.close_it_first));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (occupant == null)
         {
-            balloon_alert(user, I18n.T("nothing loaded!"));
+            balloon_alert(user, I18n.T(Tx.nothing_loaded));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
-            balloon_alert(user, I18n.T("machine unpowered!"));
+            balloon_alert(user, I18n.T(Tx.machine_unpowered));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         if (!(world.time >= recharge_cooldown)) // COOLDOWN_FINISHED
         {
-            balloon_alert(user, I18n.T("on cooldown!"));
+            balloon_alert(user, I18n.T(Tx.on_cooldown));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         await ui_interact(user);
@@ -236,22 +237,22 @@ public partial class obj_machinery_ltsrbt : obj_machinery
         {
             if (Dm.locate<mob_living>(tool.get_all_contents()) != null)
             {
-                await say(I18n.T("Living being detected, cannot sell!"));
+                await say(I18n.T(Tx.living_being_detected_cannot_sell));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 40, FALSE);
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                balloon_alert(user, I18n.T("stuck to your hands!"));
+                balloon_alert(user, I18n.T(Tx.stuck_to_your_hands));
                 return ITEM_INTERACT_BLOCKING;
             }
-            balloon_alert(user, I18n.T("item loaded"));
+            balloon_alert(user, I18n.T(Tx.item_loaded));
             await close_machine(tool);
             return ITEM_INTERACT_SUCCESS;
         }
         else if (creds_value == 0)
         {
-            balloon_alert(user, I18n.T("open the machine!"));
+            balloon_alert(user, I18n.T(Tx.open_the_machine));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -260,7 +261,7 @@ public partial class obj_machinery_ltsrbt : obj_machinery
 
         if (creds_value < restock_cost)
         {
-            await say(I18n.T("Insufficient []!", MONEY_NAME));
+            await say(I18n.T(Tx.insufficient, MONEY_NAME));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 40, FALSE);
             return ITEM_INTERACT_BLOCKING;
         }
@@ -364,7 +365,7 @@ public partial class obj_machinery_ltsrbt : obj_machinery
             return;
         if (Dm.locate<mob_living>(occupant.get_all_contents()) != null)
         {
-            await say(I18n.T("Living being detected, cannot sell!"));
+            await say(I18n.T(Tx.living_being_detected_cannot_sell));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 40, FALSE);
             return;
         }
@@ -376,7 +377,7 @@ public partial class obj_machinery_ltsrbt : obj_machinery
                 return;
             if (length(our_market.available_items[Dm.initial(typeof(datum_market_item_local_good), (datum_market_item p) => p.category)]) >= LTSRBT_MAX_MARKET_ITEMS)
             {
-                await say(I18n.T("Local market saturated, buy some goods first!"));
+                await say(I18n.T(Tx.local_market_saturated_buy_some_goods_fi));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 40, FALSE);
                 return;
             }
@@ -384,13 +385,13 @@ public partial class obj_machinery_ltsrbt : obj_machinery
             var card = living_user.get_idcard(TRUE) as obj_item_card_id;
             if (card?.registered_account == null)
             {
-                await say(I18n.T("No bank account to charge market fees detected!"));
+                await say(I18n.T(Tx.no_bank_account_to_charge_market_fees));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 40, FALSE);
                 return;
             }
-            if (!Dm.truthy(card.registered_account.adjust_money(-PLACE_ON_MARKET_COST, I18n.T("Market: Placement Fee"))))
+            if (!Dm.truthy(card.registered_account.adjust_money(-PLACE_ON_MARKET_COST, I18n.T(Tx.market_placement_fee_2))))
             {
-                await say(I18n.T("Insufficient []!", MONEY_NAME));
+                await say(I18n.T(Tx.insufficient, MONEY_NAME));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 40, FALSE);
                 return;
             }
@@ -401,13 +402,13 @@ public partial class obj_machinery_ltsrbt : obj_machinery
         object name_to_use = Dm.truthy(current_name) ? current_name : item.name;
         string desc_to_use = current_desc;
         if (account != null)
-            desc_to_use += I18n.T("[]Seller: []", Dm.truthy(current_desc) ? " - " : "", account.account_holder);
+            desc_to_use += I18n.T(Tx.seller, Dm.truthy(current_desc) ? " - " : "", account.account_holder);
         float price_to_use = current_price;
         await item.moveToNullspace();
         //Something happened and the item was deleted or relocated as soon as it was moved to nullspace.
         if (QDELETED(item) || item.loc != null)
         {
-            await say(I18n.T("Runtime at market_placement.dm, line 153: item gone!")); //metajoke
+            await say(I18n.T(Tx.runtime_at_market_placement_dm_line_153)); //metajoke
             return;
         }
         var new_item = Dm.@new<datum_market_item_local_good>(item, account);
@@ -417,7 +418,7 @@ public partial class obj_machinery_ltsrbt : obj_machinery
 
         our_market.add_item(new_item);
 
-        await say(I18n.T("Item placed on the market!"));
+        await say(I18n.T(Tx.item_placed_on_the_market));
         playsound(this, Dm.resource("sound/effects/cashregister.ogg"), 40, FALSE);
         recharge_cooldown = world.time + recharge_time * 3; // COOLDOWN_START
     }

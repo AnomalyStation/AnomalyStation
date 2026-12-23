@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_pizzabox;
 
 namespace Anomaly.Core.Tg;
 
@@ -96,23 +97,23 @@ public partial class obj_item_pizzabox : obj_item
         if (Dm.truthy(open))
         {
             if (pizza_item != null)
-                desc = I18n.T("[] It appears to have \\a [] inside[]. Use your other hand to take it out.", desc, pizza_item, Dm.truthy(pizza_item.sliced) ? I18n.T(". It is sliced") : "");
+                desc = I18n.T(Tx.it_appears_to_have_inside_use_your, desc, pizza_item, Dm.truthy(pizza_item.sliced) ? I18n.T(Tx.it_is_sliced) : "");
             if (bomb != null)
             {
-                desc = I18n.T("[] Wait, what?! It has \\a [] inside!", desc, bomb);
+                desc = I18n.T(Tx.wait_what_it_has_inside, desc, bomb);
                 if (Dm.truthy(bomb_defused))
-                    desc = I18n.T("[] The bomb seems inert. Use your other hand to activate it.", desc);
+                    desc = I18n.T(Tx.the_bomb_seems_inert_use_your_other, desc);
                 if (Dm.truthy(bomb_active))
-                    desc = I18n.T("[] It looks like it's about to go off!", desc);
+                    desc = I18n.T(Tx.it_looks_like_its_about_to_go, desc);
             }
         }
         else
         {
             obj_item_pizzabox box = Dm.truthy(Dm.length(boxes)) ? boxes[Dm.length(boxes)] as obj_item_pizzabox : this;
             if (Dm.truthy(Dm.length(boxes)))
-                desc = I18n.T("A pile of boxes suited for pizzas. There appear to be [] boxes in the pile.", Dm.length(boxes) + 1);
+                desc = I18n.T(Tx.a_pile_of_boxes_suited_for_pizzas, Dm.length(boxes) + 1);
             if (box.boxtag != "")
-                desc = I18n.T("[] The []'s tag reads: [].", desc, Dm.truthy(Dm.length(boxes)) ? I18n.T("top box") : I18n.T("box"), box.boxtag);
+                desc = I18n.T(Tx.the_s_tag_reads, desc, Dm.truthy(Dm.length(boxes)) ? I18n.T(Tx.top_box) : I18n.T(Tx.box), box.boxtag);
         }
         return dot;
     }
@@ -201,7 +202,7 @@ public partial class obj_item_pizzabox : obj_item
         open = Dm.truthy(open) ? FALSE : TRUE;
         if (Dm.truthy(open) && !Dm.truthy(bomb_defused))
         {
-            audible_message(span_warning(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T("*beep*"))));
+            audible_message(span_warning(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T(Tx.beep))));
             bomb_active = TRUE;
             START_PROCESSING(SSobj, this);
         }
@@ -249,20 +250,20 @@ public partial class obj_item_pizzabox : obj_item
                 if (Dm.truthy(wires.is_all_cut()) && Dm.truthy(bomb_defused))
                 {
                     await user.put_in_hands(bomb);
-                    balloon_alert(user, I18n.T("removed bomb"));
+                    balloon_alert(user, I18n.T(Tx.removed_bomb));
                     clear_bomb();
                     update_appearance();
                     return null;
                 }
                 else
                 {
-                    bomb_timer = Dm.num(await tgui_input_number(user, I18n.T("Set the bomb timer"), I18n.T("Pizza Bomb"), bomb_timer, bomb_timer_max, bomb_timer_min));
+                    bomb_timer = Dm.num(await tgui_input_number(user, I18n.T(Tx.set_the_bomb_timer), I18n.T(Tx.pizza_bomb), bomb_timer, bomb_timer_max, bomb_timer_min));
                     if (!Dm.truthy(bomb_timer) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await usr.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
                         return null;
                     bomb_defused = FALSE;
                     log_bomber(user, "has trapped a", this, Dm.text("with [] set to [] seconds", bomb, bomb_timer));
-                    bomb.adminlog = I18n.T("\\The [] in [] that [] activated has detonated!", bomb, name, key_name(user));
-                    balloon_alert(user, I18n.T("bomb set"));
+                    bomb.adminlog = I18n.T(Tx.in_that_activated_has_detonated, bomb, name, key_name(user));
+                    balloon_alert(user, I18n.T(Tx.bomb_set));
                     update_appearance();
                 }
             }
@@ -303,19 +304,19 @@ public partial class obj_item_pizzabox : obj_item
                 {
                     if (prob(10 * Dm.length(boxes)))
                     {
-                        user.balloon_alert_to_viewers(I18n.T("oops!"));
+                        user.balloon_alert_to_viewers(I18n.T(Tx.oops));
                         await disperse_pizzas();
                     }
                     else
                     {
-                        balloon_alert(user, I18n.T("looks unstable..."));
+                        balloon_alert(user, I18n.T(Tx.looks_unstable));
                     }
                 }
                 return ITEM_INTERACT_SUCCESS;
             }
             else
             {
-                balloon_alert(user, I18n.T("close it first!"));
+                balloon_alert(user, I18n.T(Tx.close_it_first));
                 return ITEM_INTERACT_FAILURE;
             }
         }
@@ -325,7 +326,7 @@ public partial class obj_item_pizzabox : obj_item
             {
                 if (pizza != null)
                 {
-                    balloon_alert(user, I18n.T("it's full!"));
+                    balloon_alert(user, I18n.T(Tx.its_full));
                     return ITEM_INTERACT_FAILURE;
                 }
                 if (!Dm.truthy(await user.transferItemToLoc(used_item, this)))
@@ -343,13 +344,13 @@ public partial class obj_item_pizzabox : obj_item
                     return ITEM_INTERACT_FAILURE;
                 set_wires(Dm.@new<datum_wires_explosive_pizza>(this));
                 register_bomb(used_item);
-                balloon_alert(user, I18n.T("bomb placed"));
+                balloon_alert(user, I18n.T(Tx.bomb_placed));
                 update_appearance();
                 return ITEM_INTERACT_SUCCESS;
             }
             else if (bomb != null)
             {
-                balloon_alert(user, I18n.T("already rigged!"));
+                balloon_alert(user, I18n.T(Tx.already_rigged));
                 return ITEM_INTERACT_FAILURE;
             }
         }
@@ -360,10 +361,10 @@ public partial class obj_item_pizzabox : obj_item
             if (!Dm.truthy(await user.can_write(used_item)))
                 return ITEM_INTERACT_FAILURE;
             obj_item_pizzabox box = Dm.truthy(Dm.length(boxes)) ? boxes[Dm.length(boxes)] as obj_item_pizzabox : this;
-            box.boxtag += Dm.text("[]", await tgui_input_text(user, I18n.T("Write on []'s tag:", box), box, max_length: 30));
+            box.boxtag += Dm.text("[]", await tgui_input_text(user, I18n.T(Tx.write_on_s_tag, box), box, max_length: 30));
             if (!Dm.truthy(await user.can_perform_action(this)))
                 return ITEM_INTERACT_FAILURE;
-            balloon_alert(user, I18n.T("writing box tag..."));
+            balloon_alert(user, I18n.T(Tx.writing_box_tag));
             playsound(this, SFX_WRITING_PEN, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls: FALSE);
             boxtag_set = TRUE;
             update_appearance();
@@ -440,9 +441,9 @@ public partial class obj_item_pizzabox : obj_item
         if (isobserver(user))
         {
             if (bomb != null)
-                dot.Add(span_deadsay(I18n.T("This pizza box contains [].", Dm.truthy(bomb_defused) ? I18n.T("an unarmed bomb") : I18n.T("an armed bomb"))));
+                dot.Add(span_deadsay(I18n.T(Tx.this_pizza_box_contains, Dm.truthy(bomb_defused) ? I18n.T(Tx.an_unarmed_bomb) : I18n.T(Tx.an_armed_bomb))));
             if (pizza != null && istype(pizza, typeof(obj_item_food_pizza_margherita_robo)))
-                dot.Add(span_deadsay(I18n.T("The pizza in this pizza box contains nanomachines.")));
+                dot.Add(span_deadsay(I18n.T(Tx.the_pizza_in_this_pizza_box_contains)));
         }
         return dot;
     }
@@ -450,7 +451,7 @@ public partial class obj_item_pizzabox : obj_item
     // tg: code/modules/food_and_drinks/pizzabox.dm:296
     public virtual async DmTask disperse_pizzas()
     {
-        visible_message(span_warning(I18n.T("The pizzas fall everywhere!")));
+        visible_message(span_warning(I18n.T(Tx.the_pizzas_fall_everywhere)));
         foreach (object V in Dm.each(boxes.Copy()))
         {
             obj_item_pizzabox P = V as obj_item_pizzabox;
@@ -505,14 +506,14 @@ public partial class obj_item_pizzabox : obj_item
             if (Dm.truthy(open))
             {
                 if (pizza != null)
-                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Remove pizza");
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_pizza);
                 else if (bomb != null && Dm.truthy(wires.is_all_cut()) && Dm.truthy(bomb_defused))
-                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Remove bomb");
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_bomb);
             }
             else
             {
                 if (Dm.length(boxes) > 0)
-                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Remove pizza box");
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.remove_pizza_box);
             }
             return CONTEXTUAL_SCREENTIP_SET;
         }
@@ -521,44 +522,44 @@ public partial class obj_item_pizzabox : obj_item
         {
             if (Dm.length(boxes) > 0)
                 return NONE;
-            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(open) ? I18n.T("Close") : I18n.T("Open");
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(open) ? I18n.T(Tx.close) : I18n.T(Tx.open);
             if (pizza == null && bomb == null && Dm.truthy(foldable))
-                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Deconstruct");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.deconstruct);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_pizzabox)
         {
             if (!Dm.truthy(open))
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Stack pizza box");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.stack_pizza_box);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_food_pizza)
         {
             if (Dm.truthy(open) && pizza == null)
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Place pizza");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.place_pizza);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_pen)
         {
             if (!Dm.truthy(open))
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Write boxtag");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.write_boxtag);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (held_item is obj_item_bombcore_miniature_pizza)
         {
             if (Dm.truthy(open) && bomb == null)
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Place bomb");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.place_bomb);
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         if (Dm.truthy(is_wire_tool(held_item)))
         {
             if (Dm.truthy(open) && bomb != null)
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Access wires");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.access_wires);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return null;
@@ -615,7 +616,7 @@ public partial class obj_item_pizzabox_infinite : obj_item_pizzabox
             attune_pizza(user as mob_living_carbon_human); //pizza tag changes based on examiner
         object dot = await base.examine(user, __extra);
         if (isobserver(user))
-            Dm.append(ref dot, span_deadsay(I18n.T("This pizza box is anomalous, and will produce infinite pizza.")));
+            Dm.append(ref dot, span_deadsay(I18n.T(Tx.this_pizza_box_is_anomalous_and_will)));
         return dot;
     }
 
@@ -625,7 +626,7 @@ public partial class obj_item_pizzabox_infinite : obj_item_pizzabox
         if (ishuman(user))
         {
             attune_pizza(user as mob_living_carbon_human);
-            to_chat(user, span_notice(I18n.T("Another pizza immediately appears in the box, what the hell?")));
+            to_chat(user, span_notice(I18n.T(Tx.another_pizza_immediately_appears_in_the)));
         }
         return await base.attack_self(user, modifiers, __extra);
     }

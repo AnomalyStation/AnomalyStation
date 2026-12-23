@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_special_chem_gun;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class obj_item_gun_chem : obj_item_gun
             return null;
         if (Dm.num(world.time) < last_synth + time_per_syringe)
             return null;
-        to_chat(loc, span_warning(I18n.T("You hear a click as [] synthesizes a new dart.", this)));
+        to_chat(loc, span_warning(I18n.T(Tx.you_hear_a_click_as_synthesizes_a, this)));
         syringes_left++;
         if (chambered != null && chambered.loaded_projectile == null)
             chambered.newshot();

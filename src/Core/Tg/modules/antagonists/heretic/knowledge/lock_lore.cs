@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_lock_lore;
 
 namespace Anomaly.Core.Tg;
 
@@ -77,12 +78,12 @@ public partial class datum_heretic_knowledge_limited_amount_starting_base_lock :
         else if (target is obj_machinery_computer computer)
         {
             computer.authenticated = TRUE;
-            computer.balloon_alert(source, I18n.T("unlocked"));
+            computer.balloon_alert(source, I18n.T(Tx.unlocked));
         }
         else if (target is obj_machinery_turretid turretcontrol)
         {
             turretcontrol.locked = FALSE;
-            turretcontrol.balloon_alert(source, I18n.T("unlocked"));
+            turretcontrol.balloon_alert(source, I18n.T(Tx.unlocked));
         }
 
         var target_turf = get_turf(target);
@@ -163,7 +164,7 @@ public partial class datum_heretic_knowledge_ultimate_lock_final : datum_heretic
                 continue;
             if (Dm.num(LAZYLEN(body.get_organs_for_zone(BODY_ZONE_CHEST))) > 0)
             {
-                to_chat(user, span_hierophant_warning(I18n.T("[] has organs in their chest.", body)));
+                to_chat(user, span_hierophant_warning(I18n.T(Tx.has_organs_in_their_chest, body)));
                 continue;
             }
 
@@ -172,7 +173,7 @@ public partial class datum_heretic_knowledge_ultimate_lock_final : datum_heretic
 
         if (Dm.num(LAZYLEN(selected_atoms)) == 0)
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, not enough valid bodies!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_not_enough_valid_bodies));
             return FALSE;
         }
         return TRUE;

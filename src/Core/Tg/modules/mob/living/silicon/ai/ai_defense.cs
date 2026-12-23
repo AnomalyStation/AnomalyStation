@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_ai_ai_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,11 +84,11 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         await base.emag_act(user, emag_card);
         if (Dm.truthy(emagged))
         {
-            balloon_alert(user, I18n.T("access panel lock already shorted!"));
+            balloon_alert(user, I18n.T(Tx.access_panel_lock_already_shorted));
             return null;
         }
-        balloon_alert(user, I18n.T("access panel lock shorted"));
-        string message = user != null ? I18n.T("[] shorts out your access panel lock!", user) : I18n.T("Your access panel lock was short circuited!");
+        balloon_alert(user, I18n.T(Tx.access_panel_lock_shorted));
+        string message = user != null ? I18n.T(Tx.shorts_out_your_access_panel_lock, user) : I18n.T(Tx.your_access_panel_lock_was_short_circuit);
         to_chat(this, span_warning(message));
         do_sparks(3, FALSE, this); // just a bit of extra "oh shit" to the ai - might grab its attention
         emagged = TRUE;
@@ -100,16 +101,16 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         if (!Dm.truthy(incapacitated) && (client != null || deployed_shell?.client != null))
         {
             // alive and well AIs control their floor bolts
-            balloon_alert(user, I18n.T("the AI's bolt motors resist!"));
+            balloon_alert(user, I18n.T(Tx.the_ais_bolt_motors_resist));
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("[] bolts...", !Dm.truthy(is_anchored) ? "tightening" : "loosening"));
-        balloon_alert(this, I18n.T("bolts being []...", !Dm.truthy(is_anchored) ? "tightened" : "loosened"));
+        balloon_alert(user, I18n.T(Tx.bolts, !Dm.truthy(is_anchored) ? "tightening" : "loosening"));
+        balloon_alert(this, I18n.T(Tx.bolts_being, !Dm.truthy(is_anchored) ? "tightened" : "loosened"));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS)))
             return ITEM_INTERACT_SUCCESS;
         flip_anchored();
-        balloon_alert(user, I18n.T("bolts []", Dm.truthy(is_anchored) ? "tightened" : "loosened"));
-        balloon_alert(this, I18n.T("bolts []", Dm.truthy(is_anchored) ? "tightened" : "loosened"));
+        balloon_alert(user, I18n.T(Tx.bolts_2, Dm.truthy(is_anchored) ? "tightened" : "loosened"));
+        balloon_alert(this, I18n.T(Tx.bolts_2, Dm.truthy(is_anchored) ? "tightened" : "loosened"));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -121,27 +122,27 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             return null;
         if (!Dm.truthy(is_anchored))
         {
-            balloon_alert(user, I18n.T("bolt it down first!"));
+            balloon_alert(user, I18n.T(Tx.bolt_it_down_first));
             return ITEM_INTERACT_SUCCESS;
         }
         if (Dm.truthy(opened))
         {
             if (Dm.truthy(emagged))
             {
-                balloon_alert(user, I18n.T("access panel lock damaged!"));
+                balloon_alert(user, I18n.T(Tx.access_panel_lock_damaged));
                 return ITEM_INTERACT_SUCCESS;
             }
-            balloon_alert(user, I18n.T("closing access panel..."));
-            balloon_alert(this, I18n.T("access panel being closed..."));
+            balloon_alert(user, I18n.T(Tx.closing_access_panel));
+            balloon_alert(this, I18n.T(Tx.access_panel_being_closed));
             if (!Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS)))
                 return ITEM_INTERACT_SUCCESS;
-            balloon_alert(this, I18n.T("access panel closed"));
-            balloon_alert(user, I18n.T("access panel closed"));
+            balloon_alert(this, I18n.T(Tx.access_panel_closed));
+            balloon_alert(user, I18n.T(Tx.access_panel_closed));
             opened = FALSE;
             return ITEM_INTERACT_SUCCESS;
         }
         if (Dm.eq(stat, DEAD))
-            to_chat(user, span_warning(I18n.T("The access panel looks damaged, you try dislodging the cover.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_access_panel_looks_damaged_you_try)));
         else
         {
             object consent;
@@ -160,29 +161,29 @@ public partial class mob_living_silicon_ai : mob_living_silicon
                 consent = await tgui_alert(this, Dm.text("[] is attempting to open your access panel, unlock the cover?", user), "AI Access Panel", Dm.list("Yes", "No"));
                 if (Dm.eq(consent, "No") && !consent_override && !Dm.truthy(emagged))
                 {
-                    to_chat(user, span_notice(I18n.T("[] refuses to unlock its access panel.", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.refuses_to_unlock_its_access_panel, this)));
                     return ITEM_INTERACT_SUCCESS;
                 }
                 if (!Dm.eq(consent, "Yes") && (consent_override || Dm.truthy(emagged)))
-                    to_chat(user, span_warning(I18n.T("[] refuses to unlock its access panel...so you[]open it anyway!", this, !Dm.truthy(emagged) ? " swipe your ID and " : " ")));
+                    to_chat(user, span_warning(I18n.T(Tx.refuses_to_unlock_its_access_panel_so, this, !Dm.truthy(emagged) ? " swipe your ID and " : " ")));
             }
             else
             {
                 if (!consent_override && !Dm.truthy(emagged))
                 {
-                    to_chat(user, span_notice(I18n.T("[] did not respond to your request to unlock its access panel cover lock.", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.did_not_respond_to_your_request_to, this)));
                     return ITEM_INTERACT_SUCCESS;
                 }
                 else
-                    to_chat(user, span_notice(I18n.T("[] did not respond to your request to unlock its access panel cover lock. You[]open it anyway.", this, !Dm.truthy(emagged) ? " swipe your ID and " : " ")));
+                    to_chat(user, span_notice(I18n.T(Tx.did_not_respond_to_your_request_to_2, this, !Dm.truthy(emagged) ? " swipe your ID and " : " ")));
             }
         }
-        balloon_alert(user, I18n.T("prying open access panel..."));
-        balloon_alert(this, I18n.T("access panel being pried open..."));
+        balloon_alert(user, I18n.T(Tx.prying_open_access_panel));
+        balloon_alert(this, I18n.T(Tx.access_panel_being_pried_open));
         if (!Dm.truthy(await tool.use_tool(this, user, Dm.eq(stat, DEAD) ? 40 * SECONDS : 5 * SECONDS)))
             return ITEM_INTERACT_SUCCESS;
-        balloon_alert(this, I18n.T("access panel opened"));
-        balloon_alert(user, I18n.T("access panel opened"));
+        balloon_alert(this, I18n.T(Tx.access_panel_opened));
+        balloon_alert(user, I18n.T(Tx.access_panel_opened));
         opened = TRUE;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -195,28 +196,28 @@ public partial class mob_living_silicon_ai : mob_living_silicon
             return null;
         if (!Dm.truthy(is_anchored))
         {
-            balloon_alert(user, I18n.T("bolt it down first!"));
+            balloon_alert(user, I18n.T(Tx.bolt_it_down_first));
             return ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(opened))
         {
-            balloon_alert(user, I18n.T("open the access panel first!"));
+            balloon_alert(user, I18n.T(Tx.open_the_access_panel_first));
             return ITEM_INTERACT_SUCCESS;
         }
-        balloon_alert(this, I18n.T("neural network being disconnected..."));
-        balloon_alert(user, I18n.T("disconnecting neural network..."));
+        balloon_alert(this, I18n.T(Tx.neural_network_being_disconnected));
+        balloon_alert(user, I18n.T(Tx.disconnecting_neural_network));
         if (!Dm.truthy(await tool.use_tool(this, user, Dm.eq(stat, DEAD) ? 5 * SECONDS : 40 * SECONDS)))
             return ITEM_INTERACT_SUCCESS;
         if (Dm.truthy(IS_MALF_AI(this)))
         {
-            to_chat(user, span_userdanger(I18n.T("The voltage inside the wires rises dramatically!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.the_voltage_inside_the_wires_rises_drama)));
             await user.electrocute_act(120, this);
             opened = FALSE;
             return ITEM_INTERACT_SUCCESS;
         }
-        to_chat(this, span_danger(I18n.T("You feel incredibly confused and disorientated.")));
+        to_chat(this, span_danger(I18n.T(Tx.you_feel_incredibly_confused_and_disorie)));
         atom ai_structure = await ai_mob_to_structure();
-        ai_structure.balloon_alert(user, I18n.T("disconnected neural network"));
+        ai_structure.balloon_alert(user, I18n.T(Tx.disconnected_neural_network));
         return ITEM_INTERACT_SUCCESS;
     }
 

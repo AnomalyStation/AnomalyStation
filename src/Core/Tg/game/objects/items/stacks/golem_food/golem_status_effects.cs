@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_golem_food_golem_status_effects;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class datum_status_effect_golem : datum_status_effect
     public override async DmTask<object> on_remove()
     {
         if (Dm.truthy(mineral_name))
-            to_chat(owner, span_warning(I18n.T("The effect of the [] fades.", mineral_name)));
+            to_chat(owner, span_warning(I18n.T(Tx.the_effect_of_the_fades, mineral_name)));
         QDEL_LIST(active_overlays);
         owner.remove_filter(Dm.text("[]_filter", id));
         return await base.on_remove();
@@ -123,7 +124,7 @@ public partial class datum_status_effect_golem : datum_status_effect
     public override object get_examine_text(mob examiner = null)
     {
         if (Dm.truthy(mineral_name))
-            return span_notice(I18n.T("[] body has been augmented with veins of [].", owner.p_Their(), mineral_name));
+            return span_notice(I18n.T(Tx.body_has_been_augmented_with_veins_of, owner.p_Their(), mineral_name));
         return null;
     }
 }
@@ -567,7 +568,7 @@ public partial class datum_status_effect_golem_lightbulb : datum_status_effect_g
         object dot = await base.on_apply(__extra);
         if (!Dm.truthy(dot))
             return dot;
-        to_chat(owner, span_notice(I18n.T("You start to emit a healthy glow.")));
+        to_chat(owner, span_notice(I18n.T(Tx.you_start_to_emit_a_healthy_glow)));
         lightbulb = owner.mob_light(glow_range, glow_power, glow_color) as obj_effect_dummy_lighting_obj_moblight;
         owner.add_filter(LIGHTBULB_FILTER, 2, Dm.list(Dm.kv("type", "outline"), Dm.kv("color", glow_color), Dm.kv("alpha", 60), Dm.kv("size", 1)));
         return dot;
@@ -578,7 +579,7 @@ public partial class datum_status_effect_golem_lightbulb : datum_status_effect_g
     {
         QDEL_NULL(ref lightbulb);
         owner.remove_filter(LIGHTBULB_FILTER);
-        to_chat(owner, span_warning(I18n.T("Your glow fades.")));
+        to_chat(owner, span_warning(I18n.T(Tx.your_glow_fades)));
         return await base.on_remove();
     }
 }

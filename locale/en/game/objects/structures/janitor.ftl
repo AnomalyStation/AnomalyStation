@@ -1,0 +1,11 @@
+it-is-carrying = {"\u000A"}It is carrying:
+left-click-to-search = {"\u000A"}<b>Left-click</b> to search { $a1 }.
+left-click-to-remove = {"\u000A"}<b>Left-click</b> to remove { $a1 }.
+right-click-with-a-item-to-put = <b>Right-click</b> with a <b>{ $a1 } item</b> to put it in { $a2 }.
+right-click-to-quickly-remove = <b>Right-click</b> to quickly remove { $a1 }.
+right-click-with-a-mop-to-wet = <b>Right-click</b> with a <b>mop</b> to wet it.
+crowbar-it-to-dump-its-mop-bucket = <b>Crowbar</b> it to dump its mop bucket onto { $a1 }.
+begins-to-dumping-the-contents-of-s = { $a1 } begins to dumping the contents of { $a2 }'s mop bucket.
+you-begin-to-dump-the-contents-of = You begin to dump the contents of { $a1 }'s mop bucket...
+you-dumped-the-contents-of-s-mop = You dumped the contents of { $a1 }'s mop bucket down { $a2 }.
+you-dumped-the-contents-of-s-mop-2 = You dumped the contents of { $a1 }'s mop bucket onto the floor.

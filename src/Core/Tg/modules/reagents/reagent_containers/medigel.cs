@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_medigel;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_item_reagent_containers_medigel : obj_item_reagent_cont
     public override void mode_change_message(mob user = null)
     {
         bool squirt_mode = Dm.eq(amount_per_transfer_from_this, Dm.initial(this, nameof(amount_per_transfer_from_this)));
-        to_chat(user, span_notice(I18n.T("You will now apply the medigel's contents in []. You'll now use [] units per use.", squirt_mode ? "extended sprays" : "short bursts", amount_per_transfer_from_this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_will_now_apply_the_medigels_contents, squirt_mode ? "extended sprays" : "short bursts", amount_per_transfer_from_this)));
     }
 
     // tg: code/modules/reagents/reagent_containers/medigel.dm:66
@@ -34,14 +35,14 @@ public partial class obj_item_reagent_containers_medigel : obj_item_reagent_cont
         datum_reagents holder = reagents as datum_reagents;
         if (holder == null || !Dm.truthy(holder.total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         user.changeNext_move(CLICK_CD_MELEE);
         if (interacting_with == user)
         {
-            interacting_with.visible_message(span_notice(I18n.T("[] attempts to [] [] on []self.", user, apply_method, this, user.p_them())));
+            interacting_with.visible_message(span_notice(I18n.T(Tx.attempts_to_on_self, user, apply_method, this, user.p_them())));
             if (Dm.truthy(self_delay))
             {
                 if (!Dm.truthy(await do_after(user, self_delay, interacting_with)))
@@ -50,22 +51,22 @@ public partial class obj_item_reagent_containers_medigel : obj_item_reagent_cont
                 if (holder == null || !Dm.truthy(holder.total_volume))
                     return ITEM_INTERACT_BLOCKING;
             }
-            to_chat(interacting_with, span_notice(I18n.T("You [] yourself with [].", apply_method, this)));
+            to_chat(interacting_with, span_notice(I18n.T(Tx.you_yourself_with, apply_method, this)));
         }
         else
         {
             log_combat(user, interacting_with, "attempted to apply", this, holder.get_reagent_log_string());
             interacting_with.visible_message(
-                span_danger(I18n.T("[] attempts to [] [] on [].", user, apply_method, this, interacting_with)),
-                span_userdanger(I18n.T("[] attempts to [] [] on you.", user, apply_method, this)));
+                span_danger(I18n.T(Tx.attempts_to_on, user, apply_method, this, interacting_with)),
+                span_userdanger(I18n.T(Tx.attempts_to_on_you, user, apply_method, this)));
             if (!Dm.truthy(await do_after(user, CHEM_INTERACT_DELAY(3 * SECONDS, user), interacting_with)))
                 return ITEM_INTERACT_BLOCKING;
             holder = reagents as datum_reagents;
             if (holder == null || !Dm.truthy(holder.total_volume))
                 return ITEM_INTERACT_BLOCKING;
             interacting_with.visible_message(
-                span_danger(I18n.T("[] []s [] down with [].", user, apply_method, interacting_with, this)),
-                span_userdanger(I18n.T("[] []s you down with [].", user, apply_method, this)));
+                span_danger(I18n.T(Tx.s_down_with, user, apply_method, interacting_with, this)),
+                span_userdanger(I18n.T(Tx.s_you_down_with, user, apply_method, this)));
         }
 
         log_combat(user, interacting_with, "applied", this, holder.get_reagent_log_string());
@@ -83,7 +84,7 @@ public partial class obj_item_reagent_containers_medigel_synthflesh : obj_item_r
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.num((reagents as datum_reagents)?.total_volume) >= 60)
-            dot.Add(span_info(I18n.T("One full bottle can restore a corpse husked by burns.")));
+            dot.Add(span_info(I18n.T(Tx.one_full_bottle_can_restore_a_corpse)));
         return dot;
     }
 
@@ -96,7 +97,7 @@ public partial class obj_item_reagent_containers_medigel_synthflesh : obj_item_r
             if (HAS_TRAIT_FROM(carbies, TRAIT_HUSK, BURN) && Dm.num(carbies.get_fire_loss()) > UNHUSK_DAMAGE_THRESHOLD * 2.5f)
             {
                 // give them a warning if the mob is a husk but synthflesh won't unhusk yet
-                carbies.visible_message(span_boldwarning(I18n.T("[]'s burns need to be repaired first before synthflesh will unhusk it!", carbies)));
+                carbies.visible_message(span_boldwarning(I18n.T(Tx.s_burns_need_to_be_repaired_first, carbies)));
             }
         }
         return await base.interact_with_atom(interacting_with, user, modifiers);

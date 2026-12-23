@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_items_cult_dagger;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_action_item_action_cult_dagger : datum_action_item_ac
     {
         if (!isliving(owner))
         {
-            to_chat(owner, span_warning(I18n.T("You lack the necessary living force for this action.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_lack_the_necessary_living_force_for)));
             return FALSE;
         }
 
@@ -49,9 +50,9 @@ public partial class datum_action_item_action_cult_dagger : datum_action_item_ac
         }
 
         if (Dm.num(living_owner.usable_hands) <= 0)
-            to_chat(living_owner, span_warning(I18n.T("You don't have any usable hands!")));
+            to_chat(living_owner, span_warning(I18n.T(Tx.you_dont_have_any_usable_hands)));
         else
-            to_chat(living_owner, span_warning(I18n.T("Your hands are full!")));
+            to_chat(living_owner, span_warning(I18n.T(Tx.your_hands_are_full)));
         return FALSE;
     }
 }

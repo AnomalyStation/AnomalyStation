@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_materials_material_container_material_container;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public partial class datum_material_container : datum
             datum_material M = (datum_material)I;
             float amt = Dm.num(materials[I]) / SHEET_MATERIAL_AMOUNT;
             if (Dm.truthy(amt))
-                examine_texts.Add(span_notice(I18n.T("It has [] sheets of [] stored.", amt, LOWER_TEXT(M.name))));
+                examine_texts.Add(span_notice(I18n.T(Tx.it_has_sheets_of_stored, amt, LOWER_TEXT(M.name))));
         }
     }
 
@@ -338,7 +339,7 @@ public partial class datum_material_container : datum
                 if (Dm.truthy(target_item.atom_storage?.locked))
                 {
                     if (!Dm.truthy(Dm.bitand(mat_container_flags, MATCONTAINER_SILENT)))
-                        to_chat(user, span_warning(I18n.T("[] has its storage locked", target_item)));
+                        to_chat(user, span_warning(I18n.T(Tx.has_its_storage_locked, target_item)));
                     return dot.Value;
                 }
 
@@ -352,7 +353,7 @@ public partial class datum_material_container : datum
                     if (!await has_space(total))
                     {
                         if (!Dm.truthy(Dm.bitand(mat_container_flags, MATCONTAINER_SILENT)))
-                            to_chat(user, span_warning(I18n.T("[] does not have enough space for []!", parent, target_item)));
+                            to_chat(user, span_warning(I18n.T(Tx.does_not_have_enough_space_for, parent, target_item)));
                         return dot.Value;
                     }
                 }
@@ -366,7 +367,7 @@ public partial class datum_material_container : datum
             {
                 atom current_parent = parent;
                 item_stack = (obj_item_stack)target_item;
-                object requested_amount = await tgui_input_number(user, I18n.T("How much do you want to insert?"), I18n.T("Inserting []s", item_stack.singular_name), item_stack.amount, item_stack.amount);
+                object requested_amount = await tgui_input_number(user, I18n.T(Tx.how_much_do_you_want_to_insert), I18n.T(Tx.inserting_s, item_stack.singular_name), item_stack.amount, item_stack.amount);
                 if (!Dm.truthy(requested_amount) || QDELETED(target_item) || QDELETED(user) || QDELETED(this))
                     continue;
                 if (parent != current_parent || user.get_active_held_item() != active_held)
@@ -504,38 +505,38 @@ public partial class datum_material_container : datum
                                 obj_item_stack stack = (obj_item_stack)item;
                                 float sheets = min(count, amount); //minimum between sheets inserted vs sheets consumed(values differ for alloys)
                                 if (sheets > 1)
-                                    to_chat(user, span_notice(I18n.T("[] [][] were added to [].", sheets, stack.singular_name, plural_s(stack.singular_name), parent)));
+                                    to_chat(user, span_notice(I18n.T(Tx.were_added_to, sheets, stack.singular_name, plural_s(stack.singular_name), parent)));
                                 else
-                                    to_chat(user, span_notice(I18n.T("The [] was added to [].", stack.singular_name, parent)));
+                                    to_chat(user, span_notice(I18n.T(Tx.the_was_added_to, stack.singular_name, parent)));
                             }
                             else
                             {
                                 if (count > 1)
-                                    to_chat(user, span_notice(I18n.T("[] [][], worth [] sheet[], were added to [].", count, item.name, plural_s(item.name), amount, amount == 1 ? "" : "s", parent)));
+                                    to_chat(user, span_notice(I18n.T(Tx.worth_sheet_were_added_to, count, item.name, plural_s(item.name), amount, amount == 1 ? "" : "s", parent)));
                                 else
-                                    to_chat(user, span_notice(I18n.T("[], worth [] sheet[], [] added to [].", Dm.text("\\The []", item), amount, amount == 1 ? "" : "s", item.p_were(), parent)));
+                                    to_chat(user, span_notice(I18n.T(Tx.worth_sheet_added_to, Dm.text("\\The []", item), amount, amount == 1 ? "" : "s", item.p_were(), parent)));
                             }
                             break;
                         case MATERIAL_INSERT_ITEM_NO_SPACE: //no space
-                            to_chat(user, span_warning(I18n.T("[] has no space to accept []!", parent, Dm.text("\\the []", item))));
+                            to_chat(user, span_warning(I18n.T(Tx.has_no_space_to_accept, parent, Dm.text("\\the []", item))));
                             break;
                         case MATERIAL_INSERT_ITEM_NO_MATS: //no materials inside these items
                             if (isstack(item))
                             {
                                 obj_item_stack stack = (obj_item_stack)item;
-                                to_chat(user, span_warning(I18n.T("The [] has no materials that can be accepted by []!", stack.singular_name, parent)));
+                                to_chat(user, span_warning(I18n.T(Tx.the_has_no_materials_that_can_be, stack.singular_name, parent)));
                             }
                             else
-                                to_chat(user, span_warning(I18n.T("[][] no materials that can be accepted by []!", Dm.text("\\The []", item), count > 1 ? Dm.text("[] have", plural_s(item.name)) : Dm.text(" []", item.p_have()), parent)));
+                                to_chat(user, span_warning(I18n.T(Tx.no_materials_that_can_be_accepted_by, Dm.text("\\The []", item), count > 1 ? Dm.text("[] have", plural_s(item.name)) : Dm.text(" []", item.p_have()), parent)));
                             break;
                         case MATERIAL_INSERT_ITEM_FAILURE: //could be because the material type was not accepted or other stuff
                             if (isstack(item))
                             {
                                 obj_item_stack stack = (obj_item_stack)item;
-                                to_chat(user, span_warning(I18n.T("The [] was rejected by []!", stack.singular_name, parent)));
+                                to_chat(user, span_warning(I18n.T(Tx.the_was_rejected_by, stack.singular_name, parent)));
                             }
                             else
-                                to_chat(user, span_warning(I18n.T("[][] rejected by []!", Dm.text("\\The []", item), count > 1 ? Dm.text("[] were", plural_s(item.name)) : Dm.text(" []", item.p_were()), parent)));
+                                to_chat(user, span_warning(I18n.T(Tx.rejected_by, Dm.text("\\The []", item), count > 1 ? Dm.text("[] were", plural_s(item.name)) : Dm.text(" []", item.p_were()), parent)));
                             break;
                     }
                 }

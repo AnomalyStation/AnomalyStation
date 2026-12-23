@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_organs_internal_vocal_cords__vocal_cords;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class datum_action_item_action_organ_action_use_adamantine_vocal_
     // tg: code/modules/surgery/organs/internal/vocal_cords/_vocal_cords.dm:34
     public override async DmTask<object> do_effect(object trigger_flags = null)
     {
-        object message = await tgui_input_text(owner, I18n.T("Resonate a message to all nearby golems"), I18n.T("Resonate"), max_length: MAX_MESSAGE_LEN);
+        object message = await tgui_input_text(owner, I18n.T(Tx.resonate_a_message_to_all_nearby_golems), I18n.T(Tx.resonate), max_length: MAX_MESSAGE_LEN);
         if (!Dm.truthy(message))
             return FALSE;
         if (QDELETED(this) || QDELETED(owner))
@@ -58,7 +59,7 @@ public partial class obj_item_organ_vocal_cords_adamantine : obj_item_organ_voca
     public override async DmTask handle_speech(object message = null)
     {
         await DmTask.CompletedTask;
-        string msg = span_resonate(I18n.T("[] resonates, \"[]\"", span_name(Dm.str(owner.real_name)), message));
+        string msg = span_resonate(I18n.T(Tx.resonates, span_name(Dm.str(owner.real_name)), message));
         foreach (object player in Dm.each(GLOB.player_list))
         {
             if (iscarbon(player))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_ai_core_law;
 
 namespace Anomaly.Core.Tg;
 
@@ -147,12 +148,12 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
     {
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("fasten it first!"));
+            balloon_alert(user, I18n.T(Tx.fasten_it_first));
             return FALSE;
         }
         if (!is_anchorable_floor(loc))
         {
-            balloon_alert(user, I18n.T("nothing to secure to!"));
+            balloon_alert(user, I18n.T(Tx.nothing_to_secure_to));
             return FALSE;
         }
         return TRUE;
@@ -164,7 +165,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
         if (Dm.truthy(secured))
         {
             if (!Dm.truthy(silent))
-                balloon_alert(user, I18n.T("unsecure it first!"));
+                balloon_alert(user, I18n.T(Tx.unsecure_it_first));
             return FAILED_UNFASTEN;
         }
         return base.can_be_unfasten_wrench(user, silent);
@@ -182,7 +183,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
             return ITEM_INTERACT_BLOCKING;
         else if (Dm.eq(sw__1, SUCCESSFUL_UNFASTEN))
         {
-            balloon_alert_to_viewers(I18n.T("[]fastened", Dm.truthy(anchored) ? "" : "un"));
+            balloon_alert_to_viewers(I18n.T(Tx.fastened, Dm.truthy(anchored) ? "" : "un"));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -202,11 +203,11 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(can_secure_check(user)))
             return ITEM_INTERACT_BLOCKING;
-        balloon_alert_to_viewers(I18n.T("[]securing to floor...", Dm.truthy(secured) ? "un" : ""));
+        balloon_alert_to_viewers(I18n.T(Tx.securing_to_floor, Dm.truthy(secured) ? "un" : ""));
         if (!Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS, volume: 50, extra_checks: Dm.@new<datum_callback>(this, nameof(can_secure_check), user))))
             return ITEM_INTERACT_BLOCKING;
         secured = Dm.truthy(secured) ? FALSE : TRUE;
-        balloon_alert_to_viewers(I18n.T("[]secured", Dm.truthy(secured) ? "" : "un"));
+        balloon_alert_to_viewers(I18n.T(Tx.secured, Dm.truthy(secured) ? "" : "un"));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -243,7 +244,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
         obj_structure_ai_core to_link = multitool.buffer as obj_structure_ai_core;
         to_link.default_link_ref = WEAKREF(this) as datum_weakref;
         tool.play_tool_sound(this, 20);
-        balloon_alert(user, I18n.T("linked core to rack"));
+        balloon_alert(user, I18n.T(Tx.linked_core_to_rack));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -259,17 +260,17 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
             return dot;
 
         if (!isobserver(user) && get_dist(user, this) > LAW_EXAMINE_RANGE)
-            Dm.append(ref dot, span_notice(I18n.T("If you got a bit closer, you could probably [] to see what modules are installed.", EXAMINE_HINT("examine closer"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.if_you_got_a_bit_closer_you, EXAMINE_HINT("examine closer"))));
         else
-            Dm.append(ref dot, span_notice(I18n.T("[] to see what modules are installed.", EXAMINE_HINT("Examine closer"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.to_see_what_modules_are_installed, EXAMINE_HINT("Examine closer"))));
         float filled = 0;
         foreach (obj_item_ai_module module in Dm.each<obj_item_ai_module>(ai_modules))
             filled++;
-        Dm.append(ref dot, span_info(I18n.T("Otherwise, you can see that [] out of [] slots are filled.", filled, Dm.length(ai_modules))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.otherwise_you_can_see_that_out_of, filled, Dm.length(ai_modules))));
         if (Dm.truthy(has_core_slot) && get_core_module() == null)
-            Dm.append(ref dot, span_warning(I18n.T("You also note that the core slot is empty!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.you_also_note_that_the_core_slot)));
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It is [] to the floor[].", EXAMINE_HINT("anchored"), Dm.truthy(secured) ? I18n.T(" and []", EXAMINE_HINT("secured with metal cables")) : I18n.T(", but not []", EXAMINE_HINT("secured by metal cables")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_to_the_floor, EXAMINE_HINT("anchored"), Dm.truthy(secured) ? I18n.T(Tx.and, EXAMINE_HINT("secured with metal cables")) : I18n.T(Tx.but_not, EXAMINE_HINT("secured by metal cables")))));
         return dot;
     }
 
@@ -281,7 +282,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
             return dot;
         if (!isobserver(user) && get_dist(user, this) > LAW_EXAMINE_RANGE)
         {
-            Dm.append(ref dot, span_warning(I18n.T("You can't quite make out which modules are installed in [] from here.", this)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.you_cant_quite_make_out_which_modules, this)));
             return dot;
         }
         for (float i = 1, i__end = Dm.length(ai_modules); i <= i__end; i++)
@@ -294,7 +295,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
     {
         obj_item_ai_module module = ai_modules[slot] as obj_item_ai_module;
         DmList text = Dm.list();
-        Dm.append(text, span_info(I18n.T("&bull; []: []", (Dm.eq(slot, 1) && Dm.truthy(has_core_slot)) ? "Core" : Dm.text("Slot []", Dm.sub(slot, 1)), MODULE_NAME(ai_modules, module))));
+        Dm.append(text, span_info(I18n.T(Tx.text, (Dm.eq(slot, 1) && Dm.truthy(has_core_slot)) ? "Core" : Dm.text("Slot []", Dm.sub(slot, 1)), MODULE_NAME(ai_modules, module))));
         if (module != null)
         {
             string secure_desc = "Bugged (report this)";
@@ -308,7 +309,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
             Dm.append(text, span_notice(I18n.T(secure_desc)));
         }
         if (Dm.truthy((module as obj_item_ai_module_law)?.ioned))
-            Dm.append(text, span_warning(I18n.T("It's smoking.")));
+            Dm.append(text, span_warning(I18n.T(Tx.its_smoking)));
         return jointext(text, span_info(" - "));
     }
 
@@ -390,7 +391,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
     {
         if (issilicon(user))
         {
-            to_chat(user, span_warning(I18n.T("Your programming forbids you from using this.")));
+            to_chat(user, span_warning(I18n.T(Tx.your_programming_forbids_you_from_using)));
             return null;
         }
         if (refresh_cooldown <= world.time) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm), inline
@@ -450,7 +451,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
             obj_item_ai_module module = user.get_active_held_item() as obj_item_ai_module;
             if (!(module is obj_item_ai_module))
             {
-                to_chat(user, span_warning(I18n.T("You need to hold an AI module to insert it!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_hold_an_ai_module)));
                 return TRUE;
             }
             if (!Dm.truthy(module.can_install_to_rack(user, this)))
@@ -459,12 +460,12 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
             {
                 if (!Dm.truthy(has_core_slot))
                 {
-                    to_chat(user, span_warning(I18n.T("[] has no slots for core modules!", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.has_no_slots_for_core_modules, this)));
                     return TRUE;
                 }
                 if (!Dm.eq(index, 1))
                 {
-                    to_chat(user, span_warning(I18n.T("You can't install a core module in a non-core slot!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_cant_install_a_core_module_in)));
                     return TRUE;
                 }
             }
@@ -472,16 +473,16 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
             {
                 if (Dm.eq(index, 1))
                 {
-                    to_chat(user, span_warning(I18n.T("You can only install core modules in the core slot!")));
+                    to_chat(user, span_warning(I18n.T(Tx.you_can_only_install_core_modules_in)));
                     return TRUE;
                 }
             }
             if (!Dm.truthy(await user.transferItemToLoc(module, this)))
             {
-                to_chat(user, span_warning(I18n.T("You can't seem to insert [] into []!", module.name, this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_seem_to_insert_into, module.name, this)));
                 return TRUE;
             }
-            balloon_alert_to_viewers(I18n.T("inserted slot []", index));
+            balloon_alert_to_viewers(I18n.T(Tx.inserted_slot, index));
             playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
             module.pre_user_install_to_rack(user, this);
             module.log_install(user, this);
@@ -499,7 +500,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
             module.log_uninstall(user, this);
             // calls exited which handles updating laws and such
             await try_put_in_hand(module, user);
-            balloon_alert_to_viewers(I18n.T("removed slot []", index));
+            balloon_alert_to_viewers(I18n.T(Tx.removed_slot, index));
             playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
             return TRUE;
         }
@@ -516,7 +517,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
                 return TRUE;
             if (!Dm.truthy(screwer.tool_start_check(user)))
                 return TRUE;
-            balloon_alert_to_viewers(I18n.T("[]screwing slot []...", Dm.eq(ai_modules[module], MODULE_SCREWED) ? "un" : "", index));
+            balloon_alert_to_viewers(I18n.T(Tx.screwing_slot, Dm.eq(ai_modules[module], MODULE_SCREWED) ? "un" : "", index));
             if (!Dm.truthy(await screwer.use_tool(this, user, 3 * SECONDS, volume: 25)))
                 return TRUE;
             module = ai_modules[index] as obj_item_ai_module;
@@ -541,7 +542,7 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
                 return TRUE;
             if (!Dm.truthy(welder.tool_start_check(user, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED)))
                 return TRUE;
-            balloon_alert_to_viewers(I18n.T("[]welding slot []...", Dm.eq(ai_modules[module], MODULE_WELDED) ? "un" : "", index));
+            balloon_alert_to_viewers(I18n.T(Tx.welding_slot, Dm.eq(ai_modules[module], MODULE_WELDED) ? "un" : "", index));
             if (!Dm.truthy(await welder.use_tool(this, user, 3 * SECONDS, volume: 25, amount: 1)))
                 return TRUE;
             module = ai_modules[index] as obj_item_ai_module;
@@ -795,11 +796,11 @@ public partial class obj_machinery_ai_law_rack_broadcaster : obj_machinery_ai_la
                 return TRUE;
             if (!Dm.truthy(parent_rack.is_operational))
             {
-                balloon_alert(user, I18n.T("failed to unlink!"));
+                balloon_alert(user, I18n.T(Tx.failed_to_unlink));
                 return TRUE;
             }
             parent_rack.unlink_child_law_rack(this);
-            balloon_alert_to_viewers(I18n.T("unlinked from []", parent_rack.name));
+            balloon_alert_to_viewers(I18n.T(Tx.unlinked_from, parent_rack.name));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 50, TRUE);
             return TRUE;
         }
@@ -813,11 +814,11 @@ public partial class obj_machinery_ai_law_rack_broadcaster : obj_machinery_ai_la
                 return TRUE;
             if (!Dm.truthy(parent_rack.is_operational))
             {
-                balloon_alert(user, I18n.T("failed to link!"));
+                balloon_alert(user, I18n.T(Tx.failed_to_link));
                 return TRUE;
             }
             await parent_rack.link_child_law_rack(this);
-            balloon_alert_to_viewers(I18n.T("linked to []", parent_rack.name));
+            balloon_alert_to_viewers(I18n.T(Tx.linked_to, parent_rack.name));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_on.ogg"), 50, TRUE);
             return TRUE;
         }
@@ -1015,7 +1016,7 @@ public partial class obj_machinery_ai_law_rack_base : obj_machinery_ai_law_rack
             if (Dm.truthy(removed_bot))
                 await unlink_silicon(removed_bot as mob_living_silicon);
             Dm.remove(linked_mobs, removed_name);
-            balloon_alert_to_viewers(I18n.T("unlinked silicon"), I18n.T("unlinked []", removed_name));
+            balloon_alert_to_viewers(I18n.T(Tx.unlinked_silicon), I18n.T(Tx.unlinked, removed_name));
             playsound(this, Dm.resource("sound/machines/terminal/terminal_off.ogg"), 50, TRUE);
             return TRUE;
         }
@@ -1038,7 +1039,7 @@ public partial class obj_machinery_ai_law_rack_base : obj_machinery_ai_law_rack
             else if (Dm.truthy(can_link_to(new_bot)))
             {
                 await link_silicon(new_bot);
-                balloon_alert_to_viewers(I18n.T("linked silicon"), I18n.T("linked to []", new_bot.name));
+                balloon_alert_to_viewers(I18n.T(Tx.linked_silicon), I18n.T(Tx.linked_to, new_bot.name));
                 playsound(this, Dm.resource("sound/machines/terminal/terminal_on.ogg"), 50, TRUE);
             }
             return TRUE;
@@ -1112,7 +1113,7 @@ public partial class obj_machinery_ai_law_rack_base : obj_machinery_ai_law_rack
         {
             if (!Dm.truthy(can_link_to(linked)) || !Dm.truthy(await rack_stun(linked)))
                 continue;
-            to_chat(linked, span_userdanger(I18n.T("Rack connection lost. Recalculating directives...")));
+            to_chat(linked, span_userdanger(I18n.T(Tx.rack_connection_lost_recalculating_direc)));
             await unlink_silicon(linked);
         }
     }
@@ -1202,7 +1203,7 @@ public partial class obj_machinery_ai_law_rack_base : obj_machinery_ai_law_rack
         {
             if (!Dm.truthy(await rack_stun(bot)))
                 continue;
-            to_chat(bot, span_userdanger(I18n.T("Rack connection lost. Recalculating directives...")));
+            to_chat(bot, span_userdanger(I18n.T(Tx.rack_connection_lost_recalculating_direc)));
             await unlink_silicon(bot);
         }
         return null;
@@ -1235,7 +1236,7 @@ public partial class obj_machinery_ai_law_rack_base : obj_machinery_ai_law_rack
         foreach ((object link_name, object link_mob) in Dm.pairs(linked_mobs))
         {
             if (link_mob == user)
-                Dm.append(ref dot, span_notice(I18n.T("This is <b>your</b> module rack.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.this_is_your_module_rack)));
         }
         return dot;
     }

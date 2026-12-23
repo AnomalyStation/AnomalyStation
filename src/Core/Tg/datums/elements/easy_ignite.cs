@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_easy_ignite;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_element_easy_ignite : datum_element
     {
         bool delete_after = true;
 
-        igniting.visible_message(span_warning(I18n.T("[] catch[] fire!", igniting, igniting.p_es())), span_warning(I18n.T("You ignite into flames!")));
+        igniting.visible_message(span_warning(I18n.T(Tx.catch_fire, igniting, igniting.p_es())), span_warning(I18n.T(Tx.you_ignite_into_flames)));
         Dm.@new<obj_effect_hotspot>(isturf(igniting) ? igniting : igniting.loc);
 
         if (isturf(igniting))
@@ -132,15 +133,15 @@ public partial class datum_element_easy_ignite : datum_element
         if (Dm.num(tool.get_temperature()) >= required_temp)
         {
             source.visible_message(
-                span_warning(I18n.T("[] ignites [] with []!", user, source, tool)),
-                span_warning(I18n.T("You ignite [] with []!", source, tool)));
+                span_warning(I18n.T(Tx.ignites_with, user, source, tool)),
+                span_warning(I18n.T(Tx.you_ignite_with, source, tool)));
             ignite(source, user);
             return true;
         }
 
         source.visible_message(
-            span_warning(I18n.T("[] tries to ignite [] with []!", user, source, tool)),
-            span_warning(I18n.T("You try to ignite [] with [], but it's not hot enough!", source, tool)));
+            span_warning(I18n.T(Tx.tries_to_ignite_with, user, source, tool)),
+            span_warning(I18n.T(Tx.you_try_to_ignite_with_but_its, source, tool)));
         return false;
     }
 }

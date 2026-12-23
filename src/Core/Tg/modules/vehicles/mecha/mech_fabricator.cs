@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_mecha_mech_fabricator;
 
 namespace Anomaly.Core.Tg;
 
@@ -125,8 +126,8 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Storing up to <b>[]</b> material units.<br>Material consumption at <b>[]%</b>.<br>Build time reduced by <b>[]%</b>.", rmat.local_size, component_coeff * 100, 100 - time_coeff * 100)));
-            Dm.append(ref dot, span_notice(I18n.T("Currently configured to drop printed objects <b>[]</b>.", dir2text(drop_direction))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_storing_up_to, rmat.local_size, component_coeff * 100, 100 - time_coeff * 100)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.currently_configured_to_drop_printed_obj, dir2text(drop_direction))));
         }
         return dot;
     }
@@ -138,14 +139,14 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
             return null;
         if (being_built != null)
         {
-            balloon_alert(user, I18n.T("printing started!"));
+            balloon_alert(user, I18n.T(Tx.printing_started));
             return null;
         }
         float direction = get_dir(this, over_location as atom);
         if (!Dm.truthy(direction))
             return null;
         drop_direction = direction;
-        balloon_alert(user, I18n.T("dropping []", dir2text(drop_direction)));
+        balloon_alert(user, I18n.T(Tx.dropping, dir2text(drop_direction)));
         return null;
     }
 
@@ -169,7 +170,7 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
 
         if (design_delta > 0)
         {
-            await say(I18n.T("Received [] new design[].", design_delta, design_delta == 1 ? "" : "s"));
+            await say(I18n.T(Tx.received_new_design, design_delta, design_delta == 1 ? "" : "s"));
             playsound(this, "sound/machines/beep/twobeep_high.ogg", 50, TRUE);
         }
 
@@ -262,7 +263,7 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
         if (materials == null)
         {
             if (Dm.truthy(verbose))
-                await say(I18n.T("No access to material storage, please contact the quartermaster."));
+                await say(I18n.T(Tx.no_access_to_material_storage_please_con));
             return false;
         }
         if (!rmat.can_use_resource(user_data: user_data))
@@ -270,7 +271,7 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
         if (!await materials.has_materials(D.materials, component_coeff))
         {
             if (Dm.truthy(verbose))
-                await say(I18n.T("Not enough resources. Processing stopped."));
+                await say(I18n.T(Tx.not_enough_resources_processing_stopped));
             return false;
         }
 
@@ -278,7 +279,7 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
         being_built = D;
         build_finish = world.time + get_construction_time_w_coeff(Dm.initial(D.GetType(), (datum_design d) => d.construction_time));
         build_start = world.time;
-        desc = I18n.T("It's building \\a [].", D.name);
+        desc = I18n.T(Tx.its_building, D.name);
 
         return true;
     }
@@ -293,7 +294,7 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
             if (Dm.truthy(exit.density))
                 return TRUE;
 
-            Waiting.NoSleep(say(I18n.T("Obstruction cleared. The fabrication of [] is now complete.", stored_part)));
+            Waiting.NoSleep(say(I18n.T(Tx.obstruction_cleared_the_fabrication_of_i, stored_part)));
             Waiting.NoSleep(stored_part.forceMove(exit));
             stored_part = null;
         }
@@ -341,13 +342,13 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
         turf exit = get_step(this, drop_direction);
         if (Dm.truthy(exit.density))
         {
-            await say(I18n.T("Error! The part outlet is obstructed."));
-            desc = I18n.T("It's trying to dispense the fabricated [], but the part outlet is obstructed.", dispensed_design.name);
+            await say(I18n.T(Tx.error_the_part_outlet_is_obstructed));
+            desc = I18n.T(Tx.its_trying_to_dispense_the_fabricated_bu, dispensed_design.name);
             stored_part = built_part;
             return false;
         }
 
-        await say(I18n.T("The fabrication of [] is now complete.", built_part));
+        await say(I18n.T(Tx.the_fabrication_of_is_now_complete, built_part));
         await built_part.forceMove(exit);
 
         top_job_id += 1;
@@ -609,7 +610,7 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
     {
         if (being_built != null)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is currently processing! Please wait until completion.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_currently_processing_please_wait_unti, this)));
             return NONE;
         }
 
@@ -621,7 +622,7 @@ public partial class obj_machinery_mecha_part_fabricator : obj_machinery
     {
         if (being_built != null)
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is currently processing! Please wait until completion.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_currently_processing_please_wait_unti, this)));
             return NONE;
         }
 

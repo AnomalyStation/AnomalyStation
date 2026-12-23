@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_walking_aid;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,7 +94,7 @@ public partial class datum_component_walking_aid : datum_component
     [SignalHandler]
     public virtual void get_examine_tags(atom source = null, mob user = null, DmList examine_list = null)
     {
-        examine_list["walking-aid"] = I18n.T("It can help lessen the slowdown caused from a missing or injured leg, when held on the same side as the injury.");
+        examine_list["walking-aid"] = I18n.T(Tx.it_can_help_lessen_the_slowdown_caused);
     }
 
     // Updates our leg status when wielded/unwielded a two handed walking aid like a spear

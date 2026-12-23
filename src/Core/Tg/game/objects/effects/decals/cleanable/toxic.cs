@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_decals_cleanable_toxic;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_effect_decal_cleanable_greenglow_waste : obj_effect_dec
         display_message ??= TRUE;
         dissolve_clock ??= DISSOLVE_DURATION;
         if (Dm.truthy(display_message))
-            visible_message(span_warning(I18n.T("\\The [] begins corroding \\the []!", this, get_turf(this))));
+            visible_message(span_warning(I18n.T(Tx.begins_corroding, this, get_turf(this))));
         color = "#ffffffff";
 
         playsound(this, Dm.resource("sound/items/tools/welder.ogg"), 50, TRUE);
@@ -71,7 +72,7 @@ public partial class obj_effect_decal_cleanable_greenglow_waste : obj_effect_dec
             return;
         turf_open splash_floor = splashed_turf as turf_open;
         await splash_floor.ScrapeAway(flags: CHANGETURF_IGNORE_AIR); //Eat away the floor
-        visible_message(span_warning(I18n.T("The waste eats away at the floor, leaving \\the [] behind.", get_turf(this))));
+        visible_message(span_warning(I18n.T(Tx.the_waste_eats_away_at_the_floor, get_turf(this))));
         animate(this, Dm.named("time", 0.5f * SECONDS), Dm.named("color", "#bebebe8e"));
         bubbling_audio?.stop();
         active = TRUE;

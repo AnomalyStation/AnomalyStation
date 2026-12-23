@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots_secbot_secbot;
 
 namespace Anomaly.Core.Tg;
 
@@ -293,23 +294,23 @@ public partial class mob_living_basic_bot_secbot : mob_living_basic_bot
         var target_id = human_target.get_idcard() as obj_item_card_id;
         if (target_id == null)
         {
-            await say(I18n.T("Unable to pay fine: No ID card found."));
+            await say(I18n.T(Tx.unable_to_pay_fine_no_id_card));
             return TRUE;
         }
         datum_bank_account insurance = target_id.registered_account;
         if (insurance == null)
         {
-            await say(I18n.T("Unable to pay fine: No bank account found."));
+            await say(I18n.T(Tx.unable_to_pay_fine_no_bank_account));
             return TRUE;
         }
-        if (!Dm.truthy(insurance.adjust_money(-fair_market_price, I18n.T("Securitron fine"))))
+        if (!Dm.truthy(insurance.adjust_money(-fair_market_price, I18n.T(Tx.securitron_fine))))
         {
-            await say(I18n.T("Unable to pay fine: Not enough funds in account."));
+            await say(I18n.T(Tx.unable_to_pay_fine_not_enough_funds));
             return TRUE;
         }
 
         SSeconomy.get_dep_account(payment_department)?.adjust_money(fair_market_price);
-        await say(I18n.T("Fine paid: Thank you for your compliance. Your account been charged [] [].", fair_market_price, MONEY_NAME));
+        await say(I18n.T(Tx.fine_paid_thank_you_for_your_compliance, fair_market_price, MONEY_NAME));
         return FALSE;
     }
 

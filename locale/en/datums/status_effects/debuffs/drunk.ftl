@@ -1,0 +1,9 @@
+slightly-flushed = { $a1 } { $a2 } slightly flushed.
+flushed = { $a1 } { $a2 } flushed.
+quite-flushed-and-breath-smells-of-alcoh = { $a1 } { $a2 } quite flushed and { $a3 } breath smells of alcohol.
+very-flushed-and-movements-jerky-with-br = { $a1 } { $a2 } very flushed and { $a3 } movements jerky, with breath reeking of alcohol.
+look-like-a-drunken-mess = { $a1 } look{ $a2 } like a drunken mess.
+a-shitfaced-slobbering-wreck = { $a1 } { $a2 } a shitfaced, slobbering wreck.
+maybe-you-should-lie-down-for-a = Maybe you should lie down for a bit...
+you-stumbled-and-fall-over = You stumbled and fall over!
+youre-so-tired-but-you-cant-miss = You're so tired... but you can't miss that shuttle...

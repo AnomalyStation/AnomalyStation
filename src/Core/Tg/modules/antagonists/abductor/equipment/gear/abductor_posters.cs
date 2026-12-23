@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_equipment_gear_abductor_posters;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_structure_sign_poster_abductor : obj_structure_sign_pos
     {
         if (!HAS_MIND_TRAIT(user, TRAIT_ABDUCTOR_KNOWLEDGE))
         {
-            balloon_alert(user, I18n.T("it won't budge!"));
+            balloon_alert(user, I18n.T(Tx.it_wont_budge));
             return;
         }
         await base.tear_poster(user);
@@ -31,7 +32,7 @@ public partial class obj_structure_sign_poster_abductor : obj_structure_sign_pos
     {
         if (tool.toolspeed >= 0.2)
         {
-            balloon_alert(user, I18n.T("tool too weak!"));
+            balloon_alert(user, I18n.T(Tx.tool_too_weak));
             return ITEM_INTERACT_BLOCKING;
         }
         return await base.wirecutter_act(user, tool);

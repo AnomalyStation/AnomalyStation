@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tanks_tank_types;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class obj_item_tank_internals : obj_item_tank
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click the tank to toggle the valve.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_the_tank_to_toggle_the)));
         return dot;
     }
 }
@@ -84,8 +85,8 @@ public partial class obj_item_tank_internals_anesthetic : obj_item_tank_internal
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("A warning is etched into []...", this)));
-        Dm.append(ref dot, span_warning(I18n.T("There is no process in the body that uses N2O, so patients will exhale the N2O... exposing you to it. Make sure to work in a well-ventilated space to avoid sleepy mishaps.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.a_warning_is_etched_into, this)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.there_is_no_process_in_the_body)));
         return dot;
     }
 }

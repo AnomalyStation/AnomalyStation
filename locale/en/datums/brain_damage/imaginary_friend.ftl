@@ -1,0 +1,16 @@
+do-you-want-to-play-as = Do you want to play as { $a1 } { $a2 }?
+imaginary-friend = imaginary friend
+you-are-the-imaginary-friend-of = <b>You are the imaginary friend of { $a1 }!</b>
+you-are-absolutely-loyal-to-your-friend = You are absolutely loyal to your friend, no matter what.
+you-cannot-directly-influence-the-world = You cannot directly influence the world around you, but you can see what { $a1 } cannot.
+imaginary-friend-of = { $a1 } (Imaginary friend of { $a2 })
+you-cannot-send-custom-emotes-banned = You cannot send custom emotes (banned).
+you-cannot-send-ic-messages-muted = You cannot send IC messages (muted).
+show = Show
+become-visible-to-your-owner = Become visible to your owner.
+hide = Hide
+hide-yourself-from-your-owners-sight = Hide yourself from your owner's sight.
+you-have-managed-to-hold-on-as = You have managed to hold on as a figment of the new host's imagination!
+all-hope-is-lost-for-you-but = All hope is lost for you, but at least you may interact with your host. You do not have to be loyal to them.
+you-cannot-directly-influence-the-world-2 = You cannot directly influence the world around you, but you can see what the host cannot.
+text = { $a1 }?

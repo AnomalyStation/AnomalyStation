@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_brain_problems;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_quirk_item_quirk_brainproblems : datum_quirk_item_qui
                 LOCATION_RPOCKET,
                 LOCATION_BACKPACK,
                 LOCATION_HANDS),
-            flavour_text: I18n.T("These will keep you alive until you can secure a supply of medication. Don't rely on them too much!"),
+            flavour_text: I18n.T(Tx.these_will_keep_you_alive_until_you),
             notify_player: TRUE);
     }
 

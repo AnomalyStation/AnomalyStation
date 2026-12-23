@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_fire;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,8 +59,8 @@ public partial class datum_symptom_fire : datum_symptom
             living_mob.ignite_mob(silent: TRUE);
             if (Dm.truthy(living_mob.on_fire)) //check to make sure they actually caught on fire, or if it was prevented cause they were wet.
             {
-                living_mob.visible_message(span_warning(I18n.T("[] catches fire!", living_mob)), ignored_mobs: living_mob);
-                to_chat(living_mob, span_userdanger((advanced_stage ? I18n.T("Your skin erupts into an inferno!") : I18n.T("Your skin bursts into flames!"))));
+                living_mob.visible_message(span_warning(I18n.T(Tx.catches_fire, living_mob)), ignored_mobs: living_mob);
+                to_chat(living_mob, span_userdanger((advanced_stage ? I18n.T(Tx.your_skin_erupts_into_an_inferno) : I18n.T(Tx.your_skin_bursts_into_flames))));
                 await living_mob.emote("scream");
             }
             else if (!Dm.truthy(suppress_warning))
@@ -74,13 +75,13 @@ public partial class datum_symptom_fire : datum_symptom
     public virtual void warn_mob(mob_living living_mob = null)
     {
         if (prob(33.33f))
-            living_mob.show_message(span_hear(I18n.T("You hear a crackling noise.")), type: MSG_AUDIBLE);
+            living_mob.show_message(span_hear(I18n.T(Tx.you_hear_a_crackling_noise)), type: MSG_AUDIBLE);
         else
         {
             if (HAS_TRAIT(living_mob, TRAIT_ANOSMIA)) //Anosmia quirk holder can't smell anything.
-                to_chat(living_mob, span_warning(I18n.T("You feel hot.")));
+                to_chat(living_mob, span_warning(I18n.T(Tx.you_feel_hot)));
             else
-                to_chat(living_mob, span_warning(I18n.T(Dm.str(pick(Dm.list("You feel hot.", "You smell smoke."))))));
+                to_chat(living_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_feel_hot), I18n.T(Tx.you_smell_smoke))))));
         }
     }
 }
@@ -132,30 +133,30 @@ public partial class datum_symptom_alkali : datum_symptom
         if (A.stage == 3)
         {
             if (prob(base_message_chance))
-                to_chat(M, span_warning(I18n.T(Dm.str(pick(Dm.list("Your veins boil.", "You feel hot.", "You smell meat cooking."))))));
+                to_chat(M, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.your_veins_boil), I18n.T(Tx.you_feel_hot), I18n.T(Tx.you_smell_meat_cooking))))));
         }
         else if (A.stage == 4)
         {
             if (M.fire_stacks < 0)
             {
-                M.visible_message(span_warning(I18n.T("[]'s sweat sizzles and pops on contact with water!", M)));
+                M.visible_message(span_warning(I18n.T(Tx.s_sweat_sizzles_and_pops_on_contact, M)));
                 await explosion(M, devastation_range: -1, heavy_impact_range: (-1 + explosion_power), light_impact_range: (2 * explosion_power), explosion_cause: this);
             }
             await Alkali_fire_stage_4(M, A);
             M.ignite_mob();
-            to_chat(M, span_userdanger(I18n.T("Your sweat bursts into flames!")));
+            to_chat(M, span_userdanger(I18n.T(Tx.your_sweat_bursts_into_flames)));
             await M.emote("scream");
         }
         else if (A.stage == 5)
         {
             if (M.fire_stacks < 0)
             {
-                M.visible_message(span_warning(I18n.T("[]'s sweat sizzles and pops on contact with water!", M)));
+                M.visible_message(span_warning(I18n.T(Tx.s_sweat_sizzles_and_pops_on_contact, M)));
                 await explosion(M, devastation_range: -1, heavy_impact_range: (-1 + explosion_power), light_impact_range: (2 * explosion_power), explosion_cause: this);
             }
             await Alkali_fire_stage_5(M, A);
             M.ignite_mob();
-            to_chat(M, span_userdanger(I18n.T("Your skin erupts into an inferno!")));
+            to_chat(M, span_userdanger(I18n.T(Tx.your_skin_erupts_into_an_inferno)));
             await M.emote("scream");
         }
         return dot;

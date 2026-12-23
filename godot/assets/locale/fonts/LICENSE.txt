@@ -1,0 +1,11 @@
+Fallback fonts: the letters that tg's pixel fonts (godot/assets/tg/fonts) lack. A file named FACE.anything.ttf is
+the fallback of the face FACE.ttf first, and of every other face after their own.
+
+Grand9K_Pixel.cyrillic.ttf, Pixellari.cyrillic.ttf, SpessFont.cyrillic.ttf, TinyUnicode.cyrillic.ttf
+  Copied unchanged from BandaStation (https://github.com/ss220club/BandaStation), interface/fonts:
+  Grand9K_Pixel_Rus.ttf, PixCyrillic.ttf, SpessFontRus.ttf, TinyUnicodeRus.ttf. They are the Cyrillic versions
+  BandaStation uses in place of tg's fonts. BandaStation's README puts its assets under Creative Commons
+  Attribution-ShareAlike 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) unless indicated otherwise, and
+  nothing indicates otherwise for these files.
+  The fonts they extend: Grand9K Pixel by Jayvee Enaguas (CC BY 4.0), Pixellari by Zacchary Dempsey-Plante,
+  Spess Font by MTandi for /tg/station, Tiny Unicode by Jakob Riedle (DuffsDevice); see godot/assets/tg/fonts/license.txt.

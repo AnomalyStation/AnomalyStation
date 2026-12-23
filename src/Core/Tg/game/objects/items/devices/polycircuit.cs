@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_polycircuit;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_stack_circuit_stack : obj_item_stack
     // tg: code/game/objects/items/devices/polycircuit.dm:13  Prevents the crafting menu, and tells you how to use it.
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        to_chat(user, span_warning(I18n.T("You can't use [] by itself, you'll have to try and remove one of these circuits by hand... carefully.", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_cant_use_by_itself_youll_have, this)));
         return null;
     }
 
@@ -33,10 +34,10 @@ public partial class obj_item_stack_circuit_stack : obj_item_stack
         {
             if (Dm.truthy(is_zero_amount(delete_if_zero: TRUE)))
                 return null;
-            chosen_circuit = await tgui_input_list(user, I18n.T("Circuit to remove"), I18n.T("Circuit Removal"), Dm.list("airlock", "firelock", "fire alarm", "air alarm", "APC"), chosen_circuit) as string;
+            chosen_circuit = await tgui_input_list(user, I18n.T(Tx.circuit_to_remove), I18n.T(Tx.circuit_removal), Dm.list("airlock", "firelock", "fire alarm", "air alarm", "APC"), chosen_circuit) as string;
             if (chosen_circuit == null)
             {
-                to_chat(user, span_notice(I18n.T("You wisely avoid putting your hands anywhere near [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_wisely_avoid_putting_your_hands_anyw, this)));
                 return null;
             }
             if (Dm.truthy(is_zero_amount(delete_if_zero: TRUE)))
@@ -54,7 +55,7 @@ public partial class obj_item_stack_circuit_stack : obj_item_stack
                 circuit_type = typeof(obj_item_electronics_airalarm);
             else if (Dm.eq(sw__1, "APC"))
                 circuit_type = typeof(obj_item_electronics_apc);
-            to_chat(user, span_notice(I18n.T("You spot your circuit, and carefully attempt to remove it from [], hold still!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_spot_your_circuit_and_carefully_atte, this)));
             if (Dm.truthy(await do_after(user, 3 * SECONDS, target: user)))
             {
                 if (!Dm.truthy(this) || QDELETED(this))//Sanity Check.
@@ -63,14 +64,14 @@ public partial class obj_item_stack_circuit_stack : obj_item_stack
                 await user.put_in_hands(returned_circuit);
                 await use(1);
                 if (!Dm.truthy(amount))
-                    to_chat(user, span_notice(I18n.T("You navigate the sharp edges of circuitry and remove the last board.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_navigate_the_sharp_edges_of_circuitr)));
                 else
-                    to_chat(user, span_notice(I18n.T("You navigate the sharp edges of circuitry and remove a single board from []", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_navigate_the_sharp_edges_of_circuitr_2, this)));
             }
             else
             {
                 await H.apply_damage(15, BRUTE, pick(GLOB.arm_zones));
-                to_chat(user, span_warning(I18n.T("You give yourself a wicked cut on []'s many sharp corners and edges!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_give_yourself_a_wicked_cut_on, this)));
             }
         }
         return null;

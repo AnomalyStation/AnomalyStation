@@ -1,0 +1,14 @@
+washes-away-units-from-the-powder-pile = { $a1 } washes away { $a2 } units from the powder pile. { $a3 } units remain.
+washes-away-units-from-the-puddle-units = { $a1 } washes away { $a2 } units from the puddle. { $a3 } units remain.
+is-empty = { $a1 } is empty!
+is-frozen-solid = { $a1 } is frozen solid.
+you-have-to-remove-your-first = You have to remove your { $a1 } first!
+kneels-down-to-drink-from = { $a1 } kneels down to drink from { $a2 }.
+you-kneel-down-to-drink-from = You kneel down to drink from { $a1 }.
+drinks-from = { $a1 } drinks from { $a2 }.
+you-swallow-a-gulp-of = You swallow a gulp of { $a1 }.
+flicks-about = { $a1 } flicks { $a2 } about.
+flicks-some-of-at = { $a1 } flicks some of { $a2 } at { $a3 }!
+you-dip-your-hand-in = You dip your hand in { $a1 }.
+your-hand-is-full = your hand is full
+it-holds-units = It holds { $a1 } units.

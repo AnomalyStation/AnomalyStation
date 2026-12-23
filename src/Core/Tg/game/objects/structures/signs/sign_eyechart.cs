@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_signs_sign_eyechart;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,23 +28,23 @@ public partial class obj_structure_sign_eyechart : obj_structure_sign
         {
             if (!Dm.truthy(user.is_blind()))
             {
-                Dm.append(ref dot, I18n.T("<hr>You gaze at the wall of symbols, trying to make sense of them..."));
-                Dm.append(ref dot, span_warning(I18n.T("...But you don't actually know what any of them mean.")));
+                Dm.append(ref dot, I18n.T(Tx.you_gaze_at_the_wall_of_symbols));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.but_you_dont_actually_know_what_any)));
             }
             return dot;
         }
 
         if (Dm.truthy(user.is_blind()))
         {
-            Dm.append(ref dot, I18n.T("<hr>You feel the poster."));
-            Dm.append(ref dot, span_notice(I18n.T("Yes, feels like... \"E, P, D...\" Good thing this chart has braille!")));
+            Dm.append(ref dot, I18n.T(Tx.you_feel_the_poster));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.yes_feels_like_e_p_d_good)));
             return dot;
         }
 
         if (!Dm.truthy(user.can_read(this, READING_CHECK_LIGHT, silent: TRUE)))
         {
-            Dm.append(ref dot, I18n.T("<hr>You squint at the chart."));
-            Dm.append(ref dot, span_warning(I18n.T("...But it's too dark to make out anything.")));
+            Dm.append(ref dot, I18n.T(Tx.you_squint_at_the_chart));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.but_its_too_dark_to_make_out)));
             return dot;
         }
 
@@ -61,15 +62,15 @@ public partial class obj_structure_sign_eyechart : obj_structure_sign
             eye_goodness = Dm.max(eye_goodness, little_bad + 1);
         eye_goodness += (Dm.num(get_dist(user, this)) - 2) * 5; // add a modifier based on distance, so closer = "better", further = "worse"
 
-        Dm.append(ref dot, I18n.T("<hr>You read through the chart, for old time's sake."));
+        Dm.append(ref dot, I18n.T(Tx.you_read_through_the_chart_for_old));
         if (eye_goodness <= 0)
-            Dm.append(ref dot, span_notice(I18n.T("\"E, F, P...\" Yep, you can read down to the [] line.", colorblind ? I18n.T("brown - wait, isn't it supposed to be red? -") : I18n.T("red"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.e_f_p_yep_you_can_read, colorblind ? I18n.T(Tx.brown_wait_isnt_it_supposed_to_be) : I18n.T(Tx.red))));
         else if (eye_goodness < little_bad)
-            Dm.append(ref dot, span_notice(I18n.T("\"E, F, P...\" You can make out most of the letters, but it gets a bit difficult past the [] line.", colorblind ? I18n.T("grey - wait, isn't it supposed to be green? -") : I18n.T("green"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.e_f_p_you_can_make_out, colorblind ? I18n.T(Tx.grey_wait_isnt_it_supposed_to_be) : I18n.T(Tx.green))));
         else if (eye_goodness < very_bad)
-            Dm.append(ref dot, span_warning(I18n.T("\"E, F, P..?\" You can make out the big letters, but the smaller ones are a bit of a blur.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.e_f_p_you_can_make_out_2)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("\"E, P, D..?\" You can hardly make out the big letters, let alone the smaller ones.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.e_p_d_you_can_hardly_make)));
         return dot;
     }
 }

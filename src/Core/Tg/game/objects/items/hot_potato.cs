@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_hot_potato;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_item_hot_potato : obj_item
     public virtual async DmTask detonate()
     {
         atom location = loc;
-        location.visible_message(span_userdanger(I18n.T("[] []!", this, Dm.truthy(detonate_explosion) ? "explodes" : "activates")), span_userdanger(I18n.T("[] activates! You've ran out of time!", this)));
+        location.visible_message(span_userdanger(I18n.T(Tx.text, this, Dm.truthy(detonate_explosion) ? "explodes" : "activates")), span_userdanger(I18n.T(Tx.activates_youve_ran_out_of_time, this)));
         if (Dm.truthy(detonate_explosion) && isliving(loc))
         {
             mob_living victim_mob = loc as mob_living;
@@ -70,8 +71,8 @@ public partial class obj_item_hot_potato : obj_item
     {
         if (Dm.truthy(activate(timer, user)))
         {
-            user.visible_message(span_boldwarning(I18n.T("[] squeezes [], which promptly starts to flash red-hot colors!", user, this)), span_boldwarning(I18n.T("You squeeze [], activating its countdown and attachment mechanism!", this)),
-                span_boldwarning(I18n.T("You hear a mechanical click and a loud beeping!")));
+            user.visible_message(span_boldwarning(I18n.T(Tx.squeezes_which_promptly_starts_to_flash, user, this)), span_boldwarning(I18n.T(Tx.you_squeeze_activating_its_countdown_and, this)),
+                span_boldwarning(I18n.T(Tx.you_hear_a_mechanical_click_and_a)));
             return null;
         }
         return await base.attack_self(user, modifiers, __extra);
@@ -103,9 +104,9 @@ public partial class obj_item_hot_potato : obj_item
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(active))
         {
-            dot.Add(span_warning(I18n.T("[] is flashing red-hot! You should probably get rid of it!", this)));
+            dot.Add(span_warning(I18n.T(Tx.is_flashing_red_hot_you_should_probably, this)));
             if (Dm.truthy(show_timer))
-                dot.Add(span_warning(I18n.T("[]'s timer looks to be at []!", this, DisplayTimeText(activation_time - Dm.num(world.time)))));
+                dot.Add(span_warning(I18n.T(Tx.s_timer_looks_to_be_at, this, DisplayTimeText(activation_time - Dm.num(world.time)))));
         }
         return dot;
     }
@@ -115,7 +116,7 @@ public partial class obj_item_hot_potato : obj_item
     {
         await base.equipped__proc(user, slot, initial);
         if (Dm.truthy(active))
-            to_chat(user, span_userdanger(I18n.T("You have a really bad feeling about []!", this)));
+            to_chat(user, span_userdanger(I18n.T(Tx.you_have_a_really_bad_feeling_about, this)));
     }
 
     // tg: code/game/objects/items/hot_potato.dm:101
@@ -134,9 +135,9 @@ public partial class obj_item_hot_potato : obj_item
         if (victim == null || user != loc || victim == user)
             return FALSE;
         if (victim.client == null)
-            to_chat(user, span_boldwarning(I18n.T("[] refuses to attach to a non-sapient creature!", this)));
+            to_chat(user, span_boldwarning(I18n.T(Tx.refuses_to_attach_to_a_non_sapient, this)));
         if (IS_UNCONSCIOUS_OR_CRIT(victim) || !Dm.truthy(victim.usable_legs))
-            to_chat(user, span_boldwarning(I18n.T("[] refuses to attach to someone incapable of using it!", this)));
+            to_chat(user, span_boldwarning(I18n.T(Tx.refuses_to_attach_to_someone_incapable_o, this)));
         await user.temporarilyRemoveItemFromInventory(this, TRUE);
         object dot = FALSE;
         if (!Dm.truthy(await victim.put_in_hands(this)))
@@ -159,13 +160,13 @@ public partial class obj_item_hot_potato : obj_item
         if (Dm.truthy(dot))
         {
             log_combat(user, victim, Dm.text("forced a hot potato with explosive variables ([]-[]/[]/[]/[]/[]) onto", detonate_explosion, detonate_dev_range, detonate_heavy_range, detonate_light_range, detonate_flash_range, detonate_fire_range));
-            user.visible_message(span_userdanger(I18n.T("[] forces [] onto []!", user, this, victim)), span_userdanger(I18n.T("You force [] onto []!", this, victim)), span_boldwarning(I18n.T("You hear a mechanical click and a beep.")));
+            user.visible_message(span_userdanger(I18n.T(Tx.forces_onto, user, this, victim)), span_userdanger(I18n.T(Tx.you_force_onto, this, victim)), span_boldwarning(I18n.T(Tx.you_hear_a_mechanical_click_and_a_2)));
             colorize(null);
         }
         else
         {
             log_combat(user, victim, Dm.text("tried to force a hot potato with explosive variables ([]-[]/[]/[]/[]/[]) onto", detonate_explosion, detonate_dev_range, detonate_heavy_range, detonate_light_range, detonate_flash_range, detonate_fire_range));
-            user.visible_message(span_boldwarning(I18n.T("[] tried to force [] onto [], but it could not attach!", user, this, victim)), span_boldwarning(I18n.T("You try to force [] onto [], but it is unable to attach!", this, victim)), span_boldwarning(I18n.T("You hear a mechanical click and two buzzes.")));
+            user.visible_message(span_boldwarning(I18n.T(Tx.tried_to_force_onto_but_it_could, user, this, victim)), span_boldwarning(I18n.T(Tx.you_try_to_force_onto_but_it, this, victim)), span_boldwarning(I18n.T(Tx.you_hear_a_mechanical_click_and_two)));
             await user.put_in_hands(this);
         }
         return dot;
@@ -199,7 +200,7 @@ public partial class obj_item_hot_potato : obj_item
         if (Dm.truthy(detonate_explosion)) //doesn't send a notification unless it's a genuine, exploding hot potato.
         {
             notify_ghosts(
-                I18n.T("[] has primed a Hot Potato!", user.real_name),
+                I18n.T(Tx.has_primed_a_hot_potato, user.real_name),
                 source: this,
                 header: "Hot Hot Hot!"
             );

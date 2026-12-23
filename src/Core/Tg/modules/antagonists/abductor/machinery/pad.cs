@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_machinery_pad;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class obj_machinery_abductor_pad : obj_machinery_abductor
                 continue;
             await target.forceMove(teleport_target);
             Dm.@new<obj_effect_temp_visual_dir_setting_ninja>(get_turf(target), target.dir);
-            to_chat(target, span_warning(I18n.T("The instability of the warp leaves you disoriented!")));
+            to_chat(target, span_warning(I18n.T(Tx.the_instability_of_the_warp_leaves_you)));
             Waiting.Detach(target.Stun(60));
         }
     }

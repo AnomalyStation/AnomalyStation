@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_disfiguration;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,10 +38,10 @@ public partial class datum_symptom_disfiguration : datum_symptom
         if (disease.stage == 5)
         {
             ADD_TRAIT(head, TRAIT_DISFIGURED, DISEASE_TRAIT);
-            victim.visible_message(span_warning(I18n.T("[]'s face appears to cave in!", victim)), span_notice(I18n.T("You feel your face crumple and cave in!")));
+            victim.visible_message(span_warning(I18n.T(Tx.s_face_appears_to_cave_in, victim)), span_notice(I18n.T(Tx.you_feel_your_face_crumple_and_cave)));
         }
         else
-            victim.visible_message(span_warning(I18n.T("[]'s face begins to contort...", victim)), span_notice(I18n.T("Your face feels wet and malleable...")));
+            victim.visible_message(span_warning(I18n.T(Tx.s_face_begins_to_contort, victim)), span_notice(I18n.T(Tx.your_face_feels_wet_and_malleable)));
         return dot;
     }
 

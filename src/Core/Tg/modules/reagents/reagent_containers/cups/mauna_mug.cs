@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers_cups_mauna_mug;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,12 +36,12 @@ public partial class obj_item_reagent_containers_cup_maunamug : obj_item_reagent
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("The status display reads: Current temperature: <b>[]K</b> Current Charge:[].",
-            ((datum_reagents)reagents).chem_temp, cell != null ? Dm.text("[]%", cell.charge / cell.maxcharge * 100) : I18n.T("No cell found"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_current_tempera,
+            ((datum_reagents)reagents).chem_temp, cell != null ? Dm.text("[]%", cell.charge / cell.maxcharge * 100) : I18n.T(Tx.no_cell_found))));
         if (Dm.truthy(open))
-            Dm.append(ref dot, span_notice(I18n.T("The battery case is open.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_battery_case_is_open)));
         if (cell != null && cell.charge > 0)
-            Dm.append(ref dot, span_notice(I18n.T("<b>Ctrl+Click</b> to toggle the power.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.ctrl_click_to_toggle_the_power)));
         return dot;
     }
 
@@ -65,7 +66,7 @@ public partial class obj_item_reagent_containers_cup_maunamug : obj_item_reagent
         if (holder.chem_temp >= max_temp)
         {
             change_power_status(FALSE);
-            audible_message(span_notice(I18n.T("The Mauna Mug lets out a happy beep and turns off!")));
+            audible_message(span_notice(I18n.T(Tx.the_mauna_mug_lets_out_a_happy)));
             playsound(this, Dm.resource("sound/machines/chime.ogg"), 50);
         }
         return null;
@@ -111,7 +112,7 @@ public partial class obj_item_reagent_containers_cup_maunamug : obj_item_reagent
     {
         object dot = await base.screwdriver_act(user, tool);
         open = Dm.truthy(open) ? FALSE : TRUE;
-        to_chat(user, span_notice(Dm.truthy(open) ? I18n.T("You screw the battery case on [] open .", this) : I18n.T("You screw the battery case on [] closed .", this)));
+        to_chat(user, span_notice(Dm.truthy(open) ? I18n.T(Tx.you_screw_the_battery_case_on_open, this) : I18n.T(Tx.you_screw_the_battery_case_on_closed, this)));
         update_appearance();
         return dot;
     }
@@ -123,18 +124,18 @@ public partial class obj_item_reagent_containers_cup_maunamug : obj_item_reagent
             return await base.item_interaction(user, tool, modifiers, __extra);
         if (!Dm.truthy(open))
         {
-            to_chat(user, span_warning(I18n.T("The battery case must be open to insert a power cell!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_battery_case_must_be_open_to)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (cell != null)
         {
-            to_chat(user, span_warning(I18n.T("There is already a power cell inside!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_power_cell_inside)));
             return ITEM_INTERACT_BLOCKING;
         }
         else if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             return ITEM_INTERACT_BLOCKING;
         cell = (obj_item_stock_parts_power_store)tool;
-        user.visible_message(span_notice(I18n.T("[] inserts a power cell into [].", user, this)), span_notice(I18n.T("You insert the power cell into [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.inserts_a_power_cell_into, user, this)), span_notice(I18n.T(Tx.you_insert_the_power_cell_into, this)));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -146,7 +147,7 @@ public partial class obj_item_reagent_containers_cup_maunamug : obj_item_reagent
         {
             await user.put_in_hands(cell);
             cell = null;
-            to_chat(user, span_notice(I18n.T("You remove the power cell from [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_power_cell_from, this)));
             on = FALSE;
             update_appearance();
             return TRUE;

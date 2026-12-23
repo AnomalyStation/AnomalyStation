@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_portagrav;
 
 namespace Anomaly.Core.Tg;
 
@@ -96,11 +97,11 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("It is [].", Dm.truthy(on) ? I18n.T("on") : I18n.T("off")));
-        Dm.append(ref dot, I18n.T("The charge meter reads: [].", cell_obj != null ? I18n.T("[]%", round(Dm.num(cell_obj.percent()), 1)) : I18n.T("NO CELL")));
-        Dm.append(ref dot, I18n.T("It is[] anchored.", Dm.truthy(anchored) ? "" : I18n.T(" not")));
+        Dm.append(ref dot, I18n.T(Tx.it_is, Dm.truthy(on) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
+        Dm.append(ref dot, I18n.T(Tx.the_charge_meter_reads, cell_obj != null ? I18n.T(Tx.text, round(Dm.num(cell_obj.percent()), 1)) : I18n.T(Tx.no_cell)));
+        Dm.append(ref dot, I18n.T(Tx.it_is_anchored, Dm.truthy(anchored) ? "" : I18n.T(Tx.not)));
         if (in_range(user, this) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("<b>Right-click</b> to toggle [].", Dm.truthy(on) ? I18n.T("off") : I18n.T("on"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.right_click_to_toggle, Dm.truthy(on) ? I18n.T(Tx.off) : I18n.T(Tx.on))));
         return dot;
     }
 
@@ -227,7 +228,7 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
-        visible_message(span_warning(I18n.T("Sparks fly out of []!", this)));
+        visible_message(span_warning(I18n.T(Tx.sparks_fly_out_of, this)));
         if (user != null)
         {
             balloon_alert(user, "unsafe gravity unlocked");

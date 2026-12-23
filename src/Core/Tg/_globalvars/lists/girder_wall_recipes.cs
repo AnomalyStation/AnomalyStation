@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._globalvars_lists_girder_wall_recipes;
 
 namespace Anomaly.Core.Tg;
 
@@ -139,7 +140,7 @@ public static partial class GlobalProcs
                 girder_type: Dm.initial(wall_type, "girder_type"),
                 girder_state: Dm.initial(wall_type, "girder_state"),
                 make_delay: Dm.initial(wall_type, "make_delay"),
-                start_alert: I18n.T("adding plating...")
+                start_alert: I18n.T(Tx.adding_plating)
             );
         }
 
@@ -153,7 +154,7 @@ public static partial class GlobalProcs
                 girder_type: Dm.initial(falsewall_type, "girder_type"),
                 girder_state: GIRDER_DISPLACED,
                 make_delay: 2 * SECONDS,
-                start_alert: I18n.T("concealing entrance...")
+                start_alert: I18n.T(Tx.concealing_entrance)
             );
         }
 
@@ -167,7 +168,7 @@ public static partial class GlobalProcs
                 girder_type: Dm.initial(tram_type, "girder_type"),
                 girder_state: GIRDER_TRAM,
                 make_delay: 4 * SECONDS,
-                start_alert: I18n.T("adding plating...")
+                start_alert: I18n.T(Tx.adding_plating)
             );
         }
 

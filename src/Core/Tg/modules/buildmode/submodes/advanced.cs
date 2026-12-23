@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_advanced;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,14 +20,14 @@ public partial class datum_buildmode_mode_advanced : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Right Mouse Button on buildmode button\n[] -> Left Mouse Button + Alt on turf/obj\n[] -> Left Mouse Button on turf/obj\n[] -> Right Mouse Button\n\nUse the button in the upper left corner to change the direction of built objects.",
-                span_bold(I18n.T("Set object type")), span_bold(I18n.T("Copy object type")), span_bold(I18n.T("Place objects")), span_bold(I18n.T("Delete objects"))))));
+            I18n.T(Tx.right_mouse_button_on_buildmode_button_l,
+                span_bold(I18n.T(Tx.set_object_type)), span_bold(I18n.T(Tx.copy_object_type)), span_bold(I18n.T(Tx.place_objects)), span_bold(I18n.T(Tx.delete_objects))))));
     }
 
     // tg: code/modules/buildmode/submodes/advanced.dm:14
     public override async DmTask change_settings(client c = null)
     {
-        object target_path = await tgui_input_text(c, I18n.T("Enter typepath:"), I18n.T("Typepath"), "/obj/structure/closet");
+        object target_path = await tgui_input_text(c, I18n.T(Tx.enter_typepath), I18n.T(Tx.typepath), "/obj/structure/closet");
         if (target_path == null || bm_gone())
             return;
         objholder = text2path(Dm.str(target_path));
@@ -37,14 +38,14 @@ public partial class datum_buildmode_mode_advanced : datum_buildmode_mode
                 return;
             if (objholder == null)
             {
-                await tgui_alert(usr, I18n.T("No path was selected"));
+                await tgui_alert(usr, I18n.T(Tx.no_path_was_selected));
                 return;
             }
         }
         if (!buildable_type(objholder))
         {
             objholder = null;
-            await tgui_alert(usr, I18n.T("That path is not allowed."));
+            await tgui_alert(usr, I18n.T(Tx.that_path_is_not_allowed));
             return;
         }
         if (bm_gone())
@@ -67,15 +68,15 @@ public partial class datum_buildmode_mode_advanced : datum_buildmode_mode
                 var picked = (atom)@object;
                 if (!buildable_type(picked.GetType()))
                 {
-                    to_chat(c, span_notice(I18n.T("[] is not something that can be built.", Dm.initial(picked, (atom p) => p.name))));
+                    to_chat(c, span_notice(I18n.T(Tx.is_not_something_that_can_be_built, Dm.initial(picked, (atom p) => p.name))));
                     return null;
                 }
                 objholder = picked.GetType();
-                to_chat(c, span_notice(I18n.T("[] ([]) selected.", Dm.initial(picked, (atom p) => p.name), picked.type)));
+                to_chat(c, span_notice(I18n.T(Tx.selected, Dm.initial(picked, (atom p) => p.name), picked.type)));
                 BM.preview_selected_item((Type)objholder);
             }
             else
-                to_chat(c, span_notice(I18n.T("[] is not a turf, object, or mob! Please select again.", Dm.initial(@object as atom, (atom p) => p.name))));
+                to_chat(c, span_notice(I18n.T(Tx.is_not_a_turf_object_or_mob, Dm.initial(@object as atom, (atom p) => p.name))));
         }
         else if (Dm.truthy(left_click))
         {
@@ -107,7 +108,7 @@ public partial class datum_buildmode_mode_advanced : datum_buildmode_mode
                 log_admin(Dm.text("Build Mode: [] modified []'s [] dir to []", key_name(c), A, COORD(A), BM.build_dir));
             }
             else
-                to_chat(c, span_warning(I18n.T("Select object type first.")));
+                to_chat(c, span_warning(I18n.T(Tx.select_object_type_first)));
         }
         else if (Dm.truthy(right_click))
         {

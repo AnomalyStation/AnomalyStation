@@ -1,0 +1,15 @@
+theres-room-for-more-ingredients-or-more = There's room for <b>{ $a1 }</b> more ingredients or <b>{ $a2 }</b> more units of reagents in there.
+inside-you-can-see = Inside, you can see:
+text = &bull; { $a1 } { $a2 }\s
+units-of = &bull; { $a1 } units of { $a2 }
+units-of-unknown-reagents = &bull; { $a1 } units of unknown reagents
+the-contents-of-have-a-temperature-of = The contents of { $a1 } have a temperature of { $a2 }K.
+the-contents-of-are-boiling = The contents of { $a1 } are boiling.
+nothing = Nothing.
+it-is-currently-mixing = It is currently mixing!
+its-full = it's full!
+you-insert-items-into = You insert { $a1 } items into \the { $a2 }.
+too-many-ingredients = too many ingredients!
+cant-add-that = can't add that!
+ingredient-added = ingredient added
+ingredient-removed = ingredient removed

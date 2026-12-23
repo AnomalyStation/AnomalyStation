@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_mod_control;
 
 namespace Anomaly.Core.Tg;
 
@@ -93,7 +94,7 @@ public partial class obj_item_mod_control : obj_item_mod
         atom visible_atom = (atom)wearer ?? this;
         if (wearer != null)
             await clean_up();
-        visible_atom.visible_message(span_bolddanger(I18n.T("[] fall[] apart, completely destroyed!", this, p_s())), vision_distance: COMBAT_MESSAGE_RANGE);
+        visible_atom.visible_message(span_bolddanger(I18n.T(Tx.fall_apart_completely_destroyed, this, p_s())), vision_distance: COMBAT_MESSAGE_RANGE);
         foreach (obj_item_mod_module module in Dm.each_cast<obj_item_mod_module>(modules))
             await uninstall(module);
         if (ai_assistant != null)
@@ -119,33 +120,33 @@ public partial class obj_item_mod_control : obj_item_mod
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(active))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Charge: [].", core != null ? Dm.text("[]%", get_charge_percent()) : I18n.T("No core"))));
-            Dm.append(ref dot, span_notice(I18n.T("Selected module: [].", (selected_module is var or__1 && Dm.truthy(or__1) ? or__1 : (object)I18n.T("None")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.charge, core != null ? Dm.text("[]%", get_charge_percent()) : I18n.T(Tx.no_core))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.selected_module, (selected_module is var or__1 && Dm.truthy(or__1) ? or__1 : (object)I18n.T(Tx.none)))));
         }
         if (!Dm.truthy(open) && !Dm.truthy(active))
         {
             if (wearer == null)
-                Dm.append(ref dot, span_notice(I18n.T("You could equip it to turn it on.")));
-            Dm.append(ref dot, span_notice(I18n.T("You could open the cover with a <b>screwdriver</b>.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_equip_it_to_turn_it)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_open_the_cover_with_a)));
         }
         else if (Dm.truthy(open))
         {
-            Dm.append(ref dot, span_notice(I18n.T("You could close the cover with a <b>screwdriver</b>.")));
-            Dm.append(ref dot, span_notice(I18n.T("You could use <b>modules</b> on it to install them.")));
-            Dm.append(ref dot, span_notice(I18n.T("You could remove modules with a <b>crowbar</b>.")));
-            Dm.append(ref dot, span_notice(I18n.T("You could update the access lock with an <b>ID</b>.")));
-            Dm.append(ref dot, span_notice(I18n.T("You could access the wire panel with a <b>wire tool</b>.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_close_the_cover_with_a)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_use_modules_on_it_to)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_remove_modules_with_a_crowbar)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_update_the_access_lock_with)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_access_the_wire_panel_with)));
             if (core != null)
-                Dm.append(ref dot, span_notice(I18n.T("You could remove [] with a <b>wrench</b>.", core)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_remove_with_a_wrench, core)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("You could use a <b>MOD core</b> on it to install one.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_use_a_mod_core_on)));
             if (ai_assistant == null)
-                Dm.append(ref dot, span_notice(I18n.T("You could install an AI or pAI using their <b>storage card</b>.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_install_an_ai_or_pai)));
             else if (isAI(ai_assistant))
-                Dm.append(ref dot, span_notice(I18n.T("You could remove [] with an <b>intellicard</b>.", ai_assistant)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_remove_with_an_intellicard, ai_assistant)));
         }
-        Dm.append(ref dot, span_notice(I18n.T("You could copy/set link frequency with a <b>multitool</b>.")));
-        Dm.append(ref dot, span_notice(I18n.T("<i>You could examine it more thoroughly...</i>")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_copy_set_link_frequency_with)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_examine_it_more_thoroughly)));
         return dot;
     }
 
@@ -153,7 +154,7 @@ public partial class obj_item_mod_control : obj_item_mod
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        Dm.append(ref dot, I18n.T("<i>[]</i>", extended_desc));
+        Dm.append(ref dot, I18n.T(Tx.text, extended_desc));
         return dot;
     }
 
@@ -239,7 +240,7 @@ public partial class obj_item_mod_control : obj_item_mod
 
         if (Dm.truthy(active))
         {
-            balloon_alert(wearer, I18n.T("unit active!"));
+            balloon_alert(wearer, I18n.T(Tx.unit_active));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, FALSE, SILENCED_SOUND_EXTRARANGE);
             return FALSE;
         }
@@ -248,7 +249,7 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (part.loc != this)
             {
-                balloon_alert(user, I18n.T("parts extended!"));
+                balloon_alert(user, I18n.T(Tx.parts_extended));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, FALSE, SILENCED_SOUND_EXTRARANGE);
                 return FALSE;
             }
@@ -267,18 +268,18 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (core == null)
             {
-                balloon_alert(user, I18n.T("no core!"));
+                balloon_alert(user, I18n.T(Tx.no_core_2));
                 return ITEM_INTERACT_BLOCKING;
             }
-            balloon_alert(user, I18n.T("removing core..."));
+            balloon_alert(user, I18n.T(Tx.removing_core));
             wrench.play_tool_sound(this, 100);
             if (!Dm.truthy(await wrench.use_tool(this, user, 3 * SECONDS)) || !Dm.truthy(open))
             {
-                balloon_alert(user, I18n.T("interrupted!"));
+                balloon_alert(user, I18n.T(Tx.interrupted));
                 return ITEM_INTERACT_BLOCKING;
             }
             wrench.play_tool_sound(this, 100);
-            balloon_alert(user, I18n.T("core removed"));
+            balloon_alert(user, I18n.T(Tx.core_removed));
             await core.forceMove(drop_location() as atom);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -291,26 +292,26 @@ public partial class obj_item_mod_control : obj_item_mod
         obj_item screwdriver = tool;
         if (Dm.truthy(active) || Dm.truthy(activating) || Dm.truthy(ai_controller))
         {
-            balloon_alert(user, I18n.T("unit active!"));
+            balloon_alert(user, I18n.T(Tx.unit_active));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return ITEM_INTERACT_BLOCKING;
         }
-        balloon_alert(user, I18n.T("[] cover...", Dm.truthy(open) ? I18n.T("closing") : I18n.T("opening")));
+        balloon_alert(user, I18n.T(Tx.cover, Dm.truthy(open) ? I18n.T(Tx.closing) : I18n.T(Tx.opening)));
         screwdriver.play_tool_sound(this, 100);
         if (Dm.truthy(await screwdriver.use_tool(this, user, 1 * SECONDS)))
         {
             if (Dm.truthy(active) || Dm.truthy(activating))
             {
-                balloon_alert(user, I18n.T("unit active!"));
+                balloon_alert(user, I18n.T(Tx.unit_active));
                 return ITEM_INTERACT_SUCCESS;
             }
             screwdriver.play_tool_sound(this, 100);
-            balloon_alert(user, I18n.T("cover []", Dm.truthy(open) ? I18n.T("closed") : I18n.T("opened")));
+            balloon_alert(user, I18n.T(Tx.cover_2, Dm.truthy(open) ? I18n.T(Tx.closed) : I18n.T(Tx.opened)));
             open = Dm.not(open);
         }
         else
         {
-            balloon_alert(user, I18n.T("interrupted!"));
+            balloon_alert(user, I18n.T(Tx.interrupted));
         }
         return ITEM_INTERACT_SUCCESS;
     }
@@ -321,13 +322,13 @@ public partial class obj_item_mod_control : obj_item_mod
         obj_item crowbar = tool;
         if (!Dm.truthy(open))
         {
-            balloon_alert(user, I18n.T("cover closed!"));
+            balloon_alert(user, I18n.T(Tx.cover_closed));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            balloon_alert(user, I18n.T("insufficient access!"));
+            balloon_alert(user, I18n.T(Tx.insufficient_access));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return ITEM_INTERACT_BLOCKING;
         }
@@ -345,7 +346,7 @@ public partial class obj_item_mod_control : obj_item_mod
                     continue;
                 Dm.append(ref removable_modules, module);
             }
-            obj_item_mod_module module_to_remove = await tgui_input_list(user, I18n.T("Which module to remove?"), I18n.T("Module Removal"), removable_modules) as obj_item_mod_module;
+            obj_item_mod_module module_to_remove = await tgui_input_list(user, I18n.T(Tx.which_module_to_remove), I18n.T(Tx.module_removal), removable_modules) as obj_item_mod_module;
             if (module_to_remove?.mod == null)
                 return ITEM_INTERACT_BLOCKING;
             await uninstall(module_to_remove);
@@ -354,7 +355,7 @@ public partial class obj_item_mod_control : obj_item_mod
             SEND_SIGNAL(COMSIG_MOD_MODULE_REMOVED, Dm.list(this, user));
             return ITEM_INTERACT_SUCCESS;
         }
-        balloon_alert(user, I18n.T("no modules!"));
+        balloon_alert(user, I18n.T(Tx.no_modules));
         playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
         return ITEM_INTERACT_BLOCKING;
     }
@@ -367,7 +368,7 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (!Dm.truthy(open))
             {
-                balloon_alert(user, I18n.T("cover closed!"));
+                balloon_alert(user, I18n.T(Tx.cover_closed));
                 return NONE; // shoves the card in the storage anyways
             }
             await insert_pai(user, tool as obj_item_pai_card);
@@ -378,7 +379,7 @@ public partial class obj_item_mod_control : obj_item_mod
             obj_item_mod_paint paint_kit = tool as obj_item_mod_paint;
             if (Dm.truthy(active) || Dm.truthy(activating))
             {
-                balloon_alert(user, I18n.T("unit active!"));
+                balloon_alert(user, I18n.T(Tx.unit_active));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK))) // Right click
@@ -404,7 +405,7 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (!Dm.truthy(open))
             {
-                balloon_alert(user, I18n.T("cover closed!"));
+                balloon_alert(user, I18n.T(Tx.cover_closed));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
                 return ITEM_INTERACT_BLOCKING;
             }
@@ -416,19 +417,19 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (!Dm.truthy(open))
             {
-                balloon_alert(user, I18n.T("cover closed!"));
+                balloon_alert(user, I18n.T(Tx.cover_closed));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
                 return ITEM_INTERACT_BLOCKING;
             }
             if (core != null)
             {
-                balloon_alert(user, I18n.T("already has core!"));
+                balloon_alert(user, I18n.T(Tx.already_has_core));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
                 return ITEM_INTERACT_BLOCKING;
             }
             obj_item_mod_core attacking_core = tool as obj_item_mod_core;
             await attacking_core.install(this);
-            balloon_alert(user, I18n.T("core installed"));
+            balloon_alert(user, I18n.T(Tx.core_installed));
             playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE, SILENCED_SOUND_EXTRARANGE);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -472,7 +473,7 @@ public partial class obj_item_mod_control : obj_item_mod
     public override async DmTask<object> emag_act(mob user = null, obj_item_card_emag emag_card = null, params object[] __extra)
     {
         locked = Dm.num(!Dm.truthy(locked));
-        balloon_alert(user, I18n.T("access []", Dm.truthy(locked) ? I18n.T("locked") : I18n.T("unlocked")));
+        balloon_alert(user, I18n.T(Tx.access, Dm.truthy(locked) ? I18n.T(Tx.locked) : I18n.T(Tx.unlocked)));
         return TRUE;
     }
 
@@ -482,13 +483,13 @@ public partial class obj_item_mod_control : obj_item_mod
         object dot = await base.emp_act(severity, __extra);
         if (!Dm.truthy(active) || wearer == null)
             return dot;
-        to_chat(wearer, span_notice(I18n.T("[] electromagnetic pulse detected!", Dm.gt(severity, 1) ? I18n.T("Light") : I18n.T("Strong"))));
+        to_chat(wearer, span_notice(I18n.T(Tx.electromagnetic_pulse_detected, Dm.gt(severity, 1) ? I18n.T(Tx.light) : I18n.T(Tx.strong))));
         if (Dm.truthy(Dm.bitand(dot, EMP_PROTECT_CONTENTS)))
             return dot;
         if (selected_module != null)
             await selected_module.deactivate(display_message: TRUE);
         await wearer.apply_damage(Dm.num(Dm.div(5, severity)), BURN, spread_damage: TRUE);
-        to_chat(wearer, span_danger(I18n.T("You feel [] heat up from the EMP, burning you slightly.", this)));
+        to_chat(wearer, span_danger(I18n.T(Tx.you_feel_heat_up_from_the_emp, this)));
         if (!IS_UNCONSCIOUS(wearer) && prob(10))
             await wearer.emote("scream");
         return dot;
@@ -546,9 +547,9 @@ public partial class obj_item_mod_control : obj_item_mod
         if (Dm.eq(sw__1, "deploy") || Dm.eq(sw__1, "undeploy"))
         {
             owner.visible_message(
-                span_warning(I18n.T("[] tries to [] []'s []...", user, action_key, owner, this)),
-                span_userdanger(I18n.T("[] is trying to [] your []!", user, action_key, this)),
-                blind_message: span_hear(I18n.T("You hear rustling.")),
+                span_warning(I18n.T(Tx.tries_to_s, user, action_key, owner, this)),
+                span_userdanger(I18n.T(Tx.is_trying_to_your, user, action_key, this)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_rustling)),
                 ignored_mobs: user);
             Waiting.Detach(attempt_strip_deploy(owner, user, action_key));
             return COMPONENT_ALT_ACTION_DONE;
@@ -556,9 +557,9 @@ public partial class obj_item_mod_control : obj_item_mod
         else if (Dm.eq(sw__1, "activate_mod") || Dm.eq(sw__1, "deactivate_mod"))
         {
             owner.visible_message(
-                span_warning(I18n.T("[] tries to press []'s []'s power button...", user, owner, this)),
-                span_userdanger(I18n.T("[] is trying to press your []'s power button!", user, this)),
-                blind_message: span_hear(I18n.T("You hear rustling.")),
+                span_warning(I18n.T(Tx.tries_to_press_s_s_power_button, user, owner, this)),
+                span_userdanger(I18n.T(Tx.is_trying_to_press_your_s_power, user, this)),
+                blind_message: span_hear(I18n.T(Tx.you_hear_rustling)),
                 ignored_mobs: user);
             Waiting.Detach(attempt_strip_activate(owner, user));
             return COMPONENT_ALT_ACTION_DONE;
@@ -575,8 +576,8 @@ public partial class obj_item_mod_control : obj_item_mod
         if (!Dm.truthy(await do_after(user, strip_delay, owner)))
             return;
         owner.visible_message(
-            span_warning(I18n.T("[] []s []'s [].", user, message, owner, this)),
-            span_userdanger(I18n.T("[] []s your []!", user, message, this)),
+            span_warning(I18n.T(Tx.s_s, user, message, owner, this)),
+            span_userdanger(I18n.T(Tx.s_your, user, message, this)),
             ignored_mobs: user);
         await quick_deploy(user);
     }
@@ -587,8 +588,8 @@ public partial class obj_item_mod_control : obj_item_mod
         if (!Dm.truthy(await do_after(user, strip_delay, owner)))
             return;
         owner.visible_message(
-            span_warning(I18n.T("[] presses []'s []'s power button.", user, owner, this)),
-            span_userdanger(I18n.T("[] presses your []'s power button!", user, this)),
+            span_warning(I18n.T(Tx.presses_s_s_power_button, user, owner, this)),
+            span_userdanger(I18n.T(Tx.presses_your_s_power_button, user, this)),
             ignored_mobs: user);
         await toggle_activate(user);
     }
@@ -825,7 +826,7 @@ public partial class obj_item_mod_control : obj_item_mod
             {
                 if (user != null)
                 {
-                    balloon_alert(user, I18n.T("incompatible with []!", old_module));
+                    balloon_alert(user, I18n.T(Tx.incompatible_with, old_module));
                     playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
                 }
                 return;
@@ -837,7 +838,7 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (user != null)
             {
-                balloon_alert(user, I18n.T("above complexity max!"));
+                balloon_alert(user, I18n.T(Tx.above_complexity_max));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             }
             return;
@@ -846,7 +847,7 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (user != null)
             {
-                balloon_alert(user, I18n.T("lacking required parts!"));
+                balloon_alert(user, I18n.T(Tx.lacking_required_parts));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             }
             return;
@@ -855,7 +856,7 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (user != null)
             {
-                balloon_alert(user, I18n.T("can't install!"));
+                balloon_alert(user, I18n.T(Tx.cant_install));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             }
             return;
@@ -884,7 +885,7 @@ public partial class obj_item_mod_control : obj_item_mod
         }
         if (user != null)
         {
-            balloon_alert(user, I18n.T("[] added", new_module));
+            balloon_alert(user, I18n.T(Tx.added, new_module));
             playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE, SILENCED_SOUND_EXTRARANGE);
         }
     }
@@ -920,12 +921,12 @@ public partial class obj_item_mod_control : obj_item_mod
     {
         if (!Dm.truthy(Waiting.NoSleep(allowed__proc(user))))
         {
-            balloon_alert(user, I18n.T("insufficient access!"));
+            balloon_alert(user, I18n.T(Tx.insufficient_access));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return;
         }
         req_access = card.access.Copy();
-        balloon_alert(user, I18n.T("access updated"));
+        balloon_alert(user, I18n.T(Tx.access_updated));
     }
 
     // tg: code/modules/mod/mod_control.dm:689
@@ -1037,7 +1038,7 @@ public partial class obj_item_mod_control : obj_item_mod
     // tg: code/modules/mod/mod_control.dm:755
     public virtual async DmTask power_off()
     {
-        balloon_alert(wearer, I18n.T("no power!"));
+        balloon_alert(wearer, I18n.T(Tx.no_power));
         await toggle_activate(wearer, force_deactivate: TRUE);
     }
 
@@ -1118,17 +1119,17 @@ public partial class obj_item_mod_control : obj_item_mod
     {
         if (HAS_TRAIT(this, TRAIT_SPEED_POTIONED))
         {
-            to_chat(user, span_warning(I18n.T("[] has already been coated with red, that's as fast as it'll go!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_already_been_coated_with_red_thats, this)));
             return SPEED_POTION_STOP;
         }
 
         if (Dm.truthy(active))
         {
-            to_chat(user, span_warning(I18n.T("It's too dangerous to smear [] on [] while it's active!", speed_potion, this)));
+            to_chat(user, span_warning(I18n.T(Tx.its_too_dangerous_to_smear_on_while, speed_potion, this)));
             return SPEED_POTION_STOP;
         }
 
-        to_chat(user, span_notice(I18n.T("You slather the red gunk over [], making it faster.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_slather_the_red_gunk_over_making, this)));
         Waiting.NoSleep(set_mod_color(color_transition_filter(COLOR_RED)));
         ADD_TRAIT(this, TRAIT_SPEED_POTIONED, SLIME_POTION_TRAIT);
         Waiting.NoSleep(update_speed());

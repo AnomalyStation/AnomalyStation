@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_twohanded;
 
 namespace Anomaly.Core.Tg;
 
@@ -264,29 +265,29 @@ public partial class datum_component_two_handed : datum_component
         {
             if (HAS_TRAIT(parent, TRAIT_NEEDS_TWO_HANDS))
             {
-                atom_parent.balloon_alert(as_mob, I18n.T("can't wield!"));
+                atom_parent.balloon_alert(as_mob, I18n.T(Tx.cant_wield));
                 await as_mob.dropItemToGround(parent as obj_item, force: TRUE);
             }
             else
-                atom_parent.balloon_alert(as_mob, I18n.T("can't wield with both hands!"));
+                atom_parent.balloon_alert(as_mob, I18n.T(Tx.cant_wield_with_both_hands));
             return COMPONENT_EQUIPPED_FAILED;
         }
         if (Dm.truthy(as_mob.get_inactive_held_item()))
         {
             if (HAS_TRAIT(parent, TRAIT_NEEDS_TWO_HANDS))
             {
-                atom_parent.balloon_alert(as_mob, I18n.T("can't carry in one hand!"));
+                atom_parent.balloon_alert(as_mob, I18n.T(Tx.cant_carry_in_one_hand));
                 await as_mob.dropItemToGround(parent as obj_item, force: TRUE);
             }
             else
-                atom_parent.balloon_alert(as_mob, I18n.T("holding something in other hand!"));
+                atom_parent.balloon_alert(as_mob, I18n.T(Tx.holding_something_in_other_hand));
             return COMPONENT_EQUIPPED_FAILED;
         }
         if (Dm.lt(carbon_user.usable_hands, 2))
         {
             if (HAS_TRAIT(parent, TRAIT_NEEDS_TWO_HANDS))
                 await as_mob.dropItemToGround(parent as obj_item, force: TRUE);
-            atom_parent.balloon_alert(as_mob, I18n.T("not enough hands!"));
+            atom_parent.balloon_alert(as_mob, I18n.T(Tx.not_enough_hands));
             return COMPONENT_EQUIPPED_FAILED;
         }
 
@@ -314,9 +315,9 @@ public partial class datum_component_two_handed : datum_component
         parent_item.update_appearance();
 
         if (iscyborg(user))
-            to_chat(user, span_notice(I18n.T("You dedicate your module to [].", parent)));
+            to_chat(user, span_notice(I18n.T(Tx.you_dedicate_your_module_to, parent)));
         else
-            to_chat(user, span_notice(I18n.T("You grab [] with both hands.", parent)));
+            to_chat(user, span_notice(I18n.T(Tx.you_grab_with_both_hands, parent)));
 
         // Play sound if one is set
         if (Dm.truthy(wieldsound_value))
@@ -393,11 +394,11 @@ public partial class datum_component_two_handed : datum_component
             if (Dm.truthy(show_message))
             {
                 if (iscyborg(user))
-                    to_chat(user, span_notice(I18n.T("You free up your module.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_free_up_your_module)));
                 else if (HAS_TRAIT(parent, TRAIT_NEEDS_TWO_HANDS))
-                    to_chat(user, span_notice(I18n.T("You drop [].", parent)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_drop, parent)));
                 else
-                    to_chat(user, span_notice(I18n.T("You are now carrying [] with one hand.", parent)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_are_now_carrying_with_one_hand, parent)));
             }
         }
 

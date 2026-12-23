@@ -1,0 +1,10 @@
+you-smell-something-great-coming-from = You smell something great coming from { $a1 }.
+you-smell-something-great = You smell something great...
+you-smell-a-burnt-smell-coming-from = You smell a burnt smell coming from { $a1 }.
+you-smell-a-burnt-smell = You smell a burnt smell...
+can-be-into-some = { $a1 } can be { $a2 } into some { $a3 }.
+baked = baked
+can-be-into = { $a1 } can be { $a2 } into \a { $a3 }.
+probably-needs-to-be-baked-a-bit = { $a1 } probably needs to be baked a bit longer!
+seems-to-be-almost-finished-baking = { $a1 } seems to be almost finished baking!
+should-probably-not-be-put-in-the = { $a1 } should probably not be put in the oven.

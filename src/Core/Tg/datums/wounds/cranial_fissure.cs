@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wounds_cranial_fissure;
 
 namespace Anomaly.Core.Tg;
 
@@ -82,8 +83,8 @@ public partial class datum_wound_cranial_fissure : datum_wound
         Waiting.Detach(brain.throw_at(get_step(source_turf, source.dir) as atom, 1, 1));
 
         source.visible_message(
-            span_boldwarning(I18n.T("[]'s brain spills right out of [] head!", source, source.p_their())),
-            span_userdanger(I18n.T("Your brain spills right out of your head!")));
+            span_boldwarning(I18n.T(Tx.s_brain_spills_right_out_of_head, source, source.p_their())),
+            span_userdanger(I18n.T(Tx.your_brain_spills_right_out_of_your)));
     }
 
     // tg: code/datums/wounds/cranial_fissure.dm:86
@@ -101,19 +102,19 @@ public partial class datum_wound_cranial_fissure : datum_wound
         obj_item_organ_eyes eyes = victim.get_organ_by_type(typeof(obj_item_organ_eyes)) as obj_item_organ_eyes;
         if (eyes == null)
         {
-            victim.balloon_alert(user, I18n.T("no eyes to take!"));
+            victim.balloon_alert(user, I18n.T(Tx.no_eyes_to_take));
             return TRUE;
         }
 
         playsound(victim, Dm.resource("sound/items/handling/surgery/organ2.ogg"), 50, TRUE);
-        victim.balloon_alert(user, I18n.T("pulling out eyes..."));
+        victim.balloon_alert(user, I18n.T(Tx.pulling_out_eyes));
         user.visible_message(
-            span_boldwarning(I18n.T("[] reaches inside []'s skull...", user, victim)),
+            span_boldwarning(I18n.T(Tx.reaches_inside_s_skull, user, victim)),
             ignored_mobs: user);
         victim.show_message(
-            span_userdanger(I18n.T("[] starts to pull out your eyes!", victim)),
+            span_userdanger(I18n.T(Tx.starts_to_pull_out_your_eyes, victim)),
             MSG_VISUAL,
-            span_userdanger(I18n.T("An arm reaches inside your brain, and starts pulling on your eyes!")));
+            span_userdanger(I18n.T(Tx.an_arm_reaches_inside_your_brain_and)));
 
         if (!Dm.truthy(await do_after(user, 10 * SECONDS, victim, extra_checks: Dm.@new<datum_callback>(this, nameof(still_has_eyes), eyes))))
             return TRUE;
@@ -125,14 +126,14 @@ public partial class datum_wound_cranial_fissure : datum_wound
 
         playsound(victim, Dm.resource("sound/items/handling/surgery/organ1.ogg"), 75, TRUE);
         user.visible_message(
-            span_boldwarning(I18n.T("[] rips out []'s eyes!", user, victim)),
-            span_boldwarning(I18n.T("You rip out []'s eyes!", victim)),
+            span_boldwarning(I18n.T(Tx.rips_out_s_eyes, user, victim)),
+            span_boldwarning(I18n.T(Tx.you_rip_out_s_eyes, victim)),
             ignored_mobs: victim);
 
         victim.show_message(
-            span_userdanger(I18n.T("[] rips out your eyes!", user)),
+            span_userdanger(I18n.T(Tx.rips_out_your_eyes, user)),
             MSG_VISUAL,
-            span_userdanger(I18n.T("You feel an arm yank from inside your head, as you feel something very important is missing!")));
+            span_userdanger(I18n.T(Tx.you_feel_an_arm_yank_from_inside)));
 
         return TRUE;
     }

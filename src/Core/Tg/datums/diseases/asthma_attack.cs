@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_asthma_attack;
 
 namespace Anomaly.Core.Tg;
 
@@ -106,7 +107,7 @@ public partial class datum_disease_asthma_attack_minor : datum_disease_asthma_at
             return FALSE;
 
         if (SPT_PROB(5, seconds_per_tick))
-            to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T("Mucous runs down the back of your throat."), I18n.T("You swallow excess mucus."))))));
+            to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.mucous_runs_down_the_back_of_your), I18n.T(Tx.you_swallow_excess_mucus))))));
         return dot;
     }
 }
@@ -122,10 +123,10 @@ public partial class datum_disease_asthma_attack_moderate : datum_disease_asthma
             return FALSE;
 
         if (SPT_PROB(15, seconds_per_tick))
-            to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T("Mucous runs down the back of your throat."), I18n.T("You swallow excess mucus."))))));
+            to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.mucous_runs_down_the_back_of_your), I18n.T(Tx.you_swallow_excess_mucus))))));
         if (stage < 4 || !SPT_PROB(10, seconds_per_tick))
             return dot;
-        to_chat(affected_mob, span_warning(I18n.T("You briefly choke on the mucus piling in your throat!")));
+        to_chat(affected_mob, span_warning(I18n.T(Tx.you_briefly_choke_on_the_mucus_piling)));
         affected_mob.losebreath++;
         return dot;
     }
@@ -145,13 +146,13 @@ public partial class datum_disease_asthma_attack_severe : datum_disease_asthma_a
             visibility_flags = Dm.bitand(visibility_flags, Dm.bitnot(HIDDEN_SCANNER)); // revealed
 
         if (SPT_PROB(15, seconds_per_tick))
-            to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T("Mucous runs down the back of your throat."), I18n.T("You swallow excess mucus."))))));
+            to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.mucous_runs_down_the_back_of_your), I18n.T(Tx.you_swallow_excess_mucus))))));
         else if (SPT_PROB(20, seconds_per_tick))
             await affected_mob.emote("cough");
 
         if (stage < 4 || !SPT_PROB(15, seconds_per_tick))
             return dot;
-        to_chat(affected_mob, span_warning(I18n.T("You briefly choke on the mucus piling in your throat!")));
+        to_chat(affected_mob, span_warning(I18n.T(Tx.you_briefly_choke_on_the_mucus_piling)));
         affected_mob.losebreath++;
         return dot;
     }
@@ -170,13 +171,13 @@ public partial class datum_disease_asthma_attack_critical : datum_disease_asthma
         if (stage < 5)
         {
             if (SPT_PROB(75, seconds_per_tick))
-                to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T("Mucous runs down the back of your throat."), I18n.T("You swallow excess mucus."))))));
+                to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.mucous_runs_down_the_back_of_your), I18n.T(Tx.you_swallow_excess_mucus))))));
         }
 
         float wheeze_chance = 0;
         if (!Dm.truthy(warned_user) && stage >= 5)
         {
-            to_chat(affected_mob, span_userdanger(I18n.T("You feel like your lungs are filling with fluid! It's getting incredibly hard to breathe!")));
+            to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_feel_like_your_lungs_are_filling)));
             warned_user = TRUE;
         }
 
@@ -203,7 +204,7 @@ public partial class datum_disease_asthma_attack_critical : datum_disease_asthma
                 if (!Dm.truthy(max_stage_reached))
                 {
                     max_stage_reached = TRUE;
-                    to_chat(affected_mob, span_userdanger(I18n.T("You feel your windpipe squeeze shut!")));
+                    to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_feel_your_windpipe_squeeze_shut)));
                 }
                 wheeze_chance = 0;
                 if (SPT_PROB(10, seconds_per_tick))
@@ -218,7 +219,7 @@ public partial class datum_disease_asthma_attack_critical : datum_disease_asthma
 
         if (stage < 4 || !SPT_PROB(15, seconds_per_tick))
             return dot;
-        to_chat(affected_mob, span_warning(I18n.T("You briefly choke on the mucus piling in your throat!")));
+        to_chat(affected_mob, span_warning(I18n.T(Tx.you_briefly_choke_on_the_mucus_piling)));
         affected_mob.losebreath++;
         return dot;
     }

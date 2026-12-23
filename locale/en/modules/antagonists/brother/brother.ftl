@@ -1,0 +1,14 @@
+the-syndicate-have-higher-expectations-f = The Syndicate have higher expectations from you than others. They have granted you an extra flash to convert one other person.
+in-critical = in critical!
+unconscious = unconscious!
+mind-is-vacant = { $a1 } mind is vacant!
+thats-your-target = that's your target!
+loyal-to-someone-else = { $a1 } loyal to someone else!
+resist = { $a1 } resist{ $a2 }!
+failed = failed!
+converted = converted
+you-are-a-blood-brother = You are a Blood Brother.
+is-no-longer-your-brother = { $a1 } is no longer your brother!
+text = { $a1 }
+has-been-converted-to-aid-you-as = { $a1 } has been converted to aid you as your brother!
+you-cannot-recruit-any-more-brothers = You cannot recruit any more brothers.

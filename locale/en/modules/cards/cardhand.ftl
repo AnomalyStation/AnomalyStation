@@ -1,0 +1,14 @@
+is-slitting-wrists-with-it-looks-like = { $a1 } is slitting { $a2 } wrists with \the { $a3 }! It looks like { $a4 } { $a5 } a crummy hand!
+there-are-cards = There are { $a1 } cards.
+the-hand-contains-a = The hand contains a: { $a1 }
+you-scan-the-cardhand-with-your-x = You scan the cardhand with your x-ray vision and there is a: { $a1 }
+there-is-a-mark-on-the-corner = There is a { $a1 } mark on the corner of a card in the cardhand!
+checks-cards = { $a1 } checks { $a2 } cards.
+deal-card = Deal card
+deal-card-faceup = Deal card faceup
+recycle-cards = Recycle cards
+combine-cards = Combine cards
+combine-cards-faceup = Combine cards faceup
+puts-card-in-deck = puts card in deck
+is-stacked-too-high = \The { $a1 } is stacked too high!
+you-cant-hold-any-more-cards-in = You can't hold any more cards in your hand!

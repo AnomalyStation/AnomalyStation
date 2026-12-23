@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts._onclick_hud_screen_objects_pai;
 
 namespace Anomaly.Core.Tg;
 
@@ -15,7 +16,7 @@ namespace Anomaly.Core.Tg;
 public partial class atom_movable_screen_pai : atom_movable_screen
 {
     // tg: code/_onclick/hud/screen_objects/pai.dm:1
-    public static string PAI_MISSING_SOFTWARE_MESSAGE => span_warning(I18n.T("You must download the required software to use this."));
+    public static string PAI_MISSING_SOFTWARE_MESSAGE => span_warning(I18n.T(Tx.you_must_download_the_required_software));
 
     // tg: code/_onclick/hud/screen_objects/pai.dm:8
     public override async DmTask<object> Click(object location = null, object control = null, object @params = null)

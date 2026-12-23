@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.GlobalProcs;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_grand_ritual_finales_immortality;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class datum_grand_finale_immortality : datum_grand_finale
         {
             Dm.@new<obj_effect_temp_visual_immortality_pulse>(get_turf(living));
             if (living.mind != null)
-                to_chat(living, span_notice(I18n.T("You feel <b>extremely</b> healthy.")));
+                to_chat(living, span_notice(I18n.T(Tx.you_feel_extremely_healthy)));
         }
         RegisterSignal(SSdcs, COMSIG_GLOB_MOB_DEATH, nameof(something_died));
         return DmTask.CompletedTask;
@@ -52,7 +53,7 @@ public partial class datum_grand_finale_immortality : datum_grand_finale
         }
         var mind = HAS_TRAIT(died, TRAIT_SUICIDED) ? null : died.mind;
         if (mind != null)
-            to_chat(died, span_boldnotice(I18n.T("Your spirit surges! You will return to life in [].", DisplayTimeText(60 * SECONDS))));
+            to_chat(died, span_boldnotice(I18n.T(Tx.your_spirit_surges_you_will_return_to, DisplayTimeText(60 * SECONDS))));
         animate(died, Dm.named("alpha", died.alpha), Dm.named("time", 10 * SECONDS / 2), Dm.named("flags", ANIMATION_PARALLEL));
         animate(Dm.named("alpha", 0), Dm.named("time", 10 * SECONDS / 2), Dm.named("easing", (int)SINE_EASING | (int)EASE_IN));
         _addtimer(Dm.@new<datum_callback>(this, nameof(reverse_death), died, mind, location, died.type, profile), 10 * SECONDS, TIMER_DELETE_ME);
@@ -136,7 +137,7 @@ public partial class obj_effect_spectre_of_resurrection : obj_effect
         stored_corpse = body;
         dead_mind = mind;
         await stored_corpse.forceMove(this);
-        name = I18n.T("spectre of []", stored_corpse);
+        name = I18n.T(Tx.spectre_of, stored_corpse);
         setup_icon(body);
         RegisterSignal(stored_corpse, COMSIG_LIVING_REVIVE, nameof(on_corpse_revived));
         RegisterSignal(stored_corpse, COMSIG_QDELETING, nameof(on_corpse_deleted));
@@ -194,7 +195,7 @@ public partial class obj_effect_spectre_of_resurrection : obj_effect
     {
         if (stored_corpse == null)
             return;
-        visible_message(span_boldnotice(I18n.T("[] suddenly shudders to life!", stored_corpse)));
+        visible_message(span_boldnotice(I18n.T(Tx.suddenly_shudders_to_life, stored_corpse)));
         stored_corpse.remove_traits(Dm.list(TRAIT_NO_TELEPORT, TRAIT_AI_PAUSED), MAGIC_TRAIT);
         stored_corpse.remove_status_effect(typeof(datum_status_effect_grouped_stasis), MAGIC_TRAIT);
         await stored_corpse.forceMove(loc);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_radio_encryptionkey;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_encryptionkey : obj_item
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(LAZYLEN(channels)) && !Dm.truthy(Dm.bitand(special_channels, RADIO_SPECIAL_BINARY)) && !Dm.truthy(LAZYLEN(language_data)))
         {
-            Dm.append(ref dot, span_warning(I18n.T("Has no special codes in it. You should probably tell a coder!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.has_no_special_codes_in_it_you)));
             return dot;
         }
 
@@ -33,7 +34,7 @@ public partial class obj_item_encryptionkey : obj_item
             Dm.append(ref examine_text_list, Dm.text("[] - []", GLOB.channel_tokens[MODE_BINARY], MODE_BINARY));
 
         if (Dm.truthy(length(examine_text_list)))
-            Dm.append(ref dot, span_notice(I18n.T("It can access the following channels; [].", jointext(examine_text_list, ", "))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_access_the_following_channels, jointext(examine_text_list, ", "))));
 
         DmList language_text_list = Dm.list();
         foreach (object lang in Dm.each(language_data))
@@ -50,7 +51,7 @@ public partial class obj_item_encryptionkey : obj_item
         }
 
         if (Dm.truthy(length(language_text_list)))
-            Dm.append(ref dot, span_notice(I18n.T("It can translate the following languages; [].", jointext(language_text_list, ", "))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_translate_the_following_languages, jointext(language_text_list, ", "))));
         return dot;
     }
 }

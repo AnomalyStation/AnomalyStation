@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_raptor__raptor;
 
 namespace Anomaly.Core.Tg;
 
@@ -160,15 +161,15 @@ public partial class mob_living_basic_raptor : mob_living_basic
         // switch (health / maxHealth): BYOND takes the first range that holds the value, both ends included
         float ratio = health / maxHealth;
         if (ratio >= 0 && ratio <= 0.2f)
-            Dm.append(ref dot, span_italics(span_bolddanger(I18n.T("[] [] gruesomly wounded, barely staying up on [] feet!", p_They(), p_are(), p_their()))));
+            Dm.append(ref dot, span_italics(span_bolddanger(I18n.T(Tx.gruesomly_wounded_barely_staying_up_on_f, p_They(), p_are(), p_their()))));
         else if (ratio >= 0.2f && ratio <= 0.4f)
-            Dm.append(ref dot, span_danger(I18n.T("[] [] heavy injuries and open wounds all around [] body!", p_They(), p_have(), p_their())));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.heavy_injuries_and_open_wounds_all_aroun, p_They(), p_have(), p_their())));
         else if (ratio >= 0.4f && ratio <= 0.6f)
-            Dm.append(ref dot, span_warning(I18n.T("[] [] noticeably hurt, limping from [] cuts and bruises.", p_They(), p_are(), p_their())));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.noticeably_hurt_limping_from_cuts_and_br, p_They(), p_are(), p_their())));
         else if (ratio >= 0.6f && ratio <= 0.8f)
-            Dm.append(ref dot, span_warning(I18n.T("[] [] visibly injured, a few bruises and cuts showing between [] feathers.", p_They(), p_are(), p_their())));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.visibly_injured_a_few_bruises_and_cuts, p_They(), p_are(), p_their())));
         else if (ratio >= 0.8f && ratio <= 0.999f)
-            Dm.append(ref dot, span_notice(I18n.T("[] [] a few minor bruises and scratches.", p_They(), p_have())));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_few_minor_bruises_and_scratches, p_They(), p_have())));
         return dot;
     }
 

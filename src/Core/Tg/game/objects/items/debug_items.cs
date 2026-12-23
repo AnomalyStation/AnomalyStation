@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_debug_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class obj_item_debug_human_spawner : obj_item_debug
         if (!Dm.truthy(user.client))
             return dot;
         // DEVIATION(DV532): input("Select a species", "Human Spawner", null) in sortTim(...) is tgui's list prompt (as DV217)
-        object choice = await tgui_input_list(user, I18n.T("Select a species"), I18n.T("Human Spawner"), sortTim(GLOB.species_list, "/proc/" + nameof(GlobalProcs.cmp_text_asc)) as DmList);
+        object choice = await tgui_input_list(user, I18n.T(Tx.select_a_species), I18n.T(Tx.human_spawner), sortTim(GLOB.species_list, "/proc/" + nameof(GlobalProcs.cmp_text_asc)) as DmList);
         selected_species = GLOB.species_list[choice] as Type;
         return dot;
     }
@@ -60,7 +61,7 @@ public partial class obj_item_debug_omnitool : obj_item_debug
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T(" The mode is: []", tool_behaviour));
+        Dm.append(ref dot, I18n.T(Tx.the_mode_is, tool_behaviour));
         return dot;
     }
 
@@ -103,10 +104,10 @@ public partial class obj_item_debug_omnitool_item_spawner : obj_item_debug_omnit
     {
         if (!Dm.truthy(user) || !Dm.truthy(user.client))
             return null;
-        Type path = text2path((string)await tgui_input_text(user, I18n.T("Insert an item typepath to spawn"), I18n.T("ADMINS ONLY. FUCK AROUND AND FIND OUT.")));
+        Type path = text2path((string)await tgui_input_text(user, I18n.T(Tx.insert_an_item_typepath_to_spawn), I18n.T(Tx.admins_only_fuck_around_and_find_out)));
         if (path == null)
             return null;
-        object choice = await tgui_alert(user, I18n.T("Subtypes only?"), null, Dm.list(I18n.T("Yes"), I18n.T("No")));
+        object choice = await tgui_alert(user, I18n.T(Tx.subtypes_only), null, Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
         if (!Dm.truthy(choice))
             return null;
         if (!Dm.truthy(user.client.holder))
@@ -114,15 +115,15 @@ public partial class obj_item_debug_omnitool_item_spawner : obj_item_debug_omnit
             if (!isliving(user))
                 return null;
             mob_living living_user = user as mob_living;
-            to_chat(user, span_warning(I18n.T("As you try to use [], you hear strange tearing sounds, as if the coder gods were attempting to reach out and choke you themselves.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.as_you_try_to_use_you_hear, this)));
             playsound(this, Dm.resource("sound/effects/dimensional_rend.ogg"));
             await sleep(4 * SECONDS);
-            object confirmation = await tgui_alert(user, I18n.T("Are you certain you want to do that?"), I18n.T("Admins Only. Last Chance."), Dm.list(I18n.T("Yes"), I18n.T("No")));
-            if (!Dm.truthy(confirmation) || Dm.eq(confirmation, I18n.T("No")))
+            object confirmation = await tgui_alert(user, I18n.T(Tx.are_you_certain_you_want_to_do), I18n.T(Tx.admins_only_last_chance), Dm.list(I18n.T(Tx.yes), I18n.T(Tx.no)));
+            if (!Dm.truthy(confirmation) || Dm.eq(confirmation, I18n.T(Tx.no)))
                 return null;
             if (!Dm.truthy(user.client.holder)) //safety if the admin readmined to save their ass lol.
             {
-                to_chat(user, span_reallybig(I18n.T("You shouldn't have done that...")));
+                to_chat(user, span_reallybig(I18n.T(Tx.you_shouldnt_have_done_that)));
                 playsound(this, Dm.resource("sound/mobs/non-humanoids/cyborg/borg_deathsound.ogg"));
                 await sleep(3 * SECONDS);
                 living_user.investigate_log(Dm.text("has been gibbed by [].", this), INVESTIGATE_DEATHS);
@@ -131,7 +132,7 @@ public partial class obj_item_debug_omnitool_item_spawner : obj_item_debug_omnit
             }
         }
         turf loc_turf = get_turf(this) as turf;
-        foreach (object spawn_atom in Dm.each(Dm.eq(choice, I18n.T("No")) ? typesof(path) : subtypesof(path)))
+        foreach (object spawn_atom in Dm.each(Dm.eq(choice, I18n.T(Tx.no)) ? typesof(path) : subtypesof(path)))
             Dm.@new((Type)spawn_atom, loc_turf);
         return null;
     }

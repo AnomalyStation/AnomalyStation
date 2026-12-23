@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_soul_stealer;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,15 +61,15 @@ public partial class datum_component_soul_stealer : datum_component
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        examine_list.Add(span_notice(I18n.T("It will steal the soul of anyone it defeats in battle.")));
+        examine_list.Add(span_notice(I18n.T(Tx.it_will_steal_the_soul_of_anyone)));
 
         float num_souls = Dm.length(soulstones);
         if (num_souls == 0)
-            examine_list.Add(span_notice(I18n.T("It has not consumed any souls yet.")));
+            examine_list.Add(span_notice(I18n.T(Tx.it_has_not_consumed_any_souls_yet)));
         else if (num_souls >= 1 && num_souls <= 9)
-            examine_list.Add(span_notice(I18n.T("There are <b>[]</b> souls trapped within it.", num_souls)));
+            examine_list.Add(span_notice(I18n.T(Tx.there_are_souls_trapped_within_it, num_souls)));
         else if (num_souls >= 10)
-            examine_list.Add(span_notice(I18n.T("A staggering <b>[]</b> souls have been claimed by it! And it hungers for more!", num_souls)));
+            examine_list.Add(span_notice(I18n.T(Tx.a_staggering_souls_have_been_claimed_by, num_souls)));
     }
 
     // tg: code/datums/components/soul_stealer.dm:45

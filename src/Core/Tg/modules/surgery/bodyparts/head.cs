@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_bodyparts_head;
 
 namespace Anomaly.Core.Tg;
 
@@ -215,31 +216,31 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
         object shown_name = get_face_name();
         obj_item_organ_brain brain = Dm.locate_type(typeof(obj_item_organ_brain), this) as obj_item_organ_brain;
         if (brain == null)
-            Dm.append(ref dot, span_info(I18n.T("The brain has been removed from [].", this)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.the_brain_has_been_removed_from, this)));
         else if (Dm.truthy(brain.suicided) || (brain.brainmob != null && HAS_TRAIT(brain.brainmob, TRAIT_SUICIDED)))
-            Dm.append(ref dot, span_info(I18n.T("There's a miserable expression on []'s face; they must have really hated life. There's no hope of recovery.", shown_name)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.theres_a_miserable_expression_on_s_face, shown_name)));
         else if (brain.brainmob != null)
         {
             if (brain.brainmob?.health <= brain.brainmob?.dead_threshold)
-                Dm.append(ref dot, span_info(I18n.T("It's leaking some kind of... clear fluid? The brain inside must be in pretty bad shape.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.its_leaking_some_kind_of_clear_fluid)));
             if (Dm.truthy(brain.brainmob.key) || Dm.truthy(brain.brainmob.get_ghost(FALSE, TRUE)))
-                Dm.append(ref dot, span_info(I18n.T("Its muscles are twitching slightly... It seems to have some life still in it.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.its_muscles_are_twitching_slightly_it_se)));
             else
-                Dm.append(ref dot, span_info(I18n.T("It's completely lifeless. Perhaps there'll be a chance for them later.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.its_completely_lifeless_perhaps_therell)));
         }
         else if (Dm.truthy(brain?.decoy_override))
-            Dm.append(ref dot, span_info(I18n.T("It's completely lifeless. Perhaps there'll be a chance for them later.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_completely_lifeless_perhaps_therell)));
         else
-            Dm.append(ref dot, span_info(I18n.T("It's completely lifeless.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_completely_lifeless)));
 
         if (Dm.locate_type(typeof(obj_item_organ_eyes), this) == null)
-            Dm.append(ref dot, span_info(I18n.T("[]'s eyes have been removed.", shown_name)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.s_eyes_have_been_removed, shown_name)));
 
         if (Dm.locate_type(typeof(obj_item_organ_ears), this) == null)
-            Dm.append(ref dot, span_info(I18n.T("[]'s ears have been removed.", shown_name)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.s_ears_have_been_removed, shown_name)));
 
         if (Dm.locate_type(typeof(obj_item_organ_tongue), this) == null)
-            Dm.append(ref dot, span_info(I18n.T("[]'s tongue has been removed.", shown_name)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.s_tongue_has_been_removed, shown_name)));
         return dot;
     }
 
@@ -267,11 +268,11 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
     public override async DmTask drop_organs(mob user = null, object violent_removal = null)
     {
         if (user != null)
-            user.visible_message(span_warning(I18n.T("[] saws [] open and pulls out a brain!", user, this)), span_notice(I18n.T("You saw [] open and pull out a brain.", this)));
+            user.visible_message(span_warning(I18n.T(Tx.saws_open_and_pulls_out_a_brain, user, this)), span_notice(I18n.T(Tx.you_saw_open_and_pull_out_a, this)));
         obj_item_organ_brain brain = Dm.locate<obj_item_organ_brain>(this);
         if (brain != null && Dm.truthy(violent_removal) && prob(90)) //ghetto surgery can damage the brain.
         {
-            to_chat(user, span_warning(I18n.T("[] was damaged in the process!", brain)));
+            to_chat(user, span_warning(I18n.T(Tx.was_damaged_in_the_process, brain)));
             await brain.set_organ_damage(brain.maxHealth);
         }
         await base.drop_organs(user, violent_removal);
@@ -368,6 +369,6 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
     // tg: code/modules/surgery/bodyparts/head.dm:195
     public override object get_voice(float? add_id_name = null)
     {
-        return I18n.T("The head of []", get_face_name());
+        return I18n.T(Tx.the_head_of, get_face_name());
     }
 }

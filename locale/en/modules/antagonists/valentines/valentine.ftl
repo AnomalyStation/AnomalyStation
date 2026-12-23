@@ -1,0 +1,11 @@
+protect-your-date-all-other-laws-still = Protect your date, { $a1 }. All other laws still apply in situations not pertaining to your date.
+be-a-good-wingman-for-your-master = Be a good wingman for your master AI. Assist them in protecting { $a1 } date, { $a2 }.
+protect-your-date-all-other-laws-still-2 = Protect your date, { $a1 }. All other laws still apply in situations not relating to your date.
+youre-on-a-date-with-protect-at = You're on a date with { $a1 }! Protect { $a2 } at all costs. This takes priority over all other loyalties.
+had-no-date = { $a1 } had no date!
+and-had-a-successful-date = { $a1 } and { $a2 } had a successful date!
+failed-to-protect-date = { $a1 } failed to protect { $a2 }, { $a3 } date!
+and-both-failed-to-protect-each-other = { $a1 } and { $a2 } both failed to protect each other on their date!
+was-a-third-wheel-but-protected = { $a1 } was a third wheel, but protected { $a2 }!
+was-a-third-wheel-but-failed-to = { $a1 } was a third wheel, but failed to protect { $a2 }!
+protect-your-date = Protect { $a1 }, your date.

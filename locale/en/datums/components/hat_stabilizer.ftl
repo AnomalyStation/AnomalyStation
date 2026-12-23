@@ -1,0 +1,11 @@
+goes-flying-off-s-head = { $a1 } goes flying off { $a2 }'s head!
+theres-placed-on = There's \a { $a1 } { $a2 } placed on { $a3 }.
+loosely = loosely
+theres-nothing-placed-on-yet = There's nothing placed on { $a1 }. Yet.
+hat-already-attached = hat already attached!
+invalid-hat = invalid hat!
+hat-attached = hat attached
+hat-removed = hat removed
+the-hat-falls-to-the-floor = the hat falls to the floor!
+remove-hat = Remove hat
+attach-hat = Attach hat

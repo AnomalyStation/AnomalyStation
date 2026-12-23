@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_body;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class datum_mutation_epilepsy : datum_mutation
     {
         if (IS_UNCONSCIOUS_OR_CRIT(owner))
             return;
-        owner.visible_message(span_danger(I18n.T("[] starts having a seizure!", owner)), span_userdanger(I18n.T("You have a seizure!")));
+        owner.visible_message(span_danger(I18n.T(Tx.starts_having_a_seizure, owner)), span_userdanger(I18n.T(Tx.you_have_a_seizure)));
         await owner.Unconscious(200 * GET_MUTATION_POWER(this));
         await owner.set_jitter(2000 * SECONDS * GET_MUTATION_POWER(this)); //yes this number looks crazy but the jitter animations are amplified based on the duration.
         await owner.add_mood_event("epilepsy", typeof(datum_mood_event_epilepsy));
@@ -163,7 +164,7 @@ public partial class datum_mutation_dwarfism : datum_mutation
             return dot;
         ADD_TRAIT(owner, TRAIT_DWARF, GENETIC_MUTATION);
         await owner.update_mob_height(); // DEVIATION(DV931): a dwarf already has TRAIT_DWARF (no trait signal), and goes shorter still
-        owner.visible_message(span_danger(I18n.T("[] suddenly shrinks!", owner)), span_notice(I18n.T("Everything around you seems to grow..")));
+        owner.visible_message(span_danger(I18n.T(Tx.suddenly_shrinks, owner)), span_notice(I18n.T(Tx.everything_around_you_seems_to_grow)));
         return dot;
     }
 
@@ -174,7 +175,7 @@ public partial class datum_mutation_dwarfism : datum_mutation
             return null;
         REMOVE_TRAIT(owner, TRAIT_DWARF, GENETIC_MUTATION);
         await owner.update_mob_height(); // DEVIATION(DV931): a dwarf keeps TRAIT_DWARF from his species (no trait signal): back to dwarf height
-        owner.visible_message(span_danger(I18n.T("[] suddenly grows!", owner)), span_notice(I18n.T("Everything around you seems to shrink..")));
+        owner.visible_message(span_danger(I18n.T(Tx.suddenly_grows, owner)), span_notice(I18n.T(Tx.everything_around_you_seems_to_shrink)));
         return null;
     }
 }
@@ -189,7 +190,7 @@ public partial class datum_mutation_acromegaly : datum_mutation
         if (!Dm.truthy(dot))
             return dot;
         ADD_TRAIT(owner, TRAIT_TOO_TALL, GENETIC_MUTATION);
-        owner.visible_message(span_danger(I18n.T("[] suddenly grows tall!", owner)), span_notice(I18n.T("You feel a small strange urge to fight small men with slingshots. Or maybe play some basketball.")));
+        owner.visible_message(span_danger(I18n.T(Tx.suddenly_grows_tall, owner)), span_notice(I18n.T(Tx.you_feel_a_small_strange_urge_to)));
         RegisterSignal(owner, COMSIG_MOVABLE_MOVED, nameof(head_bonk));
         await owner.regenerate_icons();
         return dot;
@@ -201,7 +202,7 @@ public partial class datum_mutation_acromegaly : datum_mutation
         if (Dm.truthy(await base.on_losing(owner)))
             return null;
         REMOVE_TRAIT(owner, TRAIT_TOO_TALL, GENETIC_MUTATION);
-        owner.visible_message(span_danger(I18n.T("[] suddenly shrinks!", owner)), span_notice(I18n.T("You return to your usual height.")));
+        owner.visible_message(span_danger(I18n.T(Tx.suddenly_shrinks, owner)), span_notice(I18n.T(Tx.you_return_to_your_usual_height)));
         UnregisterSignal(owner, COMSIG_MOVABLE_MOVED);
         await owner.regenerate_icons();
         return null;
@@ -215,7 +216,7 @@ public partial class datum_mutation_acromegaly : datum_mutation
         atom_movable whacked_by = (atom_movable)Dm.locate<obj_machinery_door_airlock>(parent.loc) ?? (atom_movable)Dm.locate<obj_machinery_door_firedoor>(parent.loc) ?? Dm.locate<obj_structure_mineral_door>(parent.loc);
         if (whacked_by == null || prob(100 - (8 * GET_MUTATION_SYNCHRONIZER(this))))
             return;
-        to_chat(parent, span_danger(I18n.T("You hit your head on the []'s header!", whacked_by)));
+        to_chat(parent, span_danger(I18n.T(Tx.you_hit_your_head_on_the_s, whacked_by)));
         float dmg = HAS_TRAIT(parent, TRAIT_HEAD_INJURY_BLOCKED) ? rand(1, 4) : rand(2, 9);
         Waiting.NoSleep(parent.apply_damage(dmg, BRUTE, BODY_ZONE_HEAD));
         Waiting.NoSleep(parent.do_attack_animation(whacked_by, ATTACK_EFFECT_PUNCH));
@@ -235,7 +236,7 @@ public partial class datum_mutation_gigantism : datum_mutation
             return dot;
         ADD_TRAIT(owner, TRAIT_GIANT, GENETIC_MUTATION);
         await owner.update_transform(1.25f);
-        owner.visible_message(span_danger(I18n.T("[] suddenly grows!", owner)), span_notice(I18n.T("Everything around you seems to shrink..")));
+        owner.visible_message(span_danger(I18n.T(Tx.suddenly_grows, owner)), span_notice(I18n.T(Tx.everything_around_you_seems_to_shrink)));
         return dot;
     }
 
@@ -246,7 +247,7 @@ public partial class datum_mutation_gigantism : datum_mutation
             return null;
         REMOVE_TRAIT(owner, TRAIT_GIANT, GENETIC_MUTATION);
         await owner.update_transform(0.8f);
-        owner.visible_message(span_danger(I18n.T("[] suddenly shrinks!", owner)), span_notice(I18n.T("Everything around you seems to grow..")));
+        owner.visible_message(span_danger(I18n.T(Tx.suddenly_shrinks, owner)), span_notice(I18n.T(Tx.everything_around_you_seems_to_grow)));
         return null;
     }
 }
@@ -409,17 +410,17 @@ public partial class datum_mutation_badblink : datum_mutation
         if (SPT_PROB(warpchance, seconds_per_tick))
         {
             object warpmessage = pick(
-                span_warning(I18n.T("With a sickening 720-degree twist of [] back, [] vanishes into thin air.", owner.p_their(), owner)),
-                span_warning(I18n.T("[] does some sort of strange backflip into another dimension. It looks pretty painful.", owner)),
-                span_warning(I18n.T("[] does a jump to the left, a step to the right, and warps out of reality.", owner)),
-                span_warning(I18n.T("[]'s torso starts folding inside out until it vanishes from reality, taking [] with it.", owner, owner)),
-                span_warning(I18n.T("One moment, you see []. The next, [] is gone.", owner, owner)));
-            owner.visible_message(warpmessage, span_userdanger(I18n.T("You feel a wave of nausea as you fall through reality!")));
+                span_warning(I18n.T(Tx.with_a_sickening_720_degree_twist_of, owner.p_their(), owner)),
+                span_warning(I18n.T(Tx.does_some_sort_of_strange_backflip_into, owner)),
+                span_warning(I18n.T(Tx.does_a_jump_to_the_left_a, owner)),
+                span_warning(I18n.T(Tx.s_torso_starts_folding_inside_out_until, owner, owner)),
+                span_warning(I18n.T(Tx.one_moment_you_see_the_next_is, owner, owner)));
+            owner.visible_message(warpmessage, span_userdanger(I18n.T(Tx.you_feel_a_wave_of_nausea_as)));
             float warpdistance = rand(10, 15) * GET_MUTATION_POWER(this);
             await do_teleport(owner, get_turf(owner), warpdistance, channel: TELEPORT_CHANNEL_FREE);
             owner.adjust_disgust(GET_MUTATION_SYNCHRONIZER(this) * (warpchance * warpdistance));
             warpchance = 0;
-            owner.visible_message(span_danger(I18n.T("[] appears out of nowhere!", owner)));
+            owner.visible_message(span_danger(I18n.T(Tx.appears_out_of_nowhere, owner)));
         }
         else
             warpchance += 0.0625f * Dm.num(seconds_per_tick) / GET_MUTATION_ENERGY(this);
@@ -436,13 +437,13 @@ public partial class datum_mutation_acidflesh : datum_mutation
         {
             if (msgcooldown <= world.time) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
             {
-                to_chat(owner, span_danger(I18n.T("Your acid flesh bubbles...")));
+                to_chat(owner, span_danger(I18n.T(Tx.your_acid_flesh_bubbles)));
                 msgcooldown = world.time + 20 * SECONDS; // COOLDOWN_START, inline (rules 11.1 (a))
             }
             if (prob(15))
             {
                 await owner.acid_act(rand(30, 50), 10);
-                owner.visible_message(span_warning(I18n.T("[]'s skin bubbles and pops.", owner)), span_userdanger(I18n.T("Your bubbling flesh pops! It burns!")));
+                owner.visible_message(span_warning(I18n.T(Tx.s_skin_bubbles_and_pops, owner)), span_userdanger(I18n.T(Tx.your_bubbling_flesh_pops_it_burns)));
                 playsound(owner, "sound/items/weapons/sear.ogg", 50, TRUE);
             }
         }
@@ -504,7 +505,7 @@ public partial class datum_mutation_extrastun : datum_mutation
             return;
         if (owner.buckled != null || owner.body_position == LYING_DOWN || HAS_TRAIT(owner, TRAIT_IMMOBILIZED) || owner.throwing != null || Dm.truthy(Dm.bitand(owner.movement_type, VENTCRAWLING | FLYING | FLOATING)))
             return; //remove the 'edge' cases
-        to_chat(owner, span_danger(I18n.T("You trip over your own feet.")));
+        to_chat(owner, span_danger(I18n.T(Tx.you_trip_over_your_own_feet)));
         Waiting.NoSleep(owner.Knockdown(30));
     }
 }
@@ -551,18 +552,18 @@ public partial class datum_mutation_martyrdom : datum_mutation
             obj_item_organ_eyes eyes = splashed.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
             if (eyes != null)
             {
-                to_chat(splashed, span_userdanger(I18n.T("You are blinded by a shower of blood!")));
+                to_chat(splashed, span_userdanger(I18n.T(Tx.you_are_blinded_by_a_shower_of)));
                 Waiting.NoSleep(eyes.apply_organ_damage(5));
             }
             else
-                to_chat(splashed, span_userdanger(I18n.T("You are knocked down by a wave of... blood?!")));
+                to_chat(splashed, span_userdanger(I18n.T(Tx.you_are_knocked_down_by_a_wave)));
             Waiting.NoSleep(splashed.Stun(2 * SECONDS));
             Waiting.NoSleep(splashed.set_eye_blur_if_lower(40 * SECONDS));
             Waiting.NoSleep(splashed.adjust_confusion(3 * SECONDS));
         }
         foreach (mob_living_silicon borgo in Dm.each<mob_living_silicon>(view(2, owner)))
         {
-            to_chat(borgo, span_userdanger(I18n.T("Your sensors are disabled by a shower of blood!")));
+            to_chat(borgo, span_userdanger(I18n.T(Tx.your_sensors_are_disabled_by_a_shower)));
             Waiting.NoSleep(borgo.Paralyze(6 * SECONDS));
         }
         owner.investigate_log("has been gibbed by the martyrdom mutation.", INVESTIGATE_DEATHS);
@@ -591,7 +592,7 @@ public partial class datum_mutation_headless : datum_mutation
         obj_item_bodypart_head head = owner.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
         if (head != null)
         {
-            owner.visible_message(span_warning(I18n.T("[]'s head splatters with a sickening crunch!", owner)), ignored_mobs: Dm.list(owner));
+            owner.visible_message(span_warning(I18n.T(Tx.s_head_splatters_with_a_sickening_crunch, owner)), ignored_mobs: Dm.list(owner));
             Dm.@new<obj_effect_gibspawner_generic>(get_turf(owner), owner);
             await head.drop_organs();
             await head.dismember(dam_type: BRUTE, silent: TRUE);
@@ -626,7 +627,7 @@ public partial class datum_mutation_headless : datum_mutation
         DmList excluded_zones = Dm.sub(GLOB.all_body_zones, BODY_ZONE_HEAD) as DmList;
         await ((datum_species)owner.dna.species).regenerate_organs(owner, replace_current: FALSE, excluded_zones: excluded_zones); //replace_current needs to be FALSE to prevent weird adding and removing mutation healing
         await owner.apply_damage(damage: 50, damagetype: BRUTE, def_zone: BODY_ZONE_HEAD); //and this to DISCOURAGE organ farming, or at least not make it free.
-        owner.visible_message(span_warning(I18n.T("[]'s head returns with a sickening crunch!", owner)), span_warning(I18n.T("Your head regrows with a sickening crack! Ouch.")));
+        owner.visible_message(span_warning(I18n.T(Tx.s_head_returns_with_a_sickening_crunch, owner)), span_warning(I18n.T(Tx.your_head_regrows_with_a_sickening_crack)));
         Dm.@new<obj_effect_gibspawner_generic>(get_turf(owner), owner);
         return dot;
     }
@@ -789,7 +790,7 @@ public partial class datum_mutation_limb_regeneration : datum_mutation
         {
             if (IS_UNCONSCIOUS(owner) && !Dm.truthy(notified_of_ability))
             {
-                to_chat(owner, span_green(I18n.T("You feel a strange tingling, as if your body is trying to do something - though you feel like you could use a meal first.")));
+                to_chat(owner, span_green(I18n.T(Tx.you_feel_a_strange_tingling_as_if)));
                 notified_of_ability = TRUE;
             }
             return;
@@ -798,7 +799,7 @@ public partial class datum_mutation_limb_regeneration : datum_mutation
         {
             if (owner.nutrition > nutrition_threshold && !Dm.truthy(notified_of_ability))
             {
-                to_chat(owner, span_green(I18n.T("You feel a strange tingling, as if your body is trying to do something - though you feel like you could use a nap first.")));
+                to_chat(owner, span_green(I18n.T(Tx.you_feel_a_strange_tingling_as_if_2)));
                 notified_of_ability = TRUE;
             }
             return;
@@ -821,7 +822,7 @@ public partial class datum_mutation_limb_regeneration : datum_mutation
                 await owner.regenerate_limb(replacing_zone);
                 obj_item_bodypart replacement = owner.get_bodypart(Dm.str(replacing_zone)) as obj_item_bodypart;
                 to_chat(owner, span_green(regrowth_message(replacement, replacement.plaintext_zone)));
-                owner.visible_message(span_warning(I18n.T("[]'s [] reforms, making a loud, grotesque sound!", owner, replacement.plaintext_zone)), ignored_mobs: Dm.list(owner));
+                owner.visible_message(span_warning(I18n.T(Tx.s_reforms_making_a_loud_grotesque_sound, owner, replacement.plaintext_zone)), ignored_mobs: Dm.list(owner));
             }
             await owner.adjust_nutrition(-NUTRITION_LEVEL_FULL * 0.5f * GET_MUTATION_SYNCHRONIZER(this));
             playsound(owner, "sound/effects/magic/demon_consume.ogg", 33, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
@@ -836,7 +837,7 @@ public partial class datum_mutation_limb_regeneration : datum_mutation
             await replacement.Insert(owner, special: TRUE);
             to_chat(owner, span_green(regrowth_message(replacement, replacement.name)));
             if (Dm.truthy(Dm.bitand(replacement.organ_flags, ORGAN_EXTERNAL)))
-                owner.visible_message(span_warning(I18n.T("[]'s [] reforms, making a loud, grotesque sound!", owner, replacement.name)), ignored_mobs: Dm.list(owner));
+                owner.visible_message(span_warning(I18n.T(Tx.s_reforms_making_a_loud_grotesque_sound, owner, replacement.name)), ignored_mobs: Dm.list(owner));
             await owner.adjust_nutrition(-NUTRITION_LEVEL_FULL * 0.3f * GET_MUTATION_SYNCHRONIZER(this));
             playsound(owner, "sound/effects/magic/demon_consume.ogg", 33, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
             return;
@@ -850,8 +851,8 @@ public partial class datum_mutation_limb_regeneration : datum_mutation
     private static string regrowth_message(atom replacement, object part_name)
     {
         if (Dm.eq(replacement.gender, PLURAL))
-            return I18n.T("The tingling feeling builds to a climax, until ultimately you feel some new [] where your old ones were!", part_name);
-        return I18n.T("The tingling feeling builds to a climax, until ultimately you feel a new [] where your old one was!", part_name);
+            return I18n.T(Tx.the_tingling_feeling_builds_to_a_climax, part_name);
+        return I18n.T(Tx.the_tingling_feeling_builds_to_a_climax_2, part_name);
     }
 }
 
@@ -901,7 +902,7 @@ public partial class datum_mutation_chemical_allergy : datum_mutation
     public virtual void on_healthscan(datum source = null, DmList render_list = null, object advanced = null, mob user = null, object mode = null, object tochat = null)
     {
         Dm.append(ref render_list, "<span class='alert ml-1'>");
-        Dm.append(ref render_list, conditional_tooltip(I18n.T("Subject has []", name), I18n.T("Subject will react negatively to most forms of medicine - avoid administering chemicals as a part of treatment unless absolutely necessary."), tochat));
+        Dm.append(ref render_list, conditional_tooltip(I18n.T(Tx.subject_has, name), I18n.T(Tx.subject_will_react_negatively_to_most_fo), tochat));
         Dm.append(ref render_list, "</span><br>");
     }
 
@@ -969,7 +970,7 @@ public partial class datum_mutation_venomous_strikes : datum_mutation
     // tg: code/datums/mutations/body.dm:887
     public override async DmTask<object> on_acquiring(mob_living_carbon_human owner = null)
     {
-        text_gain_indication = Dm.eq((owner.get_active_hand() as obj_item_bodypart)?.unarmed_attack_effect, ATTACK_EFFECT_CLAW) ? span_notice(I18n.T("You teeth and claws feel sharper.")) : Dm.initial(this, (datum_mutation_venomous_strikes v) => v.text_gain_indication);
+        text_gain_indication = Dm.eq((owner.get_active_hand() as obj_item_bodypart)?.unarmed_attack_effect, ATTACK_EFFECT_CLAW) ? span_notice(I18n.T(Tx.you_teeth_and_claws_feel_sharper)) : Dm.initial(this, (datum_mutation_venomous_strikes v) => v.text_gain_indication);
         object dot = await base.on_acquiring(owner);
         if (!Dm.truthy(dot))
             return dot;
@@ -980,7 +981,7 @@ public partial class datum_mutation_venomous_strikes : datum_mutation
     // tg: code/datums/mutations/body.dm:894
     public override async DmTask<object> on_losing(mob_living_carbon_human owner = null)
     {
-        text_lose_indication = Dm.eq((owner.get_active_hand() as obj_item_bodypart)?.unarmed_attack_effect, ATTACK_EFFECT_CLAW) ? span_notice(I18n.T("You teeth and claws feel duller.")) : Dm.initial(this, (datum_mutation_venomous_strikes v) => v.text_lose_indication);
+        text_lose_indication = Dm.eq((owner.get_active_hand() as obj_item_bodypart)?.unarmed_attack_effect, ATTACK_EFFECT_CLAW) ? span_notice(I18n.T(Tx.you_teeth_and_claws_feel_duller)) : Dm.initial(this, (datum_mutation_venomous_strikes v) => v.text_lose_indication);
         object dot = await base.on_losing(owner);
         if (Dm.truthy(dot))
             return dot;

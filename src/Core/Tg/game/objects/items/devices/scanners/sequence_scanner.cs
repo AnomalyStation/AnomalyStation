@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_scanners_sequence_scanner;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,9 +20,9 @@ public partial class obj_item_sequence_scanner : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("Use primary attack to scan mutations, Secondary attack to scan genetic makeup")));
+        dot.Add(span_notice(I18n.T(Tx.use_primary_attack_to_scan_mutations_sec)));
         if (Dm.num(length(genetic_makeup_buffer)) > 0)
-            dot.Add(span_notice(I18n.T("It has the genetic makeup of \"[]\" stored inside its buffer", genetic_makeup_buffer["name"])));
+            dot.Add(span_notice(I18n.T(Tx.it_has_the_genetic_makeup_of_stored, genetic_makeup_buffer["name"])));
         return dot;
     }
 
@@ -32,11 +33,11 @@ public partial class obj_item_sequence_scanner : obj_item
         {
             if (console.stored_research != null)
             {
-                to_chat(user, span_notice(I18n.T("[] linked to central research database.", name)));
+                to_chat(user, span_notice(I18n.T(Tx.linked_to_central_research_database, name)));
                 discovered = console.stored_research.discovered_mutations;
             }
             else
-                to_chat(user, span_warning(I18n.T("No database to update from.")));
+                to_chat(user, span_warning(I18n.T(Tx.no_database_to_update_from)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -48,14 +49,14 @@ public partial class obj_item_sequence_scanner : obj_item
         //no scanning if its a husk or DNA-less Species
         if (!HAS_TRAIT(interacting_with, TRAIT_GENELESS) && !HAS_TRAIT(interacting_with, TRAIT_BADDNA))
         {
-            user.visible_message(span_notice(I18n.T("[] analyzes []'s genetic sequence.", user, interacting_with)));
-            balloon_alert(user, I18n.T("sequence analyzed"));
+            user.visible_message(span_notice(I18n.T(Tx.analyzes_s_genetic_sequence, user, interacting_with)));
+            balloon_alert(user, I18n.T(Tx.sequence_analyzed));
             playsound(user, Dm.resource("sound/items/healthanalyzer.ogg"), 50); // close enough
             gene_scan(interacting_with as mob_living_carbon, user);
             return ITEM_INTERACT_SUCCESS;
         }
 
-        user.visible_message(span_notice(I18n.T("[] fails to analyze []'s genetic sequence.", user, interacting_with)), span_warning(I18n.T("[] has no readable genetic sequence!", interacting_with)));
+        user.visible_message(span_notice(I18n.T(Tx.fails_to_analyze_s_genetic_sequence, user, interacting_with)), span_warning(I18n.T(Tx.has_no_readable_genetic_sequence, interacting_with)));
         return ITEM_INTERACT_BLOCKING;
     }
 
@@ -64,7 +65,7 @@ public partial class obj_item_sequence_scanner : obj_item
     {
         if (interacting_with is obj_machinery_computer_dna_console console)
         {
-            object buffer_index = await tgui_input_number(user, I18n.T("Slot:"), I18n.T("Which slot to export:"), 1, LAZYLEN(console.genetic_makeup_buffer), 1);
+            object buffer_index = await tgui_input_number(user, I18n.T(Tx.slot), I18n.T(Tx.which_slot_to_export), 1, LAZYLEN(console.genetic_makeup_buffer), 1);
             console.genetic_makeup_buffer[buffer_index] = genetic_makeup_buffer;
             return ITEM_INTERACT_SUCCESS;
         }
@@ -77,19 +78,19 @@ public partial class obj_item_sequence_scanner : obj_item
         //no scanning if its a husk, DNA-less Species or DNA that isn't able to be copied by a changeling/disease
         if (!HAS_TRAIT(interacting_with, TRAIT_GENELESS) && !HAS_TRAIT(interacting_with, TRAIT_BADDNA) && !HAS_TRAIT(interacting_with, TRAIT_NO_DNA_COPY))
         {
-            user.visible_message(span_warning(I18n.T("[] is scanning []'s genetic makeup.", user, interacting_with)));
+            user.visible_message(span_warning(I18n.T(Tx.is_scanning_s_genetic_makeup, user, interacting_with)));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, interacting_with)))
             {
-                balloon_alert(user, I18n.T("scan failed!"));
-                user.visible_message(span_warning(I18n.T("[] fails to scan []'s genetic makeup.", user, interacting_with)));
+                balloon_alert(user, I18n.T(Tx.scan_failed));
+                user.visible_message(span_warning(I18n.T(Tx.fails_to_scan_s_genetic_makeup, user, interacting_with)));
                 return ITEM_INTERACT_BLOCKING;
             }
             makeup_scan(interacting_with as mob_living_carbon, user);
-            balloon_alert(user, I18n.T("makeup scanned"));
+            balloon_alert(user, I18n.T(Tx.makeup_scanned));
             return ITEM_INTERACT_SUCCESS;
         }
 
-        user.visible_message(span_notice(I18n.T("[] fails to analyze []'s genetic makeup.", user, interacting_with)), span_warning(I18n.T("[] has no readable genetic makeup!", interacting_with)));
+        user.visible_message(span_notice(I18n.T(Tx.fails_to_analyze_s_genetic_makeup, user, interacting_with)), span_warning(I18n.T(Tx.has_no_readable_genetic_makeup, interacting_with)));
         return ITEM_INTERACT_BLOCKING;
     }
 
@@ -120,7 +121,7 @@ public partial class obj_item_sequence_scanner : obj_item
             active_mutations.Add(mutation.type);
         }
 
-        to_chat(user, span_notice(I18n.T("Subject []'s DNA sequence has been saved to buffer.", target.name)));
+        to_chat(user, span_notice(I18n.T(Tx.subject_s_dna_sequence_has_been_saved, target.name)));
         foreach (object mutation in Dm.each(buffer))
         {
             //highlight activated mutations
@@ -168,7 +169,7 @@ public partial class obj_item_sequence_scanner : obj_item
         foreach (object mutation in Dm.each(buffer))
             options.Add(get_display_name(mutation));
 
-        object answer = await tgui_input_list(user, I18n.T("Analyze Potential"), I18n.T("Sequence Analyzer"), sort_list(options) as DmList);
+        object answer = await tgui_input_list(user, I18n.T(Tx.analyze_potential), I18n.T(Tx.sequence_analyzer), sort_list(options) as DmList);
         if (answer == null)
             return;
         if (!Dm.truthy(ready) || !Dm.truthy(await user.can_perform_action(this, Dm.bitor(Dm.bitor(NEED_LITERACY, NEED_LIGHT), FORBID_TELEKINESIS_REACH))))

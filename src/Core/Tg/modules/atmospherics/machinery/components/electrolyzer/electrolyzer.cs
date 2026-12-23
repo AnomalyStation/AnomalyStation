@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_electrolyzer_electrolyzer;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,14 +70,14 @@ public partial class obj_machinery_electrolyzer : obj_machinery
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Turn []", Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.turn, Dm.truthy(on) ? "off" : "on");
         if (held_item == null)
             return CONTEXTUAL_SCREENTIP_SET;
         object sw = held_item.tool_behaviour;
         if (Dm.eq(sw, TOOL_SCREWDRIVER))
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
         else if (Dm.eq(sw, TOOL_WRENCH))
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.chor, Dm.truthy(anchored) ? "Unan" : "An");
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -103,18 +104,18 @@ public partial class obj_machinery_electrolyzer : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("\\The [] is [], and the panel is [].", this, Dm.truthy(on) ? I18n.T("on") : I18n.T("off"), Dm.truthy(panel_open) ? I18n.T("open") : I18n.T("closed")));
+        Dm.append(ref dot, I18n.T(Tx.is_and_the_panel_is, this, Dm.truthy(on) ? I18n.T(Tx.on) : I18n.T(Tx.off), Dm.truthy(panel_open) ? I18n.T(Tx.open) : I18n.T(Tx.closed)));
 
         if (cell != null)
-            Dm.append(ref dot, I18n.T("The charge meter reads []%.", cell != null ? round(Dm.num(cell.percent()), 1) : 0));
+            Dm.append(ref dot, I18n.T(Tx.the_charge_meter_reads, cell != null ? round(Dm.num(cell.percent()), 1) : 0));
         else
-            Dm.append(ref dot, I18n.T("There is no power cell installed."));
+            Dm.append(ref dot, I18n.T(Tx.there_is_no_power_cell_installed));
         if (in_range(user, this) && !isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("<b>Alt-click</b> to toggle [].", Dm.truthy(on) ? I18n.T("off") : I18n.T("on"))));
-            Dm.append(ref dot, span_notice(I18n.T("<b>Anchor</b> it to drain power from the area's APC instead its internal power cell.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_toggle, Dm.truthy(on) ? I18n.T(Tx.off) : I18n.T(Tx.on))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.anchor_it_to_drain_power_from_the)));
         }
-        Dm.append(ref dot, span_notice(I18n.T("It will drain power from the [].", Dm.truthy(anchored) ? I18n.T("area's APC") : I18n.T("internal power cell"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_will_drain_power_from_the, Dm.truthy(anchored) ? I18n.T(Tx.areas_apc) : I18n.T(Tx.internal_power_cell))));
         return dot;
     }
 
@@ -222,7 +223,7 @@ public partial class obj_machinery_electrolyzer : obj_machinery
     {
         tool.play_tool_sound(this, 50);
         toggle_panel_open();
-        balloon_alert(user, I18n.T("[] panel", Dm.truthy(panel_open) ? "opened" : "closed"));
+        balloon_alert(user, I18n.T(Tx.panel, Dm.truthy(panel_open) ? "opened" : "closed"));
         update_appearance(UPDATE_ICON);
         return TRUE;
     }
@@ -250,13 +251,13 @@ public partial class obj_machinery_electrolyzer : obj_machinery
 
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("open panel!"));
+            balloon_alert(user, I18n.T(Tx.open_panel));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (cell != null)
         {
-            balloon_alert(user, I18n.T("cell inside!"));
+            balloon_alert(user, I18n.T(Tx.cell_inside));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -265,7 +266,7 @@ public partial class obj_machinery_electrolyzer : obj_machinery
 
         cell = tool as obj_item_stock_parts_power_store;
         tool.add_fingerprint(usr);
-        balloon_alert(user, I18n.T("inserted cell"));
+        balloon_alert(user, I18n.T(Tx.inserted_cell));
         SStgui.update_uis(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -275,7 +276,7 @@ public partial class obj_machinery_electrolyzer : obj_machinery
     {
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("close panel!"));
+            balloon_alert(user, I18n.T(Tx.close_panel));
             return CLICK_ACTION_BLOCKING;
         }
         toggle_power(user);
@@ -287,13 +288,13 @@ public partial class obj_machinery_electrolyzer : obj_machinery
     {
         if (!Dm.truthy(anchored) && cell == null)
         {
-            balloon_alert(user, I18n.T("insert cell or anchor!"));
+            balloon_alert(user, I18n.T(Tx.insert_cell_or_anchor));
             return;
         }
         on = Dm.truthy(on) ? FALSE : TRUE;
         mode = ELECTROLYZER_MODE_STANDBY;
         update_appearance(UPDATE_ICON);
-        balloon_alert(user, I18n.T("turned []", Dm.truthy(on) ? "on" : "off"));
+        balloon_alert(user, I18n.T(Tx.turned, Dm.truthy(on) ? "on" : "off"));
         if (Dm.truthy(on))
             SSair.start_processing_machine(this);
     }

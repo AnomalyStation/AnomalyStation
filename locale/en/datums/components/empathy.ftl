@@ -1,0 +1,11 @@
+something-about-this-dead-body-doesnt-lo = Something about this dead body doesn't look right...
+seem-to-be-on-guard = { $a1 } seem{ $a2 } to be on guard.
+seem-winded = { $a1 } seem{ $a2 } winded.
+seem-sickly = { $a1 } seem{ $a2 } sickly.
+seem-distressed = { $a1 } seem{ $a2 } distressed.
+appear-to-be-staring-off-into-space = { $a1 } appear{ $a2 } to be staring off into space.
+appear-to-not-be-responding-to-noises = { $a1 } appear{ $a2 } to not be responding to noises.
+flushed-and-wheezing = { $a1 } { $a2 } flushed and wheezing.
+shivering = { $a1 } { $a2 } shivering.
+eyes-radiate-with-a-unfeeling-cold-detac = { $a1 } eyes radiate with a unfeeling, cold detachment. There is nothing but darkness within { $a2 } soul.
+perfect-for-smiting = PERFECT FOR SMITING!!

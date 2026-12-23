@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_doors_airlock;
 
 namespace Anomaly.Core.Tg;
 
@@ -283,7 +284,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             return;
         set_bolt(TRUE);
         playsound(this, boltDown, 30, FALSE, 3);
-        audible_message(span_hear(I18n.T("You hear a click from the bottom of the door.")), null, 1);
+        audible_message(span_hear(I18n.T(Tx.you_hear_a_click_from_the_bottom)), null, 1);
         update_appearance();
     }
 
@@ -313,7 +314,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             return;
         set_bolt(FALSE);
         playsound(this, boltUp, 30, FALSE, 3);
-        audible_message(span_hear(I18n.T("You hear a click from the bottom of the door.")), null, 1);
+        audible_message(span_hear(I18n.T(Tx.you_hear_a_click_from_the_bottom)), null, 1);
         update_appearance();
     }
 
@@ -912,64 +913,64 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(closeOtherId))
-            Dm.append(ref dot, span_warning(I18n.T("This airlock cycles on ID: [].", sanitize(closeOtherId))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_airlock_cycles_on_id, sanitize(closeOtherId))));
         else if (cyclelinkedairlock != null)
-            Dm.append(ref dot, span_warning(I18n.T("This airlock cycles with: [].", cyclelinkedairlock.name)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_airlock_cycles_with, cyclelinkedairlock.name)));
         else
-            Dm.append(ref dot, span_warning(I18n.T("This airlock does not cycle.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.this_airlock_does_not_cycle)));
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            Dm.append(ref dot, span_warning(I18n.T("Its access panel is smoking slightly.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_access_panel_is_smoking_slightly)));
         if (note != null)
         {
             if (!in_range(user, this))
-                Dm.append(ref dot, I18n.T("There's a [] pinned to the front. You can't read it from here.", note.name));
+                Dm.append(ref dot, I18n.T(Tx.theres_a_pinned_to_the_front_you, note.name));
             else
             {
-                Dm.append(ref dot, I18n.T("There's a [] pinned to the front...", note.name));
+                Dm.append(ref dot, I18n.T(Tx.theres_a_pinned_to_the_front, note.name));
                 Dm.append(ref dot, await note.examine(user));
             }
-            Dm.append(ref dot, span_notice(I18n.T("The attached [] can be taken down with some [].", note.name, EXAMINE_HINT(I18n.T("wirecutters")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_attached_can_be_taken_down_with, note.name, EXAMINE_HINT(I18n.T(Tx.wirecutters)))));
         }
         if (seal != null)
-            Dm.append(ref dot, I18n.T("It's been braced with \\a [].", seal));
+            Dm.append(ref dot, I18n.T(Tx.its_been_braced_with, seal));
         if (Dm.truthy(welded))
-            Dm.append(ref dot, I18n.T("It's welded shut."));
+            Dm.append(ref dot, I18n.T(Tx.its_welded_shut));
         if (Dm.truthy(panel_open))
         {
             float sw__1 = security_level;
             if (sw__1 == AIRLOCK_SECURITY_NONE)
-                Dm.append(ref dot, I18n.T("Its wires are exposed!"));
+                Dm.append(ref dot, I18n.T(Tx.its_wires_are_exposed));
             else if (sw__1 == AIRLOCK_SECURITY_IRON)
-                Dm.append(ref dot, I18n.T("Its wires are hidden behind a welded iron cover."));
+                Dm.append(ref dot, I18n.T(Tx.its_wires_are_hidden_behind_a_welded));
             else if (sw__1 == AIRLOCK_SECURITY_PLASTEEL_I_S)
-                Dm.append(ref dot, I18n.T("There is some shredded plasteel inside."));
+                Dm.append(ref dot, I18n.T(Tx.there_is_some_shredded_plasteel_inside));
             else if (sw__1 == AIRLOCK_SECURITY_PLASTEEL_I)
-                Dm.append(ref dot, I18n.T("Its wires are behind an inner layer of plasteel."));
+                Dm.append(ref dot, I18n.T(Tx.its_wires_are_behind_an_inner_layer));
             else if (sw__1 == AIRLOCK_SECURITY_PLASTEEL_O_S)
-                Dm.append(ref dot, I18n.T("There is some shredded plasteel inside."));
+                Dm.append(ref dot, I18n.T(Tx.there_is_some_shredded_plasteel_inside));
             else if (sw__1 == AIRLOCK_SECURITY_PLASTEEL_O)
-                Dm.append(ref dot, I18n.T("There is a welded plasteel cover hiding its wires."));
+                Dm.append(ref dot, I18n.T(Tx.there_is_a_welded_plasteel_cover_hiding));
             else if (sw__1 == AIRLOCK_SECURITY_PLASTEEL)
-                Dm.append(ref dot, I18n.T("There is a protective grille over its panel."));
+                Dm.append(ref dot, I18n.T(Tx.there_is_a_protective_grille_over_its));
         }
         else if (Dm.truthy(security_level))
         {
             if (security_level == AIRLOCK_SECURITY_IRON)
-                Dm.append(ref dot, I18n.T("It looks a bit stronger."));
+                Dm.append(ref dot, I18n.T(Tx.it_looks_a_bit_stronger));
             else
-                Dm.append(ref dot, I18n.T("It looks very robust."));
+                Dm.append(ref dot, I18n.T(Tx.it_looks_very_robust));
         }
 
         object active_reta = has_active_reta_access();
         if (Dm.truthy(active_reta))
-            Dm.append(ref dot, span_nicegreen(I18n.T("Emergency Temporary Access is enabled for [] ID cards.", EXAMINE_HINT(active_reta))));
+            Dm.append(ref dot, span_nicegreen(I18n.T(Tx.emergency_temporary_access_is_enabled_fo, EXAMINE_HINT(active_reta))));
 
         if (issilicon(user) && !Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Shift-click [] to [] it.", this, Dm.truthy(density) ? I18n.T("open") : I18n.T("close"))));
-            Dm.append(ref dot, span_notice(I18n.T("Ctrl-click [] to [] its bolts.", this, Dm.truthy(locked) ? I18n.T("raise") : I18n.T("drop"))));
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click [] to [] it.", this, Dm.truthy(secondsElectrified) ? I18n.T("un-electrify") : I18n.T("permanently electrify"))));
-            Dm.append(ref dot, span_notice(I18n.T("Ctrl-Shift-click [] to [] emergency access.", this, Dm.truthy(emergency) ? I18n.T("disable") : I18n.T("enable"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.shift_click_to_it, this, Dm.truthy(density) ? I18n.T(Tx.open) : I18n.T(Tx.close))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.ctrl_click_to_its_bolts, this, Dm.truthy(locked) ? I18n.T(Tx.raise) : I18n.T(Tx.drop))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_it, this, Dm.truthy(secondsElectrified) ? I18n.T(Tx.un_electrify) : I18n.T(Tx.permanently_electrify))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.ctrl_shift_click_to_emergency_access, this, Dm.truthy(emergency) ? I18n.T(Tx.disable) : I18n.T(Tx.enable))));
         }
         return dot;
     }
@@ -1073,11 +1074,11 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
                 return null;
             }
             else
-                to_chat(user, span_warning(I18n.T("Airlock AI control has been blocked with a firewall. Unable to hack.")));
+                to_chat(user, span_warning(I18n.T(Tx.airlock_ai_control_has_been_blocked_with)));
         }
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            to_chat(user, span_warning(I18n.T("Unable to interface: Airlock is unresponsive.")));
+            to_chat(user, span_warning(I18n.T(Tx.unable_to_interface_airlock_is_unrespons)));
             return null;
         }
 
@@ -1091,13 +1092,13 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
     {
         if (QDELETED(this))
         {
-            to_chat(user, span_warning(I18n.T("Connection lost! Unable to locate airlock on network.")));
+            to_chat(user, span_warning(I18n.T(Tx.connection_lost_unable_to_locate_airlock)));
             aiHacking = FALSE;
             return FALSE;
         }
         if (Dm.truthy(canAIControl(user)))
         {
-            to_chat(user, span_notice(I18n.T("Alert cancelled. Airlock control has been restored without our assistance.")));
+            to_chat(user, span_notice(I18n.T(Tx.alert_cancelled_airlock_control_has_been)));
             aiHacking = FALSE;
             if (user != null)
                 await attack_ai(user); //bring up airlock dialog
@@ -1105,7 +1106,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         }
         else if (!Dm.truthy(canAIHack()))
         {
-            to_chat(user, span_warning(I18n.T("Connection lost! Unable to hack airlock.")));
+            to_chat(user, span_warning(I18n.T(Tx.connection_lost_unable_to_hack_airlock)));
             aiHacking = FALSE;
             return null;
         }
@@ -1125,26 +1126,26 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         if (!Dm.truthy(aiHacking))
         {
             aiHacking = TRUE;
-            to_chat(user, span_warning(I18n.T("Airlock AI control has been blocked. Beginning fault-detection.")));
+            to_chat(user, span_warning(I18n.T(Tx.airlock_ai_control_has_been_blocked_begi)));
             await sleep(5 * SECONDS);
 
-            if (!Dm.truthy(await check_hacking(user, I18n.T("Fault confirmed: airlock control wire disabled or cut."))))
+            if (!Dm.truthy(await check_hacking(user, I18n.T(Tx.fault_confirmed_airlock_control_wire_dis))))
                 return;
             await sleep(2 * SECONDS);
 
-            if (!Dm.truthy(await check_hacking(user, I18n.T("Attempting to hack into airlock. This may take some time."))))
+            if (!Dm.truthy(await check_hacking(user, I18n.T(Tx.attempting_to_hack_into_airlock_this_may))))
                 return;
             await sleep(20 * SECONDS);
 
-            if (!Dm.truthy(await check_hacking(user, I18n.T("Upload access confirmed. Loading control program into airlock software."))))
+            if (!Dm.truthy(await check_hacking(user, I18n.T(Tx.upload_access_confirmed_loading_control))))
                 return;
             await sleep(17 * SECONDS);
 
-            if (!Dm.truthy(await check_hacking(user, I18n.T("Transfer complete. Forcing airlock to execute program."))))
+            if (!Dm.truthy(await check_hacking(user, I18n.T(Tx.transfer_complete_forcing_airlock_to_exe))))
                 return;
             await sleep(5 * SECONDS);
 
-            if (!Dm.truthy(await check_hacking(user, I18n.T("Receiving control information from airlock."))))
+            if (!Dm.truthy(await check_hacking(user, I18n.T(Tx.receiving_control_information_from_airlo))))
                 return;
             aiControlDisabled = AI_WIRE_HACKED; //disable blocked control
             await sleep(1 * SECONDS);
@@ -1152,7 +1153,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             aiHacking = FALSE;
             if (QDELETED(this))
             {
-                to_chat(user, span_warning(I18n.T("Connection lost! Unable to locate airlock on network.")));
+                to_chat(user, span_warning(I18n.T(Tx.connection_lost_unable_to_locate_airlock)));
                 return;
             }
             if (user != null)
@@ -1194,7 +1195,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
                 if (H.head is not obj_item_clothing_head_helmet)
                 {
                     H.visible_message(span_danger(Dm.text("[] headbutts the airlock.", user)),
-                        span_userdanger(I18n.T("You headbutt the airlock!")));
+                        span_userdanger(I18n.T(Tx.you_headbutt_the_airlock)));
                     await H.Paralyze(100);
                     await H.apply_damage(10, BRUTE, BODY_ZONE_HEAD);
                 }
@@ -1233,11 +1234,11 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
     {
         if (!Dm.truthy(has_access_panel))
         {
-            to_chat(user, span_warning(I18n.T("[] has no maintenance panel!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.has_no_maintenance_panel, this)));
             return ITEM_INTERACT_SUCCESS;
         }
         toggle_panel_open();
-        to_chat(user, span_notice(I18n.T("You [] the maintenance panel of the airlock.", Dm.truthy(panel_open) ? "open" : "close")));
+        to_chat(user, span_notice(I18n.T(Tx.you_the_maintenance_panel_of_the_airlock, Dm.truthy(panel_open) ? "open" : "close")));
         tool.play_tool_sound(this);
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -1256,22 +1257,22 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         {
             if (Dm.truthy(hasPower()) && Dm.truthy(await shock__proc(user, 60))) // Protective grille of wiring is electrified
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You start cutting through the outer grille.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_cutting_through_the_outer_gril)));
             if (!Dm.truthy(await tool.use_tool(this, user, 10, volume: 100)))
                 return ITEM_INTERACT_BLOCKING;
             if (!Dm.truthy(panel_open))  // double check it wasn't closed while we were trying to snip
                 return ITEM_INTERACT_BLOCKING;
-            user.visible_message(span_notice(I18n.T("[] cut through []'s outer grille.", user, this)),
-                span_notice(I18n.T("You cut through []'s outer grille.", this)));
+            user.visible_message(span_notice(I18n.T(Tx.cut_through_s_outer_grille, user, this)),
+                span_notice(I18n.T(Tx.you_cut_through_s_outer_grille, this)));
             security_level = AIRLOCK_SECURITY_PLASTEEL_O;
             return ITEM_INTERACT_SUCCESS;
         }
         if (note != null)
         {
             if (Dm.truthy(await IsReachableBy(user)))
-                user.visible_message(span_notice(I18n.T("[] cuts down [] from [].", user, note, this)), span_notice(I18n.T("You remove [] from [].", note, this)));
+                user.visible_message(span_notice(I18n.T(Tx.cuts_down_from, user, note, this)), span_notice(I18n.T(Tx.you_remove_from, note, this)));
             else //telekinesis
-                visible_message(span_notice(I18n.T("[] cuts down [] from [].", tool, note, this)));
+                visible_message(span_notice(I18n.T(Tx.cuts_down_from, tool, note, this)));
             tool.play_tool_sound(this);
             await note.forceMove(tool.drop_location() as atom);
             note = null;
@@ -1307,7 +1308,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
                 return ITEM_INTERACT_SUCCESS;
         }
 
-        user.visible_message(span_notice(I18n.T("You start prying away []'s [].", this, layer_flavor)));
+        user.visible_message(span_notice(I18n.T(Tx.you_start_prying_away_s, this, layer_flavor)));
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 100)))
             return ITEM_INTERACT_SUCCESS;
         if (!Dm.truthy(panel_open) || security_level != starting_level)
@@ -1315,8 +1316,8 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             // if the plating's already been broken, don't break it again
             return ITEM_INTERACT_SUCCESS;
         }
-        user.visible_message(span_notice(I18n.T("[] removes []'s shielding.", user, this)),
-            span_notice(I18n.T("You remove []'s [].", this, layer_flavor)));
+        user.visible_message(span_notice(I18n.T(Tx.removes_s_shielding, user, this)),
+            span_notice(I18n.T(Tx.you_remove_s, this, layer_flavor)));
         security_level = next_level;
         spawn_atom_to_turf(typeof(obj_item_stack_sheet_plasteel), user.loc, 1);
         if (next_level == AIRLOCK_SECURITY_NONE)
@@ -1335,18 +1336,18 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             return null;
         if (!Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("panel is closed!"));
+            balloon_alert(user, I18n.T(Tx.panel_is_closed));
             return null;
         }
         if (!Dm.eq(security_level, AIRLOCK_SECURITY_NONE))
         {
-            balloon_alert(user, I18n.T("airlock is reinforced!"));
+            balloon_alert(user, I18n.T(Tx.airlock_is_reinforced));
             return null;
         }
 
         if (istype(tool, typeof(obj_item_wrench_bolter)))
         {
-            balloon_alert(user, I18n.T("raising bolts..."));
+            balloon_alert(user, I18n.T(Tx.raising_bolts));
             if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
                 return null;
             unbolt();
@@ -1392,7 +1393,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return ITEM_INTERACT_SUCCESS;
 
-        to_chat(user, span_notice(I18n.T("You begin cutting the []...", layer_flavor)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_cutting_the, layer_flavor)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50)))
             return ITEM_INTERACT_SUCCESS;
@@ -1404,9 +1405,9 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         }
 
         user.visible_message(
-            span_notice(I18n.T("[] cuts through []'s shielding.", user, this)),  // passers-by don't get the full picture
-            span_notice(I18n.T("You cut through []'s [].", this, layer_flavor)),
-            span_hear(I18n.T("You hear welding."))
+            span_notice(I18n.T(Tx.cuts_through_s_shielding, user, this)),  // passers-by don't get the full picture
+            span_notice(I18n.T(Tx.you_cut_through_s, this, layer_flavor)),
+            span_hear(I18n.T(Tx.you_hear_welding))
         );
 
         security_level = next_level;
@@ -1427,16 +1428,16 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             return ITEM_INTERACT_BLOCKING;
         if (Dm.num(material.get_amount()) < Dm.num(amt_required))
         {
-            to_chat(user, span_warning(I18n.T("You need at least [] sheets of [] to reinforce [].", amt_required, material, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_at_least_sheets_of_to, amt_required, material, this)));
             return ITEM_INTERACT_BLOCKING;
         }
-        to_chat(user, span_notice(I18n.T("You start reinforcing [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_reinforcing, this)));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
             return ITEM_INTERACT_BLOCKING;
         if (!Dm.truthy(panel_open) || !Dm.truthy(await material.use(amt_required)))
             return ITEM_INTERACT_BLOCKING;
-        user.visible_message(span_notice(I18n.T("[] reinforces [] with [].", user, this, material)),
-            span_notice(I18n.T("You reinforce [] with [].", this, material)));
+        user.visible_message(span_notice(I18n.T(Tx.reinforces_with, user, this, material)),
+            span_notice(I18n.T(Tx.you_reinforce_with, this, material)));
         security_level = Dm.num(new_security_level);
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -1501,35 +1502,35 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             obj_item_door_seal airlockseal = (obj_item_door_seal)tool;
             if (!Dm.truthy(density))
             {
-                to_chat(user, span_warning(I18n.T("[] must be closed before you can seal it!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.must_be_closed_before_you_can_seal, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (seal != null)
             {
-                to_chat(user, span_warning(I18n.T("[] has already been sealed!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.has_already_been_sealed, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            user.visible_message(span_notice(I18n.T("[] begins sealing [].", user, this)), span_notice(I18n.T("You begin sealing [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.begins_sealing, user, this)), span_notice(I18n.T(Tx.you_begin_sealing, this)));
             playsound(this, Dm.resource("sound/items/tools/jaws_pry.ogg"), 30, TRUE);
             if (!Dm.truthy(await do_after(user, airlockseal.seal_time, target: this)))
                 return ITEM_INTERACT_BLOCKING;
             if (!Dm.truthy(density))
             {
-                to_chat(user, span_warning(I18n.T("[] must be closed before you can seal it!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.must_be_closed_before_you_can_seal, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (seal != null)
             {
-                to_chat(user, span_warning(I18n.T("[] has already been sealed!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.has_already_been_sealed, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(airlockseal, this)))
             {
-                to_chat(user, span_warning(I18n.T("For some reason, you can't attach []!", airlockseal)));
+                to_chat(user, span_warning(I18n.T(Tx.for_some_reason_you_cant_attach, airlockseal)));
                 return ITEM_INTERACT_BLOCKING;
             }
             playsound(this, Dm.resource("sound/machines/airlock/airlockforced.ogg"), 30, TRUE);
-            user.visible_message(span_notice(I18n.T("[] finishes sealing [].", user, this)), span_notice(I18n.T("You finish sealing [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.finishes_sealing, user, this)), span_notice(I18n.T(Tx.you_finish_sealing, this)));
             seal = airlockseal;
             await modify_max_integrity(max_integrity * AIRLOCK_SEAL_MULTIPLIER);
             update_appearance();
@@ -1540,15 +1541,15 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         {
             if (note != null)
             {
-                to_chat(user, span_warning(I18n.T("There's already something pinned to this airlock! Use wirecutters to remove it.")));
+                to_chat(user, span_warning(I18n.T(Tx.theres_already_something_pinned_to_this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                to_chat(user, span_warning(I18n.T("For some reason, you can't attach []!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.for_some_reason_you_cant_attach, tool)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            user.visible_message(span_notice(I18n.T("[] pins [] to [].", user, tool, this)), span_notice(I18n.T("You pin [] to [].", tool, this)));
+            user.visible_message(span_notice(I18n.T(Tx.pins_to, user, tool, this)), span_notice(I18n.T(Tx.you_pin_to, tool, this)));
             note = tool;
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
@@ -1565,7 +1566,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         {
             if (seal != null)
             {
-                to_chat(user, span_warning(I18n.T("[] is blocked by a seal!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_blocked_by_a_seal, this)));
                 return;
             }
 
@@ -1573,20 +1574,20 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             {
                 if (!Dm.truthy(W.tool_start_check(user as mob_living, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED)))
                     return;
-                user.visible_message(span_notice(I18n.T("[] begins welding the airlock.", user)),
-                                span_notice(I18n.T("You begin repairing the airlock...")),
-                                span_hear(I18n.T("You hear welding.")));
+                user.visible_message(span_notice(I18n.T(Tx.begins_welding_the_airlock, user)),
+                                span_notice(I18n.T(Tx.you_begin_repairing_the_airlock)),
+                                span_hear(I18n.T(Tx.you_hear_welding)));
                 if (Dm.truthy(await W.use_tool(this, user as mob_living, 40, volume: 50, extra_checks: Dm.@new<datum_callback>(this, nameof(weld_checks), W, user))))
                 {
                     atom_integrity = max_integrity;
                     await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(BROKEN)));
-                    user.visible_message(span_notice(I18n.T("[] finishes welding [].", user, this)),
-                                        span_notice(I18n.T("You finish repairing the airlock.")));
+                    user.visible_message(span_notice(I18n.T(Tx.finishes_welding, user, this)),
+                                        span_notice(I18n.T(Tx.you_finish_repairing_the_airlock)));
                     update_appearance();
                 }
             }
             else
-                to_chat(user, span_notice(I18n.T("The airlock doesn't need repairing.")));
+                to_chat(user, span_notice(I18n.T(Tx.the_airlock_doesnt_need_repairing)));
         }
     }
 
@@ -1595,14 +1596,14 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
     {
         if (!Dm.truthy(tool.tool_start_check(user as mob_living, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return;
-        user.visible_message(span_notice(I18n.T("[] begins [] the airlock.", user, Dm.truthy(welded) ? "unwelding" : "welding")),
-            span_notice(I18n.T("You begin [] the airlock...", Dm.truthy(welded) ? "unwelding" : "welding")),
-            span_hear(I18n.T("You hear welding.")));
+        user.visible_message(span_notice(I18n.T(Tx.begins_the_airlock, user, Dm.truthy(welded) ? "unwelding" : "welding")),
+            span_notice(I18n.T(Tx.you_begin_the_airlock, Dm.truthy(welded) ? "unwelding" : "welding")),
+            span_hear(I18n.T(Tx.you_hear_welding)));
         if (!Dm.truthy(await tool.use_tool(this, user as mob_living, 40, volume: 50, extra_checks: Dm.@new<datum_callback>(this, nameof(weld_checks), tool, user))))
             return;
         welded = Dm.not(welded);
-        user.visible_message(span_notice(I18n.T("[] [] [].", user, Dm.truthy(welded) ? "welds shut" : "unwelds", this)),
-            span_notice(I18n.T("You [].", Dm.truthy(welded) ? "weld the airlock shut" : "unweld the airlock")));
+        user.visible_message(span_notice(I18n.T(Tx.text, user, Dm.truthy(welded) ? "welds shut" : "unwelds", this)),
+            span_notice(I18n.T(Tx.you, Dm.truthy(welded) ? "weld the airlock shut" : "unweld the airlock")));
         user.log_message(Dm.text("[] airlock [] with [].", Dm.truthy(welded) ? "welded" : "unwelded", this, tool), LOG_GAME);
         update_appearance();
     }
@@ -1629,7 +1630,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         var airlockseal = (obj_item_door_seal)seal;
         if (user is not mob_living_carbon_human)
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to remove the seal!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_remove)));
             return TRUE;
         }
         user.visible_message(span_notice(Dm.text("[] begins removing the seal from [].", user, this)), span_notice(Dm.text("You begin removing []'s pneumatic seal.", this)));
@@ -1681,8 +1682,8 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         forced ??= FALSE;
         if (tool != null && Dm.eq(tool.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(should_try_removing_electronics()) && !Dm.truthy(operating))
         {
-            user.visible_message(span_notice(I18n.T("[] removes the electronics from the airlock assembly.", user)),
-                span_notice(I18n.T("You start to remove electronics from the airlock assembly...")));
+            user.visible_message(span_notice(I18n.T(Tx.removes_the_electronics_from_the_airlock, user)),
+                span_notice(I18n.T(Tx.you_start_to_remove_electronics_from_the)));
 
             if (Dm.truthy(await tool.use_tool(this, user as mob_living, 40, volume: 100)))
             {
@@ -1694,17 +1695,17 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
 
         if (seal != null)
         {
-            to_chat(user, span_warning(I18n.T("Remove the seal first!")));
+            to_chat(user, span_warning(I18n.T(Tx.remove_the_seal_first)));
             return;
         }
         if (Dm.truthy(locked))
         {
-            to_chat(user, span_warning(I18n.T("The airlock's bolts prevent it from being forced!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_airlocks_bolts_prevent_it_from_being)));
             return;
         }
         if (Dm.truthy(welded))
         {
-            to_chat(user, span_warning(I18n.T("It's welded, it won't budge!")));
+            to_chat(user, span_warning(I18n.T(Tx.its_welded_it_wont_budge)));
             return;
         }
 
@@ -1715,7 +1716,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
 
             if (istype(tool, typeof(obj_item_fireaxe)) && !HAS_TRAIT(tool, TRAIT_WIELDED)) //being fireaxe'd
             {
-                to_chat(user, span_warning(I18n.T("You need to be wielding [] to do that!", tool)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_be_wielding_to_do, tool)));
                 return;
             }
 
@@ -1730,7 +1731,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
 
         if (!Dm.truthy(forced))
         {
-            to_chat(user, span_warning(I18n.T("The airlock's motors resist your efforts to force it!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_airlocks_motors_resist_your_efforts)));
             return;
         }
 
@@ -1771,7 +1772,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         await open(BYPASS_DOOR_CHECKS, user as mob_living);
         await take_damage(AIRLOCK_PRY_DAMAGE, BRUTE, 0, 0); // Enough to sometimes spark
         if (Dm.truthy(density) && !Dm.truthy(await open(BYPASS_DOOR_CHECKS, user as mob_living)))
-            to_chat(user, span_warning(I18n.T("Despite your attempts, [] refuses to open.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.despite_your_attempts_refuses_to_open, this)));
     }
 
     // tg: code/game/machinery/doors/airlock.dm:1327
@@ -2012,7 +2013,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             return;
 
         // reads from the airlock painter's `available paintjob` list. lets the player choose a paint option, or cancel painting
-        object current_paintjob = await tgui_input_list(user, I18n.T("Paintjob for this airlock"), I18n.T("Customize"), sort_list(painter.available_paint_jobs) as DmList);
+        object current_paintjob = await tgui_input_list(user, I18n.T(Tx.paintjob_for_this_airlock), I18n.T(Tx.customize), sort_list(painter.available_paint_jobs) as DmList);
         if (current_paintjob == null || !in_range(this, user) || !Dm.truthy(painter.can_use(user))) // if the user clicked cancel on the popup, or moved away, or ran out of ink, return
             return;
 
@@ -2021,7 +2022,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
 
         if (Dm.eq(airlock_material, "glass") && Dm.truthy(Dm.initial(assembly, (obj_structure_door_assembly p) => p.noglass))) // prevents painting glass airlocks with a paint job that doesn't have a glass version, such as the freezer
         {
-            to_chat(user, span_warning(I18n.T("This paint job can only be applied to non-glass airlocks.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_paint_job_can_only_be_applied)));
             return;
         }
 
@@ -2321,7 +2322,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
                     update_appearance();
                 }
                 else
-                    to_chat(usr, span_warning(I18n.T("Main power is already offline.")));
+                    to_chat(usr, span_warning(I18n.T(Tx.main_power_is_already_offline)));
                 dot = TRUE;
                 break;
             case "disrupt-backup":
@@ -2331,7 +2332,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
                     update_appearance();
                 }
                 else
-                    to_chat(usr, span_warning(I18n.T("Backup power is already offline.")));
+                    to_chat(usr, span_warning(I18n.T(Tx.backup_power_is_already_offline)));
                 dot = TRUE;
                 break;
             case "shock-restore":
@@ -2397,7 +2398,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         if (!Dm.truthy(user_allowed(user)))
             return;
         if (Dm.truthy(wires.is_cut(WIRE_SHOCK)))
-            to_chat(user, span_warning(I18n.T("Can't un-electrify the airlock - The electrification wire is cut.")));
+            to_chat(user, span_warning(I18n.T(Tx.cant_un_electrify_the_airlock_the_electr)));
         else if (Dm.truthy(isElectrified()))
             await set_electrified(MACHINE_NOT_ELECTRIFIED, user);
     }
@@ -2408,7 +2409,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         if (!Dm.truthy(user_allowed(user)))
             return;
         if (Dm.truthy(wires.is_cut(WIRE_SHOCK)))
-            to_chat(user, span_warning(I18n.T("The electrification wire has been cut.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_electrification_wire_has_been_cut)));
         else
             await set_electrified(MACHINE_DEFAULT_ELECTRIFY_TIME, user);
     }
@@ -2419,7 +2420,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         if (!Dm.truthy(user_allowed(user)))
             return;
         if (Dm.truthy(wires.is_cut(WIRE_SHOCK)))
-            to_chat(user, span_warning(I18n.T("The electrification wire has been cut.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_electrification_wire_has_been_cut)));
         else
             await set_electrified(MACHINE_ELECTRIFIED_PERMANENT, user);
     }
@@ -2431,13 +2432,13 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             return;
         if (Dm.truthy(wires.is_cut(WIRE_BOLTS)))
         {
-            to_chat(user, span_warning(I18n.T("The door bolt drop wire is cut - you can't toggle the door bolts.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_door_bolt_drop_wire_is_cut)));
             return;
         }
         if (Dm.truthy(locked))
         {
             if (!Dm.truthy(hasPower()))
-                to_chat(user, span_warning(I18n.T("The door has no power - you can't raise the door bolts.")));
+                to_chat(user, span_warning(I18n.T(Tx.the_door_has_no_power_you_cant)));
             else
             {
                 unbolt();
@@ -2466,9 +2467,9 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         if (!Dm.truthy(user_allowed(user)))
             return;
         if (Dm.truthy(welded))
-            to_chat(user, span_warning(I18n.T("The airlock has been welded shut!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_airlock_has_been_welded_shut)));
         else if (Dm.truthy(locked))
-            to_chat(user, span_warning(I18n.T("The door bolts are down!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_door_bolts_are_down)));
         else if (!Dm.truthy(density))
             await close();
         else
@@ -2595,7 +2596,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         if (Dm.truthy(locked))
         {
             unbolt();
-            Waiting.NoSleep(say(I18n.T("Link broken, unbolting.")));
+            Waiting.NoSleep(say(I18n.T(Tx.link_broken_unbolting)));
         }
         cycle_pump = null;
     }
@@ -2672,7 +2673,7 @@ public partial class obj_machinery_door_airlock_external : obj_machinery_door_ai
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(space_dir))
-            Dm.append(ref dot, span_notice(I18n.T("It has labels indicating that it has an emergency mechanism to open from the [] side with <b>just your hands</b> even if there's no power.", dir2text(space_dir))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_labels_indicating_that_it_has, dir2text(space_dir))));
         return dot;
     }
 
@@ -2695,7 +2696,7 @@ public partial class obj_machinery_door_airlock_external : obj_machinery_door_ai
         {
             if (!Dm.truthy(hasPower()))
             {
-                to_chat(user, span_notice(I18n.T("You begin unlocking the airlock safety mechanism...")));
+                to_chat(user, span_notice(I18n.T(Tx.you_begin_unlocking_the_airlock_safety_m)));
                 if (Dm.truthy(await do_after(user, 15 * SECONDS, target: this)))
                 {
                     await try_to_crowbar(null, user, TRUE);
@@ -2843,12 +2844,12 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         {
             if (Dm.truthy(seal))
             {
-                to_chat(user, span_notice(I18n.T("[]'s seal needs to be removed first.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.s_seal_needs_to_be_removed_first, this)));
                 return FALSE;
             }
             if (!Dm.eq(security_level, AIRLOCK_SECURITY_NONE))
             {
-                to_chat(user, span_notice(I18n.T("[]'s reinforcement needs to be removed first.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.s_reinforcement_needs_to_be_removed_firs, this)));
                 return FALSE;
             }
             return Dm.list(Dm.kv("delay", 5 * SECONDS), Dm.kv("cost", 32));
@@ -2897,14 +2898,14 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             return await base.attack_alien(user, modifiers);
         if (Dm.truthy(locked) || Dm.truthy(welded) || Dm.truthy(seal)) //Extremely generic, as aliens only understand the basics of how airlocks work.
         {
-            to_chat(user, span_warning(I18n.T("[] refuses to budge!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.refuses_to_budge, this)));
             user.log_message(Dm.text("Tried to pry open [], located at [], but failed due to the airlock being sealed.", this, loc_name(this)), LOG_GAME);
             return null;
         }
         add_fingerprint(user);
-        user.visible_message(span_warning(I18n.T("[] begins prying open [].", user, this)),
-                            span_noticealien(I18n.T("You begin digging your claws into [] with all your might!", this)),
-                            span_warning(I18n.T("You hear groaning metal...")));
+        user.visible_message(span_warning(I18n.T(Tx.begins_prying_open, user, this)),
+                            span_noticealien(I18n.T(Tx.you_begin_digging_your_claws_into_with, this)),
+                            span_warning(I18n.T(Tx.you_hear_groaning_metal)));
         user.log_message(Dm.text("Started prying open [], located at [].", this, loc_name(this)), LOG_GAME);
         float time_to_open = 5; //half a second
         if (Dm.truthy(hasPower()))
@@ -2917,7 +2918,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         {
             if (Dm.truthy(density) && !Dm.truthy(await open(BYPASS_DOOR_CHECKS))) //The airlock is still closed, but something prevented it opening. (Another player noticed and bolted/welded the airlock in time!)
             {
-                to_chat(user, span_warning(I18n.T("Despite your efforts, [] managed to resist your attempts to open it!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.despite_your_efforts_managed_to_resist_y, this)));
                 user.log_message(Dm.text("Tried and failed to pry open [], located at [], due to the airlock getting sealed during the do_after.", this, loc_name(this)), LOG_GAME);
                 return null;
             }

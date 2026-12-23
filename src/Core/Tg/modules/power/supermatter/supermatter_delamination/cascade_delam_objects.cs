@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_supermatter_supermatter_delamination_cascade_delam_objects;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,12 +72,12 @@ public partial class obj_crystal_mass : obj
         {
             if (isliving(checked_atom))
             {
-                await sm_comp.dust_mob(this, (mob_living)checked_atom, span_danger(I18n.T("\\The [] lunges out on [], touching []... [] body begins to shine with a brilliant light before crystallizing from the inside out and joining \\the []!", this, checked_atom, checked_atom.p_them(), checked_atom.p_their(), this)),
-                    span_userdanger(I18n.T("The crystal mass lunges on you and hits you in the chest. As your vision is filled with a blinding light, you think to yourself \"Damn it.\"")));
+                await sm_comp.dust_mob(this, (mob_living)checked_atom, span_danger(I18n.T(Tx.lunges_out_on_touching_body_begins_to, this, checked_atom, checked_atom.p_them(), checked_atom.p_their(), this)),
+                    span_userdanger(I18n.T(Tx.the_crystal_mass_lunges_on_you_and)));
             }
             else if (checked_atom is obj_cascade_portal)
             {
-                checked_atom.visible_message(span_userdanger(I18n.T("\\The [] screeches and closes away as it is hit by \\a []! Too late!", checked_atom, this)));
+                checked_atom.visible_message(span_userdanger(I18n.T(Tx.screeches_and_closes_away_as_it_is, checked_atom, this)));
                 playsound(get_turf(checked_atom), Dm.resource("sound/effects/magic/charge.ogg"), 50, TRUE);
                 playsound(get_turf(checked_atom), Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
                 qdel(checked_atom);
@@ -97,9 +98,9 @@ public partial class obj_crystal_mass : obj
     public virtual object eat_bullets(datum source = null, obj_projectile hitting_projectile = null)
     {
         visible_message(
-            span_warning(I18n.T("[] flies into [] with a loud crack, before rapidly flashing into ash.", hitting_projectile, this)),
+            span_warning(I18n.T(Tx.flies_into_with_a_loud_crack_before, hitting_projectile, this)),
             null,
-            span_hear(I18n.T("You hear a loud crack as you are washed with a wave of heat."))
+            span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_you))
         );
 
         playsound(this, Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
@@ -120,7 +121,7 @@ public partial class obj_crystal_mass : obj
         if (!iscarbon(user))
             return null;
         mob_living_carbon jedi = (mob_living_carbon)user;
-        to_chat(jedi, span_userdanger(I18n.T("That was a really dense idea.")));
+        to_chat(jedi, span_userdanger(I18n.T(Tx.that_was_a_really_dense_idea)));
         jedi.ghostize();
         obj_item_organ_brain rip_u = Dm.locate<obj_item_organ_brain>(jedi.organs);
         if (Dm.truthy(rip_u))
@@ -187,9 +188,9 @@ public partial class obj_cascade_portal : obj
     {
         if (isliving(consumed_object))
         {
-            consumed_object.visible_message(span_danger(I18n.T("\\The [] walks into \\the []... A blinding light covers [] body before disappearing completely!", consumed_object, this, consumed_object.p_their())),
-                span_userdanger(I18n.T("You walk into \\the [] as your body is washed with a powerful blue light. You contemplate about this decision before landing face first onto the cold, hard floor.", this)),
-                span_hear(I18n.T("You hear a loud crack as a distortion passes through you.")));
+            consumed_object.visible_message(span_danger(I18n.T(Tx.walks_into_a_blinding_light_covers_body, consumed_object, this, consumed_object.p_their())),
+                span_userdanger(I18n.T(Tx.you_walk_into_as_your_body_is, this)),
+                span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_a)));
 
             DmList arrival_turfs = get_area_turfs(typeof(area_centcom_central_command_areas_evacuation)) as DmList;
             // A world without the CentCom level (the test rooms, a maps folder without CentCom.dmm) has no evacuation turf, where
@@ -219,8 +220,8 @@ public partial class obj_cascade_portal : obj
         }
         else if (isitem(consumed_object))
         {
-            consumed_object.visible_message(span_danger(I18n.T("\\The [] smacks into \\the [] and disappears out of sight.", consumed_object, this)), null,
-                span_hear(I18n.T("You hear a loud crack as a small distortion passes through you.")));
+            consumed_object.visible_message(span_danger(I18n.T(Tx.smacks_into_and_disappears_out_of_sight, consumed_object, this)), null,
+                span_hear(I18n.T(Tx.you_hear_a_loud_crack_as_a_2)));
 
             qdel(consumed_object);
         }

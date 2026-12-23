@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_exports_lavaland;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,13 +23,13 @@ public partial class datum_export_lavaland : datum_export
         switch (SSmapping?.current_map?.minetype)
         {
             case MINETYPE_NONE:
-                unit_name = I18n.T("unknown artifact");
+                unit_name = I18n.T(Tx.unknown_artifact);
                 break;
             case MINETYPE_LAVALAND:
-                unit_name = I18n.T("lava planet artifact");
+                unit_name = I18n.T(Tx.lava_planet_artifact);
                 break;
             case MINETYPE_ICE:
-                unit_name = I18n.T("ice moon artifact");
+                unit_name = I18n.T(Tx.ice_moon_artifact);
                 break;
         }
 
@@ -47,7 +48,7 @@ public partial class datum_export_lavaland_megafauna : datum_export_lavaland
         notes ??= TRUE;
         object dot = base.total_printout(ex, notes);
         if (Dm.truthy(dot) && Dm.truthy(notes))
-            dot = Dm.add(dot, I18n.T(" On behalf of the Nanotrasen RnD division: Thank you for your hard work."));
+            dot = Dm.add(dot, I18n.T(Tx.on_behalf_of_the_nanotrasen_rnd_division));
         return dot;
     }
 }

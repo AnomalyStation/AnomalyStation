@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_space_ninja_equipment_ninja_explosive;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,9 +31,9 @@ public partial class obj_item_grenade_c4_ninja : obj_item_grenade_c4
         if (!Dm.truthy(IS_SPACE_NINJA(user)))
             return dot;
         if (detonation_area == null)
-            Dm.append(ref dot, span_notice(I18n.T("This one was provided with no destination set, and cannot be used.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_one_was_provided_with_no_destinatio)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("This device will only function in [].", detonation_area)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.this_device_will_only_function_in, detonation_area)));
         return dot;
     }
 
@@ -53,7 +54,7 @@ public partial class obj_item_grenade_c4_ninja : obj_item_grenade_c4
     {
         if (!Dm.truthy(IS_SPACE_NINJA(user)))
         {
-            await say(I18n.T("Access denied."));
+            await say(I18n.T(Tx.access_denied));
             return FALSE;
         }
         if (!Dm.truthy(check_loc(bomb_target, user)))
@@ -71,7 +72,7 @@ public partial class obj_item_grenade_c4_ninja : obj_item_grenade_c4
         {
             var new_c4 = Dm.@new<obj_item_grenade_c4_ninja>(target.loc);
             new_c4.detonation_area = detonation_area;
-            await new_c4.say(I18n.T("Invalid location!"));
+            await new_c4.say(I18n.T(Tx.invalid_location));
             target.cut_overlay(plastic_overlay);
             qdel(this);
             return null;
@@ -98,13 +99,13 @@ public partial class obj_item_grenade_c4_ninja : obj_item_grenade_c4
     {
         if (detonation_area == null)
         {
-            balloon_alert(user, I18n.T("no location set!"));
+            balloon_alert(user, I18n.T(Tx.no_location_set));
             return FALSE;
         }
         if (get_area(bomb_target) != detonation_area)
         {
             if (!Dm.truthy(active))
-                balloon_alert(user, I18n.T("wrong location!"));
+                balloon_alert(user, I18n.T(Tx.wrong_location));
             return FALSE;
         }
         return TRUE;

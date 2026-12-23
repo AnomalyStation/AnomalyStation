@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_mod_link;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public static partial class GlobalProcs
     {
         mob_living user = await mod_link.get_user_callback.Invoke() as mob_living;
         obj_effect_overlay link_visual = Dm.@new<obj_effect_overlay>();
-        link_visual.name = I18n.T("holocall ([])", mod_link.id);
+        link_visual.name = I18n.T(Tx.holocall, mod_link.id);
         link_visual.mouse_opacity = MOUSE_OPACITY_TRANSPARENT;
         LAZYADD(ref mod_link.holder.dm_atom_cold.update_on_z, link_visual);
         link_visual.appearance_flags = Dm.num(Dm.bitor(link_visual.appearance_flags, KEEP_TOGETHER));
@@ -123,10 +124,10 @@ public static partial class GlobalProcs
         }
         if (!Dm.truthy(length(callers)))
         {
-            calling_link.holder.balloon_alert(user, I18n.T("no targets on freq []!", calling_link.frequency));
+            calling_link.holder.balloon_alert(user, I18n.T(Tx.no_targets_on_freq, calling_link.frequency));
             return;
         }
-        object chosen_link = await tgui_input_list(user, I18n.T("Choose ID to call from [] frequency", calling_link.frequency), I18n.T("MODlink"), callers);
+        object chosen_link = await tgui_input_list(user, I18n.T(Tx.choose_id_to_call_from_frequency, calling_link.frequency), I18n.T(Tx.modlink), callers);
         if (!Dm.truthy(chosen_link))
             return;
         await calling_link.call_link(GLOB.mod_link_ids[callers[chosen_link]] as datum_mod_link, user);
@@ -177,13 +178,13 @@ public partial class obj_item_mod_control
         {
             datum_mod_link buffer_link = multitool.buffer as datum_mod_link;
             tool_frequency = buffer_link.frequency;
-            balloon_alert(user, I18n.T("frequency set"));
+            balloon_alert(user, I18n.T(Tx.frequency_set));
             dot = ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(tool_frequency) && Dm.truthy(mod_link.frequency))
         {
             multitool.set_buffer(mod_link);
-            balloon_alert(user, I18n.T("frequency copied"));
+            balloon_alert(user, I18n.T(Tx.frequency_copied));
             dot = ITEM_INTERACT_SUCCESS;
         }
         else if (Dm.truthy(tool_frequency) && !Dm.truthy(mod_link.frequency))
@@ -193,19 +194,19 @@ public partial class obj_item_mod_control
         }
         else if (Dm.truthy(tool_frequency) && Dm.truthy(mod_link.frequency))
         {
-            object response = await tgui_alert(user, I18n.T("Would you like to copy or imprint the frequency?"), I18n.T("MODlink Frequency"), Dm.list(I18n.T("Copy"), I18n.T("Imprint")));
+            object response = await tgui_alert(user, I18n.T(Tx.would_you_like_to_copy_or_imprint), I18n.T(Tx.modlink_frequency), Dm.list(I18n.T(Tx.copy), I18n.T(Tx.imprint)));
             if (!Dm.truthy(user.is_holding(multitool)))
                 return ITEM_INTERACT_BLOCKING;
-            if (Dm.eq(response, I18n.T("Copy")))
+            if (Dm.eq(response, I18n.T(Tx.copy)))
             {
                 multitool.set_buffer(mod_link);
-                balloon_alert(user, I18n.T("frequency copied"));
+                balloon_alert(user, I18n.T(Tx.frequency_copied));
                 dot = ITEM_INTERACT_SUCCESS;
             }
-            else if (Dm.eq(response, I18n.T("Imprint")))
+            else if (Dm.eq(response, I18n.T(Tx.imprint)))
             {
                 mod_link.frequency = tool_frequency;
-                balloon_alert(user, I18n.T("frequency set"));
+                balloon_alert(user, I18n.T(Tx.frequency_set));
                 dot = ITEM_INTERACT_SUCCESS;
             }
         }
@@ -312,11 +313,11 @@ public partial class obj_item_clothing_neck_link_scryer : obj_item_clothing_neck
     {
         object dot = await base.examine(user, __extra);
         if (cell != null)
-            Dm.append(ref dot, span_notice(I18n.T("The battery charge reads []%. <b>Right-click</b> with an empty hand to remove it.", cell.percent())));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_battery_charge_reads_right_click_wit, cell.percent())));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It is missing a battery, one can be installed by clicking with a power cell on it.")));
-        Dm.append(ref dot, span_notice(I18n.T("The MODlink ID is [], frequency is []. <b>Right-click</b> with multitool to copy/imprint frequency.", mod_link.id, mod_link.frequency is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T("unset"))));
-        Dm.append(ref dot, span_notice(I18n.T("Use in hand to set name.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_missing_a_battery_one_can)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_modlink_id_is_frequency_is_right, mod_link.id, mod_link.frequency is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T(Tx.unset))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_in_hand_to_set_name)));
         return dot;
     }
 
@@ -341,16 +342,16 @@ public partial class obj_item_clothing_neck_link_scryer : obj_item_clothing_neck
     // tg: code/modules/mod/mod_link.dm:193
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object new_label = reject_bad_text(await tgui_input_text(user, I18n.T("Change the visible name"), I18n.T("Set Name"), label, MAX_NAME_LEN));
+        object new_label = reject_bad_text(await tgui_input_text(user, I18n.T(Tx.change_the_visible_name), I18n.T(Tx.set_name), label, MAX_NAME_LEN));
         if (!Dm.truthy(user.is_holding(this)))
             return null;
         if (!Dm.truthy(new_label))
         {
-            balloon_alert(user, I18n.T("invalid name!"));
+            balloon_alert(user, I18n.T(Tx.invalid_name));
             return null;
         }
         label = new_label;
-        balloon_alert(user, I18n.T("name set"));
+        balloon_alert(user, I18n.T(Tx.name_set));
         update_name();
         return null;
     }
@@ -374,7 +375,7 @@ public partial class obj_item_clothing_neck_link_scryer : obj_item_clothing_neck
             return ITEM_INTERACT_BLOCKING;
 
         cell = tool as obj_item_stock_parts_power_store;
-        balloon_alert(user, I18n.T("cell installed"));
+        balloon_alert(user, I18n.T(Tx.cell_installed));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -400,7 +401,7 @@ public partial class obj_item_clothing_neck_link_scryer : obj_item_clothing_neck
     {
         if (cell == null)
             return SECONDARY_ATTACK_CONTINUE_CHAIN;
-        balloon_alert(user, I18n.T("cell removed"));
+        balloon_alert(user, I18n.T(Tx.cell_removed));
         await user.put_in_hands(cell);
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
@@ -416,13 +417,13 @@ public partial class obj_item_clothing_neck_link_scryer : obj_item_clothing_neck
         {
             datum_mod_link buffer_link = multitool.buffer as datum_mod_link;
             tool_frequency = buffer_link.frequency;
-            balloon_alert(user, I18n.T("frequency set"));
+            balloon_alert(user, I18n.T(Tx.frequency_set));
             dot = ITEM_INTERACT_SUCCESS;
         }
         if (!Dm.truthy(tool_frequency) && Dm.truthy(mod_link.frequency))
         {
             multitool.set_buffer(mod_link);
-            balloon_alert(user, I18n.T("frequency copied"));
+            balloon_alert(user, I18n.T(Tx.frequency_copied));
             dot = ITEM_INTERACT_SUCCESS;
         }
         else if (Dm.truthy(tool_frequency) && !Dm.truthy(mod_link.frequency))
@@ -432,19 +433,19 @@ public partial class obj_item_clothing_neck_link_scryer : obj_item_clothing_neck
         }
         else if (Dm.truthy(tool_frequency) && Dm.truthy(mod_link.frequency))
         {
-            object response = await tgui_alert(user, I18n.T("Would you like to copy or imprint the frequency?"), I18n.T("MODlink Frequency"), Dm.list(I18n.T("Copy"), I18n.T("Imprint")));
+            object response = await tgui_alert(user, I18n.T(Tx.would_you_like_to_copy_or_imprint), I18n.T(Tx.modlink_frequency), Dm.list(I18n.T(Tx.copy), I18n.T(Tx.imprint)));
             if (!Dm.truthy(user.is_holding(multitool)))
                 return ITEM_INTERACT_BLOCKING;
-            if (Dm.eq(response, I18n.T("Copy")))
+            if (Dm.eq(response, I18n.T(Tx.copy)))
             {
                 multitool.set_buffer(mod_link);
-                balloon_alert(user, I18n.T("frequency copied"));
+                balloon_alert(user, I18n.T(Tx.frequency_copied));
                 dot = ITEM_INTERACT_SUCCESS;
             }
-            else if (Dm.eq(response, I18n.T("Imprint")))
+            else if (Dm.eq(response, I18n.T(Tx.imprint)))
             {
                 mod_link.frequency = tool_frequency;
-                balloon_alert(user, I18n.T("frequency set"));
+                balloon_alert(user, I18n.T(Tx.frequency_set));
                 dot = ITEM_INTERACT_SUCCESS;
             }
         }
@@ -466,9 +467,9 @@ public partial class obj_item_clothing_neck_link_scryer : obj_item_clothing_neck
         if (mod_link.link_call != null)
             mod_link.end_call();
         else if (QDELETED(cell))
-            user.balloon_alert(user, I18n.T("no cell installed!"));
+            user.balloon_alert(user, I18n.T(Tx.no_cell_installed));
         else if (!Dm.truthy(cell.charge))
-            user.balloon_alert(user, I18n.T("no charge!"));
+            user.balloon_alert(user, I18n.T(Tx.no_charge));
         else
             await call_link(user, mod_link);
         return null;
@@ -634,7 +635,7 @@ public partial class datum_mod_link : datum
             return;
         if (!istype(called, typeof(datum_mod_link)))
         {
-            holder.balloon_alert(user, I18n.T("invalid target!"));
+            holder.balloon_alert(user, I18n.T(Tx.invalid_target));
             return;
         }
         mob_living link_user = await get_user_callback.Invoke() as mob_living;
@@ -642,28 +643,28 @@ public partial class datum_mod_link : datum
             return;
         if (HAS_TRAIT(link_user, TRAIT_IN_CALL))
         {
-            holder.balloon_alert(user, I18n.T("already calling!"));
+            holder.balloon_alert(user, I18n.T(Tx.already_calling));
             return;
         }
         mob_living link_target = await called.get_user_callback.Invoke() as mob_living;
         if (link_target == null)
         {
-            holder.balloon_alert(user, I18n.T("invalid target!"));
+            holder.balloon_alert(user, I18n.T(Tx.invalid_target));
             return;
         }
         if (HAS_TRAIT(link_target, TRAIT_IN_CALL))
         {
-            holder.balloon_alert(user, I18n.T("target already in call!"));
+            holder.balloon_alert(user, I18n.T(Tx.target_already_in_call));
             return;
         }
         if (!Dm.truthy(await can_call_callback.Invoke()) || !Dm.truthy(await called.can_call_callback.Invoke()))
         {
-            holder.balloon_alert(user, I18n.T("can't call!"));
+            holder.balloon_alert(user, I18n.T(Tx.cant_call));
             return;
         }
         link_target.playsound_local(get_turf(called.holder) as turf, Dm.resource("sound/items/weapons/ring.ogg"), 15, vary: TRUE);
         atom_movable_screen_alert_modlink_call alert = link_target.throw_alert(Dm.text("[]_modlink", REF(this)), typeof(atom_movable_screen_alert_modlink_call)) as atom_movable_screen_alert_modlink_call;
-        alert.desc = I18n.T("[] ([]) is calling you! Left-click this to accept the call. Right-click to deny it.", holder, id);
+        alert.desc = I18n.T(Tx.is_calling_you_left_click_this_to, holder, id);
         alert.link_caller_ref = WEAKREF(this) as datum_weakref;
         alert.link_receiver_ref = WEAKREF(called) as datum_weakref;
         alert.user_ref = WEAKREF(user) as datum_weakref;
@@ -774,11 +775,11 @@ public partial class atom_movable_screen_alert_modlink_call : atom_movable_scree
         DmList modifiers = params2list(@params);
         if (Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK)))
         {
-            end_message = I18n.T("call denied!");
+            end_message = I18n.T(Tx.call_denied);
             owner.clear_alert(Dm.text("[]_modlink", REF(link_caller)));
             return dot;
         }
-        end_message = I18n.T("call accepted");
+        end_message = I18n.T(Tx.call_accepted);
         await Dm.new_async<datum_mod_link_call>(link_caller, link_receiver);
         owner.clear_alert(Dm.text("[]_modlink", REF(link_caller)));
         return dot;

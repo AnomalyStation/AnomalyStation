@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_atom_mounted;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,7 +72,7 @@ public partial class datum_component_atom_mounted : datum_component
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
         if (Dm.truthy(Dm.@in(parent, view(Dm.truthy(user.client?.view) ? user.client.view : world.view, user))))
-            Dm.append(ref examine_list, span_notice(I18n.T("\\The [] is currently supporting []. Deconstruction or excessive damage would cause it to [].", hanging_support_atom, span_bold(I18n.T("\\the []", parent)), span_bold(I18n.T("fall to the ground")))));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.is_currently_supporting_deconstruction_o, hanging_support_atom, span_bold(I18n.T(Tx.text, parent)), span_bold(I18n.T(Tx.fall_to_the_ground)))));
     }
 
     /// When the type of turf changes, if it is changing into a floor we should drop our contents
@@ -156,7 +157,7 @@ public partial class datum_component_atom_mounted : datum_component
         // tile): the map still has the lamp, and the view would show it fallen apart
         if (MapEditSeam.On)
             return;
-        hanging_parent.visible_message(message: span_warning(I18n.T("\\The [] falls apart!", hanging_parent)), vision_distance: 5);
+        hanging_parent.visible_message(message: span_warning(I18n.T(Tx.falls_apart, hanging_parent)), vision_distance: 5);
         if (InertSeam.IsInert(hanging_parent) || InertSeam.HasUndeclaredOverride(hanging_parent, "atom_deconstruct")
             || InertSeam.HasUndeclaredOverride(hanging_parent, "on_deconstruction"))
         {

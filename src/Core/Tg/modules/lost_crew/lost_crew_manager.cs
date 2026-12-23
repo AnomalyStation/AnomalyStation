@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_lost_crew_lost_crew_manager;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class datum_lost_crew_manager : datum
         new_body.living_flags = Dm.bitor(new_body.living_flags, STOP_OVERLAY_UPDATE_BODY_PARTS);
         await scenario.apply_character(new_body, protected_items, recovered_items, on_revive_and_player_occupancy, body_data);
         await scenario.apply_injuries(new_body, recovered_items, on_revive_and_player_occupancy, body_data);
-        Dm.append(ref scenario.death_lore, I18n.T("I should get a formalized assignment!"));
+        Dm.append(ref scenario.death_lore, I18n.T(Tx.i_should_get_a_formalized_assignment));
         new_body.living_flags = Dm.bitand(new_body.living_flags, ~STOP_OVERLAY_UPDATE_BODY_PARTS);
         await new_body.update_body_parts();
 
@@ -92,8 +93,8 @@ public partial class datum_lost_crew_manager : datum
 
         if (!HAS_TRAIT(new_body, TRAIT_HUSK))
         {
-            paper.name = I18n.T("DO NOT REMOVE BRAIN");
-            paper.add_raw_text(I18n.T("Body swapping is not covered by medical insurance for unhusked bodies. Chemical brain explosives have been administered to enforce stipend."));
+            paper.name = I18n.T(Tx.do_not_remove_brain);
+            paper.add_raw_text(I18n.T(Tx.body_swapping_is_not_covered_by_medical));
             var boombrain = new_body.get_organ_by_type(typeof(obj_item_organ_brain)) as obj_item_organ_brain;
             //I swear to fuck I will explode you. you're not clever
             //everyone thought of this, but I am the fool for having any faith
@@ -104,8 +105,8 @@ public partial class datum_lost_crew_manager : datum
         }
         else
         {
-            paper.name = I18n.T("BODYSWAPPING PERMITTED");
-            paper.add_raw_text(I18n.T("Body swapping is covered by medical insurance in case of husking and a lack of skill in the practictioner."));
+            paper.name = I18n.T(Tx.bodyswapping_permitted);
+            paper.add_raw_text(I18n.T(Tx.body_swapping_is_covered_by_medical_insu));
         }
 
         var hersens = new_body.get_organ_by_type(typeof(obj_item_organ_brain)) as obj_item_organ_brain;
@@ -126,13 +127,13 @@ public partial class datum_lost_crew_manager : datum
         await owner.mind.add_antag_datum(typeof(datum_antagonist_recovered_crew)); //for tracking mostly
 
         var bank_account = Dm.@new<datum_bank_account>(owner.real_name, owner.mind.assigned_role, ((datum_species)owner.dna.species).payday_modifier);
-        bank_account.adjust_money(starting_funds, I18n.T("[][] given to [] as starting fund.", starting_funds, MONEY_SYMBOL, owner.name));
+        bank_account.adjust_money(starting_funds, I18n.T(Tx.given_to_as_starting_fund, starting_funds, MONEY_SYMBOL, owner.name));
         owner.account_id = bank_account.account_id;
         bank_account.replaceable = FALSE;
 
         owner.add_mob_memory(typeof(datum_memory_key_account), Dm.named("remembered_id", owner.account_id));
 
-        Dm.append(ref death_lore, I18n.T("My account number was [].", owner.account_id));
+        Dm.append(ref death_lore, I18n.T(Tx.my_account_number_was, owner.account_id));
 
         brain.RemoveElement(typeof(datum_element_dangerous_organ_removal));
 
@@ -207,7 +208,7 @@ public partial class obj_item_storage_lockbox_mind : obj_item_storage_lockbox
         if (user.mind == mind)
             return TRUE;
         if (!Dm.truthy(silent))
-            balloon_alert(user, I18n.T("access denied!"));
+            balloon_alert(user, I18n.T(Tx.access_denied));
         return FALSE;
     }
 
@@ -218,7 +219,7 @@ public partial class obj_item_storage_lockbox_mind : obj_item_storage_lockbox
             return;
 
         atom_storage.set_locked(STORAGE_NOT_LOCKED);
-        balloon_alert(user, I18n.T("unlocked"));
+        balloon_alert(user, I18n.T(Tx.unlocked));
     }
 
     // tg: code/modules/lost_crew/lost_crew_manager.dm:157
@@ -226,7 +227,7 @@ public partial class obj_item_storage_lockbox_mind : obj_item_storage_lockbox
     {
         if (Dm.truthy(broken) || user.mind != mind)
             return NONE;
-        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Use in-hand to unlock");
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.use_in_hand_to_unlock);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 }

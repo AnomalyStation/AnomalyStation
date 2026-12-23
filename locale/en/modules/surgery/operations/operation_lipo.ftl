@@ -1,0 +1,12 @@
+any-sharp-edged-item = Any sharp edged item
+operate-on-chest-target-chest = operate on chest (target chest)
+the-patient-must-have-excess-fat-to = the patient must have excess fat to remove
+you-begin-to-cut-away-s-excess = You begin to cut away { $a1 }'s excess fat...
+begins-to-cut-away-s-excess-fat = { $a1 } begins to cut away { $a2 }'s excess fat.
+begins-to-cut-s-with = { $a1 } begins to cut { $a2 }'s { $a3 } with { $a4 }.
+you-feel-a-stabbing-in-your = You feel a stabbing in your { $a1 }!
+you-successfully-remove-excess-fat-from = You successfully remove excess fat from { $a1 }'s body!
+successfully-removes-excess-fat-from-s-b = { $a1 } successfully removes excess fat from { $a2 }'s body!
+finishes-cutting-away-excess-fat-from-s = { $a1 } finishes cutting away excess fat from { $a2 }'s { $a3 }.
+fatty-meat = fatty meat
+extremely-fatty-tissue-taken-from-a-pati = Extremely fatty tissue taken from a patient.

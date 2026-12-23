@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_power_store;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class obj_item_stock_parts_power_store : obj_item_stock_parts
         if (!Dm.truthy(empty) && !Dm.truthy(charge))
             charge = maxcharge;
         if (Dm.truthy(ratingdesc))
-            desc = Dm.text("[][]", desc, I18n.T(" This one has a rating of [][].", display_energy(maxcharge), prob(10) ? I18n.T(", and you should not swallow it") : "")); //joke works better if it's not on every cell
+            desc = Dm.text("[][]", desc, I18n.T(Tx.this_one_has_a_rating_of, display_energy(maxcharge), prob(10) ? I18n.T(Tx.and_you_should_not_swallow_it) : "")); //joke works better if it's not on every cell
         update_appearance();
 
         RegisterSignal(this, COMSIG_ITEM_MAGICALLY_CHARGED, nameof(on_magic_charge));
@@ -215,9 +216,9 @@ public partial class obj_item_stock_parts_power_store : obj_item_stock_parts
         object dot = null;
         dot = await base.examine(user, __extra);
         if (Dm.truthy(corrupted))
-            Dm.append(ref dot, span_danger(I18n.T("This [] seems to be faulty!", name)));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.this_seems_to_be_faulty, name)));
         else if (charge_light_type != null)
-            Dm.append(ref dot, I18n.T("The charge meter reads []%.", CEILING(Dm.num(percent()), 0.1f))); //so it doesn't say 0% charge when the overlay indicates it still has charge
+            Dm.append(ref dot, I18n.T(Tx.the_charge_meter_reads, CEILING(Dm.num(percent()), 0.1f))); //so it doesn't say 0% charge when the overlay indicates it still has charge
         return dot;
     }
 
@@ -334,14 +335,14 @@ public partial class obj_item_stock_parts_power_store : obj_item_stock_parts
     // tg: code/modules/power/power_store.dm:257
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is licking the electrodes of []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_licking_the_electrodes_of_it_looks, user, this, user.p_theyre())));
         do_sparks(2, TRUE, user);
         object eating_success = await do_after(user, 5 * SECONDS, this);
         if (QDELETED(user))
             return SHAME;
         if (!Dm.truthy(eating_success) || QDELETED(this) || charge == 0)
         {
-            user.visible_message(span_suicide(I18n.T("[] chickens out!", user)));
+            user.visible_message(span_suicide(I18n.T(Tx.chickens_out, user)));
             return SHAME;
         }
         playsound(user, "sound/effects/sparks/sparks1.ogg", charge / maxcharge);
@@ -352,7 +353,7 @@ public partial class obj_item_stock_parts_power_store : obj_item_stock_parts
         update_appearance();
         if (!Dm.eq(user.stat, DEAD))
         {
-            to_chat(user, span_suicide(I18n.T("There's not enough charge in [] to kill you!", this)));
+            to_chat(user, span_suicide(I18n.T(Tx.theres_not_enough_charge_in_to_kill, this)));
             return SHAME;
         }
         _addtimer(Dm.@new<datum_callback>(this, nameof(gib_user), user, discharged_energy), 3 * SECONDS, file: "code/modules/power/power_store.dm", line: 275);
@@ -426,19 +427,19 @@ public partial class obj_item_stock_parts_power_store : obj_item_stock_parts
     {
         if (Dm.num(charge__proc()) <= 0)
         {
-            balloon_alert(user, I18n.T("out of charge!"));
+            balloon_alert(user, I18n.T(Tx.out_of_charge));
             return;
         }
 
         obj_item_stock_parts_power_store stomach_cell = used_stomach.cell;
         used_stomach.drain_time = Dm.num(world.time) + ETHEREAL_CELL_DRAIN_TIME;
-        to_chat(user, span_notice(I18n.T("You begin clumsily channeling power from [] into your body.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_clumsily_channeling_power_from, this)));
 
         while (Dm.truthy(await do_after(user, ETHEREAL_CELL_DRAIN_TIME, target: this)))
         {
             if (used_stomach == null || (used_stomach != user.get_organ_slot(ORGAN_SLOT_STOMACH)))
             {
-                balloon_alert(user, I18n.T("stomach removed!?"));
+                balloon_alert(user, I18n.T(Tx.stomach_removed));
                 return;
             }
 
@@ -452,12 +453,12 @@ public partial class obj_item_stock_parts_power_store : obj_item_stock_parts
 
             if (Dm.num(stomach_cell.used_charge()) <= 0)
             {
-                balloon_alert(user, I18n.T("your charge is full!"));
+                balloon_alert(user, I18n.T(Tx.your_charge_is_full));
                 return;
             }
             if (Dm.num(charge__proc()) <= 0)
             {
-                balloon_alert(user, I18n.T("out of charge!"));
+                balloon_alert(user, I18n.T(Tx.out_of_charge));
                 return;
             }
         }

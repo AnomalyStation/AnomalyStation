@@ -1,0 +1,10 @@
+you-need-more-space-to-place-a = You need more space to place a { $a1 } here.
+there-is-already-a-here = There is already a { $a1 } here.
+you-activate-and-anchor-in-place = You activate and anchor { $a1 } { $a2 } in place.
+network-connection-severed = network connection severed
+use-in-hand-to-plant-a-beacon = Use in-hand to plant a beacon, { $a1 } in-hand to sever network link.
+click-on-a-placed-beacon-to-form = Click on a placed beacon to form a network connection, or { $a1 } to pick it up.
+automatically-deployed-upon-reaching-max = Automatically deployed upon reaching maximum distance or breaking line-of-sight to the network when placed in pocket or belt slots, or in storage in pocket or belt slots.
+picking-up-the-beacon = picking up the beacon...
+stack-full = stack full!
+you-start-picking-up = You start picking { $a1 } up...

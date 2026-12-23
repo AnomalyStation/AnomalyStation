@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_neutral_quirks_evil;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_quirk_evil : datum_quirk
     {
         object evil_policy = get_policy(Dm.text("[]", type)) is var policy && Dm.truthy(policy)
             ? policy
-            : I18n.T("Please note that while you may be [], this does NOT give you any additional right to attack people or cause chaos.", LOWER_TEXT(name));
+            : I18n.T(Tx.please_note_that_while_you_may_be, LOWER_TEXT(name));
         // We shouldn't need this, but it prevents people using it as a dumb excuse in ahelps.
         to_chat(quirk_holder, span_big(span_info(Dm.str(evil_policy))));
         return DmTask.CompletedTask;

@@ -1,0 +1,10 @@
+ctrl-click-to-turrets = Ctrl-click { $a1 } to { $a2 } turrets.
+alt-click-to-set-turrets-to = Alt-click { $a1 } to set turrets to { $a2 }.
+you-link-with = You link \the { $a1 } with \the { $a2 }.
+access-denied = Access denied.
+the-turret-control-is-unresponsive = The turret control is unresponsive!
+you-the-panel = You { $a1 } the panel.
+access-analysis-module-shorted = access analysis module shorted
+there-seems-to-be-a-firewall-preventing = There seems to be a firewall preventing you from accessing this device!
+safeties = safeties { $a1 }
+text = { $a1 }

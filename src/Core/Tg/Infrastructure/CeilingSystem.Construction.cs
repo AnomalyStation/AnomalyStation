@@ -6,6 +6,7 @@ using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_CeilingSystem_Construction;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,8 +77,8 @@ public sealed partial class CeilingSystem
             if (ismetaltile(item))
             {
                 bool support = old.Lattice != CeilingLattice.None || (HasValidSupport(x, y, z) && CanExtend(x, y, z));
-                if (!support) { user.balloon_alert(user, I18n.T("needs support, place rods!")); return null; }
-                if (Dm.num(stack.get_amount()) < 1) { user.balloon_alert(user, I18n.T("need a floor tile to build!")); return null; }
+                if (!support) { user.balloon_alert(user, I18n.T(Tx.needs_support_place_rods)); return null; }
+                if (Dm.num(stack.get_amount()) < 1) { user.balloon_alert(user, I18n.T(Tx.need_a_floor_tile_to_build)); return null; }
                 return new Step(CeilingState.Of(CeilingState.Plating), 1, Sound: Genhit, Extend: old.Lattice == CeilingLattice.None);
             }
             // tg: code/game/objects/structures/lattice.dm:95  wirecutter_act, then atom_deconstruct's rods (number_of_mats)
@@ -85,7 +86,7 @@ public sealed partial class CeilingSystem
             {
                 Type lattice = old.Lattice == CeilingLattice.Catwalk ? typeof(obj_structure_lattice_catwalk) : typeof(obj_structure_lattice);
                 return new Step(default, Refund: typeof(obj_item_stack_rods), RefundCount: Dm.num(Dm.initial(lattice, "number_of_mats")),
-                    Start: I18n.T("Slicing [] joints ...", Dm.initial(lattice, "name")));
+                    Start: I18n.T(Tx.slicing_joints, Dm.initial(lattice, "name")));
             }
             // tg: code/_onclick/item_attack.dm:281  attack_atom: anything else that bludgeons hits the lattice (CAN_BE_HIT)
             if (old.Lattice != CeilingLattice.None && !Dm.truthy(Dm.bitand(item.item_flags, NOBLUDGEON)))
@@ -106,7 +107,7 @@ public sealed partial class CeilingSystem
             }
             if (item is obj_item_stack_tile tile)
             {
-                if (old.Broken != 0) { user.balloon_alert(user, I18n.T("too damaged, use a welding tool!")); return null; }
+                if (old.Broken != 0) { user.balloon_alert(user, I18n.T(Tx.too_damaged_use_a_welding_tool)); return null; }
                 // tg: code/game/objects/items/stacks/tiles/tile_types.dm:76  place_tile
                 if (tile.turf_type == null || !DmTypes.IsSubtypeOrSame(tile.turf_type, typeof(turf_open_floor)))
                     return Refuse(user, "This tile cannot be used on a ceiling.");
@@ -162,8 +163,8 @@ public sealed partial class CeilingSystem
             continuous = Dm.add("ineffectively ", continuous);
         }
         user.visible_message(
-            span_danger(I18n.T("[] [] [] with [][]", user, continuous, lattice, item, damage > 0 ? "." : Dm.text(", []!", lattice.no_damage_feedback))),
-            span_danger(I18n.T("You [] [] with [][]", simple, lattice, item, damage > 0 ? "." : Dm.text(", []!", lattice.no_damage_feedback))),
+            span_danger(I18n.T(Tx.with, user, continuous, lattice, item, damage > 0 ? "." : Dm.text(", []!", lattice.no_damage_feedback))),
+            span_danger(I18n.T(Tx.you_with, simple, lattice, item, damage > 0 ? "." : Dm.text(", []!", lattice.no_damage_feedback))),
             null, COMBAT_MESSAGE_RANGE);
     }
 

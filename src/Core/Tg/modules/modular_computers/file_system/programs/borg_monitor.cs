@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_borg_monitor;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class datum_computer_file_program_borg_monitor : datum_computer_f
         obj_item_card_id stored_card = computer.GetID() as obj_item_card_id;
         if (stored_card != null && Dm.truthy(stored_card.registered_name))
             username = Dm.text("user []", stored_card.registered_name);
-        to_chat(borgo, span_userdanger(I18n.T("Request received from [] for the system log file. Upload in progress.", username))); //Damning evidence may be contained, so warn the borg
+        to_chat(borgo, span_userdanger(I18n.T(Tx.request_received_from_for_the_system_log, username))); //Damning evidence may be contained, so warn the borg
         await borgo.logevent(Dm.text("File request by []: /var/logs/syslog", username));
         borgo.balloon_alert(user, "downloading logs");
         return TRUE;
@@ -66,7 +67,7 @@ public partial class datum_computer_file_program_borg_monitor : datum_computer_f
         turf there = get_turf(DL_source) as turf;
         if (!Dm.truthy(Waiting.NoSleep(here.Adjacent(there)))) //If someone walked away, cancel the download
         {
-            to_chat(DL_source, span_danger(I18n.T("Log upload failed: general connection error."))); //Let the borg know the upload stopped
+            to_chat(DL_source, span_danger(I18n.T(Tx.log_upload_failed_general_connection_err))); //Let the borg know the upload stopped
             DL_source = null;
             DL_progress = -1;
             return null;
@@ -163,7 +164,7 @@ public partial class datum_computer_file_program_borg_monitor : datum_computer_f
             return FALSE;
         if (robot.stat == DEAD) //Dead borgs will listen to you no longer
         {
-            to_chat(user, span_warning(I18n.T("Error -- Could not open a connection to unit:[]", robot)));
+            to_chat(user, span_warning(I18n.T(Tx.error_could_not_open_a_connection_to, robot)));
             return FALSE;
         }
         object message = await tgui_input_text(user, "Message to be sent to remote cyborg", "Send Message", max_length: MAX_MESSAGE_LEN);
@@ -182,18 +183,18 @@ public partial class datum_computer_file_program_borg_monitor : datum_computer_f
         {
             if (user != null)
             {
-                to_chat(user, span_warning(I18n.T("Error -- Could not open a connection to unit:[]", robot)));
+                to_chat(user, span_warning(I18n.T(Tx.error_could_not_open_a_connection_to, robot)));
                 return FALSE;
             }
         }
-        to_chat(robot, Dm.text("<br><br>[]<br>", span_notice(I18n.T("Message from [] -- \"[]\"", ID, message))));
+        to_chat(robot, Dm.text("<br><br>[]<br>", span_notice(I18n.T(Tx.message_from, ID, message))));
         if (user != null)
-            to_chat(user, I18n.T("Message sent to []: []", robot, message));
+            to_chat(user, I18n.T(Tx.message_sent_to, robot, message));
         await robot.logevent(Dm.text("Message from [] -- \"[]\"", ID, message));
         Dm.output_to(robot, sound(Dm.resource("sound/machines/beep/twobeep_high.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
         if (robot.connected_ai != null)
         {
-            to_chat(robot.connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T("Message from [] to [] -- \"[]\"", ID, robot, message))));
+            to_chat(robot.connected_ai, Dm.text("<br><br>[]<br>", span_notice(I18n.T(Tx.message_from_to, ID, robot, message))));
             Dm.output_to(robot.connected_ai, sound(Dm.resource("sound/machines/beep/twobeep_high.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
         }
         user?.log_talk(message, LOG_PDA, tag: Dm.text("Cyborg Monitor Program: ID name \"[]\" to []", ID, robot));

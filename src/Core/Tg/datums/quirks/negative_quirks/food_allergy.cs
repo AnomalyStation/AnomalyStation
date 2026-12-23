@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_food_allergy;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,10 +67,10 @@ public partial class datum_quirk_item_quirk_food_allergic : datum_quirk_item_qui
         // gives no dogtag
         if (client_source == null)
             return;
-        to_chat(client_source.mob, span_info(I18n.T("You are allergic to []. Watch what you eat!", what_are_we_actually_killed_by)));
+        to_chat(client_source.mob, span_info(I18n.T(Tx.you_are_allergic_to_watch_what_you, what_are_we_actually_killed_by)));
 
         var dogtag = Dm.@new<obj_item_clothing_accessory_dogtag_allergy>(quirk_holder, what_are_we_actually_killed_by);
-        await give_item_to_holder(dogtag, Dm.list(LOCATION_BACKPACK, LOCATION_HANDS), flavour_text: I18n.T("Keep it close around the kitchen."), notify_player: TRUE);
+        await give_item_to_holder(dogtag, Dm.list(LOCATION_BACKPACK, LOCATION_HANDS), flavour_text: I18n.T(Tx.keep_it_close_around_the_kitchen), notify_player: TRUE);
     }
 
     // FOOD_FLAGS_IC (__DEFINES/food.dm:76): a list literal, a new list at every use

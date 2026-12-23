@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_dullahan;
 
 namespace Anomaly.Core.Tg;
 
@@ -166,20 +167,20 @@ public partial class datum_species_dullahan : datum_species
     // tg: code/modules/mob/living/carbon/human/species_types/dullahan.dm:143
     public override object get_physical_attributes()
     {
-        return I18n.T("A dullahan is much like a human, but their head is detached from their body and must be carried around.");
+        return I18n.T(Tx.a_dullahan_is_much_like_a_human);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/dullahan.dm:146
     public override object get_species_description()
     {
-        return I18n.T("An angry spirit, hanging onto the land of the living for unfinished business. Or that's what the books say. They're quite nice when you get to know them.");
+        return I18n.T(Tx.an_angry_spirit_hanging_onto_the_land);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/dullahan.dm:151
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("\"No wonder they're all so grumpy! Their hands are always full! I used to think, \"Wouldn't this be cool?\" but after watching these creatures suffer from their head getting dunked down disposals for the nth time, I think I'm good.\" - Captain Larry Dodd"));
+            I18n.T(Tx.no_wonder_theyre_all_so_grumpy_their));
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/dullahan.dm:158
@@ -190,8 +191,8 @@ public partial class datum_species_dullahan : datum_species
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "horse-head"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Headless and Horseless")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("Dullahans must lug their head around in their arms. While many creative uses can come out of your head being independent of your body, Dullahans will find it mostly a pain.")))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.headless_and_horseless)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.dullahans_must_lug_their_head_around_in)))));
 
         return to_add;
     }
@@ -205,8 +206,8 @@ public partial class datum_species_dullahan : datum_species
         Dm.append(ref to_add, Dm.list(Dm.list(
             Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
             Dm.kv(SPECIES_PERK_ICON, "skull"),
-            Dm.kv(SPECIES_PERK_NAME, I18n.T("Minor Undead")),
-            Dm.kv(SPECIES_PERK_DESC, I18n.T("[] are minor undead. Minor undead enjoy some of the perks of being dead, like not needing to breathe or eat, but do not get many of the environmental immunities involved with being fully undead.", name)))));
+            Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.minor_undead)),
+            Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.are_minor_undead_minor_undead_enjoy_some, name)))));
 
         return to_add;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_charged__charged;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class datum_action_cooldown_spell_charged : datum_action_cooldown
     {
         await base.New(__extra);
         if (!Dm.truthy(channel_message))
-            channel_message = span_notice(I18n.T("You start chanelling []...", this));
+            channel_message = span_notice(I18n.T(Tx.you_start_chanelling, this));
 
         if (Dm.truthy(charge_sound))
             charge_sound_instance = sound(charge_sound, channel: CHANNEL_CHARGED_SPELL);
@@ -71,7 +72,7 @@ public partial class datum_action_cooldown_spell_charged : datum_action_cooldown
         if (Dm.truthy(currently_channeling))
         {
             if (Dm.truthy(feedback))
-                to_chat(owner, span_warning(I18n.T("You're already channeling []!", this)));
+                to_chat(owner, span_warning(I18n.T(Tx.youre_already_channeling, this)));
             return FALSE;
         }
 
@@ -161,7 +162,7 @@ public partial class datum_action_cooldown_spell_charged_beam : datum_action_coo
         initial_target = await get_target(cast_on) as atom;
         if (initial_target == null)
         {
-            cast_on.balloon_alert(cast_on as mob, I18n.T("no targets nearby!"));
+            cast_on.balloon_alert(cast_on as mob, I18n.T(Tx.no_targets_nearby));
             await stop_channel_effect(cast_on as mob);
             return Dm.bitor(dot, SPELL_CANCEL_CAST);
         }

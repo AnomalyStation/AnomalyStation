@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_drug_effects;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,21 +31,21 @@ public partial class datum_status_effect_stacking_saline_glucose_dilution : datu
             return dot;
         if (istype(blood_type, typeof(datum_blood_type_lizard)))
         {
-            linked_alert.name = I18n.T("Green blood cell deficiency");
+            linked_alert.name = I18n.T(Tx.green_blood_cell_deficiency);
             return dot;
         }
         if (istype(blood_type, typeof(datum_blood_type_clown)))
         {
-            linked_alert.name = I18n.T("Potassium deficiency");
+            linked_alert.name = I18n.T(Tx.potassium_deficiency);
             return dot;
         }
         if (istype(blood_type, typeof(datum_blood_type_ethereal)))
         {
-            linked_alert.name = I18n.T("Low specific conductance");
+            linked_alert.name = I18n.T(Tx.low_specific_conductance);
             return dot;
         }
         if (istype(blood_type, typeof(datum_blood_type_xeno)))
-            linked_alert.name = I18n.T("Alkalosis");
+            linked_alert.name = I18n.T(Tx.alkalosis);
         return dot;
     }
 
@@ -58,7 +59,7 @@ public partial class datum_status_effect_stacking_saline_glucose_dilution : datu
             linked_alert.desc = Dm.initial(linked_alert, (atom a) => a.desc);
             return null;
         }
-        linked_alert.desc = I18n.T("Saline-Glucose Solution was supporting your bloodstream, and you are now recovering.");
+        linked_alert.desc = I18n.T(Tx.saline_glucose_solution_was_supporting_y);
         return await base.tick(seconds_between_ticks); // Parent is stack decay, only decay while blood is pure
     }
 
@@ -128,7 +129,7 @@ public partial class datum_status_effect_seizure : datum_status_effect
         duration = amplitude;
         await owner.set_jitter_if_lower(100 * SECONDS);
         await owner.Paralyze(duration);
-        owner.visible_message(span_warning(I18n.T("[] drops to the ground as [] start[] seizing up.", owner, owner.p_they(), owner.p_s())),
+        owner.visible_message(span_warning(I18n.T(Tx.drops_to_the_ground_as_start_seizing, owner, owner.p_they(), owner.p_s())),
             span_warning(I18n.T(Dm.str(pick("You can't collect your thoughts...", "You suddenly feel extremely dizzy...", "You can't think straight...", "You can't move your face properly anymore...")))));
         return TRUE;
     }

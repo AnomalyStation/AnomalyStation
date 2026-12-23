@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_nt_pay;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,12 +46,12 @@ public partial class datum_computer_file_program_nt_pay : datum_computer_file_pr
                     var acc = SSeconomy.bank_accounts_by_id[account] as datum_bank_account;
                     if (Dm.eq(acc.account_holder, @params["wanted_name"]))
                     {
-                        wanted_token = I18n.T("Token: []", acc.pay_token);
+                        wanted_token = I18n.T(Tx.token, acc.pay_token);
                         break;
                     }
                 }
                 if (!Dm.truthy(wanted_token))
-                    return wanted_token = I18n.T("Account \"[]\" not found.", @params["wanted_name"]);
+                    return wanted_token = I18n.T(Tx.account_not_found, @params["wanted_name"]);
                 break;
             }
         }
@@ -91,7 +92,7 @@ public partial class datum_computer_file_program_nt_pay : datum_computer_file_pr
         var user_area = get_area(user) as area;
         if (user_area != null && is_area_virtual(user_area))
         {
-            to_chat(user, span_notice(I18n.T("You cannot send virtual money to real accounts.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_cannot_send_virtual_money_to_real)));
             return NT_PAY_STATUS_NO_ACCOUNT;
         }
 
@@ -100,7 +101,7 @@ public partial class datum_computer_file_program_nt_pay : datum_computer_file_pr
         if (Dm.@in(current_user, SSeconomy.departmental_accounts)) // IS_DEPARTMENTAL_ACCOUNT (__DEFINES/economy.dm:49), inline (rules 11.1)
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("The app is unable to withdraw from that card.")));
+                to_chat(user, span_notice(I18n.T(Tx.the_app_is_unable_to_withdraw_from)));
             return NT_PAY_STATUS_DEPT_ACCOUNT;
         }
 
@@ -108,19 +109,19 @@ public partial class datum_computer_file_program_nt_pay : datum_computer_file_pr
         if (!Dm.truthy(token))
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("You need to enter your transfer target's pay token.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_need_to_enter_your_transfer_targets)));
             return NT_PAY_STATUS_INVALID_TOKEN;
         }
         if (amount <= 0)
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("You need to specify how much you're sending.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_need_to_specify_how_much_youre)));
             return NT_PAY_STATUS_INVALID_MONEY;
         }
         if (Dm.eq(token, current_user.pay_token))
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("You can't send [] to yourself.", MONEY_NAME)));
+                to_chat(user, span_notice(I18n.T(Tx.you_cant_send_to_yourself, MONEY_NAME)));
             return NT_PAY_SATUS_SENDER_IS_RECEIVER;
         }
 
@@ -137,21 +138,21 @@ public partial class datum_computer_file_program_nt_pay : datum_computer_file_pr
         if (recipient == null)
         {
             if (user != null)
-                to_chat(user, span_notice(I18n.T("The app can't find who you're trying to pay. Did you enter the pay token right?")));
+                to_chat(user, span_notice(I18n.T(Tx.the_app_cant_find_who_youre_trying)));
             return NT_PAY_STATUS_INVALID_TOKEN;
         }
         if (!current_user.has_money(amount) || amount < 1)
         {
-            await current_user.bank_card_talk(I18n.T("You cannot afford it."));
+            await current_user.bank_card_talk(I18n.T(Tx.you_cannot_afford_it));
             return NT_PAY_STATUS_INVALID_MONEY;
         }
 
-        await recipient.bank_card_talk(I18n.T("You received [] [](s). Reason: transfer from []", amount, MONEY_NAME, current_user.account_holder));
+        await recipient.bank_card_talk(I18n.T(Tx.you_received_s_reason_transfer_from, amount, MONEY_NAME, current_user.account_holder));
         recipient.transfer_money(current_user, amount);
         foreach (obj_item_card_id id_card in Dm.each_cast<obj_item_card_id>(recipient.bank_cards))
             id_card.SEND_SIGNAL(COMSIG_ID_CARD_NTPAY_MONEY_RECEIVED, Dm.list(id_card, computer, amount));
 
-        await current_user.bank_card_talk(I18n.T("You send [] [](s) to []. Now you have [] [](s)", amount, MONEY_NAME, recipient.account_holder, current_user.account_balance, MONEY_NAME));
+        await current_user.bank_card_talk(I18n.T(Tx.you_send_s_to_now_you_have, amount, MONEY_NAME, recipient.account_holder, current_user.account_balance, MONEY_NAME));
 
         return NT_PAY_STATUS_SUCCESS;
     }

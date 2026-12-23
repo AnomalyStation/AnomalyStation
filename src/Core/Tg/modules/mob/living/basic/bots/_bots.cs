@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_bots__bots;
 
 namespace Anomaly.Core.Tg;
 
@@ -879,9 +880,9 @@ public partial class mob_living_basic_bot : mob_living_basic
         await paicard.pai.fold_in();
         copy_languages(paicard.pai, source_override: LANGUAGE_PAI);
         set_active_language(paicard.pai.get_selected_language());
-        user.visible_message(span_notice(I18n.T("[] inserts [] into []!", user, card, this)), span_notice(I18n.T("You insert [] into [].", card, this)));
+        user.visible_message(span_notice(I18n.T(Tx.inserts_into, user, card, this)), span_notice(I18n.T(Tx.you_insert_into, card, this)));
         await paicard.pai.mind.transfer_to(this);
-        to_chat(this, span_notice(I18n.T("You sense your form change as you are uploaded into [].", this)));
+        to_chat(this, span_notice(I18n.T(Tx.you_sense_your_form_change_as_you, this)));
         name = paicard.pai.name;
         original_faction = get_faction() as DmList;
         original_allies = allies;
@@ -928,7 +929,7 @@ public partial class mob_living_basic_bot : mob_living_basic
         atom to_log = user != null ? user : this;
         log_combat(to_log, paicard.pai, Dm.text("ejected [].", user != null ? Dm.text("from []", Dm.initial(this, (mob_living_basic_bot p) => p.name)) : ""));
         if (Dm.truthy(announce))
-            to_chat(paicard.pai, span_notice(I18n.T("You feel your control fade as [] ejects from [].", paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name))));
+            to_chat(paicard.pai, span_notice(I18n.T(Tx.you_feel_your_control_fade_as_ejects, paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name))));
         paicard = null;
         name = Dm.initial(this, (mob_living_basic_bot p) => p.name);
         set_faction(original_faction);

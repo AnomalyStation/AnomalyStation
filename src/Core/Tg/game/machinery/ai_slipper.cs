@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_ai_slipper;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_machinery_ai_slipper : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("It has <b>[]</b> uses of foam remaining.", uses)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_uses_of_foam_remaining, uses)));
         return dot;
     }
 
@@ -41,23 +42,23 @@ public partial class obj_machinery_ai_slipper : obj_machinery
     {
         if (!Dm.truthy(await allowed__proc(user)))
         {
-            to_chat(user, span_danger(I18n.T("Access denied.")));
+            to_chat(user, span_danger(I18n.T(Tx.access_denied)));
             return null;
         }
         if (!Dm.truthy(uses))
         {
-            to_chat(user, span_warning(I18n.T("[] is out of foam and cannot be activated!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_out_of_foam_and_cannot_be, this)));
             return null;
         }
         if (!(foam_cooldown <= world.time)) // COOLDOWN_FINISHED
         {
-            to_chat(user, span_warning(I18n.T("[] cannot be activated for <b>[]</b>!", this, DisplayTimeText(foam_cooldown - world.time)))); // COOLDOWN_TIMELEFT
+            to_chat(user, span_warning(I18n.T(Tx.cannot_be_activated_for, this, DisplayTimeText(foam_cooldown - world.time)))); // COOLDOWN_TIMELEFT
             return null;
         }
         datum_effect_system_fluid_spread_foam foam = Dm.@new<datum_effect_system_fluid_spread_foam>(loc, 4, null, this); // new(loc, 4, holder = src)
         await foam.start();
         uses--;
-        to_chat(user, span_notice(I18n.T("You activate []. It now has <b>[]</b> uses of foam remaining.", this, uses)));
+        to_chat(user, span_notice(I18n.T(Tx.you_activate_it_now_has_uses_of, this, uses)));
         foam_cooldown = world.time + Dm.num(cooldown_time); // COOLDOWN_START
         power_change();
         _addtimer(Dm.@new<datum_callback>(this, nameof(power_change)), Dm.num(cooldown_time), file: "code/game/machinery/ai_slipper.dm", line: 54);

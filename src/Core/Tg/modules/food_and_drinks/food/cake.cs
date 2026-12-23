@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_cake;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_item_food_cake_birthday_energy : obj_item_food_cake_bir
     // tg: code/modules/food_and_drinks/food/cake.dm:314
     public virtual async DmTask energy_bite(mob_living user = null)
     {
-        to_chat(user, I18n.T("<font color='red' size='5'>As you eat the cake, you accidentally hurt yourself on the embedded energy sword!</font>"));
+        to_chat(user, I18n.T(Tx.as_you_eat_the_cake_you_accidentally));
         await user.apply_damage(30, BRUTE, BODY_ZONE_HEAD);
         playsound(user, Dm.resource("sound/items/weapons/blade1.ogg"), 5, TRUE);
     }
@@ -115,7 +116,7 @@ public partial class obj_item_food_cakeslice_birthday_energy : obj_item_food_cak
     {
         if (HAS_TRAIT(user, TRAIT_PACIFISM) && target_mob != user) //Prevents pacifists from attacking others directly
         {
-            balloon_alert(user, I18n.T("that's dangerous!"));
+            balloon_alert(user, I18n.T(Tx.thats_dangerous));
             return FALSE;
         }
         return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
@@ -125,7 +126,7 @@ public partial class obj_item_food_cakeslice_birthday_energy : obj_item_food_cak
     [SignalHandler]
     public virtual void bite_taken(datum source = null, mob_living eater = null, mob_living feeder = null)
     {
-        to_chat(eater, I18n.T("<font color='red' size='5'>As you eat the cake slice, you accidentally hurt yourself on the embedded energy dagger!</font>"));
+        to_chat(eater, I18n.T(Tx.as_you_eat_the_cake_slice_you));
         if (eater != feeder)
             log_combat(feeder, eater, "fed an energy cake to", this);
         Waiting.NoSleep(eater.apply_damage(18, BRUTE, BODY_ZONE_HEAD));

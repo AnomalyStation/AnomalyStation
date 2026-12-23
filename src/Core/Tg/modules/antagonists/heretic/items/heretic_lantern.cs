@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_heretic_lantern;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class obj_item_flashlight_lantern_heretic : obj_item_flashlight_l
             update_weight_class(WEIGHT_CLASS_BULKY);
             atom message_loc = isturf(loc) ? this : (atom)loc;
             message_loc.visible_message(
-                span_notice(I18n.T("[] flickers to life, casting eerie shadows around it.", isturf(loc) ? (object)this : I18n.T("[]'s []", loc, this))));
+                span_notice(I18n.T(Tx.flickers_to_life_casting_eerie_shadows_a, isturf(loc) ? (object)this : I18n.T(Tx.s, loc, this))));
         }
         else
         {
@@ -54,7 +55,7 @@ public partial class obj_item_flashlight_lantern_heretic : obj_item_flashlight_l
             update_weight_class(WEIGHT_CLASS_NORMAL);
             atom message_loc = isturf(loc) ? this : (atom)loc;
             message_loc.visible_message(
-                span_notice(I18n.T("[] flickers out, the shadows retreating.", isturf(loc) ? (object)this : I18n.T("[]'s []", loc, this))));
+                span_notice(I18n.T(Tx.flickers_out_the_shadows_retreating, isturf(loc) ? (object)this : I18n.T(Tx.s, loc, this))));
         }
         return dot;
     }
@@ -172,20 +173,20 @@ public partial class obj_item_flashlight_lantern_heretic : obj_item_flashlight_l
         LAZYSET(ref effect_cds, REF(seer), world.time + 5 * SECONDS);
         LAZYSET(ref tick_counts, REF(seer), tick_count + 1);
         float seer_stam = Dm.num(seer.get_stamina_loss());
-        object center_name = center == this ? (object)this : I18n.T("[]'s []", center, this);
+        object center_name = center == this ? (object)this : I18n.T(Tx.s, center, this);
         if (seer_eye_prot >= FLASH_PROTECTION_WELDER_SENSITIVE)
         {
-            to_chat(seer, span_notice(I18n.T("[] emits a bright flash of light.", center_name)));
+            to_chat(seer, span_notice(I18n.T(Tx.emits_a_bright_flash_of_light, center_name)));
             return;
         }
         else if (seer_eye_prot == FLASH_PROTECTION_WELDER)
         {
-            to_chat(seer, span_danger(I18n.T("[] emits a bright flash of light, causing you to flinch.", center_name)));
+            to_chat(seer, span_danger(I18n.T(Tx.emits_a_bright_flash_of_light_causing, center_name)));
             await seer.adjust_organ_loss(ORGAN_SLOT_EYES, 3, maximum: 30);
         }
         else if (seer_eye_prot == FLASH_PROTECTION_FLASH)
         {
-            to_chat(seer, span_danger(I18n.T("[] emits a bright flash of light, causing you to flinch.", center_name)));
+            to_chat(seer, span_danger(I18n.T(Tx.emits_a_bright_flash_of_light_causing, center_name)));
             await seer.adjust_organ_loss(ORGAN_SLOT_EYES, 4, maximum: 40);
             await seer.adjust_eye_blur(2 * SECONDS);
             if (tick_count > 2 && (seer_stam < 60 || (tick_count > 8 && seer_stam < 100)))
@@ -195,7 +196,7 @@ public partial class obj_item_flashlight_lantern_heretic : obj_item_flashlight_l
         }
         else if (seer_eye_prot == FLASH_PROTECTION_NONE)
         {
-            to_chat(seer, span_danger(I18n.T("A bright flash of light from [] blinds you for a moment!", center_name)));
+            to_chat(seer, span_danger(I18n.T(Tx.a_bright_flash_of_light_from_blinds, center_name)));
             await seer.adjust_organ_loss(ORGAN_SLOT_EYES, 5);
             await seer.adjust_temp_blindness(1 * SECONDS);
             await seer.adjust_eye_blur(4 * SECONDS);
@@ -206,7 +207,7 @@ public partial class obj_item_flashlight_lantern_heretic : obj_item_flashlight_l
         }
         else if (seer_eye_prot == FLASH_PROTECTION_SENSITIVE)
         {
-            to_chat(seer, span_danger(I18n.T("A bright flash of light from [] blinds you!", center_name)));
+            to_chat(seer, span_danger(I18n.T(Tx.a_bright_flash_of_light_from_blinds_2, center_name)));
             await seer.adjust_organ_loss(ORGAN_SLOT_EYES, 8);
             await seer.adjust_temp_blindness(2 * SECONDS);
             await seer.adjust_eye_blur(8 * SECONDS);
@@ -217,7 +218,7 @@ public partial class obj_item_flashlight_lantern_heretic : obj_item_flashlight_l
         }
         else if (seer_eye_prot <= FLASH_PROTECTION_HYPER_SENSITIVE)
         {
-            to_chat(seer, span_danger(I18n.T("A bright flash of light from [] blinds you!", center_name)));
+            to_chat(seer, span_danger(I18n.T(Tx.a_bright_flash_of_light_from_blinds_2, center_name)));
             await seer.adjust_organ_loss(ORGAN_SLOT_EYES, 15);
             await seer.adjust_temp_blindness(4 * SECONDS);
             await seer.adjust_eye_blur(12 * SECONDS);

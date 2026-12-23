@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_proximity_monitor_field;
 
 namespace Anomaly.Core.Tg;
 
@@ -271,7 +272,7 @@ public partial class obj_item_multitool_field_debug : obj_item_multitool
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         operating = Dm.truthy(operating) ? 0 : 1;
-        to_chat(user, span_notice(I18n.T("You turn [] [].", this, Dm.truthy(operating) ? I18n.T("on") : I18n.T("off"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_turn, this, Dm.truthy(operating) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
         if (current == null && Dm.truthy(operating))
             setup_debug_field();
         else if (!Dm.truthy(operating))

@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_madness_mask;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,11 +29,11 @@ public partial class obj_item_clothing_mask_madness_mask : obj_item_clothing_mas
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         if (IS_HERETIC_OR_MONSTER(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Actively drains the sanity and stamina of nearby non-heretics when worn.")));
-            Dm.append(ref dot, span_notice(I18n.T("If forced onto the face of a non-heretic, they will be unable to remove it willingly.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.actively_drains_the_sanity_and_stamina_o)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.if_forced_onto_the_face_of_a)));
         }
         else
-            Dm.append(ref dot, span_danger(I18n.T("The eyes fill you with dread... You best avoid it.")));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.the_eyes_fill_you_with_dread_you)));
         return dot;
     }
 
@@ -52,7 +53,7 @@ public partial class obj_item_clothing_mask_madness_mask : obj_item_clothing_mas
             return;
 
         ADD_TRAIT(this, TRAIT_NODROP, CLOTHING_TRAIT);
-        to_chat(user, span_userdanger(I18n.T("[] clamps tightly to your face as you feel your soul draining away!", this)));
+        to_chat(user, span_userdanger(I18n.T(Tx.clamps_tightly_to_your_face_as_you, this)));
     }
 
     // tg: code/modules/antagonists/heretic/items/madness_mask.dm:42

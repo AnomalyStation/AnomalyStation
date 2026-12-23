@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_power_apc_apc_attack;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,28 +77,28 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         // Ethereals can't drain APCs under half charge, so that they are forced to look to alternative power sources if the station is running low
         if (Dm.num(cell.charge__proc()) < half_max_charge)
         {
-            ethereal_alert(user, I18n.T("safeties prevent draining!"), 45);
+            ethereal_alert(user, I18n.T(Tx.safeties_prevent_draining), 45);
             return;
         }
 
         obj_item_stock_parts_power_store stomach_cell = used_stomach.cell;
         used_stomach.drain_time = Dm.num(world.time) + ETHEREAL_APC_DRAIN_TIME;
-        ethereal_alert(user, I18n.T("draining power..."), 50);
+        ethereal_alert(user, I18n.T(Tx.draining_power), 50);
         while (Dm.truthy(await do_after(user, ETHEREAL_APC_DRAIN_TIME, target: this)))
         {
             if (used_stomach == null || (used_stomach != user.get_organ_slot(ORGAN_SLOT_STOMACH)))
             {
-                balloon_alert(user, I18n.T("stomach removed!?"));
+                balloon_alert(user, I18n.T(Tx.stomach_removed));
                 return;
             }
             if (cell == null)
             {
-                balloon_alert(user, I18n.T("cell removed!"));
+                balloon_alert(user, I18n.T(Tx.cell_removed));
                 return;
             }
             if (Dm.num(cell.charge__proc()) < half_max_charge)
             {
-                balloon_alert(user, I18n.T("safeties kicked in!"));
+                balloon_alert(user, I18n.T(Tx.safeties_kicked_in));
                 return;
             }
 
@@ -110,12 +111,12 @@ public partial class obj_machinery_power_apc : obj_machinery_power
 
             if (Dm.num(stomach_cell.used_charge()) <= 0)
             {
-                balloon_alert(user, I18n.T("your charge is full!"));
+                balloon_alert(user, I18n.T(Tx.your_charge_is_full));
                 return;
             }
             if (Dm.num(cell.charge__proc()) <= 0)
             {
-                balloon_alert(user, I18n.T("apc is empty!"));
+                balloon_alert(user, I18n.T(Tx.apc_is_empty));
                 return;
             }
         }
@@ -127,28 +128,28 @@ public partial class obj_machinery_power_apc : obj_machinery_power
     {
         if (Dm.num(cell.charge__proc()) >= Dm.num(cell.max_charge()))
         {
-            ethereal_alert(user, I18n.T("apc full!"), 79);
+            ethereal_alert(user, I18n.T(Tx.apc_full), 79);
             return;
         }
         obj_item_stock_parts_power_store stomach_cell = used_stomach.cell;
         if (Dm.num(stomach_cell.charge__proc()) <= 0)
         {
-            ethereal_alert(user, I18n.T("charge is too low!"), 83);
+            ethereal_alert(user, I18n.T(Tx.charge_is_too_low), 83);
             return;
         }
 
         used_stomach.drain_time = Dm.num(world.time) + ETHEREAL_APC_DRAIN_TIME;
-        ethereal_alert(user, I18n.T("transferring power..."), 87);
+        ethereal_alert(user, I18n.T(Tx.transferring_power), 87);
         if (!Dm.truthy(await do_after(user, ETHEREAL_APC_DRAIN_TIME, target: this)))
             return;
         if (used_stomach == null || (used_stomach != user.get_organ_slot(ORGAN_SLOT_STOMACH)))
         {
-            balloon_alert(user, I18n.T("stomach removed!?"));
+            balloon_alert(user, I18n.T(Tx.stomach_removed));
             return;
         }
         if (cell == null)
         {
-            balloon_alert(user, I18n.T("cell removed!"));
+            balloon_alert(user, I18n.T(Tx.cell_removed));
             return;
         }
 
@@ -161,12 +162,12 @@ public partial class obj_machinery_power_apc : obj_machinery_power
 
         if (Dm.num(cell.used_charge()) <= 0)
         {
-            balloon_alert(user, I18n.T("apc is full!"));
+            balloon_alert(user, I18n.T(Tx.apc_is_full));
             return;
         }
         if (Dm.num(stomach_cell.charge__proc()) <= 0)
         {
-            balloon_alert(user, I18n.T("out of charge!"));
+            balloon_alert(user, I18n.T(Tx.out_of_charge));
             return;
         }
     }
@@ -184,8 +185,8 @@ public partial class obj_machinery_power_apc : obj_machinery_power
         {
             if (cell != null)
             {
-                user.visible_message(span_notice(I18n.T("[] removes \\the [] from []!", user, cell, this)));
-                balloon_alert(user, I18n.T("cell removed"));
+                user.visible_message(span_notice(I18n.T(Tx.removes_from, user, cell, this)));
+                balloon_alert(user, I18n.T(Tx.cell_removed_2));
                 await user.put_in_hands(cell);
             }
             return dot;
@@ -248,7 +249,7 @@ public partial class obj_machinery_power_apc : obj_machinery_power
                 dot = FALSE;
         }
         if (!Dm.truthy(dot) && !Dm.truthy(loud))
-            balloon_alert(user, I18n.T("it's disabled!"));
+            balloon_alert(user, I18n.T(Tx.its_disabled));
         return dot;
     }
 

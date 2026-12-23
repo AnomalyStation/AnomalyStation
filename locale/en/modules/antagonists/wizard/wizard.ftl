@@ -1,0 +1,12 @@
+complete-the-grand-ritual-at-least-seven = Complete the Grand Ritual at least seven times.
+hot-insertion-go-go-go = HOT INSERTION, GO GO GO
+text = { $a1 } { $a2 }
+you-are-the-would-you-like-to = You are the { $a1 }. Would you like to change your name to something else?
+name-change = Name change
+grand-rituals-completed = <br><B>Grand Rituals completed:</B> { $a1 }<br>
+objective = <B>Objective #{ $a1 }</B>: { $a2 } { $a3 }
+the-wizard-was-successful = The wizard was successful!
+the-wizard-has-failed = The wizard has failed!
+used-the-following-spells = { $a1 } used the following spells:
+didnt-buy-any-spells = { $a1 } didn't buy any spells!
+protect-wizard-academy-from-the-intruder = Protect Wizard Academy from the intruders

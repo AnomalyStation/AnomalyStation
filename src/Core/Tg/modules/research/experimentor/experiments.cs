@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_experimentor_experiments;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,7 +71,7 @@ public partial class datum_experimentor_result_handler_scan_poke : datum_experim
 
         if (prob(EFFECT_PROB_VERYLOW * malf_chance))
         {
-            machine.visible_message(span_danger(I18n.T("[] malfunctions and destroys [], lashing its arms out at nearby people!", machine, exp_on)));
+            machine.visible_message(span_danger(I18n.T(Tx.malfunctions_and_destroys_lashing_its_ar, machine, exp_on)));
             foreach (mob_living nearby_mob in Dm.each<mob_living>(oview(1, machine)))
             {
                 await nearby_mob.apply_damage(15, BRUTE, pick(BODY_ZONE_HEAD, BODY_ZONE_CHEST));
@@ -80,12 +81,12 @@ public partial class datum_experimentor_result_handler_scan_poke : datum_experim
         }
         else if (prob(EFFECT_PROB_LOW * malf_chance))
         {
-            machine.visible_message(span_warning(I18n.T("[] malfunctions!", machine)));
+            machine.visible_message(span_warning(I18n.T(Tx.malfunctions, machine)));
             await machine.run_experiment__proc(SCANTYPE_OBLITERATE);
         }
         else if (prob(EFFECT_PROB_MEDIUM * malf_chance))
         {
-            machine.visible_message(span_danger(I18n.T("[] malfunctions, throwing the []!", machine, exp_on)));
+            machine.visible_message(span_danger(I18n.T(Tx.malfunctions_throwing_the, machine, exp_on)));
             mob_living target = Dm.locate<mob_living>(oview(7, machine));
             if (target != null)
             {
@@ -118,14 +119,14 @@ public partial class datum_experimentor_result_handler_scan_irradiate : datum_ex
 
         if (prob(EFFECT_PROB_VERYLOW * malf_chance))
         {
-            machine.visible_message(span_danger(I18n.T("[] malfunctions, melting [] and leaking radiation!", machine, exp_on)));
+            machine.visible_message(span_danger(I18n.T(Tx.malfunctions_melting_and_leaking_radiati, machine, exp_on)));
             playsound(machine, Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE, -3);
             radiation_pulse(machine, max_range: 6, threshold: 0.3f);
             QDEL_NULL(ref machine.loaded_item);
         }
         else if (prob(EFFECT_PROB_LOW * malf_chance))
         {
-            machine.visible_message(span_warning(I18n.T("[] malfunctions, spewing toxic waste!", machine)));
+            machine.visible_message(span_warning(I18n.T(Tx.malfunctions_spewing_toxic_waste, machine)));
             foreach (turf T in Dm.each<turf>(oview(1, machine)))
             {
                 if (!Dm.truthy(T.density) && prob(EFFECT_PROB_VERYHIGH) && Dm.locate<obj_effect_decal_cleanable_greenglow>(T.contents) == null)
@@ -139,7 +140,7 @@ public partial class datum_experimentor_result_handler_scan_irradiate : datum_ex
             QDEL_NULL(ref machine.loaded_item);
             Type newPath = text2path(pick_weight(obj_machinery_rnd_experimentor.valid_items) as string);
             machine.loaded_item = Dm.@new(newPath, machine) as obj_item;
-            machine.visible_message(span_warning(I18n.T("[] malfunctions, transforming [] into []!", machine, savedName, machine.loaded_item)));
+            machine.visible_message(span_warning(I18n.T(Tx.malfunctions_transforming_into, machine, savedName, machine.loaded_item)));
             machine.investigate_log(Dm.text("Experimentor has transformed [] into []", savedName, machine.loaded_item), INVESTIGATE_EXPERIMENTOR);
 
             if (machine.loaded_item is obj_item_grenade_chem_grenade CG)
@@ -169,7 +170,7 @@ public partial class datum_experimentor_result_handler_scan_gas : datum_experime
 
         if (prob(EFFECT_PROB_VERYLOW * malf_chance))
         {
-            machine.visible_message(span_danger(I18n.T("[] destroys [], leaking dangerous gas!", machine, exp_on)));
+            machine.visible_message(span_danger(I18n.T(Tx.destroys_leaking_dangerous_gas, machine, exp_on)));
             chosenchem = pick(
                 typeof(datum_reagent_carbon),
                 typeof(datum_reagent_uranium_radium),
@@ -187,7 +188,7 @@ public partial class datum_experimentor_result_handler_scan_gas : datum_experime
         }
         else if (prob(EFFECT_PROB_VERYLOW * malf_chance))
         {
-            machine.visible_message(span_danger(I18n.T("[]'s chemical chamber has sprung a leak!", machine)));
+            machine.visible_message(span_danger(I18n.T(Tx.s_chemical_chamber_has_sprung_a_leak, machine)));
             chosenchem = pick(
                 typeof(datum_reagent_mutationtoxin_classic),
                 typeof(datum_reagent_cyborg_mutation_nanomachines),
@@ -201,12 +202,12 @@ public partial class datum_experimentor_result_handler_scan_gas : datum_experime
         }
         else if (prob(EFFECT_PROB_LOW * malf_chance))
         {
-            machine.visible_message(span_warning(I18n.T("[] malfunctions, spewing harmless gas.", machine)));
+            machine.visible_message(span_warning(I18n.T(Tx.malfunctions_spewing_harmless_gas, machine)));
             await do_smoke(1, machine, machine.loc);
         }
         else if (prob(EFFECT_PROB_MEDIUM * malf_chance))
         {
-            machine.visible_message(span_warning(I18n.T("[] melts [], ionizing the air around it!", machine, exp_on)));
+            machine.visible_message(span_warning(I18n.T(Tx.melts_ionizing_the_air_around_it, machine, exp_on)));
             await empulse(machine.loc, 4, 6, emp_source: machine);
             machine.investigate_log("Experimentor has generated an Electromagnetic Pulse.", INVESTIGATE_EXPERIMENTOR);
             QDEL_NULL(ref machine.loaded_item);
@@ -232,8 +233,8 @@ public partial class datum_experimentor_result_handler_scan_heat : datum_experim
         );
         await (C.reagents as datum_reagents).remove_all(25);
         await (C.reagents as datum_reagents).add_reagent(chosenchem, 50);
-        C.name = I18n.T("Cup of Suspicious Liquid");
-        C.desc = I18n.T("It has a large hazard symbol printed on the side in fading ink.");
+        C.name = I18n.T(Tx.cup_of_suspicious_liquid);
+        C.desc = I18n.T(Tx.it_has_a_large_hazard_symbol_printed);
         machine.investigate_log(Dm.text("Experimentor has made a cup of [] coffee.", chosenchem), INVESTIGATE_EXPERIMENTOR);
     }
 
@@ -250,7 +251,7 @@ public partial class datum_experimentor_result_handler_scan_heat : datum_experim
 
             if (target_turf != null)
             {
-                machine.visible_message(span_danger(I18n.T("[] dangerously overheats, launching a flaming fuel orb!", machine)));
+                machine.visible_message(span_danger(I18n.T(Tx.dangerously_overheats_launching_a_flamin, machine)));
                 machine.investigate_log(Dm.text("Experimentor has launched a <font color='red'>fireball</font> at []!", target_mob), INVESTIGATE_EXPERIMENTOR);
                 var FB = Dm.@new<obj_projectile_magic_fireball>(start);
                 await FB.aim_projectile(target_turf, start);
@@ -259,14 +260,14 @@ public partial class datum_experimentor_result_handler_scan_heat : datum_experim
         }
         else if (prob(EFFECT_PROB_LOW * malf_chance))
         {
-            machine.visible_message(span_danger(I18n.T("[] malfunctions, melting [] and releasing a burst of flame!", machine, exp_on)));
+            machine.visible_message(span_danger(I18n.T(Tx.malfunctions_melting_and_releasing_a_bur, machine, exp_on)));
             await explosion(machine, devastation_range: -1, flame_range: 2, adminlog: FALSE);
             machine.investigate_log("Experimentor started a fire.", INVESTIGATE_EXPERIMENTOR);
             QDEL_NULL(ref machine.loaded_item);
         }
         else if (prob(EFFECT_PROB_MEDIUM * malf_chance))
         {
-            machine.visible_message(span_warning(I18n.T("[] malfunctions, melting [] and leaking hot air!", machine, exp_on)));
+            machine.visible_message(span_warning(I18n.T(Tx.malfunctions_melting_and_leaking_hot_air, machine, exp_on)));
             var env = await ((atom)machine.loc).return_air() as datum_gas_mixture;
             if (env != null)
             {
@@ -279,7 +280,7 @@ public partial class datum_experimentor_result_handler_scan_heat : datum_experim
         }
         else if (prob(EFFECT_PROB_MEDIUM * malf_chance))
         {
-            machine.visible_message(span_warning(I18n.T("[] malfunctions, activating its emergency coolant systems!", machine)));
+            machine.visible_message(span_warning(I18n.T(Tx.malfunctions_activating_its_emergency_co, machine)));
             await do_smoke(1, machine, machine.loc);
             foreach (mob_living nearby_mob in Dm.each<mob_living>(oview(1, machine)))
             {
@@ -309,8 +310,8 @@ public partial class datum_experimentor_result_handler_scan_cold : datum_experim
         );
         await (C.reagents as datum_reagents).remove_all(25);
         await (C.reagents as datum_reagents).add_reagent(chosenchem, 50);
-        C.name = I18n.T("Cup of Suspicious Liquid");
-        C.desc = I18n.T("It has a large hazard symbol printed on the side in fading ink.");
+        C.name = I18n.T(Tx.cup_of_suspicious_liquid);
+        C.desc = I18n.T(Tx.it_has_a_large_hazard_symbol_printed);
         machine.investigate_log(Dm.text("Experimentor has made a cup of [] coffee.", chosenchem), INVESTIGATE_EXPERIMENTOR);
     }
 
@@ -321,7 +322,7 @@ public partial class datum_experimentor_result_handler_scan_cold : datum_experim
 
         if (prob(EFFECT_PROB_VERYLOW * malf_chance))
         {
-            machine.visible_message(span_danger(I18n.T("[] malfunctions, shattering [] and releasing a dangerous cloud of coolant!", machine, exp_on)));
+            machine.visible_message(span_danger(I18n.T(Tx.malfunctions_shattering_and_releasing_a, machine, exp_on)));
             await do_chem_smoke(0, machine, machine.loc, typeof(datum_reagent_consumable_frostoil), 50);
             machine.investigate_log("Experimentor has released frostoil gas.", INVESTIGATE_EXPERIMENTOR);
             playsound(machine, Dm.resource("sound/effects/smoke.ogg"), 50, TRUE, -3);
@@ -329,7 +330,7 @@ public partial class datum_experimentor_result_handler_scan_cold : datum_experim
         }
         else if (prob(EFFECT_PROB_LOW * malf_chance))
         {
-            machine.visible_message(span_warning(I18n.T("[] malfunctions, shattering [] and leaking cold air!", machine, exp_on)));
+            machine.visible_message(span_warning(I18n.T(Tx.malfunctions_shattering_and_leaking_cold, machine, exp_on)));
             var env = await ((atom)machine.loc).return_air() as datum_gas_mixture;
             if (env != null)
             {
@@ -342,7 +343,7 @@ public partial class datum_experimentor_result_handler_scan_cold : datum_experim
         }
         else if (prob(EFFECT_PROB_MEDIUM * malf_chance))
         {
-            machine.visible_message(span_warning(I18n.T("[] malfunctions, releasing a flurry of chilly air as [] pops out!", machine, exp_on)));
+            machine.visible_message(span_warning(I18n.T(Tx.malfunctions_releasing_a_flurry_of_chill, machine, exp_on)));
             await do_smoke(1, machine, machine.loc);
             machine.item_eject();
         }
@@ -367,7 +368,7 @@ public partial class datum_experimentor_result_handler_scan_obliterate : datum_e
 
         if (prob(EFFECT_PROB_VERYLOW * malf_chance))
         {
-            machine.visible_message(span_danger(I18n.T("[]'s crusher goes way too many levels too high, crushing right through space-time!", machine)));
+            machine.visible_message(span_danger(I18n.T(Tx.s_crusher_goes_way_too_many_levels, machine)));
             playsound(machine, Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE, -3);
             machine.investigate_log("Experimentor has triggered the 'throw things' reaction.", INVESTIGATE_EXPERIMENTOR);
 
@@ -379,7 +380,7 @@ public partial class datum_experimentor_result_handler_scan_obliterate : datum_e
         }
         else if (prob(EFFECT_PROB_LOW * malf_chance))
         {
-            machine.visible_message(span_danger(I18n.T("[]'s crusher goes one level too high, crushing right into space-time!", machine)));
+            machine.visible_message(span_danger(I18n.T(Tx.s_crusher_goes_one_level_too_high, machine)));
             playsound(machine, Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE, -3);
             machine.investigate_log("Experimentor has triggered the 'minor throw things' reaction.", INVESTIGATE_EXPERIMENTOR);
 
@@ -433,6 +434,6 @@ public partial class datum_experimentor_result_handler_fail : datum_experimentor
         await DmTask.CompletedTask;
         object a = pick("rumbles", "shakes", "vibrates", "shudders", "honks");
         object b = pick("crushes", "spins", "viscerates", "smashes", "insults");
-        machine.visible_message(span_warning(I18n.T("[] [], and [], the experiment was a failure.", exp_on, a, b)));
+        machine.visible_message(span_warning(I18n.T(Tx.and_the_experiment_was_a_failure, exp_on, a, b)));
     }
 }

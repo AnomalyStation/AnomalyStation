@@ -1,0 +1,12 @@
+the-wish-granter-lies-silent = The Wish Granter lies silent.
+you-feel-a-dark-stirring-inside-of = You feel a dark stirring inside of the Wish Granter, something you want nothing of. Your instincts are better than any man's.
+even-to-a-heart-as-dark-as = Even to a heart as dark as yours, you know nothing good will come of this. Something instinctual makes you pull away.
+your-first-touch-makes-the-wish-granter = Your first touch makes the Wish Granter stir, listening to you. Are you really sure you want to do this?
+you-speak-the-wish-granter-answers = You speak. { $a1 }. The Wish Granter answers.
+i-want-the-station-to-disappear = I want the station to disappear
+humanity-is-corrupt-mankind-must-be-dest = Humanity is corrupt, mankind must be destroyed
+i-want-to-be-rich = I want to be rich
+i-want-to-rule-the-world = I want to rule the world
+i-want-immortality = I want immortality.
+your-head-pounds-for-a-moment-before = Your head pounds for a moment, before your vision clears. You are the avatar of the Wish Granter, and your power is LIMITLESS! And it's all yours. You need to make sure no one can take it from you. No one can know, first.
+you-have-a-very-bad-feeling-about = You have a very bad feeling about this.

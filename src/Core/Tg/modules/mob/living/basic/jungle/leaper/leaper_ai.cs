@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_jungle_leaper_leaper_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -16,7 +17,7 @@ public partial class datum_pet_command_use_ability_bubble : datum_pet_command_us
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:26
     public override object retrieve_command_text(atom living_pet = null, atom target = null)
     {
-        return target == null ? null : I18n.T("signals [] to shoot a bubble towards []!", living_pet, target);
+        return target == null ? null : I18n.T(Tx.signals_to_shoot_a_bubble_towards, living_pet, target);
     }
 }
 
@@ -26,7 +27,7 @@ public partial class datum_pet_command_untargeted_ability_blood_rain : datum_pet
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:37
     public override object retrieve_command_text(atom living_pet = null, atom target = null)
     {
-        return I18n.T("signals [] to unleash a volley of rain!", living_pet);
+        return I18n.T(Tx.signals_to_unleash_a_volley_of_rain, living_pet);
     }
 }
 
@@ -36,6 +37,6 @@ public partial class datum_pet_command_untargeted_ability_summon_toad : datum_pe
     // tg: code/modules/mob/living/basic/jungle/leaper/leaper_ai.dm:48
     public override object retrieve_command_text(atom living_pet = null, atom target = null)
     {
-        return I18n.T("signals [] to summon some explosive frogs!", living_pet);
+        return I18n.T(Tx.signals_to_summon_some_explosive_frogs, living_pet);
     }
 }

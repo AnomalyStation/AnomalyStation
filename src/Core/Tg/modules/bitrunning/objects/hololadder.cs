@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_objects_hololadder;
 
 namespace Anomaly.Core.Tg;
 
@@ -33,7 +34,7 @@ public partial class obj_structure_hololadder : obj_structure
     {
         object dot = base.add_context(source, context, held_item, user);
 
-        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Disconnect");
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.disconnect);
         return dot;
     }
 
@@ -44,17 +45,17 @@ public partial class obj_structure_hololadder : obj_structure
 
         if (server_ref.resolve() == null)
         {
-            Dm.append(ref dot, span_infoplain(I18n.T("It's not connected to anything.")));
+            Dm.append(ref dot, span_infoplain(I18n.T(Tx.its_not_connected_to_anything)));
             return dot;
         }
 
         if (isobserver(user))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Left click to view the server that this ladder is connected to.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.left_click_to_view_the_server_that)));
             return dot;
         }
 
-        Dm.append(ref dot, span_infoplain(I18n.T("This ladder is connected to a server. You can click on it or walk over it to disconnect.")));
+        Dm.append(ref dot, span_infoplain(I18n.T(Tx.this_ladder_is_connected_to_a_server)));
         return dot;
     }
 
@@ -99,7 +100,7 @@ public partial class obj_structure_hololadder : obj_structure
                 mob_living ghostrole = ghostrole_weakref.resolve() as mob_living;
                 if (ghostrole != null && ghostrole.stat == STABLE && ghostrole.client != null && Dm.truthy(ghostrole.mind.has_antag_datum(typeof(datum_antagonist_bitrunning_glitch))))
                 {
-                    to_chat(user, span_danger(I18n.T("A being in the simulation is preventing your retreat. You must either complete your mission or remove the obstacle before safe exit will be possible.")));
+                    to_chat(user, span_danger(I18n.T(Tx.a_being_in_the_simulation_is_preventing)));
                     return;
                 }
             }
@@ -107,11 +108,11 @@ public partial class obj_structure_hololadder : obj_structure
 
         if (!HAS_TRAIT(user, TRAIT_TEMPORARY_BODY))
         {
-            balloon_alert(user, I18n.T("no connection detected"));
+            balloon_alert(user, I18n.T(Tx.no_connection_detected));
             return;
         }
 
-        balloon_alert(user, I18n.T("disconnecting..."));
+        balloon_alert(user, I18n.T(Tx.disconnecting));
         if (Dm.truthy(await do_after(user, travel_time, this)))
             user.SEND_SIGNAL(COMSIG_BITRUNNER_LADDER_SEVER, Dm.list(user));
     }

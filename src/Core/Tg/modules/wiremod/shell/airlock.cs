@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_airlock;
 
 namespace Anomaly.Core.Tg;
 
@@ -222,7 +223,7 @@ public partial class obj_item_circuit_component_airlock_access_event : obj_item_
 
         if (result == null)
         {
-            attached_airlock.visible_message(span_warning(I18n.T("[]'s circuitry overheats!", attached_airlock)));
+            attached_airlock.visible_message(span_warning(I18n.T(Tx.s_circuitry_overheats, attached_airlock)));
             return null;
         }
 

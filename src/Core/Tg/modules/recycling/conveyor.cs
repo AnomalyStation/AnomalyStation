@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_recycling_conveyor;
 
 namespace Anomaly.Core.Tg;
 
@@ -116,13 +117,13 @@ public partial class obj_machinery_conveyor : obj_machinery
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(inverted))
-            Dm.append(ref dot, span_notice(I18n.T("It is currently set to go in reverse.")));
-        Dm.append(ref dot, I18n.T("\nLeft-click with a <b>wrench</b> to rotate clockwise."));
-        Dm.append(ref dot, I18n.T("Right-click with a <b>wrench</b> to rotate counterclockwise."));
-        Dm.append(ref dot, I18n.T("Left-click with a <b>screwdriver</b> to invert its direction."));
-        Dm.append(ref dot, I18n.T("Right-click with a <b>screwdriver</b> to flip its belt around."));
-        Dm.append(ref dot, I18n.T("Left-click with a <b>multitool</b> to toggle whether this conveyor receives power via cable. Toggling connects and disconnects."));
-        Dm.append(ref dot, I18n.T("Using another <b>conveyor belt assembly</b> on this will place a <b>new conveyor belt<b> in the direction this one is pointing."));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_set_to_go_in)));
+        Dm.append(ref dot, I18n.T(Tx.left_click_with_a_wrench_to_rotate));
+        Dm.append(ref dot, I18n.T(Tx.right_click_with_a_wrench_to_rotate));
+        Dm.append(ref dot, I18n.T(Tx.left_click_with_a_screwdriver_to_invert));
+        Dm.append(ref dot, I18n.T(Tx.right_click_with_a_screwdriver_to_flip));
+        Dm.append(ref dot, I18n.T(Tx.left_click_with_a_multitool_to_toggle));
+        Dm.append(ref dot, I18n.T(Tx.using_another_conveyor_belt_assembly_on));
         return dot;
     }
 
@@ -375,7 +376,7 @@ public partial class obj_machinery_conveyor : obj_machinery
                 return ITEM_INTERACT_BLOCKING;
             foreach (obj_machinery_conveyor belt in Dm.each<obj_machinery_conveyor>(target_turf))
             {
-                to_chat(user, span_warning(I18n.T("You cannot place a conveyor belt on top of another conveyor belt.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_cannot_place_a_conveyor_belt_on)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -397,8 +398,8 @@ public partial class obj_machinery_conveyor : obj_machinery
     // tg: code/modules/recycling/conveyor.dm:323
     public override async DmTask<object> crowbar_act(mob_living user = null, obj_item tool = null)
     {
-        user.visible_message(span_notice(I18n.T("[] struggles to pry up [] with [].", user, this, tool)),
-            span_notice(I18n.T("You struggle to pry up [] with [].", this, tool)));
+        user.visible_message(span_notice(I18n.T(Tx.struggles_to_pry_up_with, user, this, tool)),
+            span_notice(I18n.T(Tx.you_struggle_to_pry_up_with, this, tool)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 40)))
             return ITEM_INTERACT_BLOCKING;
@@ -407,7 +408,7 @@ public partial class obj_machinery_conveyor : obj_machinery
         if (!QDELETED(belt_item)) //God I hate stacks
             transfer_fingerprints_to(belt_item);
 
-        to_chat(user, span_notice(I18n.T("You remove [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove, this)));
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -417,7 +418,7 @@ public partial class obj_machinery_conveyor : obj_machinery
     {
         tool.play_tool_sound(this);
         await setDir(turn(dir, -45));
-        to_chat(user, span_notice(I18n.T("You rotate [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_rotate, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -427,7 +428,7 @@ public partial class obj_machinery_conveyor : obj_machinery
         tool.play_tool_sound(this);
         inverted = Dm.num(!Dm.truthy(inverted));
         await update_move_direction();
-        to_chat(user, span_notice(I18n.T("You set []'s direction [].", this, Dm.truthy(inverted) ? I18n.T("backwards") : I18n.T("back to default"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_s_direction, this, Dm.truthy(inverted) ? I18n.T(Tx.backwards) : I18n.T(Tx.back_to_default))));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -442,7 +443,7 @@ public partial class obj_machinery_conveyor : obj_machinery
             START_PROCESSING(SSmachines, this);
         else
             STOP_PROCESSING(SSmachines, this);
-        to_chat(user, span_notice(I18n.T("You set []'s wire mode [].", this, Dm.truthy(wire_mode) ? I18n.T("on") : I18n.T("off"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_s_wire_mode, this, Dm.truthy(wire_mode) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -461,7 +462,7 @@ public partial class obj_machinery_conveyor : obj_machinery
         tool.play_tool_sound(this);
         flipped = Dm.num(!Dm.truthy(flipped));
         await update_move_direction();
-        to_chat(user, span_notice(I18n.T("You flip []'s belt [].", this, Dm.truthy(flipped) ? I18n.T("around") : I18n.T("back to normal"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_flip_s_belt, this, Dm.truthy(flipped) ? I18n.T(Tx.around) : I18n.T(Tx.back_to_normal))));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -470,7 +471,7 @@ public partial class obj_machinery_conveyor : obj_machinery
     {
         tool.play_tool_sound(this);
         await setDir(turn(dir, 45));
-        to_chat(user, span_notice(I18n.T("You rotate [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_rotate, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -760,11 +761,11 @@ public partial class obj_machinery_conveyor_switch : obj_machinery
     // tg: code/modules/recycling/conveyor.dm:567
     public override async DmTask<object> multitool_act(mob_living user = null, obj_item tool = null)
     {
-        object input_speed = await tgui_input_number(user, I18n.T("Set the speed of the conveyor belts in seconds"), I18n.T("Speed"), conveyor_speed, 20, 0.2f, round_value: FALSE);
+        object input_speed = await tgui_input_number(user, I18n.T(Tx.set_the_speed_of_the_conveyor_belts), I18n.T(Tx.speed), conveyor_speed, 20, 0.2f, round_value: FALSE);
         if (!Dm.truthy(input_speed) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await usr.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return null;
         conveyor_speed = Dm.num(input_speed);
-        to_chat(user, span_notice(I18n.T("You change the time between moves to [] seconds.", input_speed)));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_time_between_moves_to, input_speed)));
         await update_linked_conveyors();
         return TRUE;
     }
@@ -776,7 +777,7 @@ public partial class obj_machinery_conveyor_switch : obj_machinery
         obj_item_conveyor_switch_construct switch_construct = Dm.@new<obj_item_conveyor_switch_construct>(loc);
         switch_construct.id = id;
         transfer_fingerprints_to(switch_construct);
-        to_chat(user, span_notice(I18n.T("You detach [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_detach, this)));
         qdel(this);
         return TRUE;
     }
@@ -786,7 +787,7 @@ public partial class obj_machinery_conveyor_switch : obj_machinery
     {
         tool.play_tool_sound(this, 50);
         oneway = Dm.num(!Dm.truthy(oneway));
-        to_chat(user, span_notice(I18n.T("You set [] to [] configuration.", this, Dm.truthy(oneway) ? I18n.T("one way") : I18n.T("default"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_to_configuration, this, Dm.truthy(oneway) ? I18n.T(Tx.one_way) : I18n.T(Tx.@default))));
         return TRUE;
     }
 
@@ -796,7 +797,7 @@ public partial class obj_machinery_conveyor_switch : obj_machinery
         tool.play_tool_sound(this, 50);
         invert_icon = Dm.num(!Dm.truthy(invert_icon));
         update_appearance();
-        to_chat(user, span_notice(I18n.T("You set [] to [] position.", this, Dm.truthy(invert_icon) ? I18n.T("inverted") : I18n.T("normal"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_to_position, this, Dm.truthy(invert_icon) ? I18n.T(Tx.inverted) : I18n.T(Tx.normal))));
         return TRUE;
     }
 
@@ -804,9 +805,9 @@ public partial class obj_machinery_conveyor_switch : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("[] is set to [] configuration. It can be changed with a <b>screwdriver</b>.", this, Dm.truthy(oneway) ? I18n.T("one way") : I18n.T("default"))));
-        Dm.append(ref dot, span_notice(I18n.T("[] is set to [] position. It can be rotated with a <b>wrench</b>.", this, Dm.truthy(invert_icon) ? I18n.T("inverted") : I18n.T("normal"))));
-        Dm.append(ref dot, span_notice(I18n.T("[] is set to move [] seconds per belt. It can be changed with a <b>multitool</b>.", this, conveyor_speed)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_set_to_configuration_it_can_be, this, Dm.truthy(oneway) ? I18n.T(Tx.one_way) : I18n.T(Tx.@default))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_set_to_position_it_can_be, this, Dm.truthy(invert_icon) ? I18n.T(Tx.inverted) : I18n.T(Tx.normal))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_set_to_move_seconds_per_belt, this, conveyor_speed)));
         return dot;
     }
 }
@@ -840,7 +841,7 @@ public partial class obj_item_conveyor_switch_construct : obj_item
     {
         foreach (obj_item_stack_conveyor belt in Dm.each<obj_item_stack_conveyor>(view()))
             belt.id = id;
-        to_chat(user, span_notice(I18n.T("You have linked all nearby conveyor belt assemblies to this switch.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_have_linked_all_nearby_conveyor_belt)));
         return null;
     }
 
@@ -861,7 +862,7 @@ public partial class obj_item_conveyor_switch_construct : obj_item
         }
         if (!found)
         {
-            to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T("The conveyor switch did not detect any linked conveyor belts in range."))));
+            to_chat(user, Dm.text("[][]", icon2html(this, user), span_notice(I18n.T(Tx.the_conveyor_switch_did_not_detect_any))));
             return ITEM_INTERACT_BLOCKING;
         }
         obj_machinery_conveyor_switch built_switch = Dm.@new<obj_machinery_conveyor_switch>(interacting_with, id);
@@ -898,7 +899,7 @@ public partial class obj_item_stack_conveyor : obj_item_stack
         object belt_dir = get_dir(interacting_with, user);
         if (interacting_with == user.loc)
         {
-            to_chat(user, span_warning(I18n.T("You cannot place a conveyor belt under yourself!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_place_a_conveyor_belt_under)));
             return ITEM_INTERACT_BLOCKING;
         }
         obj_machinery_conveyor belt = Dm.@new<obj_machinery_conveyor>(interacting_with, belt_dir, id);
@@ -912,7 +913,7 @@ public partial class obj_item_stack_conveyor : obj_item_stack
     {
         if (!istype(tool, typeof(obj_item_conveyor_switch_construct)))
             return NONE;
-        to_chat(user, span_notice(I18n.T("You link the switch to the conveyor belt assembly.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_link_the_switch_to_the_conveyor)));
         obj_item_conveyor_switch_construct switch_construct = (obj_item_conveyor_switch_construct)tool;
         id = switch_construct.id;
         return ITEM_INTERACT_SUCCESS;
@@ -928,7 +929,7 @@ public partial class obj_item_stack_conveyor : obj_item_stack
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use a conveyor switch assembly on this before placing to connect to a lever.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_conveyor_switch_assembly_on_this)));
         return dot;
     }
 

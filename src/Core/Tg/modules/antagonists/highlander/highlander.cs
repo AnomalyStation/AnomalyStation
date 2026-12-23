@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_highlander_highlander;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_antagonist_highlander
     // tg: code/modules/antagonists/highlander/highlander.dm:46
     public override async DmTask greet()
     {
-        to_chat(owner, span_bolddanger(I18n.T("Your [] cries out for blood. Claim the lives of others, and your own will be restored!\nActivate it in your hand, and it will lead to the nearest target. Attack the nuclear authentication disk with it, and you will store it.", sword.name)));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.your_cries_out_for_blood_claim_the, sword.name)));
         await owner.announce_objectives();
     }
 
@@ -108,7 +109,7 @@ public partial class datum_antagonist_highlander_robot
     // tg: code/modules/antagonists/highlander/highlander.dm:91
     public override async DmTask greet()
     {
-        to_chat(owner, span_bolddanger(I18n.T("Your integrated claymore cries out for blood. Claim the lives of others, and your own will be restored!\nActivate it in your hand, and it will lead to the nearest target. Attack the nuclear authentication disk with it, and you will store it.")));
+        to_chat(owner, span_bolddanger(I18n.T(Tx.your_integrated_claymore_cries_out_for_b)));
         await DmTask.CompletedTask;
     }
 

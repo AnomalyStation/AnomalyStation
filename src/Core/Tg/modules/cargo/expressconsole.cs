@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_expressconsole;
 
 namespace Anomaly.Core.Tg;
 
@@ -95,7 +96,7 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
         if (Dm.truthy(tool.GetID()) && Dm.truthy(await allowed__proc(user)))
         {
             locked = Dm.truthy(locked) ? FALSE : TRUE;
-            to_chat(user, span_notice(I18n.T("You [] the interface.", Dm.truthy(locked) ? I18n.T("lock") : I18n.T("unlock"))));
+            to_chat(user, span_notice(I18n.T(Tx.you_the_interface, Dm.truthy(locked) ? I18n.T(Tx.@lock) : I18n.T(Tx.unlock))));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -103,13 +104,13 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
         {
             if (pod_type == typeof(obj_structure_closet_supplypod_bluespacepod))
             {
-                balloon_alert(user, I18n.T("already upgraded!"));
+                balloon_alert(user, I18n.T(Tx.already_upgraded));
                 return ITEM_INTERACT_FAILURE;
             }
             if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
                 return ITEM_INTERACT_FAILURE;
             pod_type = typeof(obj_structure_closet_supplypod_bluespacepod); // doesnt affect our circuit board, making reversal possible
-            to_chat(user, span_notice(I18n.T("You insert the disk into [], allowing for advanced supply delivery vehicles.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_the_disk_into_allowing_for, this)));
             await tool.forceMove(this);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -122,7 +123,7 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
                 return ITEM_INTERACT_SUCCESS;
             }
 
-            to_chat(user, span_alert(I18n.T("[] is already linked to [].", this, tool_beacon)));
+            to_chat(user, span_alert(I18n.T(Tx.is_already_linked_to, this, tool_beacon)));
             return ITEM_INTERACT_FAILURE;
         }
 
@@ -137,8 +138,8 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
         if (user != null)
         {
             if (emag_card != null)
-                user.visible_message(span_warning(I18n.T("[] swipes [] through []!", user, emag_card, this)));
-            to_chat(user, span_notice(I18n.T("You change the routing protocols, allowing the Supply Pod to land anywhere on the station.")));
+                user.visible_message(span_warning(I18n.T(Tx.swipes_through, user, emag_card, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_change_the_routing_protocols_allowin)));
         }
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
         contraband = TRUE;
@@ -168,17 +169,17 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
         data["canBuyBeacon"] = cooldown_finished && account.account_balance >= BEACON_COST ? TRUE : FALSE;
         data["beaconError"] = Dm.truthy(using_beacon) && !canBeacon ? "(BEACON ERROR)" : ""; //changes button text to include an error alert if necessary
         data["hasBeacon"] = beacon != null ? TRUE : FALSE; //is there a linked beacon?
-        data["beaconName"] = beacon != null ? beacon.name : I18n.T("No Beacon Found");
-        data["printMsg"] = cooldown_finished ? I18n.T("Print Beacon for [] []", BEACON_COST, MONEY_NAME) : I18n.T("Print Beacon for [] [] ([])", BEACON_COST, MONEY_NAME, beacon_print_cooldown - world.time); //buttontext for printing beacons
-        message = I18n.T("Sales are near-instantaneous - please choose carefully.");
+        data["beaconName"] = beacon != null ? beacon.name : I18n.T(Tx.no_beacon_found);
+        data["printMsg"] = cooldown_finished ? I18n.T(Tx.print_beacon_for, BEACON_COST, MONEY_NAME) : I18n.T(Tx.print_beacon_for_2, BEACON_COST, MONEY_NAME, beacon_print_cooldown - world.time); //buttontext for printing beacons
+        message = I18n.T(Tx.sales_are_near_instantaneous_please_choo);
         if (Dm.truthy(SSshuttle.supply_blocked))
             message = blockade_warning;
         if (Dm.truthy(using_beacon) && beacon == null)
-            message = I18n.T("BEACON ERROR: BEACON MISSING"); //beacon was destroyed
+            message = I18n.T(Tx.beacon_error_beacon_missing); //beacon was destroyed
         else if (Dm.truthy(using_beacon) && !canBeacon)
-            message = I18n.T("BEACON ERROR: MUST BE EXPOSED"); //beacon's loc/user's loc must be a turf
+            message = I18n.T(Tx.beacon_error_must_be_exposed); //beacon's loc/user's loc must be a turf
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            message = I18n.T("(&!#@ERROR: R0UTING_#PRO7O&OL MALF(*CT#ON. $UG%ESTE@ ACT#0N: !^/PULS3-%E)ET CIR*)ITB%ARD.");
+            message = I18n.T(Tx.error_r0uting_pro7o_ol_malf_ct_on);
         data["message"] = message;
         return data;
     }
@@ -217,14 +218,14 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
                 var new_beacon = Dm.@new<obj_item_supplypod_beacon>(drop_location());
                 new_beacon.link_console(this, user as mob_living); //rather than in beacon's Initialize(), we can assign the computer to the beacon by reusing this proc)
                 printed_beacons++; //printed_beacons starts at 0, so the first one out will be called beacon # 1
-                beacon.name = I18n.T("Supply Pod Beacon #[]", printed_beacons);
+                beacon.name = I18n.T(Tx.supply_pod_beacon, printed_beacons);
                 break;
             }
             case "add": //Generate Supply Order first
             {
                 if (Dm.truthy(TIMER_COOLDOWN_RUNNING(this, COOLDOWN_EXPRESSPOD_CONSOLE)))
                 {
-                    await say(I18n.T("Railgun recalibrating. Stand by."));
+                    await say(I18n.T(Tx.railgun_recalibrating_stand_by));
                     return dot;
                 }
                 object id = @params["id"];
@@ -235,7 +236,7 @@ public partial class obj_machinery_computer_cargo_express : obj_machinery_comput
                 if (Dm.truthy(Dm.bitand(pack.order_flags, ORDER_GOODY)) && !Dm.truthy(self_paid) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
                 {
                     playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, FALSE);
-                    await say(I18n.T("ERROR: Small crates may only be purchased by private accounts."));
+                    await say(I18n.T(Tx.error_small_crates_may_only_be_purchased));
                     return dot;
                 }
 

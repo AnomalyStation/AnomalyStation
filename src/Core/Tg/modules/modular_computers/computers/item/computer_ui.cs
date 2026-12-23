@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_computers_item_computer_ui;
 
 namespace Anomaly.Core.Tg;
 
@@ -198,7 +199,7 @@ public partial class obj_item_modular_computer : obj_item
         {
             if (Dm.truthy(human_user.check_chunky_fingers()))
             {
-                balloon_alert(human_user, I18n.T("fingers are too big!"));
+                balloon_alert(human_user, I18n.T(Tx.fingers_are_too_big));
                 return TRUE;
             }
         }
@@ -230,7 +231,7 @@ public partial class obj_item_modular_computer : obj_item
                 return null;
 
             killed_program.kill_program(usr);
-            to_chat(usr, span_notice(I18n.T("Program [].[] with PID [] has been killed.", killed_program.filename, killed_program.filetype, Dm.rand(100, 999))));
+            to_chat(usr, span_notice(I18n.T(Tx.program_with_pid_has_been_killed, killed_program.filename, killed_program.filetype, Dm.rand(100, 999))));
             return TRUE;
         }
 
@@ -252,12 +253,12 @@ public partial class obj_item_modular_computer : obj_item
             object new_color = null;
             while (!Dm.truthy(new_color))
             {
-                new_color = await tgui_color_picker(user, I18n.T("Choose a new color for []'s flashlight.", this), I18n.T("Light Color"), light_color);
+                new_color = await tgui_color_picker(user, I18n.T(Tx.choose_a_new_color_for_s_flashlight, this), I18n.T(Tx.light_color), light_color);
                 if (!Dm.truthy(new_color))
                     return null;
                 if (Dm.truthy(is_color_dark(new_color, 50))) //Colors too dark are rejected
                 {
-                    to_chat(user, span_warning(I18n.T("That color is too dark! Choose a lighter one.")));
+                    to_chat(user, span_warning(I18n.T(Tx.that_color_is_too_dark_choose_a)));
                     new_color = null;
                 }
             }

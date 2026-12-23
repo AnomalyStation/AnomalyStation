@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_submodes_area_edit;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,8 +28,8 @@ public partial class datum_buildmode_mode_area_edit : datum_buildmode_mode
     public override void show_help(client builder = null)
     {
         to_chat(builder, span_purple(boxed_message(
-            I18n.T("[] -> Left Mouse Button on obj/turf/mob\n[] -> Left Mouse Button + Alt on turf/obj/mob\n[] -> Right Mouse Button on obj/turf/mob\n[] -> Right Mouse Button on buildmode button",
-                span_bold(I18n.T("Select corner")), span_bold(I18n.T("Paint area")), span_bold(I18n.T("Select area to paint")), span_bold(I18n.T("Create new area"))))));
+            I18n.T(Tx.left_mouse_button_on_obj_turf_mob,
+                span_bold(I18n.T(Tx.select_corner)), span_bold(I18n.T(Tx.paint_area)), span_bold(I18n.T(Tx.select_area_to_paint)), span_bold(I18n.T(Tx.create_new_area))))));
     }
 
     // tg: code/modules/buildmode/submodes/area_edit.dm:20
@@ -55,13 +56,13 @@ public partial class datum_buildmode_mode_area_edit : datum_buildmode_mode
     // tg: code/modules/buildmode/submodes/area_edit.dm:34
     public override async DmTask change_settings(client c = null)
     {
-        object target_path = await tgui_input_text(c, I18n.T("Enter typepath:"), I18n.T("Typepath"), "/area");
+        object target_path = await tgui_input_text(c, I18n.T(Tx.enter_typepath), I18n.T(Tx.typepath), "/area");
         if (target_path == null || bm_gone())
             return;
         Type areatype = text2path(Dm.str(target_path));
         if (ispath(areatype, typeof(area)) && !Attribute.IsDefined(areatype, typeof(DmGeneratedOnlyAttribute), inherit: false) && !areatype.IsAbstract)
         {
-            object areaname = await tgui_input_text(c, I18n.T("Enter area name:"), I18n.T("Area name"), "Area");
+            object areaname = await tgui_input_text(c, I18n.T(Tx.enter_area_name), I18n.T(Tx.area_name), "Area");
             if (!Dm.truthy(areaname) || length(areaname) == 0 || bm_gone())
                 return;
             storedarea = await Dm.new_async(areatype) as area;
@@ -85,7 +86,7 @@ public partial class datum_buildmode_mode_area_edit : datum_buildmode_mode
         {
             if (storedarea == null)
             {
-                to_chat(c, span_warning(I18n.T("Configure or select the area you want to paint first!")));
+                to_chat(c, span_warning(I18n.T(Tx.configure_or_select_the_area_you_want)));
                 return null;
             }
             if (Dm.truthy(LAZYACCESS(modifiers, ALT_CLICK)))
@@ -118,7 +119,7 @@ public partial class datum_buildmode_mode_area_edit : datum_buildmode_mode
         {
             if (!region_allowed(c))
                 return;
-            object choice = await tgui_alert(usr, I18n.T("Are you sure you want to fill area?"), I18n.T("Area Fill Confirmation"), Dm.list("Yes", "No"));
+            object choice = await tgui_alert(usr, I18n.T(Tx.are_you_sure_you_want_to_fill), I18n.T(Tx.area_fill_confirmation), Dm.list("Yes", "No"));
             if (!Dm.eq(choice, "Yes") || bm_stale())
                 return;
             foreach (turf T in Dm.each_cast<turf>(block(get_turf(cornerA), get_turf(cornerB))))

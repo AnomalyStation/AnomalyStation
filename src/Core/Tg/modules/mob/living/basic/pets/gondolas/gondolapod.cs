@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_pets_gondolas_gondolapod;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,9 +55,9 @@ public partial class mob_living_basic_pet_gondola_gondolapod : mob_living_basic_
     {
         var dot = (DmList)await base.examine(user, __extra);
         if (contents.len != 0)
-            dot.Add(span_notice(I18n.T("It looks like it hasn't made its delivery yet.")));
+            dot.Add(span_notice(I18n.T(Tx.it_looks_like_it_hasnt_made_its)));
         else
-            dot.Add(span_notice(I18n.T("It looks like it has already made its delivery.")));
+            dot.Add(span_notice(I18n.T(Tx.it_looks_like_it_has_already_made)));
         return dot;
     }
 
@@ -114,9 +115,9 @@ public partial class datum_action_innate_check_gondola_contents : datum_action_i
         var gondola_owner = owner as mob_living_basic_pet_gondola_gondolapod;
         int total = (int)gondola_owner.contents.len;
         if (total != 0)
-            to_chat(gondola_owner, span_notice(I18n.T("You detect [] object\\s within your incredibly vast belly.", total)));
+            to_chat(gondola_owner, span_notice(I18n.T(Tx.you_detect_object_within_your_incredibly, total)));
         else
-            to_chat(gondola_owner, span_notice(I18n.T("A closer look inside yourself reveals... nothing.")));
+            to_chat(gondola_owner, span_notice(I18n.T(Tx.a_closer_look_inside_yourself_reveals_no)));
         return TRUE;
     }
 }

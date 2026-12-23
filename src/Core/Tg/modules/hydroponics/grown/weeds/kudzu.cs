@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_grown_weeds_kudzu;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_seeds_kudzu : obj_item_seeds
     // tg: code/modules/hydroponics/grown/weeds/kudzu.dm:27
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] swallows the pack of kudzu seeds! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.swallows_the_pack_of_kudzu_seeds_it, user, user.p_theyre())));
         await plant(user);
         return BRUTELOSS;
     }
@@ -38,15 +39,15 @@ public partial class obj_item_seeds_kudzu : obj_item_seeds
             return null;
         if (!isturf(user.loc))
         {
-            to_chat(user, span_warning(I18n.T("You need more space to plant [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_more_space_to_plant, this)));
             return FALSE;
         }
         if (Dm.locate<obj_structure_spacevine>(user.loc) != null)
         {
-            to_chat(user, span_warning(I18n.T("There is too much kudzu here to plant [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_too_much_kudzu_here_to, this)));
             return FALSE;
         }
-        to_chat(user, span_notice(I18n.T("You plant [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_plant, this)));
         message_admins(Dm.text("Kudzu planted by [] at []", ADMIN_LOOKUPFLW(user), ADMIN_VERBOSEJMP(user)));
         investigate_log(Dm.text("was planted by [] at []", key_name(user), AREACOORD(user)), INVESTIGATE_BOTANY);
         await Dm.new_async<datum_spacevine_controller>(get_turf(user), mutations, potency, production);
@@ -57,11 +58,11 @@ public partial class obj_item_seeds_kudzu : obj_item_seeds
     // tg: code/modules/hydroponics/grown/weeds/kudzu.dm:47
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        user.visible_message(span_danger(I18n.T("[] begins throwing seeds on the ground...", user)));
+        user.visible_message(span_danger(I18n.T(Tx.begins_throwing_seeds_on_the_ground, user)));
         if (Dm.truthy(await do_after(user, 5 * SECONDS, target: user.drop_location())))
         {
             await plant(user);
-            to_chat(user, span_notice(I18n.T("You plant the kudzu. You monster.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_plant_the_kudzu_you_monster)));
         }
         return null;
     }

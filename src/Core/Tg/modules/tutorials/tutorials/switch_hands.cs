@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_tutorials_tutorials_switch_hands;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,15 +81,15 @@ public partial class datum_tutorial_switch_hands : datum_tutorial
         switch (stage)
         {
             case STAGE_SHOULD_SWAP_HAND:
-                string hand_name = IS_RIGHT_INDEX(Dm.num(hand_to_watch)) ? I18n.T("right") : I18n.T("left");
+                string hand_name = IS_RIGHT_INDEX(Dm.num(hand_to_watch)) ? I18n.T(Tx.right) : I18n.T(Tx.left);
                 show_instruction(keybinding_message(
                     typeof(datum_keybinding_mob_swap_hands),
-                    I18n.T("Press '%KEY%' to use your [] hand", hand_name),
-                    I18n.T("Click '<b>SWAP</b>' to use your [] hand", hand_name)));
+                    I18n.T(Tx.press_key_to_use_your_hand, hand_name),
+                    I18n.T(Tx.click_swap_to_use_your_hand, hand_name)));
                 break;
 
             case STAGE_PICK_UP_ITEM:
-                show_instruction(I18n.T("Pick something up!"));
+                show_instruction(I18n.T(Tx.pick_something_up));
                 break;
         }
     }

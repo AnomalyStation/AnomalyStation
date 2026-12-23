@@ -1,0 +1,14 @@
+this-rite-requires-a-religious-device-th = This rite requires a religious device that individuals can be buckled to.
+nothing-is-buckled-to-the = Nothing is buckled to the { $a1 }!
+they-have-been-offered-the-opportunity-t = They have been offered the opportunity to join our ranks. Wait for them to decide and try again.
+is-no-longer-on-the-altar = { $a1 } is no longer on the altar!
+has-to-be-conscious-for-the-rite = { $a1 } has to be conscious for the rite to work!
+s-mind-appears-to-be-elsewhere = { $a1 }'s mind appears to be elsewhere!
+has-seen-a-true-dark-evil-in = { $a1 } has seen a true, dark evil in { $a2 }'s heart, and they have been smitten!
+has-bound-to-the-code-they-are = { $a1 } has bound { $a2 } to the code! They are now a holy role (albeit the lowest level of such)!
+needs-to-be-alive-and-conscious-to = { $a1 } needs to be alive and conscious to join!
+is-already-a-member-of-the-religion = { $a1 } is already a member of the religion!
+join-you-will-be-expected-to-follow = Join { $a1 }? You will be expected to follow the chaplain's order.
+invitation = Invitation
+yes = Yes
+no = No

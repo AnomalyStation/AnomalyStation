@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_suit_storage_unit;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,19 +111,19 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         bool screentip_change = false;
         if (held_item is obj_item_stock_parts_card_reader && !Dm.truthy(locked) && Dm.truthy(can_install_card_reader(user)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Install Reader");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.install_reader);
             screentip_change = true;
         }
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL) && !Dm.truthy(locked) && !Dm.truthy(panel_open) && !Dm.truthy(state_open) && Dm.truthy(card_reader_installed))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] Access Panel", Dm.truthy(access_locked) ? I18n.T("Unlock") : I18n.T("Lock"));
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.access_panel, Dm.truthy(access_locked) ? I18n.T(Tx.unlock) : I18n.T(Tx.@lock));
             screentip_change = true;
         }
 
         if (!Dm.truthy(state_open) && Dm.truthy(is_operational) && Dm.truthy(card_reader_installed) && held_item.GetID() != null)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Change Access");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.change_access);
             screentip_change = true;
         }
 
@@ -185,11 +186,11 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         dot = await base.examine(user, __extra);
         if (Dm.truthy(card_reader_installed))
         {
-            Dm.append(ref dot, span_notice(I18n.T("Swipe your ID to change access levels.")));
-            Dm.append(ref dot, span_notice(I18n.T("Use a multitool to [] access panel after opening panel.", Dm.truthy(access_locked) ? I18n.T("unlock") : I18n.T("lock"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.swipe_your_id_to_change_access_levels)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.use_a_multitool_to_access_panel_after, Dm.truthy(access_locked) ? I18n.T(Tx.unlock_2) : I18n.T(Tx.lock_2))));
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("A card reader can be installed for further control access after opening its panel.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_card_reader_can_be_installed_for)));
         return dot;
     }
 
@@ -281,13 +282,13 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
             }
             if (user.get_idcard() != id)
             {
-                balloon_alert(user, I18n.T("not your unit!"));
+                balloon_alert(user, I18n.T(Tx.not_your_unit));
                 return FALSE;
             }
         }
         if (!Dm.truthy(Waiting.NoSleep(allowed__proc(user))))
         {
-            balloon_alert(user, I18n.T("access denied!"));
+            balloon_alert(user, I18n.T(Tx.access_denied));
             return FALSE;
         }
 
@@ -381,12 +382,12 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
                 return dot;
             if (Dm.truthy(occupant) && Dm.truthy(safeties))
             {
-                await say(I18n.T("Alert: safeties triggered, occupant detected!"));
+                await say(I18n.T(Tx.alert_safeties_triggered_occupant_detect));
                 return dot;
             }
             else if (!Dm.truthy(helmet_value) && !Dm.truthy(mask_value) && !Dm.truthy(suit_value) && !Dm.truthy(mod_value) && !Dm.truthy(storage) && !Dm.truthy(occupant))
             {
-                to_chat(user, I18n.T("There's nothing inside [] to disinfect!", this));
+                to_chat(user, I18n.T(Tx.theres_nothing_inside_to_disinfect, this));
                 return dot;
             }
             else
@@ -394,7 +395,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
                 if (Dm.truthy(occupant))
                 {
                     mob_living mob_occupant = occupant as mob_living;
-                    to_chat(mob_occupant, span_userdanger(I18n.T("[]'s confines grow warm, then hot, then scorching. You're being burned []!", this, mob_occupant.stat == DEAD ? I18n.T("away") : I18n.T("alive"))));
+                    to_chat(mob_occupant, span_userdanger(I18n.T(Tx.s_confines_grow_warm_then_hot_then, this, mob_occupant.stat == DEAD ? I18n.T(Tx.away) : I18n.T(Tx.alive))));
                 }
                 await cook();
             }
@@ -465,33 +466,33 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         mob_living target = A as mob_living;
         if (!Dm.truthy(state_open))
         {
-            to_chat(user, span_warning(I18n.T("The unit's doors are shut!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_units_doors_are_shut)));
             return null;
         }
         if (!Dm.truthy(is_operational))
         {
-            to_chat(user, span_warning(I18n.T("The unit is not operational!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_unit_is_not_operational)));
             return null;
         }
         if (Dm.truthy(occupant) || Dm.truthy(helmet_value) || Dm.truthy(suit_value) || Dm.truthy(storage))
         {
-            to_chat(user, span_warning(I18n.T("It's too cluttered inside to fit in!")));
+            to_chat(user, span_warning(I18n.T(Tx.its_too_cluttered_inside_to_fit_in)));
             return null;
         }
 
         if (target == user)
-            user.visible_message(span_warning(I18n.T("[] starts squeezing into []!", user, this)), span_notice(I18n.T("You start working your way into []...", this)));
+            user.visible_message(span_warning(I18n.T(Tx.starts_squeezing_into, user, this)), span_notice(I18n.T(Tx.you_start_working_your_way_into, this)));
         else
-            target.visible_message(span_warning(I18n.T("[] starts shoving [] into []!", user, target, this)), span_userdanger(I18n.T("[] starts shoving you into []!", user, this)));
+            target.visible_message(span_warning(I18n.T(Tx.starts_shoving_into, user, target, this)), span_userdanger(I18n.T(Tx.starts_shoving_you_into, user, this)));
 
         if (Dm.truthy(await do_after(user, 3 * SECONDS, target)))
         {
             if (Dm.truthy(occupant) || Dm.truthy(helmet_value) || Dm.truthy(suit_value) || Dm.truthy(storage))
                 return null;
             if (target == user)
-                user.visible_message(span_warning(I18n.T("[] slips into [] and closes the door behind []!", user, this, user.p_them())), span_notice(I18n.T("You slip into []'s cramped space and shut its door.", this)));
+                user.visible_message(span_warning(I18n.T(Tx.slips_into_and_closes_the_door_behind, user, this, user.p_them())), span_notice(I18n.T(Tx.you_slip_into_s_cramped_space_and, this)));
             else
-                target.visible_message(span_warning(I18n.T("[] pushes [] into [] and shuts its door!", user, target, this)), span_userdanger(I18n.T("[] shoves you into [] and shuts the door!", user, this)));
+                target.visible_message(span_warning(I18n.T(Tx.pushes_into_and_shuts_its_door, user, target, this)), span_userdanger(I18n.T(Tx.shoves_you_into_and_shuts_the_door, user, this)));
             await close_machine(target);
             // tg: code/game/machinery/suit_storage_unit.dm:477
             add_fingerprint(user);
@@ -538,7 +539,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
             locked = FALSE;
             if (Dm.truthy(uv_super))
             {
-                visible_message(span_warning(I18n.T("[]'s door creaks open with a loud whining noise. A cloud of foul black smoke escapes from its chamber.", this)));
+                visible_message(span_warning(I18n.T(Tx.s_door_creaks_open_with_a_loud, this)));
                 playsound(this, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 50, TRUE);
                 await do_smoke(0, this, this, smoke_type: typeof(datum_effect_system_fluid_spread_smoke_bad_black));
                 QDEL_NULL(ref helmet_value);
@@ -552,10 +553,10 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
             else
             {
                 if (!Dm.truthy(mob_occupant))
-                    visible_message(span_notice(I18n.T("[]'s door slides open. The glowing yellow lights dim to a gentle green.", this)));
+                    visible_message(span_notice(I18n.T(Tx.s_door_slides_open_the_glowing_yellow, this)));
                 else
                 {
-                    visible_message(span_warning(I18n.T("[]'s door slides open, barraging you with the nauseating smell of charred flesh.", this)));
+                    visible_message(span_warning(I18n.T(Tx.s_door_slides_open_barraging_you_with, this)));
                     qdel(mob_occupant.GetComponent(typeof(datum_component_irradiated)));
                 }
                 playsound(this, Dm.resource("sound/machines/airlock/airlockclose.ogg"), 25, TRUE);
@@ -633,7 +634,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
             if (Dm.num(message_cooldown) <= world.time)
             {
                 message_cooldown = world.time + 50;
-                to_chat(user, span_warning(I18n.T("[]'s door won't budge!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.s_door_wont_budge, this)));
             }
             return null;
         }
@@ -652,15 +653,15 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
             return null;
         }
         user.change_next_special_move(CLICK_CD_BREAKOUT);
-        user.visible_message(span_notice(I18n.T("You see [] kicking against the doors of []!", user, this)),
-            span_notice(I18n.T("You start kicking against the doors... (this will take about [].)", DisplayTimeText(breakout_time))),
-            span_hear(I18n.T("You hear a thump from [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.you_see_kicking_against_the_doors_of, user, this)),
+            span_notice(I18n.T(Tx.you_start_kicking_against_the_doors_this, DisplayTimeText(breakout_time))),
+            span_hear(I18n.T(Tx.you_hear_a_thump_from, this)));
         if (Dm.truthy(await do_after(user, breakout_time, target: this)))
         {
             if (!Dm.truthy(user) || IS_UNCONSCIOUS_OR_CRIT(user) || user.loc != this)
                 return null;
-            user.visible_message(span_warning(I18n.T("[] successfully broke out of []!", user, this)),
-                span_notice(I18n.T("You successfully break out of []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.successfully_broke_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
             await open_machine();
             await dump_inventory_contents();
         }
@@ -669,8 +670,8 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         add_fingerprint(user);
         if (Dm.truthy(locked))
         {
-            visible_message(span_notice(I18n.T("You see [] kicking against the doors of []!", user, this)),
-                span_notice(I18n.T("You start kicking against the doors...")));
+            visible_message(span_notice(I18n.T(Tx.you_see_kicking_against_the_doors_of, user, this)),
+                span_notice(I18n.T(Tx.you_start_kicking_against_the_doors)));
             _addtimer(Dm.@new<datum_callback>(this, nameof(resist_open), user), 30 * SECONDS, file: "code/game/machinery/suit_storage_unit.dm", line: 598);
         }
         else
@@ -686,8 +687,8 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
     {
         if (!Dm.truthy(state_open) && Dm.truthy(occupant) && Dm.@in(user, this) && !IS_UNCONSCIOUS_OR_CRIT(user)) // Check they're still here.
         {
-            visible_message(span_notice(I18n.T("You see [] burst out of []!", user, this)),
-                span_notice(I18n.T("You escape the cramped confines of []!", this)));
+            visible_message(span_notice(I18n.T(Tx.you_see_burst_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_escape_the_cramped_confines_of, this)));
             await open_machine();
         }
     }
@@ -700,12 +701,12 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
 
         if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("unlock first!"));
+            balloon_alert(user, I18n.T(Tx.unlock_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
         access_locked = Dm.not(access_locked);
-        balloon_alert(user, I18n.T("access panel []", Dm.truthy(access_locked) ? I18n.T("locked") : I18n.T("unlocked")));
+        balloon_alert(user, I18n.T(Tx.access_panel_2, Dm.truthy(access_locked) ? I18n.T(Tx.locked) : I18n.T(Tx.unlocked)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -717,7 +718,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
 
         if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("unlock first!"));
+            balloon_alert(user, I18n.T(Tx.unlock_first));
             return FALSE;
         }
 
@@ -734,13 +735,13 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
 
         if (tool is obj_item_stock_parts_card_reader && Dm.truthy(can_install_card_reader(user)))
         {
-            user.visible_message(span_notice(I18n.T("[] is installing a card reader.", user)),
-                span_notice(I18n.T("You begin installing the card reader.")));
+            user.visible_message(span_notice(I18n.T(Tx.is_installing_a_card_reader, user)),
+                span_notice(I18n.T(Tx.you_begin_installing_the_card_reader)));
             if (!Dm.truthy(await do_after(user, 4 * SECONDS, target: this, extra_checks: Dm.@new<datum_callback>(this, nameof(can_install_card_reader), user))))
                 return ITEM_INTERACT_BLOCKING;
             qdel(tool);
             card_reader_installed = TRUE;
-            balloon_alert(user, I18n.T("card reader installed"));
+            balloon_alert(user, I18n.T(Tx.card_reader_installed));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -749,17 +750,17 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         {
             if (Dm.truthy(panel_open))
             {
-                balloon_alert(user, I18n.T("close panel!"));
+                balloon_alert(user, I18n.T(Tx.close_panel));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(locked))
             {
-                balloon_alert(user, I18n.T("unlock first!"));
+                balloon_alert(user, I18n.T(Tx.unlock_first));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(access_locked))
             {
-                balloon_alert(user, I18n.T("access panel locked!"));
+                balloon_alert(user, I18n.T(Tx.access_panel_locked));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -770,7 +771,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
                 "Departmental",
                 "None"
             );
-            object choice = await tgui_input_list(user, I18n.T("Set Access Type"), I18n.T("Access Type"), choices);
+            object choice = await tgui_input_list(user, I18n.T(Tx.set_access_type), I18n.T(Tx.access_type), choices);
             if (choice == null)
                 return ITEM_INTERACT_BLOCKING;
             id_card = null;
@@ -796,9 +797,9 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
                 set_access(Dm.list());
             }
             if (id_card != null)
-                balloon_alert(user, I18n.T("now owned by []", id.registered_name));
+                balloon_alert(user, I18n.T(Tx.now_owned_by, id.registered_name));
             else
-                balloon_alert(user, I18n.T("set to []", choice));
+                balloon_alert(user, I18n.T(Tx.set_to, choice));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -835,7 +836,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
             return NONE;
         if (Dm.truthy(uv) || Dm.truthy(locked))
         {
-            to_chat(user, span_warning(I18n.T("You can't open the panel while its []", Dm.truthy(locked) ? I18n.T("locked") : I18n.T("decontaminating"))));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_open_the_panel_while_its, Dm.truthy(locked) ? I18n.T(Tx.locked) : I18n.T(Tx.decontaminating))));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -860,12 +861,12 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         object dot = TRUE;
         if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("unlock first!"));
+            balloon_alert(user, I18n.T(Tx.unlock_first));
             return FALSE;
         }
         if (!Dm.truthy(access_check(user)))
         {
-            balloon_alert(user, I18n.T("not yours to rename!"));
+            balloon_alert(user, I18n.T(Tx.not_yours_to_rename));
             return FALSE;
         }
         return dot;
@@ -890,7 +891,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         {
             if (Dm.truthy(suit_value))
             {
-                to_chat(user, span_warning(I18n.T("The unit already contains a suit!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_unit_already_contains_a_suit)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -903,7 +904,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         {
             if (Dm.truthy(helmet_value))
             {
-                to_chat(user, span_warning(I18n.T("The unit already contains a helmet!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_unit_already_contains_a_helmet)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -916,7 +917,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         {
             if (Dm.truthy(mask_value))
             {
-                to_chat(user, span_warning(I18n.T("The unit already contains a mask!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_unit_already_contains_a_mask)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -929,7 +930,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         {
             if (Dm.truthy(mod_value))
             {
-                to_chat(user, span_warning(I18n.T("The unit already contains a backpack or MOD!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_unit_already_contains_a_backpack_or)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -942,7 +943,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         {
             if (Dm.truthy(storage))
             {
-                to_chat(user, span_warning(I18n.T("The auxiliary storage compartment is full!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_auxiliary_storage_compartment_is_ful)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -951,7 +952,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
 
             storage = to_insert;
         }
-        visible_message(span_notice(I18n.T("[] inserts [] into []", user, to_insert, this)), span_notice(I18n.T("You load [] into [].", to_insert, this)));
+        visible_message(span_notice(I18n.T(Tx.inserts_into, user, to_insert, this)), span_notice(I18n.T(Tx.you_load_into, to_insert, this)));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }

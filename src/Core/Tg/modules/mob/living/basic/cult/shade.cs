@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_cult_shade;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class mob_living_basic_shade : mob_living_basic
         if (Dm.truthy(IS_CULTIST(this)))
             SSblackbox.record_feedback("tally", "cult_shade_killed", 1);
         if (death_message == Dm.initial(this, (mob_living_basic_shade p) => p.death_message))
-            death_message = I18n.T("lets out a contented sigh as [] form unwinds.", p_their());
+            death_message = I18n.T(Tx.lets_out_a_contented_sigh_as_form, p_their());
         return await base.death(gibbed, __extra);
     }
 

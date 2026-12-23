@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_obj_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,7 +106,7 @@ public partial class obj : atom_movable
         if (hitting_projectile.suppressed != SUPPRESSED_VERY)
         {
             visible_message(
-                span_danger(I18n.T("[] is hit by \\a [][]!", this, hitting_projectile, (Dm.truthy(damage_sustained) ? "" : I18n.T(", []", no_damage_feedback)))),
+                span_danger(I18n.T(Tx.is_hit_by, this, hitting_projectile, (Dm.truthy(damage_sustained) ? "" : I18n.T(Tx.text, no_damage_feedback)))),
                 vision_distance: COMBAT_MESSAGE_RANGE
             );
         }
@@ -331,7 +332,7 @@ public partial class obj : atom_movable
         object obj_damage = Dm.get_var(animal, "obj_damage");
         if (!Dm.truthy(animal.melee_damage_upper) && !Dm.truthy(obj_damage))
         {
-            await animal.emote("custom", message: I18n.T("[] [].", Dm.get_var(animal, "friendly_verb_continuous"), this));
+            await animal.emote("custom", message: I18n.T(Tx.text_2, Dm.get_var(animal, "friendly_verb_continuous"), this));
             return FALSE;
         }
         else
@@ -366,7 +367,7 @@ public partial class obj : atom_movable
             playsound(this, Dm.resource("sound/effects/bang.ogg"), 50, TRUE);
         object damage = await take_damage(hulk_damage(), BRUTE, MELEE, 0, get_dir(this, user));
         string feedback = Dm.truthy(damage) ? "" : Dm.text(", []", no_damage_feedback);
-        user.visible_message(span_danger(I18n.T("[] smashes [][]!", user, this, feedback)), span_danger(I18n.T("You smash [][]!", this, feedback)), null, COMBAT_MESSAGE_RANGE);
+        user.visible_message(span_danger(I18n.T(Tx.smashes, user, this, feedback)), span_danger(I18n.T(Tx.you_smash, this, feedback)), null, COMBAT_MESSAGE_RANGE);
         return TRUE;
     }
 

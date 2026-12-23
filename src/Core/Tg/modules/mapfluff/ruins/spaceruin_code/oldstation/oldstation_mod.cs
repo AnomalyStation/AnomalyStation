@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_spaceruin_code_oldstation_oldstation_mod;
 
 namespace Anomaly.Core.Tg;
 
@@ -158,7 +159,7 @@ public partial class obj_machinery_mod_installer : obj_machinery
             if (message_cooldown <= world.time) // COOLDOWN_FINISHED, inline
             {
                 message_cooldown = world.time + 5 * SECONDS; // COOLDOWN_START, inline
-                balloon_alert(user, Dm.truthy(busy) ? I18n.T("it won't budge!") : I18n.T("you don't have the energy!"));
+                balloon_alert(user, Dm.truthy(busy) ? I18n.T(Tx.it_wont_budge) : I18n.T(Tx.you_dont_have_the_energy));
             }
             return null;
         }
@@ -176,7 +177,7 @@ public partial class obj_machinery_mod_installer : obj_machinery
         }
         else if (Dm.truthy(busy))
         {
-            balloon_alert(user, I18n.T("it's locked!"));
+            balloon_alert(user, I18n.T(Tx.its_locked));
             return null;
         }
         await open_machine();

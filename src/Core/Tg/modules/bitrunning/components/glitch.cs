@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_components_glitch;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class datum_component_glitch : datum_component
             return;
 
         mob_living owner = parent as mob_living;
-        to_chat(owner, span_userdanger(I18n.T("You feel a strange sensation...")));
+        to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_a_strange_sensation)));
 
         obj_machinery_byteforge forge = forge_ref?.resolve() as obj_machinery_byteforge;
         forge?.setup_particles();
@@ -93,7 +94,7 @@ public partial class datum_component_glitch : datum_component
             return;
 
         Waiting.NoSleep(player.add_movespeed_modifier(typeof(datum_movespeed_modifier_status_effect_glitch_slowdown)));
-        to_chat(player, span_danger(I18n.T("Your body feels sluggish...")));
+        to_chat(player, span_danger(I18n.T(Tx.your_body_feels_sluggish)));
     }
 
     /// Power restored

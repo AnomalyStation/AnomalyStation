@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_special_medbeam;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class obj_item_gun_medbeam : obj_item_gun
         current_beam = null;
         active = FALSE; //skip qdelling the beam again if we're doing this proc, because
         if (isliving(loc))
-            to_chat(loc, span_warning(I18n.T("You lose control of the beam!")));
+            to_chat(loc, span_warning(I18n.T(Tx.you_lose_control_of_the_beam)));
         LoseTarget();
     }
 

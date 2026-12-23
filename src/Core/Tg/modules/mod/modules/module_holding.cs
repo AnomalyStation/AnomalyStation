@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_modules_module_holding;
 
 namespace Anomaly.Core.Tg;
 
@@ -109,7 +110,7 @@ public partial class obj_item_mod_module_storage_holding : obj_item_mod_module_s
             return MOD_ABORT_INSTALL;
         if (anomalock.core == null)
         {
-            balloon_alert(user, I18n.T("no core!"));
+            balloon_alert(user, I18n.T(Tx.no_core));
             playsound(suit, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return MOD_ABORT_INSTALL;
         }

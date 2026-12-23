@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_weaponry_melee_chainofcommand;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_item_melee_chainofcommand : obj_item_melee
     // tg: code/game/objects/items/weaponry/melee/chainofcommand.dm:34
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is strangling []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_strangling_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         await DmTask.CompletedTask;
         return OXYLOSS;
     }
@@ -52,7 +53,7 @@ public partial class obj_item_melee_chainofcommand : obj_item_melee
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         if (victim == user)
         {
-            to_chat(user, span_warning(I18n.T("You consider lashing yourself, but hesitate at the thought of how much it would hurt.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_consider_lashing_yourself_but_hesita)));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         await user.do_attack_animation(victim);

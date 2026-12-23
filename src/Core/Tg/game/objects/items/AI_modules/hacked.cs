@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_AI_modules_hacked;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_ai_module_law_syndicate : obj_item_ai_module_law
             return dot;
         if (Dm.truthy(is_ic_filtered(targName)))
         {
-            to_chat(user, span_warning(I18n.T("Error: Law contains invalid text.")));
+            to_chat(user, span_warning(I18n.T(Tx.error_law_contains_invalid_text)));
             return dot;
         }
         DmList soft_filter_result = is_soft_ooc_filtered(targName);
@@ -56,8 +57,8 @@ public partial class obj_item_malf_board : obj_item
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(IS_TRAITOR(user)) && isliving(user) && Dm.truthy(functional))
         {
-            dot.Add(span_alert(I18n.T("You can use this on an AI core to infect it with a virus, causing it to malfunction.")));
-            dot.Add(span_alert(I18n.T("It can alternatively be used on a core module rack to infect the first AI linked to it, if any.")));
+            dot.Add(span_alert(I18n.T(Tx.you_can_use_this_on_an_ai)));
+            dot.Add(span_alert(I18n.T(Tx.it_can_alternatively_be_used_on_a)));
         }
         return dot;
     }
@@ -70,7 +71,7 @@ public partial class obj_item_malf_board : obj_item
         {
             if (blocking)
             {
-                to_chat(user, span_warning(I18n.T("You have no clue how to use this thing.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_have_no_clue_how_to_use)));
                 return ITEM_INTERACT_BLOCKING;
             }
             return NONE;
@@ -79,7 +80,7 @@ public partial class obj_item_malf_board : obj_item
         {
             if (blocking)
             {
-                to_chat(user, span_warning(I18n.T("It's broken and non-functional, what do you want from it?")));
+                to_chat(user, span_warning(I18n.T(Tx.its_broken_and_non_functional_what_do)));
                 return ITEM_INTERACT_BLOCKING;
             }
             return NONE;
@@ -101,20 +102,20 @@ public partial class obj_item_malf_board : obj_item
 
         if (!isAI(target_ai))
         {
-            to_chat(user, span_warning(I18n.T("You can only use this on an AI or a core module rack connected to an AI.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_can_only_use_this_on_an)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(target_ai.mind?.has_antag_datum(typeof(datum_antagonist_malf_ai))))
         {
-            to_chat(user, span_warning(I18n.T("An unknown error has occured. Upload cancelled.")));
+            to_chat(user, span_warning(I18n.T(Tx.an_unknown_error_has_occured_upload_canc)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         datum_antagonist_malf_ai_infected malf_datum = Dm.@new<datum_antagonist_malf_ai_infected>(TRUE, user.mind);
         await target_ai.mind.add_antag_datum(malf_datum);
         target_ai.malf_picker.processing_time += 50;
-        to_chat(target_ai, span_notice(I18n.T("The virus has enhanced your system, overclocking your CPU 50-fold.")));
-        to_chat(user, span_notice(I18n.T("You upload the virus to [] successfully.", target_ai)));
+        to_chat(target_ai, span_notice(I18n.T(Tx.the_virus_has_enhanced_your_system_overc)));
+        to_chat(user, span_notice(I18n.T(Tx.you_upload_the_virus_to_successfully, target_ai)));
 
         functional = FALSE;
         update_appearance();
@@ -126,7 +127,7 @@ public partial class obj_item_malf_board : obj_item
     {
         object dot = base.update_name(updates);
         if (!Dm.truthy(functional))
-            name = I18n.T("Broken AI Module");
+            name = I18n.T(Tx.broken_ai_module);
         return dot;
     }
 
@@ -135,7 +136,7 @@ public partial class obj_item_malf_board : obj_item
     {
         object dot = base.update_desc(updates);
         if (!Dm.truthy(functional))
-            desc = I18n.T("A law upload module, it is broken and non-functional.");
+            desc = I18n.T(Tx.a_law_upload_module_it_is_broken);
         return dot;
     }
 

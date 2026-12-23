@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_brother_brother;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,7 +82,7 @@ public partial class datum_antagonist_brother : datum_antagonist
 
         bool is_first_brother = Dm.length(team.members) == 1;
         if (!is_first_brother)
-            to_chat(carbon_owner, span_boldwarning(I18n.T("The Syndicate have higher expectations from you than others. They have granted you an extra flash to convert one other person.")));
+            to_chat(carbon_owner, span_boldwarning(I18n.T(Tx.the_syndicate_have_higher_expectations_f)));
 
         await base.on_gain();
     }
@@ -124,20 +125,20 @@ public partial class datum_antagonist_brother : datum_antagonist
 
         if (flashed.stat != STABLE)
         {
-            flashed.balloon_alert(source, I18n.T("in critical!"));
+            flashed.balloon_alert(source, I18n.T(Tx.in_critical));
             return;
         }
 
         if (IS_UNCONSCIOUS(flashed))
         {
-            flashed.balloon_alert(source, I18n.T("unconscious!"));
+            flashed.balloon_alert(source, I18n.T(Tx.unconscious));
             return;
         }
 
         // tg: code/modules/antagonists/brother/brother.dm:81  (#ifdef TESTING: the port has no TESTING build)
         if (flashed.mind == null || !Dm.truthy(GET_CLIENT(flashed)))
         {
-            flashed.balloon_alert(source, I18n.T("[] mind is vacant!", flashed.p_their()));
+            flashed.balloon_alert(source, I18n.T(Tx.mind_is_vacant, flashed.p_their()));
             return;
         }
 
@@ -146,26 +147,26 @@ public partial class datum_antagonist_brother : datum_antagonist
             // If the objective has a target, are we flashing them?
             if (flashed == brother_objective.target?.current)
             {
-                flashed.balloon_alert(source, I18n.T("that's your target!"));
+                flashed.balloon_alert(source, I18n.T(Tx.thats_your_target));
                 return;
             }
         }
 
         if (Dm.truthy(flashed.mind.has_antag_datum(typeof(datum_antagonist_brother))))
         {
-            flashed.balloon_alert(source, I18n.T("[] loyal to someone else!", flashed.p_theyre()));
+            flashed.balloon_alert(source, I18n.T(Tx.loyal_to_someone_else, flashed.p_theyre()));
             return;
         }
 
         if (HAS_MIND_TRAIT(flashed, TRAIT_UNCONVERTABLE))
         {
-            flashed.balloon_alert(source, I18n.T("[] resist[]!", flashed.p_they(), flashed.p_s()));
+            flashed.balloon_alert(source, I18n.T(Tx.resist, flashed.p_they(), flashed.p_s()));
             return;
         }
 
         if (!Dm.truthy(Waiting.NoSleep(team.add_brother(flashed, key_name(source))))) // Shouldn't happen given the former, more specific checks but just in case
         {
-            flashed.balloon_alert(source, I18n.T("failed!"));
+            flashed.balloon_alert(source, I18n.T(Tx.failed));
             return;
         }
 
@@ -181,7 +182,7 @@ public partial class datum_antagonist_brother : datum_antagonist
             Dm.named("protagonist", flashed),
             Dm.named("antagonist", owner.current)
         );
-        flashed.balloon_alert(source, I18n.T("converted"));
+        flashed.balloon_alert(source, I18n.T(Tx.converted));
     }
 
     // tg: code/modules/antagonists/brother/brother.dm:122
@@ -266,7 +267,7 @@ public partial class datum_antagonist_brother : datum_antagonist
     // tg: code/modules/antagonists/brother/brother.dm:183
     public override async DmTask greet()
     {
-        to_chat(owner.current, span_alertsyndie(I18n.T("You are a Blood Brother.")));
+        to_chat(owner.current, span_alertsyndie(I18n.T(Tx.you_are_a_blood_brother)));
         await owner.announce_objectives();
     }
 
@@ -347,7 +348,7 @@ public partial class datum_team_brother_team : datum_team
         if (member.current == null)
             return;
         foreach (datum_mind brother_mind in Dm.each<datum_mind>(members))
-            to_chat(brother_mind, span_warning(I18n.T("[] is no longer your brother!", span_bold(I18n.T("[]", member.current.real_name)))));
+            to_chat(brother_mind, span_warning(I18n.T(Tx.is_no_longer_your_brother, span_bold(I18n.T(Tx.text, member.current.real_name)))));
         update_name();
     }
 
@@ -367,9 +368,9 @@ public partial class datum_team_brother_team : datum_team
             if (brother_mind == new_brother.mind)
                 continue;
 
-            to_chat(brother_mind, span_notice(I18n.T("[] has been converted to aid you as your brother!", span_bold(I18n.T("[]", new_brother.real_name)))));
+            to_chat(brother_mind, span_notice(I18n.T(Tx.has_been_converted_to_aid_you_as, span_bold(I18n.T(Tx.text, new_brother.real_name)))));
             if (brothers_left <= 0)
-                to_chat(brother_mind, span_notice(I18n.T("You cannot recruit any more brothers.")));
+                to_chat(brother_mind, span_notice(I18n.T(Tx.you_cannot_recruit_any_more_brothers)));
         }
 
         return TRUE;

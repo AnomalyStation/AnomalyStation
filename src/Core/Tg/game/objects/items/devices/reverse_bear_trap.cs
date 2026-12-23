@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_reverse_bear_trap;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,7 +57,7 @@ public partial class obj_item_reverse_bear_trap : obj_item
         playsound(this, Dm.resource("sound/machines/microwave/microwave-end.ogg"), 100, FALSE);
         soundloop.stop();
         soundloop2.stop();
-        to_chat(loc, span_userdanger(I18n.T("*ding*")));
+        to_chat(loc, span_userdanger(I18n.T(Tx.ding)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(snap)), 0.2f * SECONDS, file: "code/game/objects/items/devices/reverse_bear_trap.dm", line: 54);
         kill_countdown = 0; // COOLDOWN_RESET: reset the countdown in case it wasn't finished
     }
@@ -85,8 +86,8 @@ public partial class obj_item_reverse_bear_trap : obj_item
         else if (sw__1 >= 40 * SECONDS && sw__1 <= 50 * SECONDS)
             fear_string = "shakily";
 
-        carbon_user.visible_message(span_danger(I18n.T("[] fiddles with and pulls at []...", carbon_user, this)),
-            span_danger(I18n.T("You[] try to pull at []...", fear_string == null ? "" : Dm.text(" []", fear_string), this)), I18n.T("<i>You hear clicking and ticking.</i>"));
+        carbon_user.visible_message(span_danger(I18n.T(Tx.fiddles_with_and_pulls_at, carbon_user, this)),
+            span_danger(I18n.T(Tx.you_try_to_pull_at, fear_string == null ? "" : Dm.text(" []", fear_string), this)), I18n.T(Tx.you_hear_clicking_and_ticking));
         if (!Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
         {
             struggling = FALSE;
@@ -94,13 +95,13 @@ public partial class obj_item_reverse_bear_trap : obj_item
         }
         if (!prob(escape_chance))
         {
-            to_chat(user, span_warning(I18n.T("It doesn't budge!")));
+            to_chat(user, span_warning(I18n.T(Tx.it_doesnt_budge)));
             escape_chance++;
         }
         else
         {
-            user.visible_message(span_warning(I18n.T("The lock on []'s [] pops open!", user, name)),
-                span_userdanger(I18n.T("You force open the padlock!")), I18n.T("<i>You hear a single, pronounced click!</i>"));
+            user.visible_message(span_warning(I18n.T(Tx.the_lock_on_s_pops_open, user, name)),
+                span_userdanger(I18n.T(Tx.you_force_open_the_padlock)), I18n.T(Tx.you_hear_a_single_pronounced_click));
             REMOVE_TRAIT(this, TRAIT_NODROP, REVERSE_BEAR_TRAP_TRAIT);
         }
         struggling = FALSE;
@@ -113,26 +114,26 @@ public partial class obj_item_reverse_bear_trap : obj_item
         mob_living target = target_mob;
         if (Dm.truthy(target.get_item_by_slot(ITEM_SLOT_HEAD)))
         {
-            to_chat(user, span_warning(I18n.T("Remove [] headgear first!", target.p_their())));
+            to_chat(user, span_warning(I18n.T(Tx.remove_headgear_first, target.p_their())));
             return null;
         }
-        target.visible_message(span_warning(I18n.T("[] starts forcing [] onto []'s head!", user, this, target)),
-            span_userdanger(I18n.T("[] starts forcing [] onto your head!", target, this)), I18n.T("<i>You hear clanking.</i>"));
-        to_chat(user, span_danger(I18n.T("You start forcing [] onto []'s head...", this, target)));
+        target.visible_message(span_warning(I18n.T(Tx.starts_forcing_onto_s_head, user, this, target)),
+            span_userdanger(I18n.T(Tx.starts_forcing_onto_your_head, target, this)), I18n.T(Tx.you_hear_clanking));
+        to_chat(user, span_danger(I18n.T(Tx.you_start_forcing_onto_s_head, this, target)));
 
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: target)) || Dm.truthy(target.get_item_by_slot(ITEM_SLOT_HEAD)))
             return null;
-        target.visible_message(span_warning(I18n.T("[] forces and locks [] onto []'s head!", user, this, target)),
-            span_userdanger(I18n.T("[] locks [] onto your head!", user, this)), I18n.T("<i>You hear a click, and then a timer ticking down.</i>"));
-        to_chat(user, span_danger(I18n.T("You force [] onto []'s head and click the padlock shut.", this, target)));
+        target.visible_message(span_warning(I18n.T(Tx.forces_and_locks_onto_s_head, user, this, target)),
+            span_userdanger(I18n.T(Tx.locks_onto_your_head, user, this)), I18n.T(Tx.you_hear_a_click_and_then_a));
+        to_chat(user, span_danger(I18n.T(Tx.you_force_onto_s_head_and_click, this, target)));
 
         await user.dropItemToGround(this);
         await target.equip_to_slot_if_possible(this, ITEM_SLOT_HEAD);
         arm();
         notify_ghosts(
-            I18n.T("[] put a reverse bear trap on []!", user.real_name, target.real_name),
+            I18n.T(Tx.put_a_reverse_bear_trap_on, user.real_name, target.real_name),
             source: this,
-            header: I18n.T("Reverse bear trap armed"),
+            header: I18n.T(Tx.reverse_bear_trap_armed),
             notify_flags: NOTIFY_CATEGORY_NOFLASH,
             ghost_sound: "sound/machines/beep/beep.ogg",
             notify_volume: 75);
@@ -146,13 +147,13 @@ public partial class obj_item_reverse_bear_trap : obj_item
         mob_living_carbon_human victim = loc as mob_living_carbon_human;
         if (victim == null || victim.get_item_by_slot(ITEM_SLOT_HEAD) != this)
         {
-            visible_message(span_warning(I18n.T("[]'s jaws snap open with an ear-piercing crack!", this)));
+            visible_message(span_warning(I18n.T(Tx.s_jaws_snap_open_with_an_ear, this)));
             playsound(this, Dm.resource("sound/effects/snap.ogg"), 75, TRUE);
         }
         else
         {
             mob_living_carbon_human jill = loc as mob_living_carbon_human;
-            jill.visible_message(span_boldwarning(I18n.T("[] goes off in []'s mouth, ripping [] head apart!", this, jill, jill.p_their())), span_userdanger(I18n.T("[] goes off!", this)));
+            jill.visible_message(span_boldwarning(I18n.T(Tx.goes_off_in_s_mouth_ripping_head, this, jill, jill.p_their())), span_userdanger(I18n.T(Tx.goes_off, this)));
             await jill.emote("scream");
             playsound(this, Dm.resource("sound/effects/snap.ogg"), 75, TRUE, frequency: 0.5f);
             playsound(this, Dm.resource("sound/effects/splat.ogg"), 50, TRUE, frequency: 0.5f);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_robot_examine;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,65 +23,65 @@ public partial class mob_living_silicon_robot : mob_living_silicon
             Dm.append(ref dot, Dm.text("[]", desc));
 
         string model_name = model != null ? Dm.text("\\improper []", model.name) : "\\improper Default";
-        Dm.append(ref dot, I18n.T("[] currently <b>\\a []-type</b> cyborg.", p_Theyre(), model_name));
+        Dm.append(ref dot, I18n.T(Tx.currently_type_cyborg, p_Theyre(), model_name));
 
         obj act_module = get_active_held_item() as obj;
         if (act_module != null)
-            Dm.append(ref dot, I18n.T("[] holding [] \\a [].", p_Theyre(), icon2html(act_module, user), act_module));
+            Dm.append(ref dot, I18n.T(Tx.holding, p_Theyre(), icon2html(act_module, user), act_module));
         Dm.append(ref dot, get_status_effect_examinations(user));
         if (Dm.truthy(get_brute_loss()))
         {
             if (Dm.num(get_brute_loss()) < Dm.num(maxHealth) * 0.5f)
-                Dm.append(ref dot, span_warning(I18n.T("[] look[] slightly dented.", p_They(), p_s())));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.look_slightly_dented, p_They(), p_s())));
             else
-                Dm.append(ref dot, span_boldwarning(I18n.T("[] look[] severely dented!", p_They(), p_s())));
+                Dm.append(ref dot, span_boldwarning(I18n.T(Tx.look_severely_dented, p_They(), p_s())));
         }
         if (Dm.truthy(get_fire_loss()) || Dm.truthy(get_tox_loss()))
         {
             float overall_fireloss = Dm.num(get_fire_loss()) + Dm.num(get_tox_loss());
             if (overall_fireloss < Dm.num(maxHealth) * 0.5f)
-                Dm.append(ref dot, span_warning(I18n.T("[] look[] slightly charred.", p_They(), p_s())));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.look_slightly_charred, p_They(), p_s())));
             else
-                Dm.append(ref dot, span_boldwarning(I18n.T("[] look[] severely burnt and heat-warped!", p_They(), p_s())));
+                Dm.append(ref dot, span_boldwarning(I18n.T(Tx.look_severely_burnt_and_heat_warped, p_They(), p_s())));
         }
         if (Dm.num(health) < -Dm.num(maxHealth) * 0.5f)
-            Dm.append(ref dot, span_warning(I18n.T("[] look[] barely operational.", p_They(), p_s())));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.look_barely_operational, p_They(), p_s())));
         if (Dm.num(fire_stacks) < 0)
-            Dm.append(ref dot, span_warning(I18n.T("[] covered in water.", p_Theyre())));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.covered_in_water, p_Theyre())));
         else if (Dm.num(fire_stacks) > 0)
-            Dm.append(ref dot, span_warning(I18n.T("[] coated in something flammable.", p_Theyre())));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.coated_in_something_flammable, p_Theyre())));
 
         if (Dm.truthy(opened))
-            Dm.append(ref dot, span_warning(cell != null ? I18n.T("[] cover is open and the power cell is installed.", p_Their()) : I18n.T("[] cover is open and the power cell is missing.", p_Their())));
+            Dm.append(ref dot, span_warning(cell != null ? I18n.T(Tx.cover_is_open_and_the_power_cell, p_Their()) : I18n.T(Tx.cover_is_open_and_the_power_cell_2, p_Their())));
         else
         {
-            string cover_message = I18n.T("[] cover is closed", p_Their());
+            string cover_message = I18n.T(Tx.cover_is_closed, p_Their());
             if (Dm.truthy(locked))
             {
                 if (user == this)
-                    cover_message += I18n.T(", though <a href='byond://?src=[];unlock_self=1'>you may unlock it</a>", REF(this));
+                    cover_message += I18n.T(Tx.though_you_may_unlock_it, REF(this));
             }
             else
-                cover_message += I18n.T(", and looks unlocked");
+                cover_message += I18n.T(Tx.and_looks_unlocked);
             Dm.append(ref dot, span_notice(Dm.text("[].", cover_message)));
         }
 
         if (cell != null && Dm.num(cell__obj.charge) <= 0)
-            Dm.append(ref dot, span_warning(I18n.T("[] battery indicator is blinking red!", p_Their())));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.battery_indicator_is_blinking_red, p_Their())));
 
         if (IS_UNCONSCIOUS_AND_ALIVE(this))
-            Dm.append(ref dot, span_warning(I18n.T("[] do[]n't seem to be responding.", p_They(), p_es())));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.do_nt_seem_to_be_responding, p_They(), p_es())));
 
         switch (stat)
         {
             case STABLE:
                 if (Dm.truthy(shell))
-                    Dm.append(ref dot, Dm.truthy(deployed) ? I18n.T("[] appear[] to be an active AI shell.", p_They(), p_s()) : I18n.T("[] appear[] to be an empty AI shell.", p_They(), p_s()));
+                    Dm.append(ref dot, Dm.truthy(deployed) ? I18n.T(Tx.appear_to_be_an_active_ai_shell, p_They(), p_s()) : I18n.T(Tx.appear_to_be_an_empty_ai_shell, p_They(), p_s()));
                 else if (client == null)
-                    Dm.append(ref dot, I18n.T("[] appear[] to be in stand-by mode.", p_They(), p_s())); //afk
+                    Dm.append(ref dot, I18n.T(Tx.appear_to_be_in_stand_by_mode, p_They(), p_s())); //afk
                 break;
             case DEAD:
-                Dm.append(ref dot, span_deadsay(I18n.T("[] look[] like its system is corrupted and requires a reset.", p_They(), p_s())));
+                Dm.append(ref dot, span_deadsay(I18n.T(Tx.look_like_its_system_is_corrupted_and, p_They(), p_s())));
                 break;
         }
 

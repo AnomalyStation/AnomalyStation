@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_boxes_job_boxes;
 
 namespace Anomaly.Core.Tg;
 
@@ -144,7 +145,7 @@ public partial class obj_item_storage_box_survival_hug : obj_item_storage_box_su
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:249
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] clamps the box of hugs on [] jugular! Guess it wasn't such a hugbox after all..", user, user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.clamps_the_box_of_hugs_on_jugular, user, user.p_their())));
         return BRUTELOSS;
     }
 
@@ -154,7 +155,7 @@ public partial class obj_item_storage_box_survival_hug : obj_item_storage_box_su
         await base.attack_self(user, modifiers, __extra);
         user.changeNext_move(CLICK_CD_MELEE);
         playsound(loc, SFX_RUSTLE, 50, vary: TRUE, extrarange: -5);
-        user.visible_message(span_notice(I18n.T("[] hugs [].", user, this)), span_notice(I18n.T("You hug [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.hugs, user, this)), span_notice(I18n.T(Tx.you_hug, this)));
         return null;
     }
 }
@@ -224,7 +225,7 @@ public partial class obj_item_storage_box_hug : obj_item_storage_box
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:172
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] clamps the box of hugs on [] jugular! Guess it wasn't such a hugbox after all..", user, user.p_their())));
+        user.visible_message(span_suicide(I18n.T(Tx.clamps_the_box_of_hugs_on_jugular, user, user.p_their())));
         return BRUTELOSS;
     }
 
@@ -234,7 +235,7 @@ public partial class obj_item_storage_box_hug : obj_item_storage_box
         await base.attack_self(user, modifiers, __extra);
         user.changeNext_move(CLICK_CD_MELEE);
         playsound(loc, SFX_RUSTLE, 50, vary: TRUE, extrarange: -5);
-        user.visible_message(span_notice(I18n.T("[] hugs [].", user, this)), span_notice(I18n.T("You hug [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.hugs, user, this)), span_notice(I18n.T(Tx.you_hug, this)));
         return null;
     }
 }
@@ -334,13 +335,13 @@ public partial class obj_item_storage_box_clown : obj_item_storage_box
             return await base.tool_act(user, tool, modifiers);
         if (Dm.truthy(contents.len)) //prevent accidently deleting contents
         {
-            balloon_alert(user, I18n.T("items inside!"));
+            balloon_alert(user, I18n.T(Tx.items_inside));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
             return ITEM_INTERACT_BLOCKING;
         qdel(tool);
-        loc.balloon_alert(user, I18n.T("wheels added, honk!"));
+        loc.balloon_alert(user, I18n.T(Tx.wheels_added_honk));
         obj_item_bot_assembly_honkbot assembly = Dm.@new<obj_item_bot_assembly_honkbot>(drop_location());
         object held_index = user.is_holding(this);
         qdel(this);
@@ -352,11 +353,11 @@ public partial class obj_item_storage_box_clown : obj_item_storage_box
     // tg: code/game/objects/items/storage/boxes/job_boxes.dm:208
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] opens [] and gets consumed by []! It looks like [] trying to commit suicide!", user, this, p_them(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.opens_and_gets_consumed_by_it_looks, user, this, p_them(), user.p_theyre())));
         playsound(user, Dm.resource("sound/misc/scary_horn.ogg"), 70, vary: TRUE);
         await forceMove(user.drop_location() as atom);
         obj_item_mob_holder consumed = Dm.@new<obj_item_mob_holder>(this, user);
-        consumed.desc = I18n.T("It's []! It looks like [] committed suicide!", user.real_name, user.p_they());
+        consumed.desc = I18n.T(Tx.its_it_looks_like_committed_suicide, user.real_name, user.p_they());
         return OXYLOSS;
     }
 }

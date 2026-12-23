@@ -1,0 +1,9 @@
+this-book-is-infinite-use-and-cant = This book is infinite use and can't be recharged, yet the magic has improved it somehow...
+catches-fire-and-burns-to-ash = { $a1 } catches fire and burns to ash!
+youre-already-far-more-versed-in-the = You're already far more versed in the spell { $a1 } than this flimsy how-to book can provide!
+youve-already-know-the-spell = You've already know the spell { $a1 }!
+you-start-reading-about-casting = You start reading about casting { $a1 }...
+you-feel-like-youve-experienced-enough-t = You feel like you've experienced enough to cast { $a1 }!
+glows-dark-for-a-second = { $a1 } glows dark for a second!
+glows-in-a-black-light = { $a1 } glows in a black light!
+turns-into-a-wedge-of-cheese = \The { $a1 } turns into a wedge of cheese!

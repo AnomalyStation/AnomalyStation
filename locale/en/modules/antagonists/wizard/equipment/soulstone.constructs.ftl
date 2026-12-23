@@ -1,0 +1,10 @@
+an-overwhelming-feeling-of-dread-comes-o = An overwhelming feeling of dread comes over you as you attempt to place { $a1 } into the shell. It would be wise to be rid of this quickly.
+creation-failed = Creation failed!
+is-empty-go-kill-someone = { $a1 } is empty! Go kill someone!
+shell-imbuement-failed = Shell imbuement failed!
+the-soul-has-already-fled-its-mortal = The soul has already fled its mortal frame. You attempt to bring it back...
+do-you-want-to-play-as = Do you want to play as { $a1 }?
+there-were-no-spirits-willing-to-become = There were no spirits willing to become a construct.
+a-new-soul-has-possessed = A new soul has possessed { $a1 }!
+you-are-still-bound-to-serve-the = You are still bound to serve the cult{ $a1 }, follow { $a2 } orders and help { $a3 } complete { $a4 } goals at all costs.
+you-are-still-bound-to-serve-your = You are still bound to serve your creator, { $a1 }, follow { $a2 } orders and help { $a3 } complete { $a4 } goals at all costs.

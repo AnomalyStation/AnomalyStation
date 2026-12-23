@@ -44,6 +44,27 @@ internal static class MenuStyle
     private sealed class RoleFaces
     {
         public readonly FontVariation Body = Face(), Bold = Face(), Italic = Face(), BoldItalic = Face();
+
+        public void SetBase(Font font)
+        {
+            foreach (FontVariation face in new[] { Body, Bold, Italic, BoldItalic })
+            {
+                face.BaseFont = font;
+                face.Fallbacks = FallbacksOf(font);
+            }
+        }
+    }
+
+    // A variation's own fallbacks are asked before its base font's: the base's come first here, so a letter a pixel face lacks (Cyrillic) is
+    // drawn by its pixel fallback, not by the engine's smooth font.
+    private static Godot.Collections.Array<Font> FallbacksOf(Font font)
+    {
+        var fallbacks = new Godot.Collections.Array<Font>();
+        if (font != ThemeDB.FallbackFont)
+            foreach (Font fallback in font.Fallbacks)
+                fallbacks.Add(fallback);
+        fallbacks.Add(ThemeDB.FallbackFont);
+        return fallbacks;
     }
 
     private static readonly RoleFaces[] Roles = FontRoles.All.Select(_ => new RoleFaces()).ToArray();
@@ -100,7 +121,7 @@ internal static class MenuStyle
     private static void SetBase(FontRole role)
     {
         RoleFaces faces = Roles[(int)role];
-        faces.Body.BaseFont = faces.Bold.BaseFont = faces.Italic.BaseFont = faces.BoldItalic.BaseFont = BaseOf(role, RoleFonts[(int)role]);
+        faces.SetBase(BaseOf(role, RoleFonts[(int)role]));
     }
 
     /// <summary>Takes the player's fonts (null: every role's default); open menus and windows redraw in them.</summary>
@@ -194,6 +215,9 @@ internal static class MenuStyle
             {
                 copy.Oversampling = MathF.Round(Scale * 64f) / 64f; // (the engine cuts it to 64ths, and its raster size to whole pixels)
                 copy.SubpixelPositioning = TextServer.SubpixelPositioning.OneHalf; // (Fit made the file for it)
+                foreach (Font fallback in copy.Fallbacks) // the letters the face lacks (Cyrillic) are drawn the same way
+                    if (fallback is FontFile letters)
+                        (letters.Oversampling, letters.SubpixelPositioning) = (copy.Oversampling, copy.SubpixelPositioning);
             }
             return (Font)copy ?? MaptextRenderer.Shared.Fonts.Get(font, false, false);
         }
@@ -306,7 +330,7 @@ internal static class MenuStyle
             face.FixedSize = GridSize(pixel);
             face.FixedSizeScaleMode = TextServer.FixedSizeScaleMode.IntegerOnly;
             face.Oversampling = 1f;
-            face.Fallbacks = new Godot.Collections.Array<Font> { ThemeDB.FallbackFont };
+            face.Fallbacks = FallbacksOf(face);
             if (bold)
                 HudBolds.Add(face);
         }

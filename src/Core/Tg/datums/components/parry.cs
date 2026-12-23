@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_parry;
 
 namespace Anomaly.Core.Tg;
 
@@ -147,10 +148,10 @@ public partial class datum_component_parriable_projectile : datum_component
                 source.set_angle(Dm.mod(Dm.num(source.angle) + 180, 360) + rand(-3, 3));
             else
                 source.set_angle(Dm.num(dir2angle(user.dir)) + rand(-3, 3));
-            user.visible_message(span_warning(I18n.T("[] expertly parries [] with [] bare hand!", user, source, user.p_their())), span_warning(I18n.T("You parry [] with your hand!", source)));
+            user.visible_message(span_warning(I18n.T(Tx.expertly_parries_with_bare_hand, user, source, user.p_their())), span_warning(I18n.T(Tx.you_parry_with_your_hand, source)));
         }
         else
-            user.visible_message(span_warning(I18n.T("[] boosts [] with [] bare hand!", user, source, user.p_their())), span_warning(I18n.T("You boost [] with your hand!", source)));
+            user.visible_message(span_warning(I18n.T(Tx.boosts_with_bare_hand, user, source, user.p_their())), span_warning(I18n.T(Tx.you_boost_with_your_hand, source)));
         source.firer = user;
         source.speed = Dm.num(source.speed) * Dm.num(source.firer == user ? boost_speed_mult : parry_speed_mult);
         source.damage = Dm.num(source.damage) * Dm.num(source.firer == user ? boost_damage_mult : parry_damage_mult);

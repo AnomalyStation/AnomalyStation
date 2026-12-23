@@ -1,0 +1,12 @@
+you-begin-to-unwrench = You begin to unwrench { $a1 }.
+you-begin-to-wrench = You begin to wrench { $a1 }.
+you-successfully-unwrench = You successfully unwrench { $a1 }.
+you-successfully-wrench = You successfully wrench { $a1 }.
+you-are-not-capable-of-wearing-underwear = You are not capable of wearing underwear.
+underwear-undershirt-or-socks = Underwear, Undershirt, or Socks?
+changing = Changing
+select-your-underwear = Select your underwear
+choose-your-underwear-color = Choose your underwear color
+underwear-color = Underwear Color
+select-your-undershirt = Select your undershirt
+select-your-socks = Select your socks

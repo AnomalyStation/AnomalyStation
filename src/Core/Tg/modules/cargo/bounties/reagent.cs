@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_bounties_reagent;
 
 namespace Anomaly.Core.Tg;
 
@@ -299,10 +300,10 @@ public partial class datum_bounty_pill_simple_pill : datum_bounty_pill
 
         var reagent_type = (Type)pick(possible_reagents);
         wanted_reagent = Dm.@new(reagent_type) as datum_reagent;
-        name = I18n.T("[] pills", wanted_reagent.name);
+        name = I18n.T(Tx.pills, wanted_reagent.name);
         required_ammount += rand(1, 60);
         wanted_vol += rand(1, 20);
-        description = I18n.T("CentCom requires [] of [] containing at least [] each. Ship a container of it to be rewarded.", required_ammount, name, wanted_vol);
+        description = I18n.T(Tx.centcom_requires_of_containing_at_least, required_ammount, name, wanted_vol);
         reward = Dm.num(reward) + rand(1, 5) * (CARGO_CRATE_VALUE * 6);
     }
 }

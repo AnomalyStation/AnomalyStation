@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_jitteriness;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,11 +56,11 @@ public partial class datum_status_effect_jitter : datum_status_effect
     {
         float d = Dm.num(duration);
         if (d >= 5 * MINUTES)
-            return span_boldwarning(I18n.T("[] [] convulsing violently!", owner.p_They(), owner.p_are()));
+            return span_boldwarning(I18n.T(Tx.convulsing_violently, owner.p_They(), owner.p_are()));
         if (d >= 3 * MINUTES)
-            return span_warning(I18n.T("[] [] extremely jittery.", owner.p_They(), owner.p_are()));
+            return span_warning(I18n.T(Tx.extremely_jittery, owner.p_They(), owner.p_are()));
         if (d >= 1 * MINUTES)
-            return span_warning(I18n.T("[] [] twitching ever so slightly.", owner.p_They(), owner.p_are()));
+            return span_warning(I18n.T(Tx.twitching_ever_so_slightly, owner.p_They(), owner.p_are()));
 
         return null;
     }

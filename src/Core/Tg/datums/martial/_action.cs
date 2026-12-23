@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_martial__action;
 
 namespace Anomaly.Core.Tg;
 
@@ -55,7 +56,7 @@ public partial class datum_action_swap_arts : datum_action
         object help_information = current_used_art.get_style_help();
         if (help_information == null)
         {
-            to_chat(clicker, span_notice(I18n.T("[] doesn't have any combat information!", current_used_art.name)));
+            to_chat(clicker, span_notice(I18n.T(Tx.doesnt_have_any_combat_information, current_used_art.name)));
             return TRUE;
         }
         foreach (object info in Dm.each(help_information))

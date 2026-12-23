@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_buildmode_buildmode;
 
 namespace Anomaly.Core.Tg;
 
@@ -295,7 +296,7 @@ public static partial class GlobalProcs
             {
                 if (M.client.holder == null || !Dm.truthy(check_rights_for(M.client, R_BUILD)))
                 {
-                    to_chat(usr ?? M, span_warning(I18n.T("Build mode needs the build right.")));
+                    to_chat(usr ?? M, span_warning(I18n.T(Tx.build_mode_needs_the_build_right)));
                     return;
                 }
                 Dm.@new<datum_buildmode>(M.client);

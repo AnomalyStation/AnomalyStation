@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_hydroponics_chemreact;
 
 namespace Anomaly.Core.Tg;
 
@@ -74,11 +75,11 @@ public partial class obj_machinery_hydroponics : obj_machinery
         if (roll >= 41 && roll <= 50)
         {
             adjust_plant_health(Dm.round(-5 * mod));
-            visible_message(span_warning(I18n.T("\\The [] starts to wilt and burn!", myseed.plantname)));
+            visible_message(span_warning(I18n.T(Tx.starts_to_wilt_and_burn, myseed.plantname)));
         }
         else if (roll >= 21 && roll <= 40)
         {
-            visible_message(span_notice(I18n.T("\\The [] appears unusually reactive...", myseed.plantname)));
+            visible_message(span_notice(I18n.T(Tx.appears_unusually_reactive, myseed.plantname)));
         }
         else if (roll >= 11 && roll <= 20)
         {

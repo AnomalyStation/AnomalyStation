@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_heirloom;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_component_heirloom : datum_component
 
         if (ReferenceEquals(examiner_mind, owner))
         {
-            Dm.append(ref examine_list, span_notice(I18n.T("It is your precious [] family heirloom. Keep it safe!", family_name)));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_is_your_precious_family_heirloom_keep, family_name)));
             return;
         }
 
@@ -60,10 +61,10 @@ public partial class datum_component_heirloom : datum_component
         // tg bug kept: the obsession is a mob and the owner a mind, so the creeper never gets this line
         if (ReferenceEquals(our_creeper?.trauma.obsession, owner))
         {
-            Dm.append(ref examine_list, span_nicegreen(I18n.T("This must be []'s family heirloom! It smells just like them...", owner)));
+            Dm.append(ref examine_list, span_nicegreen(I18n.T(Tx.this_must_be_s_family_heirloom_it, owner)));
             return;
         }
 
-        Dm.append(ref examine_list, span_notice(I18n.T("It is the [] family heirloom, belonging to [].", family_name, owner)));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.it_is_the_family_heirloom_belonging_to, family_name, owner)));
     }
 }

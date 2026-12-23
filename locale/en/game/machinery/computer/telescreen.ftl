@@ -1,0 +1,11 @@
+toggle-mute-button = Toggle mute button
+muted = muted
+unmuted = unmuted
+the-tv-is-broadcasting-something = The TV is broadcasting something!
+theres-nothing-on-tv = <i>There's nothing on TV.</i>
+the-volume-is-currently = The volume is currently { $a1 }.
+on = on
+off = off
+the-show-has = The { $a1 } show has { $a2 }
+begun = begun
+ended = ended

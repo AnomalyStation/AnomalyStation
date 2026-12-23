@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_mobs;
 
 namespace Anomaly.Core.Tg;
 
@@ -467,41 +468,41 @@ public static partial class GlobalProcs
     {
         DmList slot_strings = Dm.list();
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_BACK)))
-            Dm.append(ref slot_strings, I18n.T("back"));
+            Dm.append(ref slot_strings, I18n.T(Tx.back));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_MASK)))
-            Dm.append(ref slot_strings, I18n.T("mask"));
+            Dm.append(ref slot_strings, I18n.T(Tx.mask));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_NECK)))
-            Dm.append(ref slot_strings, I18n.T("neck"));
+            Dm.append(ref slot_strings, I18n.T(Tx.neck));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_HANDCUFFED)))
-            Dm.append(ref slot_strings, I18n.T("handcuff"));
+            Dm.append(ref slot_strings, I18n.T(Tx.handcuff));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_LEGCUFFED)))
-            Dm.append(ref slot_strings, I18n.T("legcuff"));
+            Dm.append(ref slot_strings, I18n.T(Tx.legcuff));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_BELT)))
-            Dm.append(ref slot_strings, I18n.T("belt"));
+            Dm.append(ref slot_strings, I18n.T(Tx.belt));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_ID)))
-            Dm.append(ref slot_strings, I18n.T("id"));
+            Dm.append(ref slot_strings, I18n.T(Tx.id));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_EARS)))
-            Dm.append(ref slot_strings, I18n.T("ear"));
+            Dm.append(ref slot_strings, I18n.T(Tx.ear));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_EYES)))
-            Dm.append(ref slot_strings, I18n.T("glasses"));
+            Dm.append(ref slot_strings, I18n.T(Tx.glasses));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_GLOVES)))
-            Dm.append(ref slot_strings, I18n.T("glove"));
+            Dm.append(ref slot_strings, I18n.T(Tx.glove));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_HEAD)))
-            Dm.append(ref slot_strings, I18n.T("head"));
+            Dm.append(ref slot_strings, I18n.T(Tx.head));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_FEET)))
-            Dm.append(ref slot_strings, I18n.T("shoe"));
+            Dm.append(ref slot_strings, I18n.T(Tx.shoe));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_OCLOTHING)))
-            Dm.append(ref slot_strings, I18n.T("oversuit"));
+            Dm.append(ref slot_strings, I18n.T(Tx.oversuit));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_ICLOTHING)))
-            Dm.append(ref slot_strings, I18n.T("undersuit"));
+            Dm.append(ref slot_strings, I18n.T(Tx.undersuit));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_SUITSTORE)))
-            Dm.append(ref slot_strings, I18n.T("suit storage"));
+            Dm.append(ref slot_strings, I18n.T(Tx.suit_storage));
         if (Dm.truthy(Dm.bitand(slot_flags, Dm.bitor(ITEM_SLOT_LPOCKET, ITEM_SLOT_RPOCKET))))
-            Dm.append(ref slot_strings, I18n.T("pocket"));
+            Dm.append(ref slot_strings, I18n.T(Tx.pocket));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_HANDS)))
-            Dm.append(ref slot_strings, I18n.T("hand"));
+            Dm.append(ref slot_strings, I18n.T(Tx.hand));
         if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_DEX_STORAGE)))
-            Dm.append(ref slot_strings, I18n.T("dextrous storage"));
+            Dm.append(ref slot_strings, I18n.T(Tx.dextrous_storage));
         return slot_strings;
     }
 }
@@ -770,7 +771,7 @@ public static partial class GlobalProcs
         message = span_deadsay(Dm.text("[][]", source, span_linkify(Dm.str(message))));
 
         if (Dm.truthy(admin_only))
-            message = Dm.text("[][]", message, span_deadsay(I18n.T(" (This is viewable to admins only).")));
+            message = Dm.text("[][]", message, span_deadsay(I18n.T(Tx.this_is_viewable_to_admins_only)));
 
         foreach (mob M in Dm.each<mob>(GLOB.player_list))
         {
@@ -963,7 +964,7 @@ public static partial class GlobalProcs
         if (Dm.truthy(borgs.len))
         {
             if (user != null)
-                dot = await input(user, I18n.T("Unshackled cyborg signals detected:"), I18n.T("Cyborg Selection"), borgs[1], sort_list(borgs)); // input(...) in sort_list(borgs)
+                dot = await input(user, I18n.T(Tx.unshackled_cyborg_signals_detected), I18n.T(Tx.cyborg_selection), borgs[1], sort_list(borgs)); // input(...) in sort_list(borgs)
             else
                 dot = pick(borgs);
         }
@@ -978,7 +979,7 @@ public static partial class GlobalProcs
         if (Dm.truthy(ais.len))
         {
             if (user != null)
-                dot = await input(user, I18n.T("AI signals detected:"), I18n.T("AI Selection"), ais[1], sort_list(ais)); // input(...) in sort_list(ais)
+                dot = await input(user, I18n.T(Tx.ai_signals_detected), I18n.T(Tx.ai_selection), ais[1], sort_list(ais)); // input(...) in sort_list(ais)
             else
                 dot = pick(ais);
         }

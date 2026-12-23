@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_drinks_drink_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -167,7 +168,7 @@ public partial class datum_reagent_consumable_superlaughter : datum_reagent_cons
         mob_living_carbon mob = affected_mob as mob_living_carbon;
         if (SPT_PROB(16, seconds_per_tick))
         {
-            mob.visible_message(span_danger(I18n.T("[] bursts out into a fit of uncontrollable laughter!", mob)), span_userdanger(I18n.T("You burst out in a fit of uncontrollable laughter!")));
+            mob.visible_message(span_danger(I18n.T(Tx.bursts_out_into_a_fit_of_uncontrollable, mob)), span_userdanger(I18n.T(Tx.you_burst_out_in_a_fit_of)));
             await mob.Stun(5);
             await mob.add_mood_event("chemical_laughter", typeof(datum_mood_event_chemical_superlaughter));
         }
@@ -323,7 +324,7 @@ public partial class datum_reagent_consumable_tea : datum_reagent_consumable
             {
                 object helped = iter_wound.tea_life_process();
                 if (!Dm.truthy(to_chatted) && Dm.truthy(helped))
-                    to_chat(mob, span_notice(I18n.T("A calm, relaxed feeling suffuses you. Your wounds feel a little healthier.")));
+                    to_chat(mob, span_notice(I18n.T(Tx.a_calm_relaxed_feeling_suffuses_you_your)));
                 to_chatted = TRUE;
             }
         }
@@ -390,7 +391,7 @@ public partial class datum_reagent_consumable_tea_arnold_palmer : datum_reagent_
         object dot = await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         mob_living_carbon mob = (mob_living_carbon)affected_mob;
         if (SPT_PROB(2.5f, seconds_per_tick))
-            to_chat(mob, span_notice(Dm.text("[]", pick(I18n.T("You remember to square your shoulders."), I18n.T("You remember to keep your head down."), I18n.T("You can't decide between squaring your shoulders and keeping your head down."), I18n.T("You remember to relax."), I18n.T("You think about how someday you'll get two strokes off your golf game.")))));
+            to_chat(mob, span_notice(Dm.text("[]", pick(I18n.T(Tx.you_remember_to_square_your_shoulders), I18n.T(Tx.you_remember_to_keep_your_head_down), I18n.T(Tx.you_cant_decide_between_squaring_your_sh), I18n.T(Tx.you_remember_to_relax), I18n.T(Tx.you_think_about_how_someday_youll_get)))));
         return dot;
     }
 }
@@ -542,7 +543,7 @@ public partial class datum_reagent_consumable_rootbeer : datum_reagent_consumabl
         REMOVE_TRAIT(affected_mob, TRAIT_DOUBLE_TAP, type);
         if (current_cycle > 10)
         {
-            to_chat(affected_mob, span_warning(I18n.T("You feel kinda tired as your sugar rush wears off...")));
+            to_chat(affected_mob, span_warning(I18n.T(Tx.you_feel_kinda_tired_as_your_sugar)));
             await affected_mob.adjust_stamina_loss(min(80, current_cycle * 3), required_biotype: affected_biotype);
             await affected_mob.adjust_drowsiness((current_cycle - 1) * 2 * SECONDS);
         }
@@ -555,7 +556,7 @@ public partial class datum_reagent_consumable_rootbeer : datum_reagent_consumabl
         mob_living_carbon mob = (mob_living_carbon)affected_mob;
         if (current_cycle > 3 && !Dm.truthy(effect_enabled)) // takes a few seconds for the bonus to kick in to prevent microdosing
         {
-            to_chat(mob, span_notice(I18n.T("You feel your trigger finger getting itchy...")));
+            to_chat(mob, span_notice(I18n.T(Tx.you_feel_your_trigger_finger_getting_itc)));
             ADD_TRAIT(mob, TRAIT_DOUBLE_TAP, type);
             effect_enabled = TRUE;
         }
@@ -668,7 +669,7 @@ public partial class datum_reagent_consumable_pwr_game : datum_reagent_consumabl
         if (Dm.ge(exposed_mob?.mind?.get_skill_level(typeof(datum_skill_gaming)), SKILL_LEVEL_LEGENDARY) && Dm.truthy(Dm.bitand(methods, INGEST)) && !HAS_TRAIT(exposed_mob, TRAIT_GAMERGOD))
         {
             ADD_TRAIT(exposed_mob, TRAIT_GAMERGOD, "pwr_game");
-            to_chat(exposed_mob, span_nicegreen(I18n.T("As you imbibe the Pwr Game, your gamer third eye opens... You feel as though a great secret of the universe has been made known to you...")));
+            to_chat(exposed_mob, span_nicegreen(I18n.T(Tx.as_you_imbibe_the_pwr_game_your)));
         }
     }
 
@@ -1020,7 +1021,7 @@ public partial class datum_reagent_consumable_grenadine : datum_reagent_consumab
         await base.on_mob_metabolize(affected_mob, __extra);
         mob_living drinker = affected_mob;
         if (Dm.truthy(IS_REVOLUTIONARY(drinker)))
-            to_chat(drinker, span_warning(I18n.T("Antioxidants are weakening your radical spirit!")));
+            to_chat(drinker, span_warning(I18n.T(Tx.antioxidants_are_weakening_your_radical)));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/drinks/drink_reagents.dm:1067
@@ -1281,7 +1282,7 @@ public partial class datum_reagent_consumable_fruit_punch : datum_reagent_consum
             if (SPT_PROB(10, seconds_per_tick))
             {
                 await mob.Knockdown(3 * SECONDS, 6 * SECONDS); //Gives daze effect. Using the cooler is a commitment and if you get jumped during it or have to run away to fight something, you should be vulnerable.
-                to_chat(mob, span_warning(I18n.T("The overwhelming sweetness of the fruit punch disorients and confounds you!")));
+                to_chat(mob, span_warning(I18n.T(Tx.the_overwhelming_sweetness_of_the_fruit)));
             }
         }
         if (Dm.truthy(need_mob_update))

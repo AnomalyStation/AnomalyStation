@@ -1,0 +1,14 @@
+starts-to-boil-over = { $a1 } starts to boil over!
+watery-bowl-of-something = Watery bowl of something
+looks-like-whatevers-in-there-is-very = Looks like whatever's in there is very watered down.
+created-from-burning-soup-with-at-least = Created from burning soup with at least { $a1 } ingredients present
+whatevers-in-the-pot = Whatever's in the pot
+will-also-contain-units-of-one-randomly = Will also contain { $a1 } units of one randomly: { $a2 }
+may-contain-a-monkey = May contain a monkey.
+borsch = borsch
+bortsch = bortsch
+borstch = borstch
+borsh = borsh
+borshch = borshch
+borscht = borscht
+changes-name-randomly-to-a-common-misspe = Changes name randomly to a common misspelling of "Borscht".

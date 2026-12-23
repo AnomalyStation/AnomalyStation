@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_animal_defense;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,24 +33,24 @@ public partial class mob_living_simple_animal : mob_living
         {
             if (stat == DEAD)
                 return null;
-            visible_message(span_notice(I18n.T("[] [] [].", user, response_help_continuous, this)),
-                            span_notice(I18n.T("[] [] you.", user, response_help_continuous)), null, null, user);
-            to_chat(user, span_notice(I18n.T("You [] [].", response_help_simple, this)));
+            visible_message(span_notice(I18n.T(Tx.text, user, response_help_continuous, this)),
+                            span_notice(I18n.T(Tx.you, user, response_help_continuous)), null, null, user);
+            to_chat(user, span_notice(I18n.T(Tx.you_2, response_help_simple, this)));
             playsound(loc, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 50, TRUE, -1);
         }
         else
         {
             if (HAS_TRAIT(user, TRAIT_PACIFISM))
             {
-                to_chat(user, span_warning(I18n.T("You don't want to hurt []!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_dont_want_to_hurt, this)));
                 return null;
             }
-            if (Dm.truthy(await check_block(user, harm_intent_damage, I18n.T("[]'s punch", user), UNARMED_ATTACK, 0, BRUTE)))
+            if (Dm.truthy(await check_block(user, harm_intent_damage, I18n.T(Tx.s_punch, user), UNARMED_ATTACK, 0, BRUTE)))
                 return null;
             await user.do_attack_animation(this, ATTACK_EFFECT_PUNCH);
-            visible_message(span_danger(I18n.T("[] [] []!", user, response_harm_continuous, this)),
-                            span_userdanger(I18n.T("[] [] you!", user, response_harm_continuous)), null, COMBAT_MESSAGE_RANGE, user);
-            to_chat(user, span_danger(I18n.T("You [] []!", response_harm_simple, this)));
+            visible_message(span_danger(I18n.T(Tx.text_2, user, response_harm_continuous, this)),
+                            span_userdanger(I18n.T(Tx.you_3, user, response_harm_continuous)), null, COMBAT_MESSAGE_RANGE, user);
+            to_chat(user, span_danger(I18n.T(Tx.you_4, response_harm_simple, this)));
             playsound(loc, attacked_sound, 25, TRUE, -1);
             await apply_damage(harm_intent_damage);
             log_combat(user, this, "attacked");
@@ -68,13 +69,13 @@ public partial class mob_living_simple_animal : mob_living
         }
         bool moved = !Dm.truthy(Dm.bitand(shove_flags, SHOVE_BLOCKED));
         shover.visible_message(
-            span_danger(I18n.T("[] [] [][]!", shover.name, response_disarm_continuous, this, moved ? I18n.T(", pushing []", p_them()) : "")),
-            span_danger(I18n.T("You [] [][]!", response_disarm_simple, this, moved ? I18n.T(", pushing []", p_them()) : "")),
-            span_hear(I18n.T("You hear aggressive shuffling!")),
+            span_danger(I18n.T(Tx.text_3, shover.name, response_disarm_continuous, this, moved ? I18n.T(Tx.pushing, p_them()) : "")),
+            span_danger(I18n.T(Tx.you_5, response_disarm_simple, this, moved ? I18n.T(Tx.pushing, p_them()) : "")),
+            span_hear(I18n.T(Tx.you_hear_aggressive_shuffling)),
             COMBAT_MESSAGE_RANGE,
             Dm.list(this)
         );
-        to_chat(this, span_userdanger(I18n.T("You're [] by []!", moved ? I18n.T("pushed") : I18n.T("shoved"), shover.name)));
+        to_chat(this, span_userdanger(I18n.T(Tx.youre_by, moved ? I18n.T(Tx.pushed) : I18n.T(Tx.shoved), shover.name)));
     }
 
     // tg: code/modules/mob/living/simple_animal/animal_defense.dm:45
@@ -84,9 +85,9 @@ public partial class mob_living_simple_animal : mob_living
         if (!Dm.truthy(dot))
             return dot;
         playsound(loc, SFX_PUNCH, 25, TRUE, -1);
-        visible_message(span_danger(I18n.T("[] punches []!", user, this)),
-                        span_userdanger(I18n.T("You're punched by []!", user)), null, COMBAT_MESSAGE_RANGE, user);
-        to_chat(user, span_danger(I18n.T("You punch []!", this)));
+        visible_message(span_danger(I18n.T(Tx.punches, user, this)),
+                        span_userdanger(I18n.T(Tx.youre_punched_by, user)), null, COMBAT_MESSAGE_RANGE, user);
+        to_chat(user, span_danger(I18n.T(Tx.you_punch, this)));
         await adjust_brute_loss(15);
         return dot;
     }
@@ -103,9 +104,9 @@ public partial class mob_living_simple_animal : mob_living
         {
             if (health > 0)
             {
-                visible_message(span_notice(I18n.T("[] [] [].", user.name, response_help_continuous, this)),
-                                span_notice(I18n.T("[] [] you.", user.name, response_help_continuous)), null, COMBAT_MESSAGE_RANGE, user);
-                to_chat(user, span_notice(I18n.T("You [] [].", response_help_simple, this)));
+                visible_message(span_notice(I18n.T(Tx.text, user.name, response_help_continuous, this)),
+                                span_notice(I18n.T(Tx.you, user.name, response_help_continuous)), null, COMBAT_MESSAGE_RANGE, user);
+                to_chat(user, span_notice(I18n.T(Tx.you_2, response_help_simple, this)));
                 playsound(loc, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 50, TRUE, -1);
             }
         }
@@ -120,17 +121,17 @@ public partial class mob_living_simple_animal : mob_living
             if (Dm.truthy(LAZYACCESS(modifiers, RIGHT_CLICK)))
             {
                 playsound(loc, Dm.resource("sound/items/weapons/pierce.ogg"), 25, TRUE, -1);
-                visible_message(span_danger(I18n.T("[] [] []!", user, response_disarm_continuous, name)),
-                                span_userdanger(I18n.T("[] [] you!", user, response_disarm_continuous)), null, COMBAT_MESSAGE_RANGE, user);
-                to_chat(user, span_danger(I18n.T("You [] []!", response_disarm_simple, name)));
+                visible_message(span_danger(I18n.T(Tx.text_2, user, response_disarm_continuous, name)),
+                                span_userdanger(I18n.T(Tx.you_3, user, response_disarm_continuous)), null, COMBAT_MESSAGE_RANGE, user);
+                to_chat(user, span_danger(I18n.T(Tx.you_4, response_disarm_simple, name)));
                 log_combat(user, this, "disarmed");
             }
             else
             {
                 float damage = rand(Dm.num(user.melee_damage_lower), Dm.num(user.melee_damage_upper));
-                visible_message(span_danger(I18n.T("[] slashes at []!", user, this)),
-                                span_userdanger(I18n.T("You're slashed at by []!", user)), null, COMBAT_MESSAGE_RANGE, user);
-                to_chat(user, span_danger(I18n.T("You slash at []!", this)));
+                visible_message(span_danger(I18n.T(Tx.slashes_at, user, this)),
+                                span_userdanger(I18n.T(Tx.youre_slashed_at_by, user)), null, COMBAT_MESSAGE_RANGE, user);
+                to_chat(user, span_danger(I18n.T(Tx.you_slash_at, this)));
                 playsound(loc, Dm.resource("sound/items/weapons/slice.ogg"), 25, TRUE, -1);
                 await apply_damage(damage);
                 log_combat(user, this, "attacked");
@@ -231,13 +232,13 @@ public partial class mob_living_simple_animal : mob_living
         {
             if (Dm.eq(severity, EMP_LIGHT))
             {
-                visible_message(span_danger(I18n.T("[] shakes violently, its parts coming loose!", this)));
+                visible_message(span_danger(I18n.T(Tx.shakes_violently_its_parts_coming_loose, this)));
                 await apply_damage(maxHealth * 0.6f);
                 Shake(duration: 1 * SECONDS);
             }
             else if (Dm.eq(severity, EMP_HEAVY))
             {
-                visible_message(span_danger(I18n.T("[] suddenly bursts apart!", this)));
+                visible_message(span_danger(I18n.T(Tx.suddenly_bursts_apart, this)));
                 await apply_damage(maxHealth);
             }
         }

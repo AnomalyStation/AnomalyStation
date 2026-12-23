@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_antagonist_revelation;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,12 +32,12 @@ public partial class datum_computer_file_program_revelation : datum_computer_fil
         {
             if (computer is obj_item_modular_computer_pda_silicon modularInterface) //If this is a borg's integrated tablet
             {
-                to_chat(modularInterface.silicon_owner, span_userdanger(I18n.T("SYSTEM PURGE DETECTED/")));
+                to_chat(modularInterface.silicon_owner, span_userdanger(I18n.T(Tx.system_purge_detected)));
                 _addtimer(Dm.@new<datum_callback>(modularInterface.silicon_owner, nameof(mob_living_silicon_robot.death)), 2 * SECONDS, TIMER_UNIQUE, file: "code/modules/modular_computers/file_system/programs/antagonist/revelation.dm", line: 23);
                 return;
             }
 
-            computer.visible_message(span_notice(I18n.T("\\The []'s screen brightly flashes and loud electrical buzzing is heard.", computer)));
+            computer.visible_message(span_notice(I18n.T(Tx.s_screen_brightly_flashes_and_loud_elect, computer)));
             computer.enabled = FALSE;
             computer.update_appearance();
 
@@ -54,7 +55,7 @@ public partial class datum_computer_file_program_revelation : datum_computer_fil
                 object cell = computer.internal_cell;
                 QDEL_NULL(ref cell);
                 computer.internal_cell = cell;
-                computer.visible_message(span_notice(I18n.T("\\The []'s battery explodes in rain of sparks.", computer)));
+                computer.visible_message(span_notice(I18n.T(Tx.s_battery_explodes_in_rain_of_sparks, computer)));
                 do_sparks(3, FALSE, computer); // tg passes src, the program (a datum): its computer
             }
         }

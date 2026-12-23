@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_adult_adult;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,8 +55,8 @@ public partial class mob_living_carbon_alien_adult : mob_living_carbon_alien
         if (Dm.truthy(pulledby.grab_state))
         {
             visible_message(
-                span_danger(I18n.T("[] breaks free of []'s grip!", this, pulledby)),
-                span_danger(I18n.T("You break free of []'s grip!", pulledby)));
+                span_danger(I18n.T(Tx.breaks_free_of_s_grip, this, pulledby)),
+                span_danger(I18n.T(Tx.you_break_free_of_s_grip, pulledby)));
         }
         await pulledby.stop_pulling();
         return TRUE;
@@ -146,9 +147,9 @@ public partial class mob_living_carbon_alien_adult : mob_living_carbon_alien
             return FALSE;
         mob_living lucky_winner = candidate as mob_living;
 
-        lucky_winner.audible_message(span_danger(I18n.T("You hear a great snapping, like the disjointing of muscle and bone.")));
-        lucky_winner.visible_message(span_danger(I18n.T("[] is attempting to devour []!", this, lucky_winner)),
-                span_userdanger(I18n.T("[] is attempting to devour you!", this)));
+        lucky_winner.audible_message(span_danger(I18n.T(Tx.you_hear_a_great_snapping_like_the)));
+        lucky_winner.visible_message(span_danger(I18n.T(Tx.is_attempting_to_devour, this, lucky_winner)),
+                span_userdanger(I18n.T(Tx.is_attempting_to_devour_you, this)));
 
         playsound(lucky_winner, Dm.resource("sound/mobs/non-humanoids/alien/alien_eat.ogg"), 100);
         if (!Dm.truthy(await do_after(this, devour_time, lucky_winner, extra_checks: Dm.@new<datum_callback>(this, nameof(can_consume), lucky_winner))))
@@ -159,14 +160,14 @@ public partial class mob_living_carbon_alien_adult : mob_living_carbon_alien
         obj_item_organ_stomach_alien melting_pot = get_organ_slot(ORGAN_SLOT_STOMACH) as obj_item_organ_stomach_alien;
         if (!(melting_pot is obj_item_organ_stomach_alien))
         {
-            visible_message(span_clown(I18n.T("[] can't seem to consume []!", this, lucky_winner)),
-                span_alien(I18n.T("You feel a pain in your... chest? You can't get [] down.", lucky_winner)));
+            visible_message(span_clown(I18n.T(Tx.cant_seem_to_consume, this, lucky_winner)),
+                span_alien(I18n.T(Tx.you_feel_a_pain_in_your_chest, lucky_winner)));
             return TRUE;
         }
 
-        lucky_winner.audible_message(span_danger(I18n.T("You hear a deep groan, and a harsh snap like a mantrap.")));
-        lucky_winner.visible_message(span_danger(I18n.T("[] devours []!", this, lucky_winner)),
-                span_userdanger(I18n.T("[] devours you!", this)));
+        lucky_winner.audible_message(span_danger(I18n.T(Tx.you_hear_a_deep_groan_and_a)));
+        lucky_winner.visible_message(span_danger(I18n.T(Tx.devours, this, lucky_winner)),
+                span_userdanger(I18n.T(Tx.devours_you, this)));
         log_combat(this, lucky_winner, "devoured");
         await melting_pot.consume_thing(lucky_winner);
         return TRUE;

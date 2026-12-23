@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_spawners_xeno_egg_delivery;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,8 +31,8 @@ public partial class obj_effect_spawner_xeno_egg_delivery : obj_effect_spawner
         log_game(Dm.text("An alien egg has been delivered to []", AREACOORD(spawn_turf)));
 
         datum_command_footnote footnote = Dm.@new<datum_command_footnote>();
-        footnote.message = I18n.T("We have entrusted your crew with a research specimen in []. Remember to follow all safety precautions when dealing with the specimen.", get_area(this));
-        footnote.signature = I18n.T("Central Command");
+        footnote.message = I18n.T(Tx.we_have_entrusted_your_crew_with_a, get_area(this));
+        footnote.signature = I18n.T(Tx.central_command);
 
         Dm.append(GLOB.communications_controller.command_report_footnotes, footnote);
         return dot;

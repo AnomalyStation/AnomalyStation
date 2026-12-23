@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_food_love_food_buff;
 
 namespace Anomaly.Core.Tg;
 
@@ -60,6 +61,6 @@ public partial class datum_element_love_food_buff : datum_element
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        examine_list.Add(span_notice(I18n.T("Delivering a chef's kiss to [] will alter [] effects.", source, ((atom)source).p_their())));
+        examine_list.Add(span_notice(I18n.T(Tx.delivering_a_chefs_kiss_to_will_alter, source, ((atom)source).p_their())));
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_deployable;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,16 +48,16 @@ public partial class obj_structure_barricade : obj_structure
 
         if (Dm.num(atom_integrity) >= max_integrity)
         {
-            balloon_alert(user, I18n.T("already full integrity!"));
+            balloon_alert(user, I18n.T(Tx.already_full_integrity));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.balloon_alert_to_viewers(I18n.T("repairing []...", this), I18n.T("repairing..."));
+        user.balloon_alert_to_viewers(I18n.T(Tx.repairing, this), I18n.T(Tx.repairing_2));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, amount: 10, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("repaired"));
+        balloon_alert(user, I18n.T(Tx.repaired));
         await repair_damage(20);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -105,10 +106,10 @@ public partial class obj_structure_barricade_wooden : obj_structure_barricade
     // tg: code/game/machinery/deployable.dm:86
     public override async DmTask<object> crowbar_act(mob_living user = null, obj_item tool = null)
     {
-        balloon_alert(user, I18n.T("deconstructing barricade..."));
+        balloon_alert(user, I18n.T(Tx.deconstructing_barricade));
         if (!Dm.truthy(await tool.use_tool(this, user, 2 * SECONDS, volume: 50)))
             return null;
-        (loc as atom)?.balloon_alert(user, I18n.T("barricade deconstructed"));
+        (loc as atom)?.balloon_alert(user, I18n.T(Tx.barricade_deconstructed));
         tool.play_tool_sound(this);
         Dm.@new<obj_item_stack_sheet_mineral_wood>(get_turf(this), drop_amount);
         qdel(this);
@@ -147,7 +148,7 @@ public partial class obj_item_grenade_barrier : obj_item_grenade
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click to toggle modes.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_toggle_modes)));
         return dot;
     }
 
@@ -174,7 +175,7 @@ public partial class obj_item_grenade_barrier : obj_item_grenade
                 break;
         }
 
-        to_chat(user, span_notice(I18n.T("[] is now in [] mode.", this, mode)));
+        to_chat(user, span_notice(I18n.T(Tx.is_now_in_mode, this, mode)));
     }
 
     // tg: code/game/machinery/deployable.dm:177

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_effects_mines;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,13 +42,13 @@ public partial class obj_effect_mine : obj_effect
     {
         DmList dot = await base.examine(user, __extra) as DmList ?? Dm.list();
         if (!Dm.truthy(armed))
-            Dm.append(ref dot, span_info(I18n.T("It appears to be inactive...")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_appears_to_be_inactive)));
 
         atom_movable unlucky_sod = foot_on_mine?.resolve() as atom_movable;
         if (user == unlucky_sod)
-            Dm.append(ref dot, span_bolddanger(I18n.T("The pressure plate is depressed. Any movement you make will set it off now.")));
+            Dm.append(ref dot, span_bolddanger(I18n.T(Tx.the_pressure_plate_is_depressed_any_move)));
         else if (unlucky_sod != null)
-            Dm.append(ref dot, span_danger(I18n.T("The pressure plate is depressed by []. Any move they make'll set it off now.", unlucky_sod)));
+            Dm.append(ref dot, span_danger(I18n.T(Tx.the_pressure_plate_is_depressed_by_any, unlucky_sod)));
         return dot;
     }
 
@@ -76,7 +77,7 @@ public partial class obj_effect_mine : obj_effect
         armed = TRUE;
         update_appearance(UPDATE_ICON_STATE);
         playsound(this, Dm.resource("sound/machines/nuke/angry_beep.ogg"), 40, FALSE, -2);
-        visible_message(span_danger(I18n.T("\\The [] beeps softly, indicating it is now active.", this)), vision_distance: COMBAT_MESSAGE_RANGE);
+        visible_message(span_danger(I18n.T(Tx.beeps_softly_indicating_it_is_now_active, this)), vision_distance: COMBAT_MESSAGE_RANGE);
     }
 
     /// Can this mine trigger on the passed movable?
@@ -122,7 +123,7 @@ public partial class obj_effect_mine : obj_effect
                 return; //it didn't actually touch the mine, don't blow
         }
 
-        visible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T("*click*"))));
+        visible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T(Tx.click))));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 60, TRUE);
         if (Dm.truthy(gonna_blow))
         {
@@ -144,7 +145,7 @@ public partial class obj_effect_mine : obj_effect
         {
             if (Dm.eq(gone.dir, REVERSE_DIR(Dm.num(direction)))) //see if a north facing border atom (ie window) travels south (and other directions as needed)
             {
-                visible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T("*click*"))));
+                visible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T(Tx.click))));
                 playsound(this, Dm.resource("sound/machines/click.ogg"), 60, TRUE);
                 triggermine(); //it "passed" over the mine briefly, triggering it in the process
             }
@@ -175,9 +176,9 @@ public partial class obj_effect_mine : obj_effect
         if (Dm.truthy(triggered)) //too busy detonating to detonate again
             return;
         if (triggerer != null)
-            visible_message(span_danger(I18n.T("[] sets off [] []!", triggerer, icon2html(this, viewers(this)), this)));
+            visible_message(span_danger(I18n.T(Tx.sets_off, triggerer, icon2html(this, viewers(this)), this)));
         else
-            visible_message(span_danger(I18n.T("[] [] detonates!", icon2html(this, viewers(this)), this)));
+            visible_message(span_danger(I18n.T(Tx.detonates, icon2html(this, viewers(this)), this)));
 
         do_sparks(3, TRUE, this);
         Waiting.NoSleep(mineEffect(triggerer as mob));
@@ -216,7 +217,7 @@ public partial class obj_effect_mine_kickmine : obj_effect_mine
     {
         if (isliving(victim) && victim.client != null && Dm.truthy(await Adjacent(victim)))
         {
-            to_chat(victim, span_userdanger(I18n.T("You have been kicked FOR NO REISIN!")));
+            to_chat(victim, span_userdanger(I18n.T(Tx.you_have_been_kicked_for_no_reisin)));
             qdel(victim.client);
         }
     }
@@ -285,7 +286,7 @@ public partial class obj_item_minespawner : obj_item
             return dot;
 
         playsound(this, Dm.resource("sound/items/weapons/armbomb.ogg"), 70, TRUE);
-        to_chat(user, span_warning(I18n.T("You arm \\the [], causing it to shake! It will deploy in 3 seconds.", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_arm_causing_it_to_shake_it, this)));
         active = TRUE;
         _addtimer(Dm.@new<datum_callback>(this, nameof(deploy_mine)), 3 * SECONDS, file: "code/game/objects/effects/mines.dm", line: 282);
         return dot;
@@ -298,7 +299,7 @@ public partial class obj_item_minespawner : obj_item
         do_alert_animation();
         playsound(loc, Dm.resource("sound/machines/chime.ogg"), 30, FALSE, -3);
         obj_effect_mine new_mine = Dm.@new(mine_type, get_turf(this)) as obj_effect_mine;
-        visible_message(span_danger(I18n.T("\\The [] releases a puff of smoke, revealing \\a []!", this, new_mine)));
+        visible_message(span_danger(I18n.T(Tx.releases_a_puff_of_smoke_revealing, this, new_mine)));
         obj_effect_particle_effect_fluid_smoke poof = Dm.@new<obj_effect_particle_effect_fluid_smoke>(get_turf(this));
         poof.lifetime = 3;
         qdel(this);

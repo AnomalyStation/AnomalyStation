@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_boss_thing_thing_objects;
 
 namespace Anomaly.Core.Tg;
 
@@ -172,7 +173,7 @@ public partial class obj_effect_thing_acid : obj_effect
             object blocked = victim.run_armor_check(zone, ACID);
             Waiting.NoSleep(victim.apply_damage(25, BURN, def_zone: zone, blocked: Dm.num(blocked)));
         }
-        to_chat(victim, span_userdanger(I18n.T("You are burnt by the acid!")));
+        to_chat(victim, span_userdanger(I18n.T(Tx.you_are_burnt_by_the_acid)));
         playsound(victim, Dm.resource("sound/effects/wounds/sizzle1.ogg"), vol: 50, vary: TRUE);
         qdel(this);
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_grillable;
 
 namespace Anomaly.Core.Tg;
 
@@ -228,7 +229,7 @@ public partial class datum_component_grillable : datum_component
         if (Dm.truthy(who_placed_us))
             ADD_TRAIT(grilled_result, TRAIT_HANDMADE, who_placed_us);
 
-        grill_source.visible_message(I18n.T("<span class='[]'>[] turns into \\a []!</span>", HAS_TRAIT(parent, TRAIT_GRILLABLE) ? "notice" : "warning", parent, grilled_result));
+        grill_source.visible_message(I18n.T(Tx.turns_into, HAS_TRAIT(parent, TRAIT_GRILLABLE) ? "notice" : "warning", parent, grilled_result));
         grilled_result.pixel_x = original_object.pixel_x;
         grilled_result.pixel_y = original_object.pixel_y;
         qdel(parent);
@@ -245,9 +246,9 @@ public partial class datum_component_grillable : datum_component
             {
                 // tg compares the result's initial name, not its gender, with PLURAL here (bakeable and microwavable read the gender)
                 if (Dm.eq(Dm.initial(cook_result, (atom a) => a.name), PLURAL))
-                    Dm.append(ref examine_list, span_notice(I18n.T("[] can be [] into some [].", parent, span_bold(I18n.T("grilled")), Dm.initial(cook_result, (atom a) => a.name))));
+                    Dm.append(ref examine_list, span_notice(I18n.T(Tx.can_be_into_some, parent, span_bold(I18n.T(Tx.grilled)), Dm.initial(cook_result, (atom a) => a.name))));
                 else
-                    Dm.append(ref examine_list, span_notice(I18n.T("[] can be [] into \\a [].", parent, span_bold(I18n.T("grilled")), Dm.initial(cook_result, (atom a) => a.name))));
+                    Dm.append(ref examine_list, span_notice(I18n.T(Tx.can_be_into, parent, span_bold(I18n.T(Tx.grilled)), Dm.initial(cook_result, (atom a) => a.name))));
             }
             return;
         }
@@ -255,12 +256,12 @@ public partial class datum_component_grillable : datum_component
         if (HAS_TRAIT(parent, TRAIT_GRILLABLE))
         {
             if (current_cook_time <= required_cook_time * 0.75f)
-                Dm.append(ref examine_list, span_notice(I18n.T("[] probably needs to be cooked a bit longer!", parent)));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.probably_needs_to_be_cooked_a_bit, parent)));
             else if (current_cook_time <= required_cook_time)
-                Dm.append(ref examine_list, span_notice(I18n.T("[] seems to be almost finished cooking!", parent)));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.seems_to_be_almost_finished_cooking, parent)));
         }
         else
-            Dm.append(ref examine_list, span_danger(I18n.T("[] should probably not be put on the grill.", parent)));
+            Dm.append(ref examine_list, span_danger(I18n.T(Tx.should_probably_not_be_put_on_the, parent)));
     }
 
     // tg: code/datums/components/grillable.dm:198

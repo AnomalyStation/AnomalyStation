@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_examine_lore;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class datum_element_examine_lore : datum_element
         object lore = Dm.arg(__extra, 1);
         object dot = await base.Attach(target, __extra);
 
-        this.lore_hint = Dm.truthy(lore_hint) ? lore_hint : span_notice(I18n.T("You can [] to learn a little more about [].", EXAMINE_HINT(I18n.T("look closer")), target));
+        this.lore_hint = Dm.truthy(lore_hint) ? lore_hint : span_notice(I18n.T(Tx.you_can_to_learn_a_little_more, EXAMINE_HINT(I18n.T(Tx.look_closer)), target));
         this.lore = lore;
 
         if (!Dm.truthy(lore))
@@ -61,6 +62,6 @@ public partial class datum_element_examine_lore : datum_element
     [SignalHandler]
     public virtual void on_examine_more(datum source = null, mob user = null, DmList examine_list = null)
     {
-        Dm.append(ref examine_list, I18n.T("<i>[]</i>", lore));
+        Dm.append(ref examine_list, I18n.T(Tx.text, lore));
     }
 }

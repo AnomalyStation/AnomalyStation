@@ -1,0 +1,10 @@
+you-feel-a-sudden-pain-across-your = You feel a sudden pain across your body.
+drops-of-blood-appear-suddenly-on-your = Drops of blood appear suddenly on your skin.
+you-cringe-as-a-violent-pain-takes = You cringe as a violent pain takes over your body.
+it-feels-like-your-body-is-eating = It feels like your body is eating itself inside out.
+it-hurts = IT HURTS.
+you-feel-your-body-break-apart = You feel your body break apart.
+your-skin-rubs-off-like-dust = Your skin rubs off like dust.
+you-feel-your-muscles-weakening = You feel your muscles weakening.
+some-of-your-skin-detaches-itself = Some of your skin detaches itself.
+you-feel-sandy = You feel sandy.

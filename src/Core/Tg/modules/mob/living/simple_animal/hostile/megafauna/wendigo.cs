@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_megafauna_wendigo;
 
 namespace Anomaly.Core.Tg;
 
@@ -198,7 +199,7 @@ public static partial class GlobalProcs
         foreach (mob_living dizzy_target in Dm.each<mob_living>(Dm.sub(get_hearers_in_view(7, owner), owner)))
         {
             await dizzy_target.set_dizzy_if_lower(12 * SECONDS);
-            to_chat(dizzy_target, span_danger(I18n.T("[] screams loudly!", owner)));
+            to_chat(dizzy_target, span_danger(I18n.T(Tx.screams_loudly, owner)));
         }
         await sleep(1 * SECONDS); // SLEEP_CHECK_DEATH(1 SECONDS, owner)
         if (QDELETED(owner) || owner.stat == DEAD)
@@ -224,7 +225,7 @@ public static partial class GlobalProcs
                 {
                     if (hit_mob == owner || Dm.truthy(hit_mob.throwing))
                         continue;
-                    to_chat(hit_mob, span_userdanger(I18n.T("[]'s ground slam shockwave sends you flying!", owner)));
+                    to_chat(hit_mob, span_userdanger(I18n.T(Tx.s_ground_slam_shockwave_sends_you_flying, owner)));
                     turf thrownat = get_ranged_target_turf_direct(owner, hit_mob, throw_range, rand(-10, 10)) as turf;
                     await hit_mob.throw_at(thrownat, 8, 2, null, TRUE, force: MOVE_FORCE_OVERPOWERING, gentle: TRUE);
                     await hit_mob.apply_damage(20, BRUTE, wound_bonus: CANT_WOUND);

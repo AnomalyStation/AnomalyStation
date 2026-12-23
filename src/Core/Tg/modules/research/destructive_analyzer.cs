@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_destructive_analyzer;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,9 +67,9 @@ public partial class obj_machinery_rnd_destructive_analyzer : obj_machinery_rnd
             return dot;
 
         if (loaded_item != null)
-            Dm.append(ref dot, span_notice(I18n.T("[] to remove loaded item inside.", EXAMINE_HINT("Left-Click"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.to_remove_loaded_item_inside, EXAMINE_HINT("Left-Click"))));
         else
-            Dm.append(ref dot, span_notice(I18n.T("An item can be loaded inside via [].", EXAMINE_HINT("Left-Click"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.an_item_can_be_loaded_inside_via, EXAMINE_HINT("Left-Click"))));
         return dot;
     }
 
@@ -83,13 +84,13 @@ public partial class obj_machinery_rnd_destructive_analyzer : obj_machinery_rnd
             return await base.base_item_interaction(user, weapon, modifiers);
         if (!Dm.truthy(await user.transferItemToLoc(weapon, this)))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is stuck to your hand, you cannot put it in \\the []!", weapon, this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand_you_cannot, weapon, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         busy = TRUE;
         loaded_item = weapon;
-        to_chat(user, span_notice(I18n.T("You place \\the [] inside \\the [].", weapon, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_place_inside, weapon, this)));
         flick(Dm.text("[]_la", base_icon_state), this);
         _addtimer(Dm.@new<datum_callback>(this, nameof(finish_loading)), 1 * SECONDS, file: "code/modules/research/destructive_analyzer.dm", line: 60);
         return ITEM_INTERACT_SUCCESS;
@@ -184,7 +185,7 @@ public partial class obj_machinery_rnd_destructive_analyzer : obj_machinery_rnd
         {
             Type node_path = text2path(@params["deconstruct_path"] as string);
             if (!Dm.truthy(await try_deconstruct_loaded_item(node_path)))
-                await say(I18n.T("Destructive analysis failed!"));
+                await say(I18n.T(Tx.destructive_analysis_failed));
             return TRUE;
         }
         return dot;

@@ -139,7 +139,7 @@ public sealed partial class ServerHost
                 }
                 _queue.Enqueue(new QueuedCommand(applyTick, s.Ordinal, taken, CommandKind.Action, a.Text, Action: a.Kind, Target: a.Kind switch { ActionKind.HotbarPress => a.HotbarCell, ActionKind.InventoryMove => a.MoveItem, _ => a.Target }, Button: a.Button, Modifiers: a.Modifiers,
                     TargetKind: a.EffectiveTargetKind, TurfX: a.Kind == ActionKind.InventoryMove ? (int)a.MoveTo : a.TurfX, TurfY: a.Kind == ActionKind.InventoryMove ? a.MoveIndex : a.TurfY, TurfZ: a.TurfZ, IconX: a.IconX, IconY: a.IconY, Keybinding: a.Keybinding, KeyUp: a.KeyUp, AimZone: a.AimZone,
-                    RadialMenu: a.Kind == ActionKind.InventoryMove ? a.MoveStorage : a.RadialMenu, RadialElement: a.Kind == ActionKind.ObjectRange ? a.ObjectChunks : a.RadialElement,
+                    RadialMenu: a.Kind == ActionKind.InventoryMove ? a.MoveStorage : a.RadialMenu, RadialElement: a.Kind == ActionKind.ObjectRange ? a.ObjectChunks : a.Kind == ActionKind.Language ? (a.Localized ? 1 : 0) : a.RadialElement,
                     UiWindow: a.UiWindow, UiParams: a.UiParams?.ToJson(), OverKind: a.OverKind, OverTarget: a.OverTarget, OverX: a.OverX, OverY: a.OverY, OverZ: a.OverZ,
                     DragTime: a.DragTime, Aim: a.Aim, SayType: a.SayType, SayChannel: a.SayChannel, SayVisible: a.SayVisible) with { Text = a.Kind == ActionKind.UiAct ? a.UiAction : a.Text });
                 if (a.Kind is ActionKind.Click or ActionKind.Throw or ActionKind.PutDown) _clickStamps.Add(stamp);
@@ -441,6 +441,7 @@ public sealed partial class ServerHost
             _clients.Disconnect(player);
         }
         s.Client = null;
+        RefreshTextRecording();
         s.Outbox.Clear();
         s.ControlOutbox.Clear();
         s.SpeechOutbox.Clear();
@@ -541,6 +542,11 @@ public sealed partial class ServerHost
                 break;
             case ActionKind.ObjectRange:
                 _replicator.SetObjectRange(s.Ordinal, command.RadialElement); // version 117: the distance rides in the element's field
+                break;
+            case ActionKind.Language:
+                // version 125: from now on texts are recorded with their templates, and this client is sent them
+                s.Localized = command.RadialElement != 0;
+                RefreshTextRecording();
                 break;
             case ActionKind.KeyCombo:
                 _clients.KeyCombo(s.Client, command.Text); // version 109: the action buttons bound to the key
@@ -1400,6 +1406,7 @@ public sealed partial class ServerHost
         if (s == null) return;
         if (ReferenceEquals(s, _connecting) && s.Client == null) _connectingClientDeleted = true;
         s.Client = null;
+        RefreshTextRecording();
         if (s.State is SessionState.LoggingIn or SessionState.Joined)
             s.CloseAfterTick = true; // the reason is set already for a kick; ClientDeleted otherwise
     }
@@ -1461,6 +1468,16 @@ public sealed partial class ServerHost
 
     // ---- chat to the players (tg's to_chat through the message sink) ----
 
+    // Texts are recorded with their templates (I18n.SetRecording) only while a connected client shows another language:
+    // an English-only server makes no records.
+    private void RefreshTextRecording()
+    {
+        bool wanted = false;
+        foreach (Session s in _sessions)
+            if (s.Localized && s.Client != null) { wanted = true; break; }
+        if (World != null) I18n.SetRecording(World, wanted);
+    }
+
     // tg chat for sessions, queued as ServerText and sent after the tick (on Control, once the session is Joined). It only
     // records: a sink never changes the world (presentation-seam.md).
     private sealed class ChatRouter : IMessageSink
@@ -1476,6 +1493,54 @@ public sealed partial class ServerHost
             if (html == null) return;
             string type = message["type"] as string;
             Route(target, new ServerText(Truncate(type, Limits.MaxServerTextTypeBytes), Truncate(_host.MarkMentions(html), Limits.MaxServerTextBytes)), 0);
+        }
+
+        // The line walked last and what the walk found: a line shown to several clients is one string, walked once.
+        private string _walked;
+        private TextRun[] _walkedRuns;
+
+        // The records of the parts of a line that were made by I18n.T (docs/ai/specs/localization.md 3.4): each part of
+        // the HTML that is the text of a record, with its key and arguments. Only for a session that asked.
+        private ServerText WithRuns(ServerText text)
+        {
+            if (string.IsNullOrEmpty(text.Html) || !I18n.IsRecording(_host.World)) return text;
+            if (ReferenceEquals(text.Html, _walked)) return _walkedRuns == null ? text : text with { Runs = _walkedRuns };
+            List<TextRun> runs = null;
+            int parts = 0; // the walk asks about each part in a fixed order: a run names its part by that place
+            Anomaly.Core.Locale.LocaleHtml.Translate(text.Html, part =>
+            {
+                int place = parts++;
+                if (place < TextRecords.MaxParts && (runs == null || runs.Count < TextRecords.MaxRuns) && I18n.Find(part) is { } record && Wire(record, 1) is { } wire)
+                    (runs ??= new List<TextRun>()).Add(new TextRun(place, wire));
+                return null;
+            });
+            _walked = text.Html;
+            _walkedRuns = runs?.ToArray();
+            return _walkedRuns == null ? text : text with { Runs = _walkedRuns };
+        }
+
+        // A record in the protocol's form; null when it does not fit the message's bounds.
+        private static TextRecord Wire(I18n.Record record, int depth)
+        {
+            if (depth > TextRecords.MaxDepth || record.Args.Length > TextRecords.MaxArgs)
+                return null;
+            var args = new TextArg[record.Args.Length];
+            for (int i = 0; i < args.Length; i++)
+            {
+                I18n.Arg a = record.Args[i];
+                string shown = Truncate(a.Text, Limits.MaxServerTextBytes);
+                TextRecord nested = a.Kind == I18n.ArgKind.Nested ? Wire(a.Nested, depth + 1) : null;
+                args[i] = a.Kind switch
+                {
+                    I18n.ArgKind.Nested when nested != null => new TextArg(TextArgKind.Nested, shown, Gender: a.Gender, Nested: nested),
+                    // a record too deep to send: its English text; a name keeps its gender
+                    I18n.ArgKind.Nested => a.Gender != null ? new TextArg(TextArgKind.Name, shown, Gender: a.Gender) : new TextArg(TextArgKind.Raw, shown),
+                    I18n.ArgKind.Name => new TextArg(TextArgKind.Name, shown, Gender: a.Gender),
+                    I18n.ArgKind.Number => new TextArg(TextArgKind.Number, shown, (float)a.Number),
+                    _ => new TextArg(TextArgKind.Raw, shown),
+                };
+            }
+            return new TextRecord(record.Key.Hash, args);
         }
 
         public void Output(object target, string text)
@@ -1596,7 +1661,7 @@ public sealed partial class ServerHost
         private void Send(Session s, ServerText text)
         {
             if (s == null || s == _host._chatMutedFor) return;
-            s.Outbox.Enqueue(text);
+            s.Outbox.Enqueue(s.Localized ? WithRuns(text) : text);
             s.ChatLinks.Record(text.Html);
         }
     }

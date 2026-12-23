@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blood_worm_actions_revive_host;
 
 namespace Anomaly.Core.Tg;
 
@@ -52,7 +53,7 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_revive : datu
         mob_living_basic_blood_worm worm = target as mob_living_basic_blood_worm;
         mob_living_carbon_human host = worm.host;
 
-        to_chat(owner, span_notice(I18n.T("You begin restarting \\the []'s blood circulation...", host)));
+        to_chat(owner, span_notice(I18n.T(Tx.you_begin_restarting_s_blood_circulation, host)));
 
         for (int i = 1; i <= 3; i++)
         {
@@ -68,21 +69,21 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_revive : datu
             animate(Dm.named("transform", original_transform), Dm.named("time", 0.2f * SECONDS), Dm.named("easing", Dm.bitor(CUBIC_EASING, EASE_IN)), Dm.named("flags", ANIMATION_PARALLEL));
 
             host.visible_message(
-                message: span_danger(I18n.T("\\The [] shake[] violently!", host, host.p_s())),
+                message: span_danger(I18n.T(Tx.shake_violently, host, host.p_s())),
                 ignored_mobs: owner);
         }
 
         if (!Dm.truthy(await host.revive()))
         {
-            host.balloon_alert(owner, I18n.T("revival failed!"));
+            host.balloon_alert(owner, I18n.T(Tx.revival_failed));
             return FALSE;
         }
 
         host.visible_message(
-            message: span_danger(I18n.T("\\The [] rise[] from the dead!", host, host.p_s())),
+            message: span_danger(I18n.T(Tx.rise_from_the_dead, host, host.p_s())),
             ignored_mobs: owner);
 
-        to_chat(owner, span_green(I18n.T("You successfully revive \\the []!", host)));
+        to_chat(owner, span_green(I18n.T(Tx.you_successfully_revive, host)));
 
         return await base.Activate(target);
     }
@@ -95,37 +96,37 @@ public partial class datum_action_cooldown_mob_cooldown_blood_worm_revive : datu
         if (host.stat != DEAD)
         {
             if (Dm.truthy(feedback))
-                host.balloon_alert(owner, I18n.T("not dead!"));
+                host.balloon_alert(owner, I18n.T(Tx.not_dead));
             return false;
         }
         if (HAS_TRAIT(host, TRAIT_HUSK))
         {
             if (Dm.truthy(feedback))
-                host.balloon_alert(owner, I18n.T("husked!"));
+                host.balloon_alert(owner, I18n.T(Tx.husked));
             return false;
         }
         if (!Dm.truthy(host.get_organ_slot(ORGAN_SLOT_BRAIN)))
         {
             if (Dm.truthy(feedback))
-                host.balloon_alert(owner, I18n.T("no brain!"));
+                host.balloon_alert(owner, I18n.T(Tx.no_brain));
             return false;
         }
         if (Dm.num(host.get_organ_loss(ORGAN_SLOT_BRAIN)) >= BRAIN_DAMAGE_DEATH && !HAS_TRAIT(host, TRAIT_BRAIN_DAMAGE_NODEATH))
         {
             if (Dm.truthy(feedback))
-                host.balloon_alert(owner, I18n.T("brain too damaged!"));
+                host.balloon_alert(owner, I18n.T(Tx.brain_too_damaged));
             return false;
         }
         if (Dm.num(host.health) <= Dm.num(host.dead_threshold))
         {
             if (Dm.truthy(feedback))
-                host.balloon_alert(owner, I18n.T("body too damaged!"));
+                host.balloon_alert(owner, I18n.T(Tx.body_too_damaged));
             return false;
         }
         if (!Dm.truthy(host.can_be_revived())) // Fallback, ideally caught by earlier, more descriptive checks.
         {
             if (Dm.truthy(feedback))
-                host.balloon_alert(owner, I18n.T("unable to revive!"));
+                host.balloon_alert(owner, I18n.T(Tx.unable_to_revive));
             return false;
         }
         return true;

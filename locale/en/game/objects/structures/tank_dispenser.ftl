@@ -1,0 +1,10 @@
+take-plasma-tank = Take Plasma Tank
+take-oxygen-tank = Take Oxygen Tank
+no-plasma-tanks = no plasma tanks!
+no-oxygen-tanks = no oxygen tanks!
+it-is-full = it is full!
+cant-insert = can't insert!
+tank-inserted = tank inserted
+it-has-plasma-tank-and-oxygen-tank = It has <b>{ $a1 }</b> plasma tank\s and <b>{ $a2 }</b> oxygen tank\s left.
+it-has-tank-left = It has <b>{ $a1 } tank\s left.
+tank-received = tank received

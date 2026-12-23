@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_soulstone;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class obj_item_soulstone : obj_item
         foreach (mob_living_basic_shade sharded_shade in Dm.each<mob_living_basic_shade>(contents))
         {
             if (Dm.eq(theme, THEME_HOLY))
-                sharded_shade.name = I18n.T("Purified []", sharded_shade.real_name);
+                sharded_shade.name = I18n.T(Tx.purified, sharded_shade.real_name);
             else
                 sharded_shade.name = Dm.str(sharded_shade.real_name);
             sharded_shade.theme = theme;
@@ -81,7 +82,7 @@ public partial class obj_item_soulstone : obj_item
         if (Dm.truthy(spent))
         {
             // "dull soulstone"
-            name = I18n.T("dull []", name);
+            name = I18n.T(Tx.dull, name);
         }
 
         mob_living_basic_shade shade = Dm.locate<mob_living_basic_shade>(contents);
@@ -98,7 +99,7 @@ public partial class obj_item_soulstone : obj_item
     {
         object dot = base.update_desc(updates);
         if (Dm.truthy(spent))
-            desc = I18n.T("A fragment of the legendary treasure known simply as the 'Soul Stone'. The shard lies still, dull and lifeless; whatever spark it once held long extinguished.");
+            desc = I18n.T(Tx.a_fragment_of_the_legendary_treasure_kno);
         return dot;
     }
 
@@ -122,7 +123,7 @@ public partial class obj_item_soulstone : obj_item
     {
         if (Dm.truthy(IS_CULTIST(exorcist)) || Dm.eq(theme, THEME_HOLY))
             return;
-        balloon_alert(exorcist, I18n.T("exorcising..."));
+        balloon_alert(exorcist, I18n.T(Tx.exorcising));
         playsound(this, Dm.resource("sound/effects/hallucinations/veryfar_noise.ogg"), 40, TRUE);
         if (!Dm.truthy(await do_after(exorcist, 4 * SECONDS, target: this)))
             return;
@@ -134,7 +135,7 @@ public partial class obj_item_soulstone : obj_item
         foreach (mob shade_to_deconvert in Dm.each<mob>(contents))
             await assign_master(shade_to_deconvert, exorcist);
 
-        exorcist.visible_message(span_notice(I18n.T("[] purifies []!", exorcist, this)));
+        exorcist.visible_message(span_notice(I18n.T(Tx.purifies, exorcist, this)));
         UnregisterSignal(this, COMSIG_BIBLE_SMACKED);
     }
 
@@ -161,7 +162,7 @@ public partial class obj_item_soulstone : obj_item
     {
         await base.pickup(user);
         if (!Dm.truthy(role_check(user)))
-            to_chat(user, span_danger(I18n.T("An overwhelming feeling of dread comes over you as you pick up []. It would be wise to be rid of this quickly.", this)));
+            to_chat(user, span_danger(I18n.T(Tx.an_overwhelming_feeling_of_dread_comes_o, this)));
         return null;
     }
 
@@ -172,12 +173,12 @@ public partial class obj_item_soulstone : obj_item
         if (Dm.truthy(role_check(user)) || isobserver(user))
         {
             if (!Dm.truthy(grab_sleeping))
-                Dm.append(ref dot, span_cult(I18n.T("A soulstone, used to capture a soul, either from dead humans or from freed shades.")));
+                Dm.append(ref dot, span_cult(I18n.T(Tx.a_soulstone_used_to_capture_a_soul)));
             else
-                Dm.append(ref dot, span_cult(I18n.T("A soulstone, used to capture souls, either from unconscious or sleeping humans or from freed shades.")));
-            Dm.append(ref dot, span_cult(I18n.T("The captured soul can be placed into a construct shell to produce a construct, or released from the stone as a shade.")));
+                Dm.append(ref dot, span_cult(I18n.T(Tx.a_soulstone_used_to_capture_souls_either)));
+            Dm.append(ref dot, span_cult(I18n.T(Tx.the_captured_soul_can_be_placed_into)));
             if (Dm.truthy(spent))
-                Dm.append(ref dot, span_cult(I18n.T("This shard is spent; it is now just a creepy rock.")));
+                Dm.append(ref dot, span_cult(I18n.T(Tx.this_shard_is_spent_it_is_now)));
         }
         return dot;
     }
@@ -203,7 +204,7 @@ public partial class obj_item_soulstone : obj_item
     // tg: code/modules/antagonists/wizard/equipment/soulstone.dm:173
     public virtual void hot_potato(mob_living user = null)
     {
-        to_chat(user, span_userdanger(I18n.T("Holy magics residing in [] burn your hand!", this)));
+        to_chat(user, span_userdanger(I18n.T(Tx.holy_magics_residing_in_burn_your_hand, this)));
         Waiting.NoSleep(user.apply_damage(10, BURN, user.get_active_hand()));
         Waiting.Detach(user.emote("scream"));
         Waiting.NoSleep(user.update_damage_overlays());
@@ -219,12 +220,12 @@ public partial class obj_item_soulstone : obj_item
         if (!Dm.truthy(role_check(user)))
         {
             await user.Unconscious(10 * SECONDS);
-            to_chat(user, span_userdanger(I18n.T("Your body is wracked with debilitating pain!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.your_body_is_wracked_with_debilitating_p)));
             return null;
         }
         if (Dm.truthy(spent))
         {
-            to_chat(user, span_warning(I18n.T("There is no power left in [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_no_power_left_in, this)));
             return null;
         }
         if (!ishuman(M))//If target is not a human.
@@ -233,7 +234,7 @@ public partial class obj_item_soulstone : obj_item
             return null;
         if (Dm.truthy(IS_CULTIST(M)) && Dm.truthy(IS_CULTIST(user)))
         {
-            to_chat(user, span_cult_large(I18n.T("\"Come now, do not capture your bretheren's soul.\"")));
+            to_chat(user, span_cult_large(I18n.T(Tx.come_now_do_not_capture_your_bretherens)));
             return null;
         }
         if (Dm.eq(theme, THEME_HOLY) && Dm.truthy(IS_CULTIST(user)))
@@ -243,7 +244,7 @@ public partial class obj_item_soulstone : obj_item
         }
         if (HAS_TRAIT(M, TRAIT_NO_SOUL))
         {
-            to_chat(user, span_warning(I18n.T("This body does not possess a soul to capture.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_body_does_not_possess_a_soul)));
             return null;
         }
         log_combat(user, M, Dm.text("captured []'s soul", M.name), this);
@@ -255,7 +256,7 @@ public partial class obj_item_soulstone : obj_item
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
         await base.suicide_act(user);
-        user.visible_message(span_suicide(I18n.T("[] is capturing [] own soul with []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_capturing_own_soul_with_it_looks, user, user.p_their(), this, user.p_theyre())));
         return Dm.truthy(await capture_soul(user, null, TRUE)) ? MANUAL_SUICIDE : BRUTELOSS;
     }
 
@@ -271,7 +272,7 @@ public partial class obj_item_soulstone : obj_item
         {
             if (living_user != null)
                 await living_user.Unconscious(100);
-            to_chat(user, span_userdanger(I18n.T("Your body is wracked with debilitating pain!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.your_body_is_wracked_with_debilitating_p)));
             return null;
         }
         if (Dm.eq(theme, THEME_HOLY) && Dm.truthy(IS_CULTIST(user)))
@@ -296,11 +297,11 @@ public partial class obj_item_soulstone : obj_item
             {
                 if (Dm.truthy(IS_CULTIST(user)))
                 {
-                    to_chat(captured_shade, span_bold(I18n.T("You have been released from your prison, but you are still bound to the cult's will. Help them succeed in their goals at all costs.")));
+                    to_chat(captured_shade, span_bold(I18n.T(Tx.you_have_been_released_from_your_prison)));
                 }
                 else if (Dm.truthy(role_check(user)))
                 {
-                    to_chat(captured_shade, span_bold(I18n.T("You have been released from your prison, but you are still bound to []'s will. Help [] succeed in [] goals at all costs.", user.real_name, user.p_them(), user.p_their())));
+                    to_chat(captured_shade, span_bold(I18n.T(Tx.you_have_been_released_from_your_prison_2, user.real_name, user.p_them(), user.p_their())));
                 }
             }
             datum_antagonist_cult_shade shade_datum = captured_shade.mind?.has_antag_datum(typeof(datum_antagonist_cult_shade)) as datum_antagonist_cult_shade;
@@ -326,21 +327,21 @@ public partial class obj_item_soulstone : obj_item
         if (!Dm.truthy(role_check(user)))
         {
             await user.Unconscious(10 * SECONDS);
-            to_chat(user, span_userdanger(I18n.T("Your body is wracked with debilitating pain!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.your_body_is_wracked_with_debilitating_p)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        user.visible_message(span_notice(I18n.T("[] holds [] above [] head and forces it into [] with a flash of light!", user, this, user.p_their(), target_toolbox)),
-            span_notice(I18n.T("You hold [] above your head briefly, then force it into [], transferring the []'s soul!", this, target_toolbox, occupant)), ignored_mobs: occupant);
-        to_chat(occupant, span_userdanger(I18n.T("[] holds you up briefly, then forces you into []!", user, target_toolbox)));
-        to_chat(occupant, span_deadsay(I18n.T("<b>Your eternal soul has been sacrificed to restore the soul of a toolbox. Them's the breaks!</b>")));
+        user.visible_message(span_notice(I18n.T(Tx.holds_above_head_and_forces_it_into, user, this, user.p_their(), target_toolbox)),
+            span_notice(I18n.T(Tx.you_hold_above_your_head_briefly_then, this, target_toolbox, occupant)), ignored_mobs: occupant);
+        to_chat(occupant, span_userdanger(I18n.T(Tx.holds_you_up_briefly_then_forces_you, user, target_toolbox)));
+        to_chat(occupant, span_deadsay(I18n.T(Tx.your_eternal_soul_has_been_sacrificed_to)));
 
         occupant.client?.give_award(typeof(datum_award_achievement_misc_toolbox_soul), occupant);
-        occupant.death_message = I18n.T("shrieks out in unholy pain as [] soul is absorbed into []!", occupant.p_their(), target_toolbox);
+        occupant.death_message = I18n.T(Tx.shrieks_out_in_unholy_pain_as_soul, occupant.p_their(), target_toolbox);
         await release_shades(user, TRUE);
         await occupant.death();
 
-        target_toolbox.name = I18n.T("soulful toolbox");
+        target_toolbox.name = I18n.T(Tx.soulful_toolbox);
         target_toolbox.icon = Dm.resource("icons/obj/storage/toolbox.dmi");
         target_toolbox.icon_state = "toolbox_blue_old";
         target_toolbox.has_soul = TRUE;
@@ -369,15 +370,15 @@ public partial class obj_item_soulstone : obj_item
                 var cult_team = cultist.get_team() as datum_team_cult;
                 if (victim.mind != null && Dm.truthy(cult_team.is_sacrifice_target(victim.mind)))
                 {
-                    to_chat(user, span_cult(I18n.T("<b>\"This soul is mine.</b></span> <span class='cultlarge'>SACRIFICE THEM!\"")));
+                    to_chat(user, span_cult(I18n.T(Tx.this_soul_is_mine_sacrifice_them)));
                     return FALSE;
                 }
             }
 
             if (Dm.truthy(grab_sleeping) ? !IS_UNCONSCIOUS_OR_CRIT(victim) : victim.stat != DEAD)
             {
-                to_chat(user, span_userdanger(I18n.T("Capture failed!")));
-                to_chat(user, span_danger(I18n.T("Kill or maim the victim first!")));
+                to_chat(user, span_userdanger(I18n.T(Tx.capture_failed)));
+                to_chat(user, span_danger(I18n.T(Tx.kill_or_maim_the_victim_first)));
                 return FALSE;
             }
         }
@@ -389,8 +390,8 @@ public partial class obj_item_soulstone : obj_item
             return TRUE;
         }
 
-        to_chat(user, span_userdanger(I18n.T("Capture failed!")));
-        to_chat(user, span_warning(I18n.T("The soul has already fled its mortal frame. You attempt to bring it back...")));
+        to_chat(user, span_userdanger(I18n.T(Tx.capture_failed)));
+        to_chat(user, span_warning(I18n.T(Tx.the_soul_has_already_fled_its_mortal)));
         mob chosen_one = await SSpolling.poll_ghosts_for_target(
             check_jobban: ROLE_CULTIST,
             poll_time: 20 * SECONDS,
@@ -411,19 +412,19 @@ public partial class obj_item_soulstone : obj_item
         if (isliving(user) && !Dm.truthy(role_check(user)))
         {
             await user.Unconscious(10 * SECONDS);
-            to_chat(user, span_userdanger(I18n.T("Your body is wracked with debilitating pain!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.your_body_is_wracked_with_debilitating_p)));
             return null;
         }
         if (Dm.truthy(contents.len))
         {
-            to_chat(user, span_userdanger(I18n.T("Capture failed!")));
-            to_chat(user, span_danger(I18n.T("[] is full! Free an existing soul to make room.", this)));
+            to_chat(user, span_userdanger(I18n.T(Tx.capture_failed)));
+            to_chat(user, span_danger(I18n.T(Tx.is_full_free_an_existing_soul_to, this)));
             return FALSE;
         }
         await shade.AddComponent(typeof(datum_component_soulstoned), this);
         update_appearance();
 
-        to_chat(shade, span_notice(I18n.T("Your soul has been captured by []. Its arcane energies are reknitting your ethereal form.", this)));
+        to_chat(shade, span_notice(I18n.T(Tx.your_soul_has_been_captured_by_its, this)));
 
         datum_antagonist_cult_shade shade_datum = shade.mind?.has_antag_datum(typeof(datum_antagonist_cult_shade)) as datum_antagonist_cult_shade;
         if (shade_datum != null)
@@ -431,7 +432,7 @@ public partial class obj_item_soulstone : obj_item
 
         if (user != shade)
         {
-            to_chat(user, Dm.text("[] []", span_info(I18n.T("<b>Capture successful!</b>:")), I18n.T("[]'s soul has been captured and stored within [].", shade.real_name, this)));
+            to_chat(user, Dm.text("[] []", span_info(I18n.T(Tx.capture_successful)), I18n.T(Tx.s_soul_has_been_captured_and_stored, shade.real_name, this)));
             await assign_master(shade, user);
         }
 
@@ -455,8 +456,8 @@ public partial class obj_item_soulstone : obj_item
         victim.stop_sound_channel(CHANNEL_HEARTBEAT);
         mob_living_basic_shade soulstone_spirit = Dm.@new<mob_living_basic_shade>(this);
         await soulstone_spirit.AddComponent(typeof(datum_component_soulstoned), this);
-        soulstone_spirit.name = I18n.T("Shade of []", victim.real_name);
-        soulstone_spirit.real_name = I18n.T("Shade of []", victim.real_name);
+        soulstone_spirit.name = I18n.T(Tx.shade_of, victim.real_name);
+        soulstone_spirit.real_name = I18n.T(Tx.shade_of, victim.real_name);
         soulstone_spirit.PossessByPlayer(shade_controller.key);
         soulstone_spirit.copy_languages(victim, LANGUAGE_MIND);//Copies the old mobs languages into the new mob holder.
         if (user != null)
@@ -478,16 +479,16 @@ public partial class obj_item_soulstone : obj_item
         {
             if (Dm.truthy(IS_CULTIST(user)))
             {
-                to_chat(soulstone_spirit, span_bold(I18n.T("Your soul has been captured! You are now bound to the cult's will. Help them succeed in their goals at all costs.")));
+                to_chat(soulstone_spirit, span_bold(I18n.T(Tx.your_soul_has_been_captured_you_are)));
             }
             else if (Dm.truthy(role_check(user)))
             {
-                to_chat(soulstone_spirit, span_bold(I18n.T("Your soul has been captured! You are now bound to []'s will. Help [] succeed in [] goals at all costs.", user.real_name, user.p_them(), user.p_their())));
+                to_chat(soulstone_spirit, span_bold(I18n.T(Tx.your_soul_has_been_captured_you_are_2, user.real_name, user.p_them(), user.p_their())));
                 await assign_master(soulstone_spirit, user);
             }
 
             if (Dm.truthy(message_user))
-                to_chat(user, Dm.text("[] []", span_info(I18n.T("<b>Capture successful!</b>:")), I18n.T("[]'s soul has been ripped from [] body and stored within [].", victim.real_name, victim.p_their(), this)));
+                to_chat(user, Dm.text("[] []", span_info(I18n.T(Tx.capture_successful)), I18n.T(Tx.s_soul_has_been_ripped_from_body, victim.real_name, victim.p_their(), this)));
         }
 
         await victim.dust(drop_items: TRUE);
@@ -528,12 +529,12 @@ public partial class obj_item_soulstone : obj_item
             return FALSE;
         if (ghost?.client == null)
         {
-            to_chat(master, span_danger(I18n.T("There were no spirits willing to become a shade.")));
+            to_chat(master, span_danger(I18n.T(Tx.there_were_no_spirits_willing_to_become)));
             return FALSE;
         }
         if (Dm.truthy(Dm.length(contents))) //If they used the soulstone on someone else in the meantime
             return FALSE;
-        to_chat(master, Dm.text("[] []", span_info(I18n.T("<b>Capture successful!</b>:")), I18n.T("A spirit has entered [], taking upon the identity of [].", this, victim)));
+        to_chat(master, Dm.text("[] []", span_info(I18n.T(Tx.capture_successful)), I18n.T(Tx.a_spirit_has_entered_taking_upon_the, this, victim)));
         await init_shade(victim, master, shade_controller: ghost);
 
         return TRUE;
@@ -552,7 +553,7 @@ public partial class obj_item_ectoplasm : obj_item
     // tg: code/modules/antagonists/wizard/equipment/soulstone.dm:602
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is inhaling []! It looks like [] trying to visit the astral plane!", user, this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_inhaling_it_looks_like_trying_to, user, this, user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -564,9 +565,9 @@ public partial class obj_item_soulstone_anybody_chaplain_sparring : obj_item_sou
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("[]'s punishment", GLOB.deity);
+        name = I18n.T(Tx.s_punishment, GLOB.deity);
         base_name = name;
-        desc = I18n.T("A prison for those who lost []'s game.", GLOB.deity);
+        desc = I18n.T(Tx.a_prison_for_those_who_lost_s, GLOB.deity);
         return dot;
     }
 }

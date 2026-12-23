@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_mod_theme;
 
 namespace Anomaly.Core.Tg;
 
@@ -97,8 +98,8 @@ public partial class datum_mod_theme : datum
 
         foreach (obj_item part in Dm.each_cast<obj_item>(parts))
         {
-            part.name = I18n.T("[] []", name, part.name);
-            part.desc = I18n.T("[] []", part.desc, desc);
+            part.name = I18n.T(Tx.text, name, part.name);
+            part.desc = I18n.T(Tx.text, part.desc, desc);
             part.set_armor(armor_type);
             part.resistance_flags = resistance_flags;
             Dm.combine(ref part.flags_1, atom_flags); //flags like initialization or admin spawning are here, so we cant set, have to add

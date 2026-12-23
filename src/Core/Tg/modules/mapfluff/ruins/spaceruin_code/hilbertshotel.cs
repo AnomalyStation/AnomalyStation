@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mapfluff_ruins_spaceruin_code_hilbertshotel;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,11 +84,11 @@ public partial class obj_item_hilbertshotel : obj_item
     {
         if (Dm.truthy(M.mind))
         {
-            to_chat(user, span_notice(I18n.T("You invite [] to the hotel.", M)));
+            to_chat(user, span_notice(I18n.T(Tx.you_invite_to_the_hotel, M)));
             await promptAndCheckIn(user, M);
         }
         else
-            to_chat(user, span_warning(I18n.T("[] is not intelligent enough to understand how to use this device!", M)));
+            to_chat(user, span_warning(I18n.T(Tx.is_not_intelligent_enough_to_understand, M)));
         return null;
     }
 
@@ -102,7 +103,7 @@ public partial class obj_item_hilbertshotel : obj_item
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:48
     public override async DmTask<object> attack_tk(mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("\\The [] actively rejects your mind as the bluespace energies surrounding it disrupt your telekinesis.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.actively_rejects_your_mind_as_the_bluesp, this)));
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
 
@@ -113,39 +114,39 @@ public partial class obj_item_hilbertshotel : obj_item
 
         // Input text changes depending on if you're using this in yourself or someone else.
         if (user == target)
-            chosenRoomNumber = await tgui_input_number(target, I18n.T("What number room will you be checking into?"), I18n.T("Room Number"), max_value: 2 * SHORT_REAL_LIMIT, min_value: -2 * SHORT_REAL_LIMIT, round_value: FALSE);
+            chosenRoomNumber = await tgui_input_number(target, I18n.T(Tx.what_number_room_will_you_be_checking), I18n.T(Tx.room_number), max_value: 2 * SHORT_REAL_LIMIT, min_value: -2 * SHORT_REAL_LIMIT, round_value: FALSE);
         else
-            chosenRoomNumber = await tgui_input_number(target, I18n.T("[] is inviting you to enter \\the []. What number room will you be checking into?", user, this), I18n.T("Room Number"), max_value: 2 * SHORT_REAL_LIMIT, min_value: -2 * SHORT_REAL_LIMIT, round_value: FALSE);
+            chosenRoomNumber = await tgui_input_number(target, I18n.T(Tx.is_inviting_you_to_enter_what_number, user, this), I18n.T(Tx.room_number), max_value: 2 * SHORT_REAL_LIMIT, min_value: -2 * SHORT_REAL_LIMIT, round_value: FALSE);
 
         if (!Dm.truthy(chosenRoomNumber))
             return;
         float room = Dm.num(chosenRoomNumber);
         if (room > SHORT_REAL_LIMIT)
         {
-            to_chat(target, span_warning(I18n.T("You have to check out the first [] rooms before you can go to a higher numbered one!", SHORT_REAL_LIMIT)));
+            to_chat(target, span_warning(I18n.T(Tx.you_have_to_check_out_the_first, SHORT_REAL_LIMIT)));
             return;
         }
         if ((room < 1) || (room != round(room)))
         {
-            to_chat(target, span_warning(I18n.T("That is not a valid room number!")));
+            to_chat(target, span_warning(I18n.T(Tx.that_is_not_a_valid_room_number)));
             return;
         }
 
         // Orb is not adjacent to the target. No teleporties.
         if (!Dm.truthy(await Adjacent(target)))
-            to_chat(target, span_warning(I18n.T("You too far away from \\the [] to enter it!", this)));
+            to_chat(target, span_warning(I18n.T(Tx.you_too_far_away_from_to_enter, this)));
 
         // If the target is incapacitated after selecting a room, they're not allowed to teleport.
         if (Dm.truthy(target.incapacitated))
-            to_chat(target, span_warning(I18n.T("You aren't able to activate \\the [] anymore!", this)));
+            to_chat(target, span_warning(I18n.T(Tx.you_arent_able_to_activate_anymore, this)));
 
         // Has the user thrown it away or otherwise disposed of it such that it's no longer in their hands or in some storage connected to them?
         if (!ReferenceEquals(get_atom_on_turf(this, typeof(mob)), user))
         {
             if (user == target)
-                to_chat(user, span_warning(I18n.T("\\The [] is no longer in your possession!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_no_longer_in_your_possession, this)));
             else
-                to_chat(target, span_warning(I18n.T("\\The [] is no longer in the possession of []!", this, user)));
+                to_chat(target, span_warning(I18n.T(Tx.is_no_longer_in_the_possession_of, this, user)));
             return;
         }
 
@@ -156,10 +157,10 @@ public partial class obj_item_hilbertshotel : obj_item
             // The item should be on the user or in the user's inventory somewhere.
             // However, if they're not holding it, it may be in a pocket? In a backpack? Who knows! Still, they can't just drop it to the floor anymore...
             if (!Dm.truthy(user.get_held_index_of_item(this)))
-                to_chat(user, span_warning(I18n.T("You try to drop \\the [], but it's too late! It's no longer in your hands! Prepare for unforeseen consequences...", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_try_to_drop_but_its_too, this)));
             // Okay, so they HAVE to be holding it here, because it's in their hand from the above check. Try to drop the item and if it fails, oh dear...
             else if (!Dm.truthy(await user.dropItemToGround(this)))
-                to_chat(user, span_warning(I18n.T("You can't seem to drop \\the []! It must be stuck to your hand somehow! Prepare for unforeseen consequences...", this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_seem_to_drop_it_must, this)));
         }
 
         if (storageTurf == null) //Blame subsystems for not allowing this to be in Initialize
@@ -294,7 +295,7 @@ public partial class obj_item_hilbertshotel : obj_item
             if (current is turf_closed_indestructible_hoteldoor door)
             {
                 door.parentSphere = this;
-                door.desc = Dm.text("The door to this hotel room. The placard reads 'Room []'. Strangely, this door doesn't even seem openable. The doorknob, however, seems to buzz with unusual energy...<br/>[]", currentRoomnumber, span_info(I18n.T("Alt-Click to look through the peephole.")));
+                door.desc = Dm.text("The door to this hotel room. The placard reads 'Room []'. Strangely, this door doesn't even seem openable. The doorknob, however, seems to buzz with unusual energy...<br/>[]", currentRoomnumber, span_info(I18n.T(Tx.alt_click_to_look_through_the_peephole)));
             }
             else if (current is turf_open_space_bluespace BSturf)
                 BSturf.parentSphere = this;
@@ -317,7 +318,7 @@ public partial class obj_item_hilbertshotel : obj_item
                         foreach (atom_movable atom in Dm.each<atom_movable>(locate(room_bottom_left.x + i, room_bottom_left.y + j, room_bottom_left.z)))
                         {
                             if (atom is mob mob_atom && Dm.truthy(mob_atom.mind))
-                                to_chat(mob_atom, span_warning(I18n.T("As the sphere breaks apart, you're suddenly ejected into the depths of space!")));
+                                to_chat(mob_atom, span_warning(I18n.T(Tx.as_the_sphere_breaks_apart_youre_suddenl)));
                             Waiting.NoSleep(atom.forceMove(random_space_turf()));
                         }
                     }
@@ -421,7 +422,7 @@ public partial class area_misc_hilbertshotel : area_misc
         // Let's gib the last person to have selected a room number in it.
         if (unforeseen_consequences != null)
         {
-            to_chat(unforeseen_consequences, span_warning(I18n.T("\\The [] starts to resonate. Forcing it to enter itself induces a bluespace paradox, violently tearing your body apart.", hotel_item)));
+            to_chat(unforeseen_consequences, span_warning(I18n.T(Tx.starts_to_resonate_forcing_it_to_enter, hotel_item)));
             unforeseen_consequences.investigate_log(Dm.text("has been gibbed by using [] while inside of it.", hotel_item), INVESTIGATE_DEATHS);
             await unforeseen_consequences.gib(DROP_ALL_REMAINS);
         }
@@ -437,7 +438,7 @@ public partial class area_misc_hilbertshotel : area_misc
 
         log_game(Dm.text("[] entered itself. Moving it to [].", hotel_item, loc_name(targetturf)));
         message_admins(Dm.text("[] entered itself. Moving it to [].", hotel_item, ADMIN_VERBOSEJMP(targetturf)));
-        hotel_item.visible_message(span_danger(I18n.T("[] almost implodes in upon itself, but quickly rebounds, shooting off into a random point in space!", hotel_item)));
+        hotel_item.visible_message(span_danger(I18n.T(Tx.almost_implodes_in_upon_itself_but_quick, hotel_item)));
         await hotel_item.forceMove(targetturf);
     }
 
@@ -571,7 +572,7 @@ public partial class turf_closed_indestructible_hoteldoor : turf_closed_indestru
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Peek through");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.peek_through);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -605,10 +606,10 @@ public partial class turf_closed_indestructible_hoteldoor : turf_closed_indestru
             return null;
         if (parentSphere == null)
         {
-            to_chat(user, span_warning(I18n.T("The door seems to be malfunctioning and refuses to operate!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_door_seems_to_be_malfunctioning_and)));
             return null;
         }
-        if (Dm.eq(await tgui_alert(user, I18n.T("Hilbert's Hotel would like to remind you that while we will do everything we can to protect the belongings you leave behind, we make no guarantees of their safety while you're gone, especially that of the health of any living creatures. With that in mind, are you ready to leave?"), I18n.T("Exit"), Dm.list("Leave", "Stay")), "Leave"))
+        if (Dm.eq(await tgui_alert(user, I18n.T(Tx.hilberts_hotel_would_like_to_remind_you), I18n.T(Tx.exit), Dm.list("Leave", "Stay")), "Leave"))
         {
             if (HAS_TRAIT(user, TRAIT_IMMOBILIZED) || get_dist(get_turf(this), get_turf(user)) > 1) //no teleporting around if they're dead or moved away during the prompt.
                 return null;
@@ -682,11 +683,11 @@ public partial class turf_closed_indestructible_hoteldoor : turf_closed_indestru
     {
         if (Dm.truthy(user.is_blind()))
         {
-            to_chat(user, span_warning(I18n.T("Drats! Your vision is too poor to use this!")));
+            to_chat(user, span_warning(I18n.T(Tx.drats_your_vision_is_too_poor_to)));
             return CLICK_ACTION_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You peek through the door's bluespace peephole...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_peek_through_the_doors_bluespace_pee)));
         await user.reset_perspective(parentSphere);
         var peephole_cancel_action = Dm.@new<datum_action_peephole_cancel>();
         peephole_cancel_action.door = this;
@@ -717,7 +718,7 @@ public partial class datum_action_peephole_cancel : datum_action
         object dot = await base.Trigger(clicker, trigger_flags, __extra);
         if (!Dm.truthy(dot))
             return dot;
-        to_chat(owner, span_warning(I18n.T("You move away from the peephole.")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_move_away_from_the_peephole)));
         await owner.reset_perspective();
         owner.clear_fullscreen("remote_view", 0);
         door?.UnregisterSignal(owner, COMSIG_MOVABLE_MOVED);
@@ -745,25 +746,25 @@ public partial class obj_item_analyzer_hilbertsanalyzer : obj_item_analyzer
             return await base.interact_with_atom(interacting_with, user, modifiers);
         if (!Dm.truthy(await interacting_with.IsReachableBy(user)))
         {
-            to_chat(user, span_warning(I18n.T("It's too far away to scan!")));
+            to_chat(user, span_warning(I18n.T(Tx.its_too_far_away_to_scan)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(length(sphere.activeRooms)))
         {
-            to_chat(user, I18n.T("Currently Occupied Rooms:"));
+            to_chat(user, I18n.T(Tx.currently_occupied_rooms));
             foreach (object roomnumber in Dm.each(sphere.activeRooms))
                 to_chat(user, Dm.text("[]", roomnumber));
         }
         else
-            to_chat(user, I18n.T("No currenty occupied rooms."));
+            to_chat(user, I18n.T(Tx.no_currenty_occupied_rooms));
         if (Dm.truthy(sphere.storedRooms.len))
         {
-            to_chat(user, I18n.T("Vacated Rooms:"));
+            to_chat(user, I18n.T(Tx.vacated_rooms));
             foreach (object roomnumber in Dm.each(sphere.storedRooms))
                 to_chat(user, Dm.text("[]", roomnumber));
         }
         else
-            to_chat(user, I18n.T("No vacated rooms."));
+            to_chat(user, I18n.T(Tx.no_vacated_rooms));
         return ITEM_INTERACT_SUCCESS;
     }
 }

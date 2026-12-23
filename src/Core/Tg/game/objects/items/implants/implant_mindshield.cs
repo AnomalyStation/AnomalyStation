@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implant_mindshield;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class obj_item_implant_mindshield : obj_item_implant
             if (Dm.truthy(Dm.bitand(!Dm.truthy(target.mind._listen_lookup?[COMSIG_PRE_MINDSHIELD_IMPLANT]) ? NONE : target.mind._SendSignal(COMSIG_PRE_MINDSHIELD_IMPLANT, Dm.list(target.mind, user)), COMPONENT_MINDSHIELD_RESISTED)))
             {
                 if (!Dm.truthy(silent))
-                    target.visible_message(span_warning(I18n.T("[] seems to resist the implant!", target)), span_warning(I18n.T("You feel something interfering with your mental conditioning, but you resist it!")));
+                    target.visible_message(span_warning(I18n.T(Tx.seems_to_resist_the_implant, target)), span_warning(I18n.T(Tx.you_feel_something_interfering_with_your)));
                 await removed(target, TRUE);
                 qdel(this);
                 return TRUE;
@@ -36,14 +37,14 @@ public partial class obj_item_implant_mindshield : obj_item_implant
             if (Dm.truthy(Dm.bitand(!Dm.truthy(target.mind._listen_lookup?[COMSIG_MINDSHIELD_IMPLANTED]) ? NONE : target.mind._SendSignal(COMSIG_MINDSHIELD_IMPLANTED, Dm.list(target.mind, user)), COMPONENT_MINDSHIELD_DECONVERTED)))
             {
                 if (Dm.truthy(prob(1)) || Dm.truthy(check_holidays(APRIL_FOOLS)))
-                    await target.say(I18n.T("I'm out! I quit! Whose kidneys are these?"), forced: "They're out! They quit! Whose kidneys do they have?");
+                    await target.say(I18n.T(Tx.im_out_i_quit_whose_kidneys_are), forced: "They're out! They quit! Whose kidneys do they have?");
             }
         }
 
         target.add_traits(Dm.list(TRAIT_MINDSHIELD, TRAIT_UNCONVERTABLE), IMPLANT_TRAIT);
         target.sec_hud_set_implants();
         if (!Dm.truthy(silent))
-            to_chat(target, span_notice(I18n.T("You feel a sense of peace and security. You are now protected from brainwashing.")));
+            to_chat(target, span_notice(I18n.T(Tx.you_feel_a_sense_of_peace_and)));
         return TRUE;
     }
 
@@ -62,7 +63,7 @@ public partial class obj_item_implant_mindshield : obj_item_implant
             L.sec_hud_set_implants();
         }
         if (target.stat != DEAD && !Dm.truthy(silent))
-            to_chat(target, span_boldnotice(I18n.T("Your mind suddenly feels terribly vulnerable. You are no longer safe from brainwashing.")));
+            to_chat(target, span_boldnotice(I18n.T(Tx.your_mind_suddenly_feels_terribly_vulner)));
         return TRUE;
     }
 }

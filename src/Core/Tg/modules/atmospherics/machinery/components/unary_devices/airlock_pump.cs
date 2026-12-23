@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_unary_devices_airlock_pump;
 
 namespace Anomaly.Core.Tg;
 
@@ -163,12 +164,12 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
         object dot = base.can_unwrench__proc(user);
         if (!Dm.truthy(dot))
         {
-            to_chat(user, span_warning(I18n.T("You cannot unwrench [], it is secured firmly in place!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_unwrench_it_is_secured_firmly, this)));
             return FALSE;
         }
         if (Dm.truthy(dot) && Dm.truthy(on))
         {
-            to_chat(user, span_warning(I18n.T("You cannot unwrench [], wait for the cycle completion!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_unwrench_wait_for_the_cycle, this)));
             return FALSE;
         }
         return dot;
@@ -293,7 +294,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
         }
         if (!Dm.truthy(cycling_set_up))
         {
-            await airlock.say(I18n.T("Airlock pair not found."));
+            await airlock.say(I18n.T(Tx.airlock_pair_not_found));
             return;
         }
         if (Dm.@in(airlock, external_airlocks))
@@ -378,7 +379,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
                 source_airlock = internal_airlocks[1] as obj_machinery_door_airlock;
             if (Dm.truthy(is_cycling_audible))
             {
-                await source_airlock.say(I18n.T("Pressurizing airlock."));
+                await source_airlock.say(I18n.T(Tx.pressurizing_airlock));
             }
         }
         else
@@ -395,7 +396,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
                 source_airlock = external_airlocks[1] as obj_machinery_door_airlock;
             if (Dm.truthy(is_cycling_audible))
             {
-                await source_airlock.say(I18n.T("Decompressing airlock."));
+                await source_airlock.say(I18n.T(Tx.decompressing_airlock));
             }
         }
 
@@ -451,11 +452,11 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
         // We just finishing previous cycle
         if (Dm.truthy(airlocks_animating))
         {
-            await say(I18n.T("Docking request queued."));
+            await say(I18n.T(Tx.docking_request_queued));
             await stoplag(1.1f * SECONDS); // Wait for opening animation
             if (Dm.truthy(airlocks_animating)) // Should (almost) never happened
             {
-                await say(I18n.T("ERROR: D11. Please re-initiate docking sequence."));
+                await say(I18n.T(Tx.error_d11_please_re_initiate_docking_seq));
                 return;
             }
         }
@@ -484,7 +485,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
         else
         {
             obj_machinery_door_airlock source_airlock = pick(internal_airlocks) as obj_machinery_door_airlock;
-            await source_airlock.say(I18n.T("Docking sequence initiated"));
+            await source_airlock.say(I18n.T(Tx.docking_sequence_initiated));
             await start_cycle(ATMOS_DIRECTION_RELEASING);
         }
     }
@@ -539,7 +540,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
         await stoplag(1 * SECONDS); // Wait for closing animation
         airlocks_animating = FALSE;
         update_appearance(UPDATE_ICON);
-        await say(I18n.T("Docking complete."));
+        await say(I18n.T(Tx.docking_complete));
         return TRUE;
     }
 
@@ -555,7 +556,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
         foreach (obj_machinery_door_airlock airlock in Dm.each<obj_machinery_door_airlock>(external_airlocks))
             Waiting.Detach(airlock.secure_close(TRUE));
 
-        await say(I18n.T("Docking connection terminated."));
+        await say(I18n.T(Tx.docking_connection_terminated));
         airlocks_animating = TRUE;
         await stoplag(1 * SECONDS); // Wait for closing animation
         airlocks_animating = FALSE;
@@ -601,7 +602,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
                 throw Dm.CRASH(Dm.text("[] couldn't find airlocks to cycle with!", type), File, 500);
             internal_airlocks.Cut();
             external_airlocks.Cut();
-            await say(I18n.T("Cycling setup failed. No opposite airlocks found."));
+            await say(I18n.T(Tx.cycling_setup_failed_no_opposite_airlock));
             return;
         }
 
@@ -618,7 +619,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
         cycling_set_up = TRUE;
         if (Dm.truthy(can_unwrench))
         {
-            await say(I18n.T("Cycling setup complete."));
+            await say(I18n.T(Tx.cycling_setup_complete));
         }
     }
 
@@ -727,7 +728,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
             user.ventcrawl_layer = clamp(user.ventcrawl_layer + 2, PIPING_LAYER_DEFAULT - 1, PIPING_LAYER_DEFAULT + 1);
         if (Dm.truthy(Dm.bitand(Dm.bitor(SOUTH, WEST), direction)))
             user.ventcrawl_layer = clamp(user.ventcrawl_layer - 2, PIPING_LAYER_DEFAULT - 1, PIPING_LAYER_DEFAULT + 1);
-        to_chat(user, I18n.T("You align yourself with the [] output.", user.ventcrawl_layer == 2 ? "1st" : "2nd")); // "[...]\th": BYOND's ordinal suffix of the number before it
+        to_chat(user, I18n.T(Tx.you_align_yourself_with_the_output, user.ventcrawl_layer == 2 ? "1st" : "2nd")); // "[...]\th": BYOND's ordinal suffix of the number before it
         return null;
     }
 
@@ -739,7 +740,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
             // unbolt all the doors but don't open them
             foreach (obj_machinery_door_airlock airlock in Dm.each_cast<obj_machinery_door_airlock>(Dm.add(internal_airlocks, external_airlocks)))
                 airlock.unbolt();
-            audible_message(span_notice(I18n.T("[] whirrs as [] lose[] power, disengaging airlock bolts.", this, p_they(), p_s())));
+            audible_message(span_notice(I18n.T(Tx.whirrs_as_lose_power_disengaging_airlock, this, p_they(), p_s())));
             deltimer(emergency_stop_timer);
             set_on(FALSE);
         }
@@ -754,7 +755,7 @@ public partial class obj_machinery_atmospherics_components_unary_airlock_pump : 
                 if (Dm.truthy(open_airlock_on_cycle))
                     Waiting.Detach(airlock.secure_open());
             }
-            audible_message(span_notice(I18n.T("[] whirrs as [] regain[] power, re-engaging airlock bolts.", this, p_they(), p_s())));
+            audible_message(span_notice(I18n.T(Tx.whirrs_as_regain_power_re_engaging_airlo, this, p_they(), p_s())));
         }
     }
 }

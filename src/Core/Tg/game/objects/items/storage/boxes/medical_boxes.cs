@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_boxes_medical_boxes;
 
 namespace Anomaly.Core.Tg;
 
@@ -118,7 +119,7 @@ public partial class obj_item_paper_triage : obj_item_paper
     // tg: code/game/objects/items/storage/boxes/medical_boxes.dm:197
     public override object Initialize(object mapload = null, params object[] __extra)
     {
-        name = I18n.T("\"[]\" []", severity, name);
+        name = I18n.T(Tx.text, severity, name);
         default_raw_text = Dm.text("\n\t\t<center>\n\t\t\t<h2>TAG - TRIAGE</h2>\n\t\t</center>\n\t\t<b>Name:</b><br>\n\t\t[______________________________]<br>\n\t\t<center>\n\t\t\t<h3>- [] -<h3>\n\t\t\t<h4>[]</h4>\n\t\t</center>\n\t\t<b>Injuries:</b><br>\n\t\t[________________________________________]<br>\n\t\t[________________________________________]<br>\n\t\t[________________________________________]<br>\n\t\t[________________________________________]<br>\n\t\t[________________________________________]<br>\n\t", uppertext(severity), severity_to_subtitle());
         return base.Initialize(mapload, __extra);
     }
@@ -147,20 +148,20 @@ public partial class obj_item_paper_triage : obj_item_paper
         switch (severity)
         {
             case SEVERITY_DEAD:
-                Dm.append(ref dot, span_notice(I18n.T("This card indicates that the patient is deceased or is not expected to survive.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.this_card_indicates_that_the_patient_is)));
                 break;
             case SEVERITY_IMMEDIATE:
-                Dm.append(ref dot, span_notice(I18n.T("This card indicates that the patient is in a critical condition and requires immediate attention.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.this_card_indicates_that_the_patient_is_2)));
                 break;
             case SEVERITY_DELAYED:
-                Dm.append(ref dot, span_notice(I18n.T("This card indicates that the patient is seriously injured, but not in immediate danger.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.this_card_indicates_that_the_patient_is_3)));
                 break;
             case SEVERITY_MINIMAL:
-                Dm.append(ref dot, span_notice(I18n.T("This card indicates that the patient is only slightly injured.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.this_card_indicates_that_the_patient_is_4)));
                 break;
         }
 
-        Dm.append(ref dot, span_smallnoticeital(I18n.T("There is a guide to triage on the back of the card, if you <i>look closer</i>.")));
+        Dm.append(ref dot, span_smallnoticeital(I18n.T(Tx.there_is_a_guide_to_triage_on)));
         return dot;
     }
 
@@ -168,11 +169,11 @@ public partial class obj_item_paper_triage : obj_item_paper
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        Dm.append(ref dot, span_notice(I18n.T("<i>The back of [] has a guide to performing triage:</i>", this)));
-        Dm.append(ref dot, I18n.T("&bull; \"Is the victim walking and can respond to simple orders?\" If so, mark as <b>minimal</b>."));
-        Dm.append(ref dot, I18n.T("&bull; \"Has the victim stopped breathing entirely (without even gasping for air)?\" If so, mark as <b>expectant / deceased</b>."));
-        Dm.append(ref dot, I18n.T("&bull; \"Is the victim bleeding, failing to follow simple commands, lacking a pulse, having difficulties breathing?\" If so, mark as <b>immediate</b>."));
-        Dm.append(ref dot, I18n.T("&bull; Otherwise, mark as <b>delayed</b>."));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_back_of_has_a_guide_to, this)));
+        Dm.append(ref dot, I18n.T(Tx.is_the_victim_walking_and_can_respond));
+        Dm.append(ref dot, I18n.T(Tx.has_the_victim_stopped_breathing_entirel));
+        Dm.append(ref dot, I18n.T(Tx.is_the_victim_bleeding_failing_to_follow));
+        Dm.append(ref dot, I18n.T(Tx.otherwise_mark_as_delayed));
         return dot;
     }
 
@@ -189,7 +190,7 @@ public partial class obj_item_paper_triage : obj_item_paper
             return NONE;
 
         await user.do_attack_animation(interacting_with, used_item: this);
-        interacting_with.balloon_alert(user, I18n.T("card attached"));
+        interacting_with.balloon_alert(user, I18n.T(Tx.card_attached));
         await interacting_with.AddComponent(typeof(datum_component_sticker), this, get_dir(interacting_with, this), px, py);
         return ITEM_INTERACT_SUCCESS;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_human_helpers;
 
 namespace Anomaly.Core.Tg;
 
@@ -163,13 +164,13 @@ public partial class mob_living_carbon_human : mob_living_carbon
         {
             if (Dm.truthy(check_chunky_fingers()))
             {
-                balloon_alert(this, I18n.T("fingers are too big!"));
+                balloon_alert(this, I18n.T(Tx.fingers_are_too_big));
                 return FALSE;
             }
         }
         if (HAS_TRAIT(this, TRAIT_NOGUNS))
         {
-            to_chat(this, span_warning(I18n.T("You can't bring yourself to use a ranged weapon!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_cant_bring_yourself_to_use_a)));
             return FALSE;
         }
         return dot;
@@ -454,7 +455,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         obj_item_bodypart affecting = get_bodypart(check_zone(user.zone_selected) as string) as obj_item_bodypart;
         if (affecting == null || !Dm.truthy(Dm.bitand(affecting.bodytype, required_bodytype)))
         {
-            to_chat(user, span_warning(I18n.T("[] is already in good condition!", affecting)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_in_good_condition, affecting)));
             return FALSE;
         }
 
@@ -464,21 +465,21 @@ public partial class mob_living_carbon_human : mob_living_carbon
         bool nothing_to_heal = ((Dm.num(brute_heal) <= 0 || !brute_damaged) && (Dm.num(burn_heal) <= 0 || !burn_damaged));
         if (nothing_to_heal)
         {
-            to_chat(user, span_notice(I18n.T("[] is already in good condition!", affecting)));
+            to_chat(user, span_notice(I18n.T(Tx.is_already_in_good_condition, affecting)));
             return FALSE;
         }
 
         await update_damage_overlays();
         string message;
         if ((brute_damaged && Dm.num(brute_heal) > 0) && (burn_damaged && Dm.num(burn_heal) > 0))
-            message = I18n.T("[] and [] on", heal_message_brute, heal_message_burn);
+            message = I18n.T(Tx.and_on, heal_message_brute, heal_message_burn);
         else if (brute_damaged && Dm.num(brute_heal) > 0)
-            message = I18n.T("[] on", heal_message_brute);
+            message = I18n.T(Tx.on, heal_message_brute);
         else
-            message = I18n.T("[] on", heal_message_burn);
+            message = I18n.T(Tx.on, heal_message_burn);
         await affecting.heal_damage(brute_heal, burn_heal, required_bodytype: required_bodytype);
-        user.visible_message(span_notice(I18n.T("[] fixes some of the [] []'s [].", user, message, this, affecting.name)),
-            span_notice(I18n.T("You fix some of the [] [] [].", message, this == user ? I18n.T("your") : I18n.T("[]'s", this), affecting.name)));
+        user.visible_message(span_notice(I18n.T(Tx.fixes_some_of_the_s, user, message, this, affecting.name)),
+            span_notice(I18n.T(Tx.you_fix_some_of_the, message, this == user ? I18n.T(Tx.your) : I18n.T(Tx.s, this), affecting.name)));
         return TRUE;
     }
 

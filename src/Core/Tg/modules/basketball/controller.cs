@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_basketball_controller;
 
 namespace Anomaly.Core.Tg;
 
@@ -271,15 +272,15 @@ public partial class datum_basketball_controller : datum
             Dm.output_to(baller, sound(Dm.resource("sound/items/whistle/whistle.ogg"), volume: 30)); // SEND_SOUND
             if (is_player_referee)
             {
-                to_chat(baller, span_notice(I18n.T("You are a referee. Make sure the teams play fair and use your whistle to call fouls appropriately.")));
+                to_chat(baller, span_notice(I18n.T(Tx.you_are_a_referee_make_sure_the)));
             }
             else
             {
-                to_chat(baller, span_notice(I18n.T("You are a basketball player for the []. Score as much as you can before time runs out.", team_name)));
-                to_chat(baller, span_info(I18n.T("LMB to pass the ball while on help intent (zero stamina cost/) - accuracy penalty when scoring)")));
-                to_chat(baller, span_info(I18n.T("RMB to shoot the ball ([] stamina cost) - this goes over players heads", STAMINA_COST_SHOOTING)));
-                to_chat(baller, span_info(I18n.T("Click directly on hoop while adjacent to dunk ([] stamina cost)", STAMINA_COST_DUNKING)));
-                to_chat(baller, span_info(I18n.T("Spinning decreases other players disarm chance against you but reduces shooting accuracy ([] stamina cost)", STAMINA_COST_SPINNING)));
+                to_chat(baller, span_notice(I18n.T(Tx.you_are_a_basketball_player_for_the, team_name)));
+                to_chat(baller, span_info(I18n.T(Tx.lmb_to_pass_the_ball_while_on)));
+                to_chat(baller, span_info(I18n.T(Tx.rmb_to_shoot_the_ball_stamina_cost, STAMINA_COST_SHOOTING)));
+                to_chat(baller, span_info(I18n.T(Tx.click_directly_on_hoop_while_adjacent_to, STAMINA_COST_DUNKING)));
+                to_chat(baller, span_info(I18n.T(Tx.spinning_decreases_other_players_disarm, STAMINA_COST_SPINNING)));
             }
         }
     }
@@ -320,7 +321,7 @@ public partial class datum_basketball_controller : datum
             {
                 mob_living competitor = get_mob_by_ckey(ckey) as mob_living;
                 if (Dm.@in(competitor, minigame_basketball_mobs))
-                    to_chat(competitor, span_hypnophrase(I18n.T("The game resulted in a draw!")));
+                    to_chat(competitor, span_hypnophrase(I18n.T(Tx.the_game_resulted_in_a_draw)));
             }
         }
         else
@@ -329,7 +330,7 @@ public partial class datum_basketball_controller : datum
             {
                 mob_living competitor = get_mob_by_ckey(ckey) as mob_living;
                 if (Dm.@in(competitor, minigame_basketball_mobs))
-                    to_chat(competitor, span_hypnophrase(I18n.T("[] team wins!", winner_team_name)));
+                    to_chat(competitor, span_hypnophrase(I18n.T(Tx.team_wins, winner_team_name)));
             }
 
             foreach (object ckey in Dm.each(loser_team_ckeys))
@@ -337,7 +338,7 @@ public partial class datum_basketball_controller : datum
                 mob_living competitor = get_mob_by_ckey(ckey) as mob_living;
                 if (Dm.@in(competitor, minigame_basketball_mobs))
                 {
-                    to_chat(competitor, span_hypnophrase(I18n.T("[] team wins!", winner_team_name)));
+                    to_chat(competitor, span_hypnophrase(I18n.T(Tx.team_wins, winner_team_name)));
                     await competitor.dust();
                 }
             }
@@ -418,8 +419,8 @@ public partial class datum_basketball_controller : datum
         foreach (object unpicked in Dm.each(possible_keys))
         {
             client unpicked_client = GLOB.directory[unpicked] as client;
-            to_chat(unpicked_client, span_danger(I18n.T("Sorry, the starting basketball game has too many players and you were not picked.")));
-            to_chat(unpicked_client, span_warning(I18n.T("You're still signed up, getting messages from the current round, and have another chance to join when the one starting now finishes.")));
+            to_chat(unpicked_client, span_danger(I18n.T(Tx.sorry_the_starting_basketball_game_has_t)));
+            to_chat(unpicked_client, span_warning(I18n.T(Tx.youre_still_signed_up_getting_messages_f)));
         }
 
         await prepare_game(filtered_keys);
@@ -522,7 +523,7 @@ public partial class datum_basketball_controller : datum
         client ghost_client = user.client;
         if (!Dm.truthy(SSticker.HasRoundStarted()))
         {
-            to_chat(ghost_client, span_warning(I18n.T("Wait for the round to start.")));
+            to_chat(ghost_client, span_warning(I18n.T(Tx.wait_for_the_round_to_start)));
             return null;
         }
 
@@ -533,12 +534,12 @@ public partial class datum_basketball_controller : datum
                 {
                     Dm.remove(ref GLOB.basketball_signup, ghost_client.ckey);
                     Dm.remove(ref GLOB.basketball_bad_signup, ghost_client.ckey);
-                    to_chat(ghost_client, span_notice(I18n.T("You unregister from basketball.")));
+                    to_chat(ghost_client, span_notice(I18n.T(Tx.you_unregister_from_basketball)));
                 }
                 else
                 {
                     GLOB.basketball_signup[ghost_client.ckey] = TRUE;
-                    to_chat(ghost_client, span_notice(I18n.T("You sign up for basketball.")));
+                    to_chat(ghost_client, span_notice(I18n.T(Tx.you_sign_up_for_basketball)));
                 }
 
                 check_signups();
@@ -546,12 +547,12 @@ public partial class datum_basketball_controller : datum
             case "basketball_start":
                 if (!Dm.truthy(GLOB.basketball_signup[ghost_client.ckey]))
                 {
-                    to_chat(ghost_client, span_notice(I18n.T("You must sign up to start the game.")));
+                    to_chat(ghost_client, span_notice(I18n.T(Tx.you_must_sign_up_to_start_the)));
                     return null;
                 }
                 if (current_map != null)
                 {
-                    to_chat(ghost_client, span_notice(I18n.T("Wait for current basketball game to finish.")));
+                    to_chat(ghost_client, span_notice(I18n.T(Tx.wait_for_current_basketball_game_to_fini)));
                     return null;
                 }
                 await try_autostart();

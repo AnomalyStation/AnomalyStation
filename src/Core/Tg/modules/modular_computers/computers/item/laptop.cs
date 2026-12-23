@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_computers_item_laptop;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class obj_item_modular_computer_laptop : obj_item_modular_compute
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(screen_on))
-            Dm.append(ref dot, span_notice(I18n.T("Alt-click to close it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_close_it)));
         return dot;
     }
 
@@ -38,11 +39,11 @@ public partial class obj_item_modular_computer_laptop : obj_item_modular_compute
         object dot = base.add_context(source, context, held_item, user);
         if (Dm.truthy(screen_on))
         {
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Close");
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Interact");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.close);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.interact);
         }
         else
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Open");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.open);
 
         return CONTEXTUAL_SCREENTIP_SET;
     }
@@ -138,14 +139,14 @@ public partial class obj_item_modular_computer_laptop : obj_item_modular_compute
     {
         if (Dm.truthy(screen_on))
         {
-            to_chat(user, span_notice(I18n.T("You close \\the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_close, this)));
             slowdown -= slowdown_open;
             update_weight_class(Dm.initial(this, (obj_item_modular_computer_laptop l) => l.w_class));
             drag_slowdown = Dm.initial(this, (obj_item_modular_computer_laptop l) => l.drag_slowdown);
         }
         else
         {
-            to_chat(user, span_notice(I18n.T("You open \\the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_open, this)));
             slowdown += slowdown_open;
             update_weight_class(w_class_open);
             drag_slowdown = slowdown_open;

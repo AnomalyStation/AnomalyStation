@@ -1,0 +1,15 @@
+hits = { $a1 } hits { $a2 }!
+you-hit = You hit { $a1 }!
+smashes = { $a1 } smashes { $a2 }!
+you-smash = You smash { $a1 }!
+pushes-out-of-the-way = { $a1 } pushes { $a2 } out of the way.
+pushes-you-out-of-the-way = { $a1 } pushes you out of the way.
+you-hear-aggressive-shuffling = You hear aggressive shuffling!
+you-push-out-of-the-way = You push { $a1 } out of the way.
+you-dont-want-to-harm-other-living = You don't want to harm other living beings!
+your-armor-has-protected-your = Your armor has protected your { $a1 }!
+your-armor-has-softened-a-hit-to = Your armor has softened a hit to your { $a1 }!
+text = { $a1 } { $a2 } { $a3 }!
+you = { $a1 } { $a2 } you!
+you-hear-a-sickening-sound-of-flesh = You hear a sickening sound of flesh { $a1 } flesh!
+you-2 = You { $a1 } { $a2 }!

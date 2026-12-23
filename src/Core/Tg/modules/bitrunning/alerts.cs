@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_alerts;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class atom_movable_screen_alert_bitrunning_qserver_domain_complet
         if (!isliving(living_owner))
             return dot;
 
-        if (Dm.eq(await tgui_alert(living_owner, I18n.T("Disconnect safely?"), I18n.T("Server Message"), Dm.list("Exit", "Remain"), 10 * SECONDS), "Exit"))
+        if (Dm.eq(await tgui_alert(living_owner, I18n.T(Tx.disconnect_safely), I18n.T(Tx.server_message), Dm.list("Exit", "Remain"), 10 * SECONDS), "Exit"))
             living_owner.SEND_SIGNAL(COMSIG_BITRUNNER_ALERT_SEVER, Dm.list(living_owner));
         return dot;
     }

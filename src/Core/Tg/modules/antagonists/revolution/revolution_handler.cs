@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_revolution_revolution_handler;
 
 namespace Anomaly.Core.Tg;
 
@@ -191,7 +192,7 @@ public partial class datum_revolution_handler : datum
             }
         }
 
-        priority_announce(I18n.T("It appears the mutiny has been quelled. Please return yourself and your incapacitated colleagues to work. We have remotely blacklisted the head revolutionaries in your medical records to prevent accidental revival."), null, null, null, Dm.text("[] Loyalty Monitoring Division", command_name()));
+        priority_announce(I18n.T(Tx.it_appears_the_mutiny_has_been_quelled), null, null, null, Dm.text("[] Loyalty Monitoring Division", command_name()));
 
         result = STATION_VICTORY;
     }

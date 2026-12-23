@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fishing_portal_machine;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,13 +87,13 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
         await DmTask.CompletedTask;
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
-            balloon_alert(user, I18n.T("no power!"));
+            balloon_alert(user, I18n.T(Tx.no_power));
             return ITEM_INTERACT_BLOCKING;
         }
         obj_item_multitool multitool = (obj_item_multitool)tool;
         bool unlink = multitool.buffer == this;
         multitool.set_buffer(unlink ? null : this);
-        balloon_alert(user, unlink ? I18n.T("fish-porter unlinked") : I18n.T("fish-porter linked"));
+        balloon_alert(user, unlink ? I18n.T(Tx.fish_porter_unlinked) : I18n.T(Tx.fish_porter_linked));
         if (!unlink)
         {
             Dm.combine(ref multitool.item_flags, ITEM_HAS_CONTEXTUAL_SCREENTIPS);
@@ -107,12 +108,12 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
     {
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
-            balloon_alert(user, I18n.T("no power!"));
+            balloon_alert(user, I18n.T(Tx.no_power));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(length(linked_fishing_spots)))
         {
-            balloon_alert(user, I18n.T("nothing to unlink!"));
+            balloon_alert(user, I18n.T(Tx.nothing_to_unlink));
             return ITEM_INTERACT_BLOCKING;
         }
         DmList fishing_list = Dm.list();
@@ -143,7 +144,7 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
         if (QDELETED(chosen_spot) || !Dm.@in(chosen_spot, linked_fishing_spots) || !Dm.truthy(await can_interact(user)))
             return null;
         unlink_fishing_spot(chosen_spot);
-        balloon_alert(user, I18n.T("fishing spot unlinked"));
+        balloon_alert(user, I18n.T(Tx.fishing_spot_unlinked));
         return null;
     }
 
@@ -153,7 +154,7 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
     {
         if (HAS_TRAIT(target, TRAIT_FISHING_SPOT) && !HAS_TRAIT(target, TRAIT_UNLINKABLE_FISHING_SPOT))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Link to fish-porter");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.link_to_fish_porter);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -174,7 +175,7 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
             return null;
         if (length(linked_fishing_spots) >= max_fishing_spots)
         {
-            spot.balloon_alert(user, I18n.T("cannot link more!"));
+            spot.balloon_alert(user, I18n.T(Tx.cannot_link_more));
             return ITEM_INTERACT_BLOCKING;
         }
         foreach (object other_spot in Dm.each<object>(linked_fishing_spots))
@@ -182,20 +183,20 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
             datum_fish_source stored = linked_fishing_spots[other_spot] as datum_fish_source;
             if (stored == source)
             {
-                spot.balloon_alert(user, I18n.T("already linked!"));
+                spot.balloon_alert(user, I18n.T(Tx.already_linked));
                 playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 15, FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
                 return ITEM_INTERACT_BLOCKING;
             }
         }
         if (HAS_TRAIT(spot, TRAIT_UNLINKABLE_FISHING_SPOT))
         {
-            spot.balloon_alert(user, I18n.T("unlinkable fishing spot!"));
+            spot.balloon_alert(user, I18n.T(Tx.unlinkable_fishing_spot));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 15, FALSE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
             return ITEM_INTERACT_BLOCKING;
         }
         LAZYSET(ref linked_fishing_spots, spot, source);
         RegisterSignal(spot, SIGNAL_REMOVETRAIT(TRAIT_FISHING_SPOT), nameof(unlink_fishing_spot));
-        spot.balloon_alert(user, I18n.T("fishing spot linked"));
+        spot.balloon_alert(user, I18n.T(Tx.fishing_spot_linked));
         playsound(spot, Dm.resource("sound/machines/ping.ogg"), 15, TRUE, extrarange: SHORT_RANGE_SOUND_EXTRARANGE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -215,7 +216,7 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You can unlock further portal settings by completing fish scanning experiments, or by connecting it to other fishing spots with a multitool.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_unlock_further_portal_settings_b)));
         return dot;
     }
 
@@ -226,7 +227,7 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
         Dm.combine(ref obj_flags, EMAGGED);
-        balloon_alert(user, I18n.T("syndicate setting loaded"));
+        balloon_alert(user, I18n.T(Tx.syndicate_setting_loaded));
         playsound(this, SFX_SPARKS, 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         return TRUE;
     }
@@ -292,7 +293,7 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
             return null;
         if (Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
         {
-            balloon_alert(user, I18n.T("no power!"));
+            balloon_alert(user, I18n.T(Tx.no_power));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(all_destinations) && !istype(selected_source, typeof(datum_fish_source_portal))) //likely from a linked fishing spot
@@ -317,7 +318,7 @@ public partial class obj_machinery_fishing_portal_generator : obj_machinery
             }
             if (abort && !Dm.truthy(all_destinations))
             {
-                balloon_alert(user, I18n.T("cannot reach linked!"));
+                balloon_alert(user, I18n.T(Tx.cannot_reach_linked));
                 return null;
             }
         }

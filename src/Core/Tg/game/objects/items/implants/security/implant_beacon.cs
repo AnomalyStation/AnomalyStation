@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_security_implant_beacon;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,11 +33,11 @@ public partial class obj_item_implant_beacon : obj_item_implant
 
         area destination_area = get_area(imp_in) as area;
         if (destination_area == null || !Dm.truthy(check_teleport_valid(imp_in, usr)))
-            info_shown["Status"] = I18n.T("Implant carrier teleport signal cannot be reached!");
+            info_shown["Status"] = I18n.T(Tx.implant_carrier_teleport_signal_cannot_b);
         else
         {
             turf turf_to_check = get_turf(imp_in);
-            info_shown["Status"] = I18n.T("Implant carrier is in []", Dm.truthy(is_safe_turf(turf_to_check, dense_atoms: TRUE)) ? I18n.T("a safe environment.") : I18n.T("a hazardous environment!"));
+            info_shown["Status"] = I18n.T(Tx.implant_carrier_is_in, Dm.truthy(is_safe_turf(turf_to_check, dense_atoms: TRUE)) ? I18n.T(Tx.a_safe_environment) : I18n.T(Tx.a_hazardous_environment));
         }
 
         return info_shown;

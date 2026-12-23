@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_sheets_leather;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,10 +29,10 @@ public partial class obj_item_stack_sheet_animalhide : obj_item_stack_sheet
         if (!Dm.truthy(tool.get_sharpness()))
             return await base.item_interaction(user, tool, modifiers, __extra);
         playsound(loc, Dm.resource("sound/items/weapons/slice.ogg"), 50, TRUE, -1);
-        user.visible_message(span_notice(I18n.T("[] starts cutting hair off \\the [].", user, this)), span_notice(I18n.T("You start cutting the hair off \\the []...", this)), span_hear(I18n.T("You hear the sound of a knife rubbing against flesh.")));
+        user.visible_message(span_notice(I18n.T(Tx.starts_cutting_hair_off, user, this)), span_notice(I18n.T(Tx.you_start_cutting_the_hair_off, this)), span_hear(I18n.T(Tx.you_hear_the_sound_of_a_knife)));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You cut the hair from [].", name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_cut_the_hair_from, name)));
         Dm.@new<obj_item_stack_sheet_hairlesshide>(user.drop_location(), amount);
         await use(amount);
         return ITEM_INTERACT_SUCCESS;
@@ -41,7 +42,7 @@ public partial class obj_item_stack_sheet_animalhide : obj_item_stack_sheet
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You can remove the hair with any sharp object.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_remove_the_hair_with_any)));
         return dot;
     }
 }
@@ -476,7 +477,7 @@ public partial class obj_item_stack_sheet_hairlesshide
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You can clean it up by washing in the water.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_clean_it_up_by_washing)));
         return dot;
     }
 }
@@ -489,7 +490,7 @@ public partial class obj_item_stack_sheet_wethide : obj_item_stack_sheet
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("You can dry it up to make leather.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_dry_it_up_to_make)));
         return dot;
     }
 
@@ -508,7 +509,7 @@ public partial class obj_item_stack_sheet_wethide : obj_item_stack_sheet
     // tg: code/game/objects/items/stacks/sheets/leather.dm:499
     public override async DmTask burn__proc()
     {
-        visible_message(span_notice(I18n.T("[] dries up!", this)));
+        visible_message(span_notice(I18n.T(Tx.dries_up, this)));
         Dm.@new<obj_item_stack_sheet_leather>(loc, amount); // all the sheets to incentivize not losing your whole stack by accident
         qdel(this);
     }

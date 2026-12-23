@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_cult_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,7 +50,7 @@ public partial class obj_item_melee_cultblade : obj_item_melee
         if (Dm.truthy(IS_CULTIST(owner)) && prob(final_block_chance ?? 0))
         {
             Dm.@new<obj_effect_temp_visual_cult_sparks>(get_turf(owner));
-            owner.visible_message(span_danger(I18n.T("[] parries [] with []!", owner, attack_text, this)));
+            owner.visible_message(span_danger(I18n.T(Tx.parries_with, owner, attack_text, this)));
             return TRUE;
         }
         return FALSE;
@@ -62,8 +63,8 @@ public partial class obj_item_melee_cultblade : obj_item_melee
         {
             await user.Paralyze(100);
             await user.dropItemToGround(this, TRUE);
-            user.visible_message(span_warning(I18n.T("A powerful force shoves [] away from []!", user, target)),
-                span_cult_large(I18n.T("\"You shouldn't play with sharp things. You'll poke someone's eye out.\"")));
+            user.visible_message(span_warning(I18n.T(Tx.a_powerful_force_shoves_away_from, user, target)),
+                span_cult_large(I18n.T(Tx.you_shouldnt_play_with_sharp_things_youl)));
             if (ishuman(user))
             {
                 mob_living_carbon_human miscreant = user as mob_living_carbon_human;
@@ -81,7 +82,7 @@ public partial class obj_item_melee_cultblade : obj_item_melee
     {
         await base.pickup(user);
         if (!Dm.truthy(IS_CULTIST(user)) && !Dm.truthy(free_use))
-            to_chat(user, span_cult_large(I18n.T("\"I wouldn't advise that.\"")));
+            to_chat(user, span_cult_large(I18n.T(Tx.i_wouldnt_advise_that)));
         return null;
     }
 }
@@ -98,7 +99,7 @@ public partial class obj_item_melee_cultblade_dagger : obj_item_melee_cultblade
         silicon_image.@override = TRUE;
         add_alt_appearance(typeof(datum_atom_hud_alternate_appearance_basic_silicons), "cult_dagger", silicon_image);
 
-        string examine_text = I18n.T("Allows the scribing of blood runes of the cult of Nar'Sie.\nHitting a cult structure will unanchor or reanchor it. Cult Girders will be destroyed in a single blow.\nCan be used to scrape blood runes away, removing any trace of them.\nStriking another cultist with it will purge all holy water from them and transform it into unholy water.\nStriking a noncultist, however, will tear their flesh.");
+        string examine_text = I18n.T(Tx.allows_the_scribing_of_blood_runes_of);
 
         Waiting.NoSleep(AddComponent(typeof(datum_component_cult_ritual_item), span_cult(examine_text)));
         return dot;
@@ -188,13 +189,13 @@ public partial class obj_item_restraints_legcuffs_bola_cult : obj_item_restraint
             return dot;
         if (carbon_user.num_legs < 2 || carbon_user.legcuffed != null) //if they can't be ensnared, stun for the same time as it takes to breakout of bola
         {
-            to_chat(user, span_cult_large(I18n.T("\"I wouldn't advise that.\"")));
+            to_chat(user, span_cult_large(I18n.T(Tx.i_wouldnt_advise_that)));
             await carbon_user.dropItemToGround(this, TRUE);
             await carbon_user.Paralyze(CULT_BOLA_PICKUP_STUN);
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("The bola seems to take on a life of its own!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_bola_seems_to_take_on_a)));
             await ensnare(carbon_user);
             await carbon_user.update_held_items();
         }
@@ -265,18 +266,18 @@ public partial class obj_item_shuttle_curse : obj_item
         {
             await living.dropItemToGround(this, TRUE);
             await living.Paralyze(100);
-            to_chat(user, span_warning(I18n.T("A powerful force shoves you away from []!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.a_powerful_force_shoves_you_away_from, this)));
             return null;
         }
         if (totalcurses >= MAX_SHUTTLE_CURSES)
         {
-            to_chat(user, span_warning(I18n.T("You try to shatter the orb, but it remains as solid as a rock!")));
-            to_chat(user, span_danger(span_big(I18n.T("It seems that the blood cult has exhausted its ability to curse the emergency escape shuttle. It would be unwise to create more cursed orbs or to continue to try to shatter this one."))));
+            to_chat(user, span_warning(I18n.T(Tx.you_try_to_shatter_the_orb_but)));
+            to_chat(user, span_danger(span_big(I18n.T(Tx.it_seems_that_the_blood_cult_has))));
             return null;
         }
         if (Dm.truthy(locate<obj_narsie>(SSpoints_of_interest.narsies)))
         {
-            to_chat(user, span_warning(I18n.T("Nar'Sie is already on this plane, there is no delaying the end of all things.")));
+            to_chat(user, span_warning(I18n.T(Tx.narsie_is_already_on_this_plane_there)));
             return null;
         }
 
@@ -301,7 +302,7 @@ public partial class obj_item_shuttle_curse : obj_item
             if (surplus > 0)
                 SSshuttle.block_recall(surplus);
             totalcurses++;
-            to_chat(user, span_danger(I18n.T("You shatter the orb! A dark essence spirals into the air, then disappears.")));
+            to_chat(user, span_danger(I18n.T(Tx.you_shatter_the_orb_a_dark_essence)));
             playsound(user.loc, Dm.resource("sound/effects/glass/glassbr1.ogg"), 50, TRUE);
 
             if (remaining_curses == null)
@@ -314,11 +315,11 @@ public partial class obj_item_shuttle_curse : obj_item
             curse_message += " The shuttle will be delayed by three minutes.";
             priority_announce(Dm.text("[]", curse_message), "System Failure", Dm.resource("sound/announcer/notice/notice1.ogg"));
             if (MAX_SHUTTLE_CURSES - totalcurses <= 0)
-                to_chat(user, span_danger(span_big(I18n.T("You sense that the emergency escape shuttle can no longer be cursed. It would be unwise to create more cursed orbs."))));
+                to_chat(user, span_danger(span_big(I18n.T(Tx.you_sense_that_the_emergency_escape_shut))));
             else if (MAX_SHUTTLE_CURSES - totalcurses == 1)
-                to_chat(user, span_danger(span_big(I18n.T("You sense that the emergency escape shuttle can only be cursed one more time."))));
+                to_chat(user, span_danger(span_big(I18n.T(Tx.you_sense_that_the_emergency_escape_shut_2))));
             else
-                to_chat(user, span_danger(span_big(I18n.T("You sense that the emergency escape shuttle can only be cursed [] more times.", MAX_SHUTTLE_CURSES - totalcurses))));
+                to_chat(user, span_danger(span_big(I18n.T(Tx.you_sense_that_the_emergency_escape_shut_3, MAX_SHUTTLE_CURSES - totalcurses))));
 
             if (totalcurses >= MAX_SHUTTLE_CURSES && (world.time < first_curse_time + SHUTTLE_CURSE_OMFG_TIMESPAN))
             {
@@ -350,10 +351,10 @@ public partial class obj_item_proteon_orb : obj_item
         if (!Dm.truthy(IS_CULTIST(user)) && user is mob_living living_user)
         {
             await living_user.adjust_organ_loss(ORGAN_SLOT_BRAIN, 5);
-            Dm.append(ref lines, span_danger(I18n.T("It hurts just to look at it. Better keep away.")));
+            Dm.append(ref lines, span_danger(I18n.T(Tx.it_hurts_just_to_look_at_it)));
         }
         else
-            Dm.append(ref lines, span_cult(I18n.T("It can be used to create a gateway to Nar'Sie's domain, which will summon weak, sentient constructs over time.")));
+            Dm.append(ref lines, span_cult(I18n.T(Tx.it_can_be_used_to_create_a)));
         return lines;
     }
 
@@ -364,7 +365,7 @@ public partial class obj_item_proteon_orb : obj_item
 
         if (!Dm.truthy(IS_CULTIST(user)))
         {
-            to_chat(user, span_cult_large(I18n.T("\"You want to enter my domain? Go ahead.\"")));
+            to_chat(user, span_cult_large(I18n.T(Tx.you_want_to_enter_my_domain_go)));
             turfs_to_scan = null; // narsie wants to have some fun and the veil wont stop her
         }
 
@@ -372,16 +373,16 @@ public partial class obj_item_proteon_orb : obj_item
         {
             if (Dm.truthy(locate<obj_structure_spawner_sentient_proteon_spawner>(hole_candidate)))
             {
-                to_chat(user, span_cult_bold(I18n.T("There's a gateway too close nearby. The veil is not yet weak enough to allow such close rips in its fabric.")));
+                to_chat(user, span_cult_bold(I18n.T(Tx.theres_a_gateway_too_close_nearby_the)));
                 return null;
             }
         }
-        to_chat(user, span_cult_bold_italic(I18n.T("You focus on [] and direct it into the ground. It rumbles...", this)));
+        to_chat(user, span_cult_bold_italic(I18n.T(Tx.you_focus_on_and_direct_it_into, this)));
 
         var hole_spot = get_turf(user) as turf_open;
         if (hole_spot == null || Dm.truthy(isgroundlessturf(hole_spot)))
         {
-            to_chat(user, span_notice(I18n.T("This is not a suitable spot.")));
+            to_chat(user, span_notice(I18n.T(Tx.this_is_not_a_suitable_spot)));
             return null;
         }
 
@@ -408,11 +409,11 @@ public partial class turf_open
             fucked = true;
             ADD_TRAIT(user, TRAIT_NO_TRANSFORM, REF(this)); // keep em in place
             await user.add_atom_colour(COLOR_CULT_RED, TEMPORARY_COLOUR_PRIORITY);
-            user.visible_message(span_cult_bold(I18n.T("Dark tendrils appear from the ground and root [] in place!", user)));
+            user.visible_message(span_cult_bold(I18n.T(Tx.dark_tendrils_appear_from_the_ground_and, user)));
         }
         await Dm.sleep(5 * SECONDS);
         Dm.@new<obj_structure_spawner_sentient_proteon_spawner>(this);
-        visible_message(span_cult_bold(I18n.T("A mysterious hole appears out of nowhere!")));
+        visible_message(span_cult_bold(I18n.T(Tx.a_mysterious_hole_appears_out_of_nowhere)));
         if (!fucked || Dm.truthy(QDELETED(user)))
             return;
         if (get_turf(user) != this) // they get away. for now
@@ -420,9 +421,9 @@ public partial class turf_open
             REMOVE_TRAIT(user, TRAIT_NO_TRANSFORM, REF(this));
             return;
         }
-        user.visible_message(span_cult_bold(I18n.T("[] is pulled into the portal through an infinitesmally minuscule hole, shredding []!", user, user.p_their())));
+        user.visible_message(span_cult_bold(I18n.T(Tx.is_pulled_into_the_portal_through_an, user, user.p_their())));
         await Dm.sleep(5 * SECONDS);
-        user.visible_message(span_cult_italic(I18n.T("An unusually large construct appears through the portal!")));
+        user.visible_message(span_cult_italic(I18n.T(Tx.an_unusually_large_construct_appears_thr)));
         await user.gib(); // total destruction
         var remnant = Dm.@new<mob_living_basic_construct_proteon_hostile>(get_step_rand(this));
         remnant.name = Dm.text("[]", user);
@@ -439,9 +440,9 @@ public partial class obj_item_cult_shift : obj_item
         object dot = await base.examine(user, __extra);
         var lines = dot as DmList ?? Dm.list();
         if (Dm.truthy(uses))
-            Dm.append(ref lines, span_cult(I18n.T("It has [] use\\s remaining.", uses)));
+            Dm.append(ref lines, span_cult(I18n.T(Tx.it_has_use_remaining, uses)));
         else
-            Dm.append(ref lines, span_cult(I18n.T("It seems drained.")));
+            Dm.append(ref lines, span_cult(I18n.T(Tx.it_seems_drained)));
         return lines;
     }
 
@@ -464,14 +465,14 @@ public partial class obj_item_cult_shift : obj_item
     {
         if (!Dm.truthy(uses) || !(user is mob_living_carbon user_cultist))
         {
-            to_chat(user, span_warning(I18n.T("The [] is dull and unmoving in your hands.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_is_dull_and_unmoving_in_your, this)));
             return null;
         }
         if (!Dm.truthy(IS_CULTIST(user)))
         {
             await user_cultist.dropItemToGround(this, TRUE);
             await step(this, Dm.num(pick(GLOB.alldirs)));
-            to_chat(user, span_warning(I18n.T("The [] flickers out of your hands, your connection to this dimension is too strong!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.the_flickers_out_of_your_hands_your, this)));
             return null;
         }
 
@@ -485,7 +486,7 @@ public partial class obj_item_cult_shift : obj_item
         if (destination == null || !Dm.truthy(await do_teleport(user_cultist, destination, channel: TELEPORT_CHANNEL_CULT)))
         {
             playsound(this, Dm.resource("sound/items/haunted/ghostitemattack.ogg"), 100, TRUE);
-            balloon_alert(user, I18n.T("teleport failed!"));
+            balloon_alert(user, I18n.T(Tx.teleport_failed));
             return null;
         }
 
@@ -515,7 +516,7 @@ public partial class obj_item_shield_mirror : obj_item_shield
                 var bizarro = Dm.@new<mob_living_basic_illusion>(owner.loc);
                 await bizarro.full_setup(owner, target_mob: owner, faction_override: Dm.list(FACTION_CULT), life: 10 * SECONDS, damage: 20, replicate: 5);
 
-                to_chat(owner, span_bolddanger(I18n.T("You're betrayed by \"yourself\"!")));
+                to_chat(owner, span_bolddanger(I18n.T(Tx.youre_betrayed_by_yourself)));
             }
             return FALSE;
         }
@@ -527,7 +528,7 @@ public partial class obj_item_shield_mirror : obj_item_shield
                 if (damage >= 30)
                 {
                     turf T = get_turf(owner);
-                    T.visible_message(span_warning(I18n.T("The sheer force from [] shatters the mirror shield!", hitby)));
+                    T.visible_message(span_warning(I18n.T(Tx.the_sheer_force_from_shatters_the_mirror, hitby)));
                     Dm.@new<obj_effect_temp_visual_cult_sparks>(T);
                     playsound(T, Dm.resource("sound/effects/glass/glassbr3.ogg"), 100);
                     await owner.Paralyze(25);
@@ -568,7 +569,7 @@ public partial class obj_item_shield_mirror : obj_item_shield
     {
         illusions++;
         if (illusions == Dm.initial(this, (obj_item_shield_mirror p) => p.illusions) && loc is mob_living holder)
-            to_chat(holder, span_cult_italic(I18n.T("The shield's illusions are back at full strength!")));
+            to_chat(holder, span_cult_italic(I18n.T(Tx.the_shields_illusions_are_back_at_full)));
     }
 
     // tg: code/modules/antagonists/cult/cult_items.dm:1151
@@ -586,13 +587,13 @@ public partial class obj_item_shield_mirror : obj_item_shield
         {
             if (Dm.truthy(target.can_block_magic()) || Dm.truthy(IS_CULTIST(target)))
             {
-                target.visible_message(span_warning(I18n.T("[] bounces off of [], as if repelled by an unseen force!", this, target)));
+                target.visible_message(span_warning(I18n.T(Tx.bounces_off_of_as_if_repelled_by, this, target)));
                 return null;
             }
             if (Dm.truthy(IS_CULTIST(target)) && Dm.truthy(Waiting.NoSleep(target.put_in_active_hand(this))))
             {
                 playsound(this, Dm.resource("sound/items/weapons/throwtap.ogg"), 50);
-                target.visible_message(span_warning(I18n.T("[] catches [] out of the air!", target, this)));
+                target.visible_message(span_warning(I18n.T(Tx.catches_out_of_the_air, target, this)));
                 return null;
             }
             object dot = base.throw_impact(hit_atom, throwingdatum, __extra);
@@ -650,12 +651,12 @@ public partial class obj_item_melee_cultblade_halberd : obj_item_melee_cultblade
             if (Dm.truthy(IS_CULTIST(target)) && Dm.truthy(Waiting.NoSleep(target.put_in_active_hand(this))))
             {
                 playsound(this, Dm.resource("sound/items/weapons/throwtap.ogg"), 50);
-                target.visible_message(span_warning(I18n.T("[] catches [] out of the air!", target, this)));
+                target.visible_message(span_warning(I18n.T(Tx.catches_out_of_the_air, target, this)));
                 return null;
             }
             if (Dm.truthy(target.can_block_magic()) || Dm.truthy(IS_CULTIST(target)))
             {
-                target.visible_message(span_warning(I18n.T("[] bounces off of [], as if repelled by an unseen force!", this, target)));
+                target.visible_message(span_warning(I18n.T(Tx.bounces_off_of_as_if_repelled_by, this, target)));
                 return null;
             }
             object dot = base.throw_impact(hit_atom, throwingdatum, __extra);
@@ -676,7 +677,7 @@ public partial class obj_item_melee_cultblade_halberd : obj_item_melee_cultblade
             T = get_turf(this);
         if (T != null)
         {
-            T.visible_message(span_warning(I18n.T("[] shatters and melts back into blood!", this)));
+            T.visible_message(span_warning(I18n.T(Tx.shatters_and_melts_back_into_blood, this)));
             Dm.@new<obj_effect_temp_visual_cult_sparks>(T);
             Dm.@new<obj_effect_decal_cleanable_blood_splatter>(T);
             playsound(T, Dm.resource("sound/effects/glass/glassbr3.ogg"), 100);
@@ -693,7 +694,7 @@ public partial class obj_item_melee_cultblade_halberd : obj_item_melee_cultblade
             final_block_chance *= 2;
         if (Dm.truthy(IS_CULTIST(owner)) && prob(final_block_chance ?? 0))
         {
-            owner.visible_message(span_danger(I18n.T("[] parries [] with []!", owner, attack_text, this)));
+            owner.visible_message(span_danger(I18n.T(Tx.parries_with, owner, attack_text, this)));
             Dm.@new<obj_effect_temp_visual_cult_sparks>(get_turf(owner));
             return TRUE;
         }
@@ -720,14 +721,14 @@ public partial class datum_action_innate_cult_halberd : datum_action_innate_cult
         turf halberd_location = get_turf(halberd);
         turf owner_location = get_turf(owner);
         if (get_dist(owner_location, halberd_location) > 10)
-            to_chat(owner, span_cult(I18n.T("The halberd is too far away!")));
+            to_chat(owner, span_cult(I18n.T(Tx.the_halberd_is_too_far_away)));
         else
         {
             cooldown = world.time + 20;
             if (halberd.loc is mob_living current_owner)
             {
                 await current_owner.dropItemToGround(halberd);
-                current_owner.visible_message(span_warning(I18n.T("An unseen force pulls the bloody halberd from []'s hands!", current_owner)));
+                current_owner.visible_message(span_warning(I18n.T(Tx.an_unseen_force_pulls_the_bloody_halberd, current_owner)));
             }
             await halberd.throw_at(owner, 10, 2, owner);
         }
@@ -808,7 +809,7 @@ public partial class obj_item_blood_beam : obj_item
             if (Dm.truthy(await do_after(user, 9 * SECONDS, target: user)))
             {
                 await user.Paralyze(40);
-                to_chat(user, span_cult_italic(I18n.T("You have exhausted the power of this spell!")));
+                to_chat(user, span_cult_italic(I18n.T(Tx.you_have_exhausted_the_power_of_this)));
             }
             REMOVE_TRAIT(user, TRAIT_IMMOBILIZED, CULT_TRAIT);
             firing = FALSE;
@@ -983,11 +984,11 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
     // tg: code/modules/antagonists/cult/cult_items.dm:281
     public virtual async DmTask<object> on_priest_handle(mob_living user = null, object actiontype = null)
     {
-        user.visible_message(span_cult_bold(I18n.T("You begin chanting the holy hymns of []...", GLOB.deity)),
-            span_cult_bold(I18n.T("[] begins chanting while holding [] aloft...", user, this)));
+        user.visible_message(span_cult_bold(I18n.T(Tx.you_begin_chanting_the_holy_hymns_of, GLOB.deity)),
+            span_cult_bold(I18n.T(Tx.begins_chanting_while_holding_aloft, user, this)));
         if (!Dm.truthy(await do_after(user, 6 * SECONDS, this)))
         {
-            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_were_interrupted)));
             return null;
         }
         playsound(user, "sound/effects/pray_chaplain.ogg", 60, TRUE);
@@ -1000,15 +1001,15 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
         var binding_implements = Dm.list(typeof(obj_item_melee_cultblade_dagger), typeof(obj_item_melee_sickly_blade_cursed));
         if (!Dm.truthy(user.is_holding_item_of_types(binding_implements)))
         {
-            to_chat(user, span_notice(I18n.T("You need to hold a ritual dagger to bind []!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_need_to_hold_a_ritual_dagger, this)));
             return null;
         }
 
-        user.visible_message(span_cult_bold(I18n.T("You begin slicing open your palm on top of []...", this)),
-            span_cult_bold(I18n.T("[] begins slicing open [] palm on top of []...", user, user.p_their(), this)));
+        user.visible_message(span_cult_bold(I18n.T(Tx.you_begin_slicing_open_your_palm_on, this)),
+            span_cult_bold(I18n.T(Tx.begins_slicing_open_palm_on_top_of, user, user.p_their(), this)));
         if (!Dm.truthy(await do_after(user, 6 * SECONDS, this)))
         {
-            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_were_interrupted)));
             return null;
         }
         playsound(user, "sound/items/weapons/slice.ogg", 30, TRUE);
@@ -1021,15 +1022,15 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
         var binding_implements = Dm.list(typeof(obj_item_clothing_neck_eldritch_amulet), typeof(obj_item_clothing_neck_heretic_focus));
         if (!Dm.truthy(user.is_holding_item_of_types(binding_implements)))
         {
-            to_chat(user, span_notice(I18n.T("You need to hold a focus to bind []!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_need_to_hold_a_focus_to, this)));
             return null;
         }
 
-        user.visible_message(span_cult_bold(I18n.T("You channel the Mansus through your focus, empowering the sealing runes...")),
-            span_cult_bold(I18n.T("[] holds up their eldritch focus on top of [] and begins concentrating...", user, this)));
+        user.visible_message(span_cult_bold(I18n.T(Tx.you_channel_the_mansus_through_your_focu)),
+            span_cult_bold(I18n.T(Tx.holds_up_their_eldritch_focus_on_top, user, this)));
         if (!Dm.truthy(await do_after(user, 6 * SECONDS, this)))
         {
-            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_were_interrupted)));
             return null;
         }
         return TRUE;
@@ -1038,11 +1039,11 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
     // tg: code/modules/antagonists/cult/cult_items.dm:317
     public virtual async DmTask<object> on_wizard_handle(mob_living user = null, object actiontype = null)
     {
-        user.visible_message(span_cult_bold(I18n.T("You begin quickly and nimbly casting the sealing runes.")),
-            span_cult_bold(I18n.T("[] begins tracing anti-light runes on []...", user, this)));
+        user.visible_message(span_cult_bold(I18n.T(Tx.you_begin_quickly_and_nimbly_casting_the)),
+            span_cult_bold(I18n.T(Tx.begins_tracing_anti_light_runes_on, user, this)));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
         {
-            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_were_interrupted)));
             return null;
         }
         return TRUE;
@@ -1054,16 +1055,16 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
         var binding_implements = Dm.list(typeof(obj_item_book_bible));
         if (!Dm.truthy(user.is_holding_item_of_types(binding_implements)))
         {
-            to_chat(user, span_notice(I18n.T("You need to wield a bible to bind []!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_need_to_wield_a_bible_to, this)));
             return null;
         }
 
         string passage = Dm.text("[] []:[]", pick(GLOB.first_names_male), rand(1, 9), rand(1, 25)); // Space Bibles will have Alejandro 9:21 passages, as part of the Very New Testament.
-        user.visible_message(span_cult_bold(I18n.T("You start reading aloud the passage in []...", passage)),
-            span_cult_bold(I18n.T("[] starts reading aloud the passage in []...", user, passage)));
+        user.visible_message(span_cult_bold(I18n.T(Tx.you_start_reading_aloud_the_passage_in, passage)),
+            span_cult_bold(I18n.T(Tx.starts_reading_aloud_the_passage_in, user, passage)));
         if (!Dm.truthy(await do_after(user, 12 * SECONDS, this)))
         {
-            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_were_interrupted)));
             return null;
         }
 
@@ -1077,13 +1078,13 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
         var holup = await tgui_alert(user, "Are you sure you wish to unseal the spirit within?", "Sealed Evil In A Jar", Dm.list("I need the power!", "Maybe not..."));
         if (!Dm.eq(holup, "I need the power!"))
             return;
-        to_chat(user, span_cult_bold(I18n.T("You start focusing on the power of the blade, letting it guide your fingers along the inscribed runes...")));
+        to_chat(user, span_cult_bold(I18n.T(Tx.you_start_focusing_on_the_power_of)));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
         {
-            to_chat(user, span_notice(I18n.T("You were interrupted!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_were_interrupted)));
             return;
         }
-        visible_message(span_danger(I18n.T("[] has unbound []!", user, this)));
+        visible_message(span_danger(I18n.T(Tx.has_unbound, user, this)));
         bound = FALSE;
         foreach (datum_action_cooldown_spell sword_spell in Dm.each<datum_action_cooldown_spell>(path_sword_actions))
             await sword_spell.Grant(trapped_entity);
@@ -1102,7 +1103,7 @@ public partial class obj_item_melee_cultblade_haunted : obj_item_melee_cultblade
     // tg: code/modules/antagonists/cult/cult_items.dm:362
     public virtual async DmTask rebind_blade(mob user = null)
     {
-        visible_message(span_danger(I18n.T("[] has bound []!", user, this)));
+        visible_message(span_danger(I18n.T(Tx.has_bound, user, this)));
         bound = TRUE;
         force -= 5;
         armour_penetration -= 10;

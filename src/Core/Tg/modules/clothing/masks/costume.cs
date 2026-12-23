@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_masks_costume;
 
 namespace Anomaly.Core.Tg;
 
@@ -31,11 +32,11 @@ public partial class obj_item_clothing_mask_kitsune : obj_item_clothing_mask
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(up))
         {
-            Dm.append(ref dot, I18n.T("Use in-hand to wear as a mask!"));
+            Dm.append(ref dot, I18n.T(Tx.use_in_hand_to_wear_as_a));
             return dot;
         }
         else
-            Dm.append(ref dot, I18n.T("Use in-hand to wear as a hat!"));
+            Dm.append(ref dot, I18n.T(Tx.use_in_hand_to_wear_as_a_2));
         return dot;
     }
 

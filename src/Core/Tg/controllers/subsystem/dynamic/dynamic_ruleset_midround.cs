@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_dynamic_dynamic_ruleset_midround;
 
 namespace Anomaly.Core.Tg;
 
@@ -72,7 +73,7 @@ public partial class datum_dynamic_ruleset_midround_spiders : datum_dynamic_rule
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:55
     public virtual async DmTask announce_spiders()
     {
-        priority_announce(I18n.T("Unidentified lifesigns detected coming aboard []. Secure any exterior access, including ducting and ventilation.", station_name()), I18n.T("Lifesign Alert"), ANNOUNCER_ALIENS);
+        priority_announce(I18n.T(Tx.unidentified_lifesigns_detected_coming_a, station_name()), I18n.T(Tx.lifesign_alert), ANNOUNCER_ALIENS);
     }
 
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:58
@@ -122,7 +123,7 @@ public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_rule
         DmList admin_pool = Dm.list(Dm.kv(RULESET_CONFIG_CANCEL, TRUE), Dm.kv(RANDOM_PIRATE_POOL, TRUE));
         foreach (datum_pirate_gang gang in Dm.each<datum_pirate_gang>(default_pirate_pool()))
             admin_pool[gang.name] = gang;
-        object picked = await tgui_input_list(admin, I18n.T("Select a pirate gang"), I18n.T("Pirate Gang Selection"), admin_pool);
+        object picked = await tgui_input_list(admin, I18n.T(Tx.select_a_pirate_gang), I18n.T(Tx.pirate_gang_selection), admin_pool);
         if (!Dm.truthy(picked) || Dm.eq(picked, RULESET_CONFIG_CANCEL))
             return RULESET_CONFIG_CANCEL;
         if (Dm.eq(picked, RANDOM_PIRATE_POOL))
@@ -152,7 +153,7 @@ public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_rule
             payoff = Math.Max(PAYOFF_MIN, FLOOR(Dm.num(account.account_balance) * 0.80f, 1000));
         var threat = await chosen_gang.generate_message(payoff) as datum_comm_message;
         //send message
-        priority_announce(I18n.T("Incoming subspace communication. Secure channel opened at all communication consoles."), I18n.T("Incoming Message"), ((datum_centcom_announcer)SSstation.announcer).get_rand_report_sound());
+        priority_announce(I18n.T(Tx.incoming_subspace_communication_secure_c), I18n.T(Tx.incoming_message), ((datum_centcom_announcer)SSstation.announcer).get_rand_report_sound());
         threat.answer_callback = Dm.@new<datum_callback>(this, nameof(pirates_answered), threat, chosen_gang, payoff, Dm.world.time);
         _addtimer(Dm.@new<datum_callback>(this, nameof(spawn_pirates), threat, chosen_gang), RESPONSE_MAX_TIME, file: "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", line: 139);
         GLOB.communications_controller.send_message(threat, unique: TRUE);
@@ -193,7 +194,7 @@ public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_rule
         if (Dm.truthy(chosen_gang.paid_off))
             return;
 
-        DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T("Do you wish to be considered for a []", span_notice(I18n.T("pirate crew of []?", chosen_gang.name))), check_jobban: ROLE_TRAITOR, alert_pic: typeof(obj_item_claymore_cutlass), role_name_text: I18n.T("pirate crew")) as DmList ?? Dm.list();
+        DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T(Tx.do_you_wish_to_be_considered_for, span_notice(I18n.T(Tx.pirate_crew_of, chosen_gang.name))), check_jobban: ROLE_TRAITOR, alert_pic: typeof(obj_item_claymore_cutlass), role_name_text: I18n.T(Tx.pirate_crew)) as DmList ?? Dm.list();
         shuffle_inplace(candidates);
 
         string template_key = Dm.text("pirate_[]", chosen_gang.ship_template_id);
@@ -229,16 +230,16 @@ public partial class datum_dynamic_ruleset_midround_pirates : datum_dynamic_rule
                 mob spawned_mob = spawner.create_from_ghost(our_candidate as mob_dead_observer) as mob;
                 candidates.Remove(our_candidate);
                 notify_ghosts(
-                    I18n.T("The [] has an object of interest: []!", chosen_gang.ship_name, spawned_mob),
+                    I18n.T(Tx.the_has_an_object_of_interest, chosen_gang.ship_name, spawned_mob),
                     source: spawned_mob,
-                    header: I18n.T("Pirates!"));
+                    header: I18n.T(Tx.pirates));
             }
             else
             {
                 notify_ghosts(
-                    I18n.T("The [] has an object of interest: []!", chosen_gang.ship_name, spawner),
+                    I18n.T(Tx.the_has_an_object_of_interest, chosen_gang.ship_name, spawner),
                     source: spawner,
-                    header: I18n.T("Pirate Spawn Here!"));
+                    header: I18n.T(Tx.pirate_spawn_here));
             }
         }
 
@@ -564,9 +565,9 @@ public partial class datum_dynamic_ruleset_midround_from_living_blob : datum_dyn
     {
         await candidate.add_antag_datum(typeof(datum_antagonist_blob_infection));
         notify_ghosts(
-            I18n.T("[] has become a blob host!", candidate.current.real_name),
+            I18n.T(Tx.has_become_a_blob_host, candidate.current.real_name),
             source: candidate.current,
-            header: I18n.T("So Bulbous..."));
+            header: I18n.T(Tx.so_bulbous));
     }
 }
 
@@ -600,7 +601,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_blob : datum_dyn
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:430
     public override async DmTask false_alarm()
     {
-        priority_announce(I18n.T("Confirmed outbreak of level 5 biohazard aboard []. All personnel must contain the outbreak.", station_name()), I18n.T("Biohazard Alert"), ANNOUNCER_OUTBREAK5);
+        priority_announce(I18n.T(Tx.confirmed_outbreak_of_level_5_biohazard, station_name()), I18n.T(Tx.biohazard_alert), ANNOUNCER_OUTBREAK5);
 
         // Set status displays to biohazard alert even for false alarm
         send_status_display_biohazard_alert();
@@ -634,7 +635,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_xenomorph : datu
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:467
     public virtual async DmTask announce_xenos()
     {
-        priority_announce(I18n.T("Unidentified lifesigns detected coming aboard []. Secure any exterior access, including ducting and ventilation.", station_name()), I18n.T("Lifesign Alert"), ANNOUNCER_ALIENS);
+        priority_announce(I18n.T(Tx.unidentified_lifesigns_detected_coming_a, station_name()), I18n.T(Tx.lifesign_alert), ANNOUNCER_ALIENS);
     }
 
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:470
@@ -709,7 +710,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_blood_worms : da
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:521
     public virtual async DmTask announce_worms()
     {
-        priority_announce(I18n.T("Unidentified lifesigns detected coming aboard []. Secure any exterior access, including ducting and ventilation.", station_name()), I18n.T("Lifesign Alert"), ANNOUNCER_ALIENS);
+        priority_announce(I18n.T(Tx.unidentified_lifesigns_detected_coming_a, station_name()), I18n.T(Tx.lifesign_alert), ANNOUNCER_ALIENS);
     }
 
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:524
@@ -807,7 +808,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_dragon : d
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:584
     public virtual async DmTask announce_space_dragon()
     {
-        priority_announce(I18n.T("A large organic energy flux has been recorded near of [], please stand-by.", station_name()), I18n.T("Lifesign Alert"));
+        priority_announce(I18n.T(Tx.a_large_organic_energy_flux_has_been, station_name()), I18n.T(Tx.lifesign_alert));
     }
 
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:587
@@ -844,7 +845,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone : 
         DmList admin_pool = Dm.list(Dm.kv(RULESET_CONFIG_CANCEL, TRUE), Dm.kv(RANDOM_CLONE_TARGET, TRUE));
         foreach (mob_living_carbon_human target in Dm.each_cast<mob_living_carbon_human>(find_clone_candidates()))
             admin_pool[Dm.text("[], the []", target.real_name, target.mind.assigned_role.title)] = target;
-        object picked = await tgui_input_list(admin, I18n.T("Select a crewmember to clone"), I18n.T("Clone Target"), admin_pool);
+        object picked = await tgui_input_list(admin, I18n.T(Tx.select_a_crewmember_to_clone), I18n.T(Tx.clone_target), admin_pool);
         if (!Dm.truthy(picked) || Dm.eq(picked, RULESET_CONFIG_CANCEL))
             return RULESET_CONFIG_CANCEL;
         if (!Dm.eq(picked, RANDOM_CLONE_TARGET))
@@ -859,7 +860,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_paradox_clone : 
         if (original == null)
             return Dm.list();
         clone_target_ref = WEAKREF(original) as datum_weakref;
-        candidate_role = I18n.T("clone of [] ([])", original.real_name, original.mind.assigned_role.title);
+        candidate_role = I18n.T(Tx.clone_of, original.real_name, original.mind.assigned_role.title);
         return await base.collect_candidates();
     }
 
@@ -972,13 +973,13 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives : datu
             RANDOM_BACKSTORY,
             RULESET_CONFIG_CANCEL);
 
-        object picked_fugitive_backstory = await tgui_input_list(admin, I18n.T("Select a fugitive backstory"), I18n.T("Fugitive Backstory"), fugitive_backstories);
+        object picked_fugitive_backstory = await tgui_input_list(admin, I18n.T(Tx.select_a_fugitive_backstory), I18n.T(Tx.fugitive_backstory), fugitive_backstories);
         if (!Dm.truthy(picked_fugitive_backstory) || Dm.eq(picked_fugitive_backstory, RULESET_CONFIG_CANCEL))
             return RULESET_CONFIG_CANCEL;
         if (!Dm.eq(picked_fugitive_backstory, RANDOM_BACKSTORY))
             fugitive_backstory = picked_fugitive_backstory;
 
-        object picked_hunter_backstory = await tgui_input_list(admin, I18n.T("Select a hunter backstory"), I18n.T("Hunter Backstory"), hunter_backstories);
+        object picked_hunter_backstory = await tgui_input_list(admin, I18n.T(Tx.select_a_hunter_backstory), I18n.T(Tx.hunter_backstory), hunter_backstories);
         if (!Dm.truthy(picked_hunter_backstory) || Dm.eq(picked_hunter_backstory, RULESET_CONFIG_CANCEL))
             return RULESET_CONFIG_CANCEL;
         if (!Dm.eq(picked_hunter_backstory, RANDOM_BACKSTORY))
@@ -1084,7 +1085,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives : datu
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:986
     public virtual async DmTask spawn_hunters()
     {
-        DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T("Do you wish to be considered for a group of []?", span_notice(Dm.str(hunter_backstory))), check_jobban: Dm.list(ROLE_FUGITIVE_HUNTER, ROLE_SYNDICATE), alert_pic: typeof(obj_machinery_sleeper), role_name_text: hunter_backstory) as DmList ?? Dm.list();
+        DmList candidates = await SSpolling.poll_ghost_candidates(I18n.T(Tx.do_you_wish_to_be_considered_for_2, span_notice(Dm.str(hunter_backstory))), check_jobban: Dm.list(ROLE_FUGITIVE_HUNTER, ROLE_SYNDICATE), alert_pic: typeof(obj_machinery_sleeper), role_name_text: hunter_backstory) as DmList ?? Dm.list();
         shuffle_inplace(candidates);
 
         datum_map_template_shuttle_hunter ship = null;
@@ -1126,16 +1127,16 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives : datu
                     mob spawned_mob = spawner.create_from_ghost(our_candidate as mob_dead_observer) as mob;
                     candidates.Remove(our_candidate);
                     notify_ghosts(
-                        I18n.T("[] has awoken: []!", spawner.prompt_name, spawned_mob),
+                        I18n.T(Tx.has_awoken, spawner.prompt_name, spawned_mob),
                         source: spawned_mob,
-                        header: I18n.T("Come look!"));
+                        header: I18n.T(Tx.come_look));
                 }
                 else
                 {
                     notify_ghosts(
-                        I18n.T("[] spawner has been created!", spawner.prompt_name),
+                        I18n.T(Tx.spawner_has_been_created, spawner.prompt_name),
                         source: spawner,
-                        header: I18n.T("Spawn Here!"));
+                        header: I18n.T(Tx.spawn_here));
                 }
             }
         }
@@ -1145,42 +1146,42 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_fugitives : datu
         switch (Dm.str(hunter_backstory))
         {
             case HUNTER_PACK_COPS:
-                Dm.append(announcement_text_list, I18n.T("Attention Crew of [], this is the Police. A wanted criminal has been reported taking refuge on your station.", station_name()));
-                Dm.append(announcement_text_list, I18n.T("We have a warrant from the SSC authorities to take them into custody. Officers have been dispatched to your location."));
-                Dm.append(announcement_text_list, I18n.T("We demand your cooperation in bringing this criminal to justice."));
-                announcement_title += I18n.T("Spacepol Command");
+                Dm.append(announcement_text_list, I18n.T(Tx.attention_crew_of_this_is_the_police, station_name()));
+                Dm.append(announcement_text_list, I18n.T(Tx.we_have_a_warrant_from_the_ssc));
+                Dm.append(announcement_text_list, I18n.T(Tx.we_demand_your_cooperation_in_bringing_t));
+                announcement_title += I18n.T(Tx.spacepol_command);
                 break;
             case HUNTER_PACK_RUSSIAN:
-                Dm.append(announcement_text_list, I18n.T("Zdraviya zhelaju, [] crew. We are coming to your station.", station_name()));
-                Dm.append(announcement_text_list, I18n.T("There is a criminal aboard. We will arrest them and return them to the gulag. That's good, yes?"));
-                announcement_title += I18n.T("Russian Freighter");
+                Dm.append(announcement_text_list, I18n.T(Tx.zdraviya_zhelaju_crew_we_are_coming_to, station_name()));
+                Dm.append(announcement_text_list, I18n.T(Tx.there_is_a_criminal_aboard_we_will));
+                announcement_title += I18n.T(Tx.russian_freighter);
                 break;
             case HUNTER_PACK_BOUNTY:
-                Dm.append(announcement_text_list, I18n.T("[]. One of our bounty marks has ended up on your station. We will be arriving to collect shortly.", station_name()));
-                Dm.append(announcement_text_list, I18n.T("Let's make this quick. If you don't want trouble, stay the hell out of our way."));
-                announcement_title += I18n.T("Unregistered Signal");
+                Dm.append(announcement_text_list, I18n.T(Tx.one_of_our_bounty_marks_has_ended, station_name()));
+                Dm.append(announcement_text_list, I18n.T(Tx.lets_make_this_quick_if_you_dont));
+                announcement_title += I18n.T(Tx.unregistered_signal);
                 break;
             case HUNTER_PACK_PSYKER:
-                Dm.append(announcement_text_list, I18n.T("HEY, CAN YOU HEAR US? We're coming to your station. There's a bad guy down there, really bad guy. We need to arrest them."));
-                Dm.append(announcement_text_list, I18n.T("We're also offering fortune telling services out of the front door if you have paying customers."));
-                announcement_title += I18n.T("Fortune-Telling Entertainment Shuttle");
+                Dm.append(announcement_text_list, I18n.T(Tx.hey_can_you_hear_us_were_coming));
+                Dm.append(announcement_text_list, I18n.T(Tx.were_also_offering_fortune_telling_servi));
+                announcement_title += I18n.T(Tx.fortune_telling_entertainment_shuttle);
                 break;
             case HUNTER_PACK_MI13:
-                Dm.append(announcement_text_list, I18n.T("Illegal intrusion detected in the crew monitoring network. Central Command has been informed."));
-                Dm.append(announcement_text_list, I18n.T("Please report any suspicious individuals or behaviour to your local security team."));
-                announcement_title += I18n.T("Nanotrasen Intrusion Countermeasures Electronics");
+                Dm.append(announcement_text_list, I18n.T(Tx.illegal_intrusion_detected_in_the_crew_m));
+                Dm.append(announcement_text_list, I18n.T(Tx.please_report_any_suspicious_individuals));
+                announcement_title += I18n.T(Tx.nanotrasen_intrusion_countermeasures_ele);
                 break;
         }
 
         if (Dm.length(announcement_text_list) == 0)
         {
-            Dm.append(announcement_text_list, I18n.T("Unidentified ship detected near the station."));
+            Dm.append(announcement_text_list, I18n.T(Tx.unidentified_ship_detected_near_the_stat));
             stack_trace(Dm.text("Fugitive hunter announcement was unable to generate an announcement text based on backstory: []", hunter_backstory), "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 1057);
         }
 
         if (announcement_title.Length == 0)
         {
-            announcement_title += I18n.T("Unknown Signal");
+            announcement_title += I18n.T(Tx.unknown_signal);
             stack_trace(Dm.text("Fugitive hunter announcement was unable to generate an announcement title based on backstory: []", hunter_backstory), "code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm", 1061);
         }
 
@@ -1359,8 +1360,8 @@ public partial class datum_dynamic_ruleset_midround_from_living_obsesed : datum_
         var brain = (obj_item_organ_brain)candidate.current.get_organ_by_type(typeof(obj_item_organ_brain));
         await brain.brain_gain_trauma(typeof(datum_brain_trauma_special_obsessed));
         notify_ghosts(
-            I18n.T("[] has developed an obsession with someone!", candidate.current.real_name),
+            I18n.T(Tx.has_developed_an_obsession_with_someone, candidate.current.real_name),
             source: candidate.current,
-            header: I18n.T("Love Can Bloom"));
+            header: I18n.T(Tx.love_can_bloom));
     }
 }

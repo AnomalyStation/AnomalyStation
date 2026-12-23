@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_eldritch_flask;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_reagent_containers_cup_phylactery : obj_item_reage
         atom target = interacting_with;
         if (!(drain_cooldown <= world.time)) // !COOLDOWN_FINISHED(src, drain_cooldown)
         {
-            user.balloon_alert(user, I18n.T("can't steal so fast!"));
+            user.balloon_alert(user, I18n.T(Tx.cant_steal_so_fast));
             return NONE;
         }
         if (target is not mob_living living_target)
@@ -32,27 +33,27 @@ public partial class obj_item_reagent_containers_cup_phylactery : obj_item_reage
         var holder = (datum_reagents)reagents;
         if (holder.total_volume >= holder.maximum_volume)
         {
-            to_chat(user, span_notice(I18n.T("[] is full.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_full, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(living_target.can_block_magic(MAGIC_RESISTANCE_HOLY)))
         {
-            to_chat(user, span_warning(I18n.T("You are unable to draw any blood from []!", living_target)));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_unable_to_draw_any_blood, living_target)));
             drain_cooldown = world.time + 5 * SECONDS; // COOLDOWN_START(src, drain_cooldown, 5 SECONDS)
-            to_chat(living_target, span_warning(I18n.T("You feel a force attempt to steal your blood, but it is repelled!")));
+            to_chat(living_target, span_warning(I18n.T(Tx.you_feel_a_force_attempt_to_steal)));
             return ITEM_INTERACT_BLOCKING;
         }
         float drawn_amount = min(holder.maximum_volume - holder.total_volume, 5);
         if (Dm.truthy(await living_target.transfer_blood_to(this, drawn_amount)))
         {
-            to_chat(user, span_notice(I18n.T("You take a blood sample from [].", living_target)));
-            to_chat(living_target, span_warning(I18n.T("You feel a tiny prick!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_take_a_blood_sample_from, living_target)));
+            to_chat(living_target, span_warning(I18n.T(Tx.you_feel_a_tiny_prick)));
             drain_cooldown = world.time + 5 * SECONDS; // COOLDOWN_START(src, drain_cooldown, 5 SECONDS)
             playsound(this, Dm.resource("sound/effects/chemistry/catalyst.ogg"), 20, TRUE, extrarange: SILENCED_SOUND_EXTRARANGE, falloff_exponent: 10);
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("You are unable to draw any blood from []!", living_target)));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_unable_to_draw_any_blood, living_target)));
         }
         return ITEM_INTERACT_SUCCESS;
     }

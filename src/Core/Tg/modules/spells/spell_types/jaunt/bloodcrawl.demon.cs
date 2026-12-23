@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_jaunt_bloodcrawl_demon;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,15 +26,15 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demo
             return result;
         if (!IS_UNCONSCIOUS_OR_CRIT(victim))
         {
-            tile.visible_message(span_warning(I18n.T("[] kicks free of [] just before entering it!", victim, blood)),
-                blind_message: span_notice(I18n.T("You hear splashing and struggling.")));
+            tile.visible_message(span_warning(I18n.T(Tx.kicks_free_of_just_before_entering_it, victim, blood)),
+                blind_message: span_notice(I18n.T(Tx.you_hear_splashing_and_struggling)));
             return FALSE;
         }
         if (Dm.truthy(Dm.bitand(victim.SEND_SIGNAL(COMSIG_LIVING_BLOOD_CRAWL_PRE_CONSUMED, Dm.list(victim, this, jaunter, blood)), COMPONENT_STOP_CONSUMPTION)))
             return FALSE;
         await victim.forceMove(jaunter);
         await victim.emote("scream");
-        tile.visible_message(span_boldwarning(I18n.T("[] drags [] into []!", jaunter, victim, blood)), blind_message: span_notice(I18n.T("You hear a splash.")));
+        tile.visible_message(span_boldwarning(I18n.T(Tx.drags_into, jaunter, victim, blood)), blind_message: span_notice(I18n.T(Tx.you_hear_a_splash)));
         ADD_TRAIT(jaunter, TRAIT_NO_TRANSFORM, REF(this));
         await consume_victim(victim, jaunter);
         REMOVE_TRAIT(jaunter, TRAIT_NO_TRANSFORM, REF(this));
@@ -59,7 +60,7 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demo
             return;
         await lazy_demon.apply_damage(lazy_demon.maxHealth * 0.05f, BRUTE);
         jaunt_damage_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(damage_for_lazy_demon), lazy_demon), 200, TIMER_STOPPABLE);
-        to_chat(lazy_demon, span_warning(I18n.T("You feel your flesh dissolving into the sea of blood. You shouldn't stay in Blood Crawl for too long!")));
+        to_chat(lazy_demon, span_warning(I18n.T(Tx.you_feel_your_flesh_dissolving_into_the)));
     }
 
     /**
@@ -75,7 +76,7 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demo
             playsound(get_turf(jaunter), consume_sound, 50, TRUE);
             if (!Dm.truthy(await do_after(jaunter, 30, victim)))
             {
-                to_chat(jaunter, span_danger(I18n.T("You lose your victim!")));
+                to_chat(jaunter, span_danger(I18n.T(Tx.you_lose_your_victim)));
                 return;
             }
             if (QDELETED(this))
@@ -103,7 +104,7 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demo
             resist_jaunt_damage = TRUE;
             deltimer(jaunt_damage_timer);
         }
-        to_chat(jaunter, span_danger(I18n.T("You begin to feast on []... You can not move while you are doing this.", victim)));
+        to_chat(jaunter, span_danger(I18n.T(Tx.you_begin_to_feast_on_you_can, victim)));
     }
 
     /// Called when a victim is successfully consumed.
@@ -115,7 +116,7 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demo
             resist_jaunt_damage = FALSE;
             jaunt_damage_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(damage_for_lazy_demon), jaunter), 200, TIMER_STOPPABLE);
         }
-        to_chat(jaunter, span_danger(I18n.T("You devour []. Your health is fully restored.", victim)));
+        to_chat(jaunter, span_danger(I18n.T(Tx.you_devour_your_health_is_fully_restored, victim)));
         qdel(victim);
     }
 }
@@ -148,12 +149,12 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demo
 
     // tg: code/modules/spells/spell_types/jaunt/bloodcrawl.dm:311
     public override void on_victim_start_consume(mob_living victim, mob_living jaunter) =>
-        to_chat(jaunter, span_clown(I18n.T("You invite [] to your party! You can not move while you are doing this.", victim)));
+        to_chat(jaunter, span_clown(I18n.T(Tx.you_invite_to_your_party_you_can, victim)));
 
     // tg: code/modules/spells/spell_types/jaunt/bloodcrawl.dm:314
     public override void on_victim_consumed(mob_living victim, mob_living jaunter)
     {
-        to_chat(jaunter, span_clown(I18n.T("[] joins your party! Your health is fully restored.", victim)));
+        to_chat(jaunter, span_clown(I18n.T(Tx.joins_your_party_your_health_is_fully, victim)));
         consumed_mobs.Add(victim);
         RegisterSignal(victim, COMSIG_MOB_STATCHANGE, nameof(on_victim_statchange));
         RegisterSignal(victim, COMSIG_QDELETING, nameof(on_victim_deleted));
@@ -178,7 +179,7 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demo
             if (!Dm.truthy(Waiting.NoSleep(friend.revive(ADMIN_HEAL_ALL, force_grab_ghost: TRUE))))
                 continue;
             friend.playsound_local(release_turf, Dm.resource("sound/effects/magic/exit_blood.ogg"), 50, TRUE, -1);
-            to_chat(friend, span_clown(I18n.T("You leave []'s warm embrace, and feel ready to take on the world.", source)));
+            to_chat(friend, span_clown(I18n.T(Tx.you_leave_s_warm_embrace_and_feel, source)));
         }
     }
 
@@ -197,7 +198,7 @@ public partial class datum_action_cooldown_spell_jaunt_bloodcrawl_slaughter_demo
             return;
         // Someone we've eaten has spontaneously revived; maybe regen coma, maybe a changeling
         Waiting.NoSleep(victim.forceMove(get_turf(victim)));
-        victim.visible_message(span_warning(I18n.T("[] falls out of the air, covered in blood, with a confused look on their face.", victim)));
+        victim.visible_message(span_warning(I18n.T(Tx.falls_out_of_the_air_covered_in, victim)));
         exit_blood_effect(victim);
         consumed_mobs.Remove(victim);
         UnregisterSignal(victim, COMSIG_MOB_STATCHANGE);

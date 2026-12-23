@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_core_usb_cable;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class obj_item_usb_cable : obj_item
         object dot = await base.examine(user, __extra);
 
         if (attached_circuit != null)
-            Dm.append(ref dot, span_notice(I18n.T("It is attached to [].", (object)attached_circuit.shell ?? attached_circuit)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_attached_to, (object)attached_circuit.shell ?? attached_circuit)));
         return dot;
     }
 
@@ -55,7 +56,7 @@ public partial class obj_item_usb_cable : obj_item
 
         if (prob(1))
         {
-            balloon_alert(user, I18n.T("wrong way, god damnit"));
+            balloon_alert(user, I18n.T(Tx.wrong_way_god_damnit));
             return TRUE;
         }
 
@@ -65,7 +66,7 @@ public partial class obj_item_usb_cable : obj_item
         {
             if (attached_circuit == null)
                 throw Dm.CRASH("Producers of COMSIG_USB_CABLE_CONNECTED_TO_CIRCUIT must set attached_circuit", "code/modules/wiremod/core/usb_cable.dm", 54);
-            balloon_alert(user, I18n.T("connected to circuit\nconnect to a port"));
+            balloon_alert(user, I18n.T(Tx.connected_to_circuit_connect_to_a_port));
 
             playsound(this, "sound/machines/pda_button/pda_button1.ogg", 20, TRUE);
 
@@ -75,13 +76,13 @@ public partial class obj_item_usb_cable : obj_item
         if (Dm.truthy(Dm.bitand(signal_result, COMSIG_USB_CABLE_ATTACHED)))
         {
             // Short messages are better to read
-            string connection_description = I18n.T("port");
+            string connection_description = I18n.T(Tx.port);
             if (istype(target, typeof(obj_machinery_computer)))
-                connection_description = I18n.T("computer");
+                connection_description = I18n.T(Tx.computer);
             else if (ismachinery(target))
-                connection_description = I18n.T("machine");
+                connection_description = I18n.T(Tx.machine);
 
-            balloon_alert(user, I18n.T("connected to []", connection_description));
+            balloon_alert(user, I18n.T(Tx.connected_to, connection_description));
             playsound(this, "sound/items/tools/screwdriver2.ogg", 20, TRUE);
 
             return TRUE;
@@ -96,7 +97,7 @@ public partial class obj_item_usb_cable : obj_item
     // tg: code/modules/wiremod/core/usb_cable.dm:79
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is wrapping [] around [] neck! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_wrapping_around_neck_it_looks_like, user, this, user.p_their(), user.p_theyre())));
         return OXYLOSS;
     }
 
@@ -148,7 +149,7 @@ public partial class obj_item_usb_cable : obj_item
 
         if (!IN_GIVEN_RANGE(attached_circuit, this, USB_CABLE_MAX_RANGE))
         {
-            balloon_alert_to_viewers(I18n.T("detached, too far away"));
+            balloon_alert_to_viewers(I18n.T(Tx.detached_too_far_away));
             attached_circuit = null;
             return FALSE;
         }

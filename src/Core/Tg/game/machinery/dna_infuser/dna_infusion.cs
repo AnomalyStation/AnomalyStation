@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_dna_infuser_dna_infusion;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class atom_movable : atom
     public virtual object can_infuse(mob feedback_target = null)
     {
         if (feedback_target != null)
-            balloon_alert(feedback_target, I18n.T("no dna!"));
+            balloon_alert(feedback_target, I18n.T(Tx.no_dna));
         return FALSE;
     }
 
@@ -51,7 +52,7 @@ public partial class mob_living : mob
     public override object can_infuse(mob feedback_target = null)
     {
         if (feedback_target != null)
-            balloon_alert(feedback_target, I18n.T("dna too simple!"));
+            balloon_alert(feedback_target, I18n.T(Tx.dna_too_simple));
         return FALSE;
     }
 }
@@ -66,13 +67,13 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (HAS_TRAIT(this, TRAIT_BADDNA))
         {
             if (feedback_target != null)
-                balloon_alert(feedback_target, I18n.T("dna is corrupted!"));
+                balloon_alert(feedback_target, I18n.T(Tx.dna_is_corrupted));
             return FALSE;
         }
         if (!Dm.truthy(can_mutate()))
         {
             if (feedback_target != null)
-                balloon_alert(feedback_target, I18n.T("dna is missing!"));
+                balloon_alert(feedback_target, I18n.T(Tx.dna_is_missing));
             return FALSE;
         }
         return TRUE;

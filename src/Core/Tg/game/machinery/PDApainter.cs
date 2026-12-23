@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_PDApainter;
 
 namespace Anomaly.Core.Tg;
 
@@ -157,19 +158,19 @@ public partial class obj_machinery_pdapainter : obj_machinery
 
         if (istype(held_item, typeof(obj_item_modular_computer_pda)))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] PDA", stored_pda != null ? "Swap" : "Insert");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.pda, stored_pda != null ? "Swap" : "Insert");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (isidcard(held_item))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] ID", stored_id_card != null ? "Swap" : "Insert");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.id, stored_id_card != null ? "Swap" : "Insert");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
         object sw = held_item.tool_behaviour;
         if (Dm.eq(sw, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.nchor, Dm.truthy(anchored) ? "Una" : "A");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         else if (Dm.eq(sw, TOOL_WELDER))
@@ -194,12 +195,12 @@ public partial class obj_machinery_pdapainter : obj_machinery
     {
         if (!Dm.truthy(Dm.bitand(machine_stat, BROKEN)) && (Dm.num(atom_integrity) >= Dm.num(max_integrity)))
         {
-            balloon_alert(user, I18n.T("isn't broken!"));
+            balloon_alert(user, I18n.T(Tx.isnt_broken));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
         {
-            balloon_alert(user, I18n.T("not enough fuel!"));
+            balloon_alert(user, I18n.T(Tx.not_enough_fuel));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -208,7 +209,7 @@ public partial class obj_machinery_pdapainter : obj_machinery
 
         await set_machine_stat(Dm.bitand(machine_stat, Dm.bitnot(BROKEN)));
         atom_integrity = max_integrity;
-        balloon_alert(user, I18n.T("repaired"));
+        balloon_alert(user, I18n.T(Tx.repaired));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -255,7 +256,7 @@ public partial class obj_machinery_pdapainter : obj_machinery
         if (stored_pda != null)
         {
             await eject_pda(user);
-            balloon_alert(user, I18n.T("swapped"));
+            balloon_alert(user, I18n.T(Tx.swapped));
         }
 
         stored_pda = new_pda;
@@ -297,9 +298,9 @@ public partial class obj_machinery_pdapainter : obj_machinery
     {
         if (!Dm.truthy(new_id_card.trim_changeable))
         {
-            balloon_alert(user, I18n.T("rejected!"));
+            balloon_alert(user, I18n.T(Tx.rejected));
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 50, TRUE);
-            to_chat(user, span_warning(I18n.T("This ID card does not appear to be compatible with the ID Painter.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_id_card_does_not_appear_to)));
             return FALSE;
         }
 
@@ -311,7 +312,7 @@ public partial class obj_machinery_pdapainter : obj_machinery
         if (stored_id_card != null)
         {
             await eject_id_card(user);
-            balloon_alert(user, I18n.T("swapped"));
+            balloon_alert(user, I18n.T(Tx.swapped));
         }
 
         stored_id_card = new_id_card;
@@ -494,7 +495,7 @@ public partial class obj_machinery_pdapainter : obj_machinery
                 if (Dm.truthy(await SSid_access.apply_trim_to_card(stored_id_card, path, copy_access: FALSE)))
                     return TRUE;
 
-                to_chat(usr, span_warning(I18n.T("The trim you selected could not be added to \\the []. You will need a rarer ID card to imprint that trim data.", stored_id_card)));
+                to_chat(usr, span_warning(I18n.T(Tx.the_trim_you_selected_could_not_be, stored_id_card)));
             }
 
             return TRUE;

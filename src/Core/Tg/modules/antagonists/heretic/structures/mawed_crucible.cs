@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_structures_mawed_crucible;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        break_message = span_warning(I18n.T("[] falls apart with a thud!", this));
+        break_message = span_warning(I18n.T(Tx.falls_apart_with_a_thud, this));
         START_PROCESSING(SSobj, this);
         return dot;
     }
@@ -44,7 +45,7 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
         // Create a spillage if we were destroyed with leftover mass
         if (current_mass != 0)
         {
-            break_message = span_warning(I18n.T("[] falls apart with a thud, spilling shining extract everywhere!", this));
+            break_message = span_warning(I18n.T(Tx.falls_apart_with_a_thud_spilling_shining, this));
             turf our_turf = get_turf(this);
 
             Dm.@new<obj_effect_decal_cleanable_greenglow>(our_turf);
@@ -67,24 +68,24 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
             return dot;
 
         if (current_mass > 0)
-            Dm.append(dot, span_notice(I18n.T("You can refill an eldritch flask with this")));
+            Dm.append(dot, span_notice(I18n.T(Tx.you_can_refill_an_eldritch_flask_with)));
 
         if (current_mass < max_mass)
         {
             float to_fill = max_mass - current_mass;
             Dm.append(dot, span_notice(to_fill == 1
-                ? I18n.T("[] requires <b>[]</b> more organ or bodypart.", this, to_fill)
-                : I18n.T("[] requires <b>[]</b> more organs or bodyparts.", this, to_fill)));
+                ? I18n.T(Tx.requires_more_organ_or_bodypart, this, to_fill)
+                : I18n.T(Tx.requires_more_organs_or_bodyparts, this, to_fill)));
         }
         else
         {
-            Dm.append(dot, span_boldnotice(I18n.T("[] is bubbling to the brim with viscous liquid, and is ready to use.", this)));
+            Dm.append(dot, span_boldnotice(I18n.T(Tx.is_bubbling_to_the_brim_with_viscous, this)));
         }
 
         Dm.append(dot, span_notice(Dm.truthy(anchored)
-            ? I18n.T("You can <b>unanchor and move</b> [] with a <b>Codex Cicatrix</b> or <b>Mansus Grasp</b>.", this)
-            : I18n.T("You can <b>anchor in place</b> [] with a <b>Codex Cicatrix</b> or <b>Mansus Grasp</b>.", this)));
-        Dm.append(dot, span_info(I18n.T("The following potions can be brewed:")));
+            ? I18n.T(Tx.you_can_unanchor_and_move_with_a, this)
+            : I18n.T(Tx.you_can_anchor_in_place_with_a, this)));
+        Dm.append(dot, span_info(I18n.T(Tx.the_following_potions_can_be_brewed)));
         foreach (Type potion in Dm.each<Type>(subtypesof(typeof(obj_item_eldritch_potion))))
         {
             string potion_string = span_info("\tThe " + Dm.initial(potion, (obj_item_eldritch_potion p) => p.name) + " - " + Dm.initial(potion, (obj_item_eldritch_potion p) => p.crucible_tip));
@@ -97,7 +98,7 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
     public override object examine_status(mob user = null)
     {
         if (IS_HERETIC_OR_MONSTER(user) || isobserver(user))
-            return span_notice(I18n.T("It's at <b>[]%</b> stability.", round(Dm.num(atom_integrity) * 100 / Dm.num(max_integrity))));
+            return span_notice(I18n.T(Tx.its_at_stability, round(Dm.num(atom_integrity) * 100 / Dm.num(max_integrity))));
         return base.examine_status(user);
     }
 
@@ -112,26 +113,26 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
         {
             playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 30, TRUE, ignore_walls: FALSE);
             await set_anchored(!Dm.truthy(anchored) ? TRUE : FALSE);
-            balloon_alert(user, Dm.truthy(anchored) ? I18n.T("anchored") : I18n.T("unanchored"));
+            balloon_alert(user, Dm.truthy(anchored) ? I18n.T(Tx.anchored) : I18n.T(Tx.unanchored));
             return ITEM_INTERACT_SUCCESS;
         }
         if (tool is obj_item_reagent_containers_cup_beaker_eldritch to_fill)
         {
             if (current_mass < max_mass)
             {
-                balloon_alert(user, I18n.T("not full enough!"));
+                balloon_alert(user, I18n.T(Tx.not_full_enough));
                 return ITEM_INTERACT_SUCCESS;
             }
             var flask_reagents = (datum_reagents)to_fill.reagents;
             if (flask_reagents.total_volume >= flask_reagents.maximum_volume)
             {
-                balloon_alert(user, I18n.T("flask is full!"));
+                balloon_alert(user, I18n.T(Tx.flask_is_full));
                 return ITEM_INTERACT_SUCCESS;
             }
             await flask_reagents.add_reagent(typeof(datum_reagent_eldritch), 50);
             do_item_attack_animation(this, used_item: tool, animation_type: ATTACK_ANIMATION_BLUNT);
             current_mass--;
-            balloon_alert(user, I18n.T("refilled flask"));
+            balloon_alert(user, I18n.T(Tx.refilled_flask));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -139,7 +140,7 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
         {
             if (!Dm.truthy(IS_ORGANIC_LIMB(consumed_part)))
             {
-                balloon_alert(user, I18n.T("not organic!"));
+                balloon_alert(user, I18n.T(Tx.not_organic));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!IS_HERETIC_OR_MONSTER(user))
@@ -157,12 +158,12 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
         {
             if (!Dm.truthy(IS_ORGANIC_ORGAN(consumed_organ)))
             {
-                balloon_alert(user, I18n.T("not organic!"));
+                balloon_alert(user, I18n.T(Tx.not_organic));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (Dm.truthy(Dm.bitand(consumed_organ.organ_flags, ORGAN_VITAL))) // Basically, don't eat organs like brains
             {
-                balloon_alert(user, I18n.T("invalid organ!"));
+                balloon_alert(user, I18n.T(Tx.invalid_organ));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!IS_HERETIC_OR_MONSTER(user))
@@ -198,13 +199,13 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
 
         if (Dm.truthy(in_use))
         {
-            balloon_alert(user, I18n.T("in use!"));
+            balloon_alert(user, I18n.T(Tx.in_use));
             return TRUE;
         }
 
         if (current_mass < max_mass)
         {
-            balloon_alert(user, I18n.T("not full enough!"));
+            balloon_alert(user, I18n.T(Tx.not_full_enough));
             return TRUE;
         }
 
@@ -252,8 +253,8 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
         var spawned_pot = Dm.@new(spawned_type, drop_location()) as obj_item;
 
         playsound(this, Dm.resource("sound/effects/desecration/desecration-02.ogg"), 75, TRUE);
-        visible_message(span_notice(I18n.T("[]'s shining liquid drains into a flask, creating a []!", this, spawned_pot.name)));
-        balloon_alert(user, I18n.T("potion created"));
+        visible_message(span_notice(I18n.T(Tx.s_shining_liquid_drains_into_a_flask, this, spawned_pot.name)));
+        balloon_alert(user, I18n.T(Tx.potion_created));
 
         current_mass = 0;
         update_appearance(UPDATE_ICON_STATE);
@@ -273,7 +274,7 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
         if (user.get_active_hand() is not obj_item_bodypart arm || QDELETED(arm))
             return;
 
-        to_chat(user, span_userdanger(I18n.T("[] grabs your []!", this, arm.plaintext_zone)));
+        to_chat(user, span_userdanger(I18n.T(Tx.grabs_your, this, arm.plaintext_zone)));
         await arm.dismember();
         consume_fuel(consumed: arm);
     }
@@ -288,16 +289,16 @@ public partial class obj_structure_destructible_eldritch_crucible : obj_structur
         if (current_mass >= max_mass)
         {
             if (feeder != null)
-                balloon_alert(feeder, I18n.T("crucible full!"));
+                balloon_alert(feeder, I18n.T(Tx.crucible_full));
             return;
         }
 
         current_mass++;
         playsound(this, Dm.resource("sound/items/eatfood.ogg"), 100, TRUE);
-        visible_message(span_notice(I18n.T("[] devours [] and fills itself with a little bit of liquid!", this, consumed)));
+        visible_message(span_notice(I18n.T(Tx.devours_and_fills_itself_with_a_little, this, consumed)));
 
         if (feeder != null)
-            balloon_alert(feeder, I18n.T("crubile fed ([] / [])", current_mass, max_mass));
+            balloon_alert(feeder, I18n.T(Tx.crubile_fed, current_mass, max_mass));
 
         qdel(consumed);
         update_appearance(UPDATE_ICON_STATE);
@@ -343,7 +344,7 @@ public partial class obj_item_eldritch_potion : obj_item
 
         if (!IS_HERETIC_OR_MONSTER(user))
         {
-            to_chat(user, span_danger(I18n.T("You down some of the liquid from []. The taste causes you to retch, and the glass vanishes.", this)));
+            to_chat(user, span_danger(I18n.T(Tx.you_down_some_of_the_liquid_from, this)));
             if (user.reagents is datum_reagents user_reagents)
                 await user_reagents.add_reagent(typeof(datum_reagent_eldritch), 10);
             ((mob_living_carbon)user).adjust_disgust(50);
@@ -351,7 +352,7 @@ public partial class obj_item_eldritch_potion : obj_item
             return TRUE;
         }
 
-        to_chat(user, span_notice(I18n.T("You drink the viscous liquid from [], causing the glass to dematerialize.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_drink_the_viscous_liquid_from_causin, this)));
         await potion_effect(user);
         qdel(this);
         return TRUE;
@@ -378,7 +379,7 @@ public partial class obj_item_eldritch_potion_crucible_soul : obj_item_eldritch_
     {
         if (Dm.truthy(((mob_living)user).has_status_effect(typeof(datum_status_effect_crucible_soul_cooldown))))
         {
-            balloon_alert(user, I18n.T("on cooldown!"));
+            balloon_alert(user, I18n.T(Tx.on_cooldown));
             return TRUE;
         }
         return await base.attack_self(user, modifiers, __extra);

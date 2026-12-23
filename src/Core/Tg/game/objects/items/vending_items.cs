@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_vending_items;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_item_vending_refill : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("\\improper [] restocking unit", machine_name);
+        name = I18n.T(Tx.restocking_unit, machine_name);
         return dot;
     }
 
@@ -34,7 +35,7 @@ public partial class obj_item_vending_refill : obj_item
         else if (Dm.eq(num, INFINITY))
             Dm.append(ref dot, span_notice("It's full of supplies!"));
         else
-            Dm.append(ref dot, span_notice(I18n.T("It can restock [] item\\s.", num)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_restock_item, num)));
         return dot;
     }
 

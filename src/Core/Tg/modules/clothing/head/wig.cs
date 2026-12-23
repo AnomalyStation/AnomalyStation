@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_wig;
 
 namespace Anomaly.Core.Tg;
 
@@ -83,14 +84,14 @@ public partial class obj_item_clothing_head_wig : obj_item_clothing_head
     [DmParams("user")]
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object new_style = await tgui_input_list(user, I18n.T("Select a hairstyle"), I18n.T("Wig Styling"), Dm.sub(SSaccessories.hairstyles_list, "Bald") as DmList);
-        object newcolor = Dm.truthy(adjustablecolor) ? await tgui_color_picker(usr, "", I18n.T("Choose Color"), color) : null;
+        object new_style = await tgui_input_list(user, I18n.T(Tx.select_a_hairstyle), I18n.T(Tx.wig_styling), Dm.sub(SSaccessories.hairstyles_list, "Bald") as DmList);
+        object newcolor = Dm.truthy(adjustablecolor) ? await tgui_color_picker(usr, "", I18n.T(Tx.choose_color), color) : null;
         if (!Dm.truthy(await user.can_perform_action(this)))
             return null;
         if (Dm.truthy(new_style) && !Dm.eq(new_style, hairstyle))
         {
             hairstyle = Dm.str(new_style);
-            user.visible_message(span_notice(I18n.T("[] changes \\the []'s hairstyle to [].", user, this, new_style)), span_notice(I18n.T("You change \\the []'s hairstyle to [].", this, new_style)));
+            user.visible_message(span_notice(I18n.T(Tx.changes_s_hairstyle_to, user, this, new_style)), span_notice(I18n.T(Tx.you_change_s_hairstyle_to, this, new_style)));
         }
         if (Dm.truthy(newcolor) && !Dm.eq(newcolor, color)) // only update if necessary
             await add_atom_colour(newcolor, FIXED_COLOUR_PRIORITY);
@@ -115,14 +116,14 @@ public partial class obj_item_clothing_head_wig : obj_item_clothing_head
             obj_item_clothing head = target.head as obj_item_clothing;
             if (Dm.truthy(Dm.bitand(head.flags_inv, HIDEHAIR)) && !(head is obj_item_clothing_head_wig))
             {
-                to_chat(user, span_warning(I18n.T("You can't get a good look at [] hair!", target.p_their())));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_get_a_good_look_at, target.p_their())));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
         obj_item_bodypart_head noggin = target.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
         if (noggin == null)
         {
-            to_chat(user, span_warning(I18n.T("[] have no head!", target.p_They())));
+            to_chat(user, span_warning(I18n.T(Tx.have_no_head, target.p_They())));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -142,7 +143,7 @@ public partial class obj_item_clothing_head_wig : obj_item_clothing_head
 
         if (Dm.truthy(selected_hairstyle))
         {
-            to_chat(user, span_notice(I18n.T("You adjust the [] to look just like []'s [].", this, target.name, selected_hairstyle)));
+            to_chat(user, span_notice(I18n.T(Tx.you_adjust_the_to_look_just_like, this, target.name, selected_hairstyle)));
             await add_atom_colour(selected_hairstyle_color, FIXED_COLOUR_PRIORITY);
             hairstyle = Dm.str(selected_hairstyle);
             update_appearance();

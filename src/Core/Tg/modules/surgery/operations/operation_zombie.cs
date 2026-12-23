@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_zombie;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class datum_surgery_operation_limb_bionecrosis : datum_surgery_op
     public override object all_required_strings()
     {
         object dot = base.all_required_strings();
-        Dm.append(ref dot, I18n.T("the limb must have a brain present"));
+        Dm.append(ref dot, I18n.T(Tx.the_limb_must_have_a_brain_present));
         return dot;
     }
 
@@ -34,7 +35,7 @@ public partial class datum_surgery_operation_limb_bionecrosis : datum_surgery_op
     {
         object dot = base.any_required_strings();
         foreach (Type chem in Dm.each_cast<Type>(zombie_chems))
-            Dm.append(ref dot, I18n.T("the patient or tool must contain >1u []", Dm.initial(chem, (datum_reagent o) => o.name)));
+            Dm.append(ref dot, I18n.T(Tx.the_patient_or_tool_must_contain_1u, Dm.initial(chem, (datum_reagent o) => o.name)));
         return dot;
     }
 
@@ -42,7 +43,7 @@ public partial class datum_surgery_operation_limb_bionecrosis : datum_surgery_op
     public override object all_blocked_strings()
     {
         object dot = base.all_blocked_strings();
-        Dm.append(ref dot, I18n.T("the limb must not already have a Romerol tumor"));
+        Dm.append(ref dot, I18n.T(Tx.the_limb_must_not_already_have_a));
         return dot;
     }
 
@@ -77,10 +78,10 @@ public partial class datum_surgery_operation_limb_bionecrosis : datum_surgery_op
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to grow a romerol tumor in []'s brain...", limb.owner)),
-            span_notice(I18n.T("[] begins to tinker with []'s brain...", surgeon, limb.owner)),
-            span_notice(I18n.T("[] begins to perform surgery on []'s brain.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your head pounds with unimaginable pain!")); // Same message as other brain surgeries
+            span_notice(I18n.T(Tx.you_begin_to_grow_a_romerol_tumor, limb.owner)),
+            span_notice(I18n.T(Tx.begins_to_tinker_with_s_brain, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.begins_to_perform_surgery_on_s_brain, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_head_pounds_with_unimaginable_pain)); // Same message as other brain surgeries
     }
 
     // tg: code/modules/surgery/operations/operation_zombie.dm:60
@@ -90,10 +91,10 @@ public partial class datum_surgery_operation_limb_bionecrosis : datum_surgery_op
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You succeed in growing a romerol tumor in []'s brain.", limb.owner)),
-            span_notice(I18n.T("[] successfully grows a romerol tumor in []'s brain!", surgeon, limb.owner)),
-            span_notice(I18n.T("[] completes the surgery on []'s brain.", surgeon, limb.owner)));
-        await display_pain(limb.owner, I18n.T("Your head goes totally numb for a moment, the pain is overwhelming!"));
+            span_notice(I18n.T(Tx.you_succeed_in_growing_a_romerol_tumor, limb.owner)),
+            span_notice(I18n.T(Tx.successfully_grows_a_romerol_tumor_in_s, surgeon, limb.owner)),
+            span_notice(I18n.T(Tx.completes_the_surgery_on_s_brain, surgeon, limb.owner)));
+        await display_pain(limb.owner, I18n.T(Tx.your_head_goes_totally_numb_for_a));
         if (Dm.truthy(Dm.locate<obj_item_organ_zombie_infection>(limb))) // they got another one mid surgery? whatever
             return null;
         var z_infection = Dm.@new<obj_item_organ_zombie_infection>();

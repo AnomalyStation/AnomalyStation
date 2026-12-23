@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_side_knowledge_tier_two;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class datum_heretic_knowledge_painting : datum_heretic_knowledge
             return DmTask<object>.FromResult(TRUE);
         }
 
-        user.balloon_alert(user, I18n.T("no additional atom present!"));
+        user.balloon_alert(user, I18n.T(Tx.no_additional_atom_present));
         return DmTask<object>.FromResult(FALSE);
     }
 }
@@ -87,7 +88,7 @@ public partial class datum_heretic_knowledge_hypnosis_ritual : datum_heretic_kno
 
         if (!has_written_text && has_paper)
         {
-            loc.balloon_alert(user, I18n.T("write your hypnosis on the paper!"));
+            loc.balloon_alert(user, I18n.T(Tx.write_your_hypnosis_on_the_paper));
             return FALSE;
         }
 

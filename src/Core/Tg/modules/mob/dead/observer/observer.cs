@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_dead_observer_observer;
 
 namespace Anomaly.Core.Tg;
 
@@ -433,17 +434,17 @@ public partial class mob_dead_observer : mob_dead
             return null;
         if (!Dm.truthy(mind) || QDELETED(mind.current))
         {
-            to_chat(this, span_warning(I18n.T("You have no body.")));
+            to_chat(this, span_warning(I18n.T(Tx.you_have_no_body)));
             return null;
         }
         if (!Dm.truthy(can_reenter_corpse))
         {
-            to_chat(this, span_warning(I18n.T("You cannot re-enter your body.")));
+            to_chat(this, span_warning(I18n.T(Tx.you_cannot_re_enter_your_body)));
             return null;
         }
         if (Dm.truthy(mind.current.key) && !IS_FAKE_KEY(mind.current.key)) //makes sure we don't accidentally kick any clients
         {
-            to_chat(usr, span_warning(I18n.T("Another consciousness is in your body...It is resisting you.")));
+            to_chat(usr, span_warning(I18n.T(Tx.another_consciousness_is_in_your_body_it)));
             return null;
         }
         // GAP(lead, modules/client/client_procs.cs): client/New's view size datum is a deferred leaf (client_procs.dm:589, the
@@ -453,7 +454,7 @@ public partial class mob_dead_observer : mob_dead
         if (mind.current.stat == DEAD)
         {
             if (lag_switch_measure(DISABLE_DEAD_KEYLOOP) && client.holder == null)
-                to_chat(this, span_warning(I18n.T("To leave your body again use the 'Ghost verb' (in the command bar).")));
+                to_chat(this, span_warning(I18n.T(Tx.to_leave_your_body_again_use_the)));
         }
         mind.current.PossessByPlayer(key);
         mind.current.client.init_verbs();
@@ -518,7 +519,7 @@ public partial class mob_dead_observer : mob_dead
     {
         if (!isobserver(usr))
         {
-            to_chat(usr, span_warning(I18n.T("Not when you're not dead!")));
+            to_chat(usr, span_warning(I18n.T(Tx.not_when_youre_not_dead)));
             return;
         }
         DmList filtered = Dm.list();
@@ -527,7 +528,7 @@ public partial class mob_dead_observer : mob_dead
             if (!Dm.truthy(Dm.bitand(A.area_flags, HIDDEN_AREA)))
                 Dm.append(ref filtered, A);
         }
-        area thearea = await tgui_input_list(usr, I18n.T("Area to jump to"), I18n.T("BOOYEA"), filtered) as area;
+        area thearea = await tgui_input_list(usr, I18n.T(Tx.area_to_jump_to), I18n.T(Tx.booyea), filtered) as area;
 
         if (thearea == null)
             return;
@@ -535,7 +536,7 @@ public partial class mob_dead_observer : mob_dead
         // new mob) stays where it is; tg moves the deleted ghost and the spatial grid's enter_cell CRASHes
         if (!isobserver(usr) || QDELETED(usr))
         {
-            to_chat(usr, span_warning(I18n.T("Not when you're not dead!")));
+            to_chat(usr, span_warning(I18n.T(Tx.not_when_youre_not_dead)));
             return;
         }
 
@@ -545,7 +546,7 @@ public partial class mob_dead_observer : mob_dead
 
         if (!Dm.truthy(L) || !Dm.truthy(length(L)))
         {
-            to_chat(usr, span_warning(I18n.T("No area available.")));
+            to_chat(usr, span_warning(I18n.T(Tx.no_area_available)));
             return;
         }
 
@@ -589,7 +590,7 @@ public partial class mob_dead_observer : mob_dead
         DmList possible_destinations = await SSpoints_of_interest.get_mob_pois() as DmList;
         object target = null;
 
-        target = await tgui_input_list(usr, I18n.T("Please, select a player!"), I18n.T("Jump to Mob"), possible_destinations);
+        target = await tgui_input_list(usr, I18n.T(Tx.please_select_a_player), I18n.T(Tx.jump_to_mob), possible_destinations);
         if (target == null)
             return;
         if (!isobserver(usr))
@@ -607,7 +608,7 @@ public partial class mob_dead_observer : mob_dead
         if (isturf(destination_turf))
             await source_mob.abstract_move(destination_turf);
         else
-            to_chat(source_mob, span_danger(I18n.T("This mob is not located in the game world.")));
+            to_chat(source_mob, span_danger(I18n.T(Tx.this_mob_is_not_located_in_the)));
     }
 
     // tg: code/modules/mob/dead/observer/observer.dm:469  the verb (as dead_tele's)
@@ -626,7 +627,7 @@ public partial class mob_dead_observer : mob_dead
         await DmTask.CompletedTask;
         toggle_ghost_hud_flag(GHOST_VISION);
         update_sight();
-        to_chat(usr, span_boldnotice(Dm.truthy(Dm.bitand(ghost_hud_flags, GHOST_VISION)) ? I18n.T("You now have ghost vision.") : I18n.T("You no longer have ghost vision.")));
+        to_chat(usr, span_boldnotice(Dm.truthy(Dm.bitand(ghost_hud_flags, GHOST_VISION)) ? I18n.T(Tx.you_now_have_ghost_vision) : I18n.T(Tx.you_no_longer_have_ghost_vision)));
     }
 
     // tg: code/modules/mob/dead/observer/observer.dm:514  the verb (as reenter_corpse's): the body does not sleep
@@ -695,7 +696,7 @@ public partial class mob_dead_observer : mob_dead
         await DmTask.CompletedTask;
         if (lag_switch_measure(DISABLE_GHOST_ZOOM_TRAY) && client?.holder == null)
         {
-            to_chat(usr, span_notice(I18n.T("That verb is currently globally disabled.")));
+            to_chat(usr, span_notice(I18n.T(Tx.that_verb_is_currently_globally_disabled)));
             return;
         }
         t_ray_scan(this);
@@ -723,7 +724,7 @@ public partial class mob_dead_observer : mob_dead
         DmList possible_destinations = await SSpoints_of_interest.get_mob_pois() as DmList;
         object target = null;
 
-        target = await tgui_input_list(usr, I18n.T("Please, select a player!"), I18n.T("Jump to Mob"), possible_destinations);
+        target = await tgui_input_list(usr, I18n.T(Tx.please_select_a_player), I18n.T(Tx.jump_to_mob), possible_destinations);
         if (target == null)
             return;
         if (!isobserver(usr))
@@ -878,7 +879,7 @@ public partial class mob_dead_observer : mob_dead
         if (!Dm.truthy(await base._pointed(pointing_at)))
             return FALSE;
 
-        visible_message(span_deadsay(I18n.T("<b>[]</b> points to [].", this, pointing_at)));
+        visible_message(span_deadsay(I18n.T(Tx.points_to, this, pointing_at)));
         return null;
     }
 
@@ -1158,7 +1159,7 @@ public partial class mob_dead_observer : mob_dead
         object dot = null;
         dot = await base.examine(user, __extra);
         if (!Dm.truthy(invisibility))
-            Dm.append(ref dot, I18n.T("It seems extremely obvious."));
+            Dm.append(ref dot, I18n.T(Tx.it_seems_extremely_obvious));
         return dot;
     }
 
@@ -1249,7 +1250,7 @@ public partial class mob_dead_observer : mob_dead
     {
         if (!Dm.truthy(isAdminObserver(user)))
             return await base.examine_more(user);
-        DmList dot = Dm.list(span_notice(I18n.T("<i>You examine [] closer, and note the following...</i>", this)));
+        DmList dot = Dm.list(span_notice(I18n.T(Tx.you_examine_closer_and_note_the_followin, this)));
         dot.Add(Dm.text("	>[]", span_admin(ADMIN_FULLMONTY(this))));
         return dot;
     }

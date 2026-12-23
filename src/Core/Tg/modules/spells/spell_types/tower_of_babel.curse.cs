@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_tower_of_babel_curse;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,7 +19,7 @@ public static partial class GlobalProcs
             return null;
         if (Dm.truthy(to_curse.can_block_magic(MAGIC_RESISTANCE | MAGIC_RESISTANCE_MIND)) || HAS_MIND_TRAIT(to_curse, TRAIT_TOWER_OF_BABEL))
         {
-            to_chat(to_curse, span_notice(I18n.T("You have a strange feeling for a moment, but then it passes.")));
+            to_chat(to_curse, span_notice(I18n.T(Tx.you_have_a_strange_feeling_for_a)));
             return null;
         }
         await to_curse.apply_status_effect(typeof(datum_status_effect_tower_of_babel_magical), INFINITY);

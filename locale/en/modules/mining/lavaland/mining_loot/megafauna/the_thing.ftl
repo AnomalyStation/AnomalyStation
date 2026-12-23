@@ -1,0 +1,14 @@
+pronoun-their-eyes-move-with-machine-pre = %PRONOUN_Their eyes move with machine precision, their expression completely blank.
+target-is-currently-functional = Target is currently functional
+target-is-currently-incapacitated = Target is currently incapacitated
+estimated-organic-inorganic-integrity = Estimated organic/inorganic integrity: { $a1 }
+already-occupied-by-another-digital-enti = Already occupied by another digital entity.
+uplink-is-locked-by-another-digital-enti = Uplink is locked by another digital entity.
+organic-organs-detected-robotic-organs-o = Organic organs detected. Robotic organs only, cannot take over.
+take-control = Take control?
+you-are-already-loaded-into-an-onboard = You are already loaded into an onboard computer!
+target-is-no-longer-near-active-cameras = Target is no longer near active cameras.
+you-arent-in-your-core = You aren't in your core!
+you-are-still-considered-a-silicon-cybor = You are still considered a silicon/cyborg/AI. Follow your laws.
+connection-failure-organics-detected = Connection failure. Organics detected.
+your-core-has-been-rendered-inoperable = Your core has been rendered inoperable...

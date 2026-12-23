@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_immovable_rod_immovable_rod;
 
 namespace Anomaly.Core.Tg;
 
@@ -70,11 +71,11 @@ public partial class obj_effect_immovablerod : obj_effect
 
         if (!Dm.truthy(num_mobs_hit))
         {
-            Dm.append(ref dot, span_notice(I18n.T("So far, this rod has not hit any mobs.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.so_far_this_rod_has_not_hit)));
             return dot;
         }
 
-        Dm.append(ref dot, I18n.T("\t<span class='notice'>So far, this rod has hit: \n\t\t[] mobs total, \n\t\t[] of which were sentient, and \n\t\t[] of which were sentient people</span>",
+        Dm.append(ref dot, I18n.T(Tx.so_far_this_rod_has_hit_mobs,
             num_mobs_hit, num_sentient_mobs_hit, num_sentient_people_hit));
         return dot;
     }
@@ -124,7 +125,7 @@ public partial class obj_effect_immovablerod : obj_effect
                 object direction = z_diff > 0 ? UP : DOWN;
                 var target_z_turf = get_step_multiz(this, direction) as turf;
 
-                visible_message(span_danger(I18n.T("[] phases out of reality.", this)));
+                visible_message(span_danger(I18n.T(Tx.phases_out_of_reality, this)));
 
                 if (!Dm.truthy(await do_teleport(this, target_z_turf)))
                 {
@@ -133,7 +134,7 @@ public partial class obj_effect_immovablerod : obj_effect
                     return null;
                 }
 
-                visible_message(span_danger(I18n.T("[] phases into reality.", this)));
+                visible_message(span_danger(I18n.T(Tx.phases_into_reality, this)));
                 GLOB.move_manager.home_onto(this, special_target);
             }
 
@@ -205,7 +206,7 @@ public partial class obj_effect_immovablerod : obj_effect
         if (prob(10))
         {
             playsound(this, "sound/effects/bang.ogg", 50, TRUE);
-            audible_message(span_danger(I18n.T("You hear a CLANG!")));
+            audible_message(span_danger(I18n.T(Tx.you_hear_a_clang)));
         }
 
         if (special_target != null && clong == special_target)
@@ -215,7 +216,7 @@ public partial class obj_effect_immovablerod : obj_effect
         // they ALSO collapse into a singulo.
         if (clong is obj_effect_immovablerod)
         {
-            visible_message(span_danger(I18n.T("[] collides with []! This cannot end well.", this, clong)));
+            visible_message(span_danger(I18n.T(Tx.collides_with_this_cannot_end_well, this, clong)));
             await do_smoke(2, this, get_turf(this));
             var bad_luck = Dm.@new<obj_singularity>(get_turf(this));
             bad_luck.energy = 800;
@@ -266,7 +267,7 @@ public partial class obj_effect_immovablerod : obj_effect
     // tg: code/modules/events/immovable_rod/immovable_rod.dm:204
     public virtual async DmTask penetrate(mob_living smeared_mob = null)
     {
-        smeared_mob.visible_message(span_danger(I18n.T("[] is penetrated by an immovable rod!", smeared_mob)), span_userdanger(I18n.T("The rod penetrates you!")), span_danger(I18n.T("You hear a CLANG!")));
+        smeared_mob.visible_message(span_danger(I18n.T(Tx.is_penetrated_by_an_immovable_rod, smeared_mob)), span_userdanger(I18n.T(Tx.the_rod_penetrates_you)), span_danger(I18n.T(Tx.you_hear_a_clang)));
 
         if (smeared_mob.stat != DEAD)
         {
@@ -279,7 +280,7 @@ public partial class obj_effect_immovablerod : obj_effect
                 if (Dm.truthy(dnd_style_level_up))
                 {
                     transform = (transform as matrix).Scale(1.005f, 1.005f);
-                    name = I18n.T("[] of sentient slaying +[]", Dm.initial(this, (atom p) => p.name), num_sentient_mobs_hit);
+                    name = I18n.T(Tx.of_sentient_slaying, Dm.initial(this, (atom p) => p.name), num_sentient_mobs_hit);
                 }
             }
         }
@@ -323,8 +324,8 @@ public partial class obj_effect_immovablerod : obj_effect
     {
         strongman.client?.give_award(typeof(datum_award_achievement_jobs_feat_of_strength), strongman);
         strongman.visible_message(
-            span_boldwarning(I18n.T("[] suplexes [] into the ground!", strongman, this)),
-            span_warning(I18n.T("As you suplex [] into the ground, your body ripples with power!", this))
+            span_boldwarning(I18n.T(Tx.suplexes_into_the_ground, strongman, this)),
+            span_warning(I18n.T(Tx.as_you_suplex_into_the_ground_your, this))
             );
         sound_to_playing_players("sound/items/handling/lead_pipe/lead_pipe_drop.ogg");
         Dm.@new<obj_structure_festivus_anchored>(drop_location());

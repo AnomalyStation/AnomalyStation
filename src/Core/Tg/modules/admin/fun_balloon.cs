@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_admin_fun_balloon;
 
 namespace Anomaly.Core.Tg;
 
@@ -215,7 +216,7 @@ public partial class obj_effect_fun_balloon_scatter : obj_effect_fun_balloon
             var drop_off = find_safe_turf(z) as turf;
             Dm.@new<obj_effect_temp_visual_gravpush>(get_turf(dispersed_mob));
             await dispersed_mob.forceMove(drop_off);
-            dispersed_mob.balloon_alert(dispersed_mob, I18n.T("pop!"));
+            dispersed_mob.balloon_alert(dispersed_mob, I18n.T(Tx.pop));
         }
     }
 }

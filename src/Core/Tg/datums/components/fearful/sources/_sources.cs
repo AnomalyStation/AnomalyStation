@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_fearful_sources__sources;
 
 namespace Anomaly.Core.Tg;
 
@@ -155,7 +156,7 @@ public partial class datum_terror_handler_simple_source_claustrophobia : datum_t
 
         if (message_cd <= world.time && SPT_PROB(15, seconds_per_tick)) // COOLDOWN_FINISHED(src, message_cd)
         {
-            to_chat(owner, span_warning(I18n.T("You feel trapped! Must escape... can't breathe...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_trapped_must_escape_cant_breath)));
             message_cd = world.time + TERROR_MESSAGE_CD; // COOLDOWN_START(src, message_cd, TERROR_MESSAGE_CD)
         }
 
@@ -210,7 +211,7 @@ public partial class datum_terror_handler_simple_source_clausophobia : datum_ter
 
         if (message_cd <= world.time && SPT_PROB(15, seconds_per_tick)) // COOLDOWN_FINISHED(src, message_cd)
         {
-            to_chat(owner, span_warning(I18n.T("Santa Claus is here! I gotta get out of here!")));
+            to_chat(owner, span_warning(I18n.T(Tx.santa_claus_is_here_i_gotta_get)));
             message_cd = world.time + TERROR_MESSAGE_CD; // COOLDOWN_START(src, message_cd, TERROR_MESSAGE_CD)
         }
 
@@ -240,7 +241,7 @@ public partial class datum_terror_handler_simple_source_monophobia : datum_terro
 
         if (message_cd <= world.time && SPT_PROB(10, seconds_per_tick)) // COOLDOWN_FINISHED(src, message_cd)
         {
-            to_chat(owner, span_warning(I18n.T("You feel terribly lonely...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_terribly_lonely)));
             message_cd = world.time + TERROR_MESSAGE_CD; // COOLDOWN_START(src, message_cd, TERROR_MESSAGE_CD)
         }
 

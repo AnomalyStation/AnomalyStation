@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_implants_implanter;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_item_implanter : obj_item
 
         if (target != user)
         {
-            target.visible_message(span_warning(I18n.T("[] is attempting to implant [].", user, target)));
+            target.visible_message(span_warning(I18n.T(Tx.is_attempting_to_implant, user, target)));
             if (!Dm.truthy(await do_after(user, 5 * SECONDS, target)))
                 return null;
         }
@@ -43,14 +44,14 @@ public partial class obj_item_implanter : obj_item
         if (Dm.truthy(await imp.implant(target, user)))
         {
             if (target == user)
-                to_chat(user, span_notice(I18n.T("You implant yourself.")));
+                to_chat(user, span_notice(I18n.T(Tx.you_implant_yourself)));
             else
-                target.visible_message(span_notice(I18n.T("[] implants [].", user, target)), span_notice(I18n.T("[] implants you.", user)));
+                target.visible_message(span_notice(I18n.T(Tx.implants, user, target)), span_notice(I18n.T(Tx.implants_you, user)));
             imp = null;
             update_appearance();
         }
         else
-            to_chat(user, span_warning(I18n.T("[] fails to implant [].", this, target)));
+            to_chat(user, span_warning(I18n.T(Tx.fails_to_implant, this, target)));
         return null;
     }
 

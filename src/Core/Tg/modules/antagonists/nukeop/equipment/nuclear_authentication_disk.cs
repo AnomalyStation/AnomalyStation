@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nukeop_equipment_nuclear_authentication_disk;
 
 namespace Anomaly.Core.Tg;
 
@@ -80,7 +81,7 @@ public partial class obj_item_disk_nuclear : obj_item_disk
                 if (loneop.weight % 5 == 0 && SSticker.totalPlayers > 1)
                 {
                     if (disk_comfort_level >= 2)
-                        visible_message(span_notice(I18n.T("[] sleeps soundly. Sleep tight, disky.", this)));
+                        visible_message(span_notice(I18n.T(Tx.sleeps_soundly_sleep_tight_disky, this)));
                     message_admins(Dm.text("[] is unsecured in []. The weight of Lone Operative is now [].", this, AREACOORD(new_turf), loneop.weight));
                 }
                 log_game(Dm.text("[] was left unsecured in []. Weight of the Lone Operative event increased to [].", this, loc_name(new_turf), loneop.weight));
@@ -96,7 +97,7 @@ public partial class obj_item_disk_nuclear : obj_item_disk
             return dot;
 
         if (isobserver(user) || HAS_MIND_TRAIT(user, TRAIT_DISK_VERIFIER))
-            dot.Add(span_warning(I18n.T("The serial numbers on [] are incorrect.", this)));
+            dot.Add(span_warning(I18n.T(Tx.the_serial_numbers_on_are_incorrect, this)));
         return dot;
     }
 
@@ -107,8 +108,8 @@ public partial class obj_item_disk_nuclear : obj_item_disk
     public override async DmTask<object> on_accidental_consumption(mob_living_carbon M = null, mob_living_carbon user = null, obj_item source_item = null, float? discover_after = null)
     {
         discover_after ??= TRUE;
-        M.visible_message(span_warning(I18n.T("[] looks like [] just bitten into something important.", M, M.p_theyve())),
-            span_warning(I18n.T("Wait, is this the nuke disk?")));
+        M.visible_message(span_warning(I18n.T(Tx.looks_like_just_bitten_into_something_im, M, M.p_theyve())),
+            span_warning(I18n.T(Tx.wait_is_this_the_nuke_disk)));
 
         return discover_after;
     }
@@ -121,15 +122,15 @@ public partial class obj_item_disk_nuclear : obj_item_disk
 
         if (claymore.nuke_disk != null)
         {
-            to_chat(user, span_notice(I18n.T("Wait... what?")));
+            to_chat(user, span_notice(I18n.T(Tx.wait_what)));
             qdel(claymore.nuke_disk);
             claymore.nuke_disk = null;
             return ITEM_INTERACT_BLOCKING;
         }
 
         user.visible_message(
-            span_warning(I18n.T("[] captures []!", user, this)),
-            span_userdanger(I18n.T("You've got the disk! Defend it with your life!")));
+            span_warning(I18n.T(Tx.captures, user, this)),
+            span_userdanger(I18n.T(Tx.youve_got_the_disk_defend_it_with)));
         await forceMove(claymore);
         claymore.nuke_disk = this;
         return ITEM_INTERACT_SUCCESS;
@@ -138,7 +139,7 @@ public partial class obj_item_disk_nuclear : obj_item_disk
     // tg: code/modules/antagonists/nukeop/equipment/nuclear_authentication_disk.dm:101
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is going delta! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_going_delta_it_looks_like_trying, user, user.p_theyre())));
         playsound(this, "sound/announcer/alarm/nuke_alarm.ogg", 50, -1, TRUE);
         for (int i = 1; i <= 100; i++)
             _addtimer(Dm.@new<datum_callback>(user, nameof(atom.add_atom_colour), i % 2 != 0 ? COLOR_VIBRANT_LIME : COLOR_RED, ADMIN_COLOUR_PRIORITY), i,
@@ -152,7 +153,7 @@ public partial class obj_item_disk_nuclear : obj_item_disk
     public virtual async DmTask manual_suicide(mob_living user = null)
     {
         await user.remove_atom_colour(ADMIN_COLOUR_PRIORITY);
-        user.visible_message(span_suicide(I18n.T("[] is destroyed by the nuclear blast!", user)));
+        user.visible_message(span_suicide(I18n.T(Tx.is_destroyed_by_the_nuclear_blast, user)));
         await user.adjust_oxy_loss(200);
         await user.death(FALSE);
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_jousting;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,7 +64,7 @@ public partial class datum_component_jousting : datum_component
     [SignalHandler]
     public virtual void on_examine(datum source = null, mob user = null, DmList examine_list = null)
     {
-        examine_list.Add(span_notice(I18n.T("It can be used on a vehicle for jousting, dealing potential knockdowns and additional damage.")));
+        examine_list.Add(span_notice(I18n.T(Tx.it_can_be_used_on_a_vehicle)));
     }
 
     // tg: code/datums/components/jousting.dm:64
@@ -123,11 +124,11 @@ public partial class datum_component_jousting : datum_component
         {
             obj_item parent_item = (obj_item)parent;
             object sharp = parent_item.get_sharpness();
-            string msg = I18n.T("[] [] [] [] their []", user, Dm.truthy(sharp) ? I18n.T("impales") : I18n.T("slams into"), target, Dm.truthy(sharp) ? I18n.T("on") : I18n.T("with"), parent);
+            string msg = I18n.T(Tx.their, user, Dm.truthy(sharp) ? I18n.T(Tx.impales) : I18n.T(Tx.slams_into), target, Dm.truthy(sharp) ? I18n.T(Tx.on) : I18n.T(Tx.with), parent);
             Waiting.NoSleep(target.apply_damage(Dm.num(damage_boost_per_tile) * usable_charge, BRUTE, user.zone_selected, 0));
             if (prob(Dm.num(knockdown_chance_per_tile) * usable_charge))
             {
-                msg += I18n.T(" and knocks [] []", target, target.buckled != null ? I18n.T("off of []", target.buckled) : I18n.T("down"));
+                msg += I18n.T(Tx.and_knocks, target, target.buckled != null ? I18n.T(Tx.off_of, target.buckled) : I18n.T(Tx.down));
                 if (target.buckled != null)
                     Waiting.NoSleep(target.buckled.unbuckle_mob(target));
                 Waiting.NoSleep(target.Paralyze(knockdown_time));

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_goliath_goliath;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,7 +74,7 @@ public partial class mob_living_basic_mining_goliath : mob_living_basic_mining
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(saddled))
-            Dm.append(ref dot, span_info(I18n.T("Someone appears to have attached a saddle to this one.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.someone_appears_to_have_attached_a_saddl)));
         return dot;
     }
 

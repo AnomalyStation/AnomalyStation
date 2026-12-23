@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_machinery_food_cart;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,11 +54,11 @@ public partial class obj_machinery_food_cart : obj_machinery
         if (!Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
             if (Dm.truthy(Dm.bitand(cart_griddle.machine_stat, BROKEN)))
-                Dm.append(ref dot, span_warning(I18n.T("The stand's <b>griddle</b> is completely broken!")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.the_stands_griddle_is_completely_broken)));
             else
-                Dm.append(ref dot, span_notice(I18n.T("The stand's <b>griddle</b> is intact.")));
-            Dm.append(ref dot, span_notice(I18n.T("The stand's <b>fridge</b> seems fine."))); //weirdly enough, these fridges don't break
-            Dm.append(ref dot, span_notice(I18n.T("The stand's <b>table</b> seems fine.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.the_stands_griddle_is_intact)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_stands_fridge_seems_fine))); //weirdly enough, these fridges don't break
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_stands_table_seems_fine)));
         }
         return dot;
     }
@@ -67,7 +68,7 @@ public partial class obj_machinery_food_cart : obj_machinery
     {
         if (!Dm.truthy(unpacked))
             return;
-        visible_message(span_notice(I18n.T("[] retracts all of it's unpacked components.", this)));
+        visible_message(span_notice(I18n.T(Tx.retracts_all_of_its_unpacked_components, this)));
         foreach (object o in Dm.each(packed_things))
         {
             obj @object = (obj)o;
@@ -85,10 +86,10 @@ public partial class obj_machinery_food_cart : obj_machinery
             return;
         if (!Dm.truthy(check_setup_place()))
         {
-            to_chat(user, span_warning(I18n.T("There isn't enough room to unpack here! Bad spaces were marked in red.")));
+            to_chat(user, span_warning(I18n.T(Tx.there_isnt_enough_room_to_unpack_here)));
             return;
         }
-        visible_message(span_notice(I18n.T("[] expands into a full stand.", this)));
+        visible_message(span_notice(I18n.T(Tx.expands_into_a_full_stand, this)));
         await set_anchored(TRUE);
         float iteration = 1;
         turf grabbed_turf = get_step(get_turf(this), EAST);
@@ -109,7 +110,7 @@ public partial class obj_machinery_food_cart : obj_machinery
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            to_chat(user, span_warning(I18n.T("[] is completely busted.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_completely_busted, this)));
             return dot;
         }
         obj_item_card_id id_card = ((mob_living)user).get_idcard(hand_first: TRUE) as obj_item_card_id;
@@ -118,10 +119,10 @@ public partial class obj_machinery_food_cart : obj_machinery
             playsound(this, Dm.resource("sound/machines/buzz/buzz-sigh.ogg"), 30, TRUE);
             return dot;
         }
-        to_chat(user, span_notice(I18n.T("You attempt to [] []...", Dm.truthy(unpacked) ? I18n.T("pack up") : I18n.T("unpack"), this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_attempt_to, Dm.truthy(unpacked) ? I18n.T(Tx.pack_up) : I18n.T(Tx.unpack), this)));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
         {
-            to_chat(user, span_warning(I18n.T("Your []packing of [] was interrupted!", Dm.truthy(unpacked) ? "" : "un", this)));
+            to_chat(user, span_warning(I18n.T(Tx.your_packing_of_was_interrupted, Dm.truthy(unpacked) ? "" : "un", this)));
             return dot;
         }
         if (Dm.truthy(unpacked))

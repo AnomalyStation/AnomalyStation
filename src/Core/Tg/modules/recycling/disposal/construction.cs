@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_recycling_disposal_construction;
 
 namespace Anomaly.Core.Tg;
 
@@ -155,7 +156,7 @@ public partial class obj_structure_disposalconstruct : obj_structure
         if (Dm.truthy(anchored))
         {
             await set_anchored(FALSE);
-            to_chat(user, span_notice(I18n.T("You detach the [] from the underfloor.", pipename)));
+            to_chat(user, span_notice(I18n.T(Tx.you_detach_the_from_the_underfloor, pipename)));
         }
         else
         {
@@ -167,14 +168,14 @@ public partial class obj_structure_disposalconstruct : obj_structure
                 obj_item_crowbar held_crowbar = user.is_holding_tool_quality(TOOL_CROWBAR) as obj_item_crowbar;
                 if (held_crowbar == null || !Dm.truthy(await T.crowbar_act(user, held_crowbar)))
                 {
-                    to_chat(user, span_warning(I18n.T("You can only attach the [] if the floor plating is removed!", pipename)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_can_only_attach_the_if_the, pipename)));
                     return TRUE;
                 }
             }
 
             if (!Dm.truthy(ispipe) && iswallturf(T))
             {
-                to_chat(user, span_warning(I18n.T("You can't build []s on walls, only disposal pipes!", pipename)));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_build_s_on_walls_only, pipename)));
                 return TRUE;
             }
 
@@ -192,7 +193,7 @@ public partial class obj_structure_disposalconstruct : obj_structure
                             qdel(CP);
                         else
                         {
-                            to_chat(user, span_warning(I18n.T("There is already a disposal pipe at that location!")));
+                            to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_disposal_pipe_at)));
                             return TRUE;
                         }
                     }
@@ -204,13 +205,13 @@ public partial class obj_structure_disposalconstruct : obj_structure
 
                 if (found_trunk == null)
                 {
-                    to_chat(user, span_warning(I18n.T("The [] requires a trunk underneath it in order to work!", pipename)));
+                    to_chat(user, span_warning(I18n.T(Tx.the_requires_a_trunk_underneath_it_in, pipename)));
                     return TRUE;
                 }
             }
 
             await set_anchored(TRUE);
-            to_chat(user, span_notice(I18n.T("You attach the [] to the underfloor.", pipename)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attach_the_to_the_underfloor, pipename)));
         }
         I.play_tool_sound(this, 100);
         update_appearance();
@@ -227,23 +228,23 @@ public partial class obj_structure_disposalconstruct : obj_structure
             turf T = get_turf(this);
             if (!Dm.truthy(is_pipe()) && (Dm.locate<obj_machinery_disposal>(T) != null || Dm.locate<obj_structure_disposaloutlet>(T) != null))
             {
-                to_chat(user, span_warning(I18n.T("A disposals machine already exists here!")));
+                to_chat(user, span_warning(I18n.T(Tx.a_disposals_machine_already_exists_here)));
                 return TRUE;
             }
 
             if (!Dm.truthy(I.tool_start_check(user, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED)))
                 return TRUE;
 
-            to_chat(user, span_notice(I18n.T("You start welding the [] in place...", pipename)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_welding_the_in_place, pipename)));
             if (Dm.truthy(await I.use_tool(this, user, 8, volume: 50)))
             {
-                to_chat(user, span_notice(I18n.T("The [] has been welded in place.", pipename)));
+                to_chat(user, span_notice(I18n.T(Tx.the_has_been_welded_in_place, pipename)));
                 obj O = Dm.@new(pipe_type, loc, this) as obj;
                 transfer_fingerprints_to(O);
             }
         }
         else
-            to_chat(user, span_warning(I18n.T("You need to attach it to the plating first!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_attach_it_to_the)));
         return TRUE;
     }
 

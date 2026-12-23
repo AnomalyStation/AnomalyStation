@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_boulder_processing_brm;
 
 namespace Anomaly.Core.Tg;
 
@@ -71,19 +72,19 @@ public partial class obj_machinery_brm : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("The small screen reads there are [] available to teleport.", span_boldnotice(I18n.T("[] boulders", SSore_generation.available_boulders.Count)))));
-        Dm.append(ref dot, span_notice(I18n.T("Can collect up to <b>[] boulders</b> at a time.", boulders_processing_max)));
-        Dm.append(ref dot, span_notice(I18n.T("Automatic boulder retrieval can be toggled [] with [].", EXAMINE_HINT(Dm.truthy(toggled_on) ? I18n.T("Off") : I18n.T("On")), EXAMINE_HINT(I18n.T("Right Click")))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_small_screen_reads_there_are_availab, span_boldnotice(I18n.T(Tx.boulders, SSore_generation.available_boulders.Count)))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.can_collect_up_to_boulders_at_a, boulders_processing_max)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.automatic_boulder_retrieval_can_be_toggl, EXAMINE_HINT(Dm.truthy(toggled_on) ? I18n.T(Tx.off) : I18n.T(Tx.on)), EXAMINE_HINT(I18n.T(Tx.right_click)))));
 
         if (Dm.truthy(anchored))
-            Dm.append(ref dot, span_notice(I18n.T("It's [] in place.", EXAMINE_HINT(I18n.T("anchored")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.its_in_place, EXAMINE_HINT(I18n.T(Tx.anchored)))));
         else
-            Dm.append(ref dot, span_warning(I18n.T("It needs to be [] to start operations.", EXAMINE_HINT(I18n.T("anchored")))));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_needs_to_be_to_start_operations, EXAMINE_HINT(I18n.T(Tx.anchored)))));
 
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT(I18n.T("screwed")), Dm.truthy(panel_open) ? I18n.T("closed") : I18n.T("open"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT(I18n.T(Tx.screwed)), Dm.truthy(panel_open) ? I18n.T(Tx.closed) : I18n.T(Tx.open))));
 
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("The whole machine can be [] apart.", EXAMINE_HINT(I18n.T("pried")))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_whole_machine_can_be_apart, EXAMINE_HINT(I18n.T(Tx.pried)))));
         return dot;
     }
 
@@ -167,9 +168,9 @@ public partial class obj_machinery_brm : obj_machinery
 
         object result = await pre_collect_boulder();
         if (Dm.eq(result, TURF_BLOCKED_BY_BOULDER))
-            balloon_alert(user, I18n.T("no space!"));
+            balloon_alert(user, I18n.T(Tx.no_space));
         else if (Dm.truthy(result))
-            balloon_alert(user, I18n.T("teleporting..."));
+            balloon_alert(user, I18n.T(Tx.teleporting));
         manual_teleport_cooldown = world.time + TELEPORTATION_TIME; // COOLDOWN_START (__DEFINES/cooldowns.dm), inline
 
         return TRUE;
@@ -186,12 +187,12 @@ public partial class obj_machinery_brm : obj_machinery
             return FALSE;
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("close panel first!"));
+            balloon_alert(user, I18n.T(Tx.close_panel_first));
             return FALSE;
         }
         if (Dm.truthy(batch_processing))
         {
-            balloon_alert(user, I18n.T("batch still processing!"));
+            balloon_alert(user, I18n.T(Tx.batch_still_processing));
             return FALSE;
         }
         playsound(this, MANUAL_TELEPORT_SOUND, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
@@ -209,9 +210,9 @@ public partial class obj_machinery_brm : obj_machinery
 
         object result = await pre_collect_boulder();
         if (Dm.eq(result, TURF_BLOCKED_BY_BOULDER))
-            balloon_alert(user, I18n.T("no space!"));
+            balloon_alert(user, I18n.T(Tx.no_space));
         else if (Dm.truthy(result))
-            balloon_alert(user, I18n.T("teleporting..."));
+            balloon_alert(user, I18n.T(Tx.teleporting));
 
         manual_teleport_cooldown = world.time + TELEPORTATION_TIME; // COOLDOWN_START (__DEFINES/cooldowns.dm), inline
 
@@ -229,9 +230,9 @@ public partial class obj_machinery_brm : obj_machinery
 
         object result = await pre_collect_boulder();
         if (Dm.eq(result, TURF_BLOCKED_BY_BOULDER))
-            balloon_alert(user, I18n.T("no space!"));
+            balloon_alert(user, I18n.T(Tx.no_space));
         else if (Dm.truthy(result))
-            balloon_alert(user, I18n.T("teleporting..."));
+            balloon_alert(user, I18n.T(Tx.teleporting));
 
         manual_teleport_cooldown = world.time + TELEPORTATION_TIME; // COOLDOWN_START (__DEFINES/cooldowns.dm), inline
 
@@ -246,7 +247,7 @@ public partial class obj_machinery_brm : obj_machinery
             return dot;
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("anchor it first!"));
+            balloon_alert(user, I18n.T(Tx.anchor_it_first));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
         toggle_auto_on(user);
@@ -262,12 +263,12 @@ public partial class obj_machinery_brm : obj_machinery
     {
         if (Dm.truthy(panel_open))
         {
-            balloon_alert(user, I18n.T("close panel first!"));
+            balloon_alert(user, I18n.T(Tx.close_panel_first));
             return;
         }
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("anchor it first!"));
+            balloon_alert(user, I18n.T(Tx.anchor_it_first));
             return;
         }
         if (!Dm.truthy(is_operational) || Dm.truthy(Dm.bitand(machine_stat, BROKEN | NOPOWER)))
@@ -289,7 +290,7 @@ public partial class obj_machinery_brm : obj_machinery
             return dot;
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("unanchored!"));
+            balloon_alert(user, I18n.T(Tx.unanchored));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
@@ -307,7 +308,7 @@ public partial class obj_machinery_brm : obj_machinery
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         if (!Dm.truthy(anchored))
         {
-            balloon_alert(user, I18n.T("unanchored!"));
+            balloon_alert(user, I18n.T(Tx.unanchored));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
@@ -366,7 +367,7 @@ public partial class obj_machinery_brm : obj_machinery
             if (Dm.truthy(feedback))
             {
                 playsound(loc, Dm.resource("sound/machines/synth/synth_no.ogg"), 30, TRUE);
-                balloon_alert_to_viewers(I18n.T("no boulders to collect!"));
+                balloon_alert_to_viewers(I18n.T(Tx.no_boulders_to_collect));
             }
             batch_processing = FALSE;
             return FALSE;
@@ -380,7 +381,7 @@ public partial class obj_machinery_brm : obj_machinery
         await random_boulder.forceMove(drop_location() as atom);
         random_boulder.pixel_x = Dm.rand(-2, 2);
         random_boulder.pixel_y = Dm.rand(-2, 2);
-        balloon_alert_to_viewers(I18n.T("boulder appears!"));
+        balloon_alert_to_viewers(I18n.T(Tx.boulder_appears));
         await use_energy(active_power_usage);
 
         //try again if we have more boulders to work with

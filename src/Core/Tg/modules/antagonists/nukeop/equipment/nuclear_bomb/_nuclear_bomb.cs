@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_nukeop_equipment_nuclear_bomb__nuclear_bomb;
 
 namespace Anomaly.Core.Tg;
 
@@ -66,39 +67,39 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
         switch (deconstruction_state)
         {
             case NUKESTATE_UNSCREWED:
-                dot.Add(span_notice(I18n.T("The front panel has been unscrewed and can be <b>pried open</b>.")));
+                dot.Add(span_notice(I18n.T(Tx.the_front_panel_has_been_unscrewed_and)));
                 break;
             case NUKESTATE_PANEL_REMOVED:
-                dot.Add(span_notice(I18n.T("The inner plate is exposed and can be cut with a <b>welding tool</b>.")));
+                dot.Add(span_notice(I18n.T(Tx.the_inner_plate_is_exposed_and_can)));
                 break;
             case NUKESTATE_WELDED:
-                dot.Add(span_notice(I18n.T("The inner plate has been cut through and can be <b>pried off</b>.")));
+                dot.Add(span_notice(I18n.T(Tx.the_inner_plate_has_been_cut_through)));
                 break;
             case NUKESTATE_CORE_EXPOSED:
-                dot.Add(span_danger(I18n.T("The inner chamber is exposed, revealing [] to the outside!", core)));
-                dot.Add(span_notice(I18n.T("The damaged inner plate covering the inner chamber can be replaced with some <b>iron</b>.")));
+                dot.Add(span_danger(I18n.T(Tx.the_inner_chamber_is_exposed_revealing_t, core)));
+                dot.Add(span_notice(I18n.T(Tx.the_damaged_inner_plate_covering_the_inn)));
                 break;
             case NUKESTATE_CORE_REMOVED:
-                dot.Add(span_notice(I18n.T("The inner chamber is exposed, but is empty.")));
+                dot.Add(span_notice(I18n.T(Tx.the_inner_chamber_is_exposed_but_is)));
                 break;
             case NUKESTATE_INTACT:
-                dot.Add(span_notice(I18n.T("The front panel is secured.")));
+                dot.Add(span_notice(I18n.T(Tx.the_front_panel_is_secured)));
                 break;
         }
 
         switch (get_nuke_state())
         {
             case NUKE_OFF_LOCKED:
-                dot.Add(span_notice(I18n.T("The device is awaiting activation codes.")));
+                dot.Add(span_notice(I18n.T(Tx.the_device_is_awaiting_activation_codes)));
                 break;
             case NUKE_OFF_UNLOCKED:
-                dot.Add(span_notice(I18n.T("The device is set and is ready for arming the detonation countdown.")));
+                dot.Add(span_notice(I18n.T(Tx.the_device_is_set_and_is_ready)));
                 break;
             case NUKE_ON_TIMING:
-                dot.Add(span_danger(I18n.T("There are [] seconds until detonation.", get_time_left())));
+                dot.Add(span_danger(I18n.T(Tx.there_are_seconds_until_detonation, get_time_left())));
                 break;
             case NUKE_ON_EXPLODING:
-                dot.Add(span_bolddanger(I18n.T("It is in the process of exploding. Perhaps reviewing your affairs is in order.")));
+                dot.Add(span_bolddanger(I18n.T(Tx.it_is_in_the_process_of_exploding)));
                 break;
         }
         return dot;
@@ -110,7 +111,7 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
     {
         if (Dm.truthy(inserted_disk.fake))
         {
-            Waiting.NoSleep(say(I18n.T("Authentication failure; disk not recognised.")));
+            Waiting.NoSleep(say(I18n.T(Tx.authentication_failure_disk_not_recognis)));
             return false;
         }
 
@@ -140,17 +141,17 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
             case NUKESTATE_CORE_EXPOSED:
                 if (tool is obj_item_nuke_core_container empty_box)
                 {
-                    to_chat(user, span_notice(I18n.T("You start loading the plutonium core into []...", empty_box)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_start_loading_the_plutonium_core_int, empty_box)));
                     if (!Dm.truthy(await do_after(user, 5 * SECONDS, target: this, cog_icon: null)))
                         return ITEM_INTERACT_BLOCKING;
 
                     if (!Dm.truthy(await empty_box.load(core, user)))
                     {
-                        to_chat(user, span_warning(I18n.T("You fail to load the plutonium core into []. [] has already been used!", empty_box, empty_box)));
+                        to_chat(user, span_warning(I18n.T(Tx.you_fail_to_load_the_plutonium_core, empty_box, empty_box)));
                         return ITEM_INTERACT_BLOCKING;
                     }
 
-                    to_chat(user, span_notice(I18n.T("You load the plutonium core into [].", empty_box)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_load_the_plutonium_core_into, empty_box)));
                     deconstruction_state = NUKESTATE_CORE_REMOVED;
                     update_appearance();
                     core = null;
@@ -162,11 +163,11 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
                     if (!Dm.truthy(tool.tool_start_check(user, amount: 20)))
                         return ITEM_INTERACT_BLOCKING;
 
-                    to_chat(user, span_notice(I18n.T("You begin repairing []'s inner metal plate...", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_begin_repairing_s_inner_metal_plate, this)));
                     if (!Dm.truthy(await tool.use_tool(this, user, 10 * SECONDS, amount: 20)))
                         return ITEM_INTERACT_BLOCKING;
 
-                    to_chat(user, span_notice(I18n.T("You repair []'s inner metal plate. The radiation is contained.", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_repair_s_inner_metal_plate_the, this)));
                     deconstruction_state = NUKESTATE_PANEL_REMOVED;
                     STOP_PROCESSING(SSobj, core);
                     update_appearance();
@@ -178,13 +179,13 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
                 if ((tool as obj_item_nuke_core_container)?.core != null && tool is not obj_item_nuke_core_container_supermatter)
                 {
                     var core_box = (obj_item_nuke_core_container)tool;
-                    to_chat(user, span_notice(I18n.T("You pry open [] and begin placing [] into []'s inner chamber...", core_box, core_box.core, this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_pry_open_and_begin_placing_into, core_box, core_box.core, this)));
                     if (!Dm.truthy(await do_after(user, 15 * SECONDS, this)))
                         return ITEM_INTERACT_BLOCKING;
 
                     await core_box.core.forceMove(this);
                     core = core_box.core;
-                    to_chat(user, span_notice(I18n.T("You place [] into []'s inner chamber.", core_box.core, this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_place_into_s_inner_chamber, core_box.core, this)));
                     deconstruction_state = NUKESTATE_CORE_EXPOSED;
                     update_appearance();
                     core_box.icon_state = Dm.initial(core_box, (obj_item_nuke_core_container c) => c.icon_state);
@@ -194,13 +195,13 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
 
                 if (tool is obj_item_nuke_core && tool is not obj_item_nuke_core_supermatter_sliver)
                 {
-                    to_chat(user, span_notice(I18n.T("You begin placing [] into []'s inner chamber...", tool, this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_begin_placing_into_s_inner_chamber, tool, this)));
                     if (!Dm.truthy(await do_after(user, 6 * SECONDS, this)))
                         return ITEM_INTERACT_BLOCKING;
 
                     await tool.forceMove(this);
                     core = (obj_item_nuke_core)tool;
-                    to_chat(user, span_notice(I18n.T("You place [] into []'s inner chamber.", tool, this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_place_into_s_inner_chamber, tool, this)));
                     deconstruction_state = NUKESTATE_CORE_EXPOSED;
                     update_appearance();
                     return ITEM_INTERACT_SUCCESS;
@@ -217,29 +218,29 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
         switch (deconstruction_state)
         {
             case NUKESTATE_UNSCREWED:
-                to_chat(user, span_notice(I18n.T("You start removing []'s front panel...", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_removing_s_front_panel, this)));
                 if (!Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS, volume: 100)))
                     return ITEM_INTERACT_BLOCKING;
 
-                to_chat(user, span_notice(I18n.T("You remove []'s front panel.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_s_front_panel, this)));
                 deconstruction_state = NUKESTATE_PANEL_REMOVED;
                 update_appearance();
                 return ITEM_INTERACT_SUCCESS;
 
             case NUKESTATE_WELDED:
-                to_chat(user, span_notice(I18n.T("You start prying off []'s inner plate...", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_prying_off_s_inner_plate, this)));
                 if (!Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS, volume: 100)))
                     return ITEM_INTERACT_BLOCKING;
 
                 if (core != null)
                 {
-                    to_chat(user, span_notice(I18n.T("You pry off []'s inner plate. You can see the core's green glow!", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_pry_off_s_inner_plate_you, this)));
                     START_PROCESSING(SSobj, core);
                     deconstruction_state = NUKESTATE_CORE_EXPOSED;
                 }
                 else
                 {
-                    to_chat(user, span_notice(I18n.T("You pry off []'s inner plate. The inner chamber is empty, save for some beer stains.", this)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_pry_off_s_inner_plate_the, this)));
                     deconstruction_state = NUKESTATE_CORE_REMOVED;
                 }
                 update_appearance();
@@ -247,11 +248,11 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
                 return ITEM_INTERACT_SUCCESS;
 
             case NUKESTATE_PANEL_REMOVED:
-                to_chat(user, span_notice(I18n.T("You start levering []'s inner panel back into place...", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_levering_s_inner_panel_back, this)));
                 if (!Dm.truthy(await tool.use_tool(this, user, 3 * SECONDS, volume: 100)))
                     return ITEM_INTERACT_BLOCKING;
 
-                to_chat(user, span_notice(I18n.T("You lever []'s inner panel back into place.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_lever_s_inner_panel_back_into, this)));
                 deconstruction_state = NUKESTATE_UNSCREWED;
                 update_appearance();
                 return ITEM_INTERACT_SUCCESS;
@@ -269,22 +270,22 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
         switch (deconstruction_state)
         {
             case NUKESTATE_INTACT:
-                to_chat(user, span_notice(I18n.T("You start removing []'s front panel's screws...", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_removing_s_front_panels_screws, this)));
                 if (!Dm.truthy(await tool.use_tool(this, user, 6 * SECONDS, volume: 100)))
                     return ITEM_INTERACT_BLOCKING;
 
                 deconstruction_state = NUKESTATE_UNSCREWED;
-                to_chat(user, span_notice(I18n.T("You remove the screws from []'s front panel.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_screws_from_s_front, this)));
                 update_appearance();
                 return ITEM_INTERACT_SUCCESS;
 
             case NUKESTATE_UNSCREWED:
-                to_chat(user, span_notice(I18n.T("You start screwing []'s front panel back in...", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_start_screwing_s_front_panel_back, this)));
                 if (!Dm.truthy(await tool.use_tool(this, user, 8 * SECONDS, volume: 100)))
                     return ITEM_INTERACT_BLOCKING;
 
                 deconstruction_state = NUKESTATE_INTACT;
-                to_chat(user, span_notice(I18n.T("You screw []'s front panel back into place.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_screw_s_front_panel_back_into, this)));
                 deconstruction_state = NUKESTATE_INTACT;
                 update_appearance();
                 return ITEM_INTERACT_SUCCESS;
@@ -302,11 +303,11 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
         if (!Dm.truthy(tool.tool_start_check(user, amount: 1)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You start cutting []'s inner plate...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_cutting_s_inner_plate, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 8 * SECONDS, volume: 100)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You cut []'s inner plate.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_cut_s_inner_plate, this)));
         deconstruction_state = NUKESTATE_WELDED;
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
@@ -317,7 +318,7 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
     {
         if (deconstruction_state != NUKESTATE_CORE_EXPOSED)
             return await base.attack_hand_secondary(user, modifiers);
-        to_chat(user, span_danger(I18n.T("You can't hold [] with your bare hands!", core)));
+        to_chat(user, span_danger(I18n.T(Tx.you_cant_hold_with_your_bare_hands, core)));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 
@@ -686,7 +687,7 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
         if (Dm.truthy(isinspace()) && !Dm.truthy(anchored))
         {
             if (anchorer != null)
-                to_chat(anchorer, span_warning(I18n.T("There is nothing to anchor to!")));
+                to_chat(anchorer, span_warning(I18n.T(Tx.there_is_nothing_to_anchor_to)));
             return;
         }
 
@@ -720,7 +721,7 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
     {
         if (Dm.truthy(safety))
         {
-            to_chat(usr, span_danger(I18n.T("The safety is still on.")));
+            to_chat(usr, span_danger(I18n.T(Tx.the_safety_is_still_on)));
             return;
         }
 
@@ -754,9 +755,9 @@ public partial class obj_machinery_nuclearbomb : obj_machinery
         countdown.start();
         SSsecurity_level.set_level(SEC_LEVEL_DELTA);
         notify_ghosts(
-            I18n.T("A nuclear device has been armed in []!", get_area_name(this)),
+            I18n.T(Tx.a_nuclear_device_has_been_armed_in, get_area_name(this)),
             source: this,
-            header: I18n.T("Nuke Armed"));
+            header: I18n.T(Tx.nuke_armed));
         update_appearance();
     }
 
@@ -992,7 +993,7 @@ public static partial class GlobalProcs
         {
             if (!Dm.truthy(freezer.jones))
             {
-                to_chat(gibbed, span_bolddanger(I18n.T("You hold onto [] as [] goes off. Luckily, as [] is lead-lined, you survive.", freezer, source, freezer)));
+                to_chat(gibbed, span_bolddanger(I18n.T(Tx.you_hold_onto_as_goes_off_luckily, freezer, source, freezer)));
                 freezer.jones = TRUE;
                 return FALSE;
             }
@@ -1001,7 +1002,7 @@ public static partial class GlobalProcs
         if (gibbed.stat == DEAD)
             return FALSE;
 
-        to_chat(gibbed, span_userdanger(I18n.T("You are shredded to atoms by []!", source)));
+        to_chat(gibbed, span_userdanger(I18n.T(Tx.you_are_shredded_to_atoms_by, source)));
         gibbed.investigate_log("has been gibbed by a nuclear blast.", INVESTIGATE_DEATHS);
         await gibbed.gib(DROP_ALL_REMAINS);
         return TRUE;

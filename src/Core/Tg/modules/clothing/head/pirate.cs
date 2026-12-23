@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_pirate;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_item_clothing_head_costume_pirate : obj_item_clothing_h
         if (!Dm.truthy(Dm.bitand(slot_flags, slot)) || isdrone(user))
             return;
         user.grant_language(typeof(datum_language_piratespeak), source: LANGUAGE_HAT);
-        to_chat(user, span_boldnotice(I18n.T("You suddenly know how to speak like a pirate!")));
+        to_chat(user, span_boldnotice(I18n.T(Tx.you_suddenly_know_how_to_speak_like)));
     }
 
     // tg: code/modules/clothing/head/pirate.dm:19
@@ -41,7 +42,7 @@ public partial class obj_item_clothing_head_costume_pirate : obj_item_clothing_h
         if (QDELETED(this)) //This can be called as a part of destroy
             return dot;
         user.remove_language(typeof(datum_language_piratespeak), source: LANGUAGE_HAT);
-        to_chat(user, span_boldnotice(I18n.T("You can no longer speak like a pirate.")));
+        to_chat(user, span_boldnotice(I18n.T(Tx.you_can_no_longer_speak_like_a)));
         return dot;
     }
 }

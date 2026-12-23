@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_engineering_wrench;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_wrench : obj_item
     // tg: code/game/objects/items/tools/engineering/wrench.dm:37
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is beating []self to death with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_beating_self_to_death_with_it, user, user.p_them(), this, user.p_theyre())));
         playsound(loc, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE, -1);
         return BRUTELOSS;
     }
@@ -40,14 +41,14 @@ public partial class obj_item_wrench_medical : obj_item_wrench
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(suicider))
-            Dm.append(ref dot, span_notice(I18n.T("For some reason, it reminds you of [].", suicider)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.for_some_reason_it_reminds_you_of, suicider)));
         return dot;
     }
 
     // tg: code/game/objects/items/tools/engineering/wrench.dm:70
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is praying to the medical wrench to take [] soul. It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_praying_to_the_medical_wrench_to, user, user.p_their(), user.p_theyre())));
         await user.Stun(100, ignore_canstun: TRUE); // Stun stops them from wandering off
         user.set_light_color(COLOR_VERY_SOFT_YELLOW);
         await user.set_light(2);
@@ -95,7 +96,7 @@ public partial class obj_item_wrench_combat : obj_item_wrench
     {
         tool_behaviour = Dm.truthy(active) ? TOOL_WRENCH : Dm.initial(this, (obj_item p) => p.tool_behaviour);
         if (user != null)
-            balloon_alert(user, I18n.T("[] []", name, Dm.truthy(active) ? "active, woe!" : "restrained"));
+            balloon_alert(user, I18n.T(Tx.text, name, Dm.truthy(active) ? "active, woe!" : "restrained"));
         playsound(this, Dm.truthy(active) ? Dm.resource("sound/items/weapons/saberon.ogg") : Dm.resource("sound/items/weapons/saberoff.ogg"), 5, TRUE);
         return COMPONENT_NO_DEFAULT_MESSAGE;
     }

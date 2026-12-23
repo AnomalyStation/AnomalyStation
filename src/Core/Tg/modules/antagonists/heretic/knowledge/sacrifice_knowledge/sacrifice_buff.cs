@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_sacrifice_knowledge_sacrifice_buff;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,14 +52,14 @@ public partial class datum_status_effect_unholy_determination : datum_status_eff
         if (owner.health <= owner.crit_threshold && owner.health >= owner.hardcrit_threshold)
         {
             if (prob(5))
-                to_chat(owner, span_hypnophrase(I18n.T("Your body feels like giving up, but you fight on!")));
+                to_chat(owner, span_hypnophrase(I18n.T(Tx.your_body_feels_like_giving_up_but)));
             healing_amount *= 2;
         }
         // ...But reach hardcrit and you're done. You now die faster.
         if (owner.health < owner.hardcrit_threshold)
         {
             if (prob(5))
-                to_chat(owner, span_big(span_hypnophrase(I18n.T("You can't hold on for much longer..."))));
+                to_chat(owner, span_big(span_hypnophrase(I18n.T(Tx.you_cant_hold_on_for_much_longer))));
             healing_amount *= -0.5f;
         }
 

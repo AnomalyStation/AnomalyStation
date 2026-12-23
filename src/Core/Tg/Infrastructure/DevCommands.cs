@@ -7,6 +7,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_DevCommands;
 
 namespace Anomaly.Core.Tg;
 
@@ -798,7 +799,7 @@ public static class DevCommands
         dragon.riftTimer = -1;
         rift.dragon = dragon;
         Dm.append(ref dragon.rift_list, rift);
-        notify_ghosts(I18n.T("The Space Dragon has opened a rift!"), source: rift, header: I18n.T("Carp Rift Opened"), notify_flags: NOTIFY_CATEGORY_NOFLASH);
+        notify_ghosts(I18n.T(Tx.the_space_dragon_has_opened_a_rift), source: rift, header: I18n.T(Tx.carp_rift_opened), notify_flags: NOTIFY_CATEGORY_NOFLASH);
         return Inv($"{Label(target)}: rift #{rift.dm_id} opened at ({Dm.str(rift.x)},{Dm.str(rift.y)},{Dm.str(rift.z)})");
     }
 

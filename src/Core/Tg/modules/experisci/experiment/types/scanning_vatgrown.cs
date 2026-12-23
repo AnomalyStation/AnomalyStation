@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_scanning_vatgrown;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,6 +25,6 @@ public partial class datum_experiment_scanning_cytology : datum_experiment_scann
     // tg: code/modules/experisci/experiment/types/scanning_vatgrown.dm:8
     public override async DmTask<object> serialize_progress_stage(Type target = null, DmList seen_instances = null)
     {
-        return EXPERIMENT_PROG_INT(I18n.T("Scan samples of \\a vat-grown []", Dm.initial(target, (atom p) => p.name)), seen_instances.len, required_atoms[target]);
+        return EXPERIMENT_PROG_INT(I18n.T(Tx.scan_samples_of_vat_grown, Dm.initial(target, (atom p) => p.name)), seen_instances.len, required_atoms[target]);
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding_prismatic;
 
 namespace Anomaly.Core.Tg;
 
@@ -56,7 +57,7 @@ public partial class obj_item_slimecross_prismatic_rainbow : obj_item_slimecross
     // tg: code/modules/research/xenobiology/crossbreeding/prismatic.dm:117
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object newcolor = await tgui_color_picker(user, I18n.T("Choose the slime color:"), I18n.T("Color change"), paintcolor);
+        object newcolor = await tgui_color_picker(user, I18n.T(Tx.choose_the_slime_color), I18n.T(Tx.color_change), paintcolor);
         if (user.get_active_held_item() != this || IS_UNCONSCIOUS_OR_CRIT(user) || HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
             return null;
         if (!Dm.truthy(newcolor))

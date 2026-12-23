@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_flatpacker;
 
 namespace Anomaly.Core.Tg;
 
@@ -97,17 +98,17 @@ public partial class obj_machinery_flatpacker : obj_machinery
         if (!Dm.truthy(in_range(user, this)) && !isobserver(user))
             return dot;
 
-        Dm.append(ref dot, span_notice(I18n.T("The status display reads:")));
-        Dm.append(ref dot, span_notice(I18n.T("Capable of packing up to <b>Tier []</b>.", max_part_tier)));
-        Dm.append(ref dot, span_notice(I18n.T("Storing up to <b>[]</b> material units.", materials.max_amount)));
-        Dm.append(ref dot, span_notice(I18n.T("Material consumption at <b>[]%</b>.", creation_efficiency * 100)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.capable_of_packing_up_to_tier, max_part_tier)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.storing_up_to_material_units, materials.max_amount)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.material_consumption_at, creation_efficiency * 100)));
 
-        Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "close" : "open")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "close" : "open")));
         if (Dm.truthy(panel_open))
-            Dm.append(ref dot, span_notice(I18n.T("It can be [] apart.", EXAMINE_HINT("pried"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_can_be_apart, EXAMINE_HINT("pried"))));
         if (!QDELETED(inserted_board))
         {
-            Dm.append(ref dot, span_notice(I18n.T("The board can be ejected via [].", EXAMINE_HINT("Ctrl Click"))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_board_can_be_ejected_via, EXAMINE_HINT("Ctrl Click"))));
             if (Dm.truthy(Dm.length(inserted_board.flatpack_components)))
             {
                 DmList to_insert = null;
@@ -121,9 +122,9 @@ public partial class obj_machinery_flatpacker : obj_machinery
                 }
                 if (Dm.truthy(Dm.length(to_insert)))
                 {
-                    Dm.append(ref dot, span_warning(I18n.T("The following components must be inserted by hand before packaging:")));
+                    Dm.append(ref dot, span_warning(I18n.T(Tx.the_following_components_must_be_inserte)));
                     foreach (object component_name in Dm.each(to_insert))
-                        Dm.append(ref dot, span_warning(I18n.T("[]: [].", component_name, to_insert[component_name])));
+                        Dm.append(ref dot, span_warning(I18n.T(Tx.text, component_name, to_insert[component_name])));
                 }
             }
         }
@@ -293,7 +294,7 @@ public partial class obj_machinery_flatpacker : obj_machinery
         {
             if (Dm.truthy(busy))
             {
-                balloon_alert(user, I18n.T("busy!"));
+                balloon_alert(user, I18n.T(Tx.busy));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(attacking_item, this)))
@@ -324,13 +325,13 @@ public partial class obj_machinery_flatpacker : obj_machinery
         {
             if (Dm.eq(get_flatpack_component_count(attacking_item.type), inserted_board.req_components[attacking_item.type]))
             {
-                balloon_alert(user, I18n.T("max count reached!"));
+                balloon_alert(user, I18n.T(Tx.max_count_reached));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(await user.transferItemToLoc(attacking_item, this)))
             {
-                to_chat(user, span_warning(I18n.T("[] is stuck in hand!", attacking_item)));
+                to_chat(user, span_warning(I18n.T(Tx.is_stuck_in_hand, attacking_item)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -457,20 +458,20 @@ public partial class obj_machinery_flatpacker : obj_machinery
                     return dot;
                 if (print_tier > max_part_tier)
                 {
-                    await say(I18n.T("Design too complex."));
+                    await say(I18n.T(Tx.design_too_complex));
                     return dot;
                 }
                 foreach (object component in Dm.each(inserted_board.flatpack_components))
                 {
                     if (!Dm.eq(inserted_board.req_components[component], get_flatpack_component_count(component as Type)))
                     {
-                        await say(I18n.T("Not enough [].", get_flatpack_component_name(component as Type)));
+                        await say(I18n.T(Tx.not_enough, get_flatpack_component_name(component as Type)));
                         return dot;
                     }
                 }
                 if (!await materials.has_materials(needed_mats, creation_efficiency))
                 {
-                    await say(I18n.T("Not enough materials to begin production."));
+                    await say(I18n.T(Tx.not_enough_materials_to_begin_production));
                     return dot;
                 }
                 playsound(this, Dm.resource("sound/items/tools/rped.ogg"), 50, TRUE);
@@ -501,7 +502,7 @@ public partial class obj_machinery_flatpacker : obj_machinery
                 //we use initial(active_power_usage) because higher tier parts will have higher active usage but we have no benefit from it
                 if (!Dm.truthy(await directly_use_energy(ROUND_UP((Dm.num(amount) / MAX_STACK_SIZE) * 0.4f * Dm.initial(GetType(), (obj_machinery m) => m.active_power_usage)))))
                 {
-                    await say(I18n.T("No power to dispense sheets"));
+                    await say(I18n.T(Tx.no_power_to_dispense_sheets));
                     return dot;
                 }
 

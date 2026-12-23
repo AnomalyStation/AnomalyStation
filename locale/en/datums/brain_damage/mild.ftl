@@ -1,0 +1,9 @@
+you-forget-for-a-moment-what-you = You forget for a moment what you were doing.
+you-faint = You faint.
+your-leg-gives-out = Your leg gives out!
+you-drop = You drop { $a1 }!
+you-feel-a-sudden-weakness-in-your = You feel a sudden weakness in your muscles!
+you-have-a-coughing-fit = You have a coughing fit!
+you-cant-stop-coughing = You can't stop coughing!
+you-feel-a-need-to-keep-close = You feel a need to keep { $a1 } close...
+you-feel-more-comfortable-letting-go-of = You feel more comfortable letting go of { $a1 }.

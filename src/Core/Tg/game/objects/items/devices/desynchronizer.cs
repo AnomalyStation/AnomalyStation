@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_desynchronizer;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_desynchronizer : obj_item
     {
         if (world.time < next_use)
         {
-            to_chat(user, span_warning(I18n.T("[] is still recharging.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_still_recharging, this)));
             return null;
         }
         if (!Dm.truthy(sync_holder))
@@ -37,20 +38,20 @@ public partial class obj_item_desynchronizer : obj_item
     {
         object dot = await base.examine(user, __extra);
         if (world.time < next_use)
-            Dm.append(ref dot, span_warning(I18n.T("Time left to recharge: []", DisplayTimeText(next_use - world.time))));
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click to customize the duration. Current duration: [].", DisplayTimeText(duration))));
-        Dm.append(ref dot, span_notice(I18n.T("Can be used again to interrupt the effect early. The recharge time is the same as the time spent in desync.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.time_left_to_recharge, DisplayTimeText(next_use - world.time))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_customize_the_duration_curr, DisplayTimeText(duration))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.can_be_used_again_to_interrupt_the)));
         return dot;
     }
 
     // tg: code/game/objects/items/devices/desynchronizer.dm:42
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        object new_duration = await tgui_input_number(user, I18n.T("Set the duration"), I18n.T("Desynchronizer"), Dm.num(duration) / 10, max_duration, 5);
+        object new_duration = await tgui_input_number(user, I18n.T(Tx.set_the_duration), I18n.T(Tx.desynchronizer), Dm.num(duration) / 10, max_duration, 5);
         if (!Dm.truthy(new_duration) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, NEED_DEXTERITY)))
             return CLICK_ACTION_BLOCKING;
         duration = Dm.num(new_duration);
-        to_chat(user, span_notice(I18n.T("You set the duration to [].", DisplayTimeText(duration))));
+        to_chat(user, span_notice(I18n.T(Tx.you_set_the_duration_to, DisplayTimeText(duration))));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -61,7 +62,7 @@ public partial class obj_item_desynchronizer : obj_item
             return;
         sync_holder = Dm.@new<obj_effect_abstract_sync_holder>(drop_location());
         Dm.@new<obj_effect_temp_visual_desynchronizer>(drop_location());
-        to_chat(user, span_notice(I18n.T("You activate [], desynchronizing yourself from the present. You can still see your surroundings, but you feel eerily dissociated from reality.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_activate_desynchronizing_yourself_fr, this)));
         await user.forceMove(sync_holder);
         last_use = world.time;
         icon_state = "desynchronizer-on";

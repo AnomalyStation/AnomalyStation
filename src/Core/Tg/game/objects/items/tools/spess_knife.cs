@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_spess_knife;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,12 +68,12 @@ public partial class obj_item_spess_knife : obj_item
         if (tool_behaviour == null)
         {
             update_weight_class(WEIGHT_CLASS_TINY);
-            balloon_alert(user, I18n.T("folded"));
+            balloon_alert(user, I18n.T(Tx.folded));
         }
         else
         {
             update_weight_class(WEIGHT_CLASS_SMALL);
-            balloon_alert(user, mistake_occured ? I18n.T("oops! [] out", tool_behaviour) : I18n.T("[] out", tool_behaviour));
+            balloon_alert(user, mistake_occured ? I18n.T(Tx.oops_out, tool_behaviour) : I18n.T(Tx.@out, tool_behaviour));
         }
 
         update_tool_parameters();
@@ -159,9 +160,9 @@ public partial class obj_item_spess_knife : obj_item
         object dot = await base.examine(user, __extra);
 
         if (Dm.truthy(tool_behaviour))
-            Dm.append(ref dot, I18n.T("It has a [] extended out.", tool_behaviour));
+            Dm.append(ref dot, I18n.T(Tx.it_has_a_extended_out, tool_behaviour));
         else
-            Dm.append(ref dot, I18n.T("It's folded."));
+            Dm.append(ref dot, I18n.T(Tx.its_folded));
         return dot;
     }
 

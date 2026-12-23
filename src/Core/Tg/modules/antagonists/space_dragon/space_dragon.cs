@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_space_dragon_space_dragon;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,8 +20,8 @@ public partial class datum_antagonist_space_dragon : datum_antagonist
     public override async DmTask greet()
     {
         await base.greet();
-        to_chat(owner, I18n.T("<b>Through endless time and space we have moved. We do not remember from where we came, we do not know where we will go.  All of space belongs to us.\nIt is an empty void, of which our kind was the apex predator, and there was little to rival our claim to this title.\nBut now, we find intruders spread out amongst our claim, willing to fight our teeth with magics unimaginable, their dens like lights flickering in the depths of space.\nToday, we will snuff out one of those lights.</b>"));
-        to_chat(owner, span_boldwarning(I18n.T("You have five minutes to find a safe location to place down the first rift.  If you take longer than five minutes to place a rift, you will be returned from whence you came.")));
+        to_chat(owner, I18n.T(Tx.through_endless_time_and_space_we_have));
+        to_chat(owner, span_boldwarning(I18n.T(Tx.you_have_five_minutes_to_find_a)));
         await owner.announce_objectives();
         owner.current.playsound_local(get_turf(owner.current) as atom, Dm.resource("sound/effects/magic/demon_attack1.ogg"), 80);
     }
@@ -157,12 +158,12 @@ public partial class datum_antagonist_space_dragon : datum_antagonist
         riftTimer = Math.Min(riftTimer + 1, maxRiftTimer + 1);
         if (riftTimer == (maxRiftTimer - 60))
         {
-            to_chat(owner.current, span_boldwarning(I18n.T("You have a minute left to summon the rift! Get to it!")));
+            to_chat(owner.current, span_boldwarning(I18n.T(Tx.you_have_a_minute_left_to_summon)));
             return;
         }
         if (riftTimer >= maxRiftTimer)
         {
-            to_chat(owner.current, span_boldwarning(I18n.T("You've failed to summon the rift in a timely manner! You're being pulled back from whence you came!")));
+            to_chat(owner.current, span_boldwarning(I18n.T(Tx.youve_failed_to_summon_the_rift_in)));
             await destroy_rifts();
             Dm.output_to(owner.current, sound(Dm.resource("sound/effects/magic/demon_dies.ogg"))); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
             await ((mob_living)owner.current).death(/* gibbed = */ TRUE);
@@ -212,7 +213,7 @@ public partial class datum_antagonist_space_dragon : datum_antagonist
         datum_objective_summon_carp main_objective = Dm.locate<datum_objective_summon_carp>(objectives);
         if (main_objective != null)
             main_objective.completed = TRUE;
-        priority_announce(I18n.T("A large amount of lifeforms have been detected approaching [] at extreme speeds. Remaining crew are advised to evacuate as soon as possible.", station_name()), I18n.T("[] Wildlife Observations", command_name()), has_important_message: TRUE);
+        priority_announce(I18n.T(Tx.a_large_amount_of_lifeforms_have_been, station_name()), I18n.T(Tx.wildlife_observations, command_name()), has_important_message: TRUE);
         sound_to_playing_players(Dm.resource("sound/mobs/non-humanoids/space_dragon/space_dragon_roar.ogg"), volume: 75);
         foreach (obj_structure_carp_rift rift in Dm.each<obj_structure_carp_rift>(rift_list))
         {
@@ -273,7 +274,7 @@ public partial class datum_antagonist_space_dragon : datum_antagonist
         DmList parts = Dm.list();
         datum_objective_summon_carp S = Dm.locate<datum_objective_summon_carp>(objectives);
         if (Dm.truthy(S.check_completion()))
-            Dm.append(parts, I18n.T("<span class='redtext big'>The [] has succeeded! Station space has been reclaimed by the space carp!</span>", name));
+            Dm.append(parts, I18n.T(Tx.the_has_succeeded_station_space_has_been, name));
         Dm.append(parts, printplayer(owner));
         bool objectives_complete = true;
         if (Dm.truthy(objectives.len))
@@ -289,20 +290,20 @@ public partial class datum_antagonist_space_dragon : datum_antagonist
             }
         }
         if (objectives_complete)
-            Dm.append(parts, I18n.T("<span class='greentext big'>The [] was successful!</span>", name));
+            Dm.append(parts, I18n.T(Tx.the_was_successful, name));
         else
-            Dm.append(parts, I18n.T("<span class='redtext big'>The [] has failed!</span>", name));
+            Dm.append(parts, I18n.T(Tx.the_has_failed, name));
 
         if (Dm.truthy(Dm.length(carp)))
         {
-            Dm.append(parts, span_header(I18n.T("<br>The [] was assisted by:", name)));
+            Dm.append(parts, span_header(I18n.T(Tx.the_was_assisted_by, name)));
             Dm.append(parts, "<ul class='playerlist'>");
             DmList players_to_carp_taken = Dm.list();
             foreach (datum_mind carpy in Dm.each<datum_mind>(carp))
                 players_to_carp_taken[carpy.key] = Dm.num(players_to_carp_taken[carpy.key]) + 1;
             string list = "";
             foreach (object carp_user in Dm.each(players_to_carp_taken))
-                list += I18n.T("<li><b>[]</b>, who played <b>[]</b> space carps.</li>", carp_user, players_to_carp_taken[carp_user]);
+                list += I18n.T(Tx.who_played_space_carps, carp_user, players_to_carp_taken[carp_user]);
             Dm.append(parts, list);
             Dm.append(parts, "</ul>");
         }
@@ -326,7 +327,7 @@ public partial class datum_objective_summon_carp : datum_objective
             Dm.append(ref converted_names, possible_area.get_original_area_name());
 
         explanation_text = Dm.initial(this, (datum_objective_summon_carp p) => p.explanation_text);
-        explanation_text = Dm.text("[][]", explanation_text, I18n.T(" Your possible rift locations are: []", english_list(converted_names)));
+        explanation_text = Dm.text("[][]", explanation_text, I18n.T(Tx.your_possible_rift_locations_are, english_list(converted_names)));
     }
 }
 

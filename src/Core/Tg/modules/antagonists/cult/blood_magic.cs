@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_blood_magic;
 
 namespace Anomaly.Core.Tg;
 
@@ -73,9 +74,9 @@ public partial class datum_action_innate_cult_blood_magic : datum_action_innate_
         if (Dm.length(spells) >= limit)
         {
             if (rune)
-                to_chat(owner, span_cult_italic(I18n.T("You cannot store more than [] spells. <b>Pick a spell to remove.</b>", limit)));
+                to_chat(owner, span_cult_italic(I18n.T(Tx.you_cannot_store_more_than_spells_pick, limit)));
             else
-                to_chat(owner, span_cult_bold_italic(I18n.T("<u>You cannot store more than [] spells without an empowering rune! Pick a spell to remove.</u>", RUNELESS_MAX_BLOODCHARGE)));
+                to_chat(owner, span_cult_bold_italic(I18n.T(Tx.you_cannot_store_more_than_spells_withou, RUNELESS_MAX_BLOODCHARGE)));
             object nullify_spell = await tgui_input_list(owner, "Spell to remove", "Current Spells", spells);
             if (nullify_spell == null)
                 return null;
@@ -102,13 +103,13 @@ public partial class datum_action_innate_cult_blood_magic : datum_action_innate_
         if (QDELETED(this) || Dm.truthy(owner.incapacitated) || BS == null
             || (rune && Dm.locate<obj_effect_rune_empower>(range(1, owner)) == null) || Dm.length(spells) >= limit)
             return null;
-        to_chat(owner, span_warning(I18n.T("You begin to carve unnatural symbols into your flesh!")));
+        to_chat(owner, span_warning(I18n.T(Tx.you_begin_to_carve_unnatural_symbols_int)));
         Dm.output_to(owner, sound(Dm.resource("sound/items/weapons/slice.ogg"), 0, 1, 10)); // SEND_SOUND
         if (!Dm.truthy(channeling))
             channeling = TRUE;
         else
         {
-            to_chat(owner, span_cult_italic(I18n.T("You are already invoking blood magic!")));
+            to_chat(owner, span_cult_italic(I18n.T(Tx.you_are_already_invoking_blood_magic)));
             return null;
         }
         float spell_carving_timer = 10 * SECONDS;
@@ -124,7 +125,7 @@ public partial class datum_action_innate_cult_blood_magic : datum_action_innate_
             await new_spell.Grant(owner, this);
             Dm.append(ref spells, new_spell);
             await Positioning();
-            to_chat(owner, span_warning(I18n.T("Your wounds glow with power, you have prepared a [] invocation!", new_spell.name)));
+            to_chat(owner, span_warning(I18n.T(Tx.your_wounds_glow_with_power_you_have, new_spell.name)));
         }
         channeling = FALSE;
         return null;
@@ -175,7 +176,7 @@ public partial class datum_action_innate_cult_blood_spell : datum_action_innate_
         {
             qdel(hand_magic);
             hand_magic = null;
-            to_chat(owner, span_warning(I18n.T("You snuff out the spell, saving it for later.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_snuff_out_the_spell_saving_it)));
             return null;
         }
         hand_magic = Dm.@new(magic_path, owner, this) as obj_item_melee_blood_magic;
@@ -183,10 +184,10 @@ public partial class datum_action_innate_cult_blood_spell : datum_action_innate_
         {
             qdel(hand_magic);
             hand_magic = null;
-            to_chat(owner, span_warning(I18n.T("You have no empty hand for invoking blood magic!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_have_no_empty_hand_for_invoking)));
             return null;
         }
-        to_chat(owner, span_notice(I18n.T("Your wounds glow as you invoke the [].", name)));
+        to_chat(owner, span_notice(I18n.T(Tx.your_wounds_glow_as_you_invoke_the, name)));
         return null;
     }
 
@@ -215,8 +216,8 @@ public partial class datum_action_innate_cult_blood_spell_emp : datum_action_inn
     public override async DmTask<object> Activate()
     {
         await owner.whisper(invocation, language: typeof(datum_language_common), forced: "cult invocation");
-        owner.visible_message(span_warning(I18n.T("[]'s hand flashes a bright blue!", owner)),
-            span_cult_italic(I18n.T("You speak the cursed words, emitting an EMP blast from your hand.")));
+        owner.visible_message(span_warning(I18n.T(Tx.s_hand_flashes_a_bright_blue, owner)),
+            span_cult_italic(I18n.T(Tx.you_speak_the_cursed_words_emitting_an)));
         await empulse(owner, 2, 5, emp_source: this);
         spend_charge(name);
         return null;
@@ -231,14 +232,14 @@ public partial class datum_action_innate_cult_blood_spell_dagger : datum_action_
     {
         turf owner_turf = get_turf(owner);
         await owner.whisper(invocation, language: typeof(datum_language_common), forced: "cult invocation");
-        owner.visible_message(span_warning(I18n.T("[]'s hand glows red for a moment.", owner)),
-            span_cult_italic(I18n.T("Your plea for aid is answered, and light begins to shimmer and take form within your hand!")));
+        owner.visible_message(span_warning(I18n.T(Tx.s_hand_glows_red_for_a_moment, owner)),
+            span_cult_italic(I18n.T(Tx.your_plea_for_aid_is_answered_and)));
         var summoned_blade = Dm.@new(summoned_type, owner_turf) as obj_item;
         if (Dm.truthy(await owner.put_in_hands(summoned_blade)))
-            to_chat(owner, span_warning(I18n.T("A [] appears in your hand!", summoned_blade)));
+            to_chat(owner, span_warning(I18n.T(Tx.a_appears_in_your_hand, summoned_blade)));
         else
-            owner.visible_message(span_warning(I18n.T("A [] appears at []'s feet!", summoned_blade, owner)),
-                span_cult_italic(I18n.T("A [] materializes at your feet.", summoned_blade)));
+            owner.visible_message(span_warning(I18n.T(Tx.a_appears_at_s_feet, summoned_blade, owner)),
+                span_cult_italic(I18n.T(Tx.a_materializes_at_your_feet, summoned_blade)));
         Dm.output_to(owner, sound(Dm.resource("sound/effects/magic.ogg"), FALSE, 0, 25)); // SEND_SOUND
         spend_charge(name);
         return null;
@@ -276,14 +277,14 @@ public partial class datum_action_innate_cult_blood_spell_horror : datum_action_
         human.add_alt_appearance(typeof(datum_atom_hud_alternate_appearance_basic_has_antagonist_cult), "cult_apoc", sparkle_image, NONE);
 
         _addtimer(Dm.@new<datum_callback>(human, "remove_alt_appearance", "cult_apoc", TRUE), 4 * MINUTES, Dm.bitor(TIMER_OVERRIDE, TIMER_UNIQUE), file: "code/modules/antagonists/cult/blood_magic.dm", line: 290);
-        to_chat(clicker, span_cult_bold(I18n.T("[] has been cursed with living nightmares!", human)));
+        to_chat(clicker, span_cult_bold(I18n.T(Tx.has_been_cursed_with_living_nightmares, human)));
 
         charges--;
         await refresh_charges_desc();
         SSblackbox.record_feedback("tally", "cult_spell_invoke", 1, name);
         if (charges <= 0)
         {
-            to_chat(clicker, span_cult(I18n.T("You have exhausted the spell's power!")));
+            to_chat(clicker, span_cult(I18n.T(Tx.you_have_exhausted_the_spells_power)));
             qdel(this);
         }
 
@@ -299,8 +300,8 @@ public partial class datum_action_innate_cult_blood_spell_veiling : datum_action
     {
         if (!Dm.truthy(revealing))
         {
-            owner.visible_message(span_warning(I18n.T("Thin grey dust falls from []'s hand!", owner)),
-                span_cult_italic(I18n.T("You invoke the veiling spell, hiding nearby runes.")));
+            owner.visible_message(span_warning(I18n.T(Tx.thin_grey_dust_falls_from_s_hand, owner)),
+                span_cult_italic(I18n.T(Tx.you_invoke_the_veiling_spell_hiding_near)));
             charges--;
             Dm.output_to(owner, sound(Dm.resource("sound/effects/magic/smoke.ogg"), 0, 1, 25)); // SEND_SOUND
             await owner.whisper(invocation, language: typeof(datum_language_common), forced: "cult invocation");
@@ -322,8 +323,8 @@ public partial class datum_action_innate_cult_blood_spell_veiling : datum_action
         }
         else
         {
-            owner.visible_message(span_warning(I18n.T("A flash of light shines from []'s hand!", owner)),
-                span_cult_italic(I18n.T("You invoke the counterspell, revealing nearby runes.")));
+            owner.visible_message(span_warning(I18n.T(Tx.a_flash_of_light_shines_from_s, owner)),
+                span_cult_italic(I18n.T(Tx.you_invoke_the_counterspell_revealing_ne)));
             charges--;
             await owner.whisper(invocation, language: typeof(datum_language_common), forced: "cult invocation");
             Dm.output_to(owner, sound(Dm.resource("sound/effects/magic/enter_blood.ogg"), 0, 1, 25)); // SEND_SOUND
@@ -497,8 +498,8 @@ public partial class obj_item_melee_blood_magic_stun : obj_item_melee_blood_magi
         if (Dm.truthy(IS_CULTIST(user)) && GET_CULTIST(user) == null)
             effect_coef = 0.2f;
         user.visible_message(
-            span_warning(I18n.T("[] holds up [] hand, which explodes in a flash of red light!", user, user.p_their())),
-            span_cult_italic(I18n.T("You attempt to stun [] with the spell!", target)),
+            span_warning(I18n.T(Tx.holds_up_hand_which_explodes_in_a, user, user.p_their())),
+            span_cult_italic(I18n.T(Tx.you_attempt_to_stun_with_the_spell, target)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         user.mob_light(range: 1.1f, power: 2, color: LIGHT_COLOR_BLOOD_MAGIC, duration: 0.2f * SECONDS);
         uses--;
@@ -518,19 +519,19 @@ public partial class obj_item_melee_blood_magic_stun : obj_item_melee_blood_magi
             target.mob_light(range: 1.5f, power: 2.5f, color: COLOR_HERETIC_GREEN, duration: 0.5f * SECONDS);
             playsound(target, "sound/effects/magic/magic_block_mind.ogg", 150, TRUE); // insanely quiet
 
-            to_chat(user, span_warning(I18n.T("An eldritch force intervenes as you touch [], absorbing most of the effects!", target)));
-            to_chat(target, span_warning(I18n.T("As [] touches you with vile magicks, the Mansus absorbs most of the effects!", user)));
-            target.balloon_alert_to_viewers(I18n.T("absorbed!"));
+            to_chat(user, span_warning(I18n.T(Tx.an_eldritch_force_intervenes_as_you_touc, target)));
+            to_chat(target, span_warning(I18n.T(Tx.as_touches_you_with_vile_magicks_the, user)));
+            target.balloon_alert_to_viewers(I18n.T(Tx.absorbed));
             return await base.cast_spell(target_atom, user);
         }
 
         if (Dm.truthy(target.can_block_magic()))
         {
-            to_chat(user, span_warning(I18n.T("The spell had no effect!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_spell_had_no_effect)));
             return await base.cast_spell(target_atom, user);
         }
 
-        to_chat(user, span_cult_italic(I18n.T("In a brilliant flash of red, [] falls to the ground!", target)));
+        to_chat(user, span_cult_italic(I18n.T(Tx.in_a_brilliant_flash_of_red_falls, target)));
         await target.Paralyze(16 * SECONDS * effect_coef);
         await target.flash_act(1, TRUE);
         if (target is mob_living_silicon silicon_target)
@@ -555,7 +556,7 @@ public partial class obj_item_melee_blood_magic_teleport : obj_item_melee_blood_
         var target = target_atom as mob_living;
         if (target == null || !Dm.truthy(IS_CULTIST(target)))
         {
-            to_chat(user, span_warning(I18n.T("You can only teleport cultists with this spell!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_can_only_teleport_cultists_with_this)));
             return null;
         }
 
@@ -566,13 +567,13 @@ public partial class obj_item_melee_blood_magic_teleport : obj_item_melee_blood_
 
         if (Dm.length(potential_runes) == 0)
         {
-            to_chat(user, span_warning(I18n.T("There are no valid runes to teleport to!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_no_valid_runes_to_teleport)));
             return null;
         }
         turf T = get_turf(this);
         if (Dm.truthy(is_away_level(T.z)))
         {
-            to_chat(user, span_cult_italic(I18n.T("You are not in the right dimension!")));
+            to_chat(user, span_cult_italic(I18n.T(Tx.you_are_not_in_the_right_dimension)));
             return null;
         }
         object input_rune_key = await tgui_input_list(user, "Rune to teleport to", "Teleportation Target", potential_runes); //we know what key they picked
@@ -580,7 +581,7 @@ public partial class obj_item_melee_blood_magic_teleport : obj_item_melee_blood_
             return null;
         if (potential_runes[input_rune_key] == null)
         {
-            to_chat(user, span_warning(I18n.T("You must pick a valid rune!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_pick_a_valid_rune)));
             return null;
         }
         var actual_selected_rune = potential_runes[input_rune_key] as obj_effect_rune_teleport; //what rune does that key correspond to?
@@ -589,7 +590,7 @@ public partial class obj_item_melee_blood_magic_teleport : obj_item_melee_blood_
         turf dest = get_turf(actual_selected_rune);
         if (Dm.truthy(await dest.is_blocked_turf(TRUE)))
         {
-            to_chat(user, span_warning(I18n.T("The target rune is blocked. You cannot teleport there.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_target_rune_is_blocked_you_cannot)));
             return null;
         }
         uses--;
@@ -597,13 +598,13 @@ public partial class obj_item_melee_blood_magic_teleport : obj_item_melee_blood_
         if (Dm.truthy(await do_teleport(target, dest, channel: TELEPORT_CHANNEL_CULT)))
         {
             origin.visible_message(
-                span_warning(I18n.T("Dust flows from []'s hand, and [] disappear[] with a sharp crack!", user, user.p_they(), user.p_s())),
-                span_cult_italic(I18n.T("You speak the words of the talisman and find yourself somewhere else!")),
-                span_hear(I18n.T("You hear a sharp crack.")));
+                span_warning(I18n.T(Tx.dust_flows_from_s_hand_and_disappear, user, user.p_they(), user.p_s())),
+                span_cult_italic(I18n.T(Tx.you_speak_the_words_of_the_talisman)),
+                span_hear(I18n.T(Tx.you_hear_a_sharp_crack)));
             dest.visible_message(
-                span_warning(I18n.T("There is a boom of outrushing air as something appears above the rune!")),
+                span_warning(I18n.T(Tx.there_is_a_boom_of_outrushing_air)),
                 null,
-                span_hear(I18n.T("You hear a boom.")));
+                span_hear(I18n.T(Tx.you_hear_a_boom)));
             playsound(origin, SFX_PORTAL_ENTER, 50, TRUE, SILENCED_SOUND_EXTRARANGE);
             playsound(dest, SFX_PORTAL_ENTER, 50, TRUE, SILENCED_SOUND_EXTRARANGE);
         }
@@ -623,7 +624,7 @@ public partial class obj_item_melee_blood_magic_shackles : obj_item_melee_blood_
             return null;
         if (!Dm.truthy(C.canBeHandcuffed()))
         {
-            user.visible_message(span_cult_italic(I18n.T("This victim doesn't have enough arms to complete the restraint!")));
+            user.visible_message(span_cult_italic(I18n.T(Tx.this_victim_doesnt_have_enough_arms_to)));
             return null;
         }
         await CuffAttack(C, user);
@@ -636,26 +637,26 @@ public partial class obj_item_melee_blood_magic_shackles : obj_item_melee_blood_
         if (!Dm.truthy(C.handcuffed))
         {
             playsound(loc as atom, "sound/items/weapons/cablecuff.ogg", 30, TRUE, -2);
-            C.visible_message(span_danger(I18n.T("[] begins restraining [] with dark magic!", user, C)),
-                span_userdanger(I18n.T("[] begins shaping dark magic shackles around your wrists!", user)));
+            C.visible_message(span_danger(I18n.T(Tx.begins_restraining_with_dark_magic, user, C)),
+                span_userdanger(I18n.T(Tx.begins_shaping_dark_magic_shackles_aroun, user)));
             if (Dm.truthy(await do_after(user, 3 * SECONDS, C)))
             {
                 if (!Dm.truthy(C.handcuffed))
                 {
                     await C.equip_to_slot_or_del(Dm.@new<obj_item_restraints_handcuffs_cult>(), ITEM_SLOT_HANDCUFFED, indirect_action: TRUE);
                     await C.adjust_silence(10 * SECONDS);
-                    to_chat(user, span_notice(I18n.T("You shackle [].", C)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_shackle, C)));
                     log_combat(user, C, "shackled");
                     uses--;
                 }
                 else
-                    to_chat(user, span_warning(I18n.T("[] is already bound.", C)));
+                    to_chat(user, span_warning(I18n.T(Tx.is_already_bound, C)));
             }
             else
-                to_chat(user, span_warning(I18n.T("You fail to shackle [].", C)));
+                to_chat(user, span_warning(I18n.T(Tx.you_fail_to_shackle, C)));
         }
         else
-            to_chat(user, span_warning(I18n.T("[] is already bound.", C)));
+            to_chat(user, span_warning(I18n.T(Tx.is_already_bound, C)));
     }
 }
 
@@ -673,7 +674,7 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
     {
         object dot = await base.examine(user, __extra);
         var lines = dot as DmList ?? Dm.list();
-        Dm.append(ref lines, I18n.T("<u>A sinister spell used to convert:</u>\n\tPlasteel into runed metal\n\t[] iron into a construct shell\n\tLiving cyborgs into constructs after a delay\n\tCyborg shells into construct shells\n\tPurified soulstones (and any shades inside) into cultist soulstones\n\tAirlocks into brittle runed airlocks after a delay (harm intent)", IRON_TO_CONSTRUCT_SHELL_CONVERSION));
+        Dm.append(ref lines, I18n.T(Tx.a_sinister_spell_used_to_convert_plastee, IRON_TO_CONSTRUCT_SHELL_CONVERSION));
         return lines;
     }
 
@@ -682,7 +683,7 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
     {
         if (Dm.truthy(channeling))
         {
-            to_chat(user, span_cult_italic(I18n.T("You are already invoking twisted construction!")));
+            to_chat(user, span_cult_italic(I18n.T(Tx.you_are_already_invoking_twisted_constru)));
             return null;
         }
 
@@ -691,11 +692,11 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
         {
             if (!Dm.truthy(await iron_candidate.use(IRON_TO_CONSTRUCT_SHELL_CONVERSION)))
             {
-                to_chat(user, span_warning(I18n.T("You need [] iron to produce a construct shell!", IRON_TO_CONSTRUCT_SHELL_CONVERSION)));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_iron_to_produce_a_construct, IRON_TO_CONSTRUCT_SHELL_CONVERSION)));
                 return null;
             }
             uses--;
-            to_chat(user, span_warning(I18n.T("A dark cloud emanates from your hand and swirls around the iron, twisting it into a construct shell!")));
+            to_chat(user, span_warning(I18n.T(Tx.a_dark_cloud_emanates_from_your_hand)));
             Dm.@new<obj_structure_constructshell>(T);
             Dm.output_to(user, sound(Dm.resource("sound/effects/magic.ogg"), 0, 1, 25)); // SEND_SOUND
             return await base.cast_spell(target, user);
@@ -709,7 +710,7 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
 
             uses--;
             Dm.@new<obj_item_stack_sheet_runed_metal>(T, quantity);
-            to_chat(user, span_warning(I18n.T("A dark cloud emanates from you hand and swirls around the plasteel, transforming it into runed metal!")));
+            to_chat(user, span_warning(I18n.T(Tx.a_dark_cloud_emanates_from_you_hand)));
             Dm.output_to(user, sound(Dm.resource("sound/effects/magic.ogg"), 0, 1, 25)); // SEND_SOUND
             return await base.cast_spell(target, user);
         }
@@ -719,7 +720,7 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
             if (robot_candidate.mmi != null || Dm.truthy(robot_candidate.shell))
             {
                 channeling = TRUE;
-                user.visible_message(span_danger(I18n.T("A dark cloud emanates from []'s hand and swirls around []!", user, robot_candidate)));
+                user.visible_message(span_danger(I18n.T(Tx.a_dark_cloud_emanates_from_s_hand, user, robot_candidate)));
                 playsound(T, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 80, TRUE);
                 object prev_color = robot_candidate.color;
                 robot_candidate.color = "black";
@@ -739,7 +740,7 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
                     return null;
                 }
                 robot_candidate.grab_ghost();
-                user.visible_message(span_danger(I18n.T("The dark cloud recedes from what was formerly [], revealing a []!", robot_candidate, construct_class)));
+                user.visible_message(span_danger(I18n.T(Tx.the_dark_cloud_recedes_from_what_was, robot_candidate, construct_class)));
                 await make_new_construct_from_class(construct_class, THEME_CULT, robot_candidate, user, FALSE, T);
                 uses--;
                 qdel(robot_candidate);
@@ -748,7 +749,7 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
             }
 
             uses--;
-            to_chat(user, span_warning(I18n.T("A dark cloud emanates from you hand and swirls around [] - twisting it into a construct shell!", robot_candidate)));
+            to_chat(user, span_warning(I18n.T(Tx.a_dark_cloud_emanates_from_you_hand_2, robot_candidate)));
             Dm.@new<obj_structure_constructshell>(T);
             Dm.output_to(user, sound(Dm.resource("sound/effects/magic.ogg"), 0, 1, 25)); // SEND_SOUND
             qdel(robot_candidate);
@@ -768,7 +769,7 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
 
             await target.narsie_act();
             uses--;
-            user.visible_message(span_warning(I18n.T("Black ribbons suddenly emanate from []'s hand and cling to the airlock - twisting and corrupting it!", user)));
+            user.visible_message(span_warning(I18n.T(Tx.black_ribbons_suddenly_emanate_from_s_ha, user)));
             Dm.output_to(user, sound(Dm.resource("sound/effects/magic.ogg"), 0, 1, 25)); // SEND_SOUND
             channeling = FALSE;
             return await base.cast_spell(target, user);
@@ -780,12 +781,12 @@ public partial class obj_item_melee_blood_magic_construction : obj_item_melee_bl
                 return null;
 
             uses--;
-            to_chat(user, span_warning(I18n.T("You corrupt []!", soulstone_candidate)));
+            to_chat(user, span_warning(I18n.T(Tx.you_corrupt, soulstone_candidate)));
             Dm.output_to(user, sound(Dm.resource("sound/effects/magic.ogg"), 0, 1, 25)); // SEND_SOUND
             return await base.cast_spell(target, user);
         }
 
-        to_chat(user, span_warning(I18n.T("The spell will not work on []!", target)));
+        to_chat(user, span_warning(I18n.T(Tx.the_spell_will_not_work_on, target)));
         return null;
     }
 }
@@ -799,7 +800,7 @@ public partial class obj_item_melee_blood_magic_armor : obj_item_melee_blood_mag
         if (target is not mob_living_carbon carbon_target || !Dm.truthy(IS_CULTIST(target)))
             return null;
         uses--;
-        carbon_target.visible_message(span_warning(I18n.T("Otherworldly armor suddenly appears on []!", carbon_target)));
+        carbon_target.visible_message(span_warning(I18n.T(Tx.otherworldly_armor_suddenly_appears_on, carbon_target)));
         await carbon_target.equip_to_slot_or_del(Dm.@new<obj_item_clothing_under_color_black>(), ITEM_SLOT_ICLOTHING);
         await carbon_target.equip_to_slot_or_del(Dm.@new<obj_item_clothing_suit_hooded_cultrobes_alt>(user), ITEM_SLOT_OCLOTHING);
         await carbon_target.equip_to_slot_or_del(Dm.@new<obj_item_clothing_shoes_cult_alt>(user), ITEM_SLOT_FEET);
@@ -826,7 +827,7 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
     {
         object dot = await base.examine(user, __extra);
         var lines = dot as DmList ?? Dm.list();
-        Dm.append(ref lines, I18n.T("Bloody halberd, blood bolt barrage, and blood beam cost [], [], and [] charges respectively.", BLOOD_HALBERD_COST, BLOOD_BARRAGE_COST, BLOOD_BEAM_COST));
+        Dm.append(ref lines, I18n.T(Tx.bloody_halberd_blood_bolt_barrage_and_bl, BLOOD_HALBERD_COST, BLOOD_BARRAGE_COST, BLOOD_BEAM_COST));
         return lines;
     }
 
@@ -848,12 +849,12 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
             return null;
         if (!Dm.truthy(CAN_HAVE_BLOOD(human_bloodbag)))
         {
-            human_bloodbag.balloon_alert(user, I18n.T("no blood!"));
+            human_bloodbag.balloon_alert(user, I18n.T(Tx.no_blood));
             return null;
         }
         if (human_bloodbag.stat == DEAD)
         {
-            human_bloodbag.balloon_alert(user, I18n.T("dead!"));
+            human_bloodbag.balloon_alert(user, I18n.T(Tx.dead));
             return null;
         }
         if (Dm.truthy(IS_CULTIST(human_bloodbag)) && !Dm.truthy(await heal_cultist(human_bloodbag, user as mob_living_carbon_human)))
@@ -873,24 +874,24 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
         float missing_health = construct_thing.maxHealth - construct_thing.health;
         if (missing_health == 0)
         {
-            to_chat(user, span_cult(I18n.T("That cultist doesn't require healing!")));
+            to_chat(user, span_cult(I18n.T(Tx.that_cultist_doesnt_require_healing)));
             return FALSE;
         }
         if (uses <= 0)
         {
-            construct_thing.balloon_alert(user, I18n.T("out of blood!"));
+            construct_thing.balloon_alert(user, I18n.T(Tx.out_of_blood));
             return FALSE;
         }
         if (uses > missing_health)
         {
             await construct_thing.adjust_brute_loss(-missing_health);
-            construct_thing.visible_message(span_warning(I18n.T("[] is fully healed by []'s blood magic!", construct_thing, user)));
+            construct_thing.visible_message(span_warning(I18n.T(Tx.is_fully_healed_by_s_blood_magic, construct_thing, user)));
             uses -= missing_health;
         }
         else
         {
             await construct_thing.adjust_brute_loss(-uses);
-            construct_thing.visible_message(span_warning(I18n.T("[] is partially healed by []'s blood magic!", construct_thing, user)));
+            construct_thing.visible_message(span_warning(I18n.T(Tx.is_partially_healed_by_s_blood_magic, construct_thing, user)));
             uses = 0;
         }
         playsound(get_turf(construct_thing), "sound/effects/magic/staff_healing.ogg", 25);
@@ -904,7 +905,7 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
     {
         if (uses <= 0)
         {
-            human_bloodbag.balloon_alert(user, I18n.T("out of blood!"));
+            human_bloodbag.balloon_alert(user, I18n.T(Tx.out_of_blood));
             return FALSE;
         }
 
@@ -919,14 +920,14 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
             if (blood_bank < blood_needed)
             {
                 human_bloodbag.adjust_blood_volume(blood_bank);
-                to_chat(user, span_danger(I18n.T("You use the last of your blood rites to restore what blood you could!")));
+                to_chat(user, span_danger(I18n.T(Tx.you_use_the_last_of_your_blood)));
                 uses = 0;
                 return TRUE;
             }
             blood_donor = true;
             human_bloodbag.set_blood_volume(BLOOD_VOLUME_SAFE);
             uses -= Dm.round(blood_needed / USES_TO_BLOOD);
-            to_chat(user, span_warning(I18n.T("Your blood rites have restored [] blood to safe levels!", human_bloodbag == user ? "your" : human_bloodbag.p_their())));
+            to_chat(user, span_warning(I18n.T(Tx.your_blood_rites_have_restored_blood_to, human_bloodbag == user ? "your" : human_bloodbag.p_their())));
         }
 
         float overall_damage = Dm.num(human_bloodbag.get_brute_loss()) + Dm.num(human_bloodbag.get_fire_loss()) + Dm.num(human_bloodbag.get_tox_loss()) + Dm.num(human_bloodbag.get_oxy_loss());
@@ -934,7 +935,7 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
         {
             if (blood_donor)
                 return TRUE;
-            to_chat(user, span_cult(I18n.T("That cultist doesn't require healing!")));
+            to_chat(user, span_cult(I18n.T(Tx.that_cultist_doesnt_require_healing)));
             return FALSE;
         }
         /// how much damage we can/will heal
@@ -943,12 +944,12 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
         float healing_cost = damage_healed;
         if (human_bloodbag == user)
         {
-            to_chat(user, span_cult(I18n.T("<b>Your blood healing is far less efficient when used on yourself!</b>")));
+            to_chat(user, span_cult(I18n.T(Tx.your_blood_healing_is_far_less_efficient)));
             damage_healed = -1 * Math.Min(uses * (1 / SELF_HEAL_PENALTY), overall_damage);
             healing_cost = damage_healed * SELF_HEAL_PENALTY;
         }
         uses += Dm.round(healing_cost);
-        human_bloodbag.visible_message(span_warning(I18n.T("[] is [] by []blood magic!", human_bloodbag, uses == 0 ? "partially healed" : "fully healed",
+        human_bloodbag.visible_message(span_warning(I18n.T(Tx.is_by_blood_magic, human_bloodbag, uses == 0 ? "partially healed" : "fully healed",
             human_bloodbag == user ? human_bloodbag.p_their() + " " : Dm.text("[]'s ", human_bloodbag))));
 
         bool need_mob_update = false;
@@ -971,20 +972,20 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
     {
         if (Dm.truthy(human_bloodbag.has_status_effect(typeof(datum_status_effect_speech_slurring_cult))))
         {
-            to_chat(user, span_danger(I18n.T("[] blood has been tainted by an even stronger form of blood magic, it's no use to us like this!", human_bloodbag.p_Their())));
+            to_chat(user, span_danger(I18n.T(Tx.blood_has_been_tainted_by_an_even, human_bloodbag.p_Their())));
             return FALSE;
         }
         if (Dm.num(human_bloodbag.get_blood_volume()) <= BLOOD_VOLUME_SAFE)
         {
-            to_chat(user, span_warning(I18n.T("[] missing too much blood - you cannot drain [] further!", human_bloodbag.p_Theyre(), human_bloodbag.p_them())));
+            to_chat(user, span_warning(I18n.T(Tx.missing_too_much_blood_you_cannot_drain, human_bloodbag.p_Theyre(), human_bloodbag.p_them())));
             return FALSE;
         }
         human_bloodbag.adjust_blood_volume(-BLOOD_DRAIN_GAIN * USES_TO_BLOOD);
         uses += BLOOD_DRAIN_GAIN;
         user.Beam(human_bloodbag, icon_state: "drainbeam", time: 1 * SECONDS);
         playsound(get_turf(human_bloodbag), "sound/effects/magic/enter_blood.ogg", 50);
-        human_bloodbag.visible_message(span_danger(I18n.T("[] drains some of []'s blood!", user, human_bloodbag)));
-        to_chat(user, span_cult_italic(I18n.T("Your blood rite gains 50 charges from draining []'s blood.", human_bloodbag)));
+        human_bloodbag.visible_message(span_danger(I18n.T(Tx.drains_some_of_s_blood, user, human_bloodbag)));
+        to_chat(user, span_cult_italic(I18n.T(Tx.your_blood_rite_gains_50_charges_from, human_bloodbag)));
         Dm.@new<obj_effect_temp_visual_cult_sparks>(get_turf(human_bloodbag));
         return TRUE;
     }
@@ -1012,7 +1013,7 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
         user.Beam(our_turf, icon_state: "drainbeam", time: 15);
         Dm.@new<obj_effect_temp_visual_cult_sparks>(get_turf(user));
         playsound(our_turf, "sound/effects/magic/enter_blood.ogg", 50);
-        to_chat(user, span_cult_italic(I18n.T("Your blood rite has gained [] charge[] from blood sources around you!", Dm.round(blood_to_gain), Dm.round(blood_to_gain) == 1 ? "" : "s")));
+        to_chat(user, span_cult_italic(I18n.T(Tx.your_blood_rite_has_gained_charge_from, Dm.round(blood_to_gain), Dm.round(blood_to_gain) == 1 ? "" : "s")));
         uses += Math.Max(1, Dm.round(blood_to_gain));
         await DmTask.CompletedTask;
     }
@@ -1028,7 +1029,7 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
         object choice = await show_radial_menu(user, this, spells, custom_check: Dm.@new<datum_callback>(this, nameof(check_menu), user), require_near: TRUE);
         if (!Dm.truthy(await check_menu(user)))
         {
-            to_chat(user, span_cult_italic(I18n.T("You decide against conducting a greater blood rite.")));
+            to_chat(user, span_cult_italic(I18n.T(Tx.you_decide_against_conducting_a_greater)));
             return null;
         }
 
@@ -1036,7 +1037,7 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
         {
             if (uses < BLOOD_HALBERD_COST)
             {
-                to_chat(user, span_cult_italic(I18n.T("You need [] charges to perform this rite.", BLOOD_HALBERD_COST)));
+                to_chat(user, span_cult_italic(I18n.T(Tx.you_need_charges_to_perform_this_rite, BLOOD_HALBERD_COST)));
                 return null;
             }
             uses -= BLOOD_HALBERD_COST;
@@ -1047,26 +1048,26 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
             await halberd_act_granted.Grant(user, rite);
             rite.halberd_act = halberd_act_granted;
             if (Dm.truthy(await user.put_in_hands(rite)))
-                to_chat(user, span_cult_italic(I18n.T("A [] appears in your hand!", rite.name)));
+                to_chat(user, span_cult_italic(I18n.T(Tx.a_appears_in_your_hand, rite.name)));
             else
-                user.visible_message(span_warning(I18n.T("A [] appears at []'s feet!", rite.name, user)),
-                    span_cult_italic(I18n.T("A [] materializes at your feet.", rite.name)));
+                user.visible_message(span_warning(I18n.T(Tx.a_appears_at_s_feet, rite.name, user)),
+                    span_cult_italic(I18n.T(Tx.a_materializes_at_your_feet, rite.name)));
         }
         else if (Dm.eq(choice, "Blood Bolt Barrage (300)"))
         {
             if (uses < BLOOD_BARRAGE_COST)
             {
-                to_chat(user, span_cult_italic(I18n.T("You need [] charges to perform this rite.", BLOOD_BARRAGE_COST)));
+                to_chat(user, span_cult_italic(I18n.T(Tx.you_need_charges_to_perform_this_rite, BLOOD_BARRAGE_COST)));
                 return null;
             }
             var rite = Dm.@new<obj_item_gun_magic_wand_arcane_barrage_blood>();
             uses -= BLOOD_BARRAGE_COST;
             qdel(this);
             if (Dm.truthy(await user.put_in_hands(rite)))
-                to_chat(user, span_cult(I18n.T("<b>Your hands glow with power!</b>")));
+                to_chat(user, span_cult(I18n.T(Tx.your_hands_glow_with_power)));
             else
             {
-                to_chat(user, span_cult_italic(I18n.T("You need a free hand for this rite!")));
+                to_chat(user, span_cult_italic(I18n.T(Tx.you_need_a_free_hand_for_this)));
                 qdel(rite);
             }
         }
@@ -1074,17 +1075,17 @@ public partial class obj_item_melee_blood_magic_manipulator : obj_item_melee_blo
         {
             if (uses < BLOOD_BEAM_COST)
             {
-                to_chat(user, span_cult_italic(I18n.T("You need [] charges to perform this rite.", BLOOD_BEAM_COST)));
+                to_chat(user, span_cult_italic(I18n.T(Tx.you_need_charges_to_perform_this_rite, BLOOD_BEAM_COST)));
                 return null;
             }
             var rite = Dm.@new<obj_item_blood_beam>();
             uses -= BLOOD_BEAM_COST;
             qdel(this);
             if (Dm.truthy(await user.put_in_hands(rite)))
-                to_chat(user, span_cult_large(I18n.T("<b>Your hands glow with POWER OVERWHELMING!!!</b>")));
+                to_chat(user, span_cult_large(I18n.T(Tx.your_hands_glow_with_power_overwhelming)));
             else
             {
-                to_chat(user, span_cult_italic(I18n.T("You need a free hand for this rite!")));
+                to_chat(user, span_cult_italic(I18n.T(Tx.you_need_a_free_hand_for_this)));
                 qdel(rite);
             }
         }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_religious_tool;
 
 namespace Anomaly.Core.Tg;
 
@@ -207,12 +208,12 @@ public partial class datum_component_religious_tool : datum_component
     {
         if (!Dm.eq(user.mind.holy_role, HOLY_ROLE_HIGHPRIEST))
         {
-            to_chat(user, span_warning(I18n.T("You are not the high priest, and therefore cannot select a religious sect.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_not_the_high_priest_and)));
             return;
         }
         if (!Dm.truthy(await user.can_perform_action(parent as atom, FORBID_TELEKINESIS_REACH)))
         {
-            to_chat(user, span_warning(I18n.T("You cannot select a sect at this time.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_select_a_sect_at_this)));
             return;
         }
         await set_new_religious_sect(Dm.text2path(Dm.str(path)));
@@ -225,19 +226,19 @@ public partial class datum_component_religious_tool : datum_component
         if (Dm.lt(user.mind.holy_role, HOLY_ROLE_PRIEST))
         {
             if (Dm.eq(user.mind.holy_role, HOLY_ROLE_DEACON))
-                to_chat(user, span_warning(I18n.T("You are merely a deacon of [], and therefore cannot perform rites.", GLOB.deity)));
+                to_chat(user, span_warning(I18n.T(Tx.you_are_merely_a_deacon_of_and, GLOB.deity)));
             else
-                to_chat(user, span_warning(I18n.T("You are not holy, and therefore cannot perform rites.")));
+                to_chat(user, span_warning(I18n.T(Tx.you_are_not_holy_and_therefore_cannot)));
             return;
         }
         if (rite_types_allowlist != null && !Dm.truthy(is_path_in_list(path, rite_types_allowlist)))
         {
-            to_chat(user, span_warning(I18n.T("This cannot perform that kind of rite.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_cannot_perform_that_kind_of_rite)));
             return;
         }
         if (!Dm.truthy(await user.can_perform_action(parent as atom, FORBID_TELEKINESIS_REACH)))
         {
-            to_chat(user, span_warning(I18n.T("You are not close enough to perform the rite.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_not_close_enough_to_perform)));
             return;
         }
         //we have a rite already, but we want to do a new one.
@@ -332,7 +333,7 @@ public partial class datum_component_religious_tool : datum_component
         foreach (Type sac_type in Dm.each_cast<Type>(easy_access_sect.desired_items))
         {
             object append = easy_access_sect.desired_items[sac_type];
-            string entry = I18n.T("[]s []", Dm.initial(sac_type, (atom p) => p.name), append);
+            string entry = I18n.T(Tx.s, Dm.initial(sac_type, (atom p) => p.name), append);
             Dm.append(ref item_names, entry);
         }
         return english_list(item_names);
@@ -357,18 +358,18 @@ public partial class datum_component_religious_tool : datum_component
 
         if (!Dm.truthy(can_i_see))
             return;
-        Dm.append(ref examine_list, span_notice(I18n.T("Use a [] to interact with this.", Dm.initial(catalyst_type, (atom p) => p.name))));
+        Dm.append(ref examine_list, span_notice(I18n.T(Tx.use_a_to_interact_with_this, Dm.initial(catalyst_type, (atom p) => p.name))));
         if (easy_access_sect == null)
         {
             if (Dm.truthy(Dm.bitand(operation_flags, RELIGION_TOOL_SECTSELECT)))
             {
-                Dm.append(ref examine_list, span_notice(I18n.T("This looks like it can be used to select a sect.")));
+                Dm.append(ref examine_list, span_notice(I18n.T(Tx.this_looks_like_it_can_be_used)));
                 return;
             }
         }
         if (Dm.truthy(Dm.bitand(operation_flags, RELIGION_TOOL_SACRIFICE)))//this can be moved around if things change but usually no rites == no sacrifice
-            Dm.append(ref examine_list, span_notice(I18n.T("Desired items can be used on this to increase favor.")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.desired_items_can_be_used_on_this)));
         if (Dm.truthy(easy_access_sect.rites_list) && Dm.truthy(Dm.bitand(operation_flags, RELIGION_TOOL_INVOKE)))
-            Dm.append(ref examine_list, span_notice(I18n.T("You can invoke rites from this.")));
+            Dm.append(ref examine_list, span_notice(I18n.T(Tx.you_can_invoke_rites_from_this)));
     }
 }

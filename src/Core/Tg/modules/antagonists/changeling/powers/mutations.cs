@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_mutations;
 
 namespace Anomaly.Core.Tg;
 
@@ -84,7 +85,7 @@ public partial class datum_action_changeling_weapon : datum_action_changeling
             if (!Dm.truthy(silent))
             {
                 playsound(user, Dm.resource("sound/effects/blob/blobattack.ogg"), 30, TRUE);
-                user.visible_message(span_warning(I18n.T("With a sickening crunch, [] reforms [] [] into an arm!", user, user.p_their(), weapon_name_simple)), span_notice(I18n.T("We assimilate the [] back into our body.", weapon_name_simple)), span_italics(I18n.T("You hear organic matter ripping and tearing!")));
+                user.visible_message(span_warning(I18n.T(Tx.with_a_sickening_crunch_reforms_into_an, user, user.p_their(), weapon_name_simple)), span_notice(I18n.T(Tx.we_assimilate_the_back_into_our_body, weapon_name_simple)), span_italics(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
             }
             await user.update_held_items();
             return TRUE;
@@ -98,19 +99,19 @@ public partial class datum_action_changeling_weapon : datum_action_changeling
         obj_item held = user.get_active_held_item() as obj_item;
         if (held != null && !Dm.truthy(await user.dropItemToGround(held)))
         {
-            user.balloon_alert(user, I18n.T("hand occupied!"));
+            user.balloon_alert(user, I18n.T(Tx.hand_occupied));
             return null;
         }
         if (!(user is mob_living_carbon))
         {
-            user.balloon_alert(user, I18n.T("wrong shape!"));
+            user.balloon_alert(user, I18n.T(Tx.wrong_shape));
             return null;
         }
         await base.sting_action(user, target);
         object limb_regen = 0;
         if (HAS_TRAIT_FROM_ONLY(user, TRAIT_PARALYSIS_L_ARM, CHANGELING_TRAIT) || HAS_TRAIT_FROM_ONLY(user, TRAIT_PARALYSIS_R_ARM, CHANGELING_TRAIT))
         {
-            user.balloon_alert(user, I18n.T("not enough muscle!")); // no cheesing repuprosed glands
+            user.balloon_alert(user, I18n.T(Tx.not_enough_muscle)); // no cheesing repuprosed glands
             return null;
         }
         // tg passes 1 as the dismembered_by_copy list: a non-list that LAZYLEN reads as empty, so no phantom scar (an empty list here)
@@ -120,7 +121,7 @@ public partial class datum_action_changeling_weapon : datum_action_changeling
             limb_regen = await ((mob_living_carbon)user).regenerate_limb(BODY_ZONE_L_ARM, Dm.list());
         if (Dm.truthy(limb_regen))
         {
-            user.visible_message(span_warning(I18n.T("[]'s missing arm reforms, making a loud, grotesque sound!", user)), span_userdanger(I18n.T("Your arm regrows, making a loud, crunchy sound and giving you great pain!")), span_hear(I18n.T("You hear organic matter ripping and tearing!")));
+            user.visible_message(span_warning(I18n.T(Tx.s_missing_arm_reforms_making_a_loud, user)), span_userdanger(I18n.T(Tx.your_arm_regrows_making_a_loud_crunchy)), span_hear(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
             await user.emote("scream");
         }
         obj_item W = await Dm.new_async(weapon_type, user, silent) as obj_item;
@@ -185,7 +186,7 @@ public partial class datum_action_changeling_suit : datum_action_changeling
         if (istype(H.wear_suit, suit_type) || istype(H.head, helmet_type))
         {
             string name_to_use = (suit_type == null ? helmet_name_simple : suit_name_simple);
-            H.visible_message(span_warning(I18n.T("[] casts off [] []!", H, H.p_their(), name_to_use)), span_warning(I18n.T("We cast off our [].", name_to_use)), span_hear(I18n.T("You hear the organic matter ripping and tearing!")));
+            H.visible_message(span_warning(I18n.T(Tx.casts_off, H, H.p_their(), name_to_use)), span_warning(I18n.T(Tx.we_cast_off_our, name_to_use)), span_hear(I18n.T(Tx.you_hear_the_organic_matter_ripping_and)));
             if (helmet_type != null)
                 await H.temporarilyRemoveItemFromInventory(H.head, TRUE); //The qdel on dropped() takes care of it
             if (suit_type != null)
@@ -211,12 +212,12 @@ public partial class datum_action_changeling_suit : datum_action_changeling
     {
         if (!Dm.truthy(user.canUnEquip(((mob_living_carbon_human)user).wear_suit)) && suit_type != null)
         {
-            user.balloon_alert(user, I18n.T("body occupied!"));
+            user.balloon_alert(user, I18n.T(Tx.body_occupied));
             return null;
         }
         if (!Dm.truthy(user.canUnEquip(((mob_living_carbon_human)user).head)) && helmet_type != null)
         {
-            user.balloon_alert(user, I18n.T("head occupied!"));
+            user.balloon_alert(user, I18n.T(Tx.head_occupied));
             return null;
         }
         await base.sting_action(user, target);
@@ -255,7 +256,7 @@ public partial class obj_item_melee_arm_blade : obj_item_melee
         dot = base.Initialize(mapload, Dm.forward(__extra, silent, synthetic));
         ADD_TRAIT(this, TRAIT_NODROP, CHANGELING_TRAIT);
         if (ismob(loc) && !Dm.truthy(silent))
-            loc.visible_message(span_warning(I18n.T("A grotesque blade forms around []'s arm!", loc.name)), span_warning(I18n.T("Our arm twists and mutates, transforming it into a deadly blade.")), span_hear(I18n.T("You hear organic matter ripping and tearing!")));
+            loc.visible_message(span_warning(I18n.T(Tx.a_grotesque_blade_forms_around_s_arm, loc.name)), span_warning(I18n.T(Tx.our_arm_twists_and_mutates_transforming)), span_hear(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
         if (Dm.truthy(synthetic))
             can_drop = TRUE;
         alt_continuous = string_list(alt_continuous) as DmList;
@@ -289,21 +290,21 @@ public partial class obj_item_melee_arm_blade : obj_item_melee
                 return;
             if (Dm.truthy(opening.locked))
             {
-                opening.balloon_alert(user, I18n.T("bolted!"));
+                opening.balloon_alert(user, I18n.T(Tx.bolted));
                 return;
             }
 
             if (Dm.truthy(opening.hasPower()))
             {
-                user.visible_message(span_warning(I18n.T("[] jams [] into the airlock and starts prying it open!", user, this)), span_warning(I18n.T("We start forcing the [] open.", opening)),
-                    span_hear(I18n.T("You hear a metal screeching sound.")));
+                user.visible_message(span_warning(I18n.T(Tx.jams_into_the_airlock_and_starts_prying, user, this)), span_warning(I18n.T(Tx.we_start_forcing_the_open, opening)),
+                    span_hear(I18n.T(Tx.you_hear_a_metal_screeching_sound)));
                 playsound(opening, Dm.resource("sound/machines/airlock/airlock_alien_prying.ogg"), 100, TRUE);
                 if (!Dm.truthy(await do_after(user, 10 * SECONDS, target: opening)))
                     return;
             }
             //user.say("Heeeeeeeeeerrre's Johnny!")
-            user.visible_message(span_warning(I18n.T("[] forces the airlock to open with [] [].", user, user.p_their(), this)), span_warning(I18n.T("We force the [] to open.", opening)),
-                span_hear(I18n.T("You hear a metal screeching sound.")));
+            user.visible_message(span_warning(I18n.T(Tx.forces_the_airlock_to_open_with, user, user.p_their(), this)), span_warning(I18n.T(Tx.we_force_the_to_open, opening)),
+                span_hear(I18n.T(Tx.you_hear_a_metal_screeching_sound)));
             await opening.open(BYPASS_DOOR_CHECKS);
         }
     }
@@ -337,9 +338,9 @@ public partial class obj_item_gun_magic_tentacle : obj_item_gun_magic
         if (ismob(loc))
         {
             if (!Dm.truthy(silent))
-                loc.visible_message(span_warning(I18n.T("[]'s arm starts stretching inhumanly!", loc.name)), span_warning(I18n.T("Our arm twists and mutates, transforming it into a tentacle.")), span_hear(I18n.T("You hear organic matter ripping and tearing!")));
+                loc.visible_message(span_warning(I18n.T(Tx.s_arm_starts_stretching_inhumanly, loc.name)), span_warning(I18n.T(Tx.our_arm_twists_and_mutates_transforming_2)), span_hear(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
             else
-                to_chat(loc, span_notice(I18n.T("You prepare to extend a tentacle.")));
+                to_chat(loc, span_notice(I18n.T(Tx.you_prepare_to_extend_a_tentacle)));
         }
         return dot;
     }
@@ -348,7 +349,7 @@ public partial class obj_item_gun_magic_tentacle : obj_item_gun_magic
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:320
     public override async DmTask shoot_with_empty_chamber(mob_living user = null)
     {
-        user.balloon_alert(user, I18n.T("not ready!"));
+        user.balloon_alert(user, I18n.T(Tx.not_ready));
     }
 
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:323
@@ -366,7 +367,7 @@ public partial class obj_item_gun_magic_tentacle : obj_item_gun_magic
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:330
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] coils [] tightly around [] neck! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.coils_tightly_around_neck_it_looks_like, user, this, user.p_their(), user.p_theyre())));
         return OXYLOSS;
     }
 }
@@ -438,7 +439,7 @@ public partial class obj_projectile_tentacle : obj_projectile
         {
             if (Dm.truthy(weapon.get_sharpness()))
             {
-                victim.visible_message(span_danger(I18n.T("[] impales [] with [] []!", user, victim, user.p_their(), weapon.name)), span_userdanger(I18n.T("[] impales you with [] []!", user, user.p_their(), weapon.name)));
+                victim.visible_message(span_danger(I18n.T(Tx.impales_with, user, victim, user.p_their(), weapon.name)), span_userdanger(I18n.T(Tx.impales_you_with, user, user.p_their(), weapon.name)));
                 await victim.apply_damage(weapon.force, BRUTE, BODY_ZONE_CHEST, attacking_item: weapon);
                 user.do_item_attack_animation(victim, used_item: weapon, animation_type: ATTACK_ANIMATION_PIERCE);
                 await user.add_blood_DNA_to_items(victim.get_blood_dna_list() as DmList, Dm.bitor(ITEM_SLOT_ICLOTHING, ITEM_SLOT_OCLOTHING));
@@ -467,7 +468,7 @@ public partial class obj_projectile_tentacle : obj_projectile
                 return BULLET_ACT_BLOCK;
 
             mob_living_carbon carbon_ling = ling as mob_living_carbon;
-            to_chat(carbon_ling, span_notice(I18n.T("You pull [] towards yourself.", catching)));
+            to_chat(carbon_ling, span_notice(I18n.T(Tx.you_pull_towards_yourself, catching)));
             carbon_ling.throw_mode_on(THROW_MODE_TOGGLE);
             await catching.throw_at(
                 target: carbon_ling,
@@ -491,8 +492,8 @@ public partial class obj_projectile_tentacle : obj_projectile
         if (!iscarbon(victim) || !ishuman(ling) || !Dm.truthy(ling.combat_mode))
         {
             victim.visible_message(
-                span_danger(I18n.T("[] is grabbed by []'s []]!", victim, ling, this)),
-                span_userdanger(I18n.T("\\A [] grabs you and pulls you towards []!", this, ling))
+                span_danger(I18n.T(Tx.is_grabbed_by_s, victim, ling, this)),
+                span_userdanger(I18n.T(Tx.grabs_you_and_pulls_you_towards, this, ling))
             );
             await victim.throw_at(
                 target: get_step_towards(ling, victim),
@@ -513,25 +514,25 @@ public partial class obj_projectile_tentacle : obj_projectile
                 if (Dm.truthy(await victim.dropItemToGround(stealing)))
                 {
                     victim.visible_message(
-                        span_danger(I18n.T("[] is yanked off []'s hand by []!", stealing, victim, this)),
-                        span_userdanger(I18n.T("\\A [] pulls [] away from you!", this, stealing))
+                        span_danger(I18n.T(Tx.is_yanked_off_s_hand_by, stealing, victim, this)),
+                        span_userdanger(I18n.T(Tx.pulls_away_from_you, this, stealing))
                     );
                     return await on_hit(stealing); //grab the item as if you had hit it directly with the tentacle
                 }
 
-                to_chat(ling, span_warning(I18n.T("You can't seem to pry [] off []'s hands!", stealing, victim)));
+                to_chat(ling, span_warning(I18n.T(Tx.you_cant_seem_to_pry_off_s, stealing, victim)));
                 return BULLET_ACT_BLOCK;
             }
 
-            to_chat(ling, span_danger(I18n.T("[] has nothing in hand to disarm!", victim)));
+            to_chat(ling, span_danger(I18n.T(Tx.has_nothing_in_hand_to_disarm, victim)));
             return BULLET_ACT_HIT;
         }
 
         if (Dm.truthy(ling.combat_mode))
         {
             victim.visible_message(
-                span_danger(I18n.T("[] is thrown towards [] by \\a []!", victim, ling, this)),
-                span_userdanger(I18n.T("\\A [] grabs you and throws you towards []!", this, ling))
+                span_danger(I18n.T(Tx.is_thrown_towards_by, victim, ling, this)),
+                span_userdanger(I18n.T(Tx.grabs_you_and_throws_you_towards, this, ling))
             );
             await victim.throw_at(
                 target: get_step_towards(ling, victim),
@@ -586,7 +587,7 @@ public partial class obj_item_shield_changeling : obj_item_shield
         dot = base.Initialize(mapload, __extra);
         ADD_TRAIT(this, TRAIT_NODROP, CHANGELING_TRAIT);
         if (ismob(loc))
-            loc.visible_message(span_warning(I18n.T("The end of []'s hand inflates rapidly, forming a huge shield-like mass!", loc.name)), span_warning(I18n.T("We inflate our hand into a strong shield.")), span_hear(I18n.T("You hear organic matter ripping and tearing!")));
+            loc.visible_message(span_warning(I18n.T(Tx.the_end_of_s_hand_inflates_rapidly, loc.name)), span_warning(I18n.T(Tx.we_inflate_our_hand_into_a_strong)), span_hear(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
         return dot;
     }
 
@@ -606,7 +607,7 @@ public partial class obj_item_shield_changeling : obj_item_shield
             if (ishuman(loc))
             {
                 mob_living_carbon_human H = loc as mob_living_carbon_human;
-                H.visible_message(span_warning(I18n.T("With a sickening crunch, [] reforms [] shield into an arm!", H, H.p_their())), span_notice(I18n.T("We assimilate our shield into our body")), span_italics(I18n.T("You hear organic matter ripping and tearing!")));
+                H.visible_message(span_warning(I18n.T(Tx.with_a_sickening_crunch_reforms_shield_i, H, H.p_their())), span_notice(I18n.T(Tx.we_assimilate_our_shield_into_our_body)), span_italics(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
             }
             qdel(this);
             return 0;
@@ -632,7 +633,7 @@ public partial class obj_item_clothing_suit_armor_changeling : obj_item_clothing
         dot = base.Initialize(mapload, __extra);
         ADD_TRAIT(this, TRAIT_NODROP, CHANGELING_TRAIT);
         if (ismob(loc))
-            loc.visible_message(span_warning(I18n.T("[]'s flesh turns black, quickly transforming into a hard, chitinous mass!", loc.name)), span_warning(I18n.T("We harden our flesh, creating a suit of armor!")), span_hear(I18n.T("You hear organic matter ripping and tearing!")));
+            loc.visible_message(span_warning(I18n.T(Tx.s_flesh_turns_black_quickly_transforming, loc.name)), span_warning(I18n.T(Tx.we_harden_our_flesh_creating_a_suit)), span_hear(I18n.T(Tx.you_hear_organic_matter_ripping_and_tear)));
         return dot;
     }
 }
@@ -679,7 +680,7 @@ public partial class obj_item_clothing_head_helmet_changeling_hivehead : obj_ite
     {
         if (!(tool is obj_item_organ_monster_core_regenerative_core_legion) || !Dm.truthy(holds_reagents))
             return NONE;
-        visible_message(span_boldwarning(I18n.T("As [] shoves [] into [], [] begins to mutate.", user, tool, this, this)));
+        visible_message(span_boldwarning(I18n.T(Tx.as_shoves_into_begins_to_mutate, user, tool, this, this)));
         mob_living_carbon_human wearer = loc as mob_living_carbon_human;
         playsound(wearer, Dm.resource("sound/effects/blob/attackblob.ogg"), 60, TRUE);
         await wearer.temporarilyRemoveItemFromInventory(this, TRUE);
@@ -697,7 +698,7 @@ public partial class datum_action_cooldown_hivehead_spawn_minions : datum_action
     {
         if (Dm.truthy(Dm.bitand(owner.movement_type, VENTCRAWLING)))
         {
-            owner.balloon_alert(owner, I18n.T("unavailable here"));
+            owner.balloon_alert(owner, I18n.T(Tx.unavailable_here));
             return FALSE;
         }
         return await base.PreActivate(target);
@@ -726,7 +727,7 @@ public partial class datum_action_cooldown_hivehead_spawn_minions : datum_action
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:701
     public virtual void do_tell()
     {
-        owner.visible_message(span_warning(I18n.T("[]'s head begins to buzz as bees begin to pour out!", owner)), span_warning(I18n.T("We release the bees.")), span_hear(I18n.T("You hear a loud buzzing sound!")));
+        owner.visible_message(span_warning(I18n.T(Tx.s_head_begins_to_buzz_as_bees, owner)), span_warning(I18n.T(Tx.we_release_the_bees)), span_hear(I18n.T(Tx.you_hear_a_loud_buzzing_sound)));
         playsound(owner, Dm.resource("sound/mobs/non-humanoids/bee/bee_swarm.ogg"), 60, TRUE);
     }
 
@@ -747,7 +748,7 @@ public partial class datum_action_cooldown_hivehead_spawn_minions_legion : datum
     // tg: code/modules/antagonists/changeling/powers/mutations.dm:728
     public override void do_tell()
     {
-        owner.visible_message(span_warning(I18n.T("[]'s head begins to shake as legion begin to pour out!", owner)), span_warning(I18n.T("We release the legion.")), span_hear(I18n.T("You hear a loud squishing sound!")));
+        owner.visible_message(span_warning(I18n.T(Tx.s_head_begins_to_shake_as_legion, owner)), span_warning(I18n.T(Tx.we_release_the_legion)), span_hear(I18n.T(Tx.you_hear_a_loud_squishing_sound)));
         playsound(owner, Dm.resource("sound/effects/blob/attackblob.ogg"), 60, TRUE);
     }
 

@@ -1,0 +1,10 @@
+it-appears-to-be-currently-broken-you = It appears to be currently broken. You can use it in-hand to repair it.
+the-current-nst-local-time-is = The current NST (local) time is: { $a1 }.
+that-means-it-is-currently-into-the = That means it is currently { $a1 } into the shift.
+smashes-so-hard-it-stops-breaking = { $a1 } smashes \the { $a2 } so hard it stops breaking!
+i-cant-stand-this-stupid-machine-anymore = I can't stand this stupid machine anymore! Shut up already!
+you-hear-repeated-smashing = You hear repeated smashing!
+touch-the-clock-and-risk-breaking-it = Touch the clock? And risk breaking it? Are you crazy??
+clock-unrepairable = clock unrepairable!
+fixing-clock = fixing clock...
+clock-repaired = clock repaired!

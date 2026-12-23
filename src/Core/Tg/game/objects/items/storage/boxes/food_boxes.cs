@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_boxes_food_boxes;
 
 namespace Anomaly.Core.Tg;
 
@@ -147,19 +148,19 @@ public partial class obj_item_storage_box_papersack : obj_item_storage_box
         switch (design_choice)
         {
             case "None":
-                desc = I18n.T("A sack neatly crafted out of paper.");
+                desc = I18n.T(Tx.a_sack_neatly_crafted_out_of_paper);
                 break;
             case "NanotrasenStandard":
-                desc = I18n.T("A standard Nanotrasen paper lunch sack for loyal employees on the go.");
+                desc = I18n.T(Tx.a_standard_nanotrasen_paper_lunch_sack_f);
                 break;
             case "SyndiSnacks":
-                desc = I18n.T("The design on this paper sack is a remnant of the notorious 'SyndieSnacks' program.");
+                desc = I18n.T(Tx.the_design_on_this_paper_sack_is);
                 break;
             case "Heart":
-                desc = I18n.T("A paper sack with a heart etched onto the side.");
+                desc = I18n.T(Tx.a_paper_sack_with_a_heart_etched);
                 break;
             case "SmileyFace":
-                desc = I18n.T("A paper sack with a crude smile etched onto the side.");
+                desc = I18n.T(Tx.a_paper_sack_with_a_crude_smile);
                 break;
         }
         return base.update_desc(updates);
@@ -174,7 +175,7 @@ public partial class obj_item_storage_box_papersack : obj_item_storage_box
             if (!Dm.truthy(choice) || Dm.eq(choice, design_choice))
                 return ITEM_INTERACT_BLOCKING;
             design_choice = (string)choice;
-            balloon_alert(user, I18n.T("modified"));
+            balloon_alert(user, I18n.T(Tx.modified));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -182,14 +183,14 @@ public partial class obj_item_storage_box_papersack : obj_item_storage_box
         {
             if (design_choice == "None")
             {
-                user.show_message(span_notice(I18n.T("You cut eyeholes into [].", this)), MSG_VISUAL);
+                user.show_message(span_notice(I18n.T(Tx.you_cut_eyeholes_into, this)), MSG_VISUAL);
                 Dm.@new<obj_item_clothing_head_costume_papersack>(drop_location());
                 qdel(this);
                 return ITEM_INTERACT_SUCCESS;
             }
             else if (design_choice == "SmileyFace")
             {
-                user.show_message(span_notice(I18n.T("You cut eyeholes into [] and modify the design.", this)), MSG_VISUAL);
+                user.show_message(span_notice(I18n.T(Tx.you_cut_eyeholes_into_and_modify_the, this)), MSG_VISUAL);
                 Dm.@new<obj_item_clothing_head_costume_papersack_smiley>(drop_location());
                 qdel(this);
                 return ITEM_INTERACT_SUCCESS;
@@ -214,12 +215,12 @@ public partial class obj_item_storage_box_papersack : obj_item_storage_box
             return FALSE;
         if (Dm.truthy(contents.len))
         {
-            balloon_alert(user, I18n.T("items inside!"));
+            balloon_alert(user, I18n.T(Tx.items_inside));
             return FALSE;
         }
         if (!Dm.truthy(P) || !Dm.truthy(user.is_holding(P)))
         {
-            balloon_alert(user, I18n.T("needs pen!"));
+            balloon_alert(user, I18n.T(Tx.needs_pen));
             return FALSE;
         }
         return TRUE;
@@ -235,8 +236,8 @@ public partial class obj_item_storage_box_ingredients : obj_item_storage_box
         object dot = base.Initialize(mapload, __extra);
         if (Dm.truthy(theme_name))
         {
-            name = I18n.T("[] ([])", name, theme_name);
-            desc = I18n.T("A box containing supplementary ingredients for the aspiring chef. The box's theme is '[]'.", theme_name);
+            name = I18n.T(Tx.text, name, theme_name);
+            desc = I18n.T(Tx.a_box_containing_supplementary_ingredien, theme_name);
             inhand_icon_state = "syringe_kit";
         }
         return dot;
@@ -290,15 +291,15 @@ public partial class obj_item_storage_box_gum_wake_up : obj_item_storage_box_gum
     public override async DmTask<object> examine_more(mob user = null)
     {
         object dot = await base.examine_more(user);
-        Dm.append(ref dot, span_notice(I18n.T("<i>You read some of the health and safety information...</i>")));
-        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T("For the relief of tiredness and drowsiness while working."))));
-        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T("Do not chew more than one strip every 12 hours. Do not use as a complete substitute for sleep."))));
-        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T("Do not give to children under 16. Do not exceed the maximum dosage. Do not ingest. Do not take for more than 3 days consecutively. Do not take in conjunction with other medication. May cause adverse reactions in patients with pre-existing heart conditions."))));
-        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T("Side effects of Activin use may include twitchy antennae, overactive wings, loss of keratin sheen, loss of setae coverage, arrythmia, blurred vision, and euphoria. Cease taking the medication if side effects occur."))));
-        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T("Repeated use may cause addiction."))));
-        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T("If the maximum dosage is exceeded, inform a member of your assigned vessel's medical staff immediately. Do not induce vomiting."))));
-        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T("Ingredients: each strip contains 500mg of Activin (dextro-methamphetamine). Other ingredients include Green Dye 450 (Verdant Meadow) and artificial herb flavouring."))));
-        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T("Storage: keep in a cool dry place. Do not use after the use-by date: 32/4/350."))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_read_some_of_the_health_and)));
+        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T(Tx.for_the_relief_of_tiredness_and_drowsine))));
+        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T(Tx.do_not_chew_more_than_one_strip))));
+        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T(Tx.do_not_give_to_children_under_16))));
+        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T(Tx.side_effects_of_activin_use_may_include))));
+        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T(Tx.repeated_use_may_cause_addiction))));
+        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T(Tx.if_the_maximum_dosage_is_exceeded_inform))));
+        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T(Tx.ingredients_each_strip_contains_500mg_of))));
+        Dm.append(ref dot, Dm.text("\t[]", span_info(I18n.T(Tx.storage_keep_in_a_cool_dry_place))));
         return dot;
     }
 
@@ -393,7 +394,7 @@ public partial class obj_item_storage_box_gum_happiness : obj_item_storage_box_g
     {
         object dot = base.Initialize(mapload, __extra);
         if (prob(25))
-            desc += I18n.T(" You can faintly make out the word 'Hemopagopril' was once scribbled on it.");
+            desc += I18n.T(Tx.you_can_faintly_make_out_the_word);
         return dot;
     }
 }

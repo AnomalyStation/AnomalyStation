@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_stamcrit;
 
 namespace Anomaly.Core.Tg;
 
@@ -111,7 +112,7 @@ public partial class datum_status_effect_incapacitating_stamcrit : datum_status_
         if (this.warn_cd <= world.time && !IS_UNCONSCIOUS_OR_CRIT(owner))
         {
             to_chat(owner, span_notice("You start to recover from the exhaustion!"));
-            owner.visible_message(span_warning(I18n.T("[] starts to recover from the exhaustion!", owner)), ignored_mobs: owner);
+            owner.visible_message(span_warning(I18n.T(Tx.starts_to_recover_from_the_exhaustion, owner)), ignored_mobs: owner);
             // COOLDOWN_START(src, warn_cd, 2.5 SECONDS) (__DEFINES/cooldowns.dm:110), inline (rules 11.1 (a))
             this.warn_cd = world.time + (2.5f * SECONDS);
         }

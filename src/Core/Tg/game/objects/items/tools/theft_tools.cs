@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tools_theft_tools;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class obj_item_nuke_core : obj_item
     // tg: code/game/objects/items/tools/theft_tools.dm:38
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is rubbing [] against []self! It looks like [] trying to commit suicide!", user, this, user.p_them(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_rubbing_against_self_it_looks_like, user, this, user.p_them(), user.p_theyre())));
         return TOXLOSS;
     }
 }
@@ -93,7 +94,7 @@ public partial class obj_item_nuke_core_container : obj_item
         await ncore.forceMove(this);
         core = ncore;
         icon_state = "core_container_loaded";
-        to_chat(user, span_warning(I18n.T("Container is sealing...")));
+        to_chat(user, span_warning(I18n.T(Tx.container_is_sealing)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(seal)), 5 * SECONDS, file: "code/game/objects/items/tools/theft_tools.dm", line: 64);
         return TRUE;
     }
@@ -107,7 +108,7 @@ public partial class obj_item_nuke_core_container : obj_item
             icon_state = "core_container_sealed";
             playsound(this, "sound/items/deconstruct.ogg", 60, TRUE);
             if (ismob(loc))
-                to_chat(loc, span_warning(I18n.T("[] is sealed, []'s radiation is contained.", this, core)));
+                to_chat(loc, span_warning(I18n.T(Tx.is_sealed_s_radiation_is_contained, this, core)));
         }
     }
 
@@ -119,7 +120,7 @@ public partial class obj_item_nuke_core_container : obj_item
 
         if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(tool)))
         {
-            to_chat(user, span_warning(I18n.T("The [] is stuck to your hand!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.the_is_stuck_to_your_hand, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -167,20 +168,20 @@ public partial class obj_item_nuke_core_supermatter_sliver : obj_item_nuke_core
         {
             if (tongs.sliver != null)
             {
-                to_chat(user, span_warning(I18n.T("\\The [] is already holding a supermatter sliver!", tongs)));
+                to_chat(user, span_warning(I18n.T(Tx.is_already_holding_a_supermatter_sliver, tongs)));
                 return ITEM_INTERACT_BLOCKING;
             }
             await forceMove(tongs);
             tongs.sliver = this;
             tongs.update_appearance();
-            to_chat(user, span_notice(I18n.T("You carefully pick up [] with [].", this, tongs)));
+            to_chat(user, span_notice(I18n.T(Tx.you_carefully_pick_up_with, this, tongs)));
             return ITEM_INTERACT_SUCCESS;
         }
 
         if (tool is obj_item_scalpel_supermatter || tool is obj_item_nuke_core_container_supermatter) // we don't want it to dust
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("As it touches \\the [], both \\the [] and \\the [] burst into dust!", this, this, tool)));
+        to_chat(user, span_notice(I18n.T(Tx.as_it_touches_both_and_burst_into, this, this, tool)));
         radiation_pulse(user, max_range: 2, threshold: RAD_EXTREME_INSULATION, chance: 40);
         playsound(this, Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
         qdel(tool);
@@ -208,9 +209,9 @@ public partial class obj_item_nuke_core_supermatter_sliver : obj_item_nuke_core
             message_admins(Dm.text("[] has consumed [] [] via throw impact.", this, key_name_admin(victim), ADMIN_JMP(this)));
             investigate_log(Dm.text("has consumed [] via throw impact.", key_name(victim)), INVESTIGATE_ENGINE);
         }
-        victim.visible_message(span_danger(I18n.T("As [] is hit by [], both flash into dust and silence fills the room...", victim, this)),
-            span_userdanger(I18n.T("You're hit by [] and everything suddenly goes silent.\n[] flashes into dust, and soon as you can register this, you do as well.", this, this)),
-            span_hear(I18n.T("Everything suddenly goes silent.")));
+        victim.visible_message(span_danger(I18n.T(Tx.as_is_hit_by_both_flash_into, victim, this)),
+            span_userdanger(I18n.T(Tx.youre_hit_by_and_everything_suddenly_goe, this, this)),
+            span_hear(I18n.T(Tx.everything_suddenly_goes_silent)));
         victim.investigate_log(Dm.text("has been dusted by [].", this), INVESTIGATE_DEATHS);
         Waiting.NoSleep(victim.dust());
         radiation_pulse(this, max_range: 2, threshold: RAD_EXTREME_INSULATION, chance: 40);
@@ -225,9 +226,9 @@ public partial class obj_item_nuke_core_supermatter_sliver : obj_item_nuke_core
         await base.pickup(user);
         if (!isliving(user) || HAS_TRAIT(user, TRAIT_GODMODE)) //try to keep this in sync with supermatter's consume fail conditions
             return FALSE;
-        user.visible_message(span_danger(I18n.T("[] reaches out and tries to pick up []. [] body starts to glow and bursts into flames before flashing into dust!", user, this, user.p_their())),
-            span_userdanger(I18n.T("You reach for [] with your hands. That was dumb.", this)),
-            span_hear(I18n.T("Everything suddenly goes silent.")));
+        user.visible_message(span_danger(I18n.T(Tx.reaches_out_and_tries_to_pick_up, user, this, user.p_their())),
+            span_userdanger(I18n.T(Tx.you_reach_for_with_your_hands_that, this)),
+            span_hear(I18n.T(Tx.everything_suddenly_goes_silent)));
         radiation_pulse(user, max_range: 2, threshold: RAD_EXTREME_INSULATION, chance: 40);
         playsound(this, Dm.resource("sound/effects/supermatter.ogg"), 50, TRUE);
         user.investigate_log(Dm.text("has been dusted by [].", this), INVESTIGATE_DEATHS);
@@ -256,7 +257,7 @@ public partial class obj_item_nuke_core_container_supermatter : obj_item_nuke_co
         T.sliver = null;
         T.icon_state = "supermatter_tongs";
         icon_state = "core_container_loaded";
-        to_chat(user, span_warning(I18n.T("Container is sealing...")));
+        to_chat(user, span_warning(I18n.T(Tx.container_is_sealing)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(seal)), 5 * SECONDS, file: "code/game/objects/items/tools/theft_tools.dm", line: 257);
         return TRUE;
     }
@@ -270,7 +271,7 @@ public partial class obj_item_nuke_core_container_supermatter : obj_item_nuke_co
             icon_state = "core_container_sealed";
             playsound(this, Dm.resource("sound/items/deconstruct.ogg"), 60, TRUE);
             if (ismob(loc))
-                to_chat(loc, span_warning(I18n.T("[] is permanently sealed, [] is safely contained.", this, sliver)));
+                to_chat(loc, span_warning(I18n.T(Tx.is_permanently_sealed_is_safely_containe, this, sliver)));
         }
     }
 }
@@ -337,7 +338,7 @@ public partial class obj_item_hemostat_supermatter : obj_item_hemostat
         if (sliver != null)
         {
             Waiting.NoSleep(sliver.forceMove(loc));
-            visible_message(span_notice(I18n.T("\\The [] falls out of \\the [] as it hits the ground.", sliver, this)));
+            visible_message(span_notice(I18n.T(Tx.falls_out_of_as_it_hits_the, sliver, this)));
             sliver = null;
             update_appearance();
         }
@@ -369,9 +370,9 @@ public partial class obj_item_hemostat_supermatter : obj_item_hemostat
         if (user != null)
         {
             log_combat(user, AM, "consumed", sliver, Dm.text("via []", this));
-            user.visible_message(span_danger(I18n.T("As [] touches [] with \\the [], both flash into dust and silence fills the room...", user, AM, this)),
-                span_userdanger(I18n.T("You touch [] with [], and everything suddenly goes silent.\n[] and [] flash into dust, and soon as you can register this, you do as well.", AM, this, AM, sliver)),
-                span_hear(I18n.T("Everything suddenly goes silent.")));
+            user.visible_message(span_danger(I18n.T(Tx.as_touches_with_both_flash_into_dust, user, AM, this)),
+                span_userdanger(I18n.T(Tx.you_touch_with_and_everything_suddenly_g, AM, this, AM, sliver)),
+                span_hear(I18n.T(Tx.everything_suddenly_goes_silent)));
             user.investigate_log(Dm.text("has been dusted by [].", this), INVESTIGATE_DEATHS);
             await user.dust();
         }

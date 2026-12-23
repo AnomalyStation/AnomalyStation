@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.__HELPERS_memory_helpers;
 
 namespace Anomaly.Core.Tg;
 
@@ -141,7 +142,7 @@ public partial class datum_mind : datum
             choice_list[memory_iter.name] = memory_iter;
         }
 
-        object choice = await tgui_input_list(usr, I18n.T("Select a memory to []", verbage), I18n.T("Memory Selection?"), choice_list);
+        object choice = await tgui_input_list(usr, I18n.T(Tx.select_a_memory_to, verbage), I18n.T(Tx.memory_selection), choice_list);
         if (choice == null)
             return FALSE;
         if (choice_list[choice] == null)

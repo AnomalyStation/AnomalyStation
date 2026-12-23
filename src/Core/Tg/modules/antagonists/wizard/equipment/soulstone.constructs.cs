@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_soulstone_constructs;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_structure_constructshell : obj_structure
 
         if (!Dm.truthy(IS_CULTIST(user)) && !HAS_MIND_TRAIT(user, TRAIT_MAGICALLY_GIFTED) && !Dm.eq(whispering_gem.theme, THEME_HOLY))
         {
-            to_chat(user, span_danger(I18n.T("An overwhelming feeling of dread comes over you as you attempt to place [] into the shell. It would be wise to be rid of this quickly.", whispering_gem)));
+            to_chat(user, span_danger(I18n.T(Tx.an_overwhelming_feeling_of_dread_comes_o, whispering_gem)));
             await user.set_dizzy_if_lower(1 * MINUTES);
             return ITEM_INTERACT_BLOCKING;
         }
@@ -84,7 +85,7 @@ public partial class obj_item_soulstone
         var shade = locate<mob_living_basic_shade>(this) as mob_living_basic_shade;
         if (shade == null)
         {
-            to_chat(user, Dm.text("[]: []", span_userdanger(I18n.T("Creation failed!")), I18n.T("[] is empty! Go kill someone!", this)));
+            to_chat(user, Dm.text("[]: []", span_userdanger(I18n.T(Tx.creation_failed)), I18n.T(Tx.is_empty_go_kill_someone, this)));
             return FALSE;
         }
         object construct_class = await show_radial_menu(user, this, GLOB.construct_radial_images, custom_check: Dm.@new<datum_callback>(this, nameof(check_menu), user, shell), require_near: TRUE, tooltips: TRUE);
@@ -196,10 +197,10 @@ public static partial class GlobalProcs
         }
         else if (!Dm.truthy(target.ckey) || target.mind == null || Dm.truthy(is_banned_from(target.ckey, ROLE_CULTIST)))
         {
-            to_chat(stoner, span_userdanger(I18n.T("Shell imbuement failed!")));
-            to_chat(stoner, span_warning(I18n.T("The soul has already fled its mortal frame. You attempt to bring it back...")));
+            to_chat(stoner, span_userdanger(I18n.T(Tx.shell_imbuement_failed)));
+            to_chat(stoner, span_warning(I18n.T(Tx.the_soul_has_already_fled_its_mortal)));
             target = await SSpolling.poll_ghosts_for_target(
-                I18n.T("Do you want to play as []?", span_danger(Dm.str(newstruct.real_name))),
+                I18n.T(Tx.do_you_want_to_play_as, span_danger(Dm.str(newstruct.real_name))),
                 check_jobban: ROLE_CULTIST,
                 role: ROLE_CULTIST,
                 poll_time: 10 * SECONDS,
@@ -214,14 +215,14 @@ public static partial class GlobalProcs
             if (target?.client == null)
             {
                 if (!Dm.truthy(QDELETED(stoner)))
-                    to_chat(stoner, span_danger(I18n.T("There were no spirits willing to become a construct.")));
+                    to_chat(stoner, span_danger(I18n.T(Tx.there_were_no_spirits_willing_to_become)));
                 Dm.@new<obj_structure_constructshell>(newstruct.drop_location());
                 qdel(newstruct);
                 return;
             }
 
             if (!Dm.truthy(QDELETED(stoner)))
-                to_chat(stoner, span_notice(I18n.T("A new soul has possessed []!", newstruct)));
+                to_chat(stoner, span_notice(I18n.T(Tx.a_new_soul_has_possessed, newstruct)));
             newstruct.PossessByPlayer(target.ckey);
         }
         else
@@ -230,10 +231,10 @@ public static partial class GlobalProcs
         if (newstruct.mind != null && !Dm.truthy(IS_CULTIST(newstruct)) && ((stoner != null && Dm.truthy(IS_CULTIST(stoner))) || Dm.truthy(cultoverride)) && Dm.truthy(SSticker.HasRoundStarted()))
             await newstruct.mind.add_antag_datum(typeof(datum_antagonist_cult_construct));
         if (Dm.truthy(cultoverride) || (stoner != null && Dm.truthy(IS_CULTIST(stoner))))
-            to_chat(newstruct, span_cult_bold(I18n.T("You are still bound to serve the cult[], follow [] orders and help [] complete [] goals at all costs.",
+            to_chat(newstruct, span_cult_bold(I18n.T(Tx.you_are_still_bound_to_serve_the,
                 stoner != null ? Dm.text(" and []", stoner) : "", stoner?.p_their() ?? "their", stoner?.p_them() ?? "them", stoner?.p_their() ?? "their")));
         else if (stoner != null)
-            to_chat(newstruct, span_boldwarning(I18n.T("You are still bound to serve your creator, [], follow [] orders and help [] complete [] goals at all costs.", stoner, stoner.p_their(), stoner.p_them(), stoner.p_their())));
+            to_chat(newstruct, span_boldwarning(I18n.T(Tx.you_are_still_bound_to_serve_your, stoner, stoner.p_their(), stoner.p_them(), stoner.p_their())));
         newstruct.clear_alert("bloodsense");
         var sense_alert = newstruct.throw_alert("bloodsense", typeof(atom_movable_screen_alert_bloodsense)) as atom_movable_screen_alert_bloodsense;
         if (sense_alert != null)

@@ -1,0 +1,15 @@
+using-it-in-hand-activates-the-assembly = Using it in-hand activates the assembly, which means timers start timing and so on.
+using-it-off-hand-allows-you-to = Using it off-hand allows you to configure the assembly, if possible.
+it-seems-to-have-something-stuffed-in = It seems to have something stuffed in it.
+you-shouldnt-be-seeing-this = you shouldnt be seeing this
+on-cooldown = on cooldown!
+arming = arming!
+you-could-stuff-something-in-or-fill = You could stuff something in, or fill it with fuel or some other volatile chemical..
+afterwards-add-some-cable = Afterwards, add some cable.
+the-wires-are-just-dangling-from-it = The wires are just dangling from it, you need some sort of <i> activating assembly</i>.
+stuffed-in = stuffed in
+add-more-fuel = add more fuel!
+need-15-length = need 15 length!
+wires-attached = wires attached
+unsecure-assembly-first = unsecure assembly first!
+attached = attached

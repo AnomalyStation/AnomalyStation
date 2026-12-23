@@ -1,0 +1,14 @@
+busy = busy!
+prepared-to-wrap = prepared to wrap
+wrap-cancelled = wrap cancelled
+must-be-closer = must be closer!
+cant-wrap-too-strong = can't wrap, too strong!
+cant-wrap-ghosts = can't wrap ghosts!
+cant-wrap-spiders = can't wrap spiders!
+begins-to-secrete-a-sticky-substance-aro = { $a1 } begins to secrete a sticky substance around you.
+begins-to-secrete-a-sticky-substance-aro-2 = { $a1 } begins to secrete a sticky substance around { $a2 }.
+you-begin-wrapping-into-a-cocoon = You begin wrapping { $a1 } into a cocoon.
+interrupted = interrupted!
+sticks-a-proboscis-into-and-sucks-a = { $a1 } sticks a proboscis into { $a2 } and sucks a viscous substance out.
+you-suck-the-nutriment-out-of-feeding = You suck the nutriment out of { $a1 }, feeding you enough to lay a cluster of enriched eggs.
+is-not-edible = { $a1 } is not edible!

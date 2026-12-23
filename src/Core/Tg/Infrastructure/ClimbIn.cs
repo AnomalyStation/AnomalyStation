@@ -5,6 +5,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.Infrastructure_ClimbIn;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,10 +30,10 @@ public partial class atom_movable
 public static class ClimbIn
 {
     /// <summary>"Climb in": the drop puts him inside the thing.</summary>
-    public static string Into => I18n.T("Climb in");
+    public static string Into => I18n.T(Tx.climb_in);
 
     /// <summary>"Climb on": the drop puts him on top of the thing or on its tile.</summary>
-    public static string Onto => I18n.T("Climb on");
+    public static string Onto => I18n.T(Tx.climb_on);
 
     /// <summary>
     /// Whether tg's <c>base_mouse_drop_handler</c> (drag_drop.dm:27) of <paramref name="user"/>'s own mob onto <paramref name="thing"/> would

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_quirks_negative_quirks_addict;
 
 namespace Anomaly.Core.Tg;
 
@@ -89,7 +90,7 @@ public partial class datum_quirk_item_quirk_addict : datum_quirk_item_quirk
         {
             if (deleted)
                 reagent_instance = (datum_reagent)Dm.@new(reagent_type);
-            to_chat(quirk_holder, span_danger(I18n.T("You thought you kicked it, but you feel like you're falling back onto bad habits..")));
+            to_chat(quirk_holder, span_danger(I18n.T(Tx.you_thought_you_kicked_it_but_you)));
             foreach (object addiction in Dm.each(reagent_instance.addiction_types))
                 human_holder.last_mind?.add_addiction_points(addiction, 1000); ///Max that shit out
         }

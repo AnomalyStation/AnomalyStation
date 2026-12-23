@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_death;
 
 namespace Anomaly.Core.Tg;
 
@@ -58,7 +59,7 @@ public partial class mob_living_carbon : mob_living
         foreach (mob M in Dm.each<mob>(this))
         {
             await M.forceMove(Tsec);
-            visible_message(span_danger(I18n.T("[] bursts out of []!", M, this)));
+            visible_message(span_danger(I18n.T(Tx.bursts_out_of, M, this)));
         }
         await FloorPuddle.DropBloodstream(this, Tsec); // DEVIATION(DV966): the bloodstream lands where the body was, as a splash, instead of being deleted with it.
         await base.gib(drop_bitflags);
@@ -174,7 +175,7 @@ public partial class mob_living_carbon : mob_living
             return FALSE;
         if (!Dm.truthy(Dm.bitand(mobility_flags, MOBILITY_USE))) //just while I finish up the new 'fun' suiciding verb. This is to prevent metagaming via suicide
         {
-            to_chat(this, span_warning(I18n.T("You can't commit suicide whilst immobile! (You can type Ghost instead however).")));
+            to_chat(this, span_warning(I18n.T(Tx.you_cant_commit_suicide_whilst_immobile)));
             return FALSE;
         }
         return TRUE;

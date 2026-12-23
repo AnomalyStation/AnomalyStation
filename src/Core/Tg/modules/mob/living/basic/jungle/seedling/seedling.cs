@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_jungle_seedling_seedling;
 
 namespace Anomaly.Core.Tg;
 
@@ -92,14 +93,14 @@ public partial class mob_living_basic_seedling : mob_living_basic
     {
         if (hydro.plant_status == HYDROTRAY_PLANT_DEAD)
         {
-            balloon_alert(this, I18n.T("dead plant removed"));
+            balloon_alert(this, I18n.T(Tx.dead_plant_removed));
             await hydro.set_seed(null);
             return;
         }
 
         if (hydro.weedlevel > 0)
         {
-            balloon_alert(this, I18n.T("weeds uprooted"));
+            balloon_alert(this, I18n.T(Tx.weeds_uprooted));
             hydro.set_weedlevel(0);
             return;
         }
@@ -277,7 +278,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_rapid_
         if (seed_owner.combatant_state != mob_living_basic_seedling.SEEDLING_STATE_NEUTRAL)
         {
             if (Dm.truthy(feedback))
-                seed_owner.balloon_alert(seed_owner, I18n.T("charging!"));
+                seed_owner.balloon_alert(seed_owner, I18n.T(Tx.charging));
             return FALSE;
         }
         return TRUE;
@@ -336,7 +337,7 @@ public partial class datum_action_cooldown_mob_cooldown_solarbeam : datum_action
         if (seed_owner.combatant_state != mob_living_basic_seedling.SEEDLING_STATE_NEUTRAL)
         {
             if (Dm.truthy(feedback))
-                seed_owner.balloon_alert(seed_owner, I18n.T("charging!"));
+                seed_owner.balloon_alert(seed_owner, I18n.T(Tx.charging));
             return FALSE;
         }
         return TRUE;

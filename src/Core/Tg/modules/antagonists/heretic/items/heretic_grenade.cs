@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_heretic_grenade;
 
 namespace Anomaly.Core.Tg;
 
@@ -121,7 +122,7 @@ public partial class datum_reagent_heretic_rust : datum_reagent
             if (!Dm.truthy(holder.has_reagent(typeof(datum_reagent_consumable_milk))))
             {
                 if (prob(15))
-                    to_chat(exposed_mob, span_danger(Dm.text("[]", pick(I18n.T("Your head pounds."), I18n.T("Your mouth feels like it's on fire."), I18n.T("You feel dizzy.")))));
+                    to_chat(exposed_mob, span_danger(Dm.text("[]", pick(I18n.T(Tx.your_head_pounds), I18n.T(Tx.your_mouth_feels_like_its_on_fire), I18n.T(Tx.you_feel_dizzy)))));
                 if (prob(10))
                     await victim.set_eye_blur_if_lower(2 * SECONDS);
                 if (prob(10))
@@ -148,7 +149,7 @@ public partial class datum_reagent_heretic_rust : datum_reagent
         if (!Dm.truthy(holder.has_reagent(typeof(datum_reagent_consumable_milk))))
         {
             if (SPT_PROB(5, seconds_per_tick))
-                mob.visible_message(span_warning(Dm.text("[] []", mob, pick(I18n.T("dry heaves!"), I18n.T("coughs!"), I18n.T("splutters!")))));
+                mob.visible_message(span_warning(Dm.text("[] []", mob, pick(I18n.T(Tx.dry_heaves), I18n.T(Tx.coughs), I18n.T(Tx.splutters)))));
         }
         return dot;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_crafting__crafting_granter;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,7 +25,7 @@ public partial class obj_item_book_granter_crafting_recipe : obj_item_book_grant
         {
             user.mind.teach_crafting_recipe(crafting_recipe_type);
             datum_crafting_recipe recipe = (GLOB.cooking_recipes_by_typepath[crafting_recipe_type] ?? GLOB.crafting_recipes_by_typepath[crafting_recipe_type]) as datum_crafting_recipe;
-            to_chat(user, span_notice(I18n.T("You learned how to make [].", recipe.name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_learned_how_to_make, recipe.name)));
         }
     }
 }
@@ -35,7 +36,7 @@ public partial class obj_item_book_granter_crafting_recipe_dusting : obj_item_bo
     // tg: code/game/objects/items/granters/crafting/_crafting_granter.dm:17
     public override async DmTask recoil(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("The book turns to dust in your hands.")));
+        to_chat(user, span_warning(I18n.T(Tx.the_book_turns_to_dust_in_your)));
         qdel(this);
     }
 }

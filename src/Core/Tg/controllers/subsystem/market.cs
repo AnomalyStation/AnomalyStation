@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.controllers_subsystem_market;
 
 namespace Anomaly.Core.Tg;
 
@@ -126,7 +127,7 @@ public partial class datum_controller_subsystem_market : datum_controller_subsys
 
                     lowest_cd_pad.add_to_queue(purchase);
 
-                    to_chat(buyer, span_notice(I18n.T("[] flashes a message noting that the order is being processed by [].", purchase.uplink, lowest_cd_pad)));
+                    to_chat(buyer, span_notice(I18n.T(Tx.flashes_a_message_noting_that_the_order, purchase.uplink, lowest_cd_pad)));
                     break;
                 }
 
@@ -139,7 +140,7 @@ public partial class datum_controller_subsystem_market : datum_controller_subsys
                         continue;
                     Dm.remove(ref queued_purchases, purchase);
 
-                    to_chat(buyer, span_notice(I18n.T("[] flashes a message noting that the order is being teleported to [] in 60 seconds.", purchase.uplink, get_area(targetturf))));
+                    to_chat(buyer, span_notice(I18n.T(Tx.flashes_a_message_noting_that_the_order_2, purchase.uplink, get_area(targetturf))));
 
                     // do_teleport does not want to teleport items from nullspace, so it just forceMoves and does sparks.
                     _addtimer(Dm.@new<datum_callback>(this, nameof(fake_teleport), purchase, targetturf), 60 * SECONDS, file: "code/controllers/subsystem/market.dm", line: 103);
@@ -158,7 +159,7 @@ public partial class datum_controller_subsystem_market : datum_controller_subsys
                     purchase.post_purchase_effects(item);
                     Waiting.Detach(delivery_pod.throw_at(purchase.uplink, 3, 3, spin: FALSE));
 
-                    to_chat(buyer, span_notice(I18n.T("[] flashes a message noting the order is being launched at the station from [].", purchase.uplink, dir2text(startSide))));
+                    to_chat(buyer, span_notice(I18n.T(Tx.flashes_a_message_noting_the_order_is, purchase.uplink, dir2text(startSide))));
                     qdel(purchase);
                     break;
                 }
@@ -170,7 +171,7 @@ public partial class datum_controller_subsystem_market : datum_controller_subsys
                         Dm.kv("path", typeof(obj_structure_closet_supplypod_back_to_station)))) as obj_structure_closet_supplypod;
                     await purchase.entry.spawn_item(spawned_pod, purchase);
 
-                    to_chat(buyer, span_notice(I18n.T("[] flashes a message noting the order is being launched at your location. Right here, right now!", purchase.uplink)));
+                    to_chat(buyer, span_notice(I18n.T(Tx.flashes_a_message_noting_the_order_is_2, purchase.uplink)));
                     qdel(purchase);
                     break;
                 }
@@ -211,7 +212,7 @@ public partial class datum_controller_subsystem_market : datum_controller_subsys
     // tg: code/controllers/subsystem/market.dm:152
     public virtual async DmTask restock(object market_whitelist = null)
     {
-        object market_name = I18n.T("Markets");
+        object market_name = I18n.T(Tx.markets);
         if (market_whitelist != null && market_whitelist is not DmList)
         {
             var market_path = (Type)market_whitelist;
@@ -235,7 +236,7 @@ public partial class datum_controller_subsystem_market : datum_controller_subsys
 
         foreach (obj_machinery_ltsrbt pad in Dm.each_cast<obj_machinery_ltsrbt>(telepads))
         {
-            await pad.say(I18n.T("[] restocked!", market_name));
+            await pad.say(I18n.T(Tx.restocked, market_name));
             // playsound(src, 'sound/effects/cashregister.ogg', 40, FALSE): src is the subsystem, no atom to play at (tg plays nothing)
         }
     }

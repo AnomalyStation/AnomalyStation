@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_protective_vest;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class datum_mafia_ability_vest : datum_mafia_ability
     [SignalHandler]
     public virtual object self_defense(datum source = null, datum_mafia_controller game = null, object attacker = null, object lynch = null)
     {
-        host_role.send_message_to_player(span_greentext(I18n.T("Your vest saved you!")));
+        host_role.send_message_to_player(span_greentext(I18n.T(Tx.your_vest_saved_you)));
         return MAFIA_PREVENT_KILL;
     }
 

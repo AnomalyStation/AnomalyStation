@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_sheets_glass;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class obj_item_stack_sheet_glass : obj_item_stack_sheet
     // tg: code/game/objects/items/stacks/sheets/glass.dm:42
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to slice [] neck with \the []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_slice_neck_with_he_it, user, user.p_their(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -75,12 +76,12 @@ public partial class obj_item_stack_sheet_glass : obj_item_stack_sheet
             obj_item_stack_cable_coil coil = tool as obj_item_stack_cable_coil;
             if (Dm.num(get_amount()) < 1 || Dm.num(coil.get_amount()) < 5)
             {
-                to_chat(user, span_warning(I18n.T("You need five lengths of coil and one sheet of glass to make wired glass!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_five_lengths_of_coil_and)));
                 return ITEM_INTERACT_BLOCKING;
             }
             await coil.use(5);
             await use(1);
-            to_chat(user, span_notice(I18n.T("You attach wire to \the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attach_wire_to_he, this)));
             obj_item_stack_light_w new_tile = Dm.@new<obj_item_stack_light_w>(user.loc);
             if (!QDELETED(new_tile))
                 // tg: code/game/objects/items/stacks/sheets/glass.dm:70
@@ -93,7 +94,7 @@ public partial class obj_item_stack_sheet_glass : obj_item_stack_sheet
             obj_item_stack_rods rods = tool as obj_item_stack_rods;
             if (Dm.num(rods.get_amount()) < 1 || Dm.num(get_amount()) < 1) // the hell kind of check is this, how would this happen
             {
-                to_chat(user, span_warning(I18n.T("You need one rod and one sheet of glass to make reinforced glass!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_one_rod_and_one_sheet)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -153,7 +154,7 @@ public partial class obj_item_stack_sheet_plasmaglass : obj_item_stack_sheet
         obj_item_stack_rods rods = tool as obj_item_stack_rods;
         if (Dm.num(rods.get_amount()) < 1 || Dm.num(get_amount()) < 1)
         {
-            to_chat(user, span_warning(I18n.T("You need one rod and one sheet of plasma glass to make reinforced plasma glass!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_one_rod_and_one_sheet_2)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -326,7 +327,7 @@ public partial class obj_item_shard : obj_item
     // tg: code/game/objects/items/stacks/sheets/glass.dm:342
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is slitting [] [] with the shard of glass! It looks like [] trying to commit suicide.", user, user.p_their(), pick("wrists", "throat"), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_slitting_with_the_shard_of_glass, user, user.p_their(), pick("wrists", "throat"), user.p_theyre())));
         return BRUTELOSS;
     }
 
@@ -386,7 +387,7 @@ public partial class obj_item_shard : obj_item
         if (Dm.truthy(Dm.bitand(jab.get_all_covered_flags(), HANDS)))
             return;
 
-        to_chat(user, span_warning(I18n.T("[] cuts into your hand!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.cuts_into_your_hand, this)));
         await jab.apply_damage(force * 0.5f, BRUTE, ((mob_living_carbon)user).get_active_hand(), attacking_item: this);
     }
 
@@ -404,14 +405,14 @@ public partial class obj_item_shard : obj_item
             return NONE;
 
         obj_item_stack_sheet_cloth cloth = tool as obj_item_stack_sheet_cloth;
-        to_chat(user, span_notice(I18n.T("You begin to wrap the [] around the []...", cloth, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_wrap_the_around_the, cloth, this)));
         if (!Dm.truthy(await do_after(user, craft_time, target: this)))
             return ITEM_INTERACT_FAILURE;
 
         obj_item_knife_shiv shiv = Dm.@new(shiv_type) as obj_item_knife_shiv;
         await shiv.set_custom_materials(custom_materials);
         await cloth.use(1);
-        to_chat(user, span_notice(I18n.T("You wrap the [] around the [], forming a makeshift weapon.", cloth, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_wrap_the_around_the_forming_a, cloth, this)));
         qdel(this);
         await user.put_in_hands(shiv);
         return ITEM_INTERACT_SUCCESS;
@@ -423,7 +424,7 @@ public partial class obj_item_shard : obj_item
         if (Dm.truthy(await tool.use_tool(this, user, 0, volume: 50)))
         {
             obj_item_stack_sheet new_glass = Dm.@new(weld_material) as obj_item_stack_sheet;
-            to_chat(user, span_notice(I18n.T("You melt [] down into [].", this, new_glass.name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_melt_down_into, this, new_glass.name)));
             await new_glass.forceMove((Dm.truthy(await Adjacent(user)) ? user.drop_location() : loc) as atom); //stack merging is handled automatically.
             qdel(this);
             return ITEM_INTERACT_SUCCESS;

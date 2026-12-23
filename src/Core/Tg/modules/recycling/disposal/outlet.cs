@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_recycling_disposal_outlet;
 
 namespace Anomaly.Core.Tg;
 
@@ -123,10 +124,10 @@ public partial class obj_structure_disposaloutlet : obj_structure
             return TRUE;
 
         playsound(this, Dm.resource("sound/items/tools/welder2.ogg"), 100, TRUE);
-        to_chat(user, span_notice(I18n.T("You start slicing the floorweld off []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_slicing_the_floorweld_off, this)));
         if (Dm.truthy(await I.use_tool(this, user, 20)))
         {
-            to_chat(user, span_notice(I18n.T("You slice the floorweld off [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_slice_the_floorweld_off, this)));
             await stored.forceMove(loc);
             transfer_fingerprints_to(stored);
             stored = null;
@@ -142,16 +143,16 @@ public partial class obj_structure_disposaloutlet : obj_structure
         switch (eject_speed)
         {
             case EJECT_SPEED_SLOW:
-                Dm.append(ref dot, span_info(I18n.T("An LED image of a turtle is displayed on the side of the outlet.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.an_led_image_of_a_turtle_is)));
                 break;
             case EJECT_SPEED_MED:
-                Dm.append(ref dot, span_info(I18n.T("An LED image of a bumblebee is displayed on the side of the outlet.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.an_led_image_of_a_bumblebee_is)));
                 break;
             case EJECT_SPEED_FAST:
-                Dm.append(ref dot, span_info(I18n.T("An LED image of a speeding bullet is displayed on the side of the outlet.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.an_led_image_of_a_speeding_bullet)));
                 break;
             case EJECT_SPEED_YEET:
-                Dm.append(ref dot, span_info(I18n.T("An LED image of a grawlix is displayed on the side of the outlet.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.an_led_image_of_a_grawlix_is)));
                 break;
         }
         return dot;
@@ -163,10 +164,10 @@ public partial class obj_structure_disposaloutlet : obj_structure
         await base.multitool_act(user, tool);
         //if emagged it cant change the speed setting off max
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-            to_chat(user, span_notice(I18n.T("The LED display flashes an error!")));
+            to_chat(user, span_notice(I18n.T(Tx.the_led_display_flashes_an_error)));
         else
         {
-            to_chat(user, span_notice(I18n.T("You adjust the ejection force on \\the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_adjust_the_ejection_force_on, this)));
             switch (eject_speed)
             {
                 case EJECT_SPEED_SLOW:
@@ -192,7 +193,7 @@ public partial class obj_structure_disposaloutlet : obj_structure
         object dot = null; // ..(): no live ancestor, null
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return dot;
-        balloon_alert(user, I18n.T("ejection force maximized"));
+        balloon_alert(user, I18n.T(Tx.ejection_force_maximized));
         Dm.combine(ref obj_flags, EMAGGED);
         eject_speed = EJECT_SPEED_YEET;
         eject_range = EJECT_RANGE_YEET;
@@ -210,7 +211,7 @@ public partial class obj_structure_disposaloutlet : obj_structure
             await stored.forceMove(loc);
             transfer_fingerprints_to(stored);
             stored = null;
-            visible_message(span_warning(I18n.T("[] is ripped free from the floor!", this)));
+            visible_message(span_warning(I18n.T(Tx.is_ripped_free_from_the_floor, this)));
             qdel(this);
         }
         return dot;
@@ -226,7 +227,7 @@ public partial class obj_structure_disposaloutlet : obj_structure
             await stored.forceMove(loc);
             transfer_fingerprints_to(stored);
             stored = null;
-            visible_message(span_warning(I18n.T("[] is ripped free from the floor!", this)));
+            visible_message(span_warning(I18n.T(Tx.is_ripped_free_from_the_floor, this)));
             qdel(this);
         }
         return dot;

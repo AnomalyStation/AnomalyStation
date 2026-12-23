@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_alien_special_facehugger;
 
 namespace Anomaly.Core.Tg;
 
@@ -112,14 +113,14 @@ public partial class obj_item_clothing_mask_facehugger : obj_item_clothing_mask
         switch (facehugger_state)
         {
             case FACEHUGGER_DEAD or FACEHUGGER_ASLEEP:
-                Dm.append(ref dot, span_bolddanger(I18n.T("[] is not moving.", this)));
+                Dm.append(ref dot, span_bolddanger(I18n.T(Tx.is_not_moving, this)));
                 break;
             case FACEHUGGER_AWAKE:
-                Dm.append(ref dot, span_bolddanger(I18n.T("[] seems to be active!", this)));
+                Dm.append(ref dot, span_bolddanger(I18n.T(Tx.seems_to_be_active, this)));
                 break;
         }
         if (Dm.truthy(sterile))
-            Dm.append(ref dot, span_bolddanger(I18n.T("It looks like the proboscis has been removed.")));
+            Dm.append(ref dot, span_bolddanger(I18n.T(Tx.it_looks_like_the_proboscis_has_been)));
         return dot;
     }
 
@@ -248,14 +249,14 @@ public partial class obj_item_clothing_mask_facehugger : obj_item_clothing_mask
         if (target.wear_mask is obj_item_clothing_mask_facehugger)
             return FALSE;
         // passed initial checks - time to leap!
-        target.visible_message(span_danger(I18n.T("[] leaps at []'s face!", this, target)),
-                            span_userdanger(I18n.T("[] leaps at your face!", this)));
+        target.visible_message(span_danger(I18n.T(Tx.leaps_at_s_face, this, target)),
+                            span_userdanger(I18n.T(Tx.leaps_at_your_face, this)));
 
         // probiscis-blocker handling
         if (Dm.truthy(target.is_mouth_covered(ITEM_SLOT_HEAD)))
         {
-            target.visible_message(span_danger(I18n.T("[] smashes against []'s []!", this, target, target.head)),
-                                span_userdanger(I18n.T("[] smashes against your []!", this, target.head)));
+            target.visible_message(span_danger(I18n.T(Tx.smashes_against_s, this, target, target.head)),
+                                span_userdanger(I18n.T(Tx.smashes_against_your, this, target.head)));
             await die();
             return FALSE;
         }
@@ -265,8 +266,8 @@ public partial class obj_item_clothing_mask_facehugger : obj_item_clothing_mask
             obj_item worn_mask = target.wear_mask;
             if (Dm.truthy(await target.dropItemToGround(worn_mask)))
             {
-                target.visible_message(span_danger(I18n.T("[] tears [] off of []'s face!", this, worn_mask, target)),
-                                    span_userdanger(I18n.T("[] tears [] off of your face!", this, worn_mask)));
+                target.visible_message(span_danger(I18n.T(Tx.tears_off_of_s_face, this, worn_mask, target)),
+                                    span_userdanger(I18n.T(Tx.tears_off_of_your_face, this, worn_mask)));
             }
         }
 
@@ -320,8 +321,8 @@ public partial class obj_item_clothing_mask_facehugger : obj_item_clothing_mask
 
         if (!Dm.truthy(sterile))
         {
-            target.visible_message(span_danger(I18n.T("[] falls limp after violating []'s face!", this, target)),
-                                    span_userdanger(I18n.T("[] falls limp after violating your face!", this)));
+            target.visible_message(span_danger(I18n.T(Tx.falls_limp_after_violating_s_face, this, target)),
+                                    span_userdanger(I18n.T(Tx.falls_limp_after_violating_your_face, this)));
 
             await die();
             icon_state = Dm.text("[]_impregnated", base_icon_state);
@@ -340,8 +341,8 @@ public partial class obj_item_clothing_mask_facehugger : obj_item_clothing_mask
 
         else
         {
-            target.visible_message(span_danger(I18n.T("[] violates []'s face!", this, target)),
-                                    span_userdanger(I18n.T("[] violates your face!", this)));
+            target.visible_message(span_danger(I18n.T(Tx.violates_s_face, this, target)),
+                                    span_userdanger(I18n.T(Tx.violates_your_face, this)));
         }
     }
 
@@ -380,7 +381,7 @@ public partial class obj_item_clothing_mask_facehugger : obj_item_clothing_mask
         inhand_icon_state = "facehugger_inactive";
         facehugger_state = FACEHUGGER_DEAD;
 
-        visible_message(span_danger(I18n.T("[] curls up into a ball!", this)));
+        visible_message(span_danger(I18n.T(Tx.curls_up_into_a_ball, this)));
 
         // chest maybe because getting slammed in the chest would knock it off your face while dead
         await AddComponent(typeof(datum_component_knockoff), Dm.named("knockoff_chance", 40), Dm.named("target_zones", Dm.list(BODY_ZONE_HEAD, BODY_ZONE_CHEST)), Dm.named("slots_knockoffable", slot_flags));
@@ -393,7 +394,7 @@ public partial class obj_item_clothing_mask_facehugger : obj_item_clothing_mask
             return base.can_mob_unequip(user);
         if (user.get_item_by_slot(slot_flags) == this)
         {
-            to_chat(user, span_userdanger(I18n.T("[] is latched on too tight! Get help or wait for it to let go!", this)));
+            to_chat(user, span_userdanger(I18n.T(Tx.is_latched_on_too_tight_get_help, this)));
             return FALSE;
         }
         return base.can_mob_unequip(user);
@@ -409,7 +410,7 @@ public partial class obj_item_clothing_mask_facehugger : obj_item_clothing_mask
             return await base.mouse_drop_dragged(over, user, src_location, over_location, @params);
         if (wearer.get_item_by_slot(slot_flags) == this && facehugger_state != FACEHUGGER_DEAD)
         {
-            to_chat(user, span_userdanger(I18n.T("[] is latched on too tight! Get help or wait for it to let go!", this)));
+            to_chat(user, span_userdanger(I18n.T(Tx.is_latched_on_too_tight_get_help, this)));
             return null;
         }
         return await base.mouse_drop_dragged(over, user, src_location, over_location, @params);
@@ -421,7 +422,7 @@ public partial class obj_item_clothing_mask_facehugger : obj_item_clothing_mask
     {
         if (facehugger_state != FACEHUGGER_AWAKE)
             return NONE;
-        to_chat(user, span_danger(I18n.T("There's something moving inside of \\the []!", letter)));
+        to_chat(user, span_danger(I18n.T(Tx.theres_something_moving_inside_of, letter)));
         Waiting.NoSleep(leap_to(user as mob_living));
         return COMPONENT_TRAITOR_MAIL_HANDLED;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_utility_wire_bundle;
 
 namespace Anomaly.Core.Tg;
 
@@ -154,7 +155,7 @@ public partial class obj_item_circuit_component_wire_bundle : obj_item_circuit_c
         datum_component_shell shell_comp = source.GetComponent(typeof(datum_component_shell)) as datum_component_shell;
         if (Dm.truthy(shell_comp.locked))
         {
-            source.balloon_alert(user, I18n.T("locked!"));
+            source.balloon_alert(user, I18n.T(Tx.locked));
             return ITEM_INTERACT_FAILURE;
         }
         if (Dm.eq(Waiting.NoSleep(source.attempt_wire_interaction(user)), WIRE_INTERACTION_BLOCK))

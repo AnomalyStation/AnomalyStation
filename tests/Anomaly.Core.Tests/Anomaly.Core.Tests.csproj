@@ -30,6 +30,7 @@
     <ProjectReference Include="..\..\src\Core\DmShim\Anomaly.Core.DmShim.csproj" />
     <ProjectReference Include="..\..\src\Core\Kernel\Anomaly.Core.Kernel.csproj" />
     <ProjectReference Include="..\..\src\Core\Motion\Anomaly.Core.Motion.csproj" />
+    <ProjectReference Include="..\..\src\Core\Locale\Anomaly.Core.Locale.csproj" />
     <ProjectReference Include="..\..\tools\Anomaly.Tools.Defines\Anomaly.Tools.Defines.csproj" />
     <!-- The toy world runner's command line is tested in-process (tests/Anomaly.Core.Tests/ToyWorld). -->
     <ProjectReference Include="..\..\tools\Anomaly.Tools.ToyWorld\Anomaly.Tools.ToyWorld.csproj" />

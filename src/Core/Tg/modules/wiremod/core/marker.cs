@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_core_marker;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class obj_item_multitool_circuit : obj_item_multitool
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(marked_atom != null ? I18n.T("It has a marked entity registered.") : I18n.T("It has no marked entity registered.")));
+        Dm.append(ref dot, span_notice(marked_atom != null ? I18n.T(Tx.it_has_a_marked_entity_registered) : I18n.T(Tx.it_has_no_marked_entity_registered)));
         return dot;
     }
 
@@ -39,7 +40,7 @@ public partial class obj_item_multitool_circuit : obj_item_multitool
         if (marked_atom == null)
             return dot;
 
-        await say(I18n.T("Cleared marked targets."));
+        await say(I18n.T(Tx.cleared_marked_targets));
         await clear_marked_atom();
         return TRUE;
     }
@@ -65,7 +66,7 @@ public partial class obj_item_multitool_circuit : obj_item_multitool
     // tg: code/modules/wiremod/core/marker.dm:43
     public virtual async DmTask<object> mark_target(atom target = null)
     {
-        await say(I18n.T("Marked [].", target));
+        await say(I18n.T(Tx.marked, target));
         marked_atom = target;
         RegisterSignal(marked_atom, COMSIG_QDELETING, nameof(cleanup_marked_atom));
         await update_icon();
@@ -126,7 +127,7 @@ public partial class obj_item_multitool_circuit : obj_item_multitool
         if (chosen == target || Dm.@in(chosen, carbon_target != null ? carbon_target.get_visible_items() : target.get_equipped_items(INCLUDE_HELD)))
             await mark_target(chosen);
         else
-            balloon_alert(user, I18n.T("cannot mark entity"));
+            balloon_alert(user, I18n.T(Tx.cannot_mark_entity));
     }
 
     // tg: code/modules/wiremod/core/marker.dm:98

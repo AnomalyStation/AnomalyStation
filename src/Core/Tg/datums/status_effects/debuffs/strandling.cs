@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_strandling;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class datum_status_effect_strandling : datum_status_effect
     // tg: code/datums/status_effects/debuffs/strandling.dm:21
     public override object get_examine_text(mob examiner = null)
     {
-        return span_warning(I18n.T("[] seem[] to be being choked by some durathread strands. You may be able to <b>cut</b> them off.", owner.p_They(), owner.p_s()));
+        return span_warning(I18n.T(Tx.seem_to_be_being_choked_by_some, owner.p_They(), owner.p_s()));
     }
 
     /// Causes losebreath whenever we're trying to breathe
@@ -83,8 +84,8 @@ public partial class datum_status_effect_strandling : datum_status_effect
         object whose = owner == user ? owner.p_their() : Dm.text("[]'s", owner);
         object whose_to_user = owner == user ? "your" : Dm.text("[]'s", owner);
         user.visible_message(
-            span_notice(I18n.T("[] attempts to [] the strand from around [] neck...", user, tool != null ? "cut" : "remove", whose)),
-            span_notice(I18n.T("You attempt to [] the strand from around [] neck...", tool != null ? "cut" : "remove", whose_to_user)));
+            span_notice(I18n.T(Tx.attempts_to_the_strand_from_around_neck, user, tool != null ? "cut" : "remove", whose)),
+            span_notice(I18n.T(Tx.you_attempt_to_the_strand_from_around, tool != null ? "cut" : "remove", whose_to_user)));
 
         // Play a sound if we have a tool
         tool?.play_tool_sound(owner);
@@ -92,7 +93,7 @@ public partial class datum_status_effect_strandling : datum_status_effect
         // Now try to remove the effect with a doafter. If we have a tool, we'll even remove it 60% faster.
         if (!Dm.truthy(await do_after(user, time_to_remove * (tool != null ? STRANGLING_TOOL_MULTIPLIER : 1), owner, interaction_key: REF(this))))
         {
-            to_chat(user, span_warning(I18n.T("You fail to [] the strand from around [] neck!", tool != null ? "cut" : "remove", whose_to_user)));
+            to_chat(user, span_warning(I18n.T(Tx.you_fail_to_the_strand_from_around, tool != null ? "cut" : "remove", whose_to_user)));
             return FALSE;
         }
 
@@ -100,8 +101,8 @@ public partial class datum_status_effect_strandling : datum_status_effect
         tool?.play_tool_sound(owner);
 
         user.visible_message(
-            span_notice(I18n.T("[] successfully [] the strand from around [] neck.", user, tool != null ? "cut" : "remove", whose)),
-            span_notice(I18n.T("You successfully [] the strand from around [] neck.", tool != null ? "cut" : "remove", whose_to_user)));
+            span_notice(I18n.T(Tx.successfully_the_strand_from_around_neck, user, tool != null ? "cut" : "remove", whose)),
+            span_notice(I18n.T(Tx.you_successfully_the_strand_from_around, tool != null ? "cut" : "remove", whose_to_user)));
         qdel(this);
         return TRUE;
     }

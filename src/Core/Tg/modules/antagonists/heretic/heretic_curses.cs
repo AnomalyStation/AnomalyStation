@@ -8,6 +8,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_heretic_curses;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,21 +52,21 @@ public partial class datum_heretic_knowledge_curse : datum_heretic_knowledge
             potential_targets[Dm.text("[]", human_to_check.real_name)] = human_to_check;
         }
 
-        object chosen_mob = await tgui_input_list(user, I18n.T("Select the victim you wish to curse."), name, sort_list(potential_targets, "/proc/" + nameof(GlobalProcs.cmp_text_asc)) as DmList);
+        object chosen_mob = await tgui_input_list(user, I18n.T(Tx.select_the_victim_you_wish_to_curse), name, sort_list(potential_targets, "/proc/" + nameof(GlobalProcs.cmp_text_asc)) as DmList);
         if (chosen_mob == null)
             return FALSE;
 
         var to_curse = potential_targets[chosen_mob] as mob_living_carbon_human;
         if (QDELETED(to_curse))
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, invalid choice!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_invalid_choice));
             return FALSE;
         }
 
         // Yes, you COULD curse yourself, not sure why but you could
         if (to_curse == user)
         {
-            object are_you_sure = await tgui_alert(user, I18n.T("Are you sure you want to curse yourself?"), name, Dm.list("Yes", "No"));
+            object are_you_sure = await tgui_alert(user, I18n.T(Tx.are_you_sure_you_want_to_curse), name, Dm.list("Yes", "No"));
             if (!Equals(are_you_sure, "Yes"))
                 return FALSE;
         }
@@ -76,26 +77,26 @@ public partial class datum_heretic_knowledge_curse : datum_heretic_knowledge
         var curse_turf = get_turf(to_curse) as turf;
         if (!Dm.truthy(is_valid_z_level(curse_turf, loc)) || get_dist(curse_turf, loc) > max_range * 1.5f) // Give a bit of leeway on max range for people moving around
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, too far!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_too_far));
             return FALSE;
         }
 
         if (IS_HERETIC(to_curse) && to_curse != user)
         {
-            to_chat(user, span_warning(I18n.T("[] ties to the Mansus are too strong. You are unable to curse [].", to_curse.p_their(), to_curse)));
+            to_chat(user, span_warning(I18n.T(Tx.ties_to_the_mansus_are_too_strong, to_curse.p_their(), to_curse)));
             return TRUE;
         }
 
         if (Dm.truthy(to_curse.can_block_magic(Dm.bitor(MAGIC_RESISTANCE, MAGIC_RESISTANCE_HOLY), charge_cost: 0)))
         {
-            to_chat(to_curse, span_warning(I18n.T("A ghastly chill envelops you for a moment, but then it passes.")));
+            to_chat(to_curse, span_warning(I18n.T(Tx.a_ghastly_chill_envelops_you_for_a)));
             return TRUE;
         }
 
         log_combat(user, to_curse, "cursed via heretic ritual", addition: Dm.text("([])", name));
         var cursed_book = Dm.locate<obj_item_codex_cicatrix_morbus>(selected_atoms);
         await curse(to_curse, cursed_book);
-        to_chat(user, span_mansus(I18n.T("You cast a [] upon [].", name, to_curse.real_name)));
+        to_chat(user, span_mansus(I18n.T(Tx.you_cast_a_upon, name, to_curse.real_name)));
 
         fingerprints = null;
         blood_samples = null;
@@ -166,13 +167,13 @@ public partial class datum_heretic_knowledge_curse_paralysis : datum_heretic_kno
     {
         if (chosen_mob.usable_legs <= 0) // What're you gonna do, curse someone who already can't walk?
         {
-            to_chat(chosen_mob, span_notice(I18n.T("You feel a slight pain for a moment, but it passes shortly. Odd.")));
+            to_chat(chosen_mob, span_notice(I18n.T(Tx.you_feel_a_slight_pain_for_a)));
             return;
         }
 
         to_chat(chosen_mob, span_danger(chosen_mob.usable_legs == 1
-            ? I18n.T("You suddenly lose feeling in your leg!")
-            : I18n.T("You suddenly lose feeling in your legs!")));
+            ? I18n.T(Tx.you_suddenly_lose_feeling_in_your_leg)
+            : I18n.T(Tx.you_suddenly_lose_feeling_in_your_legs)));
         chosen_mob.add_traits(Dm.list(TRAIT_PARALYSIS_L_LEG, TRAIT_PARALYSIS_R_LEG), type);
         await base.curse(chosen_mob, cursing_book);
     }
@@ -185,7 +186,7 @@ public partial class datum_heretic_knowledge_curse_paralysis : datum_heretic_kno
 
         chosen_mob.remove_traits(Dm.list(TRAIT_PARALYSIS_L_LEG, TRAIT_PARALYSIS_R_LEG), type);
         if (chosen_mob.usable_legs > 1)
-            to_chat(chosen_mob, span_green(I18n.T("You regain feeling in your legs!")));
+            to_chat(chosen_mob, span_green(I18n.T(Tx.you_regain_feeling_in_your_legs)));
         await base.uncurse(chosen_mob);
     }
 }
@@ -198,7 +199,7 @@ public partial class datum_heretic_knowledge_curse_corrosion : datum_heretic_kno
     // tg: code/modules/antagonists/heretic/heretic_curses.dm:187
     public override async DmTask curse(mob_living_carbon_human chosen_mob = null, obj_item_codex_cicatrix_morbus cursing_book = null)
     {
-        to_chat(chosen_mob, span_danger(I18n.T("You feel very ill...")));
+        to_chat(chosen_mob, span_danger(I18n.T(Tx.you_feel_very_ill)));
         await chosen_mob.apply_status_effect(typeof(datum_status_effect_corrosion_curse));
         await base.curse(chosen_mob, cursing_book);
     }
@@ -210,7 +211,7 @@ public partial class datum_heretic_knowledge_curse_corrosion : datum_heretic_kno
             return;
 
         chosen_mob.remove_status_effect(typeof(datum_status_effect_corrosion_curse));
-        to_chat(chosen_mob, span_green(I18n.T("You start to feel better.")));
+        to_chat(chosen_mob, span_green(I18n.T(Tx.you_start_to_feel_better)));
         await base.uncurse(chosen_mob);
     }
 }
@@ -230,7 +231,7 @@ public partial class datum_heretic_knowledge_curse_transmutation : datum_heretic
                 chooseable_races[Dm.initial(species_type, (datum_species s) => s.name)] = species_type;
         }
 
-        object species_name = await tgui_input_list(user, I18n.T("Choose a race"), I18n.T("Choose a race to turn your victim into"), chooseable_races);
+        object species_name = await tgui_input_list(user, I18n.T(Tx.choose_a_race), I18n.T(Tx.choose_a_race_to_turn_your_victim), chooseable_races);
         if (!Dm.truthy(species_name))
             return FALSE;
         chosen_species = chooseable_races[species_name];
@@ -244,12 +245,12 @@ public partial class datum_heretic_knowledge_curse_transmutation : datum_heretic
         // is swapped to a fresh copy of it; kept as tg has it.
         if (Equals(chosen_mob.dna.species, chosen_species))
         {
-            to_chat(chosen_mob, span_warning(I18n.T("You feel your body morph into... itself?")));
+            to_chat(chosen_mob, span_warning(I18n.T(Tx.you_feel_your_body_morph_into_itself)));
             return;
         }
         await chosen_mob.apply_status_effect(typeof(datum_status_effect_race_swap), chosen_species);
         Dm.append(cursing_book.transmuted_victims, WEAKREF(chosen_mob));
-        to_chat(chosen_mob, span_danger(I18n.T("You feel your body morph into a new shape")));
+        to_chat(chosen_mob, span_danger(I18n.T(Tx.you_feel_your_body_morph_into_a)));
         await base.curse(chosen_mob, cursing_book);
     }
 

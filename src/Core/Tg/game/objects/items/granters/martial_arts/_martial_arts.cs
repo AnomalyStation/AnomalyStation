@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_martial_arts__martial_arts;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_book_granter_martial : obj_item_book_granter
             return FALSE;
         if (Dm.locate_type(martial, user.martial_arts) != null)
         {
-            to_chat(user, span_warning(I18n.T("You already know []!", martial_name)));
+            to_chat(user, span_warning(I18n.T(Tx.you_already_know, martial_name)));
             return FALSE;
         }
         return TRUE;
@@ -34,7 +35,7 @@ public partial class obj_item_book_granter_martial : obj_item_book_granter
     // tg: code/game/objects/items/granters/martial_arts/_martial_arts.dm:19
     public override async DmTask<object> on_reading_start(mob_living user = null)
     {
-        to_chat(user, span_notice(I18n.T("You start reading about []...", martial_name)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_reading_about, martial_name)));
         return TRUE;
     }
 
@@ -45,7 +46,7 @@ public partial class obj_item_book_granter_martial : obj_item_book_granter
         {
             if (!Dm.truthy(await user.mind.AddComponent(typeof(datum_component_mindbound_martial_arts), martial)))
             {
-                to_chat(user, span_warning(I18n.T("You attempt to learn [] from [], but it doesn't stick.", martial_name, this)));
+                to_chat(user, span_warning(I18n.T(Tx.you_attempt_to_learn_from_but_it, martial_name, this)));
                 uses += 1; // Return the use
                 return;
             }

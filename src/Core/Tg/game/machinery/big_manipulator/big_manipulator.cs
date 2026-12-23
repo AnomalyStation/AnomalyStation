@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_big_manipulator_big_manipulator;
 
 namespace Anomaly.Core.Tg;
 
@@ -176,7 +177,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         object dot = await base.examine(user, __extra);
         mob monkey_resolve = monkey_worker?.resolve() as mob;
         if (monkey_resolve != null)
-            Dm.append(ref dot, I18n.T("You can see a poor [] buckled to []. You wonder if it's getting paid enough.", monkey_resolve.name, this));
+            Dm.append(ref dot, I18n.T(Tx.you_can_see_a_poor_buckled_to, monkey_resolve.name, this));
         return dot;
     }
 
@@ -210,13 +211,13 @@ public partial class obj_machinery_big_manipulator : obj_machinery
 
         if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.nchor, Dm.truthy(anchored) ? "Una" : "A");
             context[SCREENTIP_CONTEXT_RMB] = "Rotate clockwise";
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.panel, Dm.truthy(panel_open) ? "Close" : "Open");
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
@@ -313,7 +314,7 @@ public partial class obj_machinery_big_manipulator : obj_machinery
     {
         if (Dm.truthy(on) || Dm.truthy(stopping))
         {
-            to_chat(user, span_warning(I18n.T("[] is activated!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_activated, this)));
             return FAILED_UNFASTEN;
         }
         return base.can_be_unfasten_wrench(user, silent);
@@ -573,13 +574,13 @@ public partial class obj_machinery_big_manipulator : obj_machinery
     {
         if (id_lock != null)
         {
-            to_chat(user, span_warning(I18n.T("[] is locked behind ID authentication!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_locked_behind_id_authentication, this)));
             ui?.close();
             return null;
         }
         if (!Dm.truthy(anchored))
         {
-            to_chat(user, span_warning(I18n.T("[] isn't attached to the ground!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.isnt_attached_to_the_ground, this)));
             ui?.close();
             return null;
         }

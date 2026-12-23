@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_sheets_light;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class obj_item_stack_light_w : obj_item_stack
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_warning(I18n.T("\\The [] looks unfinished, add <b>iron</b> to complete it.", this)));
+        Dm.append(ref dot, span_warning(I18n.T(Tx.looks_unfinished_add_iron_to_complete_it, this)));
         return dot;
     }
 
@@ -36,11 +37,11 @@ public partial class obj_item_stack_light_w : obj_item_stack
             return await base.item_interaction(user, tool, modifiers, __extra);
         if (!Dm.truthy(await steel.use(1)))
         {
-            to_chat(user, span_warning(I18n.T("You need one iron sheet to finish the light tile!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_one_iron_sheet_to_finish)));
             return ITEM_INTERACT_BLOCKING;
         }
         var finished_tiles = Dm.@new<obj_item_stack_tile_light>(user.drop_location());
-        to_chat(user, span_notice(I18n.T("You make a light tile.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_make_a_light_tile)));
         if (!QDELETED(finished_tiles))
             finished_tiles.add_fingerprint(user);
         await use(1);

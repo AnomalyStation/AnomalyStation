@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_space_vines_vine_structure;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,14 +42,14 @@ public partial class obj_structure_spacevine : obj_structure
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(length(mutations)))
         {
-            Dm.append(ref dot, I18n.T("This vine has no mutations."));
+            Dm.append(ref dot, I18n.T(Tx.this_vine_has_no_mutations));
             return dot;
         }
-        string text = I18n.T("This vine has the following mutations:\n");
+        string text = I18n.T(Tx.this_vine_has_the_following_mutations);
         foreach (datum_spacevine_mutation mutation in Dm.each_cast<datum_spacevine_mutation>(mutations))
         {
             if (mutation.name == "transparent") /// Transparent has no hue
-                text += I18n.T("<font color='#346751'>Transparent</font> ");
+                text += I18n.T(Tx.transparent);
             else
                 text += Dm.text("<font color='[]'>[]</font> ", mutation.hue, mutation.name);
         }
@@ -228,7 +229,7 @@ public partial class obj_structure_spacevine : obj_structure
             await mutation.on_buckle(this, victim);
         if ((victim.stat != DEAD) && (victim.buckled != this) && Dm.truthy(can_tangle)) //not dead and not captured and can tangle
         {
-            to_chat(victim, span_userdanger(I18n.T("The vines [] around you!", pick(I18n.T("wind"), I18n.T("tangle"), I18n.T("tighten")))));
+            to_chat(victim, span_userdanger(I18n.T(Tx.the_vines_around_you, pick(I18n.T(Tx.wind), I18n.T(Tx.tangle), I18n.T(Tx.tighten)))));
             await buckle_mob(victim, force: TRUE);
         }
     }

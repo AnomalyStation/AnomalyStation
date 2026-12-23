@@ -1,0 +1,16 @@
+you-can-shatter-the-blade-to-teleport = You can shatter the blade to teleport to a random, (mostly) safe location by <b>activating it in-hand</b>.
+you-feel-a-pulse-of-alien-intellect = You feel a pulse of alien intellect lash out at your mind!
+cant-escape = can't escape!
+cowardly-sheep-will-be-slaughtered = Cowardly sheep will be slaughtered!
+cant-break = can't break!
+as-you-shatter-you-feel-a-gust = As you shatter { $a1 }, you feel a gust of energy flow through your body. { $a2 }
+you-shatter-but-your-plea-goes-unanswere = You shatter { $a1 }, but your plea goes unanswered.
+you-shatter = You shatter { $a1 }.
+allows-the-scribing-of-blood-runes-of = Allows the scribing of blood runes of the cult of Nar'Sie.{"\u000A"}The combination of eldritch power and Nar'Sie's might allows for vastly increased rune drawing speed,{"\u000A"}alongside the vicious strength of the blade being more powerful than usual.{"\u000A"}{"\u000A"}<b>It can also be shattered in-hand by cultists (via right-click), teleporting them to relative safety.<b>
+an-untouched-mind-amusing = "An untouched mind? Amusing."
+i-suppose-it-isnt-worth-the-effort = " I suppose it isn't worth the effort to stop you."
+go-ahead-i-dont-care = "Go ahead. I don't care."
+youll-be-mine-soon-enough = "You'll be mine soon enough."
+your-hand-sizzles = Your hand sizzles.
+lwnafhnahor-uhenahymg-epgoka-ah-nafl-mge = LW'NAFH'NAHOR UH'ENAH'YMG EPGOKA AH NAFL MGEMPGAH'EHYE
+horrible-unintelligible-utterances-flood = Horrible, unintelligible utterances flood your mind!

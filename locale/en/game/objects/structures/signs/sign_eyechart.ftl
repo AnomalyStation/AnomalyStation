@@ -1,0 +1,15 @@
+you-gaze-at-the-wall-of-symbols = <hr>You gaze at the wall of symbols, trying to make sense of them...
+but-you-dont-actually-know-what-any = ...But you don't actually know what any of them mean.
+you-feel-the-poster = <hr>You feel the poster.
+yes-feels-like-e-p-d-good = Yes, feels like... "E, P, D..." Good thing this chart has braille!
+you-squint-at-the-chart = <hr>You squint at the chart.
+but-its-too-dark-to-make-out = ...But it's too dark to make out anything.
+you-read-through-the-chart-for-old = <hr>You read through the chart, for old time's sake.
+e-f-p-yep-you-can-read = "E, F, P..." Yep, you can read down to the { $a1 } line.
+brown-wait-isnt-it-supposed-to-be = brown - wait, isn't it supposed to be red? -
+red = red
+e-f-p-you-can-make-out = "E, F, P..." You can make out most of the letters, but it gets a bit difficult past the { $a1 } line.
+grey-wait-isnt-it-supposed-to-be = grey - wait, isn't it supposed to be green? -
+green = green
+e-f-p-you-can-make-out-2 = "E, F, P..?" You can make out the big letters, but the smaller ones are a bit of a blur.
+e-p-d-you-can-hardly-make = "E, P, D..?" You can hardly make out the big letters, let alone the smaller ones.

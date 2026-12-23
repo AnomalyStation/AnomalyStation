@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_gloves_special;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class obj_item_clothing_gloves_cargo_gauntlet : obj_item_clothing
             QDEL_NULL(ref pull_component_weakref);
         }
 
-        to_chat(equipper, span_notice(I18n.T("You feel the gauntlets activate as soon as you fit them on, making your pulls stronger!")));
+        to_chat(equipper, span_notice(I18n.T(Tx.you_feel_the_gauntlets_activate_as_soon)));
 
         pull_component_weakref = WEAKREF(Waiting.NoSleep(equipper.AddComponent(typeof(datum_component_strong_pull))) as datum) as datum_weakref;
     }
@@ -56,7 +57,7 @@ public partial class obj_item_clothing_gloves_cargo_gauntlet : obj_item_clothing
         if (pull_component == null)
             return;
 
-        to_chat(pull_component.parent, span_warning(I18n.T("You have lost the grip power of []!", this)));
+        to_chat(pull_component.parent, span_warning(I18n.T(Tx.you_have_lost_the_grip_power_of, this)));
 
         QDEL_NULL(ref pull_component_weakref);
     }

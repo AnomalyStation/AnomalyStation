@@ -1,0 +1,17 @@
+you-can-use-a-or-to-spill = You can use a { $a1 } or { $a2 } to spill reagents.
+spoon = spoon
+soup-ladle = soup ladle
+beaker-slot-full = beaker slot full!
+beakers-swapped = beakers swapped
+beaker-inserted = beaker inserted
+no-reagents-to-transfer = no reagents to transfer!
+refilling-reagents = refilling reagents
+removed-beaker = removed beaker
+making = making { $a1 }
+select-a-reagent-to-purge-from-the = Select a reagent to purge from the vat.
+remove-reagent = Remove reagent
+spilled = spilled { $a1 }
+not-enough-ingredients = not enough ingredients!
+cooks-up = cooks up { $a1 }
+scoops = scoops { $a1 }
+dispensing = dispensing { $a1 }

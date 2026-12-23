@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_instability_meltdown;
 
 namespace Anomaly.Core.Tg;
 
@@ -47,7 +48,7 @@ public partial class datum_instability_meltdown_paraplegic : datum_instability_m
     {
         await victim.gain_trauma(typeof(datum_brain_trauma_severe_paralysis_paraplegic));
         Dm.@new<obj_vehicle_ridden_wheelchair>(get_turf(victim));
-        to_chat(victim, span_warning(I18n.T("My flesh turned into a wheelchair and I can't feel my legs.")));
+        to_chat(victim, span_warning(I18n.T(Tx.my_flesh_turned_into_a_wheelchair_and)));
     }
 }
 
@@ -70,7 +71,7 @@ public partial class datum_instability_meltdown_alright : datum_instability_melt
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
         await DmTask.CompletedTask;
-        to_chat(victim, span_notice(I18n.T("Oh, I actually feel quite alright!")));
+        to_chat(victim, span_notice(I18n.T(Tx.oh_i_actually_feel_quite_alright)));
     }
 }
 
@@ -82,7 +83,7 @@ public partial class datum_instability_meltdown_not_alright : datum_instability_
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
         await DmTask.CompletedTask;
-        to_chat(victim, span_notice(I18n.T("Oh, I actually feel quite alright!")));
+        to_chat(victim, span_notice(I18n.T(Tx.oh_i_actually_feel_quite_alright)));
         victim.damage_resistance -= 20000;
         victim.log_message(Dm.text("has received x200 damage multiplier from [] genetic meltdown", type));
     }
@@ -95,7 +96,7 @@ public partial class datum_instability_meltdown_slime : datum_instability_meltdo
     // tg: code/datums/instability_meltdown.dm:53
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
-        to_chat(victim, span_notice(I18n.T("Oh, I actually feel quite alright!")));
+        to_chat(victim, span_notice(I18n.T(Tx.oh_i_actually_feel_quite_alright)));
         // tg adds the toxin straight into the blood: the toxin acts only through expose_mob, so the meltdown changes nothing
         // (kept as in tg).
         await ((datum_reagents)victim.reagents).add_reagent(typeof(datum_reagent_aslimetoxin), 10);
@@ -120,7 +121,7 @@ public partial class datum_instability_meltdown_decloning : datum_instability_me
     // tg: code/datums/instability_meltdown.dm:66
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
-        to_chat(this, span_notice(I18n.T("Oh, I actually feel quite alright!"))); // tg sends it to the meltdown itself, so nobody reads it
+        to_chat(this, span_notice(I18n.T(Tx.oh_i_actually_feel_quite_alright))); // tg sends it to the meltdown itself, so nobody reads it
         await victim.ForceContractDisease(Dm.@new<datum_disease_decloning>()); // slow acting, non-viral GBS
     }
 }
@@ -145,7 +146,7 @@ public partial class datum_instability_meltdown_organ_vomit : datum_instability_
         // DEVIATION(DV859): tg passes the meltdown datum (src) as the organ's owner, which runtimes in mob_remove and ends the
         // meltdown after the vomit; the victim is the owner the meltdown means.
         await picked_organ.Remove(victim);
-        victim.visible_message(span_danger(I18n.T("[] vomits up [] []!", victim, p_their(), picked_organ.name)), span_danger(I18n.T("You vomit up your []", picked_organ.name))); //no "vomit up your heart"
+        victim.visible_message(span_danger(I18n.T(Tx.vomits_up, victim, p_their(), picked_organ.name)), span_danger(I18n.T(Tx.you_vomit_up_your, picked_organ.name))); //no "vomit up your heart"
         await picked_organ.forceMove(victim.drop_location() as atom);
         if (prob(20))
             await picked_organ.animate_atom_living();
@@ -159,7 +160,7 @@ public partial class datum_instability_meltdown_snail : datum_instability_meltdo
     // tg: code/datums/instability_meltdown.dm:92
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
-        to_chat(victim, span_notice(I18n.T("Oh, I actually feel quite alright!")));
+        to_chat(victim, span_notice(I18n.T(Tx.oh_i_actually_feel_quite_alright)));
         await victim.ForceContractDisease(Dm.@new<datum_disease_gastrolosis>());
     }
 }
@@ -171,7 +172,7 @@ public partial class datum_instability_meltdown_crab : datum_instability_meltdow
     // tg: code/datums/instability_meltdown.dm:99
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
-        to_chat(victim, span_notice(I18n.T("Your DNA mutates into the ultimate biological form!")));
+        to_chat(victim, span_notice(I18n.T(Tx.your_dna_mutates_into_the_ultimate_biolo)));
         await victim.crabize();
     }
 }
@@ -241,7 +242,7 @@ public partial class datum_instability_meltdown_fatal_skeletonize : datum_instab
     // tg: code/datums/instability_meltdown.dm:146
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
-        victim.visible_message(span_warning(I18n.T("[]'s skin melts off!", victim)), span_boldwarning(I18n.T("Your skin melts off!")));
+        victim.visible_message(span_warning(I18n.T(Tx.s_skin_melts_off, victim)), span_boldwarning(I18n.T(Tx.your_skin_melts_off)));
         await victim.spawn_gibs();
         victim.set_species(typeof(datum_species_skeleton));
         if (prob(90))
@@ -257,7 +258,7 @@ public partial class datum_instability_meltdown_fatal_ceiling : datum_instabilit
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
         await DmTask.CompletedTask;
-        to_chat(victim, span_phobia(I18n.T("LOOK UP!")));
+        to_chat(victim, span_phobia(I18n.T(Tx.look_up)));
         _addtimer(Dm.@new<datum_callback>(victim, nameof(victim.something_horrible_mindmelt)), 3 * SECONDS, file: "code/datums/instability_meltdown.dm", line: 158);
     }
 }

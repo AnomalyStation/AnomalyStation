@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_sources_subtypes_mining_ruins;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,10 +22,10 @@ public partial class datum_fish_source_chasm : datum_fish_source
         base.on_start_fishing(rod, fisherman, parent);
         if (istype(rod.hook_value, typeof(obj_item_fishing_hook_rescue)))
         {
-            to_chat(fisherman, span_notice(I18n.T("The rescue hook falls straight down the chasm! Hopefully it catches a corpse.")));
+            to_chat(fisherman, span_notice(I18n.T(Tx.the_rescue_hook_falls_straight_down_the)));
             return;
         }
-        to_chat(fisherman, span_danger(I18n.T("Your fishing hook makes a soft 'thud' noise as it gets stuck on the wall of the chasm. It doesn't look like it's going to catch much of anything, except maybe some detritus.")));
+        to_chat(fisherman, span_danger(I18n.T(Tx.your_fishing_hook_makes_a_soft_thud)));
     }
 
     // tg: code/modules/fishing/sources/subtypes/mining_ruins.dm:39
@@ -47,7 +48,7 @@ public partial class datum_fish_source_lavaland : datum_fish_source
     {
         object dot = base.reason_we_cant_fish(rod, fisherman, parent);
         if (!HAS_TRAIT(rod, TRAIT_ROD_LAVA_USABLE))
-            return I18n.T("You'll need reinforced fishing line to fish in there.");
+            return I18n.T(Tx.youll_need_reinforced_fishing_line_to_fi);
         return dot;
     }
 }

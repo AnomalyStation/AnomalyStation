@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_support_seance;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class datum_mafia_ability_seance : datum_mafia_ability
         if (host_role.mafia_game_controller.phase != MAFIA_PHASE_NIGHT)
             return FALSE;
 
-        string message = span_changeling(I18n.T("<b>\\[DEAD CHAT - CHAPLAIN\\] []</b>: []", source, html_decode(speech_args[SPEECH_MESSAGE])));
+        string message = span_changeling(I18n.T(Tx.dead_chat_chaplain, source, html_decode(speech_args[SPEECH_MESSAGE])));
         host_role.mafia_game_controller.send_message(message, team: MAFIA_TEAM_DEAD);
         speech_args[SPEECH_MESSAGE] = "";
         return TRUE;

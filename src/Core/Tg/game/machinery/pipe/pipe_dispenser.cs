@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_pipe_pipe_dispenser;
 
 namespace Anomaly.Core.Tg;
 
@@ -133,7 +134,7 @@ public partial class obj_machinery_pipedispenser : obj_machinery
                     obj_structure_disposalconstruct disposal_out = Dm.@new<obj_structure_disposalconstruct>(loc, p_type);
                     if (!Dm.truthy(disposal_out.can_place()))
                     {
-                        to_chat(usr, span_warning(I18n.T("There's not enough room to build that here!")));
+                        to_chat(usr, span_warning(I18n.T(Tx.theres_not_enough_room_to_build_that)));
                         qdel(disposal_out);
                         return null;
                     }
@@ -174,7 +175,7 @@ public partial class obj_machinery_pipedispenser : obj_machinery
             if (Dm.truthy(ISNOTSTUB(target_dir)))
                 p_init_dir = target_dir;
             else
-                to_chat(usr, span_warning(I18n.T("\\The []'s screen flashes a warning: Can't configure a pipe to only connect in one direction.", this)));
+                to_chat(usr, span_warning(I18n.T(Tx.s_screen_flashes_a_warning_cant_configur, this)));
         }
         else if (Dm.eq(sw__1, "init_reset"))
         {
@@ -202,7 +203,7 @@ public partial class obj_machinery_pipedispenser : obj_machinery
         add_fingerprint(user);
         if (!istype(tool, typeof(obj_item_pipe)) && !istype(tool, typeof(obj_item_pipe_meter)))
             return NONE;
-        to_chat(usr, span_notice(I18n.T("You put [] back into [].", tool, this)));
+        to_chat(usr, span_notice(I18n.T(Tx.you_put_back_into, tool, this)));
         qdel(tool);
         return ITEM_INTERACT_SUCCESS;
     }

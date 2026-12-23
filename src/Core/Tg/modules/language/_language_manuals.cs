@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_language__language_manuals;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,11 +24,11 @@ public partial class obj_item_language_manual : obj_item
 
         if (Dm.truthy(user.has_language(language)))
         {
-            to_chat(user, span_boldwarning(I18n.T("You start skimming through [], but you already know [].", this, Dm.initial(language, (datum_language p) => p.name))));
+            to_chat(user, span_boldwarning(I18n.T(Tx.you_start_skimming_through_but_you_alrea, this, Dm.initial(language, (datum_language p) => p.name))));
             return null;
         }
 
-        to_chat(user, span_bolddanger(I18n.T("You start skimming through [], and [].", this, flavour_text)));
+        to_chat(user, span_bolddanger(I18n.T(Tx.you_start_skimming_through_and, this, flavour_text)));
 
         user.grant_language(language);
         user.remove_blocked_language(language, source: LANGUAGE_ALL);
@@ -53,12 +54,12 @@ public partial class obj_item_language_manual : obj_item
         playsound(loc, SFX_PUNCH, 25, TRUE, -1);
 
         if (Dm.eq(M.stat, DEAD))
-            M.visible_message(span_danger(I18n.T("[] smacks []'s lifeless corpse with [].", user, M, this)), span_userdanger(I18n.T("[] smacks your lifeless corpse with [].", user, this)), span_hear(I18n.T("You hear smacking.")));
+            M.visible_message(span_danger(I18n.T(Tx.smacks_s_lifeless_corpse_with, user, M, this)), span_userdanger(I18n.T(Tx.smacks_your_lifeless_corpse_with, user, this)), span_hear(I18n.T(Tx.you_hear_smacking)));
         else if (Dm.truthy(M.has_language(language)))
-            M.visible_message(span_danger(I18n.T("[] beats [] over the head with []!", user, M, this)), span_userdanger(I18n.T("[] beats you over the head with []!", user, this)), span_hear(I18n.T("You hear smacking.")));
+            M.visible_message(span_danger(I18n.T(Tx.beats_over_the_head_with, user, M, this)), span_userdanger(I18n.T(Tx.beats_you_over_the_head_with, user, this)), span_hear(I18n.T(Tx.you_hear_smacking)));
         else
         {
-            M.visible_message(span_notice(I18n.T("[] teaches [] by beating [] over the head with []!", user, M, M.p_them(), this)), span_boldnotice(I18n.T("As [] hits you with [], [].", user, this, flavour_text)), span_hear(I18n.T("You hear smacking.")));
+            M.visible_message(span_notice(I18n.T(Tx.teaches_by_beating_over_the_head_with, user, M, M.p_them(), this)), span_boldnotice(I18n.T(Tx.as_hits_you_with, user, this, flavour_text)), span_hear(I18n.T(Tx.you_hear_smacking)));
             M.grant_language(language, source: LANGUAGE_MIND);
             use_charge(user);
         }
@@ -71,8 +72,8 @@ public partial class obj_item_language_manual : obj_item
         charges--;
         if (!Dm.truthy(charges))
         {
-            user.visible_message(span_notice(I18n.T("The cover of []'s book start shifting and changing! It falls out of [] hands!", user, user.p_their())),
-                span_warning(I18n.T("The cover and contents of [] start shifting and changing! It slips out of your hands!", this)));
+            user.visible_message(span_notice(I18n.T(Tx.the_cover_of_s_book_start_shifting, user, user.p_their())),
+                span_warning(I18n.T(Tx.the_cover_and_contents_of_start_shifting, this)));
             Dm.@new<obj_item_book_manual_random>(get_turf(this));
             qdel(this);
         }
@@ -134,7 +135,7 @@ public partial class obj_item_language_manual_dronespeak_manual : obj_item_langu
         // If they are not drone or silicon, we don't want them to learn this language.
         if (!(isdrone(M) || issilicon(M)))
         {
-            M.visible_message(span_danger(I18n.T("[] beats [] over the head with []!", user, M, this)), span_userdanger(I18n.T("[] beats you over the head with []!", user, this)), span_hear(I18n.T("You hear smacking.")));
+            M.visible_message(span_danger(I18n.T(Tx.beats_over_the_head_with, user, M, this)), span_userdanger(I18n.T(Tx.beats_you_over_the_head_with, user, this)), span_hear(I18n.T(Tx.you_hear_smacking)));
             return null;
         }
 
@@ -146,7 +147,7 @@ public partial class obj_item_language_manual_dronespeak_manual : obj_item_langu
     {
         if (!(isdrone(user) || issilicon(user)))
         {
-            to_chat(user, span_danger(I18n.T("You beat yourself over the head with []!", this)));
+            to_chat(user, span_danger(I18n.T(Tx.you_beat_yourself_over_the_head_with, this)));
             return null;
         }
 

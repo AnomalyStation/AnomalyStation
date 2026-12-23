@@ -1,0 +1,3 @@
+you-start-chanelling = You start chanelling { $a1 }...
+youre-already-channeling = You're already channeling { $a1 }!
+no-targets-nearby = no targets nearby!

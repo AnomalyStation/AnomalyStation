@@ -1,0 +1,10 @@
+isnt-compatible = isn't compatible!
+cant-attach-there = can't attach there!
+too-many-accessories = too many accessories!
+falls-off-of = { $a1 } falls off of { $a2 }!
+wearing-suits = wearing { $a1 } suits
+above = above
+below = below
+it-can-be-attached-to-a-uniform = It can be attached to a uniform.
+it-can-be-worn-above-or-below = It can be worn above or below your suit. Right-click to toggle.
+wear-suit = Wear { $a1 } suit

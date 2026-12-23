@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_detectiveboard;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,21 +54,21 @@ public partial class obj_structure_detectiveboard : obj_structure
             return NONE;
         if (length(cases) == 0)
         {
-            to_chat(user, I18n.T("There are no cases!"));
+            to_chat(user, I18n.T(Tx.there_are_no_cases));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(attaching_evidence))
         {
-            to_chat(user, I18n.T("You already attaching evidence!"));
+            to_chat(user, I18n.T(Tx.you_already_attaching_evidence));
             return ITEM_INTERACT_BLOCKING;
         }
 
         attaching_evidence = TRUE;
-        object new_name = await tgui_input_text(user, I18n.T("Please enter the evidence name"), I18n.T("Detective's Board"), max_length: MAX_NAME_LEN);
+        object new_name = await tgui_input_text(user, I18n.T(Tx.please_enter_the_evidence_name), I18n.T(Tx.detectives_board), max_length: MAX_NAME_LEN);
         if (!Dm.truthy(new_name))
             new_name = tool.name;
-        object new_desc = await tgui_input_text(user, I18n.T("Please enter the evidence description"), I18n.T("Detective's Board"), max_length: MAX_DESC_LEN);
+        object new_desc = await tgui_input_text(user, I18n.T(Tx.please_enter_the_evidence_description), I18n.T(Tx.detectives_board), max_length: MAX_DESC_LEN);
         if (!Dm.truthy(new_desc))
             new_desc = tool.desc;
 
@@ -81,7 +82,7 @@ public partial class obj_structure_detectiveboard : obj_structure
         the_case.notices++;
         datum_evidence evidence = Dm.@new<datum_evidence>(new_name, new_desc, tool);
         Dm.append(ref the_case.evidences, evidence);
-        to_chat(user, span_notice(I18n.T("You pin the [] to the detective board.", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_pin_the_to_the_detective_board, tool)));
         attaching_evidence = FALSE;
         update_appearance(UPDATE_ICON);
         return ITEM_INTERACT_SUCCESS;
@@ -230,10 +231,10 @@ public partial class obj_structure_detectiveboard : obj_structure
             {
                 if (length(cases) == MAX_CASES)
                     return FALSE;
-                object new_case = await tgui_input_text(user, I18n.T("Please enter the case name"), I18n.T("Detective's Board"), max_length: MAX_NAME_LEN);
+                object new_case = await tgui_input_text(user, I18n.T(Tx.please_enter_the_case_name), I18n.T(Tx.detectives_board), max_length: MAX_NAME_LEN);
                 if (!Dm.truthy(new_case))
                     return FALSE;
-                object case_color = await tgui_input_list(user, I18n.T("Please choose case color"), I18n.T("Detective's Board"), case_colors);
+                object case_color = await tgui_input_list(user, I18n.T(Tx.please_choose_case_color), I18n.T(Tx.detectives_board), case_colors);
                 if (!Dm.truthy(case_color))
                     return FALSE;
 
@@ -267,7 +268,7 @@ public partial class obj_structure_detectiveboard : obj_structure
             }
             case "rename_case":
             {
-                object new_name = await tgui_input_text(user, I18n.T("Please enter the new name for the case"), I18n.T("Detective's Board"), max_length: MAX_NAME_LEN);
+                object new_name = await tgui_input_text(user, I18n.T(Tx.please_enter_the_new_name_for_the), I18n.T(Tx.detectives_board), max_length: MAX_NAME_LEN);
                 if (Dm.truthy(new_name))
                 {
                     datum_case a_case = CaseByRef(@params["case_ref"]);
@@ -372,7 +373,7 @@ public partial class obj_structure_detectiveboard : obj_structure
         if (user != null)
         {
             await user.put_in_hands(item);
-            balloon_alert(user, I18n.T("removed from board"));
+            balloon_alert(user, I18n.T(Tx.removed_from_board));
         }
         // cases[current_case] when every case is gone is a runtime in tg (the deconstruction of a board with no cases); guarded
         if (length(cases) >= current_case)

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_religion_dreams_dream_protection;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,9 +21,9 @@ public partial class datum_religion_rites_dream_protection : datum_religion_rite
     {
         await base.New(__extra);
         ritual_invocations = Dm.list(
-            I18n.T("Protect our flock from harm, great shepherd []!..", GLOB.deity),
-            I18n.T("Grant us peaceful slumber, free from nightmares and those who would do us harm!.."),
-            I18n.T("Our sleepers shall be safe to dream to their heart's desire!.."));
+            I18n.T(Tx.protect_our_flock_from_harm_great_shephe, GLOB.deity),
+            I18n.T(Tx.grant_us_peaceful_slumber_free_from_nigh),
+            I18n.T(Tx.our_sleepers_shall_be_safe_to_dream));
     }
 
     // tg: code/modules/religion/dreams/dream_protection.dm:17
@@ -117,7 +118,7 @@ public partial class datum_status_effect_dream_protection : datum_status_effect
     public override object get_examine_text(mob examiner = null)
     {
         if (IS_UNCONSCIOUS_AND_ALIVE(owner) || HAS_TRAIT(owner, TRAIT_DREAMING))
-            return I18n.T("A soft cyan glow envelops [], reflecting light.", owner.p_them());
+            return I18n.T(Tx.a_soft_cyan_glow_envelops_reflecting_lig, owner.p_them());
         return null;
     }
 }

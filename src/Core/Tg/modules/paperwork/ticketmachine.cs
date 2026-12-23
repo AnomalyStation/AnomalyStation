@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_paperwork_ticketmachine;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,8 +50,8 @@ public partial class obj_machinery_ticket_machine : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("The ticket machine shows that ticket #[] is currently being served.", current_number)));
-        Dm.append(ref dot, span_notice(I18n.T("You can take a ticket out with <b>Left-Click</b> to be number [] in queue.", ticket_number + 1)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_ticket_machine_shows_that_ticket_is, current_number)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_can_take_a_ticket_out_with, ticket_number + 1)));
         return dot;
     }
 
@@ -59,7 +60,7 @@ public partial class obj_machinery_ticket_machine : obj_machinery
     {
         obj_item_multitool M = tool as obj_item_multitool;
         M.set_buffer(this);
-        balloon_alert(user, I18n.T("saved to multitool buffer"));
+        balloon_alert(user, I18n.T(Tx.saved_to_multitool_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -69,7 +70,7 @@ public partial class obj_machinery_ticket_machine : obj_machinery
     {
         if (Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
             return FALSE;
-        balloon_alert(user, I18n.T("bureaucratic nightmare engaged"));
+        balloon_alert(user, I18n.T(Tx.bureaucratic_nightmare_engaged));
         ticket_number = rand(0, max_number);
         current_number = ticket_number;
         obj_flags = Dm.bitor(obj_flags, EMAGGED);
@@ -77,7 +78,7 @@ public partial class obj_machinery_ticket_machine : obj_machinery
         {
             foreach (obj_item_ticket_machine_ticket ticket in Dm.each<obj_item_ticket_machine_ticket>(tickets))
             {
-                ticket.audible_message(span_notice(I18n.T("\\the [] disperses!", ticket)), hearing_distance: SAMETILE_MESSAGE_RANGE);
+                ticket.audible_message(span_notice(I18n.T(Tx.disperses, ticket)), hearing_distance: SAMETILE_MESSAGE_RANGE);
                 qdel(ticket);
             }
             tickets.Cut();
@@ -93,7 +94,7 @@ public partial class obj_machinery_ticket_machine : obj_machinery
     {
         if (!Dm.truthy(Dm.bitand(obj_flags, EMAGGED)) && current_ticket != null)
         {
-            current_ticket.audible_message(span_notice(I18n.T("\\the [] disperses!", current_ticket)), hearing_distance: SAMETILE_MESSAGE_RANGE);
+            current_ticket.audible_message(span_notice(I18n.T(Tx.disperses, current_ticket)), hearing_distance: SAMETILE_MESSAGE_RANGE);
             tickets.Cut(1, 2);
             QDEL_NULL(ref current_ticket);
         }
@@ -102,9 +103,9 @@ public partial class obj_machinery_ticket_machine : obj_machinery
             current_ticket = tickets[1] as obj_item_ticket_machine_ticket;
             current_number = Dm.num(current_ticket.number); //Destroyed tickets are removed from the queue, so the next ticket's number may have skipped ahead.
             playsound(this, Dm.resource("sound/announcer/announcement/announce_dig.ogg"), 50, FALSE);
-            await say(I18n.T("Now serving []!", current_ticket));
+            await say(I18n.T(Tx.now_serving, current_ticket));
             if (!Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
-                current_ticket.audible_message(span_notice(I18n.T("\\the [] vibrates!", current_ticket)), hearing_distance: SAMETILE_MESSAGE_RANGE);
+                current_ticket.audible_message(span_notice(I18n.T(Tx.vibrates, current_ticket)), hearing_distance: SAMETILE_MESSAGE_RANGE);
             update_appearance(); //Update our icon here rather than when they take a ticket to show the current ticket number being served
         }
     }
@@ -149,15 +150,15 @@ public partial class obj_machinery_ticket_machine : obj_machinery
 
         if (!(ticket_number >= max_number))
         {
-            to_chat(user, span_notice(I18n.T("[] refuses []! There [] still [] ticket\\s left!", this, tool, max_number - ticket_number == 1 ? I18n.T("is") : I18n.T("are"), max_number - ticket_number)));
+            to_chat(user, span_notice(I18n.T(Tx.refuses_there_still_ticket_left, this, tool, max_number - ticket_number == 1 ? I18n.T(Tx.@is) : I18n.T(Tx.are), max_number - ticket_number)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You start to refill []'s ticket holder (doing this will reset its ticket count!).", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_to_refill_s_ticket_holder, this)));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, target: this)))
             return ITEM_INTERACT_BLOCKING;
 
-        to_chat(user, span_notice(I18n.T("You insert [] into [] as it whirs nondescriptly.", tool, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_insert_into_as_it_whirs_nondescriptl, tool, this)));
         qdel(tool);
         ticket_number = 0;
         current_number = 0;
@@ -165,7 +166,7 @@ public partial class obj_machinery_ticket_machine : obj_machinery
         {
             foreach (obj_item_ticket_machine_ticket ticket in Dm.each<obj_item_ticket_machine_ticket>(tickets))
             {
-                ticket.audible_message(span_notice(I18n.T("\\the [] disperses!", ticket)), hearing_distance: SAMETILE_MESSAGE_RANGE);
+                ticket.audible_message(span_notice(I18n.T(Tx.disperses, ticket)), hearing_distance: SAMETILE_MESSAGE_RANGE);
                 qdel(ticket);
             }
             tickets.Cut();
@@ -187,23 +188,23 @@ public partial class obj_machinery_ticket_machine : obj_machinery
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (!Dm.truthy(ready))
         {
-            to_chat(user, span_warning(I18n.T("You press the button, but nothing happens...")));
+            to_chat(user, span_warning(I18n.T(Tx.you_press_the_button_but_nothing_happens)));
             return dot;
         }
         if (ticket_number >= max_number)
         {
-            to_chat(user, span_warning(I18n.T("Ticket supply depleted, please refill this unit with a hand labeller refill cartridge!")));
+            to_chat(user, span_warning(I18n.T(Tx.ticket_supply_depleted_please_refill_thi)));
             return dot;
         }
         object user_ref = REF(user);
         if (Dm.@in(user_ref, ticket_holders) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
         {
-            to_chat(user, span_warning(I18n.T("You already have a ticket!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_already_have_a_ticket)));
             return dot;
         }
         playsound(this, Dm.resource("sound/machines/terminal/terminal_insert_disc.ogg"), 100, FALSE);
         ticket_number++;
-        to_chat(user, span_notice(I18n.T("You take a ticket from [], looks like you're number [] in queue...", this, ticket_number)));
+        to_chat(user, span_notice(I18n.T(Tx.you_take_a_ticket_from_looks_like, this, ticket_number)));
         obj_item_ticket_machine_ticket theirticket = Dm.@new<obj_item_ticket_machine_ticket>(get_turf(this), ticket_number);
         theirticket.source = this;
         theirticket.owner_ref = user_ref;
@@ -253,7 +254,7 @@ public partial class obj_machinery_button_ticket_machine : obj_machinery_button
             controller.ticket_machine_ref = WEAKREF(M.buffer) as datum_weakref;
             id = null;
             controller.id = null;
-            to_chat(user, span_warning(I18n.T("You've linked [] to [].", this, M.buffer)));
+            to_chat(user, span_warning(I18n.T(Tx.youve_linked_to, this, M.buffer)));
         }
         return dot;
     }
@@ -303,7 +304,7 @@ public partial class obj_item_assembly_control_ticket_machine : obj_item_assembl
         cooldown = TRUE;
         await machine.increment();
         if (machine.current_ticket == null)
-            to_chat(activator, span_notice(I18n.T("The button light indicates that there are no more tickets to be processed.")));
+            to_chat(activator, span_notice(I18n.T(Tx.the_button_light_indicates_that_there_ar)));
         // VARSET_CALLBACK(src, cooldown, FALSE): cooldown__varset (the GAP(lead) of doorcontrol.cs)
         _addtimer(Dm.@new<datum_callback>(this, nameof(cooldown__varset), FALSE), 1 * SECONDS, file: "code/modules/paperwork/ticketmachine.dm", line: 159);
         return null;
@@ -322,7 +323,7 @@ public partial class obj_item_ticket_machine_ticket : obj_item
         number = num;
         if (num != null)
         {
-            name += I18n.T(" #[]", num);
+            name += I18n.T(Tx.text, num);
             saved_maptext = MAPTEXT(num);
             maptext = saved_maptext as string;
         }
@@ -336,9 +337,9 @@ public partial class obj_item_ticket_machine_ticket : obj_item
         object dot = await base.examine(user, __extra);
         if (number != null)
         {
-            Dm.append(ref dot, span_notice(I18n.T("The ticket reads shimmering text that tells you that you are number [] in queue.", number)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_ticket_reads_shimmering_text_that_te, number)));
             if (source != null)
-                Dm.append(ref dot, span_notice(I18n.T("Below that, you can see that you are [] spot\\s away from being served.", Dm.num(number) - source.current_number)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.below_that_you_can_see_that_you, Dm.num(number) - source.current_number)));
         }
         return dot;
     }

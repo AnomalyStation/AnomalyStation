@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_mobs_projectileattack;
 
 namespace Anomaly.Core.Tg;
 
@@ -385,7 +386,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_kineti
     {
         object dot = await base.Activate(target_atom);
         playsound(owner, projectile_sound, 200, TRUE, 2);
-        owner.visible_message(span_danger(I18n.T("[] fires the proto-kinetic accelerator!", owner)));
+        owner.visible_message(span_danger(I18n.T(Tx.fires_the_proto_kinetic_accelerator, owner)));
         owner.face_atom(target_atom);
         Dm.@new<obj_effect_temp_visual_dir_setting_firing_effect>(owner.loc, owner.dir);
         return dot;
@@ -410,7 +411,7 @@ public partial class datum_action_cooldown_mob_cooldown_projectile_attack_coloss
         if (firer is mob_living_simple_animal_hostile_megafauna_colossus)
         {
             colossus = firer as mob_living_simple_animal_hostile_megafauna_colossus;
-            await colossus.say(I18n.T("Perish."), spans: Dm.list(SPAN_COLOSSUS, SPAN_YELL));
+            await colossus.say(I18n.T(Tx.perish), spans: Dm.list(SPAN_COLOSSUS, SPAN_YELL));
         }
 
         // SLEEP_CHECK_DEATH(1.5f * SECONDS, firer) (__DEFINES/mobs.dm:627), expanded inline

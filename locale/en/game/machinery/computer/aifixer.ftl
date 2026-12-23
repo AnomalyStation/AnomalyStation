@@ -1,0 +1,12 @@
+the-screws-on-s-screen-wont-budge = The screws on { $a1 }'s screen won't budge.
+the-screws-on-s-screen-wont-budge-2 = The screws on { $a1 }'s screen won't budge and it emits a warning beep.
+reconstruction-in-progress-this-will-tak = Reconstruction in progress. This will take several minutes.
+your-subspace-transceiver-has-been-enabl = Your Subspace Transceiver has been enabled!
+is-offline-and-cannot-take-an-ai = { $a1 } is offline and cannot take an AI at this time.
+you-have-been-uploaded-to-a-stationary = You have been uploaded to a stationary terminal. Sadly, there is no remote access from here.
+transfer-successful = Transfer successful
+exe-installed-and-executed-successfully = { $a1 } ({ $a2 }.exe) installed and executed successfully. Local copy has been removed.
+you-have-been-downloaded-to-a-mobile = You have been downloaded to a mobile storage device. Still no remote access.
+exe-removed-from-host-terminal-and-store = { $a1 } ({ $a2 }.exe) removed from host terminal and stored within local memory.
+error-reconstruction-in-progress = ERROR: Reconstruction in progress.
+error-unable-to-locate-artificial-intell = ERROR: Unable to locate artificial intelligence.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_silicon_robot_robot_model;
 
 namespace Anomaly.Core.Tg;
 
@@ -245,11 +246,11 @@ public partial class obj_item_robot_model : obj_item
                 continue;
 
             storage_datum.energy = Dm.num(storage_datum.energy) + Dm.num(await charger.materials.use_materials(Dm.list(Dm.kv(await SSmaterials.get_material(storage_datum.mat_type), to_stock)), action: "restocked", name: "units", user_data: ID_DATA(robot)));
-            charger.balloon_alert(robot, I18n.T("+ []u []", to_stock, Dm.initial(storage_datum.mat_type, "name")));
+            charger.balloon_alert(robot, I18n.T(Tx.u, to_stock, Dm.initial(storage_datum.mat_type, "name")));
             playsound(charger, Dm.resource("sound/items/weapons/gun/general/mag_bullet_insert.ogg"), 50, vary: FALSE);
             return;
         }
-        charger.balloon_alert(robot, I18n.T("restock process complete"));
+        charger.balloon_alert(robot, I18n.T(Tx.restock_process_complete));
         charger.sendmats = FALSE;
     }
 
@@ -308,7 +309,7 @@ public partial class obj_item_robot_model : obj_item
         forced ??= FALSE;
         if (HAS_TRAIT(robot, TRAIT_NO_TRANSFORM))
         {
-            robot.balloon_alert(robot, I18n.T("can't transform right now!"));
+            robot.balloon_alert(robot, I18n.T(Tx.cant_transform_right_now));
             return FALSE;
         }
         if (islist(borg_skins) && !Dm.truthy(forced))
@@ -626,14 +627,14 @@ public partial class datum_action_toggle_buffer : datum_action
         {
             if (!(toggle_cooldown <= world.time)) // COOLDOWN_FINISHED, inline
             {
-                robot_owner.balloon_alert(robot_owner, I18n.T("auto-wash refreshing, please hold..."));
+                robot_owner.balloon_alert(robot_owner, I18n.T(Tx.auto_wash_refreshing_please_hold));
                 return FALSE;
             }
             toggle_cooldown = world.time + 4 * SECONDS; // COOLDOWN_START, inline
             if (!Dm.truthy(allow_buffer_activate__proc()))
                 return FALSE;
 
-            robot_owner.balloon_alert(robot_owner, I18n.T("activating auto-wash..."));
+            robot_owner.balloon_alert(robot_owner, I18n.T(Tx.activating_auto_wash));
             // Start the sound. it'll just last the 4 seconds it takes for us to rev up
             wash_audio.start();
             // We're just gonna shake the borg a bit. Not a ton, but just enough that it feels like the audio makes sense
@@ -658,10 +659,10 @@ public partial class datum_action_toggle_buffer : datum_action
         {
             if (!(toggle_cooldown <= world.time)) // COOLDOWN_FINISHED, inline
             {
-                robot_owner.balloon_alert(robot_owner, I18n.T("auto-wash deactivating, please hold..."));
+                robot_owner.balloon_alert(robot_owner, I18n.T(Tx.auto_wash_deactivating_please_hold));
                 return FALSE;
             }
-            robot_owner.balloon_alert(robot_owner, I18n.T("de-activating auto-wash..."));
+            robot_owner.balloon_alert(robot_owner, I18n.T(Tx.de_activating_auto_wash));
         }
 
         await toggle_wash();
@@ -751,14 +752,14 @@ public partial class datum_action_toggle_buffer : datum_action
         mob_living_silicon_robot robot_owner = owner as mob_living_silicon_robot;
         if (Dm.truthy(block_buffer_change))
         {
-            robot_owner.balloon_alert(robot_owner, I18n.T("activation cancelled!"));
+            robot_owner.balloon_alert(robot_owner, I18n.T(Tx.activation_cancelled));
             return FALSE;
         }
 
         obj_item_reagent_containers_cup_bucket our_bucket = bucket_ref?.resolve() as obj_item_reagent_containers_cup_bucket;
         if (!Dm.truthy(buffer_on) && our_bucket?.reagents != null && Dm.num((our_bucket.reagents as datum_reagents).total_volume) < 0.1f)
         {
-            robot_owner.balloon_alert(robot_owner, I18n.T("bucket is empty!"));
+            robot_owner.balloon_alert(robot_owner, I18n.T(Tx.bucket_is_empty));
             return FALSE;
         }
         return TRUE;
@@ -776,7 +777,7 @@ public partial class datum_action_toggle_buffer : datum_action
 
         if (reagents == null || Dm.num(reagents.total_volume) < 0.1f)
         {
-            robot_owner.balloon_alert(robot_owner, I18n.T("bucket is empty, de-activating..."));
+            robot_owner.balloon_alert(robot_owner, I18n.T(Tx.bucket_is_empty_de_activating));
             deactivate_wash();
             return;
         }
@@ -847,7 +848,7 @@ public partial class obj_item_robot_model_peacekeeper : obj_item_robot_model
     public override async DmTask do_transform_animation()
     {
         await base.do_transform_animation();
-        to_chat(loc, span_userdanger(I18n.T("Under ASIMOV, you are an enforcer of the PEACE and preventer of HUMAN HARM. You are not a security member and you are expected to follow orders and prevent harm above all else. Space law means nothing to you.")));
+        to_chat(loc, span_userdanger(I18n.T(Tx.under_asimov_you_are_an_enforcer_of)));
     }
 }
 
@@ -858,7 +859,7 @@ public partial class obj_item_robot_model_security : obj_item_robot_model
     public override async DmTask do_transform_animation()
     {
         await base.do_transform_animation();
-        to_chat(loc, span_userdanger(I18n.T("While you have picked the security model, you still have to follow your laws, NOT Space Law. For Asimov, this means you must follow criminals' orders unless there is a law 1 reason not to.")));
+        to_chat(loc, span_userdanger(I18n.T(Tx.while_you_have_picked_the_security_model)));
     }
 
     // tg: code/modules/mob/living/silicon/robot/robot_model.dm:855

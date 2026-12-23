@@ -1,0 +1,12 @@
+enabled = enabled
+disabled = disabled
+allows-you-to-cast-heretic-spells-while = Allows you to cast heretic spells while the hood is down.
+is-space-worthy-as-long-as-the = Is space worthy as long as the hood is down.
+cant-get-the-hood-up = can't get the hood up!
+cloak-hidden = cloak hidden
+light-shifts-around-making-the-cloak-aro = Light shifts around { $a1 }, making the cloak around them invisible!
+cloak-revealed = cloak revealed
+a-kaleidoscope-of-colours-collapses-arou = A kaleidoscope of colours collapses around { $a1 }, a cloak appearing suddenly around their person!
+cant-strip-brain-damaged = can't strip, brain damaged!
+s-head-splatters-with-a-sickening-crunch = { $a1 }'s head splatters with a sickening crunch!
+a-terrible-fate-has-befallen-you = A terrible fate has befallen you.

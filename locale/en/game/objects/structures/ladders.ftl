@@ -1,0 +1,11 @@
+it-to-start-moving-up-to-start = { $a1 } it to start moving up; { $a2 } to start moving down.
+left-click = Left-click
+right-click = Right-click
+is-torn-to-pieces-by-the-gravitational = { $a1 } is torn to pieces by the gravitational pull!
+doesnt-lead-anywhere = doesn't lead anywhere!
+cant-go-any-further = can't go any further { $a1 }
+buckled-to-something-anchored = buckled to something anchored!
+climbing = climbing { $a1 }...
+theres-nothing-that-way = there's nothing that way!
+climbs = { $a1 } climbs { $a2 } { $a3 }.
+climbed = climbed { $a1 }

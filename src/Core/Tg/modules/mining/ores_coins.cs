@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_ores_coins;
 
 namespace Anomaly.Core.Tg;
 
@@ -147,13 +148,13 @@ public partial class obj_item_stack_ore_glass : obj_item_stack_ore
         mob_living_carbon_human C = hit_atom as mob_living_carbon_human;
         if (Dm.truthy(C.is_eyes_covered()))
         {
-            C.visible_message(span_danger(I18n.T("[]'s eye protection blocks the sand!", C)), span_warning(I18n.T("Your eye protection blocks the sand!")));
+            C.visible_message(span_danger(I18n.T(Tx.s_eye_protection_blocks_the_sand, C)), span_warning(I18n.T(Tx.your_eye_protection_blocks_the_sand)));
             return null;
         }
         Waiting.Detach(C.adjust_eye_blur(12 * SECONDS));
         Waiting.Detach(C.adjust_stamina_loss(15)); //the pain from your eyes burning does stamina damage
         Waiting.Detach(C.adjust_confusion(5 * SECONDS));
-        to_chat(C, span_userdanger(I18n.T("\\The [] gets into your eyes! The pain, it burns!", this)));
+        to_chat(C, span_userdanger(I18n.T(Tx.gets_into_your_eyes_the_pain_it, this)));
         qdel(this);
         return null;
     }
@@ -186,13 +187,13 @@ public partial class obj_item_stack_ore_glass : obj_item_stack_ore
         float sand_to_use = min(floor(Dm.num(cement.volume) / Dm.num(cement.units_per_aggregate)), Dm.num(amount));
         if (!Dm.truthy(sand_to_use))
         {
-            to_chat(user, span_warning(I18n.T("You don't have enough [] to mix with [].", cement.name, this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_enough_to_mix_with, cement.name, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         await use(sand_to_use);
         await (target.reagents as datum_reagents).convert_reagent(cement.type, cement.concrete_type, conversion_volume: sand_to_use * Dm.num(cement.units_per_aggregate));
-        user.visible_message(span_warning(I18n.T("[] slips something into []!", user, target)), span_notice(I18n.T("You dissolve [] in [].", this, target)), null, 2);
+        user.visible_message(span_warning(I18n.T(Tx.slips_something_into, user, target)), span_notice(I18n.T(Tx.you_dissolve_in, this, target)), null, 2);
         playsound(target, Dm.resource("sound/effects/bubbles/bubbles.ogg"), 50, TRUE);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -204,7 +205,7 @@ public partial class obj_item_stack_ore_plasma : obj_item_stack_ore
     // tg: code/modules/mining/ores_coins.dm:237
     public override async DmTask<object> welder_act(mob_living user = null, obj_item I = null)
     {
-        to_chat(user, span_warning(I18n.T("You can't hit a high enough temperature to smelt [] properly!", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_cant_hit_a_high_enough_temperature, this)));
         return TRUE;
     }
 }
@@ -238,9 +239,9 @@ public partial class obj_item_gibtonite : obj_item
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (rig != null)
-            Dm.append(ref dot, span_warning(I18n.T("There is some kind of device <b>rigged</b> to it!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.there_is_some_kind_of_device_rigged)));
         else
-            Dm.append(ref dot, span_notice(I18n.T("You could <b>rig</b> something to it.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_rig_something_to_it)));
         return dot;
     }
 
@@ -294,7 +295,7 @@ public partial class obj_item_gibtonite : obj_item
             RegisterSignal(this, COMSIG_IGNITER_ACTIVATE, nameof(igniter_prime));
             log_bomber(user, Dm.text("attached [] to ", holder), this);
             attacher = key_name(user);
-            user.balloon_alert_to_viewers(I18n.T("attached rig"));
+            user.balloon_alert_to_viewers(I18n.T(Tx.attached_rig));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -323,7 +324,7 @@ public partial class obj_item_gibtonite : obj_item
         if (QDELETED(this))
             return ITEM_INTERACT_BLOCKING;
 
-        user.balloon_alert_to_viewers(I18n.T("detached rig"));
+        user.balloon_alert_to_viewers(I18n.T(Tx.detached_rig));
         user.log_message(Dm.text("detached [] from [].", rig, this), LOG_GAME);
         await user.put_in_hands(rig);
         return ITEM_INTERACT_SUCCESS;
@@ -345,7 +346,7 @@ public partial class obj_item_gibtonite : obj_item
         primed = FALSE;
         if (Dm.truthy(det_timer))
             deltimer(det_timer);
-        defuser?.visible_message(span_notice(I18n.T("The chain reaction stopped! ...The ore's quality looks diminished.")), span_notice(I18n.T("You stopped the chain reaction. ...The ore's quality looks diminished.")));
+        defuser?.visible_message(span_notice(I18n.T(Tx.the_chain_reaction_stopped_the_ores_qual)), span_notice(I18n.T(Tx.you_stopped_the_chain_reaction_the_ores)));
         icon_state = "gibtonite";
         quality = GIBTONITE_QUALITY_LOW;
     }
@@ -385,7 +386,7 @@ public partial class obj_item_gibtonite : obj_item
             notify_admins = true;
 
         if (user != null)
-            user.visible_message(span_warning(I18n.T("[] strikes \\the [], causing a chain reaction!", user, this)), span_danger(I18n.T("You strike \\the [], causing a chain reaction.", this)));
+            user.visible_message(span_warning(I18n.T(Tx.strikes_causing_a_chain_reaction, user, this)), span_danger(I18n.T(Tx.you_strike_causing_a_chain_reaction, this)));
 
         object attacher_text = Dm.truthy(attacher) ? Dm.text("Igniter attacher: []", ADMIN_LOOKUPFLW(attacher)) : null;
 
@@ -484,10 +485,10 @@ public partial class obj_item_coin : obj_item
     // tg: code/modules/mining/ores_coins.dm:560
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] contemplates suicide with \\the []!", user, this)));
+        user.visible_message(span_suicide(I18n.T(Tx.contemplates_suicide_with, user, this)));
         if (!Dm.truthy(await attack_self(user)))
         {
-            user.visible_message(span_suicide(I18n.T("[] couldn't flip \\the []!", user, this)));
+            user.visible_message(span_suicide(I18n.T(Tx.couldnt_flip, user, this)));
             return SHAME;
         }
         _addtimer(Dm.@new<datum_callback>(this, nameof(manual_suicide), user), 1 * SECONDS, file: "code/modules/mining/ores_coins.dm", line: 565); //10 = time takes for flip animation
@@ -500,14 +501,14 @@ public partial class obj_item_coin : obj_item
         float index = sideslist.Find(coinflip);
         if (index == 2) //tails
         {
-            user.visible_message(span_suicide(I18n.T("\\the [] lands on []! [] promptly falls over, dead!", this, coinflip, user)));
+            user.visible_message(span_suicide(I18n.T(Tx.lands_on_promptly_falls_over_dead, this, coinflip, user)));
             await user.adjust_oxy_loss(200);
             await user.death(FALSE);
             user.set_suicide(TRUE);
             user.suicide_log();
         }
         else
-            user.visible_message(span_suicide(I18n.T("\\the [] lands on []! [] keeps on living!", this, coinflip, user))); //Don't put it in your pocket. It's your lucky quarter.
+            user.visible_message(span_suicide(I18n.T(Tx.lands_on_keeps_on_living, this, coinflip, user))); //Don't put it in your pocket. It's your lucky quarter.
     }
 
     // tg: code/modules/mining/ores_coins.dm:579
@@ -515,7 +516,7 @@ public partial class obj_item_coin : obj_item
     {
         object dot = await base.examine(user, __extra);
         // MONEY_NAME_AUTOPURAL(value) (__DEFINES/economy.dm:99), inline (rules 11.1)
-        Dm.append(ref dot, span_info(I18n.T("It's worth [] [].", value, Dm.text("credit[]", Dm.eq(value, 1) ? "" : "s"))));
+        Dm.append(ref dot, span_info(I18n.T(Tx.its_worth, value, Dm.text("credit[]", Dm.eq(value, 1) ? "" : "s"))));
         return dot;
     }
 
@@ -527,19 +528,19 @@ public partial class obj_item_coin : obj_item
 
         if (Dm.truthy(string_attached))
         {
-            to_chat(user, span_warning(I18n.T("There already is a string attached to this coin!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_already_is_a_string_attached_to)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(await @string.use(1)))
         {
-            to_chat(user, span_warning(I18n.T("You need one length of cable to attach a string to the coin!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_one_length_of_cable_to)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         add_overlay("coin_string_overlay");
         string_attached = TRUE;
-        to_chat(user, span_notice(I18n.T("You attach a string to the coin.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_attach_a_string_to_the_coin)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -553,7 +554,7 @@ public partial class obj_item_coin : obj_item
         Dm.@new<obj_item_stack_cable_coil>(drop_location(), 1);
         overlays = Dm.list();
         string_attached = null;
-        to_chat(user, span_notice(I18n.T("You detach the string from the coin.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_detach_the_string_from_the_coin)));
         return TRUE;
     }
 
@@ -564,7 +565,7 @@ public partial class obj_item_coin : obj_item
         {
             if (Dm.truthy(string_attached)) //does the coin have a wire attached
             {
-                to_chat(user, span_warning(I18n.T("The coin won't flip very well with something attached!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_coin_wont_flip_very_well_with)));
                 return FALSE; //do not flip the coin
             }
             cooldown = world.time + 15;
@@ -576,9 +577,9 @@ public partial class obj_item_coin : obj_item
             await sleep(1.5f * SECONDS);
             if (loc == oldloc && user != null && !Dm.truthy(user.incapacitated))
             {
-                user.visible_message(span_notice(I18n.T("[] flips []. It lands on [].", user, this, coinflip)),
-                    span_notice(I18n.T("You flip []. It lands on [].", this, coinflip)),
-                    span_hear(I18n.T("You hear the clattering of loose change.")));
+                user.visible_message(span_notice(I18n.T(Tx.flips_it_lands_on, user, this, coinflip)),
+                    span_notice(I18n.T(Tx.you_flip_it_lands_on, this, coinflip)),
+                    span_hear(I18n.T(Tx.you_hear_the_clattering_of_loose_change)));
             }
             if (Dm.truthy(has_action))
             {
@@ -660,7 +661,7 @@ public partial class obj_item_coin_gold_debug : obj_item_coin_gold
         {
             if (Dm.truthy(string_attached)) //does the coin have a wire attached
             {
-                to_chat(user, span_warning(I18n.T("The coin won't flip very well with something attached!")));
+                to_chat(user, span_warning(I18n.T(Tx.the_coin_wont_flip_very_well_with)));
                 return FALSE; //do not flip the coin
             }
             cooldown = world.time + 15;
@@ -672,9 +673,9 @@ public partial class obj_item_coin_gold_debug : obj_item_coin_gold
             await sleep(1.5f * SECONDS);
             if (loc == oldloc && user != null && !Dm.truthy(user.incapacitated))
             {
-                user.visible_message(span_notice(I18n.T("[] flips []. It lands on [].", user, this, coinflip)),
-                    span_notice(I18n.T("You flip []. It lands on [].", this, coinflip)),
-                    span_hear(I18n.T("You hear the clattering of loose change.")));
+                user.visible_message(span_notice(I18n.T(Tx.flips_it_lands_on, user, this, coinflip)),
+                    span_notice(I18n.T(Tx.you_flip_it_lands_on, this, coinflip)),
+                    span_hear(I18n.T(Tx.you_hear_the_clattering_of_loose_change)));
             }
             await SSeconomy.fire();
             to_chat(user, Dm.text("<span class='bounty'>[] is the inflation value.</span>", SSeconomy.inflation_value__proc()));

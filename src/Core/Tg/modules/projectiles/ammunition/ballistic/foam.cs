@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_ammunition_ballistic_foam;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class obj_item_ammo_casing_foam_dart : obj_item_ammo_casing
     public override object update_desc(float? updates = null)
     {
         object dot = base.update_desc(updates);
-        desc = I18n.T("It's Donk or Don't! []", Dm.truthy(modified) ? I18n.T("... Although, this one doesn't look too safe.") : I18n.T("Ages 8 and up."));
+        desc = I18n.T(Tx.its_donk_or_dont, Dm.truthy(modified) ? I18n.T(Tx.although_this_one_doesnt_look_too_safe) : I18n.T(Tx.ages_8_and_up));
         return dot;
     }
 
@@ -58,9 +59,9 @@ public partial class obj_item_ammo_casing_foam_dart : obj_item_ammo_casing
             DmList type_initial_names = Dm.list();
             foreach (Type type in Dm.each<Type>(TgState.Current.obj_item_ammo_casing_foam_dart__insertable_items_hint))
                 type_initial_names.Add(Dm.text("\\a []", Dm.initial(type, (obj_item i) => i.name)));
-            dot.Add(span_notice(I18n.T("[] insert a small item[].",
-                Dm.truthy(modified) ? I18n.T("You can") : I18n.T("If you removed the safety cap with a screwdriver, you could"),
-                Dm.truthy(length(type_initial_names)) ? I18n.T(", such as []", english_list(type_initial_names, and_text: "or ", final_comma_text: ", ")) : "")));
+            dot.Add(span_notice(I18n.T(Tx.insert_a_small_item,
+                Dm.truthy(modified) ? I18n.T(Tx.you_can) : I18n.T(Tx.if_you_removed_the_safety_cap_with),
+                Dm.truthy(length(type_initial_names)) ? I18n.T(Tx.such_as, english_list(type_initial_names, and_text: "or ", final_comma_text: ", ")) : "")));
         }
         return dot;
     }
@@ -75,7 +76,7 @@ public partial class obj_item_ammo_casing_foam_dart : obj_item_ammo_casing
         dart.modified = TRUE;
         dart.damage_type = BRUTE;
         dart.set_embed(null); // Cap is what makes them sticky
-        to_chat(user, span_notice(I18n.T("You pop the safety cap off [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_pop_the_safety_cap_off, this)));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }

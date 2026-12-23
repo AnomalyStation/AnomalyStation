@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_cell_charger;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,11 +42,11 @@ public partial class obj_machinery_cell_charger : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("There's [] in the charger.", charging != null ? I18n.T("\\a []", charging) : I18n.T("no cell")));
+        Dm.append(ref dot, I18n.T(Tx.theres_in_the_charger, charging != null ? I18n.T(Tx.text, charging) : I18n.T(Tx.no_cell)));
         if (charging != null)
-            Dm.append(ref dot, I18n.T("Current charge: []%.", round(Dm.num(charging.percent()), 1)));
+            Dm.append(ref dot, I18n.T(Tx.current_charge, round(Dm.num(charging.percent()), 1)));
         if (in_range(user, this) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Charging power: <b>[]</b>.", display_power(charge_rate, convert: FALSE))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_charging_power, display_power(charge_rate, convert: FALSE))));
         return dot;
     }
 
@@ -85,17 +86,17 @@ public partial class obj_machinery_cell_charger : obj_machinery
 
         if (Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            to_chat(user, span_warning(I18n.T("[] is broken!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_broken, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(anchored))
         {
-            to_chat(user, span_warning(I18n.T("[] isn't attached to the ground!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.isnt_attached_to_the_ground, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (charging != null)
         {
-            to_chat(user, span_warning(I18n.T("There is already a cell in the charger!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_cell_in_the)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -104,7 +105,7 @@ public partial class obj_machinery_cell_charger : obj_machinery
             return ITEM_INTERACT_BLOCKING;
         if (charge_area.power_equip == 0) // There's no APC in this area, don't try to cheat power!
         {
-            to_chat(user, span_warning(I18n.T("[] blinks red as you try to insert the cell!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.blinks_red_as_you_try_to_insert, this)));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
@@ -112,8 +113,8 @@ public partial class obj_machinery_cell_charger : obj_machinery
 
         charging = tool as obj_item_stock_parts_power_store_cell;
         user.visible_message(
-            span_notice(I18n.T("[] inserts a cell into [].", user, this)),
-            span_notice(I18n.T("You insert a cell into [].", this)));
+            span_notice(I18n.T(Tx.inserts_a_cell_into, user, this)),
+            span_notice(I18n.T(Tx.you_insert_a_cell_into, this)));
         update_appearance();
         return ITEM_INTERACT_SUCCESS;
     }
@@ -161,7 +162,7 @@ public partial class obj_machinery_cell_charger : obj_machinery
             return dot;
 
         charging.add_fingerprint(user);
-        user.visible_message(span_notice(I18n.T("[] removes [] from [].", user, charging, this)), span_notice(I18n.T("You remove [] from [].", charging, this)));
+        user.visible_message(span_notice(I18n.T(Tx.removes_from, user, charging, this)), span_notice(I18n.T(Tx.you_remove_from, charging, this)));
         await user.put_in_hands(await removecell(drop_location()) as obj_item);
         return dot;
     }
@@ -172,7 +173,7 @@ public partial class obj_machinery_cell_charger : obj_machinery
         if (charging == null)
             return null;
 
-        to_chat(user, span_notice(I18n.T("You telekinetically remove [] from [].", charging, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_telekinetically_remove_from, charging, this)));
         await removecell(drop_location());
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }

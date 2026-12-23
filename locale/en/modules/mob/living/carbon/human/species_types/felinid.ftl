@@ -1,0 +1,17 @@
+felinids-are-very-similar-to-humans-in = Felinids are very similar to humans in almost all respects, with their biggest differences being the ability to lick their wounds, and an increased sensitivity to noise, which is often detrimental. They are also rather fond of eating oranges.
+felinids-are-one-of-the-many-types = Felinids are one of the many types of bespoke genetic modifications to come of humanity's mastery of genetic science, and are also one of the most common. Meow?
+bio-engineering-at-its-felinest-felinids = Bio-engineering at its felinest, Felinids are the peak example of humanity's mastery of genetic code. One of many "Animalid" variants, Felinids are the most popular and common, as well as one of the biggest points of contention in genetic-modification.
+body-modders-were-eager-to-splice-human = Body modders were eager to splice human and feline DNA in search of the holy trifecta: ears, eyes, and tail. These traits were in high demand, with the corresponding side effects of vocal and neurochemical changes being seen as a minor inconvenience.
+sadly-for-the-felinids-they-were-not = Sadly for the Felinids, they were not minor inconveniences. Shunned as subhuman and monstrous by many, Felinids (and other Animalids) sought their greener pastures out in the colonies, cloistering in communities of their own kind. As a result, outer Human space has a high Animalid population.
+grooming = Grooming
+felinids-can-lick-wounds-to-reduce-bleed = Felinids can lick wounds to reduce bleeding.
+catlike-grace = Catlike Grace
+felinids-have-catlike-instincts-allowing = Felinids have catlike instincts allowing them to land upright on their feet.  Instead of being knocked down from falling, you only receive a short slowdown. However, they do not have catlike legs, and the fall will deal additional damage.
+sensitive-hearing = Sensitive Hearing
+felinids-are-more-sensitive-to-loud-soun = Felinids are more sensitive to loud sounds, such as flashbangs.
+hydrophobia = Hydrophobia
+felinids-dont-like-getting-soaked-with-w = Felinids don't like getting soaked with water.
+fight-or-flight-defense-response = 'Fight or Flight' Defense Response
+felinids-who-become-mentally-unstable-an = Felinids who become mentally unstable (and deprived of food) exhibit an extreme 'fight or flight' response against aggressors. They sometimes bite people. Violently.
+something-is-nya-t-right = Something is nya~t right.
+you-are-no-longer-a-cat = You are no longer a cat.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_status_effects_debuffs_heart_attack;
 
 namespace Anomaly.Core.Tg;
 
@@ -57,7 +58,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
 
         if (time_until_stoppage > ATTACK_CURE_THRESHOLD)
         {
-            owner.visible_message(span_nicegreen(I18n.T("[] relaxes [] body and stops clutching at [] chest!", owner, owner.p_their(), owner.p_their())), span_nicegreen(I18n.T("The pain in your chest has subsided. You're cured!")));
+            owner.visible_message(span_nicegreen(I18n.T(Tx.relaxes_body_and_stops_clutching_at_ches, owner, owner.p_their(), owner.p_their())), span_nicegreen(I18n.T(Tx.the_pain_in_your_chest_has_subsided)));
             qdel(this);
             return null;
         }
@@ -93,7 +94,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
             }
             if (SPT_PROB(15, seconds_between_ticks))
             {
-                to_chat(owner, span_danger(I18n.T("You feel a sharp pain in your chest!")));
+                to_chat(owner, span_danger(I18n.T(Tx.you_feel_a_sharp_pain_in_your)));
                 if (SPT_PROB(15, seconds_between_ticks))
                     await human_owner.vomit(VOMIT_CATEGORY_DEFAULT, lost_nutrition: 95);
                 await owner.emote("cough");
@@ -101,7 +102,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
             }
             if (SPT_PROB(8, seconds_between_ticks))
             {
-                to_chat(owner, span_danger(I18n.T("You feel very weak and dizzy...")));
+                to_chat(owner, span_danger(I18n.T(Tx.you_feel_very_weak_and_dizzy)));
                 await owner.adjust_confusion_up_to(6 * SECONDS, 10 * SECONDS);
                 await owner.adjust_stamina_loss(20);
                 await owner.emote("cough");
@@ -113,7 +114,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
         {
             if (SPT_PROB(5, seconds_between_ticks))
             {
-                to_chat(owner, span_userdanger(I18n.T("It feels like you're shutting down...")));
+                to_chat(owner, span_userdanger(I18n.T(Tx.it_feels_like_youre_shutting_down)));
                 await owner.adjust_dizzy_up_to(4 * SECONDS, 10 * SECONDS);
                 await owner.adjust_eye_blur_up_to(4 * SECONDS, 20 * SECONDS);
                 await owner.adjust_stamina_loss(20);
@@ -124,12 +125,12 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
                 await owner.emote("cough");
                 if (SPT_PROB(5, seconds_between_ticks))
                 {
-                    to_chat(owner, span_userdanger(I18n.T("You cough. Everything goes dark. You're going to die soon.")));
+                    to_chat(owner, span_userdanger(I18n.T(Tx.you_cough_everything_goes_dark_youre_goi)));
                     await owner.adjust_temp_blindness(10 * SECONDS); //Are you panicking yet? You should be panicking by now.
                 }
                 else
                 {
-                    to_chat(owner, span_userdanger(I18n.T("As you cough, your chest surges in pain and darkness closes in around your sight.")));
+                    to_chat(owner, span_userdanger(I18n.T(Tx.as_you_cough_your_chest_surges_in)));
                     await owner.adjust_temp_blindness(2 * SECONDS);
                     await owner.adjust_eye_blur_up_to(4 * SECONDS, 20 * SECONDS);
                 }
@@ -145,7 +146,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
         if (time_until_stoppage <= 0)
         {
             if (!IS_UNCONSCIOUS_OR_CRIT(owner))
-                to_chat(owner, span_userdanger(I18n.T("You feel a terrible pain in your chest, as if your heart has stopped!")));
+                to_chat(owner, span_userdanger(I18n.T(Tx.you_feel_a_terrible_pain_in_your)));
             await owner.adjust_eye_blur(20 * SECONDS);
             human_owner.set_heartattack(TRUE);
             await owner.apply_status_effect(typeof(datum_status_effect_heart_desperation)); // To give the victim a final chance to shock their heart before losing consciousness
@@ -182,7 +183,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
             return null;
         var human_owner = (mob_living_carbon_human)owner;
         bool cannot_grasp = (human_owner.usable_hands <= 0 || Dm.truthy(Dm.bitand(owner.incapacitated, INCAPABLE_RESTRAINTS)) || HAS_TRAIT(owner, TRAIT_HANDS_BLOCKED));
-        return span_warning(Dm.text("[] look[] to be doubling over", owner.p_they(), owner.p_s()) + (cannot_grasp ? I18n.T(" in pain!") : I18n.T(", clutching [] chest in pain!", owner.p_their())));
+        return span_warning(Dm.text("[] look[] to be doubling over", owner.p_they(), owner.p_s()) + (cannot_grasp ? I18n.T(Tx.in_pain) : I18n.T(Tx.clutching_chest_in_pain, owner.p_their())));
     }
 
     // tg: code/datums/status_effects/debuffs/heart_attack.dm:131
@@ -209,7 +210,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
     {
         time_until_stoppage += 18; //Good for keeping yourself up. Won't be easy to get over the cure threshold by yourself. You're going to need security beating the crap out of you with stunbatons, but it'll work.
         if (prob(50)) //Also good for crafty solos who want to stunbaton themselves back to health. Timing will be key.
-            to_chat(owner, span_nicegreen(I18n.T("Something about being shocked makes the pain in your chest ease up!")));
+            to_chat(owner, span_nicegreen(I18n.T(Tx.something_about_being_shocked_makes_the)));
     }
 
     ///Makes major progress towards curing the attack.
@@ -218,7 +219,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
     public virtual void defib_shock(datum source = null)
     {
         time_until_stoppage += 50; //Three shocks should save pretty much anyone.
-        owner.visible_message(span_nicegreen(I18n.T("[] seems to be relieved of their pain as they're shocked by the []!", owner, source)), span_nicegreen(I18n.T("The [] shocks your heart awake, and you feel the pain in your chest ease up!", source)));
+        owner.visible_message(span_nicegreen(I18n.T(Tx.seems_to_be_relieved_of_their_pain, owner, source)), span_nicegreen(I18n.T(Tx.the_shocks_your_heart_awake_and_you, source)));
     }
 
     ///Slightly reduces your timer, just like the minor shock signal. Slightly more relief because these use cases are generally more dangerous.
@@ -228,7 +229,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
     {
         time_until_stoppage += (20 + Dm.num(shock_damage) * 1.15f);
         if (prob(50))
-            to_chat(owner, span_nicegreen(I18n.T("Something about being electrocuted makes the pain in your chest ease up!")));
+            to_chat(owner, span_nicegreen(I18n.T(Tx.something_about_being_electrocuted_makes)));
     }
 }
 

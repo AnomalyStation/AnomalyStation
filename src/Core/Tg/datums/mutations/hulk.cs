@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_mutations_hulk;
 
 namespace Anomaly.Core.Tg;
 
@@ -88,7 +89,7 @@ public partial class datum_mutation_hulk : datum_mutation
         if (Dm.num(owner.health) < Dm.num(owner.crit_threshold))
         {
             await on_losing(owner);
-            to_chat(owner, span_danger(I18n.T("You suddenly feel very weak.")));
+            to_chat(owner, span_danger(I18n.T(Tx.you_suddenly_feel_very_weak)));
             qdel(this);
         }
     }

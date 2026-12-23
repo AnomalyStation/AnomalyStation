@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_boss_boss;
 
 namespace Anomaly.Core.Tg;
 
@@ -127,8 +128,8 @@ public partial class mob_living_basic_boss : mob_living_basic
     public virtual void celebrate_kill(mob_living poor_sap = null)
     {
         visible_message(
-            span_danger(I18n.T("[] disembowels []!", this, poor_sap)),
-            span_userdanger(I18n.T("You feast on []'s organs, restoring your health!", poor_sap)));
+            span_danger(I18n.T(Tx.disembowels, this, poor_sap)),
+            span_userdanger(I18n.T(Tx.you_feast_on_s_organs_restoring_your, poor_sap)));
     }
 
     /// Handles adding all relevant achievements when applicable (probably when we are defeated)

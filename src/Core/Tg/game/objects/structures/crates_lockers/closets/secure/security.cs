@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_crates_lockers_closets_secure_security;
 
 namespace Anomaly.Core.Tg;
 
@@ -422,7 +423,7 @@ public partial class obj_structure_closet_secure_closet_brig_genpop : obj_struct
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("<b>Right-click</b> with a Security-level ID to reset []'s registered ID.", this)));
+        dot.Add(span_notice(I18n.T(Tx.right_click_with_a_security_level_id, this)));
         return dot;
     }
 
@@ -435,9 +436,9 @@ public partial class obj_structure_closet_secure_closet_brig_genpop : obj_struct
         if (id_card != null)
             return ITEM_INTERACT_BLOCKING;
 
-        await say(I18n.T("Prisoner ID linked to locker."));
+        await say(I18n.T(Tx.prisoner_id_linked_to_locker));
         id_card = WEAKREF(tool) as datum_weakref;
-        name = I18n.T("genpop storage locker - []", (tool as obj_item_card_id).registered_name); // astype to the prisoner card: tg reads a plain card's name too, registered_name is on /id
+        name = I18n.T(Tx.genpop_storage_locker, (tool as obj_item_card_id).registered_name); // astype to the prisoner card: tg reads a plain card's name too, registered_name is on /id
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -455,7 +456,7 @@ public partial class obj_structure_closet_secure_closet_brig_genpop : obj_struct
     // tg: code/game/objects/structures/crates_lockers/closets/secure/security.dm:228
     public virtual async DmTask clear_access()
     {
-        await say(I18n.T("Authorized ID detected. Unlocking locker and resetting ID."));
+        await say(I18n.T(Tx.authorized_id_detected_unlocking_locker));
         locked = FALSE;
         id_card = null;
         name = Dm.initial(this, (obj_structure_closet_secure_closet_brig_genpop p) => p.name);

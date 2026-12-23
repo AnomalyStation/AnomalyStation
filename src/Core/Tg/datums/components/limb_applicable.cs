@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_limb_applicable;
 
 namespace Anomaly.Core.Tg;
 
@@ -68,7 +69,7 @@ public partial class datum_component_limb_applicable : datum_component
     {
         if (isliving(target))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Apply []", source.name);
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.apply, source.name);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -86,13 +87,13 @@ public partial class datum_component_limb_applicable : datum_component
 
         if (applying_to == null)
         {
-            target.balloon_alert(user, I18n.T("no bodypart!"));
+            target.balloon_alert(user, I18n.T(Tx.no_bodypart));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.@in(applying_to.body_zone, valid_zones))
         {
-            target.balloon_alert(user, I18n.T("can't be applied there!"));
+            target.balloon_alert(user, I18n.T(Tx.cant_be_applied_there));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -101,7 +102,7 @@ public partial class datum_component_limb_applicable : datum_component
             obj_item existing = LAZYACCESS(applying_to.applied_items, apply_category) as obj_item;
             if (existing != null)
             {
-                target.balloon_alert(user, I18n.T("something is already there!"));
+                target.balloon_alert(user, I18n.T(Tx.something_is_already_there));
                 return ITEM_INTERACT_BLOCKING;
             }
         }
@@ -130,7 +131,7 @@ public partial class datum_component_limb_applicable : datum_component
         }
         else if (!Dm.truthy(await user.temporarilyRemoveItemFromInventory(applying)))
         {
-            target.balloon_alert(user, I18n.T("can't part with []!", applying.name));
+            target.balloon_alert(user, I18n.T(Tx.cant_part_with, applying.name));
             return;
         }
 

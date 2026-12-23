@@ -1,0 +1,9 @@
+add-a-prisoner-by-dragging-them-into = Add a prisoner by dragging them into the machine.
+this-is-not-a-wanted-fugitive = This is not a wanted fugitive!
+you-are-thrown-into-a-vast-void = You are thrown into a vast void of bluespace, and as you fall further into oblivion the comparatively small entrance to reality gets smaller and smaller until you cannot see it anymore. You have failed to avoid capture.
+is-violently-sucked-into-the = { $a1 } is violently sucked into the { $a2 }!
+blocks-psykerboosting-s-mental-powers = { $a1 } blocks { $a2 }, psykerboosting { $a3 }'s mental powers!
+blocks-draining-s-mental-powers = { $a1 } blocks { $a2 }, draining { $a3 }'s mental powers!
+locator-recharging = locator recharging!
+no-bounty-targets-detected = No bounty targets detected.
+bounty-target-located-bounty-id-location = Bounty Target Located. Bounty ID: { $a1 }. Location: { $a2 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_explorer_drone_loot;
 
 namespace Anomaly.Core.Tg;
 
@@ -168,11 +169,11 @@ public partial class obj_item_trade_chip : obj_item
         var pack_singleton = SSshuttle.supply_packs[unlocked_pack_type] as datum_supply_pack;
         if (!Dm.truthy(unlocked_pack_type) || pack_singleton == null || !Dm.truthy(Dm.bitand(pack_singleton.order_flags, ORDER_SPECIAL)))
         {
-            to_chat(user, span_danger(I18n.T("This chip is invalid!")));
+            to_chat(user, span_danger(I18n.T(Tx.this_chip_is_invalid)));
             return;
         }
         pack_singleton.order_flags = Dm.num(Dm.bitor(pack_singleton.order_flags, ORDER_SPECIAL_ENABLED));
-        to_chat(user, span_notice(I18n.T("Contract accepted into nanotrasen supply database.")));
+        to_chat(user, span_notice(I18n.T(Tx.contract_accepted_into_nanotrasen_supply)));
         qdel(this);
     }
 }
@@ -226,18 +227,18 @@ public partial class obj_item_firelance : obj_item
         object dot = ITEM_INTERACT_BLOCKING;
         if (!HAS_TRAIT(this, TRAIT_WIELDED))
         {
-            to_chat(user, span_notice(I18n.T("You need to wield [] in two hands before you can fire it.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_need_to_wield_in_two_hands, this)));
             return dot;
         }
         if (Dm.truthy(LAZYACCESS(user.do_afters, "firelance")))
             return dot;
         if (!Dm.truthy(await cell.use(0.2f * STANDARD_CELL_CHARGE)))
         {
-            to_chat(user, span_warning(I18n.T("[]'s battery ran dry!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_battery_ran_dry, this)));
             return dot;
         }
         ADD_TRAIT(user, TRAIT_IMMOBILIZED, REF(this));
-        to_chat(user, span_notice(I18n.T("You begin to charge []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_charge, this)));
         inhand_icon_state = "firelance_charging";
         await user.update_held_items();
         if (Dm.truthy(await do_after(user, windup_time, interaction_key: "firelance", extra_checks: Dm.@new<datum_callback>(this, nameof(windup_checks)))))

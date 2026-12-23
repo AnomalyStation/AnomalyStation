@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_paint;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,7 +52,7 @@ public partial class obj_item_paint_anycolor : obj_item_paint
     {
         if (Dm.num(paintleft) <= 0)
         {
-            balloon_alert(user, I18n.T("no paint left!"));
+            balloon_alert(user, I18n.T(Tx.no_paint_left));
             return null; // Don't do any of the following because there's no paint left to be able to change the color of
         }
         DmList possible_colors = Dm.list(

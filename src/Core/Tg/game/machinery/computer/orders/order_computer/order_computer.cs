@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_orders_order_computer_order_computer;
 
 namespace Anomaly.Core.Tg;
 
@@ -213,7 +214,7 @@ public partial class obj_machinery_computer_order_console : obj_machinery_comput
                 var used_id_card = living_user.get_idcard(TRUE) as obj_item_card_id;
                 if (used_id_card?.registered_account == null)
                 {
-                    await say(I18n.T("No bank account detected!"));
+                    await say(I18n.T(Tx.no_bank_account_detected));
                     return dot;
                 }
                 if (!await purchase_items(used_id_card))
@@ -232,14 +233,14 @@ public partial class obj_machinery_computer_order_console : obj_machinery_comput
                 var used_id_card = living_user.get_idcard(TRUE) as obj_item_card_id;
                 if (used_id_card?.registered_account == null)
                 {
-                    await say(I18n.T("No bank account detected!"));
+                    await say(I18n.T(Tx.no_bank_account_detected));
                     return dot;
                 }
                 if (!await purchase_items(used_id_card, express: true))
                     return dot;
-                string say_message = I18n.T("Thank you for your purchase!");
+                string say_message = I18n.T(Tx.thank_you_for_your_purchase);
                 if (express_cost_multiplier > 1)
-                    say_message += I18n.T(" Please note: The charge of this purchase and machine cooldown has been multiplied by []!", express_cost_multiplier);
+                    say_message += I18n.T(Tx.please_note_the_charge_of_this_purchase, express_cost_multiplier);
                 order_cooldown = world.time + Dm.num(cooldown_time) * express_cost_multiplier; // COOLDOWN_START
                 await say(say_message);
                 if (Dm.truthy(blackbox_key))
@@ -282,7 +283,7 @@ public partial class obj_machinery_computer_order_console : obj_machinery_comput
         float final_cost = round(get_total_cost() * (express ? express_cost_multiplier : cargo_cost_multiplier));
         if (final_cost > 0 && !Dm.truthy(subtract_points(final_cost, card)))
         {
-            await say(I18n.T("Sorry, but you do not have enough [].", credit_type));
+            await say(I18n.T(Tx.sorry_but_you_do_not_have_enough, credit_type));
             return false;
         }
         if (isnum(free_uses)) // Factored in cost already
@@ -299,7 +300,7 @@ public partial class obj_machinery_computer_order_console : obj_machinery_comput
      */
     // tg: code/game/machinery/computer/orders/order_computer/order_computer.dm:240
     public virtual object subtract_points(float final_cost = 0, obj_item_card_id card = null)
-        => card.registered_account.adjust_money(-final_cost, I18n.T("[]: Purchase", name));
+        => card.registered_account.adjust_money(-final_cost, I18n.T(Tx.purchase, name));
 
     /**
      * start of the shipment of your order
@@ -334,7 +335,7 @@ public partial class datum_aas_config_entry_order_console : datum_aas_config_ent
     public override object compile_announce(DmList variables_map = null, object announcement_line = null)
     {
         if (!Dm.truthy(announcement_lines_map.len))
-            announcement_lines_map["Error"] = I18n.T("Unknown Error happened, while we tried to procceed an order, please report this to Nanotrasen.");
+            announcement_lines_map["Error"] = I18n.T(Tx.unknown_error_happened_while_we_tried_to);
         return base.compile_announce(variables_map, announcement_line);
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_shoes_sneakers;
 
 namespace Anomaly.Core.Tg;
 
@@ -119,7 +120,7 @@ public partial class obj_item_clothing_shoes_sneakers_orange : obj_item_clothing
     {
         if (attached_cuffs != null)
         {
-            to_chat(user, span_notice(I18n.T("You remove [] from [].", attached_cuffs, this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_from, attached_cuffs, this)));
             if (Dm.truthy(await Adjacent(user))) //tk is love, tk is life.
                 await user.put_in_hands(attached_cuffs);
             else
@@ -143,7 +144,7 @@ public partial class obj_item_clothing_shoes_sneakers_orange : obj_item_clothing
     {
         if (Dm.eq(user.get_item_by_slot(slot_flags), this) && attached_cuffs != null)
         {
-            to_chat(user, span_warning(I18n.T("You need help taking these off!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_help_taking_these_off)));
             return FALSE;
         }
         return base.can_mob_unequip(user);
@@ -158,7 +159,7 @@ public partial class obj_item_clothing_shoes_sneakers_orange : obj_item_clothing
             mob_living_carbon_human c = user as mob_living_carbon_human;
             if (c.shoes == this && attached_cuffs != null)
             {
-                to_chat(c, span_warning(I18n.T("You need help taking these off!")));
+                to_chat(c, span_warning(I18n.T(Tx.you_need_help_taking_these_off)));
                 return null;
             }
         }

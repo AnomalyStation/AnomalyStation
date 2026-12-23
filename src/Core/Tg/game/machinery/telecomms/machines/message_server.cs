@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_telecomms_machines_message_server;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,13 +37,13 @@ public partial class obj_machinery_blackbox_recorder : obj_machinery
             if (Dm.truthy(await Adjacent(user)))
                 await user.put_in_hands(stored);
             stored = null;
-            to_chat(user, span_notice(I18n.T("You remove the blackbox from []. The tapes stop spinning.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_blackbox_from_the_tapes, this)));
             update_appearance();
             return dot;
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("It seems that the blackbox is missing...")));
+            to_chat(user, span_warning(I18n.T(Tx.it_seems_that_the_blackbox_is_missing)));
             return dot;
         }
     }
@@ -54,16 +55,16 @@ public partial class obj_machinery_blackbox_recorder : obj_machinery
             return NONE;
         if (stored != null)
         {
-            to_chat(user, span_warning(I18n.T("There's already a blackbox in \\the [].", this))); //something's gone wrong to get here, but you know, it could happen
+            to_chat(user, span_warning(I18n.T(Tx.theres_already_a_blackbox_in, this))); //something's gone wrong to get here, but you know, it could happen
             return ITEM_INTERACT_BLOCKING;
         }
         if (HAS_TRAIT(tool, TRAIT_NODROP) || !Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            to_chat(user, span_warning(I18n.T("[] is stuck to your hand!", tool)));
+            to_chat(user, span_warning(I18n.T(Tx.is_stuck_to_your_hand, tool)));
             return ITEM_INTERACT_BLOCKING;
         }
-        user.visible_message(span_notice(I18n.T("[] clicks [] into []!", user, tool, this)),
-            span_notice(I18n.T("You press the device into [], and it clicks into place. The tapes begin spinning again.", this)));
+        user.visible_message(span_notice(I18n.T(Tx.clicks_into, user, tool, this)),
+            span_notice(I18n.T(Tx.you_press_the_device_into_and_it, this)));
         playsound(this, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         stored = tool;
         update_appearance();
@@ -108,8 +109,8 @@ public partial class obj_machinery_telecomms_message_server : obj_machinery_tele
         if (Dm.truthy(calibrating))
         {
             calibrating += Dm.num(world.time);
-            Waiting.Detach(say(I18n.T("Calibrating... Estimated wait time: [] minutes.", Dm.rand(3, 9))));
-            Dm.append(ref pda_msgs, Dm.@new<datum_data_tablet_msg>("System Administrator", "system", I18n.T("This is an automated message. System calibration started at [] (PT: []).", server_timestamp(ic_time: TRUE), round_timestamp())));
+            Waiting.Detach(say(I18n.T(Tx.calibrating_estimated_wait_time_minutes, Dm.rand(3, 9))));
+            Dm.append(ref pda_msgs, Dm.@new<datum_data_tablet_msg>("System Administrator", "system", I18n.T(Tx.this_is_an_automated_message_system_cali, server_timestamp(ic_time: TRUE), round_timestamp())));
         }
         else
             Dm.append(ref pda_msgs, Dm.@new<datum_data_tablet_msg>("System Administrator", "system", I18n.T(MESSAGE_SERVER_FUNCTIONING_MESSAGE)));
@@ -130,7 +131,7 @@ public partial class obj_machinery_telecomms_message_server : obj_machinery_tele
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(calibrating))
-            Dm.append(ref dot, span_warning(I18n.T("It's still calibrating.")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_still_calibrating)));
         return dot;
     }
 

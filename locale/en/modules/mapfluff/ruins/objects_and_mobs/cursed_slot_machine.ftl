@@ -1,0 +1,11 @@
+pulls-s-lever-with-a-glint-in = { $a1 } pulls { $a2 }'s lever with a glint in { $a3 } eyes!
+you-feel-a-draining-as-you-pull = You feel a draining as you pull the lever, but you know it'll be worth it.
+already-spinning = already spinning!
+the-machine-doesnt-engage-you-get-the = The machine doesn't engage. You get the compulsion to try again in a few seconds.
+were-sorry-but-we-can-no-longer = We're sorry, but we can no longer serve you at this establishment.
+you-lost = you lost!
+youve-hit-the-jackpot-laughter-echoes-ar = You've hit the jackpot!!! Laughter echoes around you as your reward appears in the machine's place.
+falls-in-on-itself-with-the-canvas = { $a1 } falls in on itself, with the canvas rotting away and contents vanishing.
+opens-the-bag-and-removes-a-die = { $a1 } opens the bag and removes a die.
+but-all-you-see-is-a-bag = { $a1 } But all you see is a bag full of dice. Confused, you take one...
+you-open-the-bag = You open the bag...!

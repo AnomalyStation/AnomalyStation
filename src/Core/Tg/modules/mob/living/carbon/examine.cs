@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_examine;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class mob_living_carbon : mob_living
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         if (HAS_TRAIT(this, TRAIT_UNKNOWN_APPEARANCE) && !isobserver(user))
-            return Dm.list(span_warning(I18n.T("You're struggling to make out any details...")));
+            return Dm.list(span_warning(I18n.T(Tx.youre_struggling_to_make_out_any_details)));
 
         object t_He = p_They();
         object t_His = p_Their();
@@ -66,7 +67,7 @@ public partial class mob_living_carbon : mob_living
                 // since this is relatively important and giving it space makes it easier to read
                 ADD_NEWLINE_IF_NECESSARY(dot);
                 if (HAS_TRAIT(this, TRAIT_SUICIDED))
-                    Dm.append(ref dot, span_warning(I18n.T("[] appear[] to have committed suicide... there is no hope of recovery.", t_He, p_s())));
+                    Dm.append(ref dot, span_warning(I18n.T(Tx.appear_to_have_committed_suicide_there_i, t_He, p_s())));
 
                 Dm.append(ref dot, generate_death_examine_text());
             }
@@ -78,7 +79,7 @@ public partial class mob_living_carbon : mob_living
             Dm.append(ref dot, status_examines);
 
         if (Dm.truthy(get_bodypart(BODY_ZONE_HEAD)) && !Dm.truthy(get_organ_by_type(typeof(obj_item_organ_brain))))
-            Dm.append(ref dot, span_deadsay(I18n.T("It appears that [] brain is missing...", t_his)));
+            Dm.append(ref dot, span_deadsay(I18n.T(Tx.it_appears_that_brain_is_missing, t_his)));
 
         DmList disabled = Dm.list();
         foreach (obj_item_bodypart body_part in Dm.each_cast<obj_item_bodypart>(get_bodyparts()))
@@ -94,10 +95,10 @@ public partial class mob_living_carbon : mob_living
                     continue;
                 bool harmless = Dm.truthy(embed.is_harmless());
                 string stuck_wordage = harmless ? "stuck to" : "embedded in";
-                string embed_line = I18n.T("\\a []", embedded);
+                string embed_line = I18n.T(Tx.text, embedded);
                 if (treatment_distance)
-                    embed_line = I18n.T("<a href='byond://?src=[];embedded_object=[];embedded_limb=[]'>\\a []</a>", REF(this), REF(embedded), REF(body_part), embedded);
-                string embed_text = I18n.T("[] [] [] [] [] [] []!", t_He, t_has, icon2html(embedded, user), embed_line, stuck_wordage, t_his, body_part.plaintext_zone);
+                    embed_line = I18n.T(Tx.text_2, REF(this), REF(embedded), REF(body_part), embedded);
+                string embed_text = I18n.T(Tx.text_3, t_He, t_has, icon2html(embedded, user), embed_line, stuck_wordage, t_his, body_part.plaintext_zone);
                 if (harmless)
                     Dm.append(ref dot, span_italics(span_notice(embed_text)));
                 else
@@ -107,10 +108,10 @@ public partial class mob_living_carbon : mob_living
             obj_item_tourniquet current_tourniquet = LAZYACCESS(body_part.applied_items, LIMB_ITEM_TOURNIQUET) as obj_item_tourniquet;
             if (current_tourniquet != null)
             {
-                string tourniquet_href = I18n.T("\\a []", current_tourniquet);
+                string tourniquet_href = I18n.T(Tx.text, current_tourniquet);
                 if (treatment_distance)
-                    tourniquet_href = I18n.T("<a href='byond://?src=[];remove_tourniquet=[]'>[]</a>", REF(this), REF(body_part), tourniquet_href);
-                string tourniquet_msg = I18n.T("[] [] [] [] tightly secured around [] [].", t_He, t_has, icon2html(current_tourniquet, user), tourniquet_href, t_his, Dm.eq(body_part.body_zone, BODY_ZONE_HEAD) ? "neck" : body_part.plaintext_zone);
+                    tourniquet_href = I18n.T(Tx.text_4, REF(this), REF(body_part), tourniquet_href);
+                string tourniquet_msg = I18n.T(Tx.tightly_secured_around, t_He, t_has, icon2html(current_tourniquet, user), tourniquet_href, t_his, Dm.eq(body_part.body_zone, BODY_ZONE_HEAD) ? "neck" : body_part.plaintext_zone);
                 if (Dm.eq(body_part.body_zone, BODY_ZONE_HEAD))
                     Dm.append(ref dot, span_boldwarning(tourniquet_msg));
                 else
@@ -122,8 +123,8 @@ public partial class mob_living_carbon : mob_living
             {
                 string gauze_href = Dm.str(current_gauze.name);
                 if (treatment_distance) // only shows the href if we're adjacent
-                    gauze_href = I18n.T("<a href='byond://?src=[];gauze_limb=[]'>[]</a>", REF(this), REF(body_part), gauze_href);
-                Dm.append(ref dot, span_notice(I18n.T("There is some [] [] wrapped around [] [].", icon2html(current_gauze, user), gauze_href, t_his, body_part.plaintext_zone)));
+                    gauze_href = I18n.T(Tx.text_5, REF(this), REF(body_part), gauze_href);
+                Dm.append(ref dot, span_notice(I18n.T(Tx.there_is_some_wrapped_around, icon2html(current_gauze, user), gauze_href, t_his, body_part.plaintext_zone)));
             }
 
             foreach (datum_wound iter_wound in Dm.each_cast<datum_wound>(body_part.wounds))
@@ -147,7 +148,7 @@ public partial class mob_living_carbon : mob_living
                 damage_text = "limp and lifeless";
             else
                 damage_text = (body_part.brute_dam >= body_part.burn_dam) ? body_part.heavy_brute_msg : body_part.heavy_burn_msg;
-            Dm.append(ref dot, span_boldwarning(I18n.T("[] [] looks []!", capitalize(t_his), body_part.plaintext_zone, damage_text)));
+            Dm.append(ref dot, span_boldwarning(I18n.T(Tx.looks, capitalize(t_his), body_part.plaintext_zone, damage_text)));
         }
 
         //stores missing limbs
@@ -157,7 +158,7 @@ public partial class mob_living_carbon : mob_living
         {
             if (Dm.eq(missing_limb, BODY_ZONE_HEAD))
             {
-                Dm.append(ref dot, span_deadsay(I18n.T("<B>[] [] is missing!</B>", t_His, parse_zone(missing_limb))));
+                Dm.append(ref dot, span_deadsay(I18n.T(Tx.is_missing, t_His, parse_zone(missing_limb))));
                 continue;
             }
             if (Dm.eq(missing_limb, BODY_ZONE_L_ARM) || Dm.eq(missing_limb, BODY_ZONE_L_LEG))
@@ -165,15 +166,15 @@ public partial class mob_living_carbon : mob_living
             else if (Dm.eq(missing_limb, BODY_ZONE_R_ARM) || Dm.eq(missing_limb, BODY_ZONE_R_LEG))
                 r_limbs_missing++;
 
-            Dm.append(ref dot, span_boldwarning(I18n.T("[] [] is missing!", capitalize(t_his), parse_zone(missing_limb))));
+            Dm.append(ref dot, span_boldwarning(I18n.T(Tx.is_missing_2, capitalize(t_his), parse_zone(missing_limb))));
         }
 
         if (l_limbs_missing >= 2 && r_limbs_missing == 0)
-            Dm.append(ref dot, span_tinydanger(I18n.T("[] look[] all right now...", t_He, p_s())));
+            Dm.append(ref dot, span_tinydanger(I18n.T(Tx.look_all_right_now, t_He, p_s())));
         else if (l_limbs_missing == 0 && r_limbs_missing >= 2)
-            Dm.append(ref dot, span_tinydanger(I18n.T("[] really keep[] to the left...", t_He, p_s())));
+            Dm.append(ref dot, span_tinydanger(I18n.T(Tx.really_keep_to_the_left, t_He, p_s())));
         else if (l_limbs_missing >= 2 && r_limbs_missing >= 2)
-            Dm.append(ref dot, span_tinydanger(I18n.T("[] []n't seem all there...", t_He, p_do())));
+            Dm.append(ref dot, span_tinydanger(I18n.T(Tx.nt_seem_all_there, t_He, p_do())));
 
         if (!(user == this && Dm.truthy(has_status_effect(typeof(datum_status_effect_grouped_screwy_hud_fake_healthy))))) //fake healthy
         {
@@ -186,43 +187,43 @@ public partial class mob_living_carbon : mob_living
             if (Dm.truthy(temp))
             {
                 if (temp < 25)
-                    Dm.append(ref dot, span_danger(I18n.T("[] [] minor [].", t_He, t_has, damage_desc[BRUTE])));
+                    Dm.append(ref dot, span_danger(I18n.T(Tx.minor, t_He, t_has, damage_desc[BRUTE])));
                 else if (temp < 50)
-                    Dm.append(ref dot, span_danger(I18n.T("[] [] <b>moderate</b> []!", t_He, t_has, damage_desc[BRUTE])));
+                    Dm.append(ref dot, span_danger(I18n.T(Tx.moderate, t_He, t_has, damage_desc[BRUTE])));
                 else
-                    Dm.append(ref dot, span_bolddanger(I18n.T("[] [] severe []!", t_He, t_has, damage_desc[BRUTE])));
+                    Dm.append(ref dot, span_bolddanger(I18n.T(Tx.severe, t_He, t_has, damage_desc[BRUTE])));
             }
 
             temp = Dm.num(get_fire_loss());
             if (Dm.truthy(temp))
             {
                 if (temp < 25)
-                    Dm.append(ref dot, span_danger(I18n.T("[] [] minor [].", t_He, t_has, damage_desc[BURN])));
+                    Dm.append(ref dot, span_danger(I18n.T(Tx.minor, t_He, t_has, damage_desc[BURN])));
                 else if (temp < 50)
-                    Dm.append(ref dot, span_danger(I18n.T("[] [] <b>moderate</b> []!", t_He, t_has, damage_desc[BURN])));
+                    Dm.append(ref dot, span_danger(I18n.T(Tx.moderate, t_He, t_has, damage_desc[BURN])));
                 else
-                    Dm.append(ref dot, span_bolddanger(I18n.T("[] [] severe []!", t_He, t_has, damage_desc[BURN])));
+                    Dm.append(ref dot, span_bolddanger(I18n.T(Tx.severe, t_He, t_has, damage_desc[BURN])));
             }
         }
 
         if (Dm.truthy(pulledby?.grab_state))
-            Dm.append(ref dot, span_warning(I18n.T("[] [] restrained by []'s grip.", t_He, t_is, pulledby)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.restrained_by_s_grip, t_He, t_is, pulledby)));
 
         if (nutrition < NUTRITION_LEVEL_STARVING - 50)
-            Dm.append(ref dot, span_warning(I18n.T("[] [] severely malnourished.", t_He, t_is)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.severely_malnourished, t_He, t_is)));
         else if (nutrition >= NUTRITION_LEVEL_FAT)
         {
             if (Dm.num(user.nutrition) < NUTRITION_LEVEL_STARVING - 50)
-                Dm.append(ref dot, span_hypnophrase(I18n.T("[] [] plump and delicious looking - Like a fat little piggy. A tasty piggy.", t_He, t_is)));
+                Dm.append(ref dot, span_hypnophrase(I18n.T(Tx.plump_and_delicious_looking_like_a_fat, t_He, t_is)));
             else
-                Dm.append(ref dot, I18n.T("<b>[] [] quite chubby.</b>", t_He, t_is));
+                Dm.append(ref dot, I18n.T(Tx.quite_chubby, t_He, t_is));
         }
         if (disgust >= DISGUST_LEVEL_GROSS && disgust <= DISGUST_LEVEL_VERYGROSS)
-            Dm.append(ref dot, I18n.T("[] look[] a bit grossed out.", t_He, p_s()));
+            Dm.append(ref dot, I18n.T(Tx.look_a_bit_grossed_out, t_He, p_s()));
         else if (disgust >= DISGUST_LEVEL_VERYGROSS && disgust <= DISGUST_LEVEL_DISGUSTED)
-            Dm.append(ref dot, I18n.T("[] look[] really grossed out.", t_He, p_s()));
+            Dm.append(ref dot, I18n.T(Tx.look_really_grossed_out, t_He, p_s()));
         else if (disgust >= DISGUST_LEVEL_DISGUSTED)
-            Dm.append(ref dot, I18n.T("[] look[] extremely disgusted.", t_He, p_s()));
+            Dm.append(ref dot, I18n.T(Tx.look_extremely_disgusted, t_He, p_s()));
 
         float apparent_blood_volume = Dm.truthy(CAN_HAVE_BLOOD(this)) ? Dm.num(get_blood_volume(apply_modifiers: TRUE)) : BLOOD_VOLUME_NORMAL;
         if (HAS_TRAIT(this, TRAIT_USES_SKINTONES) && ishuman(this))
@@ -232,11 +233,11 @@ public partial class mob_living_carbon : mob_living
                 apparent_blood_volume -= (BLOOD_VOLUME_NORMAL * 0.25f); // knocks you down a few pegs
         }
         if (apparent_blood_volume >= BLOOD_VOLUME_OKAY && apparent_blood_volume <= BLOOD_VOLUME_SAFE)
-            Dm.append(ref dot, span_warning(I18n.T("[] [] pale skin.", t_He, t_has)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.pale_skin, t_He, t_has)));
         else if (apparent_blood_volume >= BLOOD_VOLUME_BAD && apparent_blood_volume <= BLOOD_VOLUME_OKAY)
-            Dm.append(ref dot, span_boldwarning(I18n.T("[] look[] like pale death.", t_He, p_s())));
+            Dm.append(ref dot, span_boldwarning(I18n.T(Tx.look_like_pale_death, t_He, p_s())));
         else if (apparent_blood_volume <= BLOOD_VOLUME_BAD)
-            Dm.append(ref dot, span_deadsay(I18n.T("<b>[] resemble[] a crushed, empty juice pouch.</b>", t_He, p_s())));
+            Dm.append(ref dot, span_deadsay(I18n.T(Tx.resemble_a_crushed_empty_juice_pouch, t_He, p_s())));
 
         if (Dm.truthy(is_bleeding()))
         {
@@ -257,22 +258,22 @@ public partial class mob_living_carbon : mob_living
                 if (appears_dead)
                 {
                     bleed_text += "<span class='deadsay'>";
-                    bleed_text += I18n.T("Blood is visible in [] open ", t_his);
+                    bleed_text += I18n.T(Tx.blood_is_visible_in_open, t_his);
                 }
                 else
                 {
                     bleed_text += "<span class='warning'>";
-                    bleed_text += I18n.T("[] [] bleeding from [] ", t_He, t_is, t_his);
+                    bleed_text += I18n.T(Tx.bleeding_from, t_He, t_is, t_his);
                 }
 
                 bleed_text += Dm.str(english_list(bleeding_limbs, and_text: " and "));
 
                 if (appears_dead)
-                    bleed_text += I18n.T(", but it has pooled and is not flowing.");
+                    bleed_text += I18n.T(Tx.but_it_has_pooled_and_is_not);
                 else
                 {
                     if (HAS_TRAIT(this, TRAIT_BLOOD_FOUNTAIN))
-                        bleed_text += I18n.T(" incredibly quickly");
+                        bleed_text += I18n.T(Tx.incredibly_quickly);
                     bleed_text += "!";
                 }
 
@@ -286,47 +287,47 @@ public partial class mob_living_carbon : mob_living
                 if (Dm.truthy(LAZYLEN(grasped_limbs)))
                 {
                     foreach (object grasped_part in Dm.each(grasped_limbs))
-                        Dm.append(ref dot, I18n.T("[] [] holding [] [] to slow the bleeding!", t_He, t_is, t_his, grasped_part));
+                        Dm.append(ref dot, I18n.T(Tx.holding_to_slow_the_bleeding, t_He, t_is, t_his, grasped_part));
                 }
             }
         }
 
         if (Dm.truthy(((datum_reagents)reagents).has_reagent(typeof(datum_reagent_teslium), needs_metabolizing: TRUE)))
-            Dm.append(ref dot, span_smallnoticeital(I18n.T("[] [] emitting a gentle blue glow!", t_He, t_is))); // this should be signalized
+            Dm.append(ref dot, span_smallnoticeital(I18n.T(Tx.emitting_a_gentle_blue_glow, t_He, t_is))); // this should be signalized
 
         mob_living living_user = user as mob_living;
         if (Dm.truthy(living_user?._listen_lookup?[COMSIG_CARBON_MID_EXAMINE])) // Adds examine text after clothing and wounds but before death and scars
             living_user._SendSignal(COMSIG_CARBON_MID_EXAMINE, Dm.list(living_user, this, dot));
         if (just_sleeping)
-            Dm.append(ref dot, span_notice(I18n.T("[] []n't responding to anything around [] and seem[] to be asleep.", t_He, t_is, t_him, p_s())));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.nt_responding_to_anything_around_and_see, t_He, t_is, t_him, p_s())));
         else if (!appears_dead)
         {
             if (this != user)
             {
                 if (HAS_TRAIT(user, TRAIT_SPIRITUAL) && Dm.truthy(mind?.holy_role) && user != this)
                 {
-                    Dm.append(ref dot, I18n.T("[] [] a holy aura about [].", t_He, t_has, t_him));
+                    Dm.append(ref dot, I18n.T(Tx.a_holy_aura_about, t_He, t_has, t_him));
                     await living_user.add_mood_event("religious_comfort", typeof(datum_mood_event_religiously_comforted));
                 }
             }
 
             if (IS_UNCONSCIOUS(this))
-                Dm.append(ref dot, span_notice(I18n.T("[] []n't responding to anything around [] and seem[] to be asleep.", t_He, t_is, t_him, p_s())));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.nt_responding_to_anything_around_and_see, t_He, t_is, t_him, p_s())));
             else if (stat == SOFT_CRIT)
-                Dm.append(ref dot, span_notice(I18n.T("[] [] barely conscious.", t_He, t_is)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.barely_conscious, t_He, t_is)));
             else if (HAS_TRAIT(this, TRAIT_DUMB))
-                Dm.append(ref dot, I18n.T("[] [] a stupid expression on [] face.", t_He, t_has, t_his));
+                Dm.append(ref dot, I18n.T(Tx.a_stupid_expression_on_face, t_He, t_has, t_his));
 
             obj_item_organ_brain brain = get_organ_by_type(typeof(obj_item_organ_brain)) as obj_item_organ_brain;
             if (brain != null && ai_controller == null)
             {
                 string npc_message = "";
                 if (HAS_TRAIT(brain, TRAIT_GHOSTROLE_ON_REVIVE) || HAS_TRAIT(this, TRAIT_GHOSTROLE_ON_REVIVE))
-                    npc_message = I18n.T("Soul is pending...");
+                    npc_message = I18n.T(Tx.soul_is_pending);
                 else if (!Dm.truthy(key))
-                    npc_message = I18n.T("[] [] totally catatonic. The stresses of life in deep-space must have been too much for []. Any recovery is unlikely.", t_He, t_is, t_him);
+                    npc_message = I18n.T(Tx.totally_catatonic_the_stresses_of_life_i, t_He, t_is, t_him);
                 else if (!Dm.truthy(client))
-                    npc_message = I18n.T("[] [] a blank, absent-minded stare and appears completely unresponsive to anything. [] may snap out of it soon.", t_He, t_has, t_He);
+                    npc_message = I18n.T(Tx.a_blank_absent_minded_stare_and_appears, t_He, t_has, t_He);
                 if (Dm.truthy(npc_message))
                 {
                     // give some space since this is usually near the end
@@ -348,28 +349,28 @@ public partial class mob_living_carbon : mob_living
             // give some space since this is even more usually near the end
             ADD_NEWLINE_IF_NECESSARY(dot);
             if (scar_severity <= 4)
-                Dm.append(ref dot, span_tinynoticeital(I18n.T("[] [] visible scarring, you can look again to take a closer look...", t_He, t_has)));
+                Dm.append(ref dot, span_tinynoticeital(I18n.T(Tx.visible_scarring_you_can_look_again_to, t_He, t_has)));
             else if (scar_severity >= 5 && scar_severity <= 8)
-                Dm.append(ref dot, span_smallnoticeital(I18n.T("[] [] several bad scars, you can look again to take a closer look...", t_He, t_has)));
+                Dm.append(ref dot, span_smallnoticeital(I18n.T(Tx.several_bad_scars_you_can_look_again, t_He, t_has)));
             else if (scar_severity >= 9 && scar_severity <= 11)
-                Dm.append(ref dot, span_notice(I18n.T("<i>[] [] significantly disfiguring scarring, you can look again to take a closer look...</i>", t_He, t_has)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.significantly_disfiguring_scarring_you_c, t_He, t_has)));
             else if (scar_severity >= 12)
-                Dm.append(ref dot, span_notice(I18n.T("<b><i>[] [] just absolutely fucked up, you can look again to take a closer look...</i></b>", t_He, t_is)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.just_absolutely_fucked_up_you_can_look, t_He, t_is)));
         }
 
         if (HAS_TRAIT(this, TRAIT_HUSK))
         {
             if (HAS_TRAIT_FROM(this, TRAIT_HUSK, Dm.initial(typeof(datum_status_effect_zombie), (datum_status_effect_zombie p) => p.id)))
-                Dm.append(ref dot, span_warning(I18n.T("[] skin has rotted into a sickly green color.", t_His))); // future todo: lizards don't have skin, they have scales
+                Dm.append(ref dot, span_warning(I18n.T(Tx.skin_has_rotted_into_a_sickly_green, t_His))); // future todo: lizards don't have skin, they have scales
             else
-                Dm.append(ref dot, span_warning(I18n.T("This body has been reduced to a grotesque husk.")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.this_body_has_been_reduced_to_a)));
         }
         if (HAS_MIND_TRAIT(user, TRAIT_MORBID))
         {
             if (HAS_TRAIT(this, TRAIT_DISSECTED))
-                Dm.append(ref dot, span_notice(I18n.T("[] appear[] to have been dissected. Useless for examination... <b><i>for now.</i></b>", t_He, p_s())));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.appear_to_have_been_dissected_useless_fo, t_He, p_s())));
             if (HAS_TRAIT(this, TRAIT_SURGICALLY_ANALYZED))
-                Dm.append(ref dot, span_notice(I18n.T("A skilled hand has mapped this one's internal intricacies. It will be far easier to perform future experimentations upon []. <b><i>Exquisite.</i></b>", user.p_them())));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.a_skilled_hand_has_mapped_this_ones, user.p_them())));
         }
         if (isliving(user) && HAS_MIND_TRAIT(user, TRAIT_EXAMINE_FITNESS))
             Dm.append(ref dot, await compare_fitness(living_user));
@@ -381,7 +382,7 @@ public partial class mob_living_carbon : mob_living
         if (isobserver(user))
         {
             ADD_NEWLINE_IF_NECESSARY(dot);
-            Dm.append(ref dot, I18n.T("<b>Quirks:</b> []", get_quirk_string(FALSE, CAT_QUIRK_ALL)));
+            Dm.append(ref dot, I18n.T(Tx.quirks, get_quirk_string(FALSE, CAT_QUIRK_ALL)));
         }
 
         if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_EXAMINE]))
@@ -450,13 +451,13 @@ public partial class mob_living_carbon : mob_living
         //This checks to see if the body is revivable
         obj_item_organ brain = get_organ_by_type(typeof(obj_item_organ_brain)) as obj_item_organ;
         if ((brain != null && HAS_TRAIT(brain, TRAIT_GHOSTROLE_ON_REVIVE)) || HAS_TRAIT(this, TRAIT_GHOSTROLE_ON_REVIVE))
-            return span_deadsay(I18n.T("[] [] limp and unresponsive; there are no signs of life, but another soul may take [] place...", t_He, t_is, t_his));
+            return span_deadsay(I18n.T(Tx.limp_and_unresponsive_there_are_no_signs, t_He, t_is, t_his));
         bool client_like = Dm.truthy(client) || HAS_TRAIT(this, TRAIT_MIND_TEMPORARILY_GONE);
         bool valid_ghost = Dm.truthy(ghost?.can_reenter_corpse) && Dm.truthy(ghost?.client);
         bool valid_soul = brain != null || !HAS_TRAIT(this, TRAIT_FAKE_SOULLESS);
         if ((brain != null && client_like) || (valid_ghost && valid_soul))
-            return span_deadsay(I18n.T("[] [] limp and unresponsive; there are no signs of life...", t_He, t_is));
-        return span_deadsay(I18n.T("[] [] limp and unresponsive; there are no signs of life and [] soul has departed...", t_He, t_is, t_his));
+            return span_deadsay(I18n.T(Tx.limp_and_unresponsive_there_are_no_signs_2, t_He, t_is));
+        return span_deadsay(I18n.T(Tx.limp_and_unresponsive_there_are_no_signs_3, t_He, t_is, t_his));
     }
 
     /// Returns a list of "damtype" => damage description based off of which bodypart description is most common
@@ -505,28 +506,28 @@ public partial class mob_living_carbon : mob_living
         {
             if (Dm.truthy(Dm.bitand(held_thing.item_flags, Dm.bitor(ABSTRACT, HAND_ITEM))) || HAS_TRAIT(held_thing, TRAIT_EXAMINE_SKIP))
                 continue;
-            Dm.append(ref dot, I18n.T("[] [] holding [] in [] [].", t_He, t_is, held_thing.examine_title(user), t_his, get_held_index_name(get_held_index_of_item(held_thing))));
+            Dm.append(ref dot, I18n.T(Tx.holding_in, t_He, t_is, held_thing.examine_title(user), t_his, get_held_index_name(get_held_index_of_item(held_thing))));
         }
         foreach (obj_item_bodypart_arm part in Dm.each<obj_item_bodypart_arm>(get_bodyparts()))
         {
             if (!Dm.truthy(Dm.bitand(part.bodypart_flags, BODYPART_PSEUDOPART)))
                 continue;
             obj_item corresponding_item = (get_item_for_held_index(part.held_index) as obj_item) ?? part;
-            Dm.append(ref dot, I18n.T("[] [] a [] in place of [] [].", t_He, t_has, corresponding_item.examine_title(user), t_his, Dm.initial(part, (obj_item_bodypart_arm p) => p.plaintext_zone)));
+            Dm.append(ref dot, I18n.T(Tx.a_in_place_of, t_He, t_has, corresponding_item.examine_title(user), t_his, Dm.initial(part, (obj_item_bodypart_arm p) => p.plaintext_zone)));
         }
         //handcuffed?
         if (Dm.truthy(handcuffed))
         {
             string cables_or_cuffs = handcuffed is obj_item_restraints_handcuffs_cable ? "restrained with cable" : "handcuffed";
-            Dm.append(ref dot, span_warning(I18n.T("[] [] [] []!", t_He, t_is, icon2html(handcuffed, user), cables_or_cuffs)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.text_6, t_He, t_is, icon2html(handcuffed, user), cables_or_cuffs)));
         }
         //eyes
         if (!Dm.truthy(Dm.bitand(obscured_slots, HIDEEYES)))
         {
             if (HAS_TRAIT(this, TRAIT_UNNATURAL_RED_GLOWY_EYES))
-                Dm.append(ref dot, span_warning(I18n.T("<B>[] eyes are glowing with an unnatural red aura!</B>", t_His)));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.eyes_are_glowing_with_an_unnatural_red, t_His)));
             else if (HAS_TRAIT(this, TRAIT_BLOODSHOT_EYES))
-                Dm.append(ref dot, span_warning(I18n.T("<B>[] eyes are bloodshot!</B>", t_His)));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.eyes_are_bloodshot, t_His)));
         }
         return dot;
     }
@@ -555,73 +556,73 @@ public partial class mob_living_carbon_human : mob_living_carbon
             {
                 DmList accessories = undershirt.list_accessories_with_icon(user) as DmList;
                 if (Dm.truthy(Dm.length(accessories)))
-                    accessory_message = I18n.T(" with [] attached", english_list(accessories));
+                    accessory_message = I18n.T(Tx.with_attached, english_list(accessories));
             }
 
-            Dm.append(ref dot, I18n.T("[] [] wearing [][].", t_He, t_is, w_uniform.examine_title(user), accessory_message));
+            Dm.append(ref dot, I18n.T(Tx.wearing, t_He, t_is, w_uniform.examine_title(user), accessory_message));
         }
         //head
         if (Dm.truthy(head) && !Dm.truthy(Dm.bitand(obscured_slots, HIDEHEADGEAR)) && !HAS_TRAIT(head, TRAIT_EXAMINE_SKIP))
-            Dm.append(ref dot, I18n.T("[] [] wearing [] on [] head.", t_He, t_is, head.examine_title(user), t_his));
+            Dm.append(ref dot, I18n.T(Tx.wearing_on_head, t_He, t_is, head.examine_title(user), t_his));
         //mask
         if (Dm.truthy(wear_mask) && !Dm.truthy(Dm.bitand(obscured_slots, HIDEMASK)) && !HAS_TRAIT(wear_mask, TRAIT_EXAMINE_SKIP))
-            Dm.append(ref dot, I18n.T("[] [] [] on [] face.", t_He, t_has, wear_mask.examine_title(user), t_his));
+            Dm.append(ref dot, I18n.T(Tx.on_face, t_He, t_has, wear_mask.examine_title(user), t_his));
         //neck
         if (Dm.truthy(wear_neck) && !Dm.truthy(Dm.bitand(obscured_slots, HIDENECK)) && !HAS_TRAIT(wear_neck, TRAIT_EXAMINE_SKIP))
-            Dm.append(ref dot, I18n.T("[] [] wearing [] around [] neck.", t_He, t_is, wear_neck.examine_title(user), t_his));
+            Dm.append(ref dot, I18n.T(Tx.wearing_around_neck, t_He, t_is, wear_neck.examine_title(user), t_his));
         //eyes
         if (!Dm.truthy(Dm.bitand(obscured_slots, HIDEEYES)))
         {
             if (Dm.truthy(glasses) && !HAS_TRAIT(glasses, TRAIT_EXAMINE_SKIP))
-                Dm.append(ref dot, I18n.T("[] [] [] covering [] eyes.", t_He, t_has, glasses.examine_title(user), t_his));
+                Dm.append(ref dot, I18n.T(Tx.covering_eyes, t_He, t_has, glasses.examine_title(user), t_his));
             else if (HAS_TRAIT(this, TRAIT_UNNATURAL_RED_GLOWY_EYES))
-                Dm.append(ref dot, span_warning(I18n.T("<B>[] eyes are glowing with an unnatural red aura!</B>", t_His)));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.eyes_are_glowing_with_an_unnatural_red, t_His)));
             else if (HAS_TRAIT(this, TRAIT_BLOODSHOT_EYES))
-                Dm.append(ref dot, span_warning(I18n.T("<B>[] eyes are bloodshot!</B>", t_His)));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.eyes_are_bloodshot, t_His)));
         }
         //ears
         if (Dm.truthy(ears) && !Dm.truthy(Dm.bitand(obscured_slots, HIDEEARS)) && !HAS_TRAIT(ears, TRAIT_EXAMINE_SKIP))
-            Dm.append(ref dot, I18n.T("[] [] [] on [] ears.", t_He, t_has, ears.examine_title(user), t_his));
+            Dm.append(ref dot, I18n.T(Tx.on_ears, t_He, t_has, ears.examine_title(user), t_his));
         //suit/armor
         if (Dm.truthy(wear_suit) && !HAS_TRAIT(wear_suit, TRAIT_EXAMINE_SKIP))
         {
-            Dm.append(ref dot, I18n.T("[] [] wearing [].", t_He, t_is, wear_suit.examine_title(user)));
+            Dm.append(ref dot, I18n.T(Tx.wearing_2, t_He, t_is, wear_suit.examine_title(user)));
             //suit/armor storage
             if (Dm.truthy(s_store) && !Dm.truthy(Dm.bitand(obscured_slots, HIDESUITSTORAGE)) && !HAS_TRAIT(s_store, TRAIT_EXAMINE_SKIP))
-                Dm.append(ref dot, I18n.T("[] [] carrying [] on [] [].", t_He, t_is, s_store.examine_title(user), t_his, wear_suit.name));
+                Dm.append(ref dot, I18n.T(Tx.carrying_on, t_He, t_is, s_store.examine_title(user), t_his, wear_suit.name));
         }
         //back
         if (Dm.truthy(back) && !HAS_TRAIT(back, TRAIT_EXAMINE_SKIP))
-            Dm.append(ref dot, I18n.T("[] [] [] on [] back.", t_He, t_has, back.examine_title(user), t_his));
+            Dm.append(ref dot, I18n.T(Tx.on_back, t_He, t_has, back.examine_title(user), t_his));
         //ID
         if (Dm.truthy(wear_id) && !HAS_TRAIT(wear_id, TRAIT_EXAMINE_SKIP))
         {
             obj_item_card_id id = wear_id.GetID() as obj_item_card_id;
             if (id != null && get_dist(user, this) <= ID_EXAMINE_DISTANCE)
             {
-                string id_href = I18n.T("<a href='byond://?src=[];see_id=1;id_ref=[];id_name=[];examine_time=[]'>[]</a>", REF(this), REF(id), id.registered_name, world.time, wear_id.examine_title(user));
-                Dm.append(ref dot, I18n.T("[] [] wearing [].", t_He, t_is, id_href));
+                string id_href = I18n.T(Tx.text_7, REF(this), REF(id), id.registered_name, world.time, wear_id.examine_title(user));
+                Dm.append(ref dot, I18n.T(Tx.wearing_2, t_He, t_is, id_href));
             }
             else
-                Dm.append(ref dot, I18n.T("[] [] wearing [].", t_He, t_is, wear_id.examine_title(user)));
+                Dm.append(ref dot, I18n.T(Tx.wearing_2, t_He, t_is, wear_id.examine_title(user)));
         }
         //Hands
         foreach (obj_item held_thing in Dm.each<obj_item>(held_items))
         {
             if (Dm.truthy(Dm.bitand(held_thing.item_flags, Dm.bitor(ABSTRACT, HAND_ITEM))) || HAS_TRAIT(held_thing, TRAIT_EXAMINE_SKIP))
                 continue;
-            Dm.append(ref dot, I18n.T("[] [] holding [] in [] [].", t_He, t_is, held_thing.examine_title(user), t_his, get_held_index_name(get_held_index_of_item(held_thing))));
+            Dm.append(ref dot, I18n.T(Tx.holding_in, t_He, t_is, held_thing.examine_title(user), t_his, get_held_index_name(get_held_index_of_item(held_thing))));
         }
         foreach (obj_item_bodypart_arm part in Dm.each<obj_item_bodypart_arm>(get_bodyparts()))
         {
             if (!Dm.truthy(Dm.bitand(part.bodypart_flags, BODYPART_PSEUDOPART)))
                 continue;
             obj_item corresponding_item = (get_item_for_held_index(part.held_index) as obj_item) ?? part;
-            Dm.append(ref dot, I18n.T("[] [] [] in place of [] [].", t_He, t_has, corresponding_item.examine_title(user), t_his, Dm.initial(part, (obj_item_bodypart_arm p) => p.plaintext_zone)));
+            Dm.append(ref dot, I18n.T(Tx.in_place_of, t_He, t_has, corresponding_item.examine_title(user), t_his, Dm.initial(part, (obj_item_bodypart_arm p) => p.plaintext_zone)));
         }
         //gloves
         if (Dm.truthy(gloves) && !Dm.truthy(Dm.bitand(obscured_slots, HIDEGLOVES)) && !HAS_TRAIT(gloves, TRAIT_EXAMINE_SKIP))
-            Dm.append(ref dot, I18n.T("[] [] [] on [] hands.", t_He, t_has, gloves.examine_title(user), t_his));
+            Dm.append(ref dot, I18n.T(Tx.on_hands, t_He, t_has, gloves.examine_title(user), t_his));
         else if (Dm.truthy(GET_ATOM_BLOOD_DECAL_LENGTH(this)) && Dm.truthy(num_hands))
         {
             DmList blood_stains = GET_ATOM_BLOOD_DECALS(this);
@@ -629,22 +630,22 @@ public partial class mob_living_carbon_human : mob_living_carbon
             object blood_descriptior = "blood";
             if (blood_type != null)
                 blood_descriptior = LOWER_TEXT(blood_type.get_blood_name());
-            Dm.append(ref dot, span_warning(I18n.T("[] [] [][]-stained hand[]!", t_He, t_has, num_hands > 1 ? "" : "a ", blood_descriptior, num_hands > 1 ? "s" : "")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.stained_hand, t_He, t_has, num_hands > 1 ? "" : "a ", blood_descriptior, num_hands > 1 ? "s" : "")));
         }
         else if (Dm.truthy(blood_in_hands) && Dm.truthy(num_hands))
-            Dm.append(ref dot, span_warning(I18n.T("[] [] []blood-stained hand[]!", t_He, t_has, num_hands > 1 ? "" : "a ", num_hands > 1 ? "s" : "")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.blood_stained_hand, t_He, t_has, num_hands > 1 ? "" : "a ", num_hands > 1 ? "s" : "")));
         //handcuffed?
         if (Dm.truthy(handcuffed))
         {
             string cables_or_cuffs = handcuffed is obj_item_restraints_handcuffs_cable ? "restrained with cable" : "handcuffed";
-            Dm.append(ref dot, span_warning(I18n.T("[] [] [] []!", t_He, t_is, icon2html(handcuffed, user), cables_or_cuffs)));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.text_6, t_He, t_is, icon2html(handcuffed, user), cables_or_cuffs)));
         }
         //belt
         if (Dm.truthy(belt) && !Dm.truthy(Dm.bitand(obscured_slots, HIDEBELT)) && !HAS_TRAIT(belt, TRAIT_EXAMINE_SKIP))
-            Dm.append(ref dot, I18n.T("[] [] [] about [] waist.", t_He, t_has, belt.examine_title(user), t_his));
+            Dm.append(ref dot, I18n.T(Tx.about_waist, t_He, t_has, belt.examine_title(user), t_his));
         //shoes
         if (Dm.truthy(shoes) && !Dm.truthy(Dm.bitand(obscured_slots, HIDESHOES)) && !HAS_TRAIT(shoes, TRAIT_EXAMINE_SKIP))
-            Dm.append(ref dot, I18n.T("[] [] wearing [] on [] feet.", t_He, t_is, shoes.examine_title(user), t_his));
+            Dm.append(ref dot, I18n.T(Tx.wearing_on_feet, t_He, t_is, shoes.examine_title(user), t_his));
         return dot;
     }
 }
@@ -675,23 +676,23 @@ public partial class mob_living_carbon_human : mob_living_carbon
             datum_record_crew target_record = find_record(perpname) as datum_record_crew;
             if (target_record != null)
             {
-                Dm.append(ref dot, I18n.T("Rank: []", target_record.rank));
-                Dm.append(ref dot, I18n.T("<a href='byond://?src=[];hud=1;photo_front=1;examine_time=[]'>\\[Front photo\\]</a><a href='byond://?src=[];hud=1;photo_side=1;examine_time=[]'>\\[Side photo\\]</a>", REF(this), world.time, REF(this), world.time));
+                Dm.append(ref dot, I18n.T(Tx.rank, target_record.rank));
+                Dm.append(ref dot, I18n.T(Tx.front_photo_side_photo, REF(this), world.time, REF(this), world.time));
             }
             if (HAS_TRAIT(user, TRAIT_MEDICAL_HUD) && HAS_TRAIT(user, TRAIT_SECURITY_HUD))
             {
-                title = separator_hr(I18n.T("Medical & Security Analysis"));
+                title = separator_hr(I18n.T(Tx.medical_security_analysis));
                 Dm.append(ref dot, get_medhud_examine_info(user, target_record));
                 Dm.append(ref dot, get_sechud_examine_info(user, target_record));
             }
             else if (HAS_TRAIT(user, TRAIT_MEDICAL_HUD))
             {
-                title = separator_hr(I18n.T("Medical Analysis"));
+                title = separator_hr(I18n.T(Tx.medical_analysis));
                 Dm.append(ref dot, get_medhud_examine_info(user, target_record));
             }
             else if (HAS_TRAIT(user, TRAIT_SECURITY_HUD))
             {
-                title = separator_hr(I18n.T("Security Analysis"));
+                title = separator_hr(I18n.T(Tx.security_analysis));
                 Dm.append(ref dot, get_sechud_examine_info(user, target_record));
             }
         }
@@ -720,21 +721,21 @@ public partial class mob_living_carbon : mob_living
         }
         if (Dm.truthy(Dm.length(cybers)))
         {
-            Dm.append(ref dot, I18n.T("<span class='notice ml-1'>Detected cybernetic modifications:</span>"));
-            Dm.append(ref dot, I18n.T("<span class='notice ml-2'>[]</span>", english_list(cybers, and_text: ", and")));
+            Dm.append(ref dot, I18n.T(Tx.detected_cybernetic_modifications));
+            Dm.append(ref dot, I18n.T(Tx.text_8, english_list(cybers, and_text: ", and")));
         }
         if (target_record != null)
         {
-            Dm.append(ref dot, I18n.T("<a href='byond://?src=[];hud=m;physical_status=1;examine_time=[]'>\\[[]\\]</a>", REF(this), world.time, target_record.physical_status));
-            Dm.append(ref dot, I18n.T("<a href='byond://?src=[];hud=m;mental_status=1;examine_time=[]'>\\[[]\\]</a>", REF(this), world.time, target_record.mental_status));
+            Dm.append(ref dot, I18n.T(Tx.text_9, REF(this), world.time, target_record.physical_status));
+            Dm.append(ref dot, I18n.T(Tx.text_10, REF(this), world.time, target_record.mental_status));
         }
         else
         {
-            Dm.append(ref dot, I18n.T("\\[Record Missing\\]"));
-            Dm.append(ref dot, I18n.T("\\[Record Missing\\]"));
+            Dm.append(ref dot, I18n.T(Tx.record_missing));
+            Dm.append(ref dot, I18n.T(Tx.record_missing));
         }
-        Dm.append(ref dot, I18n.T("<a href='byond://?src=[];hud=m;evaluation=1;examine_time=[]'>\\[Medical evaluation\\]</a>", REF(this), world.time));
-        Dm.append(ref dot, I18n.T("<a href='byond://?src=[];hud=m;quirk=1;examine_time=[]'>\\[See quirks\\]</a>", REF(this), world.time));
+        Dm.append(ref dot, I18n.T(Tx.medical_evaluation, REF(this), world.time));
+        Dm.append(ref dot, I18n.T(Tx.see_quirks, REF(this), world.time));
         return dot;
     }
 
@@ -745,7 +746,7 @@ public partial class mob_living_carbon : mob_living
         DmList dot = Dm.list();
 
         object wanted_status = WANTED_NONE;
-        object security_note = I18n.T("None.");
+        object security_note = I18n.T(Tx.none);
 
         if (target_record != null)
         {
@@ -754,13 +755,13 @@ public partial class mob_living_carbon : mob_living
                 security_note = target_record.security_note;
         }
         if (ishuman(user))
-            Dm.append(ref dot, I18n.T("Criminal status: <a href='byond://?src=[];hud=s;status=1;examine_time=[]'>\\[[]\\]</a>", REF(this), world.time, wanted_status));
+            Dm.append(ref dot, I18n.T(Tx.criminal_status, REF(this), world.time, wanted_status));
         else
-            Dm.append(ref dot, I18n.T("Criminal status: []", wanted_status));
-        Dm.append(ref dot, I18n.T("Important Notes: []", security_note));
-        Dm.append(ref dot, I18n.T("Security record: <a href='byond://?src=[];hud=s;view=1;examine_time=[]'>\\[View\\]</a>", REF(this), world.time));
+            Dm.append(ref dot, I18n.T(Tx.criminal_status_2, wanted_status));
+        Dm.append(ref dot, I18n.T(Tx.important_notes, security_note));
+        Dm.append(ref dot, I18n.T(Tx.security_record_view, REF(this), world.time));
         if (ishuman(user))
-            Dm.append(ref dot, I18n.T("<a href='byond://?src=[];hud=s;add_citation=1;examine_time=[]'>\\[Add citation\\]</a><a href='byond://?src=[];hud=s;add_crime=1;examine_time=[]'>\\[Add crime\\]</a><a href='byond://?src=[];hud=s;add_note=1;examine_time=[]'>\\[Add note\\]</a>",
+            Dm.append(ref dot, I18n.T(Tx.add_citation_add_crime_add_note,
                 REF(this), world.time, REF(this), world.time, REF(this), world.time));
         return dot;
     }
@@ -777,7 +778,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (w_uniform is obj_item_clothing_under undershirt && !Dm.truthy(Dm.bitand(obscured_slots, HIDEJUMPSUIT)) && !HAS_TRAIT(w_uniform, TRAIT_EXAMINE_SKIP))
         {
             if (undershirt.has_sensor == BROKEN_SENSORS)
-                Dm.append(ref dot, Dm.list(span_notice(I18n.T("\\The []'s medical sensors are sparking.", undershirt))));
+                Dm.append(ref dot, Dm.list(span_notice(I18n.T(Tx.s_medical_sensors_are_sparking, undershirt))));
         }
 
         if ((HAS_TRAIT(this, TRAIT_UNKNOWN_APPEARANCE) || HAS_TRAIT(this, TRAIT_INVISIBLE_MAN)) && !isobserver(user))
@@ -812,7 +813,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
             // but you can't see ex. cybernetic legs through clothes
             if (Dm.eq(part.bodyshape, expected_part == null ? null : Dm.initial(expected_part, (obj_item_bodypart p) => p.bodyshape)) && Dm.@in(part.body_zone, covered))
                 continue;
-            Dm.append(ref texts, span_notice(I18n.T("[] [] \\a [].", p_They(), p_have(), part)));
+            Dm.append(ref texts, span_notice(I18n.T(Tx.text_11, p_They(), p_have(), part)));
         }
 
         return texts;
@@ -840,6 +841,6 @@ public partial class mob_living_carbon_human : mob_living_carbon
         else if (years >= 101)
             age_text = "withering away";
 
-        return span_notice(I18n.T("[] appear[] to be [].", p_They(), p_s(), age_text));
+        return span_notice(I18n.T(Tx.appear_to_be, p_They(), p_s(), age_text));
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_experiments;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,12 +103,12 @@ public partial class datum_experiment_scanning_people_skillchip : datum_experime
         obj_item_organ_brain scanned_brain = check.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
         if (scanned_brain == null)
         {
-            await experiment_handler.announce_message(I18n.T("Subject is brainless!"));
+            await experiment_handler.announce_message(I18n.T(Tx.subject_is_brainless));
             return FALSE;
         }
         if (Dm.eq(scanned_brain.get_used_skillchip_slots(), 0))
         {
-            await experiment_handler.announce_message(I18n.T("No skill chips found!"));
+            await experiment_handler.announce_message(I18n.T(Tx.no_skill_chips_found));
             return FALSE;
         }
         return TRUE;

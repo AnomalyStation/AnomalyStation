@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_knowledge_sacrifice_knowledge_reroll_targets;
 
 namespace Anomaly.Core.Tg;
 
@@ -25,7 +26,7 @@ public partial class datum_heretic_knowledge_reroll_targets : datum_heretic_know
         // if you don't have a heart to track the targets in the first place.
         if (!Dm.eq(heretic_datum.has_living_heart(), HERETIC_HAS_LIVING_HEART))
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, no living heart!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_living_heart));
             return DmTask<object>.FromResult(FALSE);
         }
 
@@ -45,7 +46,7 @@ public partial class datum_heretic_knowledge_reroll_targets : datum_heretic_know
 
         if (!Dm.truthy(target_finder.obtain_targets(user, heretic_datum: heretic_datum)))
         {
-            loc.balloon_alert(user, I18n.T("ritual failed, no targets found!"));
+            loc.balloon_alert(user, I18n.T(Tx.ritual_failed_no_targets_found));
             return DmTask<object>.FromResult(FALSE);
         }
 

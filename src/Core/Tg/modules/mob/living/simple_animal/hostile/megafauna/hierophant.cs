@@ -7,6 +7,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_simple_animal_hostile_megafauna_hierophant;
 
 namespace Anomaly.Core.Tg;
 
@@ -179,7 +180,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_hierophant : mob
         update_cooldowns(Dm.list(Dm.kv(COOLDOWN_UPDATE_SET_RANGED, max(0.5f * SECONDS, major_attack_cooldown - anger_modifier * 0.75f))));
         if (health < maxHealth * 0.5f && Dm.num(blink_counter) > 1)
         {
-            visible_message(span_hierophant(I18n.T("\"Mx ampp rsx iwgeti.\"")));
+            visible_message(span_hierophant(I18n.T(Tx.mx_ampp_rsx_iwgeti)));
             object oldcolor = color;
             animate(this, Dm.named("color", "#660099"), Dm.named("time", 6));
             await sleep(6); // SLEEP_CHECK_DEATH(6, src)
@@ -212,7 +213,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_hierophant : mob
     public virtual async DmTask cross_blast_spam(object blink_counter = null, object target_slowness = null, object cross_counter = null)
     {
         update_cooldowns(Dm.list(Dm.kv(COOLDOWN_UPDATE_SET_RANGED, max(0.5f * SECONDS, major_attack_cooldown - anger_modifier * 0.75f))));
-        visible_message(span_hierophant(I18n.T("\"Piezi mx rsalivi xs vyr.\"")));
+        visible_message(span_hierophant(I18n.T(Tx.piezi_mx_rsalivi_xs_vyr)));
         blinking = TRUE;
         object oldcolor = color;
         animate(this, Dm.named("color", "#660099"), Dm.named("time", 6));
@@ -242,7 +243,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_hierophant : mob
     public virtual async DmTask chaser_swarm(object blink_counter = null, object target_slowness = null, object cross_counter = null)
     {
         update_cooldowns(Dm.list(Dm.kv(COOLDOWN_UPDATE_SET_RANGED, max(0.5f * SECONDS, major_attack_cooldown - anger_modifier * 0.75f))));
-        visible_message(span_hierophant(I18n.T("\"Mx gerrsx lmhi.\"")));
+        visible_message(span_hierophant(I18n.T(Tx.mx_gerrsx_lmhi)));
         blinking = TRUE;
         object oldcolor = color;
         animate(this, Dm.named("color", "#660099"), Dm.named("time", 6));
@@ -389,7 +390,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_hierophant : mob
         await sleep(1); // SLEEP_CHECK_DEATH(1, src)
         if (QDELETED(this) || stat == DEAD)
             return;
-        visible_message(span_hierophant_warning(I18n.T("[] fades out!", this)));
+        visible_message(span_hierophant_warning(I18n.T(Tx.fades_out, this)));
         ADD_TRAIT(this, TRAIT_UNDENSE, VANISHING_TRAIT);
         await sleep(2); // SLEEP_CHECK_DEATH(2, src)
         if (QDELETED(this) || stat == DEAD)
@@ -403,7 +404,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_hierophant : mob
         if (QDELETED(this) || stat == DEAD)
             return;
         REMOVE_TRAIT(this, TRAIT_UNDENSE, VANISHING_TRAIT);
-        visible_message(span_hierophant_warning(I18n.T("[] fades in!", this)));
+        visible_message(span_hierophant_warning(I18n.T(Tx.fades_in, this)));
         await sleep(1); //at this point the blasts we made detonate // SLEEP_CHECK_DEATH(1, src)
         if (QDELETED(this) || stat == DEAD)
             return;
@@ -457,14 +458,14 @@ public partial class mob_living_simple_animal_hostile_megafauna_hierophant : mob
         if (beacon == null || client != null)
             return;
         sitting_at_center = TRUE;
-        visible_message(span_hierophant_warning(I18n.T("\"Vixyvrmrk xs fewi...\"")));
+        visible_message(span_hierophant_warning(I18n.T(Tx.vixyvrmrk_xs_fewi)));
         await blink(null, beacon);
         await adjust_brute_loss(min((health - maxHealth) * 0.5f, -250)); //heal for 50% of our missing health, minimum 10% of maximum health
         wander = FALSE;
         if (health > maxHealth * 0.9f)
-            visible_message(span_hierophant(I18n.T("\"Vitemvw gsqtpixi. Stivexmrk ex qebmqyq ijjmgmirgc.\"")));
+            visible_message(span_hierophant(I18n.T(Tx.vitemvw_gsqtpixi_stivexmrk_ex_qebmqyq_ij)));
         else
-            visible_message(span_hierophant(I18n.T("\"Vitemvw gsqtpixi. Stivexmsrep ijjmgmirgc gsqtvsqmwih.\"")));
+            visible_message(span_hierophant(I18n.T(Tx.vitemvw_gsqtpixi_stivexmsrep_ijjmgmirgc)));
     }
 
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:437
@@ -475,8 +476,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_hierophant : mob
 
         await set_stat(DEAD);
         blinking = TRUE; //we do a fancy animation, release a huge burst(), and leave our staff.
-        visible_message(span_hierophant(I18n.T("\"Mrmxmexmrk wipj-hiwxvygx wiuyirgi...\"")));
-        visible_message(span_hierophant_warning(I18n.T("[] shrinks, releasing a massive burst of energy!", this)));
+        visible_message(span_hierophant(I18n.T(Tx.mrmxmexmrk_wipj_hiwxvygx_wiuyirgi)));
+        visible_message(span_hierophant_warning(I18n.T(Tx.shrinks_releasing_a_massive_burst_of_ene, this)));
         Waiting.Detach(hierophant_burst(null, get_turf(this), 10)); // INVOKE_ASYNC(GLOBAL_PROC, ...)
         await set_stat(STABLE); // deathgasp won't run if dead, stupid
         await base.death(gibbed, __extra);
@@ -486,8 +487,8 @@ public partial class mob_living_simple_animal_hostile_megafauna_hierophant : mob
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:449
     public override void celebrate_kill(mob_living L = null)
     {
-        visible_message(span_hierophant_warning(I18n.T("\"[]\"", pick(kill_phrases))));
-        visible_message(span_hierophant_warning(I18n.T("[] absorbs []'s life force!", this, L)), span_userdanger(I18n.T("You absorb []'s life force, restoring your health!", L)));
+        visible_message(span_hierophant_warning(I18n.T(Tx.text, pick(kill_phrases))));
+        visible_message(span_hierophant_warning(I18n.T(Tx.absorbs_s_life_force, this, L)), span_userdanger(I18n.T(Tx.you_absorb_s_life_force_restoring_your, L)));
     }
 
     // tg: code/modules/mob/living/simple_animal/hostile/megafauna/hierophant.dm:453
@@ -506,7 +507,7 @@ public partial class mob_living_simple_animal_hostile_megafauna_hierophant : mob
         object dot = GiveTarget__d0(new_target);
         if (Dm.truthy(dot) && target != null && !targets_the_same)
         {
-            visible_message(span_hierophant_warning(I18n.T("\"[]\"", pick(target_phrases))));
+            visible_message(span_hierophant_warning(I18n.T(Tx.text, pick(target_phrases))));
             obj_effect_hierophant beacon = spawned_beacon_ref?.resolve() as obj_effect_hierophant;
             if (beacon != null && loc == beacon.loc && Dm.truthy(sitting_at_center))
                 arena_trap(this);
@@ -855,10 +856,10 @@ public partial class obj_effect_temp_visual_hierophant_blast_damaging : obj_effe
             if (L.client != null)
                 flash_color(L.client, "#660099", 1);
             playsound(L, Dm.resource("sound/items/weapons/sear.ogg"), 50, TRUE, -4);
-            to_chat(L, span_userdanger(I18n.T("You're struck by a []!", name)));
+            to_chat(L, span_userdanger(I18n.T(Tx.youre_struck_by_a, name)));
             object limb_to_hit = L.get_bodypart(L.get_random_valid_zone(even_weights: TRUE) as string);
             // tg passes its "penetrated" text one slot late, into silent, so the check is silent and the text is lost; kept.
-            object armor = L.run_armor_check(limb_to_hit, MELEE, I18n.T("Your armor absorbs []!", this), I18n.T("Your armor blocks part of []!", this), FALSE, 50, TRUE);
+            object armor = L.run_armor_check(limb_to_hit, MELEE, I18n.T(Tx.your_armor_absorbs, this), I18n.T(Tx.your_armor_blocks_part_of, this), FALSE, 50, TRUE);
             await L.apply_damage(damage, BURN, limb_to_hit, Dm.num(armor), wound_bonus: CANT_WOUND);
             if (ishostile(L))
             {
@@ -887,7 +888,7 @@ public partial class obj_effect_temp_visual_hierophant_blast_damaging : obj_effe
                 mob_living occupant = O as mob_living;
                 if (Dm.truthy(friendly_fire_check) && Dm.truthy(caster?.faction_check_atom(occupant)))
                     continue;
-                to_chat(occupant, span_userdanger(I18n.T("Your [] is struck by a []!", M.name, name)));
+                to_chat(occupant, span_userdanger(I18n.T(Tx.your_is_struck_by_a, M.name, name)));
                 playsound(M, Dm.resource("sound/items/weapons/sear.ogg"), 50, TRUE, -4);
                 await M.take_damage(damage, BURN, 0, 0);
             }
@@ -921,17 +922,17 @@ public partial class obj_effect_hierophant : obj_effect
         obj_item_hierophant_club club = (obj_item_hierophant_club)tool;
         if (club.beacon != this)
         {
-            to_chat(user, span_hierophant_warning(I18n.T("You touch the beacon with the club, but nothing happens.")));
+            to_chat(user, span_hierophant_warning(I18n.T(Tx.you_touch_the_beacon_with_the_club)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You start removing your hierophant beacon...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_removing_your_hierophant_beaco)));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
             return ITEM_INTERACT_BLOCKING;
 
         playsound(this, Dm.resource("sound/effects/magic/blind.ogg"), 100, TRUE, -4);
         Dm.@new<obj_effect_temp_visual_hierophant_telegraph_teleport>(get_turf(this), user);
-        to_chat(user, span_hierophant_warning(I18n.T("You collect [], reattaching it to the club!", this)));
+        to_chat(user, span_hierophant_warning(I18n.T(Tx.you_collect_reattaching_it_to_the_club, this)));
         club.beacon = null;
         club.update_appearance(UPDATE_ICON_STATE);
         await user.update_mob_action_buttons();

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_dna_injector;
 
 namespace Anomaly.Core.Tg;
 
@@ -75,7 +76,7 @@ public partial class obj_item_dnainjector : obj_item
             return FALSE;
         if (target.stat == DEAD) //prevents dead people from having their DNA changed
         {
-            to_chat(user, span_notice(I18n.T("You can't modify []'s DNA while [] dead.", target, target.p_theyre())));
+            to_chat(user, span_notice(I18n.T(Tx.you_cant_modify_s_dna_while_dead, target, target.p_theyre())));
             return FALSE;
         }
         foreach (object removed_mutation in Dm.each(remove_mutations))
@@ -110,12 +111,12 @@ public partial class obj_item_dnainjector : obj_item
         mob target = target_mob;
         if (!ISADVANCEDTOOLUSER(user))
         {
-            to_chat(user, span_warning(I18n.T("You don't have the dexterity to do this!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_dont_have_the_dexterity_to_do)));
             return null;
         }
         if (Dm.truthy(used))
         {
-            to_chat(user, span_warning(I18n.T("This injector is used up!")));
+            to_chat(user, span_warning(I18n.T(Tx.this_injector_is_used_up)));
             return null;
         }
         if (target is mob_living_carbon_human humantarget)
@@ -127,21 +128,21 @@ public partial class obj_item_dnainjector : obj_item
 
         if (target != user)
         {
-            target.visible_message(span_danger(I18n.T("[] is trying to inject [] with []!", user, target, this)),
-                span_userdanger(I18n.T("[] is trying to inject you with []!", user, this)));
+            target.visible_message(span_danger(I18n.T(Tx.is_trying_to_inject_with, user, target, this)),
+                span_userdanger(I18n.T(Tx.is_trying_to_inject_you_with, user, this)));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target)) || Dm.truthy(used))
                 return null;
-            target.visible_message(span_danger(I18n.T("[] injects [] with the syringe with []!", user, target, this)),
-                span_userdanger(I18n.T("[] injects you with the syringe with []!", user, this)));
+            target.visible_message(span_danger(I18n.T(Tx.injects_with_the_syringe_with, user, target, this)),
+                span_userdanger(I18n.T(Tx.injects_you_with_the_syringe_with, user, this)));
         }
         else
-            to_chat(user, span_notice(I18n.T("You inject yourself with [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_inject_yourself_with, this)));
 
         log_combat(user, target, "injected", this);
 
         if (!Dm.truthy(await inject(target as mob_living_carbon, user))) //Now we actually do the heavy lifting.
         {
-            to_chat(user, span_notice(I18n.T("It appears that [] does not have compatible DNA.", target)));
+            to_chat(user, span_notice(I18n.T(Tx.it_appears_that_does_not_have_compatible, target)));
             return null;
         }
 

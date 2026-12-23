@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_fireaxe;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,11 +60,11 @@ public partial class obj_structure_fireaxecabinet : obj_structure
             obj_item_stack_sheet_glass glass_stack = (obj_item_stack_sheet_glass)tool;
             if (Dm.lt(glass_stack.get_amount(), 2))
             {
-                balloon_alert(user, I18n.T("need more glass!"));
+                balloon_alert(user, I18n.T(Tx.need_more_glass));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            balloon_alert(user, I18n.T("repairing"));
+            balloon_alert(user, I18n.T(Tx.repairing));
             if (!Dm.truthy(await glass_stack.use_tool(this, user, 2 * SECONDS, 2)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -87,7 +88,7 @@ public partial class obj_structure_fireaxecabinet : obj_structure
 
             if (HAS_TRAIT(tool, TRAIT_WIELDED))
             {
-                balloon_alert(user, I18n.T("unwield it!"));
+                balloon_alert(user, I18n.T(Tx.unwield_it));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -110,20 +111,20 @@ public partial class obj_structure_fireaxecabinet : obj_structure
 
         if (Dm.eq(atom_integrity, max_integrity))
         {
-            balloon_alert(user, I18n.T("already repaired!"));
+            balloon_alert(user, I18n.T(Tx.already_repaired));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(tool.tool_start_check(user, amount: 2)))
             return ITEM_INTERACT_BLOCKING;
 
-        balloon_alert(user, I18n.T("repairing..."));
+        balloon_alert(user, I18n.T(Tx.repairing_2));
         if (!Dm.truthy(await tool.use_tool(this, user, 4 * SECONDS, volume: 50, amount: 2)))
             return ITEM_INTERACT_BLOCKING;
 
         await repair_damage(max_integrity - Dm.num(get_integrity()));
         update_appearance();
-        balloon_alert(user, I18n.T("repaired"));
+        balloon_alert(user, I18n.T(Tx.repaired));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -286,11 +287,11 @@ public partial class obj_structure_fireaxecabinet : obj_structure
     // tg: code/game/objects/structures/fireaxe.dm:216
     public virtual async DmTask toggle_lock(mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("Resetting circuitry...")));
+        to_chat(user, span_notice(I18n.T(Tx.resetting_circuitry)));
         playsound(this, Dm.resource("sound/machines/locktoggle.ogg"), 50, TRUE);
         if (Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
         {
-            to_chat(user, span_notice(Dm.truthy(locked) ? I18n.T("You disable the locking modules.") : I18n.T("You re-enable the locking modules.")));
+            to_chat(user, span_notice(Dm.truthy(locked) ? I18n.T(Tx.you_disable_the_locking_modules) : I18n.T(Tx.you_re_enable_the_locking_modules)));
             locked = Dm.not(locked);
             update_appearance();
         }
@@ -301,7 +302,7 @@ public partial class obj_structure_fireaxecabinet : obj_structure
     {
         if (Dm.truthy(locked))
         {
-            balloon_alert(user, I18n.T("won't budge!"));
+            balloon_alert(user, I18n.T(Tx.wont_budge));
             return;
         }
         else

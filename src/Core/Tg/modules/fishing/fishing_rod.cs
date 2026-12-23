@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_fishing_fishing_rod;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,8 +60,8 @@ public partial class obj_item_fishing_rod : obj_item
         if (this == held_item)
         {
             if (currently_hooked != null)
-                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Reel in");
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Modify");
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.reel_in);
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.modify);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -73,9 +74,9 @@ public partial class obj_item_fishing_rod : obj_item
         object gone_fishing = GLOB.fishing_challenges_by_user[user];
         if (currently_hooked != null || Dm.truthy(gone_fishing))
         {
-            context[SCREENTIP_CONTEXT_LMB] = (Dm.truthy(gone_fishing) && Dm.truthy(spin_frequency)) ? I18n.T("Spin") : I18n.T("Reel in");
+            context[SCREENTIP_CONTEXT_LMB] = (Dm.truthy(gone_fishing) && Dm.truthy(spin_frequency)) ? I18n.T(Tx.spin) : I18n.T(Tx.reel_in);
             if (!Dm.truthy(gone_fishing))
-                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Unhook");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.unhook);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return NONE;
@@ -93,13 +94,13 @@ public partial class obj_item_fishing_rod : obj_item
         if (bait_value != null)
             Dm.append(ref equipped_stuff, Dm.text("[] <b>[]</b>", icon2html(bait_value, user), bait_value));
         if (Dm.truthy(length(equipped_stuff)))
-            Dm.append(ref dot, span_notice(I18n.T("It has \\a [] equipped.", english_list(equipped_stuff))));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_has_equipped, english_list(equipped_stuff))));
         if (bait_value == null)
-            Dm.append(ref dot, span_warning(I18n.T("It doesn't have a bait attached to it. Fishing will be more tedious!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.it_doesnt_have_a_bait_attached_to)));
         if (HAS_MIND_TRAIT(user, TRAIT_EXAMINE_FISH))
         {
             Dm.append(ref dot, ""); //add a new line
-            Dm.append(ref dot, span_notice(I18n.T("Thanks to your fishing skills, you can examine it again for more in-depth information.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.thanks_to_your_fishing_skills_you_can)));
             return dot;
         }
         // IS_HERETIC(user) (__DEFINES/antagonists.dm:293), expanded inline (rules 11.1)
@@ -107,12 +108,12 @@ public partial class obj_item_fishing_rod : obj_item
         if (HAS_TRAIT(this, TRAIT_ROD_MANSUS_INFUSED))
         {
             if (user_is_heretic)
-                Dm.append(ref dot, span_purple(I18n.T("This rod has been <b>infused</b> by a heretic, improving its ability to catch glimpses of the Mansus. And fish.")));
+                Dm.append(ref dot, span_purple(I18n.T(Tx.this_rod_has_been_infused_by_a)));
             else
-                Dm.append(ref dot, span_purple(I18n.T("It's glowing an eerie purple...")));
+                Dm.append(ref dot, span_purple(I18n.T(Tx.its_glowing_an_eerie_purple)));
         }
         else if (user_is_heretic)
-            Dm.append(ref dot, span_purple(I18n.T("As a Heretic, you can infuse this fishing rod with your <b>Mansus Grasp</b> by activating the spell while wielding it, to enhance its fishing power.")));
+            Dm.append(ref dot, span_purple(I18n.T(Tx.as_a_heretic_you_can_infuse_this)));
         return dot;
     }
 
@@ -125,25 +126,25 @@ public partial class obj_item_fishing_rod : obj_item
 
         DmList block = Dm.list();
         bool get_percent = HAS_MIND_TRAIT(user, TRAIT_EXAMINE_DEEPER_FISH);
-        Dm.append(ref block, span_info(I18n.T("You think you can cast it up to [] tiles away.", get_cast_range())));
-        Dm.append(ref block, get_stat_info(get_percent, difficulty_modifier * 0.01f, I18n.T("Fishing will be"), I18n.T("easier"), I18n.T("harder"), I18n.T("with this fishing rod")));
-        Dm.append(ref block, get_stat_info(get_percent, experience_multiplier - 1, I18n.T("You will gain experience"), I18n.T("faster"), I18n.T("slower")));
-        Dm.append(ref block, get_stat_info(get_percent, completion_speed_mult - 1, I18n.T("The minigame completion speed is"), I18n.T("faster"), I18n.T("slower")));
-        Dm.append(ref block, get_stat_info(get_percent, bait_speed_mult - 1, I18n.T("Reeling is"), I18n.T("faster"), I18n.T("slower")));
-        Dm.append(ref block, get_stat_info(get_percent, deceleration_mult - 1, I18n.T("Deceleration is"), I18n.T("faster"), I18n.T("slower")));
-        Dm.append(ref block, get_stat_info(get_percent, bounciness_mult - 1, I18n.T("This fishing rod is "), I18n.T("bouncier"), I18n.T("less bouncy"), I18n.T("than a normal one"), less_is_better: true));
-        Dm.append(ref block, get_stat_info(get_percent, gravity_mult - 1, I18n.T("The lure will sink"), I18n.T("faster"), I18n.T("slower"), span_info: true));
+        Dm.append(ref block, span_info(I18n.T(Tx.you_think_you_can_cast_it_up, get_cast_range())));
+        Dm.append(ref block, get_stat_info(get_percent, difficulty_modifier * 0.01f, I18n.T(Tx.fishing_will_be), I18n.T(Tx.easier), I18n.T(Tx.harder), I18n.T(Tx.with_this_fishing_rod)));
+        Dm.append(ref block, get_stat_info(get_percent, experience_multiplier - 1, I18n.T(Tx.you_will_gain_experience), I18n.T(Tx.faster), I18n.T(Tx.slower)));
+        Dm.append(ref block, get_stat_info(get_percent, completion_speed_mult - 1, I18n.T(Tx.the_minigame_completion_speed_is), I18n.T(Tx.faster), I18n.T(Tx.slower)));
+        Dm.append(ref block, get_stat_info(get_percent, bait_speed_mult - 1, I18n.T(Tx.reeling_is), I18n.T(Tx.faster), I18n.T(Tx.slower)));
+        Dm.append(ref block, get_stat_info(get_percent, deceleration_mult - 1, I18n.T(Tx.deceleration_is), I18n.T(Tx.faster), I18n.T(Tx.slower)));
+        Dm.append(ref block, get_stat_info(get_percent, bounciness_mult - 1, I18n.T(Tx.this_fishing_rod_is), I18n.T(Tx.bouncier), I18n.T(Tx.less_bouncy), I18n.T(Tx.than_a_normal_one), less_is_better: true));
+        Dm.append(ref block, get_stat_info(get_percent, gravity_mult - 1, I18n.T(Tx.the_lure_will_sink), I18n.T(Tx.faster), I18n.T(Tx.slower), span_info: true));
 
         list_clear_nulls(block);
         Dm.append(ref dot, boxed_message(jointext(block, "\n")));
 
         block = Dm.list();
         if (HAS_TRAIT(this, TRAIT_ROD_IGNORE_ENVIRONMENT))
-            Dm.append(ref block, span_info(I18n.T("Environment and light shouldn't be an issue with this rod.")));
+            Dm.append(ref block, span_info(I18n.T(Tx.environment_and_light_shouldnt_be_an_iss)));
         if (HAS_TRAIT_NOT_FROM(this, TRAIT_ROD_REMOVE_FISHING_DUD, INNATE_TRAIT)) // Duds are innately removed by baits, we all know that.
-            Dm.append(ref block, span_info(I18n.T("You won't catch duds with this rod.")));
+            Dm.append(ref block, span_info(I18n.T(Tx.you_wont_catch_duds_with_this_rod)));
         if (HAS_TRAIT(this, TRAIT_ROD_LAVA_USABLE))
-            Dm.append(ref block, span_info(I18n.T("This fishing rod can be used to fish on lava.")));
+            Dm.append(ref block, span_info(I18n.T(Tx.this_fishing_rod_can_be_used_to)));
         if (Dm.truthy(Dm.length(block)))
             Dm.append(ref dot, boxed_message(jointext(block, "\n")));
         return dot;
@@ -153,7 +154,7 @@ public partial class obj_item_fishing_rod : obj_item
     // tg: code/modules/fishing/fishing_rod.dm:174
     public virtual object get_stat_info(bool get_percent, float value, string prefix, string easier, string harder, string suffix = null, bool span_info = false, bool less_is_better = false)
     {
-        suffix ??= I18n.T("with this fishing rod");
+        suffix ??= I18n.T(Tx.with_this_fishing_rod);
         if (value == 0)
             return null;
         string percent = get_percent ? Dm.text("[]% ", abs(value * 100)) : "";
@@ -275,7 +276,7 @@ public partial class obj_item_fishing_rod : obj_item
 
         if (Dm.truthy(currently_hooked.anchored) || currently_hooked.move_resist >= MOVE_FORCE_STRONG)
         {
-            balloon_alert(user, I18n.T("[] won't budge!", currently_hooked.p_they()));
+            balloon_alert(user, I18n.T(Tx.wont_budge, currently_hooked.p_they()));
             return;
         }
 
@@ -443,7 +444,7 @@ public partial class obj_item_fishing_rod : obj_item
     {
         if (hook_value == null)
         {
-            balloon_alert(user, I18n.T("install a hook first!"));
+            balloon_alert(user, I18n.T(Tx.install_a_hook_first));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -484,7 +485,7 @@ public partial class obj_item_fishing_rod : obj_item
             return;
         if (hook_value == null)
         {
-            balloon_alert(user, I18n.T("install a hook first!"));
+            balloon_alert(user, I18n.T(Tx.install_a_hook_first));
             return;
         }
         // COOLDOWN_FINISHED(src, casting_cd) (__DEFINES/cooldowns.dm:113), inline (rules 11.1)
@@ -758,7 +759,7 @@ public partial class obj_item_fishing_rod : obj_item
         if (new_item == null && current_item != null)
         {
             await user.put_in_hands(current_item);
-            balloon_alert(user, I18n.T("[] removed", slot));
+            balloon_alert(user, I18n.T(Tx.removed, slot));
         }
         // Trying to insert item into empty slot
         else if (new_item != null && current_item == null)
@@ -768,11 +769,11 @@ public partial class obj_item_fishing_rod : obj_item
             if (Dm.truthy(await user.transferItemToLoc(new_item, this)))
             {
                 set_slot(new_item, slot);
-                balloon_alert(user, I18n.T("[] installed", slot));
+                balloon_alert(user, I18n.T(Tx.installed, slot));
             }
             else
             {
-                balloon_alert(user, I18n.T("stuck to your hands!"));
+                balloon_alert(user, I18n.T(Tx.stuck_to_your_hands));
                 return;
             }
         }
@@ -785,11 +786,11 @@ public partial class obj_item_fishing_rod : obj_item
             {
                 await user.put_in_hands(current_item);
                 set_slot(new_item, slot);
-                balloon_alert(user, I18n.T("[] swapped", slot));
+                balloon_alert(user, I18n.T(Tx.swapped, slot));
             }
             else
             {
-                balloon_alert(user, I18n.T("stuck to your hands!"));
+                balloon_alert(user, I18n.T(Tx.stuck_to_your_hands));
                 return;
             }
         }
@@ -874,7 +875,7 @@ public partial class obj_item_fishing_rod_telescopic : obj_item_fishing_rod
     public override object reason_we_cant_fish(datum_fish_source target_fish_source = null)
     {
         if (!HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE))
-            return I18n.T("You need to extend your fishing rod before you can cast the line.");
+            return I18n.T(Tx.you_need_to_extend_your_fishing_rod);
         return base.reason_we_cant_fish(target_fish_source);
     }
 
@@ -886,7 +887,7 @@ public partial class obj_item_fishing_rod_telescopic : obj_item_fishing_rod
         if (!HAS_TRAIT(this, TRAIT_TRANSFORM_ACTIVE))
         {
             if (!Dm.truthy(proximity_flag))
-                balloon_alert(user, I18n.T("extend the rod first!"));
+                balloon_alert(user, I18n.T(Tx.extend_the_rod_first));
             return;
         }
         await base.cast_line(target, user, __extra);
@@ -929,7 +930,7 @@ public partial class obj_item_fishing_rod_telescopic : obj_item_fishing_rod
     {
         inhand_icon_state = Dm.truthy(active) ? "rod" : null; // When inactive, there is no inhand icon_state.
         if (user != null)
-            balloon_alert(user, Dm.truthy(active) ? I18n.T("extended") : I18n.T("collapsed"));
+            balloon_alert(user, Dm.truthy(active) ? I18n.T(Tx.extended) : I18n.T(Tx.collapsed));
         playsound(this, Dm.resource("sound/items/weapons/batonextend.ogg"), 50, TRUE);
         update_appearance();
         QDEL_NULL(ref fishing_line);
@@ -970,7 +971,7 @@ public partial class obj_item_fishing_rod_tech : obj_item_fishing_rod
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("<b>Alt-Click</b> to access the Experiment Configuration UI")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_access_the_experiment_confi)));
         return dot;
     }
 
@@ -990,7 +991,7 @@ public partial class obj_item_fishing_rod_material : obj_item_fishing_rod
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        name = I18n.T("fishing rod");
+        name = I18n.T(Tx.fishing_rod);
         return dot;
     }
 
@@ -998,7 +999,7 @@ public partial class obj_item_fishing_rod_material : obj_item_fishing_rod
     public override async DmTask finalize_remove_material_effects(DmList materials = null)
     {
         await base.finalize_remove_material_effects(materials);
-        name = I18n.T("fishing rod"); //so it doesn't reset to "material fishing rod"
+        name = I18n.T(Tx.fishing_rod); //so it doesn't reset to "material fishing rod"
     }
 
     // tg: code/modules/fishing/fishing_rod.dm:831

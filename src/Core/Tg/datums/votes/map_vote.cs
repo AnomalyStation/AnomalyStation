@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_votes_map_vote;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,12 +35,12 @@ public partial class datum_vote_map_vote : datum_vote
         {
             var change_me_out = config.maplist[choices[1]] as datum_map_config;
             finalize_vote(choices[1]); // voted by not voting, very sad.
-            to_chat(world, span_boldannounce(I18n.T("The map vote has been skipped because there is only one map left to vote for. The map has been changed to [].", change_me_out.map_name)));
+            to_chat(world, span_boldannounce(I18n.T(Tx.the_map_vote_has_been_skipped_because, change_me_out.map_name)));
             return FALSE;
         }
         if (Dm.length(choices) == 0)
         {
-            to_chat(world, span_boldannounce(I18n.T("A map vote was called, but there are no maps to vote for! Players, complain to the admins. Admins, complain to the coders.")));
+            to_chat(world, span_boldannounce(I18n.T(Tx.a_map_vote_was_called_but_there)));
             return FALSE;
         }
 
@@ -67,7 +68,7 @@ public partial class datum_vote_map_vote : datum_vote
             return result;
 
         if (SSmap_vote.next_map_config != null)
-            return I18n.T("The next map has already been selected.");
+            return I18n.T(Tx.the_next_map_has_already_been_selected);
 
         // The below case will be caught in create_vote() if the vote is being forced
         // This ensures proper map rotation if there aren't enough votable maps for whatever reason
@@ -77,7 +78,7 @@ public partial class datum_vote_map_vote : datum_vote
         DmList new_choices = SSmap_vote.get_valid_map_vote_choices();
         float num_choices = Dm.length(new_choices);
         if (num_choices <= 1)
-            return num_choices == 1 ? I18n.T("There is only one map to choose from.") : I18n.T("There are no maps to choose from.");
+            return num_choices == 1 ? I18n.T(Tx.there_is_only_one_map_to_choose) : I18n.T(Tx.there_are_no_maps_to_choose_from);
 
         return VOTE_AVAILABLE;
     }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_events_wizard_curseditems;
 
 namespace Anomaly.Core.Tg;
 
@@ -61,7 +62,7 @@ public partial class datum_round_event_wizard_cursed_items : datum_round_event_w
                 await target.equip_to_slot_or_del(new_item, slot, indirect_action: TRUE);
                 ADD_TRAIT(new_item, TRAIT_NODROP, CURSED_ITEM_TRAIT(new_item));
                 new_item.item_flags = Dm.num(Dm.bitor(new_item.item_flags, DROPDEL));
-                new_item.name = I18n.T("cursed ") + new_item.name;
+                new_item.name = I18n.T(Tx.cursed) + new_item.name;
             }
             victims.Add(target);
         }

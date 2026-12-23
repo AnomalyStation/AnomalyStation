@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_cult_runes;
 
 namespace Anomaly.Core.Tg;
 
@@ -203,7 +204,7 @@ public partial class obj_effect_rune : obj_effect
             return dot;
         if (!Dm.truthy(IS_CULTIST_OR_CULTIST_MOB(user)))
         {
-            to_chat(user, span_warning(I18n.T("You aren't able to understand the words of [].", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_arent_able_to_understand_the_words, this)));
             return null;
         }
         DmList invokers = can_invoke(user as mob_living);
@@ -214,7 +215,7 @@ public partial class obj_effect_rune : obj_effect
         }
         else
         {
-            to_chat(user, span_danger(I18n.T("You need [] more adjacent cultists to use this rune in such a manner.", req_cultists - invokers.len)));
+            to_chat(user, span_danger(I18n.T(Tx.you_need_more_adjacent_cultists_to_use, req_cultists - invokers.len)));
             await fail_invoke();
         }
         return null;
@@ -227,13 +228,13 @@ public partial class obj_effect_rune : obj_effect
             return null;
         if (HAS_TRAIT(user, TRAIT_ANGELIC))
         {
-            to_chat(user, span_warning(I18n.T("You purge the rune!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_purge_the_rune)));
             qdel(this);
         }
         else if (Dm.truthy(construct_invoke) || !Dm.truthy(IS_CULTIST(user))) //if you're not a cult construct we want the normal fail message
             await attack_hand(user);
         else
-            to_chat(user, span_warning(I18n.T("You are unable to invoke the rune!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_are_unable_to_invoke_the_rune)));
         return null;
     }
 
@@ -241,7 +242,7 @@ public partial class obj_effect_rune : obj_effect
     // tg: code/modules/antagonists/cult/runes.dm:125
     public virtual void conceal()
     {
-        visible_message(span_danger(I18n.T("[] fades away.", this)));
+        visible_message(span_danger(I18n.T(Tx.fades_away, this)));
         SetInvisibility(INVISIBILITY_OBSERVER, id: GetType());
         alpha = 100; //To help ghosts distinguish hidden runes
     }
@@ -251,7 +252,7 @@ public partial class obj_effect_rune : obj_effect
     public virtual void reveal()
     {
         RemoveInvisibility(GetType());
-        visible_message(span_danger(I18n.T("[] suddenly appears!", this)));
+        visible_message(span_danger(I18n.T(Tx.suddenly_appears, this)));
         alpha = Dm.initial(GetType(), (obj_effect_rune p) => p.alpha);
     }
 
@@ -295,7 +296,7 @@ public partial class obj_effect_rune : obj_effect
         {
             if (invoker is obj_item_toy_plush_narplush)
             {
-                invoker.visible_message(span_cult_italic(I18n.T("[] squeaks_loudly!", this)));
+                invoker.visible_message(span_cult_italic(I18n.T(Tx.squeaks_loudly, this)));
                 continue;
             }
             if (!isliving(invoker))
@@ -306,7 +307,7 @@ public partial class obj_effect_rune : obj_effect
             if (Dm.truthy(invoke_damage))
             {
                 await living_invoker.apply_damage(invoke_damage, BRUTE);
-                to_chat(living_invoker, span_cult_italic(I18n.T("[] saps your strength!", this)));
+                to_chat(living_invoker, span_cult_italic(I18n.T(Tx.saps_your_strength, this)));
             }
         }
 
@@ -326,7 +327,7 @@ public partial class obj_effect_rune : obj_effect
     public virtual async DmTask fail_invoke()
     {
         //This proc contains the effects of a rune if it is not invoked correctly, through either invalid wording or not enough cultists. By default, it's just a basic fizzle.
-        visible_message(span_warning(I18n.T("The markings pulse with a small flash of red light, then fall dark.")));
+        visible_message(span_warning(I18n.T(Tx.the_markings_pulse_with_a_small_flash)));
         object oldcolor = color;
         color = rgb(255, 0, 0);
         animate(this, Dm.named("color", oldcolor), Dm.named("time", 5));
@@ -391,7 +392,7 @@ public partial class obj_effect_rune_convert : obj_effect_rune
         }
 
         rune_in_use = TRUE;
-        visible_message(span_warning(I18n.T("[] pulses blood red!", this)));
+        visible_message(span_warning(I18n.T(Tx.pulses_blood_red, this)));
         color = RUNE_COLOR_DARKRED;
 
         if (myriad_targets.len > 0)
@@ -435,14 +436,14 @@ public partial class obj_effect_rune_convert : obj_effect_rune
         if (invokers.len < 2)
         {
             foreach (object invoker in Dm.each(invokers))
-                to_chat(invoker, span_warning(I18n.T("You need at least two invokers to convert []!", convertee)));
+                to_chat(invoker, span_warning(I18n.T(Tx.you_need_at_least_two_invokers_to, convertee)));
             return FALSE;
         }
 
         if (Dm.truthy(convertee.can_block_magic(MAGIC_RESISTANCE | MAGIC_RESISTANCE_HOLY, charge_cost: 0))) //No charge_cost because it can be spammed
         {
             foreach (object invoker in Dm.each(invokers))
-                to_chat(invoker, span_warning(I18n.T("Something is shielding []'s mind!", convertee)));
+                to_chat(invoker, span_warning(I18n.T(Tx.something_is_shielding_s_mind, convertee)));
             return FALSE;
         }
 
@@ -484,8 +485,8 @@ public partial class obj_effect_rune_convert : obj_effect_rune
         Dm.@new<obj_item_melee_cultblade_dagger>(get_turf(this));
         await convertee.mind.add_antag_datum(typeof(datum_antagonist_cult), cult_team);
 
-        to_chat(convertee, span_cult_bold_italic(I18n.T("Your blood pulses. Your head throbs. The world goes red. All at once you are aware of a horrible, horrible, truth. The veil of reality has been ripped away and something evil takes root.")));
-        to_chat(convertee, span_cult_bold_italic(I18n.T("Assist your new compatriots in their dark dealings. Your goal is theirs, and theirs is yours. You serve the Geometer above all else. Bring it back.")));
+        to_chat(convertee, span_cult_bold_italic(I18n.T(Tx.your_blood_pulses_your_head_throbs_the)));
+        to_chat(convertee, span_cult_bold_italic(I18n.T(Tx.assist_your_new_compatriots_in_their_dar)));
 
         if (isshade(convertee))
         {
@@ -502,7 +503,7 @@ public partial class obj_effect_rune_convert : obj_effect_rune
         if (((((ishuman(sacrificial) || iscyborg(sacrificial)) && !Dm.eq(sacrificial.stat, DEAD)) || Dm.truthy(cult_team.is_sacrifice_target(sacrificial.mind))) && invokers.len < 3))
         {
             foreach (object invoker in Dm.each(invokers))
-                to_chat(invoker, span_cult_italic(I18n.T("[] is too greatly linked to the world! You need three acolytes!", sacrificial)));
+                to_chat(invoker, span_cult_italic(I18n.T(Tx.is_too_greatly_linked_to_the_world, sacrificial)));
             return FALSE;
         }
 
@@ -539,13 +540,13 @@ public partial class obj_effect_rune_convert : obj_effect_rune
             {
                 if (target_sac)
                 {
-                    to_chat(invoker, span_cult_large(I18n.T("\"Yes! This is the one I desire! You have done well.\"")));
+                    to_chat(invoker, span_cult_large(I18n.T(Tx.yes_this_is_the_one_i_desire)));
                     continue;
                 }
                 if (ishuman(sacrificial) || iscyborg(sacrificial))
-                    to_chat(invoker, span_cult_large(I18n.T("\"I accept this sacrifice.\"")));
+                    to_chat(invoker, span_cult_large(I18n.T(Tx.i_accept_this_sacrifice)));
                 else
-                    to_chat(invoker, span_cult_large(I18n.T("\"I accept this meager sacrifice.\"")));
+                    to_chat(invoker, span_cult_large(I18n.T(Tx.i_accept_this_meager_sacrifice)));
             }
         }
 
@@ -685,7 +686,7 @@ public partial class obj_effect_rune_teleport : obj_effect_rune
 
         if (potential_runes.len == 0)
         {
-            to_chat(user, span_warning(I18n.T("There are no valid runes to teleport to!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_no_valid_runes_to_teleport)));
             log_game(Dm.text("Teleport rune activated by [] at [] failed - no other teleport runes.", user, COORD(this)));
             await fail_invoke();
             return;
@@ -694,7 +695,7 @@ public partial class obj_effect_rune_teleport : obj_effect_rune
         var T = get_turf(this);
         if (Dm.truthy(is_away_level(T.z)))
         {
-            to_chat(user, span_cult_italic(I18n.T("You are not in the right dimension!")));
+            to_chat(user, span_cult_italic(I18n.T(Tx.you_are_not_in_the_right_dimension)));
             log_game(Dm.text("Teleport rune activated by [] at [] failed - [] is in away mission.", user, COORD(this), user));
             await fail_invoke();
             return;
@@ -718,7 +719,7 @@ public partial class obj_effect_rune_teleport : obj_effect_rune
         var target = get_turf(actual_selected_rune);
         if (Dm.truthy(await target.is_blocked_turf(TRUE)))
         {
-            to_chat(user, span_warning(I18n.T("The target rune is blocked. Attempting to teleport to it would be massively unwise.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_target_rune_is_blocked_attempting_to)));
             log_game(Dm.text("Teleport rune activated by [] at [] failed - destination blocked.", user, COORD(this)));
             await fail_invoke();
             return;
@@ -765,7 +766,7 @@ public partial class obj_effect_rune_teleport : obj_effect_rune
             }
             if (movesuccess)
             {
-                visible_message(span_warning(I18n.T("There is a sharp crack of inrushing air, and everything above the rune disappears!")), null, "<i>You hear a sharp crack.</i>");
+                visible_message(span_warning(I18n.T(Tx.there_is_a_sharp_crack_of_inrushing)), null, "<i>You hear a sharp crack.</i>");
                 to_chat(user, span_cult(Dm.text("You[].", moveuserlater ? "r vision blurs, and you suddenly appear somewhere else" : " send everything above the rune away")));
             }
             else
@@ -779,7 +780,7 @@ public partial class obj_effect_rune_teleport : obj_effect_rune
                     await actual_selected_rune.handle_portal("space", T);
             }
             if (movesuccess)
-                target.visible_message(span_warning(I18n.T("There is a boom of outrushing air as something appears above the rune!")), null, "<i>You hear a boom.</i>");
+                target.visible_message(span_warning(I18n.T(Tx.there_is_a_boom_of_outrushing_air)), null, "<i>You hear a boom.</i>");
         }
         else
             await fail_invoke();
@@ -859,13 +860,13 @@ public partial class obj_effect_rune_narsie : obj_effect_rune
         var place = get_area(this);
         if (!Dm.@in(place, summon_objective.summon_spots))
         {
-            to_chat(user, span_cult_large(I18n.T("The Geometer can only be summoned where the veil is weak - in []!", english_list(summon_objective.summon_spots))));
+            to_chat(user, span_cult_large(I18n.T(Tx.the_geometer_can_only_be_summoned_where, english_list(summon_objective.summon_spots))));
             return;
         }
         if (Dm.locate<obj_narsie>(SSpoints_of_interest.narsies) != null)
         {
             foreach (object invoker in Dm.each(invokers))
-                to_chat(invoker, span_warning(I18n.T("Nar'Sie is already on this plane!")));
+                to_chat(invoker, span_warning(I18n.T(Tx.narsie_is_already_on_this_plane)));
             log_game(Dm.text("Nar'Sie rune activated by [] at [] failed - already summoned.", user, COORD(this)));
             return;
         }
@@ -928,7 +929,7 @@ public partial class obj_effect_rune_raise_dead : obj_effect_rune
 
         if (potential_revive_mobs.len == 0)
         {
-            to_chat(user, span_cult_italic(I18n.T("There are no dead cultists on the rune!")));
+            to_chat(user, span_cult_italic(I18n.T(Tx.there_are_no_dead_cultists_on_the)));
             log_game(Dm.text("Raise Dead rune activated by [] at [] failed - no cultists to revive.", user, COORD(this)));
             await fail_invoke();
             return;
@@ -956,7 +957,7 @@ public partial class obj_effect_rune_raise_dead : obj_effect_rune
             float diff = (GLOB.sacrificed?.len ?? 0) - SOULS_TO_REVIVE - GLOB.sacrifices_used;
             if (diff < 0)
             {
-                to_chat(user, span_warning(I18n.T("Your cult must carry out [] more sacrifice[] before it can revive another cultist!", abs(diff), diff == -1 ? "" : "s")));
+                to_chat(user, span_warning(I18n.T(Tx.your_cult_must_carry_out_more_sacrifice, abs(diff), diff == -1 ? "" : "s")));
                 await fail_invoke();
                 return;
             }
@@ -981,9 +982,9 @@ public partial class obj_effect_rune_raise_dead : obj_effect_rune
             }
         }
         Dm.output_to(mob_to_revive, sound(Dm.resource("sound/music/antag/bloodcult/bloodcult_gain.ogg"))); // SEND_SOUND
-        to_chat(mob_to_revive, span_cult_large(I18n.T("\"PASNAR SAVRAE YAM'TOTH. Arise.\"")));
-        mob_to_revive.visible_message(span_warning(I18n.T("[] draws in a huge breath, red light shining from [] eyes.", mob_to_revive, mob_to_revive.p_their())),
-            span_cult_large(I18n.T("You awaken suddenly from the void. You're alive!")));
+        to_chat(mob_to_revive, span_cult_large(I18n.T(Tx.pasnar_savrae_yamtoth_arise)));
+        mob_to_revive.visible_message(span_warning(I18n.T(Tx.draws_in_a_huge_breath_red_light, mob_to_revive, mob_to_revive.p_their())),
+            span_cult_large(I18n.T(Tx.you_awaken_suddenly_from_the_void_youre)));
         rune_in_use = FALSE;
         await base.invoke(invokers);
     }
@@ -999,7 +1000,7 @@ public partial class obj_effect_rune_raise_dead : obj_effect_rune
             return false;
         if (!Dm.@in(target_mob, loc.contents))
         {
-            to_chat(user, span_cult_italic(I18n.T("The cultist to revive has been moved!")));
+            to_chat(user, span_cult_italic(I18n.T(Tx.the_cultist_to_revive_has_been_moved)));
             log_game(Dm.text("Raise Dead rune activated by [] at [] failed - revival target moved.", user, COORD(this)));
             return false;
         }
@@ -1014,7 +1015,7 @@ public partial class obj_effect_rune_raise_dead : obj_effect_rune
         foreach (mob_living cultist in Dm.each<mob_living>(loc.contents))
         {
             if (Dm.truthy(IS_CULTIST(cultist)) && Dm.eq(cultist.stat, DEAD))
-                cultist.visible_message(span_warning(I18n.T("[] twitches.", cultist)));
+                cultist.visible_message(span_warning(I18n.T(Tx.twitches, cultist)));
         }
     }
 }
@@ -1070,7 +1071,7 @@ public partial class obj_effect_rune_summon : obj_effect_rune
         }
         if (cultists.len <= 1)
         {
-            to_chat(user, span_warning(I18n.T("There are no cultists to summon!")));
+            to_chat(user, span_warning(I18n.T(Tx.there_are_no_cultists_to_summon)));
             await fail_invoke();
             return;
         }
@@ -1080,7 +1081,7 @@ public partial class obj_effect_rune_summon : obj_effect_rune
             return;
         if (cultist_to_summon == null)
         {
-            to_chat(user, span_cult_italic(I18n.T("You require a summoning target!")));
+            to_chat(user, span_cult_italic(I18n.T(Tx.you_require_a_summoning_target)));
             fail_logmsg += "no target.";
             log_game(fail_logmsg);
             await fail_invoke();
@@ -1088,7 +1089,7 @@ public partial class obj_effect_rune_summon : obj_effect_rune
         }
         if (Dm.eq(cultist_to_summon.stat, DEAD))
         {
-            to_chat(user, span_cult_italic(I18n.T("[] has died!", cultist_to_summon)));
+            to_chat(user, span_cult_italic(I18n.T(Tx.has_died, cultist_to_summon)));
             fail_logmsg += "target died.";
             log_game(fail_logmsg);
             await fail_invoke();
@@ -1096,7 +1097,7 @@ public partial class obj_effect_rune_summon : obj_effect_rune
         }
         if (cultist_to_summon.pulledby != null || cultist_to_summon.buckled != null)
         {
-            to_chat(user, span_cult_italic(I18n.T("[] is being held in place!", cultist_to_summon)));
+            to_chat(user, span_cult_italic(I18n.T(Tx.is_being_held_in_place, cultist_to_summon)));
             fail_logmsg += "target restrained.";
             log_game(fail_logmsg);
             await fail_invoke();
@@ -1104,7 +1105,7 @@ public partial class obj_effect_rune_summon : obj_effect_rune
         }
         if (!Dm.truthy(IS_CULTIST(cultist_to_summon)))
         {
-            to_chat(user, span_cult_italic(I18n.T("[] is not a follower of the Geometer!", cultist_to_summon)));
+            to_chat(user, span_cult_italic(I18n.T(Tx.is_not_a_follower_of_the_geometer, cultist_to_summon)));
             fail_logmsg += "target deconverted.";
             log_game(fail_logmsg);
             await fail_invoke();
@@ -1112,20 +1113,20 @@ public partial class obj_effect_rune_summon : obj_effect_rune
         }
         if (Dm.truthy(is_away_level(cultist_to_summon.z)))
         {
-            to_chat(user, span_cult_italic(I18n.T("[] is not in our dimension!", cultist_to_summon)));
+            to_chat(user, span_cult_italic(I18n.T(Tx.is_not_in_our_dimension, cultist_to_summon)));
             fail_logmsg += "target is in away mission.";
             log_game(fail_logmsg);
             await fail_invoke();
             return;
         }
-        cultist_to_summon.visible_message(span_warning(I18n.T("[] suddenly disappears in a flash of red light!", cultist_to_summon)),
-            span_cult_italic(I18n.T("<b>Overwhelming vertigo consumes you as you are hurled through the air!</b>")));
+        cultist_to_summon.visible_message(span_warning(I18n.T(Tx.suddenly_disappears_in_a_flash_of_red, cultist_to_summon)),
+            span_cult_italic(I18n.T(Tx.overwhelming_vertigo_consumes_you_as_you)));
         await base.invoke(invokers);
-        visible_message(span_warning(I18n.T("A foggy shape materializes atop [] and solidifies into []!", this, cultist_to_summon)));
+        visible_message(span_warning(I18n.T(Tx.a_foggy_shape_materializes_atop_and_soli, this, cultist_to_summon)));
         var old_turf = get_turf(cultist_to_summon);
         if (!Dm.truthy(await do_teleport(cultist_to_summon, get_turf(this))))
         {
-            to_chat(user, span_warning(I18n.T("The summoning has completely failed for []!", cultist_to_summon)));
+            to_chat(user, span_warning(I18n.T(Tx.the_summoning_has_completely_failed_for, cultist_to_summon)));
             fail_logmsg += "target failed criteria to teleport."; //catch-all term, just means they failed do_teleport somehow. The most common reasons why someone should fail to be summoned already have verbose messages.
             log_game(fail_logmsg);
             await fail_invoke();
@@ -1155,7 +1156,7 @@ public partial class obj_effect_rune_blood_boil : obj_effect_rune
         await base.invoke(invokers);
         rune_in_use = TRUE;
         var T = get_turf(this);
-        visible_message(span_warning(I18n.T("[] turns a bright, glowing orange!", this)));
+        visible_message(span_warning(I18n.T(Tx.turns_a_bright_glowing_orange, this)));
         color = "#FC9B54";
         await set_light(6, 1, color);
         foreach (mob_living target in Dm.each<mob_living>(viewers(T)))
@@ -1164,7 +1165,7 @@ public partial class obj_effect_rune_blood_boil : obj_effect_rune
             {
                 if (Dm.truthy(target.can_block_magic(charge_cost: 0)))
                     continue;
-                to_chat(target, span_cult_large(I18n.T("Your blood boils in your veins!")));
+                to_chat(target, span_cult_large(I18n.T(Tx.your_blood_boils_in_your_veins)));
             }
         }
         animate(this, Dm.named("color", "#FCB56D"), Dm.named("time", 4));
@@ -1211,14 +1212,14 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
     {
         if (!Dm.@in(user, get_turf(this).contents))
         {
-            to_chat(user, span_cult_italic(I18n.T("You must be standing on []!", this)));
+            to_chat(user, span_cult_italic(I18n.T(Tx.you_must_be_standing_on, this)));
             Waiting.Detach(fail_invoke());
             log_game("Manifest rune failed - user not standing on rune");
             return Dm.list();
         }
         if (Dm.truthy(user.has_status_effect(typeof(datum_status_effect_cultghost))))
         {
-            to_chat(user, span_cult_italic(I18n.T("Ghosts can't summon more ghosts!")));
+            to_chat(user, span_cult_italic(I18n.T(Tx.ghosts_cant_summon_more_ghosts)));
             Waiting.Detach(fail_invoke());
             log_game("Manifest rune failed - user is a ghost");
             return Dm.list();
@@ -1237,12 +1238,12 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
         {
             if (!Dm.truthy(is_station_level(T.z)))
             {
-                to_chat(user, span_cult_italic(I18n.T("<b>The veil is not weak enough here to manifest spirits, you must be on station!</b>")));
+                to_chat(user, span_cult_italic(I18n.T(Tx.the_veil_is_not_weak_enough_here)));
                 return;
             }
             if (ghosts >= ghost_limit)
             {
-                to_chat(user, span_cult_italic(I18n.T("You are sustaining too many ghosts to summon more!")));
+                to_chat(user, span_cult_italic(I18n.T(Tx.you_are_sustaining_too_many_ghosts_to)));
                 await fail_invoke();
                 log_game("Manifest rune failed - too many summoned ghosts");
                 return;
@@ -1260,7 +1261,7 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
             }
             if (ghosts_on_rune.len == 0)
             {
-                to_chat(user, span_cult_italic(I18n.T("There are no spirits near []!", this)));
+                to_chat(user, span_cult_italic(I18n.T(Tx.there_are_no_spirits_near, this)));
                 await fail_invoke();
                 log_game("Manifest rune failed - no nearby ghosts");
                 return;
@@ -1278,8 +1279,8 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
             new_human.add_traits(Dm.list(TRAIT_NOBREATH, TRAIT_SPAWNED_MOB, TRAIT_PERMANENTLY_MORTAL), INNATE_TRAIT); // permanently mortal can be removed once this is a bespoke kind of mob
             ghosts++;
             playsound(this, "sound/effects/magic/exit_blood.ogg", 50, TRUE);
-            visible_message(span_warning(I18n.T("A cloud of red mist forms above [], and from within steps... a []man.", this, Dm.eq(new_human.gender, FEMALE) ? "wo" : "")));
-            to_chat(user, span_cult_italic(I18n.T("Your blood begins flowing into []. You must remain in place and conscious to maintain the forms of those summoned. This will hurt you slowly but surely...", this)));
+            visible_message(span_warning(I18n.T(Tx.a_cloud_of_red_mist_forms_above, this, Dm.eq(new_human.gender, FEMALE) ? "wo" : "")));
+            to_chat(user, span_cult_italic(I18n.T(Tx.your_blood_begins_flowing_into_you_must, this)));
             var N = Dm.@new<obj_structure_emergency_shield_cult_weak>(T);
             if (ghost_to_spawn.mind != null)
             {
@@ -1291,7 +1292,7 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
             var created_cultist = (new_human.mind != null ? await new_human.mind.add_antag_datum(typeof(datum_antagonist_cult)) : null) as datum_antagonist_cult;
             if (created_cultist != null)
                 created_cultist.silent = TRUE;
-            to_chat(new_human, span_cult_italic(I18n.T("<b>You are a servant of the Geometer. You have been made semi-corporeal by the cult of Nar'Sie, and you are to serve them at all costs.</b>")));
+            to_chat(new_human, span_cult_italic(I18n.T(Tx.you_are_a_servant_of_the_geometer)));
 
             while (!QDELETED(this) && !QDELETED(user) && !QDELETED(new_human) && Dm.@in(user, T.contents))
             {
@@ -1305,8 +1306,8 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
             ghosts--;
             if (new_human != null)
             {
-                new_human.visible_message(span_warning(I18n.T("[] suddenly dissolves into bones and ashes.", new_human)),
-                    span_cult_large(I18n.T("Your link to the world fades. Your form breaks apart.")));
+                new_human.visible_message(span_warning(I18n.T(Tx.suddenly_dissolves_into_bones_and_ashes, new_human)),
+                    span_cult_large(I18n.T(Tx.your_link_to_the_world_fades_your)));
                 foreach (obj I in Dm.each<obj>(new_human.contents))
                     await new_human.dropItemToGround(I as obj_item, TRUE);
                 if (new_human.mind != null)
@@ -1318,8 +1319,8 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
         {
             affecting = user;
             await affecting.add_atom_colour(RUNE_COLOR_DARKRED, ADMIN_COLOUR_PRIORITY);
-            affecting.visible_message(span_warning(I18n.T("[] freezes statue-still, glowing an unearthly red.", affecting)),
-                span_cult(I18n.T("You see what lies beyond. All is revealed. In this form you find that your voice booms louder and you can mark targets for the entire cult")));
+            affecting.visible_message(span_warning(I18n.T(Tx.freezes_statue_still_glowing_an_unearthl, affecting)),
+                span_cult(I18n.T(Tx.you_see_what_lies_beyond_all_is)));
             var G = affecting.ghostize(TRUE) as mob_dead_observer;
             ADD_TRAIT(G, TRAIT_NO_OBSERVE, CULT_TRAIT);
             var CM = Dm.@new<datum_action_innate_cult_comm_spirit>();
@@ -1332,20 +1333,20 @@ public partial class obj_effect_rune_manifest : obj_effect_rune
             {
                 if (!Dm.@in(affecting, T.contents))
                 {
-                    user.visible_message(span_warning(I18n.T("A spectral tendril wraps around [] and pulls [] back to the rune!", affecting, affecting.p_them())));
+                    user.visible_message(span_warning(I18n.T(Tx.a_spectral_tendril_wraps_around_and_pull, affecting, affecting.p_them())));
                     Beam(affecting, icon_state: "drainbeam", time: 2);
                     await affecting.forceMove(get_turf(this)); //NO ESCAPE :^)
                 }
                 if (Dm.truthy(affecting.key))
                 {
-                    affecting.visible_message(span_warning(I18n.T("[] slowly relaxes, the glow around [] dimming.", affecting, affecting.p_them())),
-                        span_danger(I18n.T("You are re-united with your physical form. [] releases its hold over you.", this)));
+                    affecting.visible_message(span_warning(I18n.T(Tx.slowly_relaxes_the_glow_around_dimming, affecting, affecting.p_them())),
+                        span_danger(I18n.T(Tx.you_are_re_united_with_your_physical, this)));
                     await affecting.Paralyze(40);
                     break;
                 }
                 if (affecting.health <= 10)
                 {
-                    to_chat(G, span_cult_italic(I18n.T("Your body can no longer sustain the connection!")));
+                    to_chat(G, span_cult_italic(I18n.T(Tx.your_body_can_no_longer_sustain_the)));
                     break;
                 }
                 await Dm.sleep(0.5f * SECONDS);
@@ -1398,12 +1399,12 @@ public partial class obj_effect_rune_apocalypse : obj_effect_rune
         var summon_objective = Dm.locate<datum_objective_eldergod>(user_antag.cult_team.objectives);
         if (summon_objective.summon_spots.len <= 1)
         {
-            to_chat(user, span_cult_large(I18n.T("Only one ritual site remains - it must be reserved for the final summoning!")));
+            to_chat(user, span_cult_large(I18n.T(Tx.only_one_ritual_site_remains_it_must)));
             return;
         }
         if (!Dm.@in(place, summon_objective.summon_spots))
         {
-            to_chat(user, span_cult_large(I18n.T("The Apocalypse rune will remove a ritual site, where Nar'Sie can be summoned, it can only be scribed in []!", english_list(summon_objective.summon_spots))));
+            to_chat(user, span_cult_large(I18n.T(Tx.the_apocalypse_rune_will_remove_a_ritual, english_list(summon_objective.summon_spots))));
             return;
         }
 
@@ -1422,7 +1423,7 @@ public partial class obj_effect_rune_apocalypse : obj_effect_rune
         float duration = intensity * 10;
 
         playsound(T, "sound/effects/magic/enter_blood.ogg", 100, TRUE);
-        visible_message(span_warning(I18n.T("A colossal shockwave of energy bursts from the rune, disintegrating it in the process!")));
+        visible_message(span_warning(I18n.T(Tx.a_colossal_shockwave_of_energy_bursts_fr)));
 
         foreach (mob_living target in Dm.each<mob_living>(range(3, this)))
             await target.Paralyze(30);
@@ -1468,7 +1469,7 @@ public partial class obj_effect_rune_apocalypse : obj_effect_rune
             }
             else
             {
-                to_chat(M, span_cult_large(I18n.T("An Apocalypse Rune was invoked in \\the [], it is no longer available as a summoning site!", place)));
+                to_chat(M, span_cult_large(I18n.T(Tx.an_apocalypse_rune_was_invoked_in_it, place)));
                 Dm.output_to(M, sound(Dm.resource("sound/effects/pope_entry.ogg"))); // SEND_SOUND
             }
         }
@@ -1565,7 +1566,7 @@ public partial class obj_structure_emergency_shield_cult_barrier : obj_structure
                 parent_rune = null;
                 return base.Destroy(force);
             }
-            parent_rune.visible_message(span_danger(I18n.T("The [] fades away as [] is destroyed!", parent_rune, this)));
+            parent_rune.visible_message(span_danger(I18n.T(Tx.the_fades_away_as_is_destroyed, parent_rune, this)));
             QDEL_NULL(ref parent_rune);
         }
         return base.Destroy(force);

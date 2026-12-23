@@ -1,0 +1,9 @@
+this-one-is-rated-for-up-to = This one is rated for up to { $a1 } kPa.
+can-be-opened-with-a-screwdriver-and = Can be opened with a screwdriver and rotated with a wrench. The green port is the input, the red one is the output.
+its-stuck-to-your-hand = it's stuck to your hand!
+its-stuck-inside = it's stuck inside!
+internal-explosion-detected-and-absorbed = Internal explosion detected and absorbed.
+buffer-data-discarded-required-moles-for = Buffer data discarded. Required moles for storage: { $a1 } moles.
+gas-stored-in-buffer-flushed-to-output = Gas stored in buffer flushed to output port. Compressor ready to start the next experiment.
+log-recording = Log Recording #{ $a1 }
+buffer-data-stored = Buffer data stored.

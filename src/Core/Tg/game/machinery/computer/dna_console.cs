@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_computer_dna_console;
 
 namespace Anomaly.Core.Tg;
 
@@ -113,7 +114,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
         {
             await tool.forceMove(this);
             Dm.append(ref stored_chromosomes, tool);
-            to_chat(user, span_notice(I18n.T("You insert [].", tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert, tool)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -129,7 +130,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
                 await eject_disk(user);
             // Set the new diskette.
             diskette = tool as obj_item_disk_data;
-            to_chat(user, span_notice(I18n.T("You insert [].", tool)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert, tool)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -142,7 +143,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             {
                 //recycle unused activators
                 qdel(tool);
-                to_chat(user, span_notice(I18n.T("Recycled unused [].", tool)));
+                to_chat(user, span_notice(I18n.T(Tx.recycled_unused, tool)));
                 return ITEM_INTERACT_SUCCESS;
             }
             if (Dm.truthy(activator.research) && Dm.truthy(activator.filled))
@@ -152,18 +153,18 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
                     object c_typepath = generate_chromosome();
                     obj_item_chromosome CM = Dm.@new(c_typepath as Type, this) as obj_item_chromosome;
                     Dm.append(ref stored_chromosomes, CM);
-                    to_chat(user, span_notice(I18n.T("[] added to storage.", capitalize(CM.name))));
+                    to_chat(user, span_notice(I18n.T(Tx.added_to_storage, capitalize(CM.name))));
                 }
                 else
-                    to_chat(user, span_notice(I18n.T("There was not enough genetic data to extract a viable chromosome.")));
+                    to_chat(user, span_notice(I18n.T(Tx.there_was_not_enough_genetic_data_to)));
             }
             if (Dm.truthy(activator.crispr_charge))
             {
                 crispr_charges++;
-                to_chat(user, span_notice(I18n.T("CRISPR charge added.")));
+                to_chat(user, span_notice(I18n.T(Tx.crispr_charge_added)));
             }
             qdel(tool);
-            to_chat(user, span_notice(I18n.T("Recycled [].", tool)));
+            to_chat(user, span_notice(I18n.T(Tx.recycled, tool)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -467,7 +468,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             await scanner_occupant.dna.remove_all_mutations();
             scanner_occupant.dna.generate_dna_blocks();
             scramble_ready = world.time + SCRAMBLE_TIMEOUT;
-            to_chat(usr, span_notice(I18n.T("DNA scrambled.")));
+            to_chat(usr, span_notice(I18n.T(Tx.dna_scrambled)));
             await scanner_occupant.apply_status_effect(typeof(datum_status_effect_genetic_damage), GENETIC_DAMAGE_STRENGTH_MULTIPLIER * 50 / Dm.pow(connected_scanner.damage_coeff, 2));
             await use_scanner_or_own_energy();
             return dot;
@@ -551,7 +552,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  transformation? If so, we don't want to be pulsing genes.
             if (Dm.truthy(scanner_occupant.transformation_timer))
             {
-                to_chat(usr, span_warning(I18n.T("Gene pulse failed: The scanner occupant undergoing a transformation.")));
+                to_chat(usr, span_warning(I18n.T(Tx.gene_pulse_failed_the_scanner_occupant_u)));
                 return dot;
             }
 
@@ -732,7 +733,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             datum_mutation target_mutation = get_mut_by_ref(bref, search_flags);
 
             // Prompt for modifier string
-            string new_sequence_input = Dm.str(await tgui_input_text(usr, I18n.T("Enter a replacement sequence"), I18n.T("Inherent Gene Replacement"), max_length: 32, encode: FALSE));
+            string new_sequence_input = Dm.str(await tgui_input_text(usr, I18n.T(Tx.enter_a_replacement_sequence), I18n.T(Tx.inherent_gene_replacement), max_length: 32, encode: FALSE));
             // Drop out if the string is the wrong length
             if (length(new_sequence_input) != 32)
                 return dot;
@@ -881,7 +882,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
 
             if (Dm.truthy(length(mutation.sources)) && Dm.eq(get_mutation_class(mutation), SCANNER_MUTATION_CLASS_OTHER))
             {
-                await say(I18n.T("ERROR: This mutation is anomalous, and cannot be printed."));
+                await say(I18n.T(Tx.error_this_mutation_is_anomalous_and_can));
                 return dot;
             }
 
@@ -971,13 +972,13 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             // Saving temporary or unobtainable mutations leads to gratuitous abuse
             if (Dm.truthy(length(mutation.sources)) && Dm.eq(get_mutation_class(mutation), SCANNER_MUTATION_CLASS_OTHER))
             {
-                await say(I18n.T("ERROR: This mutation is anomalous, and cannot be saved."));
+                await say(I18n.T(Tx.error_this_mutation_is_anomalous_and_can_2));
                 return dot;
             }
 
             object stored = await mutation.make_copy();
             Dm.append(ref stored_mutations, stored);
-            to_chat(usr, span_notice(I18n.T("Mutation successfully stored.")));
+            to_chat(usr, span_notice(I18n.T(Tx.mutation_successfully_stored)));
             return dot;
         }
 
@@ -998,7 +999,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             // GUARD CHECK - Make sure the disk is not full
             if (LAZYLEN(diskette.mutations) >= diskette.max_mutations)
             {
-                to_chat(usr, span_warning(I18n.T("Disk storage is full.")));
+                to_chat(usr, span_warning(I18n.T(Tx.disk_storage_is_full)));
                 return dot;
             }
 
@@ -1006,7 +1007,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  attempting to write to it
             if (Dm.truthy(diskette.read_only))
             {
-                to_chat(usr, span_warning(I18n.T("Disk is set to read only mode.")));
+                to_chat(usr, span_warning(I18n.T(Tx.disk_is_set_to_read_only_mode)));
                 return dot;
             }
 
@@ -1034,12 +1035,12 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
 
             if (Dm.truthy(length(original.sources)) && Dm.eq(get_mutation_class(original), SCANNER_MUTATION_CLASS_OTHER))
             {
-                await say(I18n.T("ERROR: This mutation is anomalous, and cannot be saved."));
+                await say(I18n.T(Tx.error_this_mutation_is_anomalous_and_can_2));
                 return dot;
             }
 
             Dm.append(ref diskette.mutations, await original.make_copy());
-            to_chat(usr, span_notice(I18n.T("Mutation successfully stored to disk.")));
+            to_chat(usr, span_notice(I18n.T(Tx.mutation_successfully_stored_to_disk)));
             return dot;
         }
 
@@ -1106,7 +1107,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  attempting to write to it (via deletion)
             if (Dm.truthy(diskette.read_only))
             {
-                to_chat(usr, span_warning(I18n.T("Disk is set to read only mode.")));
+                to_chat(usr, span_warning(I18n.T(Tx.disk_is_set_to_read_only_mode)));
                 return dot;
             }
 
@@ -1177,7 +1178,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
 
             // If we got a new type, add it to our storage
             Dm.append(ref stored_mutations, Dm.@new(result_path as Type));
-            to_chat(usr, span_boldnotice(I18n.T("Success! New mutation has been added to console storage.")));
+            to_chat(usr, span_boldnotice(I18n.T(Tx.success_new_mutation_has_been_added_to)));
 
             // If it's already discovered, end here. Otherwise, add it to the list of
             //  discovered mutations.
@@ -1187,7 +1188,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
 
             datum_mutation HM = GET_INITIALIZED_MUTATION(result_path) as datum_mutation;
             Dm.append(ref stored_research.discovered_mutations, result_path);
-            await say(I18n.T("Successfully mutated [].", HM.name));
+            await say(I18n.T(Tx.successfully_mutated, HM.name));
             await use_scanner_or_own_energy();
             return dot;
         }
@@ -1207,7 +1208,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             // GUARD CHECK - Make sure the disk is not full.
             if (LAZYLEN(diskette.mutations) >= diskette.max_mutations)
             {
-                to_chat(usr, span_warning(I18n.T("Disk storage is full.")));
+                to_chat(usr, span_warning(I18n.T(Tx.disk_storage_is_full)));
                 return dot;
             }
 
@@ -1215,7 +1216,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  attempting to write to it
             if (Dm.truthy(diskette.read_only))
             {
-                to_chat(usr, span_warning(I18n.T("Disk is set to read only mode.")));
+                to_chat(usr, span_warning(I18n.T(Tx.disk_is_set_to_read_only_mode)));
                 return dot;
             }
 
@@ -1246,7 +1247,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
 
             // If we got a new type, add it to our storage
             Dm.append(ref diskette.mutations, Dm.@new(result_path as Type));
-            to_chat(usr, span_boldnotice(I18n.T("Success! New mutation has been added to the disk.")));
+            to_chat(usr, span_boldnotice(I18n.T(Tx.success_new_mutation_has_been_added_to_2)));
 
             // If it's already discovered, end here. Otherwise, add it to the list of
             //  discovered mutations
@@ -1256,7 +1257,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
 
             datum_mutation HM = GET_INITIALIZED_MUTATION(result_path) as datum_mutation;
             Dm.append(ref stored_research.discovered_mutations, result_path);
-            await say(I18n.T("Successfully mutated [].", HM.name));
+            await say(I18n.T(Tx.successfully_mutated, HM.name));
             await use_scanner_or_own_energy();
             return dot;
         }
@@ -1298,7 +1299,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  attempting to write to it
             if (Dm.truthy(diskette.read_only))
             {
-                to_chat(usr, span_warning(I18n.T("Disk is set to read only mode.")));
+                to_chat(usr, span_warning(I18n.T(Tx.disk_is_set_to_read_only_mode)));
                 return dot;
             }
 
@@ -1349,7 +1350,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  attempting to write (via deletion) to it
             if (Dm.truthy(diskette.read_only))
             {
-                to_chat(usr, span_warning(I18n.T("Disk is set to read only mode.")));
+                to_chat(usr, span_warning(I18n.T(Tx.disk_is_set_to_read_only_mode)));
                 return dot;
             }
 
@@ -1432,7 +1433,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             float buffer_index = buffer_index_of(@params["index"]);
             if (!make_cosmetic_dna_injector(dna_injector_type_to_flag(@params["type"]), genetic_makeup_buffer[buffer_index] as DmList))
             {
-                to_chat(usr, span_warning(I18n.T("Genetic data corrupted, unable to create injector.")));
+                to_chat(usr, span_warning(I18n.T(Tx.genetic_data_corrupted_unable_to_create)));
                 return dot;
             }
             injector_ready = world.time + MISC_INJECTOR_TIMEOUT;
@@ -1672,7 +1673,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             // GUARD CHECK - Make sure we limit the number of mutations appropriately
             if (LAZYLEN(injector_selection[adv_inj]) >= max_injector_mutations)
             {
-                to_chat(usr, span_warning(I18n.T("Advanced injector mutation storage is full.")));
+                to_chat(usr, span_warning(I18n.T(Tx.advanced_injector_mutation_storage_is_fu)));
                 return dot;
             }
 
@@ -1715,14 +1716,14 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             // If this would take us over the max instability, we inform the user.
             if (instability_total > max_injector_instability)
             {
-                to_chat(usr, span_warning(I18n.T("Extra mutation would make the advanced injector too instable.")));
+                to_chat(usr, span_warning(I18n.T(Tx.extra_mutation_would_make_the_advanced_i)));
                 return dot;
             }
 
             // If we've got here, all our checks are passed and we can successfully
             // add the mutation to the advanced injector.
             (injector_selection[adv_inj] as DmList).Add(await original.make_copy());
-            to_chat(usr, span_notice(I18n.T("Mutation successfully added to advanced injector.")));
+            to_chat(usr, span_notice(I18n.T(Tx.mutation_successfully_added_to_advanced)));
             await use_scanner_or_own_energy();
             return dot;
         }
@@ -1815,7 +1816,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  this catches that edge case
             if (!Dm.truthy(buffer_slot["UI"]))
             {
-                to_chat(usr, span_warning(I18n.T("Genetic data corrupted, unable to apply genetic data.")));
+                to_chat(usr, span_warning(I18n.T(Tx.genetic_data_corrupted_unable_to_apply_g)));
                 return FALSE;
             }
             enzyme_copy_timer = world.time + ENZYME_COPY_BASE_COOLDOWN; // COOLDOWN_START, inline (rules 11.1 (a))
@@ -1832,7 +1833,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  this catches that edge case
             if (!Dm.truthy(buffer_slot["UF"]))
             {
-                to_chat(usr, span_warning(I18n.T("Genetic data corrupted, unable to apply genetic data.")));
+                to_chat(usr, span_warning(I18n.T(Tx.genetic_data_corrupted_unable_to_apply_g)));
                 return FALSE;
             }
             enzyme_copy_timer = world.time + ENZYME_COPY_BASE_COOLDOWN; // COOLDOWN_START, inline (rules 11.1 (a))
@@ -1849,7 +1850,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  this catches that edge case
             if (!Dm.truthy(buffer_slot["name"]) || !Dm.truthy(buffer_slot["UE"]) || !Dm.truthy(buffer_slot["blood_type"]))
             {
-                to_chat(usr, span_warning(I18n.T("Genetic data corrupted, unable to apply genetic data.")));
+                to_chat(usr, span_warning(I18n.T(Tx.genetic_data_corrupted_unable_to_apply_g)));
                 return FALSE;
             }
             enzyme_copy_timer = world.time + ENZYME_COPY_BASE_COOLDOWN; // COOLDOWN_START, inline (rules 11.1 (a))
@@ -1868,7 +1869,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             //  this catches that edge case
             if (!Dm.truthy(buffer_slot["UI"]) || !Dm.truthy(buffer_slot["name"]) || !Dm.truthy(buffer_slot["UE"]) || !Dm.truthy(buffer_slot["UF"]) || !Dm.truthy(buffer_slot["blood_type"]))
             {
-                to_chat(usr, span_warning(I18n.T("Genetic data corrupted, unable to apply genetic data.")));
+                to_chat(usr, span_warning(I18n.T(Tx.genetic_data_corrupted_unable_to_apply_g)));
                 return FALSE;
             }
             enzyme_copy_timer = world.time + ENZYME_COPY_BASE_COOLDOWN; // COOLDOWN_START, inline (rules 11.1 (a))
@@ -2078,7 +2079,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
             object type = delayed_action["type"];
             DmList buffer_slot = delayed_action["buffer_slot"] as DmList;
             if (Dm.truthy(await apply_genetic_makeup(type, buffer_slot)))
-                to_chat(connected_scanner.occupant, span_notice(I18n.T("[] activates!", this)));
+                to_chat(connected_scanner.occupant, span_notice(I18n.T(Tx.activates, this)));
             delayed_action = null;
         }
     }
@@ -2448,7 +2449,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
         {
             datum_mutation HM = GET_INITIALIZED_MUTATION(path) as datum_mutation;
             Dm.append(ref stored_research.discovered_mutations, path);
-            await say(I18n.T("Successfully discovered [].", HM.name));
+            await say(I18n.T(Tx.successfully_discovered, HM.name));
             return TRUE;
         }
 
@@ -2626,7 +2627,7 @@ public partial class obj_machinery_computer_dna_console : obj_machinery_computer
         if (diskette == null)
             return;
 
-        to_chat(user, span_notice(I18n.T("You eject [] from [].", diskette, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_eject_from, diskette, this)));
 
         // Reset the state to console storage.
         tgui_view_state["storageMode"] = "console";

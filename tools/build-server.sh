@@ -55,6 +55,8 @@ grep -q '^REALTIME$' "$out/config/server.txt" && grep -q '^BIND_ADDRESS 0.0.0.0$
     || { echo "build-server: config/server.txt has no REALTIME, BIND_ADDRESS or #MAP metastation line to set" >&2; exit 1; }
 cp "$repo/config/admins.txt" "$repo/config/admin_ranks.txt" "$repo/config/dynamic.toml" "$repo/config/maps.txt" "$repo/config/awaymissionconfig.txt" "$repo/config/motd.txt" "$repo/config/word_filter.toml" "$repo/config/logging.txt" "$repo/config/puzzgrids.txt" "$out/config/"
 cp -R "$repo/maps" "$out/maps"
+# the game's English texts (docs/ai/specs/localization.md 3.3): read at start, so a text is edited on the server with no rebuild
+mkdir -p "$out/locale" && cp -R "$repo/locale/en" "$out/locale/en"
 cp "$repo/godot/assets/models/models.json" "$out/godot/assets/models/models.json"
 cp "$repo/godot/assets/tg/sound/index.json" "$out/godot/assets/tg/sound/index.json"
 cp "$repo/CHANGELOG.md" "$out/CHANGELOG.md" # tg's changelog window reads it (datum_changelog, ServerHost.MountChangelog)

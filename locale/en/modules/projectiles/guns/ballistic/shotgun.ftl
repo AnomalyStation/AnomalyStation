@@ -1,0 +1,12 @@
+alt-click-to-pump-it = Alt-click to pump it.
+switched-to-tube-b = switched to tube B
+switched-to-tube-a = switched to tube A
+there-is-a-secondary-magazine = There is a secondary magazine.
+it-has-round-remaining = It has { $a1 } round{ $a2 } remaining.
+shoot-with-right-click-to-swap-to = Shoot with right-click to swap to the secondary magazine after firing.
+if-the-magazine-is-empty-will-automatica = If the magazine is empty, { $a1 } will automatically swap to the secondary magazine.
+you-can-load-a-secondary-magazine-by = You can load a secondary magazine by right-clicking { $a1 } with the magazine you want to load.
+you-can-remove-a-secondary-magazine-by = You can remove a secondary magazine by alt-right-clicking { $a1 }.
+right-click-to-swap-the-magazine-to = Right-click to swap the magazine to the secondary position, and vice versa.
+secondary-loaded = secondary { $a1 } loaded
+right-click-to-shoot-the-hook = Right-click to shoot the hook.

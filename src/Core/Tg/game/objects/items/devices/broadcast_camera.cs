@@ -10,6 +10,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_devices_broadcast_camera;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,7 +60,7 @@ public partial class obj_item_broadcast_camera : obj_item
     public override async DmTask<object> attack_self_secondary(mob user = null, object modifiers = null)
     {
         object dot = await base.attack_self_secondary(user, modifiers);
-        broadcast_name = Dm.str(await tgui_input_text(user: user, title: I18n.T("Broadcast Name"), message: I18n.T("What will be the name of your broadcast?"), @default: Dm.text("[]", broadcast_name), max_length: MAX_CHARTER_LEN));
+        broadcast_name = Dm.str(await tgui_input_text(user: user, title: I18n.T(Tx.broadcast_name), message: I18n.T(Tx.what_will_be_the_name_of_your), @default: Dm.text("[]", broadcast_name), max_length: MAX_CHARTER_LEN));
         return dot;
     }
 
@@ -67,8 +68,8 @@ public partial class obj_item_broadcast_camera : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Broadcast name is <b>[]</b>", broadcast_name)));
-        Dm.append(ref dot, span_notice(I18n.T("The microphone is <b>[]</b>", Dm.truthy(active_microphone) ? I18n.T("On") : I18n.T("Off"))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.broadcast_name_is, broadcast_name)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_microphone_is, Dm.truthy(active_microphone) ? I18n.T(Tx.on) : I18n.T(Tx.off))));
         return dot;
     }
 
@@ -106,7 +107,7 @@ public partial class obj_item_broadcast_camera : obj_item
         internal_camera.view_range = camera_range;
         internal_camera.network = camera_networks;
         internal_camera.c_tag = Dm.text("LIVE: []", broadcast_name);
-        start_broadcasting_network(camera_networks, I18n.T("[] is now LIVE!", broadcast_name));
+        start_broadcasting_network(camera_networks, I18n.T(Tx.is_now_live, broadcast_name));
 
         // INTERNAL RADIO
         internal_radio = Dm.@new<obj_item_radio_entertainment_microphone>(this);
@@ -115,7 +116,7 @@ public partial class obj_item_broadcast_camera : obj_item
 
         await set_light_on(TRUE);
         playsound(source: this, soundin: Dm.resource("sound/machines/terminal/terminal_processing.ogg"), vol: 20, vary: FALSE, ignore_walls: FALSE);
-        balloon_alert_to_viewers(I18n.T("live!"));
+        balloon_alert_to_viewers(I18n.T(Tx.live));
     }
 
     /// When deactivating the camera
@@ -131,7 +132,7 @@ public partial class obj_item_broadcast_camera : obj_item
 
         await set_light_on(FALSE);
         playsound(source: this, soundin: Dm.resource("sound/machines/terminal/terminal_prompt_deny.ogg"), vol: 20, vary: FALSE, ignore_walls: FALSE);
-        balloon_alert_to_viewers(I18n.T("offline"));
+        balloon_alert_to_viewers(I18n.T(Tx.offline));
     }
 
     // tg: code/game/objects/items/devices/broadcast_camera.dm:119
@@ -140,7 +141,7 @@ public partial class obj_item_broadcast_camera : obj_item
         active_microphone = Dm.num(!Dm.truthy(active_microphone));
 
         /// Text popup for letting the user know that the microphone has changed state
-        balloon_alert(user, Dm.truthy(active_microphone) ? I18n.T("microphone activated") : I18n.T("microphone deactivated"));
+        balloon_alert(user, Dm.truthy(active_microphone) ? I18n.T(Tx.microphone_activated) : I18n.T(Tx.microphone_deactivated));
 
         ///If the radio exists as an object, set its state accordingly
         if (Dm.truthy(active))

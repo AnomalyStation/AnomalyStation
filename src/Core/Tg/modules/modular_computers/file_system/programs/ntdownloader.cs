@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_modular_computers_file_system_programs_ntdownloader;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,7 +103,7 @@ public partial class datum_computer_file_program_ntnetdownload : datum_computer_
         if (computer == null || !Dm.truthy(computer.store_file(downloaded_file, download_user?.resolve() as mob)))
         {
             // The download failed
-            downloaderror = I18n.T("I/O ERROR - Unable to save file. Check whether you have enough free space on your hard drive and whether your hard drive is properly connected. If the issue persists contact your system administrator for assistance.");
+            downloaderror = I18n.T(Tx.i_o_error_unable_to_save_file);
         }
         downloaded_file = null;
         download_completion = FALSE;

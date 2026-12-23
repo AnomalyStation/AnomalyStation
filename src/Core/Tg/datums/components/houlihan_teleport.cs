@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_houlihan_teleport;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,24 +70,24 @@ public partial class datum_component_houlihan_teleport : datum_component
         turf destination_turf = zlevels != null ? find_safe_turf(zlevels) as turf : get_safe_random_station_turf_equal_weight();
         if (destination_turf == null)
         {
-            source.balloon_alert(user, I18n.T("uh oh..."));
-            to_chat(user, span_warning(I18n.T("Nothing happens. You feel like this is a bad sign.")));
+            source.balloon_alert(user, I18n.T(Tx.uh_oh));
+            to_chat(user, span_warning(I18n.T(Tx.nothing_happens_you_feel_like_this_is)));
             return;
         }
 
         turf user_turf = get_turf(user);
         atom_movable dragged = user.pulling;
         await user.forceMove(destination_turf);
-        user_turf.balloon_alert_to_hearers(I18n.T("*pop*"));
+        user_turf.balloon_alert_to_hearers(I18n.T(Tx.pop));
         if (dragged != null)
         {
             turf dragged_turf = get_turf(dragged);
             await dragged.forceMove(destination_turf);
             await user.start_pulling(dragged, force: TRUE);
-            dragged_turf.balloon_alert_to_hearers(I18n.T("*pop*"));
+            dragged_turf.balloon_alert_to_hearers(I18n.T(Tx.pop));
         }
 
-        to_chat(Dm.list(user, dragged), span_notice(I18n.T("You blink and find yourself in <b>[]</b>.", get_area_name(destination_turf))));
+        to_chat(Dm.list(user, dragged), span_notice(I18n.T(Tx.you_blink_and_find_yourself_in, get_area_name(destination_turf))));
         await user.emote("blink");
         if (astype(dragged, typeof(mob)) is mob dragged_mob) // shhhhh just let it happen
             await dragged_mob.emote("blink");

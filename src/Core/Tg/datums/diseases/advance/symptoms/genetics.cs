@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_genetics;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class datum_symptom_genetic_mutation : datum_symptom
             return dot;
         if (disease.stage == 4 || disease.stage == 5)
         {
-            to_chat(carbon, span_warning(I18n.T(Dm.str(pick(Dm.list("Your skin feels itchy.", "You feel light headed."))))));
+            to_chat(carbon, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.your_skin_feels_itchy), I18n.T(Tx.you_feel_light_headed))))));
             Type mutation = carbon.get_random_mutation_path(Dm.bitand(NEGATIVE | MINOR_NEGATIVE | POSITIVE, Dm.bitnot(excludemuts))) as Type;
             if (mutation == null)
                 return dot;

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_drone_verbs;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,13 +49,13 @@ public partial class mob_living_basic_drone : mob_living_basic
     // tg: code/modules/mob/living/basic/drone/verbs.dm:24  GAME_VERB(/mob/living/basic/drone, drone_ping, "Drone ping", "Drone"): the body
     public virtual async DmTask __gvb_drone_ping(DmList structured_args = null)
     {
-        object alert_s = await tgui_input_list(this, I18n.T("Alert severity level"), I18n.T("Drone ping"), Dm.list("Low", "Medium", "High", "Critical")); // input(...) as null|anything in list(...)
+        object alert_s = await tgui_input_list(this, I18n.T(Tx.alert_severity_level), I18n.T(Tx.drone_ping), Dm.list("Low", "Medium", "High", "Critical")); // input(...) as null|anything in list(...)
 
         var A = get_area(loc) as area;
 
         if (Dm.truthy(alert_s) && A != null && stat != DEAD)
         {
-            string msg = span_big(I18n.T("DRONE PING: []: [] priority alert in []!", name, alert_s, A.name));
+            string msg = span_big(I18n.T(Tx.drone_ping_priority_alert_in, name, alert_s, A.name));
             alert_drones(msg);
         }
     }

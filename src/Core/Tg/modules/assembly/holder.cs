@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_holder;
 
 namespace Anomaly.Core.Tg;
 
@@ -53,7 +54,7 @@ public partial class obj_item_assembly_holder : obj_item
     {
         await attach(A, user);
         await attach(A2, user);
-        name = I18n.T("[]-[] assembly", A.name, A2.name);
+        name = I18n.T(Tx.assembly, A.name, A2.name);
         update_appearance();
         SSblackbox.record_feedback("tally", "assembly_made", 1, Dm.text("[]-[]", Dm.initial(A, (atom p) => p.name), Dm.initial(A2, (atom p) => p.name)));
     }
@@ -77,13 +78,13 @@ public partial class obj_item_assembly_holder : obj_item
     {
         if (Dm.truthy(attached_assembly.secured))
         {
-            balloon_alert(user, I18n.T("not attachable!"));
+            balloon_alert(user, I18n.T(Tx.not_attachable));
             return FALSE;
         }
 
         if (LAZYLEN(assemblies) >= HOLDER_MAX_ASSEMBLIES)
         {
-            balloon_alert(user, I18n.T("too many assemblies!"));
+            balloon_alert(user, I18n.T(Tx.too_many_assemblies));
             return FALSE;
         }
 
@@ -91,13 +92,13 @@ public partial class obj_item_assembly_holder : obj_item
         {
             if (Dm.locate_type(attached_assembly.type, assemblies) != null)
             {
-                balloon_alert(user, I18n.T("can't attach another of that!"));
+                balloon_alert(user, I18n.T(Tx.cant_attach_another_of_that));
                 return FALSE;
             }
         }
 
         await add_assembly(attached_assembly, user);
-        balloon_alert(user, I18n.T("part attached"));
+        balloon_alert(user, I18n.T(Tx.part_attached));
         return TRUE;
     }
 
@@ -115,9 +116,9 @@ public partial class obj_item_assembly_holder : obj_item
         await attach(attached_assembly, user);
         name = "";
         foreach (obj_item_assembly assembly in Dm.each_cast<obj_item_assembly>(assemblies))
-            name += I18n.T("[]-", assembly.name);
+            name += I18n.T(Tx.text, assembly.name);
         name = splicetext(name, length(name), length(name) + 1, "");
-        name += I18n.T(" assembly");
+        name += I18n.T(Tx.assembly_2);
         update_appearance();
     }
 
@@ -241,7 +242,7 @@ public partial class obj_item_assembly_holder : obj_item
     // tg: code/modules/assembly/holder.dm:156
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
-        loc.balloon_alert(user, I18n.T("disassembled"));
+        loc.balloon_alert(user, I18n.T(Tx.disassembled));
 
         await deconstruct(TRUE);
 
@@ -264,7 +265,7 @@ public partial class obj_item_assembly_holder : obj_item
         add_fingerprint(user);
         if (LAZYLEN(assemblies) == 1)
         {
-            balloon_alert(user, I18n.T("part missing!"));
+            balloon_alert(user, I18n.T(Tx.part_missing));
             return null;
         }
 

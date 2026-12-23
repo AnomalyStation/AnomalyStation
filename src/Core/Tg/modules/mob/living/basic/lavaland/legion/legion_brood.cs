@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_legion_legion_brood;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class mob_living_basic_mining_legion_brood : mob_living_basic_min
 
         if (isliving(target) && Dm.truthy(faction_check_atom(target as atom_movable)) && !istype(target, mob_creator?.type))
         {
-            visible_message(span_warning(I18n.T("[] melds with []'s flesh!", this, target)));
+            visible_message(span_warning(I18n.T(Tx.melds_with_s_flesh, this, target)));
             await (target as mob_living).apply_status_effect(typeof(datum_status_effect_regenerative_core));
             Dm.@new<obj_effect_temp_visual_heal>(get_turf(target), COLOR_HEALING_CYAN);
             await death();
@@ -77,7 +78,7 @@ public partial class mob_living_basic_mining_legion_brood : mob_living_basic_min
     // tg: code/modules/mob/living/basic/lavaland/legion/legion_brood.dm:83
     public virtual async DmTask infest(mob_living_carbon_human target = null)
     {
-        visible_message(span_warning(I18n.T("[] burrows into the flesh of []!", name, target)));
+        visible_message(span_warning(I18n.T(Tx.burrows_into_the_flesh_of, name, target)));
         Type spawn_type = get_legion_type(target) as Type;
         mob_living_basic_mining_legion new_legion = Dm.@new(spawn_type, loc) as mob_living_basic_mining_legion;
         await new_legion.consume(target);

@@ -1,0 +1,20 @@
+# machine draft
+pda = КПК { CASE($a1, "gen") }
+# machine draft
+id = ID { $a1 }
+# machine draft
+nchor = { $a1 }якорь
+# machine draft
+isnt-broken = не сломано!
+# machine draft
+not-enough-fuel = не хватает топлива!
+# BandaStation: code/modules/power/apc/apc_tool_act.dm
+repaired = отремонтирован
+# BandaStation: code/modules/food_and_drinks/machinery/microwave.dm
+swapped = заменена
+# machine draft
+rejected = отклонено!
+# machine draft
+this-id-card-does-not-appear-to = Эта ID-карта, похоже, несовместима с ID-красителем.
+# machine draft
+the-trim-you-selected-could-not-be = Выбранный вами шаблон не удалось добавить в { CASE($a1, "acc") }. Для записи данных этого шаблона понадобится более редкая ID-карта.

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_floppy_disk;
 
 namespace Anomaly.Core.Tg;
 
@@ -91,10 +92,10 @@ public partial class obj_item_disk : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        dot.Add(span_notice(I18n.T("The write-protect tab is set to [].", span_bold(Dm.truthy(read_only) ? I18n.T("protected") : I18n.T("unprotected")))));
+        dot.Add(span_notice(I18n.T(Tx.the_write_protect_tab_is_set_to, span_bold(Dm.truthy(read_only) ? I18n.T(Tx.@protected) : I18n.T(Tx.unprotected)))));
         if (Dm.truthy(custom_description))
         {
-            dot.Add(span_notice(I18n.T("There's something scribbled on the sticker:")));
+            dot.Add(span_notice(I18n.T(Tx.theres_something_scribbled_on_the_sticke)));
             dot.Add(span_notice(span_italics(Dm.text("\"[]\"", custom_description))));
         }
         return dot;
@@ -107,16 +108,16 @@ public partial class obj_item_disk : obj_item
         {
             if (!Dm.eq(sticker_icon_state, STARTING_STICKER))
             {
-                to_chat(user, span_warning(I18n.T("You can't add anything else!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_cant_add_anything_else)));
                 return ITEM_INTERACT_FAILURE;
             }
-            object newdescription = sanitize_text(await tgui_input_text(user, I18n.T("What do you want to write?"), I18n.T("Floppy Disk"), max_length: FLOPPY_MAX_TEXT_LENGTH, multiline: TRUE));
+            object newdescription = sanitize_text(await tgui_input_text(user, I18n.T(Tx.what_do_you_want_to_write), I18n.T(Tx.floppy_disk), max_length: FLOPPY_MAX_TEXT_LENGTH, multiline: TRUE));
             if (!Dm.truthy(newdescription))
                 return ITEM_INTERACT_FAILURE;
             if (!Dm.truthy(await can_interact(user)))
                 return ITEM_INTERACT_FAILURE;
             playsound(this, SFX_WRITING_PEN, 30);
-            to_chat(user, span_notice(I18n.T("You sign the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_sign_the, this)));
             custom_description = newdescription;
             set_sticker_icon_state(pick("o_text1", "o_text2", "o_text3"));
             return ITEM_INTERACT_SUCCESS;
@@ -129,11 +130,11 @@ public partial class obj_item_disk : obj_item
     {
         if (Dm.truthy(read_only_locked))
         {
-            to_chat(user, span_warning(I18n.T("The write-protect tab seems to be stuck in place!")));
+            to_chat(user, span_warning(I18n.T(Tx.the_write_protect_tab_seems_to_be)));
             return null;
         }
         read_only = Dm.truthy(read_only) ? FALSE : TRUE;
-        to_chat(user, span_notice(I18n.T("You flip the write-protect tab to [].", span_bold(Dm.truthy(read_only) ? I18n.T("protected") : I18n.T("unprotected")))));
+        to_chat(user, span_notice(I18n.T(Tx.you_flip_the_write_protect_tab_to, span_bold(Dm.truthy(read_only) ? I18n.T(Tx.@protected) : I18n.T(Tx.unprotected)))));
         return null;
     }
 
@@ -164,7 +165,7 @@ public partial class obj_item_disk : obj_item
             return CLICK_ACTION_BLOCKING;
 
         set_sticker_icon_state(sticker_variants[pick]);
-        to_chat(user, span_notice(I18n.T("You change the sticker on [] to '[]'.", this, pick)));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_sticker_on_to, this, pick)));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -248,7 +249,7 @@ public partial class obj_item_disk_stack : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("There are [] disks in the stack.", span_bold(Dm.text("[]", length(stacked_disks))))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.there_are_disks_in_the_stack, span_bold(Dm.text("[]", length(stacked_disks))))));
         return dot;
     }
 
@@ -268,13 +269,13 @@ public partial class obj_item_disk_stack : obj_item
     {
         if (Dm.num(length(stacked_disks)) >= MAX_DISK_STACK_SIZE)
         {
-            balloon_alert(user, I18n.T("can't add more!"));
+            balloon_alert(user, I18n.T(Tx.cant_add_more));
             return ITEM_INTERACT_BLOCKING;
         }
 
         await newdisk.forceMove(this);
         Dm.append(ref stacked_disks, newdisk);
-        balloon_alert(user, I18n.T("added to top"));
+        balloon_alert(user, I18n.T(Tx.added_to_top));
         update_appearance(UPDATE_OVERLAYS);
         return ITEM_INTERACT_SUCCESS;
     }
@@ -309,7 +310,7 @@ public partial class obj_item_disk_stack : obj_item
         if (Dm.num(length(stacked_disks)) > 1)
         {
             update_appearance(UPDATE_OVERLAYS);
-            balloon_alert(user, I18n.T("removed top disk"));
+            balloon_alert(user, I18n.T(Tx.removed_top_disk));
             return TRUE;
         }
 
@@ -328,7 +329,7 @@ public partial class obj_item_disk_stack : obj_item
             last_disk.pixel_y = pixel_y;
         }
 
-        last_disk.balloon_alert(user, I18n.T("removed top disk"));
+        last_disk.balloon_alert(user, I18n.T(Tx.removed_top_disk));
         qdel(this);
         return TRUE;
     }
@@ -355,12 +356,12 @@ public partial class obj_item_disk_stack : obj_item
 
         if (!Dm.truthy(amount_counter))
         {
-            balloon_alert(user, I18n.T("no space!"));
+            balloon_alert(user, I18n.T(Tx.no_space));
             return ITEM_INTERACT_BLOCKING;
         }
 
         update_appearance(UPDATE_OVERLAYS);
-        to_chat(user, span_notice(I18n.T("You merge two stacks of disks together.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_merge_two_stacks_of_disks_together)));
 
         if (!Dm.truthy(length(diskstack.stacked_disks)))
             qdel(diskstack);
@@ -387,7 +388,7 @@ public partial class obj_item_disk_stack : obj_item
             await each_disk.throw_at(get_step(this, Dm.num(pick(NORTH, NORTHEAST, EAST, SOUTHEAST, SOUTH, SOUTHWEST, WEST, NORTHWEST))), 1, 0.8f);
         }
 
-        visible_message(span_warning(I18n.T("The stack falls apart!")));
+        visible_message(span_warning(I18n.T(Tx.the_stack_falls_apart)));
         qdel(this);
     }
 

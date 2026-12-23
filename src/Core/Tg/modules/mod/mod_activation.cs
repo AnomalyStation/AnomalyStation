@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_mod_activation;
 
 namespace Anomaly.Core.Tg;
 
@@ -46,7 +47,7 @@ public partial class obj_item_mod_control : obj_item_mod
             return;
         if (Dm.truthy(activating))
         {
-            balloon_alert(user, I18n.T("currently []!", Dm.truthy(active) ? I18n.T("unsealing") : I18n.T("sealing")));
+            balloon_alert(user, I18n.T(Tx.currently, Dm.truthy(active) ? I18n.T(Tx.unsealing) : I18n.T(Tx.sealing)));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return;
         }
@@ -85,14 +86,14 @@ public partial class obj_item_mod_control : obj_item_mod
     {
         if (Dm.truthy(activating))
         {
-            balloon_alert(user, I18n.T("currently []!", Dm.truthy(active) ? I18n.T("unsealing") : I18n.T("sealing")));
+            balloon_alert(user, I18n.T(Tx.currently, Dm.truthy(active) ? I18n.T(Tx.unsealing) : I18n.T(Tx.sealing)));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return FALSE;
         }
         object deploy__1 = check_retracted();
-        wearer.visible_message(span_notice(I18n.T("[]'s [] [] its parts with a mechanical hiss.", wearer, this, Dm.truthy(deploy__1) ? I18n.T("deploys") : I18n.T("retracts"))),
-            span_notice(I18n.T("[] [] its parts with a mechanical hiss.", this, Dm.truthy(deploy__1) ? I18n.T("deploys") : I18n.T("retracts"))),
-            span_hear(I18n.T("You hear a mechanical hiss.")));
+        wearer.visible_message(span_notice(I18n.T(Tx.s_its_parts_with_a_mechanical_hiss, wearer, this, Dm.truthy(deploy__1) ? I18n.T(Tx.deploys) : I18n.T(Tx.retracts))),
+            span_notice(I18n.T(Tx.its_parts_with_a_mechanical_hiss, this, Dm.truthy(deploy__1) ? I18n.T(Tx.deploys) : I18n.T(Tx.retracts))),
+            span_hear(I18n.T(Tx.you_hear_a_mechanical_hiss)));
         playsound(this, Dm.resource("sound/vehicles/mecha/mechmove03.ogg"), 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         foreach (obj_item part in Dm.each_cast<obj_item>(get_parts()))
         {
@@ -123,7 +124,7 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (user == null)
                 return FALSE;
-            balloon_alert(user, I18n.T("already deployed!"));
+            balloon_alert(user, I18n.T(Tx.already_deployed));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
         }
         obj_item overslot = wearer.get_item_by_slot(part.slot_flags) as obj_item;
@@ -142,9 +143,9 @@ public partial class obj_item_mod_control : obj_item_mod
             SEND_SIGNAL(COMSIG_MOD_PART_DEPLOYED, Dm.list(this, user, part_datum));
             if (user != null)
             {
-                wearer.visible_message(span_notice(I18n.T("[]'s [] deploy[] with a mechanical hiss.", wearer, part.name, part.p_s())),
-                    span_notice(I18n.T("[] deploy[] with a mechanical hiss.", part, part.p_s())),
-                    span_hear(I18n.T("You hear a mechanical hiss.")));
+                wearer.visible_message(span_notice(I18n.T(Tx.s_deploy_with_a_mechanical_hiss, wearer, part.name, part.p_s())),
+                    span_notice(I18n.T(Tx.deploy_with_a_mechanical_hiss, part, part.p_s())),
+                    span_hear(I18n.T(Tx.you_hear_a_mechanical_hiss)));
                 playsound(this, Dm.resource("sound/vehicles/mecha/mechmove03.ogg"), 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
             }
             if (!Dm.truthy(active) || Dm.truthy(part_datum.@sealed))
@@ -158,7 +159,7 @@ public partial class obj_item_mod_control : obj_item_mod
             {
                 return TRUE;
             }
-            balloon_alert(user, I18n.T("can't seal, retracting!"));
+            balloon_alert(user, I18n.T(Tx.cant_seal_retracting));
             await retract(user, part, instant: TRUE);
         }
         else
@@ -167,7 +168,7 @@ public partial class obj_item_mod_control : obj_item_mod
                 await wearer.dropItemToGround(part_datum.overslotting, force: TRUE, silent: TRUE);
             if (user == null)
                 return FALSE;
-            balloon_alert(user, I18n.T("bodypart clothed!"));
+            balloon_alert(user, I18n.T(Tx.bodypart_clothed));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
         }
         return FALSE;
@@ -212,7 +213,7 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (user == null)
                 return FALSE;
-            balloon_alert(user, I18n.T("already retracted!"));
+            balloon_alert(user, I18n.T(Tx.already_retracted));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return FALSE;
         }
@@ -228,7 +229,7 @@ public partial class obj_item_mod_control : obj_item_mod
             }
             else if (!Dm.truthy(await delayed_seal_part(part as obj_item_clothing)))
             {
-                balloon_alert(user, I18n.T("can't unseal!"));
+                balloon_alert(user, I18n.T(Tx.cant_unseal));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
                 return FALSE;
             }
@@ -245,9 +246,9 @@ public partial class obj_item_mod_control : obj_item_mod
         await wearer.update_clothing(Dm.bitor(slot_flags, part.slot_flags));
         if (user == null)
             return TRUE;
-        wearer.visible_message(span_notice(I18n.T("[]'s [] retract[] back into [] with a mechanical hiss.", wearer, part.name, part.p_s(), this)),
-            span_notice(I18n.T("[] retract[] back into [] with a mechanical hiss.", part, part.p_s(), this)),
-            span_hear(I18n.T("You hear a mechanical hiss.")));
+        wearer.visible_message(span_notice(I18n.T(Tx.s_retract_back_into_with_a_mechanical, wearer, part.name, part.p_s(), this)),
+            span_notice(I18n.T(Tx.retract_back_into_with_a_mechanical_hiss, part, part.p_s(), this)),
+            span_hear(I18n.T(Tx.you_hear_a_mechanical_hiss)));
         if (!Dm.truthy(unsealing))
             playsound(this, Dm.resource("sound/vehicles/mecha/mechmove03.ogg"), 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
         return TRUE;
@@ -262,7 +263,7 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (!Dm.truthy(force_deactivate))
             {
-                balloon_alert(user, I18n.T("not equipped!"));
+                balloon_alert(user, I18n.T(Tx.not_equipped));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             }
             return FALSE;
@@ -274,19 +275,19 @@ public partial class obj_item_mod_control : obj_item_mod
         }
         if (Dm.truthy(locked) && !Dm.truthy(active) && !Dm.truthy(await allowed__proc(user)) && !Dm.truthy(force_deactivate))
         {
-            balloon_alert(user, I18n.T("access insufficient!"));
+            balloon_alert(user, I18n.T(Tx.access_insufficient));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return FALSE;
         }
         if (!Dm.truthy(get_charge()) && !Dm.truthy(force_deactivate))
         {
-            balloon_alert(user, I18n.T("no power source!"));
+            balloon_alert(user, I18n.T(Tx.no_power_source));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return FALSE;
         }
         if (Dm.truthy(open) && !Dm.truthy(force_deactivate))
         {
-            balloon_alert(user, I18n.T("panel open!"));
+            balloon_alert(user, I18n.T(Tx.panel_open));
             playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             return FALSE;
         }
@@ -294,7 +295,7 @@ public partial class obj_item_mod_control : obj_item_mod
         {
             if (!Dm.truthy(force_deactivate))
             {
-                balloon_alert(user, I18n.T("already []!", Dm.truthy(active) ? I18n.T("shutting down") : I18n.T("starting up")));
+                balloon_alert(user, I18n.T(Tx.already, Dm.truthy(active) ? I18n.T(Tx.shutting_down) : I18n.T(Tx.starting_up)));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
             }
             return FALSE;
@@ -308,14 +309,14 @@ public partial class obj_item_mod_control : obj_item_mod
         activating = TRUE;
         mod_link.end_call();
         object original_active_status = active;
-        to_chat(wearer, span_notice(I18n.T("MODsuit [].", Dm.truthy(active) ? I18n.T("shutting down") : I18n.T("starting up"))));
+        to_chat(wearer, span_notice(I18n.T(Tx.modsuit, Dm.truthy(active) ? I18n.T(Tx.shutting_down) : I18n.T(Tx.starting_up))));
         //deploy the control unit
         if (Dm.truthy(original_active_status))
         {
             if (Dm.truthy(await delayed_activation()))
             {
                 playsound(this, Dm.resource("sound/machines/synth/synth_no.ogg"), 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, frequency: 6000);
-                to_chat(wearer, span_notice(I18n.T("Control unit offline. Module capability removed.")));
+                to_chat(wearer, span_notice(I18n.T(Tx.control_unit_offline_module_capability_r)));
             }
             else
             {
@@ -337,7 +338,7 @@ public partial class obj_item_mod_control : obj_item_mod
                     await seal_part(sealed_part as obj_item_clothing, is_sealed: Dm.not(((datum_mod_part)get_part_datum(sealed_part)).@sealed));
                 if (Dm.truthy(original_active_status))
                     await control_activation(is_on: TRUE);
-                to_chat(wearer, span_notice(I18n.T("Critical error in sealing systems. Reverting process.")));
+                to_chat(wearer, span_notice(I18n.T(Tx.critical_error_in_sealing_systems_revert)));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
                 return null;
             }
@@ -357,15 +358,15 @@ public partial class obj_item_mod_control : obj_item_mod
                 activating = FALSE;
                 foreach (obj_item sealed_part in Dm.each_cast<obj_item>(sealed_parts))
                     await seal_part(sealed_part as obj_item_clothing, is_sealed: Dm.not(((datum_mod_part)get_part_datum(sealed_part)).@sealed));
-                to_chat(wearer, span_notice(I18n.T("Critical error in sealing systems. Reverting process.")));
+                to_chat(wearer, span_notice(I18n.T(Tx.critical_error_in_sealing_systems_revert)));
                 playsound(this, Dm.resource("sound/machines/scanner/scanbuzz.ogg"), 25, TRUE, SILENCED_SOUND_EXTRARANGE);
                 return null;
             }
         }
 
-        to_chat(wearer, span_notice(I18n.T("Systems [], [].", Dm.truthy(active) ? I18n.T("started up. Parts sealed. Welcome") : I18n.T("shut down. Parts unsealed. Goodbye"), wearer)));
+        to_chat(wearer, span_notice(I18n.T(Tx.systems, Dm.truthy(active) ? I18n.T(Tx.started_up_parts_sealed_welcome) : I18n.T(Tx.shut_down_parts_unsealed_goodbye), wearer)));
         if (ai_assistant != null)
-            to_chat(ai_assistant, span_notice(I18n.T("<b>SYSTEMS []: \"[]\"</b>", Dm.truthy(active) ? I18n.T("ACTIVATED. WELCOME") : I18n.T("DEACTIVATED. GOODBYE"), ai_assistant)));
+            to_chat(ai_assistant, span_notice(I18n.T(Tx.systems_2, Dm.truthy(active) ? I18n.T(Tx.activated_welcome) : I18n.T(Tx.deactivated_goodbye), ai_assistant)));
         activating = FALSE;
         SEND_SIGNAL(COMSIG_MOD_TOGGLED, Dm.list(this, user));
         return TRUE;
@@ -379,7 +380,7 @@ public partial class obj_item_mod_control : obj_item_mod
         datum_mod_part part_datum = get_part_datum(part) as datum_mod_part;
         if (Dm.truthy(await do_after(wearer, activation_step_time, wearer, MOD_ACTIVATION_STEP_FLAGS, extra_checks: Dm.@new<datum_callback>(this, nameof(get_wearer)), cog_icon: null)))
         {
-            to_chat(wearer, span_notice(I18n.T("[] [].", part, !Dm.truthy(part_datum.@sealed) ? part_datum.sealed_message : part_datum.unsealed_message)));
+            to_chat(wearer, span_notice(I18n.T(Tx.text, part, !Dm.truthy(part_datum.@sealed) ? part_datum.sealed_message : part_datum.unsealed_message)));
             playsound(this, Dm.resource("sound/vehicles/mecha/mechmove03.ogg"), 25, TRUE, SHORT_RANGE_SOUND_EXTRARANGE);
             await seal_part(part, is_sealed: Dm.not(part_datum.@sealed));
             return TRUE;

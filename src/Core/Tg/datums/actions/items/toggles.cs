@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_actions_items_toggles;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_action_item_action_toggle : datum_action_item_action
     {
         await base.New(__extra);
         obj_item item_target = target as obj_item;
-        name = I18n.T("Toggle []", item_target.name);
+        name = I18n.T(Tx.toggle, item_target.name);
     }
 }
 

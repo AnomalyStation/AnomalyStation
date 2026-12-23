@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_space_fauna_revenant__revenant;
 
 namespace Anomaly.Core.Tg;
 
@@ -141,10 +142,10 @@ public partial class mob_living_basic_revenant : mob_living_basic
     public override object get_status_tab_items()
     {
         object dot = base.get_status_tab_items();
-        dot = Dm.add(dot, I18n.T("Current Essence: [] E", essence >= max_essence ? essence : Dm.text("[] / []", essence, max_essence)));
-        dot = Dm.add(dot, I18n.T("Total Essence Stolen: [] SE", essence_accumulated));
-        dot = Dm.add(dot, I18n.T("Unused Stolen Essence: [] SE", essence_excess));
-        dot = Dm.add(dot, I18n.T("Perfect Souls Stolen: []", perfectsouls));
+        dot = Dm.add(dot, I18n.T(Tx.current_essence_e, essence >= max_essence ? essence : Dm.text("[] / []", essence, max_essence)));
+        dot = Dm.add(dot, I18n.T(Tx.total_essence_stolen_se, essence_accumulated));
+        dot = Dm.add(dot, I18n.T(Tx.unused_stolen_essence_se, essence_excess));
+        dot = Dm.add(dot, I18n.T(Tx.perfect_souls_stolen, perfectsouls));
         return dot;
     }
 
@@ -182,7 +183,7 @@ public partial class mob_living_basic_revenant : mob_living_basic
             message = trim(copytext_char(GlobalProcs.sanitize(message), 1, MAX_MESSAGE_LEN));
 
         log_talk(message, LOG_SAY);
-        string rendered = span_deadsay(I18n.T("<b>UNDEAD: []</b> says, \"[]\"", this, message));
+        string rendered = span_deadsay(I18n.T(Tx.undead_says, this, message));
         relay_to_list_and_observers(rendered, GLOB.revenant_relay_mobs, this);
         await DmTask.CompletedTask;
         return null;
@@ -392,8 +393,8 @@ public partial class mob_living_basic_revenant : mob_living_basic
         update_ability_status();
 
         visible_message(
-            span_warning(I18n.T("[] lets out a waning screech as violet mist swirls around its dissolving body!", this)),
-            span_revendanger(I18n.T("NO! No... it's too late, you can feel your essence []...", pick(I18n.T("breaking apart"), I18n.T("drifting away")))));
+            span_warning(I18n.T(Tx.lets_out_a_waning_screech_as_violet, this)),
+            span_revendanger(I18n.T(Tx.no_no_its_too_late_you_can, pick(I18n.T(Tx.breaking_apart), I18n.T(Tx.drifting_away)))));
 
         SetInvisibility(INVISIBILITY_NONE, GetType());
         icon_state = "revenant_draining";
@@ -412,7 +413,7 @@ public partial class mob_living_basic_revenant : mob_living_basic
         if (QDELETED(this) || !Dm.truthy(dormant)) // something fucky happened, abort. we MUST be dormant to go inside the ectoplasm.
             return;
 
-        visible_message(span_danger(I18n.T("[]'s body breaks apart into a fine pile of blue dust.", this)));
+        visible_message(span_danger(I18n.T(Tx.s_body_breaks_apart_into_a_fine, this)));
 
         Dm.@new<obj_item_ectoplasm_revenant>(get_turf(this), this); // the ectoplasm will handle moving us out of dormancy
     }
@@ -423,7 +424,7 @@ public partial class mob_living_basic_revenant : mob_living_basic
     {
         if (HAS_TRAIT(this, TRAIT_NO_TRANSFORM)) // just in case it occurs, need to provide some feedback
         {
-            balloon_alert(this, I18n.T("can't move!"));
+            balloon_alert(this, I18n.T(Tx.cant_move));
             return null;
         }
 
@@ -440,13 +441,13 @@ public partial class mob_living_basic_revenant : mob_living_basic
     public virtual DmList create_login_string()
     {
         DmList returnable_list = Dm.list();
-        returnable_list.Add(span_deadsay(span_boldbig(I18n.T("You are a revenant."))));
-        returnable_list.Add(span_bold(I18n.T("Your formerly mundane spirit has been infused with alien energies and empowered into a revenant.")));
-        returnable_list.Add(span_bold(I18n.T("You are not dead, not alive, but somewhere in between. You are capable of limited interaction with both worlds.")));
-        returnable_list.Add(span_bold(I18n.T("You are invincible and invisible to everyone but other ghosts. Most abilities will reveal you, rendering you vulnerable.")));
-        returnable_list.Add(span_bold(I18n.T("To function, you are to drain the life essence from humans. This essence is a resource, as well as your health, and will power all of your abilities.")));
-        returnable_list.Add(span_bold(I18n.T("<i>You do not remember anything of your past lives, nor will you remember anything about this one after your death.</i>")));
-        returnable_list.Add(span_bold(I18n.T("Be sure to read <a href=\"https://tgstation13.org/wiki/Revenant\">the wiki page</a> to learn more.")));
+        returnable_list.Add(span_deadsay(span_boldbig(I18n.T(Tx.you_are_a_revenant))));
+        returnable_list.Add(span_bold(I18n.T(Tx.your_formerly_mundane_spirit_has_been_in)));
+        returnable_list.Add(span_bold(I18n.T(Tx.you_are_not_dead_not_alive_but)));
+        returnable_list.Add(span_bold(I18n.T(Tx.you_are_invincible_and_invisible_to_ever)));
+        returnable_list.Add(span_bold(I18n.T(Tx.to_function_you_are_to_drain_the)));
+        returnable_list.Add(span_bold(I18n.T(Tx.you_do_not_remember_anything_of_your)));
+        returnable_list.Add(span_bold(I18n.T(Tx.be_sure_to_read_the_wiki_page)));
         return returnable_list;
     }
 
@@ -467,8 +468,8 @@ public partial class mob_living_basic_revenant : mob_living_basic
     public virtual void on_baned(object weapon = null, object user = null)
     {
         visible_message(
-            span_warning(I18n.T("[] violently flinches!", this)),
-            span_revendanger(I18n.T("As [] passes through you, you feel your essence draining away!", weapon)));
+            span_warning(I18n.T(Tx.violently_flinches, this)),
+            span_revendanger(I18n.T(Tx.as_passes_through_you_you_feel_your, weapon)));
         Waiting.NoSleep(apply_status_effect(typeof(datum_status_effect_revenant_inhibited), 3 * SECONDS));
     }
 
@@ -482,13 +483,13 @@ public partial class mob_living_basic_revenant : mob_living_basic
 
         if (Dm.truthy(Dm.bitand(step_turf.turf_flags, NOJAUNT)))
         {
-            to_chat(this, span_warning(I18n.T("Some strange aura is blocking the way.")));
+            to_chat(this, span_warning(I18n.T(Tx.some_strange_aura_is_blocking_the_way)));
             return false;
         }
 
         if (Dm.locate_type(typeof(obj_effect_decal_cleanable_food_salt), step_turf) != null)
         {
-            balloon_alert(this, I18n.T("blocked by salt!"));
+            balloon_alert(this, I18n.T(Tx.blocked_by_salt));
             Waiting.NoSleep(apply_status_effect(typeof(datum_status_effect_revenant_revealed), 2 * SECONDS));
             Waiting.NoSleep(apply_status_effect(typeof(datum_status_effect_incapacitating_paralyzed_revenant), 2 * SECONDS));
             return false;
@@ -496,7 +497,7 @@ public partial class mob_living_basic_revenant : mob_living_basic
 
         if (HAS_TRAIT(step_turf, TRAIT_TURF_BLESSED))
         {
-            to_chat(this, span_warning(I18n.T("Holy energies block your path!")));
+            to_chat(this, span_warning(I18n.T(Tx.holy_energies_block_your_path)));
             return false;
         }
 
@@ -524,21 +525,21 @@ public partial class mob_living_basic_revenant : mob_living_basic
         if (-essence_cost > essence)
         {
             if (!Dm.truthy(silent))
-                to_chat(this, span_revenwarning(I18n.T("You lack the essence to use that ability!")));
+                to_chat(this, span_revenwarning(I18n.T(Tx.you_lack_the_essence_to_use_that)));
             return FALSE;
         }
 
         if (Dm.truthy(dormant))
         {
             if (!Dm.truthy(silent))
-                to_chat(this, span_revenwarning(I18n.T("Your powers lie dormant right now!")));
+                to_chat(this, span_revenwarning(I18n.T(Tx.your_powers_lie_dormant_right_now)));
             return SPELL_CANCEL_CAST;
         }
 
         if (HAS_TRAIT(this, TRAIT_REVENANT_INHIBITED))
         {
             if (!Dm.truthy(silent))
-                to_chat(this, span_revenwarning(I18n.T("Your powers have been suppressed by a nullifying energy!")));
+                to_chat(this, span_revenwarning(I18n.T(Tx.your_powers_have_been_suppressed_by_a)));
             return FALSE;
         }
 
@@ -561,7 +562,7 @@ public partial class mob_living_basic_revenant : mob_living_basic
         if (isclosedturf(current))
         {
             if (!silent)
-                to_chat(this, span_revenwarning(I18n.T("You cannot use abilities from inside of a wall.")));
+                to_chat(this, span_revenwarning(I18n.T(Tx.you_cannot_use_abilities_from_inside_of)));
             return true;
         }
 
@@ -570,7 +571,7 @@ public partial class mob_living_basic_revenant : mob_living_basic
             if (!Dm.truthy(thing.density) || Dm.truthy(Waiting.NoSleep(thing.CanPass(this, get_dir(current, this)))))
                 continue;
             if (!silent)
-                to_chat(this, span_revenwarning(I18n.T("You cannot use abilities inside of a dense object.")));
+                to_chat(this, span_revenwarning(I18n.T(Tx.you_cannot_use_abilities_inside_of_a)));
             return true;
         }
         return false;
@@ -624,11 +625,11 @@ public partial class mob_living_basic_revenant : mob_living_basic
         update_ability_status();
         if (!silent)
         {
-            object from = Dm.truthy(source) ? I18n.T("from []", source) : "";
+            object from = Dm.truthy(source) ? I18n.T(Tx.from, source) : "";
             if (essence_to_change_by > 0)
-                to_chat(this, span_revennotice(I18n.T("Gained []E [].", essence_to_change_by, from)));
+                to_chat(this, span_revennotice(I18n.T(Tx.gained_e, essence_to_change_by, from)));
             else
-                to_chat(this, span_revenminor(I18n.T("Lost []E [].", essence_to_change_by, from)));
+                to_chat(this, span_revenminor(I18n.T(Tx.lost_e, essence_to_change_by, from)));
         }
         return true;
     }
@@ -680,11 +681,11 @@ public partial class mob_living_basic_revenant : mob_living_basic
     public virtual async DmTask get_new_user()
     {
         message_admins("A poll for the reforming revenant was created.");
-        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T("Do you want to be [] (reforming)?", span_notice(name)), check_jobban: ROLE_REVENANT, role: ROLE_REVENANT, poll_time: 5 * SECONDS, checked_target: this, alert_pic: this, role_name_text: "reforming revenant", chat_text_border_icon: this) as mob;
+        mob chosen_one = await SSpolling.poll_ghosts_for_target(I18n.T(Tx.do_you_want_to_be_reforming, span_notice(name)), check_jobban: ROLE_REVENANT, role: ROLE_REVENANT, poll_time: 5 * SECONDS, checked_target: this, alert_pic: this, role_name_text: "reforming revenant", chat_text_border_icon: this) as mob;
         if (chosen_one == null)
         {
             message_admins("No candidates were found for the new revenant.");
-            visible_message(span_revenwarning(I18n.T("A blue dust appears from thin air and settles down.")));
+            visible_message(span_revenwarning(I18n.T(Tx.a_blue_dust_appears_from_thin_air)));
             Dm.@new<obj_item_ectoplasm_revenant>(get_turf(this)); // inert
             qdel(this);
             return;

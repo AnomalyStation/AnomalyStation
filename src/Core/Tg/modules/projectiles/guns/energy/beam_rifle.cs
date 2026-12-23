@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_energy_beam_rifle;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class obj_item_gun_energy_event_horizon : obj_item_gun_energy
     {
         if (!HAS_TRAIT(user, TRAIT_USER_SCOPED))
         {
-            balloon_alert(user, I18n.T("must be scoped!"));
+            balloon_alert(user, I18n.T(Tx.must_be_scoped));
             return null;
         }
 

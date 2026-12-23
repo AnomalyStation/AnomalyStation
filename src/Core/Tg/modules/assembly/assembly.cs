@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_assembly_assembly;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,7 +111,7 @@ public partial class obj_item_assembly : obj_item
     {
         if (!Dm.truthy(secured))
         {
-            to_chat(user, span_warning(I18n.T("\\The [] is unsecured!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_unsecured, this)));
             return FALSE;
         }
         return TRUE;
@@ -195,26 +196,26 @@ public partial class obj_item_assembly : obj_item
             // If so, and we match types, don't create a holder - block it
             if (Dm.truthy(Dm.bitand(Dm.bitor(new_assembly.assembly_flags, assembly_flags), ASSEMBLY_NO_DUPLICATES)) && istype(new_assembly, type))
             {
-                balloon_alert(user, I18n.T("can't attach another []!", new_assembly.name));
+                balloon_alert(user, I18n.T(Tx.cant_attach_another, new_assembly.name));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.truthy(new_assembly.secured))
             {
-                balloon_alert(user, I18n.T("[] is not attachable!", new_assembly.name));
+                balloon_alert(user, I18n.T(Tx.is_not_attachable, new_assembly.name));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.truthy(secured))
             {
-                balloon_alert(user, I18n.T("[] is not attachable!", name));
+                balloon_alert(user, I18n.T(Tx.is_not_attachable, name));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             obj_item_assembly_holder new_holder = Dm.@new<obj_item_assembly_holder>(drop_location());
             holder = new_holder;
             await new_holder.assemble(this, new_assembly, user);
-            new_holder.balloon_alert(user, I18n.T("parts combined"));
+            new_holder.balloon_alert(user, I18n.T(Tx.parts_combined));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -231,9 +232,9 @@ public partial class obj_item_assembly : obj_item
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
         if (Dm.truthy(await toggle_secure()))
-            to_chat(user, span_notice(I18n.T("\\The [] is ready!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.is_ready, this)));
         else
-            to_chat(user, span_notice(I18n.T("\\The [] can now be attached!", this)));
+            to_chat(user, span_notice(I18n.T(Tx.can_now_be_attached, this)));
         // tg: code/modules/assembly/assembly.dm:159
         add_fingerprint(user);
         return ITEM_INTERACT_SUCCESS;
@@ -244,7 +245,7 @@ public partial class obj_item_assembly : obj_item
     {
         object dot = null;
         dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("\\The [] []", this, Dm.truthy(secured) ? I18n.T("is secured and ready to be used!") : I18n.T("can be attached to other things."))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.text, this, Dm.truthy(secured) ? I18n.T(Tx.is_secured_and_ready_to_be_used) : I18n.T(Tx.can_be_attached_to_other_things))));
         return dot;
     }
 

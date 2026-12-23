@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_storage_subtypes_others_bag_of_holding;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,8 +52,8 @@ public partial class datum_storage_bag_of_holding : datum_storage
     public virtual async DmTask<object> confirm_recursive_insertion(obj_item to_insert = null, mob_living user = null)
     {
         area bag_area = get_area(user) as area;
-        object safety = await tgui_alert(user, I18n.T("Doing this will have extremely dire consequences for the station and its crew. Be sure you know what you're doing."), I18n.T("Put in []?", to_insert.name), Dm.list(I18n.T("Proceed"), I18n.T("Abort")));
-        return Dm.eq(safety, I18n.T("Proceed"))
+        object safety = await tgui_alert(user, I18n.T(Tx.doing_this_will_have_extremely_dire_cons), I18n.T(Tx.put_in, to_insert.name), Dm.list(I18n.T(Tx.proceed), I18n.T(Tx.abort)));
+        return Dm.eq(safety, I18n.T(Tx.proceed))
             && !QDELETED(to_insert)
             && !QDELETED(parent)
             && !QDELETED(real_location)
@@ -67,8 +68,8 @@ public partial class datum_storage_bag_of_holding : datum_storage
     {
         turf rift_loc = get_turf(parent);
         user.visible_message(
-            span_userdanger(I18n.T("The Bluespace interfaces of the two devices catastrophically malfunction!")),
-            span_danger(I18n.T("The Bluespace interfaces of the two devices catastrophically malfunction!")));
+            span_userdanger(I18n.T(Tx.the_bluespace_interfaces_of_the_two_devi)),
+            span_danger(I18n.T(Tx.the_bluespace_interfaces_of_the_two_devi)));
 
         message_admins(Dm.text("[] detonated a bag of holding at [].", ADMIN_LOOKUPFLW(user), ADMIN_VERBOSEJMP(rift_loc)));
         user.log_message(Dm.text("detonated a bag of holding at [].", loc_name(rift_loc)), LOG_ATTACK, color: "red");

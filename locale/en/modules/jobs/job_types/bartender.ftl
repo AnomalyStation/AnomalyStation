@@ -1,0 +1,1 @@
+youre-not-technically-old-enough-to-acce = You're not technically old enough to access or serve alcohol, but your ID has been discreetly modified to display your age as { $a1 }. Try to keep that a secret!

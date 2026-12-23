@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_magic_madness_touch;
 
 namespace Anomaly.Core.Tg;
 
@@ -24,8 +25,8 @@ public partial class datum_action_cooldown_spell_touch_mad_touch : datum_action_
     public override DmTask on_antimagic_triggered(obj_item_melee_touch_attack hand = null, atom victim = null, mob_living_carbon caster = null)
     {
         victim.visible_message(
-            span_danger(I18n.T("The spell bounces off of []!", victim)),
-            span_danger(I18n.T("The spell bounces off of you!")));
+            span_danger(I18n.T(Tx.the_spell_bounces_off_of, victim)),
+            span_danger(I18n.T(Tx.the_spell_bounces_off_of_you)));
         return DmTask.CompletedTask;
     }
 
@@ -33,7 +34,7 @@ public partial class datum_action_cooldown_spell_touch_mad_touch : datum_action_
     public override async DmTask<object> cast_on_hand_hit(obj_item_melee_touch_attack hand = null, atom victim_atom = null, mob_living_carbon caster = null)
     {
         var victim = (mob_living_carbon_human)victim_atom;
-        to_chat(caster, span_warning(I18n.T("[] has been cursed!", victim.name)));
+        to_chat(caster, span_warning(I18n.T(Tx.has_been_cursed, victim.name)));
         await victim.add_mood_event("gates_of_mansus", typeof(datum_mood_event_gates_of_mansus));
         return TRUE;
     }

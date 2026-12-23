@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_bitrunning_objects_landmarks;
 
 namespace Anomaly.Core.Tg;
 
@@ -38,7 +39,7 @@ public partial class obj_effect_landmark_bitrunning_crate_replacer : obj_effect_
                     if (crate_to_check is obj_structure_closet_crate_secure_bitrunning_encrypted)
                     {
                         encrypted_crate = crate_to_check as obj_structure_closet_crate_secure_bitrunning_encrypted;
-                        crate_to_check.desc += span_hypnophrase(I18n.T(" This feels like the crate we're looking for!"));
+                        crate_to_check.desc += span_hypnophrase(I18n.T(Tx.this_feels_like_the_crate_were_looking));
                     }
                     else
                         Dm.append(ref crate_list, crate_to_check);

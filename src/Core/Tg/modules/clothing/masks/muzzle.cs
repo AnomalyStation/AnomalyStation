@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_masks_muzzle;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class obj_item_clothing_mask_muzzle : obj_item_clothing_mask
     {
         if (user.get_item_by_slot(ITEM_SLOT_MASK) == this)
         {
-            to_chat(user, span_warning(I18n.T("You need help taking this off!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_help_taking_this_off)));
             return null;
         }
         return await base.attack_paw(user, modifiers);
@@ -49,7 +50,7 @@ public partial class obj_item_clothing_mask_muzzle_tape : obj_item_clothing_mask
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(dot, Dm.text("[]", span_notice(I18n.T("Use it on someone while not in combat mode to tape their mouth closed!"))));
+        Dm.append(dot, Dm.text("[]", span_notice(I18n.T(Tx.use_it_on_someone_while_not_in))));
         return dot;
     }
 
@@ -64,7 +65,7 @@ public partial class obj_item_clothing_mask_muzzle_tape : obj_item_clothing_mask
         {
             await ((mob_living)user).apply_damage(stripping_damage, BRUTE, BODY_ZONE_HEAD);
             Waiting.Detach(user.emote("scream"));
-            to_chat(user, span_userdanger(I18n.T("You feel a massive pain as hundreds of tiny spikes tear free from your face!")));
+            to_chat(user, span_userdanger(I18n.T(Tx.you_feel_a_massive_pain_as_hundreds)));
         }
         return dot;
     }
@@ -78,16 +79,16 @@ public partial class obj_item_clothing_mask_muzzle_tape : obj_item_clothing_mask
             return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
         if (Dm.truthy(victim.is_mouth_covered(ITEM_SLOT_HEAD)))
         {
-            to_chat(attacker, span_notice(I18n.T("[]'s mouth is covered.", victim)));
+            to_chat(attacker, span_notice(I18n.T(Tx.s_mouth_is_covered, victim)));
             return null;
         }
         if (!Dm.truthy(await mob_can_equip(victim, ITEM_SLOT_MASK)))
         {
-            to_chat(attacker, span_notice(I18n.T("[] is already wearing somthing on their face.", victim)));
+            to_chat(attacker, span_notice(I18n.T(Tx.is_already_wearing_somthing_on_their_fac, victim)));
             return null;
         }
-        balloon_alert(attacker, I18n.T("taping mouth..."));
-        to_chat(victim, span_userdanger(I18n.T("[] is attempting to tape your mouth closed!", attacker)));
+        balloon_alert(attacker, I18n.T(Tx.taping_mouth));
+        to_chat(victim, span_userdanger(I18n.T(Tx.is_attempting_to_tape_your_mouth_closed, attacker)));
         if (!Dm.truthy(await do_after(attacker, equip_delay_other, target: victim)))
             return null;
         await victim.equip_to_slot_if_possible(this, ITEM_SLOT_MASK);

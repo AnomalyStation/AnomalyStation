@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_crossbreeding__misc;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,13 +24,13 @@ public partial class obj_item_camera_rewind : obj_item_camera
     {
         await base.on_flash(target, user);
         if (user == target)
-            to_chat(user, span_notice(I18n.T("You take a selfie!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_take_a_selfie)));
         else
         {
-            to_chat(user, span_notice(I18n.T("You take a photo with []!", target)));
-            to_chat(target, span_notice(I18n.T("[] takes a photo with you!", user)));
+            to_chat(user, span_notice(I18n.T(Tx.you_take_a_photo_with, target)));
+            to_chat(target, span_notice(I18n.T(Tx.takes_a_photo_with_you, user)));
         }
-        to_chat(target, span_boldnotice(I18n.T("You'll remember this moment forever!")));
+        to_chat(target, span_boldnotice(I18n.T(Tx.youll_remember_this_moment_forever)));
 
         await target.AddComponent(typeof(datum_component_dejavu), 2);
     }
@@ -105,12 +106,12 @@ public partial class obj_item_barriercube : obj_item
         await DmTask.CompletedTask;
         if (Dm.locate<obj_structure_barricade_slime>(get_turf(loc)) != null)
         {
-            to_chat(user, span_warning(I18n.T("You can't fit more than one barrier in the same space!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_fit_more_than_one_barrier)));
             return null;
         }
-        to_chat(user, span_notice(I18n.T("You squeeze [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_squeeze, this)));
         obj B = Dm.@new<obj_structure_barricade_slime>(get_turf(loc));
-        B.visible_message(span_warning(I18n.T("[] suddenly grows into a large, gelatinous barrier!", this)));
+        B.visible_message(span_warning(I18n.T(Tx.suddenly_grows_into_a_large_gelatinous_b, this)));
         qdel(this);
         return null;
     }
@@ -155,43 +156,43 @@ public partial class obj_item_capturedevice : obj_item
     {
         if (Dm.truthy(Dm.length(contents)))
         {
-            to_chat(user, span_warning(I18n.T("The device already has something inside.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_device_already_has_something_inside)));
             return null;
         }
         if (!isanimal_or_basicmob(pokemon))
         {
-            to_chat(user, span_warning(I18n.T("The capture device only works on simple creatures.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_capture_device_only_works_on_simple)));
             return null;
         }
         if (pokemon.mind != null)
         {
-            to_chat(user, span_notice(I18n.T("You offer the device to [].", pokemon)));
-            if (Dm.eq(await tgui_alert(pokemon, I18n.T("Would you like to enter []'s capture device?", user), I18n.T("Gold Capture Device"), Dm.list("Yes", "No")), "Yes"))
+            to_chat(user, span_notice(I18n.T(Tx.you_offer_the_device_to, pokemon)));
+            if (Dm.eq(await tgui_alert(pokemon, I18n.T(Tx.would_you_like_to_enter_s_capture, user), I18n.T(Tx.gold_capture_device), Dm.list("Yes", "No")), "Yes"))
             {
                 if (Dm.truthy(await user.can_perform_action(this)) && Dm.truthy(await user.can_perform_action(pokemon)))
                 {
-                    to_chat(user, span_notice(I18n.T("You store [] in the capture device.", pokemon)));
-                    to_chat(pokemon, span_notice(I18n.T("The world warps around you, and you're suddenly in an endless void, with a window to the outside floating in front of you.")));
+                    to_chat(user, span_notice(I18n.T(Tx.you_store_in_the_capture_device, pokemon)));
+                    to_chat(pokemon, span_notice(I18n.T(Tx.the_world_warps_around_you_and_youre)));
                     await store(pokemon);
                 }
                 else
                 {
-                    to_chat(user, span_warning(I18n.T("You were too far away from [].", pokemon)));
-                    to_chat(pokemon, span_warning(I18n.T("You were too far away from [].", user)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_were_too_far_away_from, pokemon)));
+                    to_chat(pokemon, span_warning(I18n.T(Tx.you_were_too_far_away_from, user)));
                 }
             }
             else
             {
-                to_chat(user, span_warning(I18n.T("[] refused to enter the device.", pokemon)));
+                to_chat(user, span_warning(I18n.T(Tx.refused_to_enter_the_device, pokemon)));
                 return null;
             }
         }
         else if (!Dm.truthy(pokemon.has_faction(FACTION_NEUTRAL)))
         {
-            to_chat(user, span_warning(I18n.T("This creature is too aggressive to capture.")));
+            to_chat(user, span_warning(I18n.T(Tx.this_creature_is_too_aggressive_to_captu)));
             return null;
         }
-        to_chat(user, span_notice(I18n.T("You store [] in the capture device.", pokemon)));
+        to_chat(user, span_notice(I18n.T(Tx.you_store_in_the_capture_device, pokemon)));
         await store(pokemon);
         return null;
     }
@@ -201,11 +202,11 @@ public partial class obj_item_capturedevice : obj_item
     {
         if (contents.len > 0)
         {
-            to_chat(user, span_notice(I18n.T("You open the capture device!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_open_the_capture_device)));
             await release();
         }
         else
-            to_chat(user, span_warning(I18n.T("The device is empty...")));
+            to_chat(user, span_warning(I18n.T(Tx.the_device_is_empty)));
         return null;
     }
 

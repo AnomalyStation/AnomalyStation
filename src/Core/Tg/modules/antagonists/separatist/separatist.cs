@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_separatist_separatist;
 
 namespace Anomaly.Core.Tg;
 
@@ -69,7 +70,7 @@ public partial class datum_team_nation : datum_team
         var destroy = Dm.@new<datum_objective_destroy_nation>(null, attacking_nation);
         destroy.team = this;
         objectives.Add(destroy);
-        update_all_member_objectives(span_danger(I18n.T("The nation of [] has declared the intent to conquer []! You have new objectives.", attacking_nation, this)));
+        update_all_member_objectives(span_danger(I18n.T(Tx.the_nation_of_has_declared_the_intent, attacking_nation, this)));
     }
 
     // tg: code/modules/antagonists/separatist/separatist.dm:73

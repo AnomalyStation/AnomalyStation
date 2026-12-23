@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_wizard_hammer;
 
 namespace Anomaly.Core.Tg;
 
@@ -90,9 +91,9 @@ public partial class obj_item_mjollnir : obj_item
         await target.Knockdown(100);
         var lightning = Dm.@new<datum_effect_system_basic_lightning_spread>(target.loc, 5, TRUE);
         await lightning.start();
-        target.visible_message(span_danger(I18n.T("[] is shocked by []!", target.name, this)),
-            span_userdanger(I18n.T("You feel a powerful shock course through your body sending you flying!")),
-            span_hear(I18n.T("You hear a heavy electrical crack!")));
+        target.visible_message(span_danger(I18n.T(Tx.is_shocked_by, target.name, this)),
+            span_userdanger(I18n.T(Tx.you_feel_a_powerful_shock_course_through)),
+            span_hear(I18n.T(Tx.you_hear_a_heavy_electrical_crack)));
         await target.throw_at(get_edge_target_turf(target, get_dir(this, get_step_away(target, this))) as atom, 200, 4);
     }
 

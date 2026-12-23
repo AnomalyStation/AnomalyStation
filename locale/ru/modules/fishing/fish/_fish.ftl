@@ -1,0 +1,122 @@
+# machine draft
+slaps-self-with-but-nothing-happens = { CAPITALIZE(CASE($a1, "nom")) } бьёт себя { CASE($a2, "ins") }, но ничего не происходит!
+# machine draft
+slaps-self-with-but-fails-to-go = { CAPITALIZE(CASE($a1, "nom")) } бьёт себя { CASE($a2, "ins") }, но не решается довести дело до конца!
+# machine draft
+checking-pulse = проверка пульса
+# machine draft
+checks-the-pulse-of-with = { CAPITALIZE(CASE($a1, "nom")) } проверяет пульс { CASE($a2, "gen") } с помощью { CASE($a3, "gen") }.
+# machine draft
+you-check-the-pulse-of-with = Вы проверяете пульс { CASE($a1, "gen") } с помощью { CASE($a2, "gen") }.
+# machine draft
+appears-to-be-perfectly-healthy = { CAPITALIZE(CASE($a1, "nom")) } совершенно здоров{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    }!
+# machine draft
+stuck-to-your-hand = { CAPITALIZE(CASE($a1, "nom")) } прилип{ GENDER($a1) ->
+       *[male] {""}
+        [female] ла
+        [neuter] ло
+        [plural] ли
+    } к вашей руке!
+# machine draft
+releasing-fish = выпуск рыбы...
+# machine draft
+fish-released = рыба выпущена
+# machine draft
+bye-bye = Пока, { $a1 }.
+# machine draft
+may-rest-in-peace = Да покоится { $a1 } с миром...
+# machine draft
+releases-into = { CAPITALIZE(CASE($a1, "nom")) } выпускает { CASE($a2, "acc") } в { CASE($a3, "acc") }
+# machine draft
+you-release-into = Вы выпускаете { CASE($a1, "acc") } в { CASE($a2, "acc") }. { $a3 }
+# machine draft
+you-hear-a-splash = Вы слышите всплеск.
+# machine draft
+slips-out-of-your-hands-in-pain = { CAPITALIZE(CASE($a1, "nom")) } выскальзывает из ваших рук от боли!
+# BandaStation: code/modules/food_and_drinks/machinery/processor.dm
+is-empty = Внутри { CASE($a1, "gen") } пусто!
+# machine draft
+text = { $a1 } { $a2 }
+# machine draft
+isnt-hungry = не голоден
+# BandaStation: code/modules/antagonists/voidwalker/voidwalker_mob.dm
+is-dead = мёртв!
+# machine draft
+fed = накормлен { $a1 }
+# machine draft
+caught-by-on = Поймано { $a1 } в { CASE($a2, "pre") }.
+# machine draft
+cm-long = { $a1 } { $a2 } см в длину.
+# machine draft
+weigh = { CAPITALIZE(CASE($a1, "nom")) } вес{ GENDER($a2) ->
+       *[male] ит
+        [female] ит
+        [neuter] ит
+        [plural] ят
+    } { $a3 } { $a4 }.
+# machine draft
+the-standard-unit-of-measurement-for-spa = стандартная единица измерения для рыб космической эры
+# machine draft
+kiloclam = киломорская ракушка
+# machine draft
+been-edited-by-a-fish-genegun-ll = { CAPITALIZE(CASE($a1, "nom")) } отредактирован рыбьим генным пистолетом. { CAPITALIZE(CASE($a2, "nom")) } умрёт при повторном редактировании.
+# machine draft
+can-be-used-as-a-fishing-bait = { CAPITALIZE(CASE($a1, "nom")) } можно использовать как наживку для рыбалки.
+# machine draft
+been-bitten-by-someone = { CAPITALIZE(CASE($a1, "nom")) } кто-то укусил.
+# machine draft
+text-2 = { $a1 } { $a2 }.
+# machine draft
+taking-the-big-snooze = глубокий сон
+# BandaStation: modular_bandastation/translations/public/ru_emotes.toml
+dead = Э.: притвориться мертвым
+# machine draft
+starving = голодает
+# machine draft
+drowning = утопление
+# machine draft
+dying = умирающий
+# machine draft
+very-unhealthy = очень нездоров
+# machine draft
+unhealthy = нездоровый
+# machine draft
+mostly-healthy = в основном здоров
+# machine draft
+disperses-into = { CAPITALIZE(CASE($a1, "nom")) } рассеивается в { CASE($a2, "pre") }
+# machine draft
+twitches-for-a-moment = на мгновение дёргается!
+# BandaStation: code/modules/mob/living/basic/vermin/mouse.dm
+invalid-creature = недопустимое существо!
+# machine draft
+not-dead = { CAPITALIZE(CASE($a1, "nom")) } не мертв{ GENDER($a1) ->
+       *[male] {""}
+        [female] а
+        [neuter] о
+        [plural] ы
+    }!
+# machine draft
+you-try-to-pet-but-motionless = Вы пытаетесь погладить { CASE($a1, "acc") }, но { $a2 } неподвижно!
+# machine draft
+you-try-to-pet-but-not-feeling = Вы пытаетесь погладить { CASE($a1, "acc") }, но { $a2 } нездоровится!
+# machine draft
+runs-away-from-your-finger-as-you = { CAPITALIZE(CASE($a1, "nom")) } убегает от вашего пальца, когда вы опускаете его в воду!
+# machine draft
+you-try-to-pet-but-squirm-away = Вы пытаетесь погладить { CASE($a1, "acc") }, но { CAPITALIZE(CASE($a2, "nom")) } вырывается!
+# machine draft
+dances-around-before-biting = { CAPITALIZE(CASE($a1, "nom")) } пританцовывает перед тем, как укусить { CASE($a2, "acc") }!
+# machine draft
+dances-around-before-biting-you = { CAPITALIZE(CASE($a1, "nom")) } пританцовывает, а затем кусает вас!
+# machine draft
+bites-s-hand = { CAPITALIZE(CASE($a1, "nom")) } кусает руку { CASE($a2, "gen") }!
+# machine draft
+you-pet-as-you-hold-only-for = Вы гладите { CASE($a1, "acc") }, держа { CASE($a2, "acc") }, но { CAPITALIZE(CASE($a3, "nom")) } радостно кусает в ответ!
+# machine draft
+dances-around = { CAPITALIZE(CASE($a1, "nom")) } пляшет вокруг!
+# machine draft
+you-pet-as-you-hold = Вы гладите { CASE($a1, "acc") }, держа { CASE($a2, "acc") }.

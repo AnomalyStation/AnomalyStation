@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_food_packaged;
 
 namespace Anomaly.Core.Tg;
 
@@ -27,7 +28,7 @@ public partial class obj_item_food_canned : obj_item_food
     // tg: code/modules/food_and_drinks/food/packaged.dm:22
     public virtual async DmTask open_can(mob user = null)
     {
-        to_chat(user, span_notice(I18n.T("You pull back the tab of \\the [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_pull_back_the_tab_of, this)));
         playsound(user.loc, Dm.resource("sound/items/foodcanopen.ogg"), 50);
         Dm.combine(ref ((datum_reagents)reagents).flags, OPENCONTAINER);
         preserved_food = FALSE;
@@ -49,7 +50,7 @@ public partial class obj_item_food_canned : obj_item_food
     {
         if (!Dm.truthy(is_drainable()))
         {
-            to_chat(user, span_warning(I18n.T("[]'s lid hasn't been opened!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_lid_hasnt_been_opened, this)));
             return FALSE;
         }
         return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
@@ -99,10 +100,10 @@ public partial class obj_item_food_ready_donk : obj_item_food
     public override async DmTask<object> examine_more(mob user = null)
     {
         DmList dot = await base.examine_more(user) as DmList;
-        dot.Add(span_notice(I18n.T("<i>You browse the back of the box...</i>")));
-        dot.Add(Dm.text("\t[]", span_info(I18n.T("Ready-Donk: a product of Donk Co."))));
-        dot.Add(Dm.text("\t[]", span_info(I18n.T("Heating instructions: open box and pierce film, heat in microwave on high for 2 minutes. Allow to stand for 60 seconds prior to eating. Product will be hot."))));
-        dot.Add(Dm.text("\t[]", span_info(I18n.T("Per 200g serving contains: 8g Sodium; 25g Fat, of which 22g are saturated; 2g Sugar."))));
+        dot.Add(span_notice(I18n.T(Tx.you_browse_the_back_of_the_box)));
+        dot.Add(Dm.text("\t[]", span_info(I18n.T(Tx.ready_donk_a_product_of_donk_co))));
+        dot.Add(Dm.text("\t[]", span_info(I18n.T(Tx.heating_instructions_open_box_and_pierce))));
+        dot.Add(Dm.text("\t[]", span_info(I18n.T(Tx.per_200g_serving_contains_8g_sodium_25g))));
         return dot;
     }
 }
@@ -157,9 +158,9 @@ public partial class obj_item_food_canned_envirochow : obj_item_food_canned
     {
         await hungry_pet.apply_status_effect(typeof(datum_status_effect_limited_buff_health_buff)); //the status effect keeps track of the stacks
         hungry_pet.visible_message(
-            span_notice(I18n.T("[] chows down on [].", hungry_pet, this)),
-            span_nicegreen(I18n.T("You chow down on [].", this)),
-            span_notice(I18n.T("You hear sloppy eating noises.")));
+            span_notice(I18n.T(Tx.chows_down_on, hungry_pet, this)),
+            span_nicegreen(I18n.T(Tx.you_chow_down_on, this)),
+            span_notice(I18n.T(Tx.you_hear_sloppy_eating_noises)));
         // SEND_SIGNAL(src, COMSIG_FOOD_CONSUMED, hungry_pet, dog_mom ? dog_mom : hungry_pet) (rules 11.1 (e), a statement): if there is no dog mom, we assume the pet fed itself
         if (Dm.truthy(this._listen_lookup?[COMSIG_FOOD_CONSUMED]))
             this._SendSignal(COMSIG_FOOD_CONSUMED, Dm.list(this, hungry_pet, Dm.truthy(dog_mom) ? dog_mom : hungry_pet));
@@ -192,7 +193,7 @@ public partial class obj_item_food_canned_squid_ink : obj_item_food_canned
             await victim.adjust_temp_blindness_up_to(2.5f * SECONDS, 3 * SECONDS);
             await victim.adjust_confusion_up_to(2.5f * SECONDS, 3 * SECONDS);
         }
-        victim.visible_message(span_warning(I18n.T("[] is inked by []!", victim, this)), span_userdanger(I18n.T("You've been inked by []!", this)));
+        victim.visible_message(span_warning(I18n.T(Tx.is_inked_by, victim, this)), span_userdanger(I18n.T(Tx.youve_been_inked_by, this)));
         playsound(victim, SFX_DESECRATION, 50, TRUE);
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_evil_clone_evil_clone;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,9 +35,9 @@ public partial class datum_antagonist_evil_clone : datum_antagonist
         mob_living current_mob = owner.current as mob_living;
         if (current_mob != null)
         {
-            to_chat(current_mob, span_big(I18n.T("You are [].", current_mob.real_name)));
-            to_chat(current_mob, span_hypnophrase(I18n.T("You are the <b>only</b> [].", current_mob.real_name)));
-            to_chat(current_mob, span_boldwarning(I18n.T("Anyone else pretending to be [] must be punished.", current_mob.real_name)));
+            to_chat(current_mob, span_big(I18n.T(Tx.you_are, current_mob.real_name)));
+            to_chat(current_mob, span_hypnophrase(I18n.T(Tx.you_are_the_only, current_mob.real_name)));
+            to_chat(current_mob, span_boldwarning(I18n.T(Tx.anyone_else_pretending_to_be_must_be, current_mob.real_name)));
         }
         await owner.announce_objectives();
     }
@@ -61,7 +62,7 @@ public partial class datum_objective_accept_no_substitutes : datum_objective
     public virtual void set_target_name(object new_name = null)
     {
         target_name = new_name;
-        explanation_text = I18n.T("Ensure that nobody with the name [] remains alive.", target_name);
+        explanation_text = I18n.T(Tx.ensure_that_nobody_with_the_name_remains, target_name);
     }
 
     // tg: code/modules/antagonists/evil_clone/evil_clone.dm:46

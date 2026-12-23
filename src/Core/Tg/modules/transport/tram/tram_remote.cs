@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_transport_tram_tram_remote;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,13 +33,13 @@ public partial class obj_item_assembly_control_transport_remote : obj_item_assem
     {
         if (!Dm.truthy(specific_transport_id))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Link tram");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.link_tram);
             return CONTEXTUAL_SCREENTIP_SET;
         }
-        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Dispatch tram");
-        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Select destination");
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Toggle door safeties");
-        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Change tram");
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.dispatch_tram);
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.select_destination);
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.toggle_door_safeties);
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.change_tram);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -50,7 +51,7 @@ public partial class obj_item_assembly_control_transport_remote : obj_item_assem
         foreach (obj_effect_landmark_transport_nav_beacon_tram_platform platform in Dm.each<obj_effect_landmark_transport_nav_beacon_tram_platform>(SStransport.nav_beacons[specific_transport_id]))
             LAZYADD(ref available_platforms, platform.name);
 
-        object selected_platform = await tgui_input_list(user, I18n.T("Available destinations"), I18n.T("Where to?"), available_platforms);
+        object selected_platform = await tgui_input_list(user, I18n.T(Tx.available_destinations), I18n.T(Tx.where_to), available_platforms);
         foreach (obj_effect_landmark_transport_nav_beacon_tram_platform potential_platform in Dm.each<obj_effect_landmark_transport_nav_beacon_tram_platform>(SStransport.nav_beacons[specific_transport_id]))
         {
             if (Dm.eq(potential_platform.name, selected_platform))
@@ -60,8 +61,8 @@ public partial class obj_item_assembly_control_transport_remote : obj_item_assem
             }
         }
 
-        balloon_alert(user, I18n.T("set []", selected_platform));
-        to_chat(user, span_notice(I18n.T("You change the platform ID on [] to [].", this, selected_platform)));
+        balloon_alert(user, I18n.T(Tx.set, selected_platform));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_platform_id_on_to, this, selected_platform)));
         return null;
     }
 
@@ -75,7 +76,7 @@ public partial class obj_item_assembly_control_transport_remote : obj_item_assem
         else if (Dm.eq(options, RAPID_MODE))
             options = Dm.num(Dm.bitand(options, ~RAPID_MODE));
         update_appearance();
-        balloon_alert(user, I18n.T("mode: []", Dm.truthy(options) ? I18n.T("fast") : I18n.T("safe")));
+        balloon_alert(user, I18n.T(Tx.mode, Dm.truthy(options) ? I18n.T(Tx.fast) : I18n.T(Tx.safe)));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -85,19 +86,19 @@ public partial class obj_item_assembly_control_transport_remote : obj_item_assem
         object dot = await base.examine(user, __extra);
         if (!Dm.truthy(specific_transport_id))
         {
-            Dm.append(ref dot, I18n.T("There is an X showing on the display."));
-            Dm.append(ref dot, I18n.T("Left-click to link to a tram."));
+            Dm.append(ref dot, I18n.T(Tx.there_is_an_x_showing_on_the));
+            Dm.append(ref dot, I18n.T(Tx.left_click_to_link_to_a_tram));
             return dot;
         }
-        Dm.append(ref dot, I18n.T("The rapid mode light is [].", Dm.truthy(options) ? I18n.T("on") : I18n.T("off")));
+        Dm.append(ref dot, I18n.T(Tx.the_rapid_mode_light_is, Dm.truthy(options) ? I18n.T(Tx.on) : I18n.T(Tx.off)));
         if (Dm.truthy(cooldown))
-            Dm.append(ref dot, I18n.T("The number on the display shows [].", DisplayTimeText(cooldown, 1)));
+            Dm.append(ref dot, I18n.T(Tx.the_number_on_the_display_shows, DisplayTimeText(cooldown, 1)));
         else
-            Dm.append(ref dot, I18n.T("The display indicates ready."));
-        Dm.append(ref dot, I18n.T("Left-click to dispatch tram."));
-        Dm.append(ref dot, I18n.T("Right-click to set destination."));
-        Dm.append(ref dot, I18n.T("Ctrl-click to toggle safety bypass."));
-        Dm.append(ref dot, I18n.T("Alt-click to change configured tram."));
+            Dm.append(ref dot, I18n.T(Tx.the_display_indicates_ready));
+        Dm.append(ref dot, I18n.T(Tx.left_click_to_dispatch_tram));
+        Dm.append(ref dot, I18n.T(Tx.right_click_to_set_destination));
+        Dm.append(ref dot, I18n.T(Tx.ctrl_click_to_toggle_safety_bypass));
+        Dm.append(ref dot, I18n.T(Tx.alt_click_to_change_configured_tram));
         return dot;
     }
 
@@ -136,7 +137,7 @@ public partial class obj_item_assembly_control_transport_remote : obj_item_assem
 
         if (Dm.truthy(cooldown))
         {
-            balloon_alert(user, I18n.T("cooldown: []", DisplayTimeText(cooldown, 1)));
+            balloon_alert(user, I18n.T(Tx.cooldown, DisplayTimeText(cooldown, 1)));
             return null;
         }
 
@@ -152,12 +153,12 @@ public partial class obj_item_assembly_control_transport_remote : obj_item_assem
         mob user = activator;
         if (!Dm.truthy(specific_transport_id))
         {
-            balloon_alert(user, I18n.T("no tram linked!"));
+            balloon_alert(user, I18n.T(Tx.no_tram_linked));
             return null;
         }
         if (!Dm.truthy(destination_value))
         {
-            balloon_alert(user, I18n.T("no destination!"));
+            balloon_alert(user, I18n.T(Tx.no_destination));
             return null;
         }
 
@@ -180,13 +181,13 @@ public partial class obj_item_assembly_control_transport_remote : obj_item_assem
         foreach (datum_transport_controller_linear_tram tram in Dm.each<datum_transport_controller_linear_tram>(SStransport.transports_by_type[TRANSPORT_TYPE_TRAM]))
             LAZYADD(ref transports_available, tram.specific_transport_id);
 
-        object picked = await tgui_input_list(user, I18n.T("Available transports"), I18n.T("Select a transport"), transports_available);
+        object picked = await tgui_input_list(user, I18n.T(Tx.available_transports), I18n.T(Tx.select_a_transport), transports_available);
         specific_transport_id = picked == null ? null : Dm.text("[]", picked);
 
         if (Dm.truthy(specific_transport_id))
-            balloon_alert(user, I18n.T("tram linked"));
+            balloon_alert(user, I18n.T(Tx.tram_linked));
         else
-            balloon_alert(user, I18n.T("link failed!"));
+            balloon_alert(user, I18n.T(Tx.link_failed));
 
         update_appearance();
     }

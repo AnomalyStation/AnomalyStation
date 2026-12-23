@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_bartender;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_outfit_job_bartender : datum_outfit_job
         if (Dm.num(user.age) < AGE_MINOR)
         {
             W.registered_age = AGE_MINOR;
-            to_chat(user, span_notice(I18n.T("You're not technically old enough to access or serve alcohol, but your ID has been discreetly modified to display your age as []. Try to keep that a secret!", AGE_MINOR)));
+            to_chat(user, span_notice(I18n.T(Tx.youre_not_technically_old_enough_to_acce, AGE_MINOR)));
         }
     }
 }

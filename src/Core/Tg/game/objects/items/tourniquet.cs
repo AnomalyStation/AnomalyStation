@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_tourniquet;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,7 +42,7 @@ public partial class obj_item_tourniquet : obj_item
     // tg: code/game/objects/items/tourniquet.dm:28
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to wrap [] around [] neck too tight! It looks like [] trying to commit suicide!", user, this, p_their(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_wrap_around_neck_too_tight, user, this, p_their(), user.p_theyre())));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, user)))
             return SHAME;
         obj_item_bodypart head = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart;
@@ -142,41 +143,41 @@ public partial class obj_item_tourniquet : obj_item
         if (Dm.eq(limb.body_zone, BODY_ZONE_HEAD))
         {
             user.visible_message(
-                span_warning(I18n.T("[] begins applying [] to [] neck...", user, this, user == patient ? p_their() : I18n.T("[]'s", patient))),
-                span_userdanger(I18n.T("You begin applying [] to [] neck, though you begin wonder if this is a good idea...?", this, user == patient ? I18n.T("your") : I18n.T("[]'s", patient))),
+                span_warning(I18n.T(Tx.begins_applying_to_neck, user, this, user == patient ? p_their() : I18n.T(Tx.s, patient))),
+                span_userdanger(I18n.T(Tx.you_begin_applying_to_neck_though_you, this, user == patient ? I18n.T(Tx.your) : I18n.T(Tx.s, patient))),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 ignored_mobs: patient);
             if (user != patient)
                 patient.show_message(
-                    span_userdanger(I18n.T("[] begins applying [] to your neck! That can't be a good idea...!", user, this)),
+                    span_userdanger(I18n.T(Tx.begins_applying_to_your_neck_that_cant, user, this)),
                     MSG_VISUAL,
-                    span_userdanger(I18n.T("You feel [] start wrapping something tight around your neck! That can't be a good idea...!", user)));
+                    span_userdanger(I18n.T(Tx.you_feel_start_wrapping_something_tight, user)));
         }
         else if (speed_boosted)
         {
             user.visible_message(
-                span_notice(I18n.T("[] begins expertly applying [] to [] own []...", user, this, user == patient ? p_their() : I18n.T("[]'s", patient), limb.plaintext_zone)),
-                span_notice(I18n.T("You begin expertly applying [] to [] own [], keeping the holo-image indications in mind...", this, user == patient ? I18n.T("your") : I18n.T("[]'s", patient), limb.plaintext_zone)),
+                span_notice(I18n.T(Tx.begins_expertly_applying_to_own, user, this, user == patient ? p_their() : I18n.T(Tx.s, patient), limb.plaintext_zone)),
+                span_notice(I18n.T(Tx.you_begin_expertly_applying_to_own_keepi, this, user == patient ? I18n.T(Tx.your) : I18n.T(Tx.s, patient), limb.plaintext_zone)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 ignored_mobs: patient);
             if (user != patient)
                 patient.show_message(
-                    span_notice(I18n.T("[] begins expertly applying [] to your []...", user, this, limb.plaintext_zone)),
+                    span_notice(I18n.T(Tx.begins_expertly_applying_to_your, user, this, limb.plaintext_zone)),
                     MSG_VISUAL,
-                    span_notice(I18n.T("You feel [] start wrapping something around your [] with expert precision...", user, limb.plaintext_zone)));
+                    span_notice(I18n.T(Tx.you_feel_start_wrapping_something_around, user, limb.plaintext_zone)));
         }
         else
         {
             user.visible_message(
-                span_warning(I18n.T("[] begins applying [] to [] []...", user, this, user == patient ? p_their() : I18n.T("[]'s", patient), limb.plaintext_zone)),
-                span_warning(I18n.T("You begin applying [] to [] []...", this, user == patient ? I18n.T("your") : I18n.T("[]'s", patient), limb.plaintext_zone)),
+                span_warning(I18n.T(Tx.begins_applying_to, user, this, user == patient ? p_their() : I18n.T(Tx.s, patient), limb.plaintext_zone)),
+                span_warning(I18n.T(Tx.you_begin_applying_to, this, user == patient ? I18n.T(Tx.your) : I18n.T(Tx.s, patient), limb.plaintext_zone)),
                 visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE,
                 ignored_mobs: patient);
             if (user != patient)
                 patient.show_message(
-                    span_warning(I18n.T("[] begins applying [] to your []...", user, this, limb.plaintext_zone)),
+                    span_warning(I18n.T(Tx.begins_applying_to_your, user, this, limb.plaintext_zone)),
                     MSG_VISUAL,
-                    span_warning(I18n.T("You feel [] start wrapping something around your []...", user, limb.plaintext_zone)));
+                    span_warning(I18n.T(Tx.you_feel_start_wrapping_something_around_2, user, limb.plaintext_zone)));
         }
 
         if (!Dm.truthy(await do_after(user, 5 * SECONDS * speed_multiplier, patient)))

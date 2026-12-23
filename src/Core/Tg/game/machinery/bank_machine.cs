@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_bank_machine;
 
 namespace Anomaly.Core.Tg;
 
@@ -107,7 +108,7 @@ public partial class obj_machinery_computer_bank_machine : obj_machinery_compute
         if (synced_bank_account != null)
         {
             synced_bank_account.adjust_money(value);
-            await say(I18n.T("[] deposited! The [] is now [] [].", MONEY_NAME_CAPITALIZED, synced_bank_account.account_holder, synced_bank_account.account_balance, MONEY_SYMBOL));
+            await say(I18n.T(Tx.deposited_the_is_now, MONEY_NAME_CAPITALIZED, synced_bank_account.account_holder, synced_bank_account.account_balance, MONEY_SYMBOL));
         }
         qdel(tool);
         return ITEM_INTERACT_SUCCESS;
@@ -121,14 +122,14 @@ public partial class obj_machinery_computer_bank_machine : obj_machinery_compute
             return dot;
         if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(BROKEN, NOPOWER))))
         {
-            Waiting.NoSleep(say(I18n.T("Insufficient power. Halting siphon.")));
+            Waiting.NoSleep(say(I18n.T(Tx.insufficient_power_halting_siphon)));
             end_siphon();
             return dot;
         }
         float siphon_am = 100 * Dm.num(seconds_per_tick);
         if (!synced_bank_account.has_money(siphon_am))
         {
-            Waiting.NoSleep(say(I18n.T("[] depleted. Halting siphon.", synced_bank_account.account_holder)));
+            Waiting.NoSleep(say(I18n.T(Tx.depleted_halting_siphon, synced_bank_account.account_holder)));
             end_siphon();
             return dot;
         }
@@ -139,7 +140,7 @@ public partial class obj_machinery_computer_bank_machine : obj_machinery_compute
         if (next_warning < world.time && prob(15))
         {
             var A = get_area(loc as atom) as area;
-            string message = I18n.T("[]redit withdrawal underway in [][]", Dm.truthy(unauthorized) ? I18n.T("Unauthorized c") : "C", Dm.initial(A, (area p) => p.name), Dm.truthy(unauthorized) ? "!!" : "...");
+            string message = I18n.T(Tx.redit_withdrawal_underway_in, Dm.truthy(unauthorized) ? I18n.T(Tx.unauthorized_c) : "C", Dm.initial(A, (area p) => p.name), Dm.truthy(unauthorized) ? "!!" : "...");
             radio.talk_into(this, message, radio_channel);
             next_warning = world.time + minimum_time_between_warnings;
         }
@@ -183,15 +184,15 @@ public partial class obj_machinery_computer_bank_machine : obj_machinery_compute
             case "siphon":
                 if (Dm.truthy(is_station_level(this.z)) || Dm.truthy(is_centcom_level(this.z)))
                 {
-                    await say(I18n.T("Siphon of station [] has begun!", MONEY_NAME));
+                    await say(I18n.T(Tx.siphon_of_station_has_begun, MONEY_NAME));
                     start_siphon(ui.user as mob_living_carbon);
                 }
                 else
-                    await say(I18n.T("Error: Console not in reach of station, withdrawal cannot begin."));
+                    await say(I18n.T(Tx.error_console_not_in_reach_of_station));
                 dot = TRUE;
                 break;
             case "halt":
-                await say(I18n.T("Station [] withdrawal halted.", MONEY_NAME_SINGULAR));
+                await say(I18n.T(Tx.station_withdrawal_halted, MONEY_NAME_SINGULAR));
                 end_siphon();
                 dot = TRUE;
                 break;
@@ -205,7 +206,7 @@ public partial class obj_machinery_computer_bank_machine : obj_machinery_compute
         await base.on_changed_z_level(old_turf, new_turf, same_z_layer, notify_contents);
         if (Dm.truthy(siphoning) && !(Dm.truthy(is_station_level(this.z)) || Dm.truthy(is_centcom_level(this.z))))
         {
-            await say(I18n.T("Error: Console not in reach of station. Siphon halted."));
+            await say(I18n.T(Tx.error_console_not_in_reach_of_station_2));
             end_siphon();
         }
     }

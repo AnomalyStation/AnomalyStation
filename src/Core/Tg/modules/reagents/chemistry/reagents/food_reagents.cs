@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_reagents_food_reagents;
 
 namespace Anomaly.Core.Tg;
 
@@ -196,16 +197,16 @@ public partial class datum_reagent_consumable_nutriment_fat : datum_reagent_cons
             return dot;
         if (Dm.truthy(is_type_in_typecache(exposed_obj, GLOB.oilfry_blacklisted_items)) || Dm.truthy(Dm.bitand(exposed_obj.resistance_flags, INDESTRUCTIBLE)))
         {
-            exposed_obj.visible_message(span_notice(I18n.T("The hot oil has no effect on []!", exposed_obj)));
+            exposed_obj.visible_message(span_notice(I18n.T(Tx.the_hot_oil_has_no_effect_on, exposed_obj)));
             return dot;
         }
         if (exposed_obj.atom_storage != null)
         {
-            exposed_obj.visible_message(span_notice(I18n.T("The hot oil splatters about as [] touches it. It seems too full to cook properly!", exposed_obj)));
+            exposed_obj.visible_message(span_notice(I18n.T(Tx.the_hot_oil_splatters_about_as_touches, exposed_obj)));
             return dot;
         }
 
-        exposed_obj.visible_message(span_warning(I18n.T("[] rapidly fries as it's splashed with hot oil! Somehow.", exposed_obj)));
+        exposed_obj.visible_message(span_warning(I18n.T(Tx.rapidly_fries_as_its_splashed_with_hot, exposed_obj)));
         await exposed_obj.AddElement(typeof(datum_element_fried_item), Dm.num(volume) * SECONDS);
         // tg runtimes here on an item that has no reagents holder (after the frying); the port skips the add for it
         if (exposed_obj.reagents is datum_reagents fried_reagents)
@@ -230,7 +231,7 @@ public partial class datum_reagent_consumable_nutriment_fat : datum_reagent_cons
         if (HAS_TRAIT(exposed_mob, TRAIT_OIL_FRIED))
             return;
 
-        exposed_mob.visible_message(span_warning(I18n.T("The boiling oil sizzles as it covers []!", exposed_mob)), span_userdanger(I18n.T("You're covered in boiling oil!")));
+        exposed_mob.visible_message(span_warning(I18n.T(Tx.the_boiling_oil_sizzles_as_it_covers, exposed_mob)), span_userdanger(I18n.T(Tx.youre_covered_in_boiling_oil)));
         if (Dm.truthy(FryLoss))
         {
             await exposed_mob.emote("scream");
@@ -310,7 +311,7 @@ public partial class datum_reagent_consumable_sugar : datum_reagent_consumable
     public override async DmTask overdose_start(mob_living affected_mob = null, object metabolization_ratio = null)
     {
         await base.overdose_start(affected_mob, metabolization_ratio);
-        to_chat(affected_mob, span_userdanger(I18n.T("You go into hyperglycemic shock! Lay off the twinkies!")));
+        to_chat(affected_mob, span_userdanger(I18n.T(Tx.you_go_into_hyperglycemic_shock_lay_off)));
         await affected_mob.AdjustSleeping(20 * SECONDS);
     }
 
@@ -474,7 +475,7 @@ public partial class datum_reagent_consumable_condensedcapsaicin : datum_reagent
             if (!Dm.truthy(holder.has_reagent(typeof(datum_reagent_consumable_milk))))
             {
                 if (prob(15))
-                    to_chat(exposed_mob, span_danger(Dm.text("[]", pick(I18n.T("Your head pounds."), I18n.T("Your mouth feels like it's on fire."), I18n.T("You feel dizzy.")))));
+                    to_chat(exposed_mob, span_danger(Dm.text("[]", pick(I18n.T(Tx.your_head_pounds), I18n.T(Tx.your_mouth_feels_like_its_on_fire), I18n.T(Tx.you_feel_dizzy)))));
                 if (prob(10))
                     await victim.set_eye_blur_if_lower(2 * SECONDS);
                 if (prob(10))
@@ -494,7 +495,7 @@ public partial class datum_reagent_consumable_condensedcapsaicin : datum_reagent
         if (!Dm.truthy(holder.has_reagent(typeof(datum_reagent_consumable_milk))))
         {
             if (SPT_PROB(5, seconds_per_tick))
-                mob.visible_message(span_warning(Dm.text("[] []", mob, pick(I18n.T("dry heaves!"), I18n.T("coughs!"), I18n.T("splutters!")))));
+                mob.visible_message(span_warning(Dm.text("[] []", mob, pick(I18n.T(Tx.dry_heaves), I18n.T(Tx.coughs), I18n.T(Tx.splutters)))));
         }
         return dot;
     }
@@ -551,7 +552,7 @@ public partial class datum_wound_pierce_bleed : datum_wound_pierce
         await adjust_blood_flow(-0.06f * Dm.num(reac_volume), Dm.num(initial_flow) * 0.6f); // 20u of a salt shacker * 0.1 = -1.6~ blood flow, but is always clamped to, at best, third blood loss from that wound.
         // Crystal irritation worsening recovery.
         gauzed_clot_rate = Dm.num(gauzed_clot_rate) * 0.65f;
-        to_chat(carbies, span_notice(I18n.T("The salt bits seep in and stick to [], painfully irritating the skin but soaking up most of the blood.", LOWER_TEXT(this))));
+        to_chat(carbies, span_notice(I18n.T(Tx.the_salt_bits_seep_in_and_stick, LOWER_TEXT(this))));
     }
 }
 
@@ -564,7 +565,7 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
         await adjust_blood_flow(-0.1f * Dm.num(reac_volume), Dm.num(initial_flow) * 0.5f); // 20u of a salt shacker * 0.1 = -2~ blood flow, but is always clamped to, at best, halve blood loss from that wound.
         // Crystal irritation worsening recovery.
         clot_rate = Dm.num(clot_rate) * 0.75f;
-        to_chat(carbies, span_notice(I18n.T("The salt bits seep in and stick to [], painfully irritating the skin but soaking up most of the blood.", LOWER_TEXT(this))));
+        to_chat(carbies, span_notice(I18n.T(Tx.the_salt_bits_seep_in_and_stick, LOWER_TEXT(this))));
     }
 }
 
@@ -580,7 +581,7 @@ public partial class datum_wound_burn_flesh : datum_wound_burn
         infection = Dm.num(infection) - max(VALUE_PER(0.3f, 30) * Dm.num(reac_volume), 0);
         infection_rate += VALUE_PER(0.12f, 30) * Dm.num(reac_volume);
         flesh_healing -= max(VALUE_PER(5, 30) * Dm.num(reac_volume), 0);
-        to_chat(victim, span_notice(I18n.T("The salt bits seep in and stick to [], painfully irritating the skin! After a few moments, it feels marginally better.", LOWER_TEXT(this))));
+        to_chat(victim, span_notice(I18n.T(Tx.the_salt_bits_seep_in_and_stick_2, LOWER_TEXT(this))));
     }
 }
 
@@ -598,9 +599,9 @@ public partial class datum_reagent_consumable_garlic : datum_reagent_consumable
             if (SPT_PROB(min((current_cycle - 1) / 2, 12.5f), seconds_per_tick))
             {
                 if (HAS_TRAIT(mob, TRAIT_ANOSMIA))
-                    to_chat(mob, span_danger(I18n.T("You feel that something is wrong, your strength is leaving you! You can barely think...")));
+                    to_chat(mob, span_danger(I18n.T(Tx.you_feel_that_something_is_wrong_your)));
                 else
-                    to_chat(mob, span_danger(I18n.T("You can't get the scent of garlic out of your nose! You can barely think...")));
+                    to_chat(mob, span_danger(I18n.T(Tx.you_cant_get_the_scent_of_garlic)));
                 await mob.Paralyze(10);
                 await mob.set_jitter_if_lower(20 * SECONDS);
             }
@@ -636,7 +637,7 @@ public partial class datum_reagent_consumable_tearjuice : datum_reagent_consumab
             object tear_proof = victim.is_eyes_covered();
             if (!Dm.truthy(tear_proof))
             {
-                to_chat(exposed_mob, span_warning(I18n.T("Your eyes sting!")));
+                to_chat(exposed_mob, span_warning(I18n.T(Tx.your_eyes_sting)));
                 await victim.emote("cry");
                 await victim.adjust_eye_blur(6 * SECONDS);
             }
@@ -723,7 +724,7 @@ public partial class datum_wound_pierce_bleed : datum_wound_pierce
     public override async DmTask on_flour(object reac_volume = null, mob_living_carbon carbies = null)
     {
         await adjust_blood_flow(-0.015f * Dm.num(reac_volume)); // 30u of a flour sack * 0.015 = -0.45~ blood flow, prettay good
-        to_chat(carbies, span_notice(I18n.T("The flour seeps into [], painfully drying it up and absorbing some of the blood.", LOWER_TEXT(this))));
+        to_chat(carbies, span_notice(I18n.T(Tx.the_flour_seeps_into_painfully_drying_it, LOWER_TEXT(this))));
         // When some nerd adds infection for wounds, make this increase the infection
     }
 }
@@ -735,7 +736,7 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
     public override async DmTask on_flour(object reac_volume = null, mob_living_carbon carbies = null)
     {
         await adjust_blood_flow(-0.04f * Dm.num(reac_volume)); // 30u of a flour sack * 0.04 = -1.25~ blood flow, pretty good!
-        to_chat(carbies, span_notice(I18n.T("The flour seeps into [], painfully drying some of it up and absorbing a little blood.", LOWER_TEXT(this))));
+        to_chat(carbies, span_notice(I18n.T(Tx.the_flour_seeps_into_painfully_drying_so, LOWER_TEXT(this))));
         // When some nerd adds infection for wounds, make this increase the infection
     }
 }
@@ -749,7 +750,7 @@ public partial class datum_wound_burn_flesh : datum_wound_burn
     [DmParams("reac_volume")]
     public override async DmTask on_flour(object reac_volume = null, mob_living_carbon carbies = null)
     {
-        to_chat(victim, span_notice(I18n.T("The flour seeps into [], spiking you with intense pain! That probably wasn't a good idea...", LOWER_TEXT(this))));
+        to_chat(victim, span_notice(I18n.T(Tx.the_flour_seeps_into_spiking_you_with, LOWER_TEXT(this))));
         sanitization -= min(0, 1); // tg's: subtracts nothing (min(0, 1) is 0), kept
         infection = Dm.num(infection) + 0.2f;
         return;
@@ -808,7 +809,7 @@ public partial class datum_wound_pierce_bleed : datum_wound_pierce
     public override async DmTask on_starch(object reac_volume = null, mob_living_carbon carbies = null)
     {
         await adjust_blood_flow(-0.03f * Dm.num(reac_volume));
-        to_chat(carbies, span_notice(I18n.T("The slimey starch seeps into [], painfully drying some of it up and absorbing a little blood.", LOWER_TEXT(this))));
+        to_chat(carbies, span_notice(I18n.T(Tx.the_slimey_starch_seeps_into_painfully_d, LOWER_TEXT(this))));
         // When some nerd adds infection for wounds, make this increase the infection
         return;
     }
@@ -821,7 +822,7 @@ public partial class datum_wound_slash_flesh : datum_wound_slash
     public override async DmTask on_starch(object reac_volume = null, mob_living_carbon carbies = null)
     {
         await adjust_blood_flow(-0.06f * Dm.num(reac_volume));
-        to_chat(carbies, span_notice(I18n.T("The slimey starch seeps into [], painfully drying it up and absorbing some of the blood.", LOWER_TEXT(this))));
+        to_chat(carbies, span_notice(I18n.T(Tx.the_slimey_starch_seeps_into_painfully_d_2, LOWER_TEXT(this))));
         // When some nerd adds infection for wounds, make this increase the infection
         return;
     }
@@ -833,7 +834,7 @@ public partial class datum_wound_burn_flesh : datum_wound_burn
     // tg: code/modules/reagents/chemistry/reagents/food_reagents.dm:838
     public override async DmTask on_starch(object reac_volume = null, mob_living_carbon carbies = null)
     {
-        to_chat(carbies, span_notice(I18n.T("The slimey starch seeps into [], spiking you with intense pain! That probably wasn't a good idea...", LOWER_TEXT(this))));
+        to_chat(carbies, span_notice(I18n.T(Tx.the_slimey_starch_seeps_into_spiking_you, LOWER_TEXT(this))));
         sanitization -= min(0, 0.5f); // tg's: subtracts nothing (min(0, 0.5) is 0), kept
         infection = Dm.num(infection) + 0.1f;
         return;

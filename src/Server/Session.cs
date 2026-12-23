@@ -402,6 +402,10 @@ public sealed class Session
     // Chat for the player (ServerText), sent once the session is Joined.
     internal readonly Queue<ServerText> Outbox = new();
 
+    // Version 125: the client shows a language other than English, so its chat lines go out with their text records.
+    internal bool Localized;
+
+
     // Version 4: the encoded ContextHints for the player (the screentip sink fills it inside the world, SendChat sends it).
     // At most ControlOutboxCap: a slow link keeps the newest.
     internal readonly Queue<byte[]> ControlOutbox = new();

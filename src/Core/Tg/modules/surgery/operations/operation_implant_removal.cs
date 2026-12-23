@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_implant_removal;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class datum_surgery_operation_basic_implant_removal : datum_surge
     // tg: code/modules/surgery/operations/operation_implant_removal.dm:20
     public override object any_optional_strings()
     {
-        return Dm.add(base.any_optional_strings(), Dm.list(I18n.T("have an implant case below or inhand to store removed implants")));
+        return Dm.add(base.any_optional_strings(), Dm.list(I18n.T(Tx.have_an_implant_case_below_or_inhand)));
     }
 
     // tg: code/modules/surgery/operations/operation_implant_removal.dm:23
@@ -33,11 +34,11 @@ public partial class datum_surgery_operation_basic_implant_removal : datum_surge
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You search for implants in []...", patient)),
-            span_notice(I18n.T("[] searches for implants in [].", surgeon, patient)),
-            span_notice(I18n.T("[] searches for something in [].", surgeon, patient)));
+            span_notice(I18n.T(Tx.you_search_for_implants_in, patient)),
+            span_notice(I18n.T(Tx.searches_for_implants_in, surgeon, patient)),
+            span_notice(I18n.T(Tx.searches_for_something_in, surgeon, patient)));
         if (Dm.truthy(LAZYLEN(patient.implants)))
-            await display_pain(patient, I18n.T("You feel a serious pain as [] digs around inside you!", surgeon));
+            await display_pain(patient, I18n.T(Tx.you_feel_a_serious_pain_as_digs, surgeon));
     }
 
     // tg: code/modules/surgery/operations/operation_implant_removal.dm:34
@@ -50,19 +51,19 @@ public partial class datum_surgery_operation_basic_implant_removal : datum_surge
             display_results(
                 surgeon,
                 patient,
-                span_warning(I18n.T("You find no implant to remove from [].", patient)),
-                span_warning(I18n.T("[] finds no implant to remove from [].", surgeon, patient)),
-                span_warning(I18n.T("[] finds nothing to remove from [].", surgeon, patient)));
+                span_warning(I18n.T(Tx.you_find_no_implant_to_remove_from, patient)),
+                span_warning(I18n.T(Tx.finds_no_implant_to_remove_from, surgeon, patient)),
+                span_warning(I18n.T(Tx.finds_nothing_to_remove_from, surgeon, patient)));
             return null;
         }
 
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You successfully remove [] from [].", implant, patient)),
-            span_notice(I18n.T("[] successfully removes [] from []!", surgeon, implant, patient)),
-            span_notice(I18n.T("[] successfully removes something from []!", surgeon, patient)));
-        await display_pain(patient, I18n.T("You can feel your [] pulled out of you!", implant.name));
+            span_notice(I18n.T(Tx.you_successfully_remove_from, implant, patient)),
+            span_notice(I18n.T(Tx.successfully_removes_from, surgeon, implant, patient)),
+            span_notice(I18n.T(Tx.successfully_removes_something_from, surgeon, patient)));
+        await display_pain(patient, I18n.T(Tx.you_can_feel_your_pulled_out_of, implant.name));
         await implant.removed(patient);
 
         if (QDELETED(implant))
@@ -78,9 +79,9 @@ public partial class datum_surgery_operation_basic_implant_removal : datum_surge
         display_results(
             surgeon,
             patient,
-            span_notice(I18n.T("You place [] into [].", implant, @case)),
-            span_notice(I18n.T("[] places [] into [].", surgeon, implant, @case)),
-            span_notice(I18n.T("[] places something into [].", surgeon, @case)));
+            span_notice(I18n.T(Tx.you_place_into, implant, @case)),
+            span_notice(I18n.T(Tx.places_into, surgeon, implant, @case)),
+            span_notice(I18n.T(Tx.places_something_into, surgeon, @case)));
         return null;
     }
 

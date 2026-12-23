@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_self_mime_vow;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class datum_action_cooldown_spell_vow_of_silence : datum_action_c
     // tg: code/modules/spells/spell_types/self/mime_vow.dm:23
     public override async DmTask<object> before_cast(atom cast_on = null)
     {
-        if (!Dm.eq(await tgui_alert(usr, I18n.T("Are you sure? There's no going back."), I18n.T("Break Vow"), Dm.list("I'm Sure", "Abort")), "I'm Sure"))
+        if (!Dm.eq(await tgui_alert(usr, I18n.T(Tx.are_you_sure_theres_no_going_back), I18n.T(Tx.break_vow), Dm.list("I'm Sure", "Abort")), "I'm Sure"))
             return SPELL_CANCEL_CAST;
         return await base.before_cast(cast_on);
     }
@@ -40,7 +41,7 @@ public partial class datum_action_cooldown_spell_vow_of_silence : datum_action_c
     {
         mob_living_carbon_human cast_on = cast_on_atom as mob_living_carbon_human;
         object dot = await base.cast(cast_on);
-        to_chat(cast_on, span_notice(I18n.T("You break your vow of silence.")));
+        to_chat(cast_on, span_notice(I18n.T(Tx.you_break_your_vow_of_silence)));
         cast_on.log_message(Dm.text("broke [] vow of silence.", cast_on.p_their()), LOG_GAME);
         await cast_on.add_mood_event("vow", typeof(datum_mood_event_broken_vow));
         REMOVE_TRAIT(cast_on, TRAIT_MIMING, Dm.text("[]", type));

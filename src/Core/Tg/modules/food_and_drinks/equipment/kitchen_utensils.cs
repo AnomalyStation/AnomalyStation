@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_food_and_drinks_equipment_kitchen_utensils;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class obj_item_kitchen_fork : obj_item_kitchen
     // tg: code/modules/food_and_drinks/equipment/kitchen_utensils.dm:55
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] stabs \\the [] into [] chest! It looks like [] trying to take a bite out of []self!", user, this, user.p_their(), user.p_theyre(), user.p_them())));
+        user.visible_message(span_suicide(I18n.T(Tx.stabs_into_chest_it_looks_like_trying, user, this, user.p_their(), user.p_theyre(), user.p_them())));
         playsound(this, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE);
         return BRUTELOSS;
     }
@@ -65,12 +66,12 @@ public partial class obj_item_kitchen_fork : obj_item_kitchen
         {
             if (M == user)
             {
-                M.visible_message(span_notice(I18n.T("[] eats a delicious forkful of omelette!", user)));
+                M.visible_message(span_notice(I18n.T(Tx.eats_a_delicious_forkful_of_omelette, user)));
                 await ((datum_reagents)M.reagents).add_reagent(forkload.type, 1);
             }
             else
             {
-                M.visible_message(span_notice(I18n.T("[] feeds [] a delicious forkful of omelette!", user, M)));
+                M.visible_message(span_notice(I18n.T(Tx.feeds_a_delicious_forkful_of_omelette, user, M)));
                 await ((datum_reagents)M.reagents).add_reagent(forkload.type, 1);
             }
             icon_state = "fork";
@@ -119,7 +120,7 @@ public partial class obj_item_knife_kitchen_silicon : obj_item_knife_kitchen
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, I18n.T("It's fitted with a [] head.", tool_behaviour));
+        Dm.append(ref dot, I18n.T(Tx.its_fitted_with_a_head, tool_behaviour));
         return dot;
     }
 
@@ -130,7 +131,7 @@ public partial class obj_item_knife_kitchen_silicon : obj_item_knife_kitchen
         if (!Dm.eq(tool_behaviour, TOOL_ROLLINGPIN))
         {
             tool_behaviour = TOOL_ROLLINGPIN;
-            to_chat(user, span_notice(I18n.T("You attach the rolling pin bit to the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attach_the_rolling_pin_bit_to, this)));
             icon_state = "sili_rolling_pin";
             force = 8;
             sharpness = NONE;
@@ -141,7 +142,7 @@ public partial class obj_item_knife_kitchen_silicon : obj_item_knife_kitchen
         else
         {
             tool_behaviour = TOOL_KNIFE;
-            to_chat(user, span_notice(I18n.T("You attach the knife bit to the [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_attach_the_knife_bit_to_the, this)));
             icon_state = "sili_knife";
             force = 0;
             sharpness = SHARP_EDGED;
@@ -159,7 +160,7 @@ public partial class obj_item_kitchen_rollingpin : obj_item_kitchen
     // tg: code/modules/food_and_drinks/equipment/kitchen_utensils.dm:194
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins flattening [] head with \\the []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_flattening_head_with_it_looks_lik, user, user.p_their(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 }
@@ -230,33 +231,33 @@ public partial class obj_item_kitchen_spoon : obj_item_kitchen
         if (Dm.truthy(target_mob.is_mouth_covered(ITEM_SLOT_HEAD)) || Dm.truthy(target_mob.is_mouth_covered(ITEM_SLOT_MASK)))
         {
             if (target_mob == user)
-                target_mob.balloon_alert(user, I18n.T("can't eat with mouth covered!"));
+                target_mob.balloon_alert(user, I18n.T(Tx.cant_eat_with_mouth_covered));
             else
-                target_mob.balloon_alert(user, I18n.T("[] mouth is covered!", target_mob.p_their()));
+                target_mob.balloon_alert(user, I18n.T(Tx.mouth_is_covered, target_mob.p_their()));
             return TRUE;
         }
 
         if (target_mob == user)
         {
             user.visible_message(
-                span_notice(I18n.T("[] scoops a spoonful into [] mouth.", user, user.p_their())),
-                span_notice(I18n.T("You scoop a spoonful into your mouth."))
+                span_notice(I18n.T(Tx.scoops_a_spoonful_into_mouth, user, user.p_their())),
+                span_notice(I18n.T(Tx.you_scoop_a_spoonful_into_your_mouth))
             );
         }
         else
         {
-            to_chat(target_mob, span_userdanger(I18n.T("[] forces a spoon into your face!", Dm.truthy(target_mob.is_blind()) ? I18n.T("Someone") : Dm.text("[]", user))));
-            target_mob.balloon_alert(user, I18n.T("feeding spoonful..."));
+            to_chat(target_mob, span_userdanger(I18n.T(Tx.forces_a_spoon_into_your_face, Dm.truthy(target_mob.is_blind()) ? I18n.T(Tx.someone) : Dm.text("[]", user))));
+            target_mob.balloon_alert(user, I18n.T(Tx.feeding_spoonful));
             if (!Dm.truthy(await do_after(user, 3 * SECONDS, target_mob)))
             {
-                target_mob.balloon_alert(user, I18n.T("interrupted!"));
+                target_mob.balloon_alert(user, I18n.T(Tx.interrupted));
                 return TRUE;
             }
 
-            to_chat(target_mob, span_userdanger(I18n.T("[] swallow a spoonful of something!", Dm.truthy(target_mob.is_blind()) ? I18n.T("You are forced to") : I18n.T("[] forces you to", user))));
+            to_chat(target_mob, span_userdanger(I18n.T(Tx.swallow_a_spoonful_of_something, Dm.truthy(target_mob.is_blind()) ? I18n.T(Tx.you_are_forced_to) : I18n.T(Tx.forces_you_to, user))));
             user.visible_message(
-                span_danger(I18n.T("[] scoops a spoonful into []'s mouth.", user, target_mob)),
-                span_notice(I18n.T("You scoop a spoonful into []'s mouth.", target_mob))
+                span_danger(I18n.T(Tx.scoops_a_spoonful_into_s_mouth, user, target_mob)),
+                span_notice(I18n.T(Tx.you_scoop_a_spoonful_into_s_mouth, target_mob))
             );
         }
 
@@ -281,11 +282,11 @@ public partial class obj_item_kitchen_spoon : obj_item_kitchen
 
         object amount_given = await reagents.trans_to(attacked_atom, reagents.maximum_volume);
         if (Dm.num(amount_given) >= reagents.total_volume)
-            attacked_atom.balloon_alert(user, I18n.T("spoon emptied"));
+            attacked_atom.balloon_alert(user, I18n.T(Tx.spoon_emptied));
         else if (Dm.num(amount_given) > 0)
-            attacked_atom.balloon_alert(user, I18n.T("spoon partially emptied"));
+            attacked_atom.balloon_alert(user, I18n.T(Tx.spoon_partially_emptied));
         else
-            attacked_atom.balloon_alert(user, I18n.T("it's full!"));
+            attacked_atom.balloon_alert(user, I18n.T(Tx.its_full));
         return TRUE;
     }
 
@@ -305,9 +306,9 @@ public partial class obj_item_kitchen_spoon : obj_item_kitchen
             return SECONDARY_ATTACK_CALL_NORMAL;
 
         if (Dm.truthy(await ((datum_reagents)attacked_atom.reagents).trans_to(this, reagents.maximum_volume)))
-            attacked_atom.balloon_alert(user, I18n.T("grabbed spoonful"));
+            attacked_atom.balloon_alert(user, I18n.T(Tx.grabbed_spoonful));
         else
-            attacked_atom.balloon_alert(user, I18n.T("spoon is full!"));
+            attacked_atom.balloon_alert(user, I18n.T(Tx.spoon_is_full));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 }
@@ -352,7 +353,7 @@ public partial class obj_item_kitchen_tongs : obj_item_kitchen
     {
         object dot = await base.examine(user, __extra);
         if (tonged != null)
-            Dm.append(ref dot, span_notice(I18n.T("It is holding [].", tonged)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_holding, tonged)));
         return dot;
     }
 
@@ -378,7 +379,7 @@ public partial class obj_item_kitchen_tongs : obj_item_kitchen
         // COOLDOWN_FINISHED(src, clack_cooldown) (__DEFINES/cooldowns.dm:113), inline (rules 11.1 (a))
         if (!(clack_cooldown <= world.time))
             return TRUE;
-        user.visible_message(span_notice(I18n.T("[] clacks [] [] together like a crab. Click clack!", user, user.p_their(), name)));
+        user.visible_message(span_notice(I18n.T(Tx.clacks_together_like_a_crab_click_clack, user, user.p_their(), name)));
         click_clack();
         return TRUE;
     }
@@ -389,7 +390,7 @@ public partial class obj_item_kitchen_tongs : obj_item_kitchen
     {
         if (tonged == null)
             return;
-        visible_message(span_notice(I18n.T("[] falls to the ground!", tonged)));
+        visible_message(span_notice(I18n.T(Tx.falls_to_the_ground, tonged)));
         turf location = drop_location() as turf;
         await tonged.forceMove(location);
         tonged.do_drop_animation(location);

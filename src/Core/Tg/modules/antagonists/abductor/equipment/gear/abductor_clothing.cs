@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_equipment_gear_abductor_clothing;
 
 namespace Anomaly.Core.Tg;
 
@@ -42,7 +43,7 @@ public partial class obj_item_clothing_suit_armor_abductor_vest : obj_item_cloth
         else
             ADD_TRAIT(this, TRAIT_NODROP, ABDUCTOR_VEST_TRAIT);
         if (ismob(loc))
-            to_chat(loc, span_notice(I18n.T("Your vest is now [].", HAS_TRAIT_FROM(this, TRAIT_NODROP, ABDUCTOR_VEST_TRAIT) ? I18n.T("locked") : I18n.T("unlocked"))));
+            to_chat(loc, span_notice(I18n.T(Tx.your_vest_is_now, HAS_TRAIT_FROM(this, TRAIT_NODROP, ABDUCTOR_VEST_TRAIT) ? I18n.T(Tx.locked) : I18n.T(Tx.unlocked))));
     }
 
     // tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:70
@@ -185,7 +186,7 @@ public partial class obj_item_clothing_suit_armor_abductor_vest : obj_item_cloth
         {
             if (combat_cooldown < Dm.initial(this, (obj_item_clothing_suit_armor_abductor_vest p) => p.combat_cooldown))
             {
-                to_chat(loc, span_warning(I18n.T("Combat injection is still recharging.")));
+                to_chat(loc, span_warning(I18n.T(Tx.combat_injection_is_still_recharging)));
                 return;
             }
             var wearer = loc as mob_living_carbon_human;

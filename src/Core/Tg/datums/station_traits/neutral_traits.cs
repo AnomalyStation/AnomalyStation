@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_station_traits_neutral_traits;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,8 +22,8 @@ public partial class datum_station_trait_bananium_shipment : datum_station_trait
     // tg: code/datums/station_traits/neutral_traits.dm:10
     public override object get_pulsar_message()
     {
-        object advisory_string = I18n.T("Advisory Level: <b>Clown Planet</b></center><BR>");
-        advisory_string = Dm.add(advisory_string, I18n.T("Your sector's advisory level is Clown Planet! Our bike horns have picked up on a large bananium stash. Clowns show a large influx of clowns on your station. We highly advise you to slip any threats to keep Honkotrasen assets within the Banana Sector. The Department of Intelligence advises defending chemistry from any clowns that are trying to make baldium or space lube."));
+        object advisory_string = I18n.T(Tx.advisory_level_clown_planet);
+        advisory_string = Dm.add(advisory_string, I18n.T(Tx.your_sectors_advisory_level_is_clown_pla));
         return advisory_string;
     }
 }
@@ -118,8 +119,8 @@ public partial class datum_station_trait_announcement_intern : datum_station_tra
     // tg: code/datums/station_traits/neutral_traits.dm:142
     public override object get_pulsar_message()
     {
-        object advisory_string = I18n.T("Advisory Level: <b>(TITLE HERE)</b></center><BR>");
-        advisory_string = Dm.add(advisory_string, I18n.T("(Copy/Paste the summary provided by the Threat Intelligence Office in this field. You shouldn't have any trouble with this just make sure to replace this message before hitting the send button. Also, make sure there's coffee ready for the meeting at 06:00 when you're done.)"));
+        object advisory_string = I18n.T(Tx.advisory_level_title_here);
+        advisory_string = Dm.add(advisory_string, I18n.T(Tx.copy_paste_the_summary_provided_by_the));
         return advisory_string;
     }
 }
@@ -215,10 +216,10 @@ public partial class datum_station_trait_birthday : datum_station_trait
     // tg: code/datums/station_traits/neutral_traits.dm:230
     public virtual async DmTask announce_birthday()
     {
-        report_message = I18n.T("We here at Nanotrasen would all like to wish [] a very happy birthday.", birthday_person != null ? birthday_person_name : I18n.T("Employee Name"));
-        priority_announce(I18n.T("Happy birthday to []! Nanotrasen wishes you a very happy [] birthday.",
-            birthday_person != null ? birthday_person_name : I18n.T("Employee Name"),
-            birthday_person != null ? thtotext(birthday_person.age + 1) : I18n.T("255th")));
+        report_message = I18n.T(Tx.we_here_at_nanotrasen_would_all_like, birthday_person != null ? birthday_person_name : I18n.T(Tx.employee_name));
+        priority_announce(I18n.T(Tx.happy_birthday_to_nanotrasen_wishes_you,
+            birthday_person != null ? birthday_person_name : I18n.T(Tx.employee_name),
+            birthday_person != null ? thtotext(birthday_person.age + 1) : I18n.T(Tx.n255th)));
         if (birthday_person != null)
         {
             playsound(birthday_person, Dm.resource("sound/items/party_horn.ogg"), 50);
@@ -265,7 +266,7 @@ public partial class obj_item_birthday_invite : obj_item
     // tg: code/datums/station_traits/neutral_traits.dm:274
     public virtual void setup_card(object birthday_name = null)
     {
-        desc = I18n.T("A card stating that its []'s birthday today.", birthday_name);
+        desc = I18n.T(Tx.a_card_stating_that_its_s_birthday, birthday_name);
         icon_state = "paperslip_words";
         icon = Dm.resource("icons/obj/service/bureaucracy.dmi");
     }
@@ -420,7 +421,7 @@ public partial class datum_station_trait_skub : datum_station_trait
     // tg: code/datums/station_traits/neutral_traits.dm:430
     public override object get_lobby_description()
     {
-        return I18n.T("Are you pro-skub or anti-skub? Click to cycle through pro-skub, anti-skub, random and neutral.");
+        return I18n.T(Tx.are_you_pro_skub_or_anti_skub);
     }
 
     /// Let late-joiners jump on this gimmick too.
@@ -470,22 +471,22 @@ public partial class datum_station_trait_skub : datum_station_trait
         if (Dm.eq(skub_stance, PRO_SKUB))
         {
             skubbers[player.ckey] = ANTI_SKUB;
-            return I18n.T("anti-skub");
+            return I18n.T(Tx.anti_skub);
         }
         if (Dm.eq(skub_stance, ANTI_SKUB))
         {
             skubbers[player.ckey] = SKUB_IDFC;
-            return I18n.T("don't care");
+            return I18n.T(Tx.dont_care);
         }
         if (Dm.eq(skub_stance, SKUB_IDFC))
         {
             skubbers[player.ckey] = RANDOM_SKUB;
-            return I18n.T("on the best side");
+            return I18n.T(Tx.on_the_best_side);
         }
         if (Dm.eq(skub_stance, RANDOM_SKUB))
         {
             skubbers[player.ckey] = PRO_SKUB;
-            return I18n.T("pro-skub");
+            return I18n.T(Tx.pro_skub);
         }
         return null;
     }
@@ -559,7 +560,7 @@ public partial class datum_station_trait_pet_day : datum_station_trait
     // tg: code/datums/station_traits/neutral_traits.dm:542
     public override object get_lobby_description()
     {
-        return I18n.T("Want to bring your innocent pet to a giant metal deathtrap? Click here to customize it!");
+        return I18n.T(Tx.want_to_bring_your_innocent_pet_to);
     }
 
     // tg: code/datums/station_traits/neutral_traits.dm:545

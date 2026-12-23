@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_camera_motion;
 
 namespace Anomaly.Core.Tg;
 
@@ -100,7 +101,7 @@ public partial class obj_machinery_camera : obj_machinery
         if (Dm.truthy(camera_enabled))
         {
             if (Dm.truthy(alarm_manager.send_alarm(ALARM_MOTION, this, this)))
-                visible_message(span_warning(I18n.T("A red light flashes on []!", this)));
+                visible_message(span_warning(I18n.T(Tx.a_red_light_flashes_on, this)));
         }
         detectTime = -1;
         return true;

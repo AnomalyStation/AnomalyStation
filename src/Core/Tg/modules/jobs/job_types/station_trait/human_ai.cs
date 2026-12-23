@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_jobs_job_types_station_trait_human_ai;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,7 +87,7 @@ public partial class datum_job_human_ai : datum_job
     // tg: code/modules/jobs/job_types/station_trait/human_ai.dm:88
     public override object get_radio_information()
     {
-        return I18n.T("<b>Prefix your message with :b to speak with cyborgs.</b>");
+        return I18n.T(Tx.prefix_your_message_with_b_to_speak);
     }
 }
 
@@ -151,9 +152,9 @@ public partial class obj_item_paper_default_lawset_list : obj_item_paper
             return;
 
         DmList law_box = Dm.list(
-            I18n.T("This is your lawset, you and your Cyborgs must adhere to this at all times."),
-            I18n.T("Notably, if absolutely necessary, you can bend or even go against the lawset for your own survival, and Cyborgs report to you directly."),
-            I18n.T("LAWS:"));
+            I18n.T(Tx.this_is_your_lawset_you_and_your),
+            I18n.T(Tx.notably_if_absolutely_necessary_you_can),
+            I18n.T(Tx.laws));
         Dm.append(ref law_box, reported.get_law_list(render_html: FALSE));
         add_raw_text(jointext(law_box, "\n"));
     }
@@ -173,10 +174,10 @@ public partial class obj_item_secure_camera_console_pod : obj_item
         attack_self__allowed_areas ??= typecacheof(Dm.list(typeof(area_station_ai_satellite_chamber))) as DmList;
         if (!Dm.truthy(is_type_in_typecache(current_area, attack_self__allowed_areas)))
         {
-            user.balloon_alert(user, I18n.T("not in the sat!"));
+            user.balloon_alert(user, I18n.T(Tx.not_in_the_sat));
             return dot;
         }
-        user.balloon_alert(user, I18n.T("unpacking..."));
+        user.balloon_alert(user, I18n.T(Tx.unpacking));
         if (!Dm.truthy(await do_after(user, 5 * SECONDS, this)))
             return dot;
         playsound(this, Dm.resource("sound/items/tools/drill_use.ogg"), 40, TRUE);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_cars_car;
 
 namespace Anomaly.Core.Tg;
 
@@ -34,7 +35,7 @@ public partial class obj_vehicle_sealed_car : obj_vehicle_sealed
         if (Dm.truthy(Dm.bitand(car_traits, CAN_KIDNAP)) && isliving(dropping) && user != dropping)
         {
             mob_living kidnapped = (mob_living)dropping;
-            kidnapped.visible_message(span_warning(I18n.T("[] starts forcing [] into []!", user, kidnapped, this)));
+            kidnapped.visible_message(span_warning(I18n.T(Tx.starts_forcing_into, user, kidnapped, this)));
             await mob_try_forced_enter(user, kidnapped);
         }
         return await base.mouse_drop_receive(dropping, user, @params);
@@ -53,11 +54,11 @@ public partial class obj_vehicle_sealed_car : obj_vehicle_sealed
         }
         if (Dm.num(escape_time) > 0)
         {
-            to_chat(user, span_notice(I18n.T("You push against the back of \\the []'s trunk to try and get out.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_push_against_the_back_of_s, this)));
             if (!Dm.truthy(await do_after(user, escape_time, target: this)))
                 return;
         }
-        to_chat(user, span_danger(I18n.T("[] gets out of [].", user, this)));
+        to_chat(user, span_danger(I18n.T(Tx.gets_out_of, user, this)));
         await mob_exit(future_pedestrian, silent);
     }
 
@@ -67,16 +68,16 @@ public partial class obj_vehicle_sealed_car : obj_vehicle_sealed
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (!Dm.truthy(Dm.bitand(car_traits, CAN_KIDNAP)))
             return dot;
-        to_chat(user, span_notice(I18n.T("You start opening []'s trunk.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_opening_s_trunk, this)));
         if (!Dm.truthy(await do_after(user, 30)))
             return dot;
         if (Dm.truthy(return_amount_of_controllers_with_flag(VEHICLE_CONTROL_KIDNAPPED)))
         {
-            to_chat(user, span_notice(I18n.T("The people stuck in []'s trunk all come tumbling out.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.the_people_stuck_in_s_trunk_all, this)));
             await dump_specific_mobs(VEHICLE_CONTROL_KIDNAPPED);
             return dot;
         }
-        to_chat(user, span_notice(I18n.T("It seems []'s trunk was empty.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.it_seems_s_trunk_was_empty, this)));
         return dot;
     }
 
@@ -108,7 +109,7 @@ public partial class obj_vehicle_sealed_car : obj_vehicle_sealed
         silent ??= FALSE;
         if (!Dm.truthy(silent))
         {
-            kidnapped.visible_message(span_warning(I18n.T("[] is forced into \\the []!", kidnapped, this)));
+            kidnapped.visible_message(span_warning(I18n.T(Tx.is_forced_into, kidnapped, this)));
             if (Dm.truthy(forced_enter_sound))
                 playsound(this, forced_enter_sound, 70, TRUE, MEDIUM_RANGE_SOUND_EXTRARANGE);
         }

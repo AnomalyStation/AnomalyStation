@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_hallucigen;
 
 namespace Anomaly.Core.Tg;
 
@@ -48,7 +49,7 @@ public partial class datum_symptom_hallucigen : datum_symptom
             if (prob(base_message_chance))
             {
                 if (!Dm.truthy(fake_healthy))
-                    to_chat(M, span_notice(I18n.T(Dm.str(pick(Dm.list("Something appears in your peripheral vision, then winks out.", "You hear a faint whisper with no source.", "Your head aches."))))));
+                    to_chat(M, span_notice(Dm.str(pick(Dm.list(I18n.T(Tx.something_appears_in_your_peripheral_vis), I18n.T(Tx.you_hear_a_faint_whisper_with_no), I18n.T(Tx.your_head_aches))))));
                 else
                     to_chat(M, span_notice(I18n.T(Dm.str(pick(healthy_messages)))));
             }
@@ -58,7 +59,7 @@ public partial class datum_symptom_hallucigen : datum_symptom
             if (prob(base_message_chance))
             {
                 if (!Dm.truthy(fake_healthy))
-                    to_chat(M, span_danger(I18n.T(Dm.str(pick(Dm.list("Something is following you.", "You are being watched.", "You hear a whisper in your ear.", "Thumping footsteps slam toward you from nowhere."))))));
+                    to_chat(M, span_danger(Dm.str(pick(Dm.list(I18n.T(Tx.something_is_following_you), I18n.T(Tx.you_are_being_watched), I18n.T(Tx.you_hear_a_whisper_in_your_ear), I18n.T(Tx.thumping_footsteps_slam_toward_you_from))))));
                 else
                     to_chat(M, span_notice(I18n.T(Dm.str(pick(healthy_messages)))));
             }
@@ -68,7 +69,7 @@ public partial class datum_symptom_hallucigen : datum_symptom
             if (prob(base_message_chance))
             {
                 if (!Dm.truthy(fake_healthy))
-                    to_chat(M, span_userdanger(I18n.T(Dm.str(pick(Dm.list("Oh, your head...", "Your head pounds.", "They're everywhere! Run!", "Something in the shadows..."))))));
+                    to_chat(M, span_userdanger(Dm.str(pick(Dm.list(I18n.T(Tx.oh_your_head), I18n.T(Tx.your_head_pounds), I18n.T(Tx.theyre_everywhere_run), I18n.T(Tx.something_in_the_shadows))))));
                 else
                     to_chat(M, span_notice(I18n.T(Dm.str(pick(healthy_messages)))));
             }

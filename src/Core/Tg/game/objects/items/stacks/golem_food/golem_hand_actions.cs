@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_golem_food_golem_hand_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class obj_item_gibtonite_hand : obj_item
     {
         if (held_gibtonite == null)
         {
-            to_chat(user, span_warning(I18n.T("[] fizzles, it was a dud!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.fizzles_it_was_a_dud, this)));
             qdel(this);
             return ITEM_INTERACT_BLOCKING;
         }
@@ -98,12 +99,12 @@ public partial class obj_item_bluespace_finger : obj_item
         turf target_turf = get_turf(interacting_with);
         if (Dm.num(get_dist(target_turf, get_turf(this))) > Dm.num(teleport_range))
         {
-            balloon_alert(user, I18n.T("too far!"));
+            balloon_alert(user, I18n.T(Tx.too_far));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(await target_turf.is_blocked_turf(exclude_mobs: TRUE)))
         {
-            balloon_alert(user, I18n.T("no room!"));
+            balloon_alert(user, I18n.T(Tx.no_room));
             return ITEM_INTERACT_BLOCKING;
         }
 

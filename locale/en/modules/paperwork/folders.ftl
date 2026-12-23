@@ -1,0 +1,11 @@
+begins-filing-an-imaginary-death-warrant = { $a1 } begins filing an imaginary death warrant! It looks like { $a2 } trying to commit suicide!
+right-click-to-remove = <b>Right-click</b> to remove { $a1 }.
+insert-into = Insert into { $a1 }
+insert = Insert
+rename = Rename
+cut-apart = Cut apart
+you-remove-from = You remove { $a1 } from { $a2 }.
+folder = folder{ $a1 }
+text = {" "}- '{ $a1 }'
+empty-first = empty { $a1 } first!
+cut-apart-2 = cut apart

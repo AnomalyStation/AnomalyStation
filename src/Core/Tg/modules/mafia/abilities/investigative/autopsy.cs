@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_investigative_autopsy;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,7 +27,7 @@ public partial class datum_mafia_ability_autopsy : datum_mafia_ability
         if (!Dm.truthy(dot))
             return FALSE;
 
-        to_chat(host_role.body, span_warning(I18n.T("Your autopsy report on [] reveals their role was <b>[]<b>.", target_role.body.real_name, target_role.name)));
+        to_chat(host_role.body, span_warning(I18n.T(Tx.your_autopsy_report_on_reveals_their_rol, target_role.body.real_name, target_role.name)));
         return TRUE;
     }
 }

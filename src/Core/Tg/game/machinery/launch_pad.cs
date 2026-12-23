@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_launch_pad;
 
 namespace Anomaly.Core.Tg;
 
@@ -64,7 +65,7 @@ public partial class obj_machinery_launchpad : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (in_range(user, this) || isobserver(user))
-            dot.Add(span_notice(I18n.T("The status display reads: Maximum range: <b>[]</b> units.", range)));
+            dot.Add(span_notice(I18n.T(Tx.the_status_display_reads_maximum_range_u, range)));
         return dot;
     }
 
@@ -77,7 +78,7 @@ public partial class obj_machinery_launchpad : obj_machinery
             return dot;
 
         multi.set_buffer(this);
-        balloon_alert(user, I18n.T("saved to buffer"));
+        balloon_alert(user, I18n.T(Tx.saved_to_buffer));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -212,14 +213,14 @@ public partial class obj_machinery_launchpad : obj_machinery
     public virtual object teleport_checks()
     {
         if (!Dm.truthy(is_available()))
-            return I18n.T("ERROR: Launchpad not operative. Make sure the launchpad is ready and powered.");
+            return I18n.T(Tx.error_launchpad_not_operative_make_sure);
 
         if (Dm.truthy(teleporting))
-            return I18n.T("ERROR: Launchpad busy.");
+            return I18n.T(Tx.error_launchpad_busy);
 
         area surrounding = get_area(this) as area;
         if (Dm.truthy(is_centcom_level(z)) || istype(surrounding, typeof(area_shuttle_supply)) || istype(surrounding, typeof(area_shuttle_transport)))
-            return I18n.T("ERROR: Launchpad not operative. Heavy area shielding makes teleporting impossible.");
+            return I18n.T(Tx.error_launchpad_not_operative_heavy_area);
 
         return null;
     }
@@ -416,7 +417,7 @@ public partial class obj_machinery_launchpad_briefcase : obj_machinery_launchpad
         {
             if (briefcase == null)
                 return null;
-            user.visible_message(span_notice(I18n.T("[] starts closing []...", usr, this)), span_notice(I18n.T("You start closing []...", this)));
+            user.visible_message(span_notice(I18n.T(Tx.starts_closing, usr, this)), span_notice(I18n.T(Tx.you_start_closing, this)));
             if (Dm.truthy(await do_after(user, 3 * SECONDS, target: user)))
             {
                 await user.put_in_hands(briefcase);
@@ -437,7 +438,7 @@ public partial class obj_machinery_launchpad_briefcase : obj_machinery_launchpad
         if (IS_WEAKREF_OF(this, remote.pad)) //do not attempt to link when already linked
             return ITEM_INTERACT_BLOCKING;
         remote.pad = WEAKREF(this) as datum_weakref;
-        to_chat(user, span_notice(I18n.T("You link [] to [].", this, remote)));
+        to_chat(user, span_notice(I18n.T(Tx.you_link_to, this, remote)));
         return ITEM_INTERACT_SUCCESS;
     }
 }
@@ -460,7 +461,7 @@ public partial class obj_item_launchpad_remote : obj_item
     {
         object dot = await base.attack_self(user, modifiers, __extra);
         await ui_interact(user);
-        to_chat(user, span_notice(I18n.T("[] projects a display onto your retina.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.projects_a_display_onto_your_retina, this)));
         return dot;
     }
 
@@ -506,7 +507,7 @@ public partial class obj_item_launchpad_remote : obj_item
     {
         if (QDELETED(pad))
         {
-            to_chat(user, span_warning(I18n.T("ERROR: Launchpad not responding. Check launchpad integrity.")));
+            to_chat(user, span_warning(I18n.T(Tx.error_launchpad_not_responding_check_lau)));
             return;
         }
         object error_reason = pad.teleport_checks();
@@ -571,7 +572,7 @@ public partial class obj_item_launchpad_remote : obj_item
         else if (Dm.eq(sw__1, "remove"))
         {
             dot = TRUE;
-            if (Dm.eq(await tgui_alert(user, I18n.T("Are you sure?"), I18n.T("Unlink Launchpad"), Dm.list("I'm Sure", "Abort")), "I'm Sure"))
+            if (Dm.eq(await tgui_alert(user, I18n.T(Tx.are_you_sure), I18n.T(Tx.unlink_launchpad), Dm.list("I'm Sure", "Abort")), "I'm Sure"))
                 pad = null;
         }
         else if (Dm.eq(sw__1, "launch"))

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_shower;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,11 +106,11 @@ public partial class obj_machinery_shower : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("It looks like the thermostat has an adjustment screw.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_looks_like_the_thermostat_has_an)));
         if (Dm.truthy(has_water_reclaimer))
-            Dm.append(ref dot, span_notice(I18n.T("A water recycler is installed. It looks like you could pry it out.")));
-        Dm.append(ref dot, span_notice(I18n.T("The auto shut-off is programmed to [].", I18n.T(Dm.str(GLOB.shower_mode_descriptions[Dm.text("[]", mode)])))));
-        Dm.append(ref dot, span_notice(I18n.T("[]/[] liquids remaining.", ((datum_reagents)reagents).total_volume, ((datum_reagents)reagents).maximum_volume)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.a_water_recycler_is_installed_it_looks)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.the_auto_shut_off_is_programmed_to, I18n.T(Dm.str(GLOB.shower_mode_descriptions[Dm.text("[]", mode)])))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.liquids_remaining, ((datum_reagents)reagents).total_volume, ((datum_reagents)reagents).maximum_volume)));
         return dot;
     }
 
@@ -147,7 +148,7 @@ public partial class obj_machinery_shower : obj_machinery
         base.analyzer_act(user, tool);
 
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("The water temperature seems to be [].", I18n.T(current_temperature))));
+        to_chat(user, span_notice(I18n.T(Tx.the_water_temperature_seems_to_be, I18n.T(current_temperature))));
         return TRUE;
     }
 
@@ -172,7 +173,7 @@ public partial class obj_machinery_shower : obj_machinery
 
         if (Dm.truthy(has_water_reclaimer))
         {
-            to_chat(user, span_warning(I18n.T("There is already has a water recycler installed.")));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_has_a_water_recycler)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -194,7 +195,7 @@ public partial class obj_machinery_shower : obj_machinery
         tool.play_tool_sound(this);
         mode = (Dm.num(mode) + 1) % SHOWER_MODE_COUNT;
         begin_processing();
-        to_chat(user, span_notice(I18n.T("You change the shower's auto shut-off mode to [].", I18n.T(Dm.str(GLOB.shower_mode_descriptions[Dm.text("[]", mode)])))));
+        to_chat(user, span_notice(I18n.T(Tx.you_change_the_showers_auto_shut_off, I18n.T(Dm.str(GLOB.shower_mode_descriptions[Dm.text("[]", mode)])))));
         return TRUE;
     }
 
@@ -206,14 +207,14 @@ public partial class obj_machinery_shower : obj_machinery
             return dot;
         if (!Dm.truthy(has_water_reclaimer))
         {
-            to_chat(user, span_warning(I18n.T("There isn't a water recycler to remove.")));
+            to_chat(user, span_warning(I18n.T(Tx.there_isnt_a_water_recycler_to_remove)));
             return null;
         }
 
         tool.play_tool_sound(this);
         has_water_reclaimer = FALSE;
         Dm.@new<obj_item_stock_parts_water_recycler>(get_turf(loc));
-        to_chat(user, span_notice(I18n.T("You remove the water reclaimer from []", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_water_reclaimer_from, this)));
         return TRUE;
     }
 
@@ -221,7 +222,7 @@ public partial class obj_machinery_shower : obj_machinery
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
         await base.screwdriver_act(user, tool);
-        to_chat(user, span_notice(I18n.T("You begin to adjust the temperature valve with \\the []...", tool)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_adjust_the_temperature_valv, tool)));
         if (Dm.truthy(await tool.use_tool(this, user, 50)))
         {
             switch (current_temperature)
@@ -236,7 +237,7 @@ public partial class obj_machinery_shower : obj_machinery
                     current_temperature = SHOWER_NORMAL;
                     break;
             }
-            user.visible_message(span_notice(I18n.T("[] adjusts the shower with \\the [].", user, tool)), span_notice(I18n.T("You adjust the shower with \\the [] to [] temperature.", tool, I18n.T(current_temperature))));
+            user.visible_message(span_notice(I18n.T(Tx.adjusts_the_shower_with, user, tool)), span_notice(I18n.T(Tx.you_adjust_the_shower_with_to_temperatur, tool, I18n.T(current_temperature))));
             user.log_message(Dm.text("has wrenched a shower to [].", current_temperature), LOG_ATTACK);
             add_hiddenprint(user);
         }
@@ -493,13 +494,13 @@ public partial class obj_machinery_shower : obj_machinery
         if (current_temperature == SHOWER_FREEZING)
         {
             living.adjust_bodytemperature(-80, 80);
-            to_chat(living, span_warning(I18n.T("[] is freezing!", this)));
+            to_chat(living, span_warning(I18n.T(Tx.is_freezing, this)));
         }
         else if (current_temperature == SHOWER_BOILING)
         {
             living.adjust_bodytemperature(35, 0, 500);
             Waiting.NoSleep(living.adjust_fire_loss(5));
-            to_chat(living, span_danger(I18n.T("[] is searing!", this)));
+            to_chat(living, span_danger(I18n.T(Tx.is_searing, this)));
         }
     }
 }

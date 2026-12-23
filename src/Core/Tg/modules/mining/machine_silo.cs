@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_machine_silo;
 
 namespace Anomaly.Core.Tg;
 
@@ -150,9 +151,9 @@ public partial class obj_machinery_ore_silo : obj_machinery
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         dot.Add(span_notice("It can be linked to techfabs, circuit printers and protolathes with a multitool."));
-        dot.Add(span_notice(I18n.T("Its maintenance panel can be [] [].", EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
+        dot.Add(span_notice(I18n.T(Tx.its_maintenance_panel_can_be, EXAMINE_HINT("screwed"), Dm.truthy(panel_open) ? "closed" : "open")));
         if (Dm.truthy(panel_open))
-            dot.Add(span_notice(I18n.T("The whole machine can be [] apart.", EXAMINE_HINT("pried"))));
+            dot.Add(span_notice(I18n.T(Tx.the_whole_machine_can_be_apart, EXAMINE_HINT("pried"))));
         return dot;
     }
 
@@ -275,8 +276,8 @@ public partial class obj_machinery_ore_silo : obj_machinery
         if (!Dm.truthy(user_data["account_id"]) || !isnum(user_data["account_id"]))
         {
             if (prob(5))
-                Waiting.NoSleep(physical_receptacle.say(I18n.T("SILO ERR: Bank account ID not found. Initiating anti-communist silo-access policy.")));
-            Waiting.NoSleep(physical_receptacle.say(I18n.T("SILO ERR: No account ID found. Please contact Head of Personnel.")));
+                Waiting.NoSleep(physical_receptacle.say(I18n.T(Tx.silo_err_bank_account_id_not_found)));
+            Waiting.NoSleep(physical_receptacle.say(I18n.T(Tx.silo_err_no_account_id_found_please)));
             return COMPONENT_ORE_SILO_DENY;
         }
         if (Dm.truthy(banned_users.Find(user_data["account_id"])))
@@ -448,7 +449,7 @@ public partial class obj_machinery_ore_silo : obj_machinery
         // like ban people who haven't joined the round yet
         bool haxxor_card_ban_immunity = (target_user_data[CHAMELEON_OVERRIDE] != null);
 
-        to_chat(user, span_warning(I18n.T("You press the button to []ban []'s account...", Dm.truthy(target_is_banned) ? "un" : "", target_user_data["name"])));
+        to_chat(user, span_warning(I18n.T(Tx.you_press_the_button_to_ban_s, Dm.truthy(target_is_banned) ? "un" : "", target_user_data["name"])));
         // No feedback if emagged
         if (emagged)
         {

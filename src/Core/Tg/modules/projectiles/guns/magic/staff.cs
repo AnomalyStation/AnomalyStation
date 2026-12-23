@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_magic_staff;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,8 +51,8 @@ public partial class obj_item_gun_magic_staff_change : obj_item_gun_magic_staff
         var result = await base.pickup(user);
         if (!Dm.truthy(is_wizard_or_friend(user)))
         {
-            to_chat(user, span_hypnophrase(I18n.T("<span style='font-size: 24px'>You don't feel strong enough to properly wield this staff!</span>")));
-            balloon_alert(user, I18n.T("you feel weak holding this staff"));
+            to_chat(user, span_hypnophrase(I18n.T(Tx.you_dont_feel_strong_enough_to_properly)));
+            balloon_alert(user, I18n.T(Tx.you_feel_weak_holding_this_staff));
         }
         return result;
     }
@@ -65,7 +66,7 @@ public partial class obj_item_gun_magic_staff_change : obj_item_gun_magic_staff
         var new_body = await user.wabbajack(wabbajack_into, preset_wabbajack_changeflag == null ? null : Dm.num(preset_wabbajack_changeflag)) as mob_living;
         if (new_body == null)
             return null;
-        balloon_alert(new_body, I18n.T("wabbajack, wabbajack!"));
+        balloon_alert(new_body, I18n.T(Tx.wabbajack_wabbajack));
         return new_body;
     }
 
@@ -96,8 +97,8 @@ public partial class obj_item_gun_magic_staff_healing : obj_item_gun_magic_staff
         var result = await base.pickup(user);
         if (!Dm.truthy(is_wizard_or_friend(user)))
         {
-            to_chat(user, span_hypnophrase(I18n.T("<span style='font-size: 24px'>The staff feels weaker as you touch it</span>")));
-            user.balloon_alert(user, I18n.T("the staff feels weaker as you touch it"));
+            to_chat(user, span_hypnophrase(I18n.T(Tx.the_staff_feels_weaker_as_you_touch)));
+            user.balloon_alert(user, I18n.T(Tx.the_staff_feels_weaker_as_you_touch_2));
         }
         return result;
     }
@@ -107,7 +108,7 @@ public partial class obj_item_gun_magic_staff_healing : obj_item_gun_magic_staff
     {
         var result = await base.examine(user, __extra);
         if (!Dm.truthy(is_wizard_or_friend(user)))
-            Dm.append(ref result, span_notice(I18n.T("On the handle you notice a beautiful engraving in High Spaceman, \"Thou shalt not crosseth thy beams.\"")));
+            Dm.append(ref result, span_notice(I18n.T(Tx.on_the_handle_you_notice_a_beautiful)));
         return result;
     }
     // tg: code/modules/projectiles/guns/magic/staff.dm:149
@@ -154,7 +155,7 @@ public partial class obj_item_gun_magic_staff_healing : obj_item_gun_magic_staff
             await user.dust(drop_items: TRUE);
             return MANUAL_SUICIDE;
         }
-        user.visible_message(span_suicide(I18n.T("...but nothing happens.")));
+        user.visible_message(span_suicide(I18n.T(Tx.but_nothing_happens)));
         return SHAME;
     }
 }
@@ -175,12 +176,12 @@ public partial class obj_item_gun_magic_staff_chaos : obj_item_gun_magic_staff
     {
         if (!Dm.truthy(user.can_cast_magic()))
         {
-            balloon_alert(user, I18n.T("the staff refuses to fire!"));
+            balloon_alert(user, I18n.T(Tx.the_staff_refuses_to_fire));
             return FALSE;
         }
         if (prob(95))
             return TRUE;
-        balloon_alert(user, I18n.T("chaos!"));
+        balloon_alert(user, I18n.T(Tx.chaos));
         await user.dropItemToGround(this, TRUE);
         await process_fire(user, user, FALSE);
         return FALSE;
@@ -338,7 +339,7 @@ public partial class obj_item_gun_magic_staff_shrink : obj_item_gun_magic_staff
         await base.do_suicide(user);
         playsound(user, fire_sound, 50, TRUE);
         await user.unequip_everything();
-        user.visible_message(span_suicide(I18n.T("[] shrinks into nothing!", user)), span_suicide(I18n.T("You shrink into nothing!")));
+        user.visible_message(span_suicide(I18n.T(Tx.shrinks_into_nothing, user)), span_suicide(I18n.T(Tx.you_shrink_into_nothing)));
         await user.Stun(20 * SECONDS, ignore_canstun: TRUE);
         user.set_suicide(TRUE);
         user.ghostize();
@@ -356,7 +357,7 @@ public partial class obj_item_gun_magic_staff_babel : obj_item_gun_magic_staff
     {
         await base.do_suicide(user);
         await process_fire(user, user, FALSE);
-        await user.say(I18n.T("I wish I was dead."), forced: "failed babel staff suicide");
+        await user.say(I18n.T(Tx.i_wish_i_was_dead), forced: "failed babel staff suicide");
         return SHAME;
     }
 }

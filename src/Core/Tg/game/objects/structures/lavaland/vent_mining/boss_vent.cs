@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_structures_lavaland_vent_mining_boss_vent;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,16 +37,16 @@ public partial class obj_structure_ore_vent_boss : obj_structure_ore_vent
         DmList dot = await base.examine(user, __extra) as DmList;
         string boss_string = "";
         if (Dm.eq(summoned_boss, typeof(mob_living_simple_animal_hostile_megafauna_bubblegum)))
-            boss_string = I18n.T("A giant fleshbound beast");
+            boss_string = I18n.T(Tx.a_giant_fleshbound_beast);
         else if (Dm.eq(summoned_boss, typeof(mob_living_simple_animal_hostile_megafauna_dragon)))
-            boss_string = I18n.T("Sharp teeth and scales");
+            boss_string = I18n.T(Tx.sharp_teeth_and_scales);
         else if (Dm.eq(summoned_boss, typeof(mob_living_simple_animal_hostile_megafauna_colossus)))
-            boss_string = I18n.T("A giant, armored behemoth");
+            boss_string = I18n.T(Tx.a_giant_armored_behemoth);
         else if (Dm.eq(summoned_boss, typeof(mob_living_simple_animal_hostile_megafauna_demonic_frost_miner)))
-            boss_string = I18n.T("A bloody drillmark");
+            boss_string = I18n.T(Tx.a_bloody_drillmark);
         else if (Dm.eq(summoned_boss, typeof(mob_living_simple_animal_hostile_megafauna_wendigo_noportal)))
-            boss_string = I18n.T("A chilling skull");
-        Dm.append(ref dot, span_notice(I18n.T("[] is etched onto the side of the vent.", boss_string)));
+            boss_string = I18n.T(Tx.a_chilling_skull);
+        Dm.append(ref dot, span_notice(I18n.T(Tx.is_etched_onto_the_side_of_the, boss_string)));
         return dot;
     }
 
@@ -80,20 +81,20 @@ public partial class obj_structure_ore_vent_debug : obj_structure_ore_vent
     public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
     {
         object dot = await base.attack_hand(user, modifiers, __extra);
-        object choice = await tgui_input_list(user, I18n.T("Choose a material to add/remove."), I18n.T("New material"), subtypesof(typeof(datum_material)));
+        object choice = await tgui_input_list(user, I18n.T(Tx.choose_a_material_to_add_remove), I18n.T(Tx.new_material), subtypesof(typeof(datum_material)));
         if (!Dm.truthy(choice))
             return dot;
         if (Dm.truthy(mineral_breakdown[choice]))
         {
             mineral_breakdown.Remove(choice);
-            balloon_alert_to_viewers(I18n.T("removed []", Dm.initial((System.Type)choice, "name")));
+            balloon_alert_to_viewers(I18n.T(Tx.removed, Dm.initial((System.Type)choice, "name")));
             return dot;
         }
         mineral_breakdown.Add(choice);
-        balloon_alert_to_viewers(I18n.T("added []", Dm.initial((System.Type)choice, "name")));
-        object value = await tgui_input_number(user, I18n.T("What weight should it have?"), I18n.T("ore pickweight"), 1, 100, 1);
+        balloon_alert_to_viewers(I18n.T(Tx.added, Dm.initial((System.Type)choice, "name")));
+        object value = await tgui_input_number(user, I18n.T(Tx.what_weight_should_it_have), I18n.T(Tx.ore_pickweight), 1, 100, 1);
         mineral_breakdown[choice] = value;
-        balloon_alert_to_viewers(I18n.T("weighting of [] added", value));
+        balloon_alert_to_viewers(I18n.T(Tx.weighting_of_added, value));
         generate_description();
         return dot;
     }
@@ -102,7 +103,7 @@ public partial class obj_structure_ore_vent_debug : obj_structure_ore_vent
     public override async DmTask<object> attack_hand_secondary(mob user = null, DmList modifiers = null)
     {
         object dot = await base.attack_hand_secondary(user, modifiers);
-        object choice = await tgui_input_list(user, I18n.T("Choose a vent size."), I18n.T("New size"), Dm.list(SMALL_VENT_TYPE, MEDIUM_VENT_TYPE, LARGE_VENT_TYPE));
+        object choice = await tgui_input_list(user, I18n.T(Tx.choose_a_vent_size), I18n.T(Tx.new_size), Dm.list(SMALL_VENT_TYPE, MEDIUM_VENT_TYPE, LARGE_VENT_TYPE));
         if (!Dm.truthy(choice))
             return dot;
         vent_size_setup(random: FALSE, force_size: choice, map_loading: FALSE);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_head_helmet;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,17 +51,17 @@ public partial class obj_item_clothing_head_helmet_sec : obj_item_clothing_head_
         obj_item_flashlight_seclite blocking_us = Dm.locate_type(typeof(obj_item_flashlight_seclite), contents) as obj_item_flashlight_seclite;
         if (Dm.truthy(blocking_us))
         {
-            to_chat(user, span_warning(I18n.T("[] is in the way, remove it first!", blocking_us)));
+            to_chat(user, span_warning(I18n.T(Tx.is_in_the_way_remove_it_first, blocking_us)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (!Dm.truthy(attached_signaler.secured))
         {
-            to_chat(user, span_warning(I18n.T("Secure [] first!", attached_signaler)));
+            to_chat(user, span_warning(I18n.T(Tx.secure_first, attached_signaler)));
             return ITEM_INTERACT_BLOCKING;
         }
 
-        to_chat(user, span_notice(I18n.T("You add [] to [].", attached_signaler, this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_to, attached_signaler, this)));
 
         qdel(attached_signaler);
         obj_item_bot_assembly_secbot secbot_frame = Dm.@new<obj_item_bot_assembly_secbot>(drop_location());
@@ -78,11 +79,11 @@ public partial class obj_item_clothing_head_helmet_sec : obj_item_clothing_head_
         object dot = await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(dot))
             return dot;
-        balloon_alert(user, I18n.T("[] straps...", Dm.truthy(Dm.bitand(flags_inv, HIDEHAIR)) ? I18n.T("loosening") : I18n.T("tightening")));
+        balloon_alert(user, I18n.T(Tx.straps, Dm.truthy(Dm.bitand(flags_inv, HIDEHAIR)) ? I18n.T(Tx.loosening) : I18n.T(Tx.tightening)));
         if (!Dm.truthy(await do_after(user, 3 * SECONDS, this)))
             return dot;
         Dm.bitxor_assign(ref flags_inv, HIDEHAIR);
-        balloon_alert(user, I18n.T("[] straps", Dm.truthy(Dm.bitand(flags_inv, HIDEHAIR)) ? I18n.T("tightened") : I18n.T("loosened")));
+        balloon_alert(user, I18n.T(Tx.straps_2, Dm.truthy(Dm.bitand(flags_inv, HIDEHAIR)) ? I18n.T(Tx.tightened) : I18n.T(Tx.loosened)));
         return TRUE;
     }
 
@@ -90,7 +91,7 @@ public partial class obj_item_clothing_head_helmet_sec : obj_item_clothing_head_
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
         flipped_visor = Dm.truthy(flipped_visor) ? FALSE : TRUE;
-        balloon_alert(user, I18n.T("visor flipped"));
+        balloon_alert(user, I18n.T(Tx.visor_flipped));
         // base_icon_state is modified for seclight attachment component
         base_icon_state = Dm.text("[][]", Dm.initial(this, (atom p) => p.base_icon_state), Dm.truthy(flipped_visor) ? "-novisor" : "");
         icon_state = (string)base_icon_state;
@@ -313,7 +314,7 @@ public partial class obj_item_clothing_head_helmet_durability_holymelon : obj_it
     // tg: code/modules/clothing/head/helmet.dm:735
     public virtual void drain_antimagic(mob user = null)
     {
-        to_chat(user, span_warning(I18n.T("[] looses a bit of its shimmer and glossiness...", this)));
+        to_chat(user, span_warning(I18n.T(Tx.looses_a_bit_of_its_shimmer_and, this)));
     }
 
     // tg: code/modules/clothing/head/helmet.dm:738

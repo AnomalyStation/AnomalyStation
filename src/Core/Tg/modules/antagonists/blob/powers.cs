@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_blob_powers;
 
 namespace Anomaly.Core.Tg;
 
@@ -26,8 +27,8 @@ public partial class mob_eye_blob : mob_eye
         cost ??= 15;
         if (blob_points < cost)
         {
-            to_chat(this, span_warning(I18n.T("You cannot afford this, you need at least [] resources!", cost)));
-            balloon_alert(this, I18n.T("need [] more resource\\s!", Dm.num(cost) - blob_points));
+            to_chat(this, span_warning(I18n.T(Tx.you_cannot_afford_this_you_need_at, cost)));
+            balloon_alert(this, I18n.T(Tx.need_more_resource, Dm.num(cost) - blob_points));
             return FALSE;
         }
         add_points(-cost);
@@ -50,19 +51,19 @@ public partial class mob_eye_blob : mob_eye
             turf placement = get_turf(this) as turf;
             if (Dm.truthy(placement.density))
             {
-                to_chat(this, span_warning(I18n.T("This spot is too dense to place a blob core on!")));
+                to_chat(this, span_warning(I18n.T(Tx.this_spot_is_too_dense_to_place)));
                 return;
             }
             if (!Dm.truthy(is_valid_turf(placement)))
             {
-                to_chat(this, span_warning(I18n.T("You cannot place your core here!")));
+                to_chat(this, span_warning(I18n.T(Tx.you_cannot_place_your_core_here)));
                 return;
             }
             if (!Dm.truthy(check_objects_tile(placement)))
                 return;
             if (!Dm.truthy(pop_override) && world.time <= manualplace_min_time && world.time <= autoplace_max_time)
             {
-                to_chat(this, span_warning(I18n.T("It is too early to place your blob core!")));
+                to_chat(this, span_warning(I18n.T(Tx.it_is_too_early_to_place_your)));
                 return;
             }
         }
@@ -101,7 +102,7 @@ public partial class mob_eye_blob : mob_eye
                 continue;
             if (player.client != null)
             {
-                to_chat(this, span_warning(I18n.T("There is someone too close to place your blob core!")));
+                to_chat(this, span_warning(I18n.T(Tx.there_is_someone_too_close_to_place)));
                 return FALSE;
             }
         }
@@ -112,7 +113,7 @@ public partial class mob_eye_blob : mob_eye
                 continue;
             if (player.client != null)
             {
-                to_chat(this, span_warning(I18n.T("Someone could see your blob core from here!")));
+                to_chat(this, span_warning(I18n.T(Tx.someone_could_see_your_blob_core_from)));
                 return FALSE;
             }
         }
@@ -132,7 +133,7 @@ public partial class mob_eye_blob : mob_eye
                     qdel(@object);
                 else
                 {
-                    to_chat(this, span_warning(I18n.T("There is already a blob here!")));
+                    to_chat(this, span_warning(I18n.T(Tx.there_is_already_a_blob_here)));
                     return FALSE;
                 }
             }
@@ -140,7 +141,7 @@ public partial class mob_eye_blob : mob_eye
             {
                 if (Dm.truthy(@object.density))
                 {
-                    to_chat(this, span_warning(I18n.T("This spot is too dense to place a blob core on!")));
+                    to_chat(this, span_warning(I18n.T(Tx.this_spot_is_too_dense_to_place)));
                     return FALSE;
                 }
             }
@@ -168,10 +169,10 @@ public partial class mob_eye_blob : mob_eye
         for (float index = 1, index__end = length(GLOB.blob_nodes); index <= index__end; index++)
         {
             obj_structure_blob_special_node blob = GLOB.blob_nodes[index] as obj_structure_blob_special_node;
-            nodes[I18n.T("Blob Node #[] ([])", index, get_area_name(blob))] = blob;
+            nodes[I18n.T(Tx.blob_node, index, get_area_name(blob))] = blob;
         }
 
-        object node_name = await tgui_input_list(this, I18n.T("Choose a node to jump to"), I18n.T("Node Jump"), nodes);
+        object node_name = await tgui_input_list(this, I18n.T(Tx.choose_a_node_to_jump_to), I18n.T(Tx.node_jump), nodes);
         if (node_name == null || nodes[node_name] == null)
             return;
 
@@ -189,14 +190,14 @@ public partial class mob_eye_blob : mob_eye
         obj_structure_blob blob = Dm.locate<obj_structure_blob>(tile);
         if (blob == null)
         {
-            to_chat(this, span_warning(I18n.T("There is no blob here!")));
-            balloon_alert(this, I18n.T("no blob here!"));
+            to_chat(this, span_warning(I18n.T(Tx.there_is_no_blob_here)));
+            balloon_alert(this, I18n.T(Tx.no_blob_here));
             return null;
         }
         if (!(blob is obj_structure_blob_normal))
         {
-            to_chat(this, span_warning(I18n.T("Unable to use this blob, find a normal one.")));
-            balloon_alert(this, I18n.T("need normal blob!"));
+            to_chat(this, span_warning(I18n.T(Tx.unable_to_use_this_blob_find_a)));
+            balloon_alert(this, I18n.T(Tx.need_normal_blob));
             return null;
         }
         if (Dm.truthy(needs_node))
@@ -204,14 +205,14 @@ public partial class mob_eye_blob : mob_eye
             area area = get_area(this) as area;
             if (!Dm.truthy(Dm.bitand(area.area_flags, BLOBS_ALLOWED))) //factory and resource blobs must be legit
             {
-                to_chat(this, span_warning(I18n.T("This type of blob must be placed on the station!")));
-                balloon_alert(this, I18n.T("can't place off-station!"));
+                to_chat(this, span_warning(I18n.T(Tx.this_type_of_blob_must_be_placed)));
+                balloon_alert(this, I18n.T(Tx.cant_place_off_station));
                 return null;
             }
             if (Dm.truthy(nodes_required) && Dm.locate<obj_structure_blob_special_node>(orange(BLOB_NODE_PULSE_RANGE, tile)) == null && Dm.locate<obj_structure_blob_special_core>(orange(BLOB_CORE_PULSE_RANGE, tile)) == null)
             {
-                to_chat(this, span_warning(I18n.T("You need to place this blob closer to a node or core!")));
-                balloon_alert(this, I18n.T("too far from node or core!"));
+                to_chat(this, span_warning(I18n.T(Tx.you_need_to_place_this_blob_closer)));
+                balloon_alert(this, I18n.T(Tx.too_far_from_node_or_core));
                 return null;
             }
         }
@@ -221,8 +222,8 @@ public partial class mob_eye_blob : mob_eye
             {
                 if (Dm.eq(other_blob.type, blobstrain))
                 {
-                    to_chat(this, span_warning(I18n.T("There is a similar blob nearby, move more than [] tiles away from it!", min_separation)));
-                    other_blob.balloon_alert(this, I18n.T("too close!"));
+                    to_chat(this, span_warning(I18n.T(Tx.there_is_a_similar_blob_nearby_move, min_separation)));
+                    other_blob.balloon_alert(this, I18n.T(Tx.too_close));
                     return null;
                 }
             }
@@ -239,9 +240,9 @@ public partial class mob_eye_blob : mob_eye
     {
         nodes_required = Dm.not(nodes_required);
         if (Dm.truthy(nodes_required))
-            to_chat(this, span_warning(I18n.T("You now require a nearby node or core to place factory and resource blobs.")));
+            to_chat(this, span_warning(I18n.T(Tx.you_now_require_a_nearby_node_or)));
         else
-            to_chat(this, span_warning(I18n.T("You no longer require a nearby node or core to place factory and resource blobs.")));
+            to_chat(this, span_warning(I18n.T(Tx.you_no_longer_require_a_nearby_node)));
     }
 
     /** Creates a shield to reflect projectiles */
@@ -252,28 +253,28 @@ public partial class mob_eye_blob : mob_eye
         if (shield == null)
         {
             shield = create_special(BLOB_UPGRADE_STRONG_COST, typeof(obj_structure_blob_shield), 0, FALSE, tile) as obj_structure_blob_shield;
-            shield?.balloon_alert(this, I18n.T("upgraded to []!", shield.name));
+            shield?.balloon_alert(this, I18n.T(Tx.upgraded_to, shield.name));
             return;
         }
 
         if (shield is obj_structure_blob_shield_reflective)
         {
-            to_chat(this, span_warning(I18n.T("This shield blob is already as resilient as you can make it!")));
+            to_chat(this, span_warning(I18n.T(Tx.this_shield_blob_is_already_as_resilient)));
             return;
         }
 
         if (Dm.num(shield.get_integrity()) < shield.max_integrity * 0.5f)
         {
-            to_chat(this, span_warning(I18n.T("This shield blob is too damaged to be modified properly!")));
+            to_chat(this, span_warning(I18n.T(Tx.this_shield_blob_is_too_damaged_to)));
             return;
         }
 
         if (!Dm.truthy(can_buy(BLOB_UPGRADE_REFLECTOR_COST)))
             return;
 
-        to_chat(this, span_warning(I18n.T("You secrete a reflective ooze over the shield blob, allowing it to reflect projectiles at the cost of reduced resistance to explosions.")));
+        to_chat(this, span_warning(I18n.T(Tx.you_secrete_a_reflective_ooze_over_the)));
         shield = shield.change_to(typeof(obj_structure_blob_shield_reflective), this) as obj_structure_blob_shield;
-        shield.balloon_alert(this, I18n.T("upgraded to []!", shield.name));
+        shield.balloon_alert(this, I18n.T(Tx.upgraded_to, shield.name));
     }
 
     /** Moves the core */
@@ -285,20 +286,20 @@ public partial class mob_eye_blob : mob_eye
 
         if (blob == null)
         {
-            to_chat(this, span_warning(I18n.T("You must be on a blob node!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_must_be_on_a_blob_node)));
             return;
         }
 
         if (blob_core == null)
         {
-            to_chat(this, span_userdanger(I18n.T("You have no core and are about to die! May you rest in peace.")));
+            to_chat(this, span_userdanger(I18n.T(Tx.you_have_no_core_and_are_about)));
             return;
         }
 
         area area = get_area(tile) as area;
         if (isspaceturf(tile) || area != null && !Dm.truthy(Dm.bitand(area.area_flags, BLOBS_ALLOWED)))
         {
-            to_chat(this, span_warning(I18n.T("You cannot relocate your core here!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_cannot_relocate_your_core_here)));
             return;
         }
 
@@ -321,27 +322,27 @@ public partial class mob_eye_blob : mob_eye
 
         if (blob == null)
         {
-            to_chat(this, span_warning(I18n.T("There is no blob there!")));
+            to_chat(this, span_warning(I18n.T(Tx.there_is_no_blob_there)));
             return;
         }
 
         if (blob.point_return < 0)
         {
-            to_chat(this, span_warning(I18n.T("Unable to remove this blob.")));
+            to_chat(this, span_warning(I18n.T(Tx.unable_to_remove_this_blob)));
             return;
         }
 
         if (max_blob_points < blob.point_return + blob_points)
         {
-            to_chat(this, span_warning(I18n.T("You have too many resources to remove this blob!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_have_too_many_resources_to_remove)));
             return;
         }
 
         if (Dm.truthy(blob.point_return))
         {
             add_points(blob.point_return);
-            to_chat(this, span_notice(I18n.T("Gained [] resources from removing \\the [].", blob.point_return, blob)));
-            blob.balloon_alert(this, I18n.T("+[] resource\\s", blob.point_return));
+            to_chat(this, span_notice(I18n.T(Tx.gained_resources_from_removing, blob.point_return, blob)));
+            blob.balloon_alert(this, I18n.T(Tx.resource, blob.point_return));
         }
 
         qdel(blob);
@@ -360,7 +361,7 @@ public partial class mob_eye_blob : mob_eye
 
         if (!Dm.truthy(length(possible_blobs)))
         {
-            to_chat(this, span_warning(I18n.T("There is no blob adjacent to the target tile!")));
+            to_chat(this, span_warning(I18n.T(Tx.there_is_no_blob_adjacent_to_the)));
             return;
         }
 
@@ -390,7 +391,7 @@ public partial class mob_eye_blob : mob_eye
             }
             else
             {
-                to_chat(this, span_warning(I18n.T("There is a blob there!")));
+                to_chat(this, span_warning(I18n.T(Tx.there_is_a_blob_there)));
                 add_points(BLOB_EXPAND_COST); //otherwise, refund all of the cost
             }
         }
@@ -445,7 +446,7 @@ public partial class mob_eye_blob : mob_eye
     // tg: code/modules/antagonists/blob/powers.dm:348
     public virtual void rally_spores(turf tile = null)
     {
-        to_chat(this, I18n.T("You rally your spores."));
+        to_chat(this, I18n.T(Tx.you_rally_your_spores));
         DmList surrounding_turfs = Dm.sub(CORNER_BLOCK_OFFSET(tile, 3, 3, -1, -1), tile) as DmList; // TURF_NEIGHBORS (__DEFINES/turfs.dm:47), inline
         if (!Dm.truthy(length(surrounding_turfs)))
             return;
@@ -464,7 +465,7 @@ public partial class mob_eye_blob : mob_eye
     {
         if (!Dm.truthy(free_strain_rerolls) && blob_points < BLOB_POWER_REROLL_COST)
         {
-            to_chat(this, span_warning(I18n.T("You need at least [] resources to reroll your strain again!", BLOB_POWER_REROLL_COST)));
+            to_chat(this, span_warning(I18n.T(Tx.you_need_at_least_resources_to_reroll, BLOB_POWER_REROLL_COST)));
             return;
         }
 
@@ -487,10 +488,10 @@ public partial class mob_eye_blob : mob_eye
                 image strain_icon = image(Dm.resource("icons/mob/nonhuman-player/blob.dmi"), icon_state: "blob_core");
                 strain_icon.color = Dm.initial(strain, (datum_blobstrain p) => p.color);
 
-                string info_text = span_boldnotice(I18n.T("[]", Dm.initial(strain, (datum_blobstrain p) => p.name)));
-                info_text += Dm.text("<br>[]", span_notice(I18n.T("[]", Dm.initial(strain, (datum_blobstrain p) => p.analyzerdescdamage))));
+                string info_text = span_boldnotice(I18n.T(Tx.text, Dm.initial(strain, (datum_blobstrain p) => p.name)));
+                info_text += Dm.text("<br>[]", span_notice(I18n.T(Tx.text, Dm.initial(strain, (datum_blobstrain p) => p.analyzerdescdamage))));
                 if (Dm.initial(strain, (datum_blobstrain p) => p.analyzerdesceffect) != null)
-                    info_text += Dm.text("<br>[]", span_notice(I18n.T("[]", Dm.initial(strain, (datum_blobstrain p) => p.analyzerdesceffect))));
+                    info_text += Dm.text("<br>[]", span_notice(I18n.T(Tx.text, Dm.initial(strain, (datum_blobstrain p) => p.analyzerdesceffect))));
 
                 datum_radial_menu_choice choice = Dm.@new<datum_radial_menu_choice>();
                 choice.image = strain_icon;
@@ -533,24 +534,24 @@ public partial class mob_eye_blob : mob_eye
         var factory = Dm.locate_type(typeof(obj_structure_blob_special_factory), current_turf) as obj_structure_blob_special_factory;
         if (factory == null)
         {
-            to_chat(this, span_warning(I18n.T("You must be on a factory blob!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_must_be_on_a_factory_blob)));
             return;
         }
         if (factory.blobbernaut != null || Dm.truthy(factory.is_creating_blobbernaut)) //if it already made or making a blobbernaut, it can't do it again
         {
-            to_chat(this, span_warning(I18n.T("This factory blob is already sustaining a blobbernaut.")));
+            to_chat(this, span_warning(I18n.T(Tx.this_factory_blob_is_already_sustaining)));
             return;
         }
         if (Dm.num(factory.get_integrity()) < factory.max_integrity * 0.5f)
         {
-            to_chat(this, span_warning(I18n.T("This factory blob is too damaged to sustain a blobbernaut.")));
+            to_chat(this, span_warning(I18n.T(Tx.this_factory_blob_is_too_damaged_to)));
             return;
         }
         if (!Dm.truthy(can_buy(BLOBMOB_BLOBBERNAUT_RESOURCE_COST)))
             return;
 
         factory.is_creating_blobbernaut = TRUE;
-        to_chat(this, span_notice(I18n.T("You attempt to produce a blobbernaut.")));
+        to_chat(this, span_notice(I18n.T(Tx.you_attempt_to_produce_a_blobbernaut)));
         await pick_blobbernaut_candidate(factory);
     }
 
@@ -581,7 +582,7 @@ public partial class mob_eye_blob : mob_eye
     {
         if (ghost == null)
         {
-            to_chat(this, span_warning(I18n.T("You could not conjure a sentience for your blobbernaut. Your points have been refunded. Try again later.")));
+            to_chat(this, span_warning(I18n.T(Tx.you_could_not_conjure_a_sentience_for)));
             add_points(BLOBMOB_BLOBBERNAUT_RESOURCE_COST);
             await factory.assign_blobbernaut(null);
             return;

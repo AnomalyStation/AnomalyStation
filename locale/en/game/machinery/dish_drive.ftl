@@ -1,0 +1,17 @@
+alt-click-it-to-beam-its-contents = Alt-click it to beam its contents to any nearby disposal bins.
+is-empty = { $a1 } is empty!
+text = { $a1 } { $a2 }
+it-contains-is-at-the-top-of = It contains { $a1 }.{"\u000A"}{ $a2 } is at the top of the pile.
+drive-empty = drive empty
+taken = { $a1 } taken
+placed-in-drive = { $a1 } placed in drive
+beams-up = { $a1 } beams up { $a2 }!
+disposal-signal-sent = disposal signal sent
+buzzes-there-are-no-disposal-bins-in = { $a1 } buzzes. There are no disposal bins in range!
+not-enough-energy-to-continue = Not enough energy to continue!
+and-beams-stored-item-into-the-nearby = { $a1 } { $a2 } and beams { $a3 } stored item\s into the nearby { $a4 }.
+whooshes = whooshes
+bwooms = bwooms
+fwooms = fwooms
+pshooms = pshooms
+there-are-no-disposable-items-in = There are no disposable items in { $a1 }!

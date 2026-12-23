@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_storage_lockbox;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class obj_item_storage_lockbox : obj_item_storage
             return NONE;
         if (!Dm.truthy(held_item.GetID()))
             return NONE;
-        context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(atom_storage.locked) ? I18n.T("Unlock with ID") : I18n.T("Lock with ID");
+        context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(atom_storage.locked) ? I18n.T(Tx.unlock_with_id) : I18n.T(Tx.lock_with_id);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -63,7 +64,7 @@ public partial class obj_item_storage_lockbox : obj_item_storage
         if (Dm.truthy(check_access(id_card)))
             return TRUE;
         if (!Dm.truthy(silent))
-            balloon_alert(user, I18n.T("access denied!"));
+            balloon_alert(user, I18n.T(Tx.access_denied));
         return FALSE;
     }
 
@@ -71,7 +72,7 @@ public partial class obj_item_storage_lockbox : obj_item_storage
     public virtual void toggle_locked(mob_living user = null)
     {
         atom_storage.set_locked(Dm.truthy(atom_storage.locked) ? STORAGE_NOT_LOCKED : STORAGE_FULLY_LOCKED);
-        balloon_alert(user, Dm.truthy(atom_storage.locked) ? I18n.T("locked") : I18n.T("unlocked"));
+        balloon_alert(user, Dm.truthy(atom_storage.locked) ? I18n.T(Tx.locked) : I18n.T(Tx.unlocked));
     }
 
     // tg: code/game/objects/items/storage/lockbox.dm:60
@@ -96,9 +97,9 @@ public partial class obj_item_storage_lockbox : obj_item_storage
         {
             broken = TRUE;
             atom_storage.set_locked(STORAGE_NOT_LOCKED);
-            balloon_alert(user, I18n.T("lock destroyed"));
+            balloon_alert(user, I18n.T(Tx.lock_destroyed));
             if (emag_card != null && user != null)
-                user.visible_message(span_warning(I18n.T("[] swipes [] over [], breaking it!", user, emag_card, this)));
+                user.visible_message(span_warning(I18n.T(Tx.swipes_over_breaking_it, user, emag_card, this)));
             return TRUE;
         }
         return FALSE;
@@ -109,7 +110,7 @@ public partial class obj_item_storage_lockbox : obj_item_storage
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(broken))
-            dot.Add(span_notice(I18n.T("It appears to be broken.")));
+            dot.Add(span_notice(I18n.T(Tx.it_appears_to_be_broken)));
         return dot;
     }
 
@@ -154,7 +155,7 @@ public partial class obj_item_storage_lockbox_medal : obj_item_storage_lockbox
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (!Dm.truthy(atom_storage.locked))
-            dot.Add(span_notice(I18n.T("Alt-click to [] it.", Dm.truthy(open) ? I18n.T("close") : I18n.T("open"))));
+            dot.Add(span_notice(I18n.T(Tx.alt_click_to_it, Dm.truthy(open) ? I18n.T(Tx.close) : I18n.T(Tx.open))));
         return dot;
     }
 
@@ -300,7 +301,7 @@ public partial class obj_item_storage_lockbox_order : obj_item_storage_lockbox
         if (id_card.registered_account == buyer_account)
             return TRUE;
         if (!Dm.truthy(silent))
-            balloon_alert(user, I18n.T("incorrect bank account!"));
+            balloon_alert(user, I18n.T(Tx.incorrect_bank_account));
         return FALSE;
     }
 }

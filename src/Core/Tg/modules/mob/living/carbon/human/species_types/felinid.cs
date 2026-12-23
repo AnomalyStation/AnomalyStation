@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_carbon_human_species_types_felinid;
 
 namespace Anomaly.Core.Tg;
 
@@ -51,24 +52,24 @@ public partial class datum_species_human_felinid : datum_species_human
     // tg: code/modules/mob/living/carbon/human/species_types/felinid.dm:129
     public override object get_physical_attributes()
     {
-        return I18n.T("Felinids are very similar to humans in almost all respects, with their biggest differences being the ability to lick their wounds, and an increased sensitivity to noise, which is often detrimental. They are also rather fond of eating oranges.");
+        return I18n.T(Tx.felinids_are_very_similar_to_humans_in);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/felinid.dm:133
     public override object get_species_description()
     {
-        return I18n.T("Felinids are one of the many types of bespoke genetic modifications to come of humanity's mastery of genetic science, and are also one of the most common. Meow?");
+        return I18n.T(Tx.felinids_are_one_of_the_many_types);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/felinid.dm:138
     public override object get_species_lore()
     {
         return Dm.list(
-            I18n.T("Bio-engineering at its felinest, Felinids are the peak example of humanity's mastery of genetic code. One of many \"Animalid\" variants, Felinids are the most popular and common, as well as one of the biggest points of contention in genetic-modification."),
+            I18n.T(Tx.bio_engineering_at_its_felinest_felinids),
 
-            I18n.T("Body modders were eager to splice human and feline DNA in search of the holy trifecta: ears, eyes, and tail. These traits were in high demand, with the corresponding side effects of vocal and neurochemical changes being seen as a minor inconvenience."),
+            I18n.T(Tx.body_modders_were_eager_to_splice_human),
 
-            I18n.T("Sadly for the Felinids, they were not minor inconveniences. Shunned as subhuman and monstrous by many, Felinids (and other Animalids) sought their greener pastures out in the colonies, cloistering in communities of their own kind. As a result, outer Human space has a high Animalid population."));
+            I18n.T(Tx.sadly_for_the_felinids_they_were_not));
     }
 
     // Felinids are subtypes of humans.
@@ -82,28 +83,28 @@ public partial class datum_species_human_felinid : datum_species_human
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_POSITIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "grin-tongue"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Grooming")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Felinids can lick wounds to reduce bleeding."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.grooming)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.felinids_can_lick_wounds_to_reduce_bleed))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEUTRAL_PERK),
                 Dm.kv(SPECIES_PERK_ICON, FA_ICON_PERSON_FALLING),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Catlike Grace")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Felinids have catlike instincts allowing them to land upright on their feet.  Instead of being knocked down from falling, you only receive a short slowdown. However, they do not have catlike legs, and the fall will deal additional damage."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.catlike_grace)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.felinids_have_catlike_instincts_allowing))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "assistive-listening-systems"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Sensitive Hearing")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Felinids are more sensitive to loud sounds, such as flashbangs."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.sensitive_hearing)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.felinids_are_more_sensitive_to_loud_soun))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, "shower"),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("Hydrophobia")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Felinids don't like getting soaked with water."))),
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.hydrophobia)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.felinids_dont_like_getting_soaked_with_w))),
             Dm.list(
                 Dm.kv(SPECIES_PERK_TYPE, SPECIES_NEGATIVE_PERK),
                 Dm.kv(SPECIES_PERK_ICON, FA_ICON_ANGRY),
-                Dm.kv(SPECIES_PERK_NAME, I18n.T("'Fight or Flight' Defense Response")),
-                Dm.kv(SPECIES_PERK_DESC, I18n.T("Felinids who become mentally unstable (and deprived of food) exhibit an extreme 'fight or flight' response against aggressors. They sometimes bite people. Violently.")))));
+                Dm.kv(SPECIES_PERK_NAME, I18n.T(Tx.fight_or_flight_defense_response)),
+                Dm.kv(SPECIES_PERK_DESC, I18n.T(Tx.felinids_who_become_mentally_unstable_an)))));
         return to_add;
     }
 }
@@ -187,7 +188,7 @@ public static partial class GlobalProcs
 
         if (!Dm.truthy(silent))
         {
-            to_chat(soon_to_be_felinid, span_boldnotice(I18n.T("Something is nya~t right.")));
+            to_chat(soon_to_be_felinid, span_boldnotice(I18n.T(Tx.something_is_nya_t_right)));
             playsound(get_turf(soon_to_be_felinid), Dm.resource("sound/effects/meow1.ogg"), 50, TRUE, -1);
         }
     }
@@ -239,6 +240,6 @@ public static partial class GlobalProcs
             }
         }
         if (!Dm.truthy(silent))
-            to_chat(purrbated_human, span_boldnotice(I18n.T("You are no longer a cat.")));
+            to_chat(purrbated_human, span_boldnotice(I18n.T(Tx.you_are_no_longer_a_cat)));
     }
 }

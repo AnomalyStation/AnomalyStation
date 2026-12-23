@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mafia_abilities_protective_heal;
 
 namespace Anomaly.Core.Tg;
 
@@ -28,7 +29,7 @@ public partial class datum_mafia_ability_heal : datum_mafia_ability
             return FALSE;
         if (Dm.truthy(Dm.bitand(new_target.role_flags, ROLE_VULNERABLE)))
         {
-            host_role.send_message_to_player(span_notice(I18n.T("[] can't be protected.", new_target)));
+            host_role.send_message_to_player(span_notice(I18n.T(Tx.cant_be_protected, new_target)));
             return FALSE;
         }
         return dot;
@@ -62,11 +63,11 @@ public partial class datum_mafia_ability_heal : datum_mafia_ability
     {
         if (host_role == target_role)
         {
-            host_role.send_message_to_player(span_warning(I18n.T("You were attacked last night!")));
+            host_role.send_message_to_player(span_warning(I18n.T(Tx.you_were_attacked_last_night)));
             return MAFIA_PREVENT_KILL;
         }
-        host_role.send_message_to_player(span_warning(I18n.T("The person you protected tonight was attacked!")));
-        target_role.send_message_to_player(span_greentext(I18n.T("You were attacked last night, but []!", saving_message)));
+        host_role.send_message_to_player(span_warning(I18n.T(Tx.the_person_you_protected_tonight_was_att)));
+        target_role.send_message_to_player(span_greentext(I18n.T(Tx.you_were_attacked_last_night_but, saving_message)));
         return MAFIA_PREVENT_KILL;
     }
 }
@@ -88,7 +89,7 @@ public partial class datum_mafia_ability_heal_defend : datum_mafia_ability_heal
 
         datum_mafia_role attacking_role = attacker as datum_mafia_role;
         if (Dm.truthy(Waiting.NoSleep(attacking_role.kill(game, host_role, FALSE)))) //you attack the attacker
-            attacking_role.send_message_to_player(span_userdanger(I18n.T("You have been ambushed by Security!")));
+            attacking_role.send_message_to_player(span_userdanger(I18n.T(Tx.you_have_been_ambushed_by_security)));
         Waiting.NoSleep(host_role.kill(game, attacker, FALSE)); //the attacker attacks you, they were able to attack the target so they can attack you.
         return FALSE;
     }

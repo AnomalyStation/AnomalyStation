@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_ordnance_doppler_array;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class obj_machinery_doppler_array : obj_machinery
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("It is currently facing []", dir2text(dir))));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.it_is_currently_facing, dir2text(dir))));
         return dot;
     }
 
@@ -48,7 +49,7 @@ public partial class obj_machinery_doppler_array : obj_machinery
         await eject_disk(user);
         if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
         {
-            balloon_alert(user, I18n.T("it's stuck to your hand!"));
+            balloon_alert(user, I18n.T(Tx.its_stuck_to_your_hand));
             return ITEM_INTERACT_BLOCKING;
         }
         inserted_disk = tool as obj_item_disk_computer;
@@ -196,7 +197,7 @@ public partial class obj_machinery_doppler_array : obj_machinery
             return FALSE;
 
         datum_data_tachyon_record new_record = Dm.@new<datum_data_tachyon_record>();
-        new_record.name = I18n.T("Log Recording #[]", record_number);
+        new_record.name = I18n.T(Tx.log_recording, record_number);
         new_record.timestamp = Dm.text("[] (PT: [])", server_timestamp(ic_time: TRUE), round_timestamp());
         new_record.coordinates = Dm.text("[], []", epicenter.x, epicenter.y);
         new_record.displacement = Dm.num(took);
@@ -206,15 +207,15 @@ public partial class obj_machinery_doppler_array : obj_machinery
         new_record.reaction_results = fetched_reaction_results as DmList;
         new_record.explosion_identifier = explosion_index;
 
-        DmList messages = Dm.list(I18n.T("Explosive disturbance detected."),
-            I18n.T("Epicenter at: grid ([], []). Temporal displacement of tachyons: [] seconds.", epicenter.x, epicenter.y, took),
-            I18n.T("Factual: Epicenter radius: []. Outer radius: []. Shockwave radius: [].", devastation_range, heavy_impact_range, light_impact_range)
+        DmList messages = Dm.list(I18n.T(Tx.explosive_disturbance_detected),
+            I18n.T(Tx.epicenter_at_grid_temporal_displacement, epicenter.x, epicenter.y, took),
+            I18n.T(Tx.factual_epicenter_radius_outer_radius_sh, devastation_range, heavy_impact_range, light_impact_range)
         );
 
         // If the bomb was capped, say its theoretical size.
         if (Dm.lt(devastation_range, orig_dev_range) || Dm.lt(heavy_impact_range, orig_heavy_range) || Dm.lt(light_impact_range, orig_light_range))
         {
-            Dm.append(ref messages, I18n.T("Theoretical: Epicenter radius: []. Outer radius: []. Shockwave radius: [].", orig_dev_range, orig_heavy_range, orig_light_range));
+            Dm.append(ref messages, I18n.T(Tx.theoretical_epicenter_radius_outer_radiu, orig_dev_range, orig_heavy_range, orig_light_range));
             new_record.theory_radius["epicenter_radius"] = orig_dev_range;
             new_record.theory_radius["outer_radius"] = orig_heavy_range;
             new_record.theory_radius["shockwave_radius"] = orig_light_range;
@@ -344,7 +345,7 @@ public partial class obj_machinery_doppler_array : obj_machinery
                     Dm.append(record_data["reaction_results"] as DmList, Dm.initial(reaction_path, (datum_gas_reaction p) => p.name));
                 }
                 if (Dm.@in(TANK_MERGE_OVERPRESSURE, reaction_data[TANK_RESULTS_MISC]))
-                    Dm.append(record_data["reaction_results"] as DmList, I18n.T("Tank overpressurized before reaction"));
+                    Dm.append(record_data["reaction_results"] as DmList, I18n.T(Tx.tank_overpressurized_before_reaction));
             }
 
             Dm.append(data["records"] as DmList, Dm.list(record_data));

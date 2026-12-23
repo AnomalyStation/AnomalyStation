@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_raptor_raptor_egg;
 
 namespace Anomaly.Core.Tg;
 
@@ -35,7 +36,7 @@ public partial class obj_item_food_egg_raptor_egg : obj_item_food_egg
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (growth_progress >= RAPTOR_EGG_GROWTH_PROGRESS)
-            Dm.append(ref dot, span_boldnotice(I18n.T("Its noticeably shaking, ready to hatch!")));
+            Dm.append(ref dot, span_boldnotice(I18n.T(Tx.its_noticeably_shaking_ready_to_hatch)));
         return dot;
     }
 
@@ -58,7 +59,7 @@ public partial class obj_item_food_egg_raptor_egg : obj_item_food_egg
         if (growth_progress < RAPTOR_EGG_GROWTH_PROGRESS || islava(loc))
             return null;
 
-        visible_message(span_notice(I18n.T("[] hatches with a quiet cracking sound.", this)));
+        visible_message(span_notice(I18n.T(Tx.hatches_with_a_quiet_cracking_sound, this)));
         Dm.@new<mob_living_basic_raptor_baby>(loc, child_color, inherited_stats);
         inherited_stats = null;
         qdel(this);

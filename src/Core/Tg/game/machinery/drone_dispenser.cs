@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_drone_dispenser;
 
 namespace Anomaly.Core.Tg;
 
@@ -86,7 +87,7 @@ public partial class obj_machinery_drone_dispenser : obj_machinery
                 if (Dm.truthy(maximum_idle) && count_shells() >= maximum_idle)
                     return null; // then do nothing; check again next tick
                 if (Dm.truthy(begin_create_message))
-                    visible_message(span_notice(I18n.T("[] []", this, begin_create_message)));
+                    visible_message(span_notice(I18n.T(Tx.text, this, begin_create_message)));
                 if (Dm.truthy(work_sound))
                     playsound(this, work_sound, 50, TRUE);
                 mode = DRONE_PRODUCTION;
@@ -108,7 +109,7 @@ public partial class obj_machinery_drone_dispenser : obj_machinery
                 if (Dm.truthy(create_sound))
                     playsound(this, create_sound, 50, TRUE);
                 if (Dm.truthy(end_create_message))
-                    visible_message(span_notice(I18n.T("[] []", this, end_create_message)));
+                    visible_message(span_notice(I18n.T(Tx.text, this, end_create_message)));
 
                 mode = DRONE_RECHARGING;
                 timer = world.time + cooldownTime;
@@ -119,7 +120,7 @@ public partial class obj_machinery_drone_dispenser : obj_machinery
                 if (Dm.truthy(recharge_sound))
                     playsound(this, recharge_sound, 50, TRUE);
                 if (Dm.truthy(recharge_message))
-                    visible_message(span_notice(I18n.T("[] []", this, recharge_message)));
+                    visible_message(span_notice(I18n.T(Tx.text, this, recharge_message)));
 
                 mode = DRONE_READY;
                 update_appearance();
@@ -162,7 +163,7 @@ public partial class obj_machinery_drone_dispenser : obj_machinery
     {
         await materials.retrieve_all();
         tool.play_tool_sound(this);
-        to_chat(user, span_notice(I18n.T("You retrieve the materials from [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_retrieve_the_materials_from, this)));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -171,7 +172,7 @@ public partial class obj_machinery_drone_dispenser : obj_machinery
     {
         if (!Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't need repairs.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_need_repairs, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -179,15 +180,15 @@ public partial class obj_machinery_drone_dispenser : obj_machinery
             return ITEM_INTERACT_BLOCKING;
 
         user.visible_message(
-            span_notice(I18n.T("[] begins patching up [] with [].", user, this, tool)),
-            span_notice(I18n.T("You begin restoring the damage to []...", this)));
+            span_notice(I18n.T(Tx.begins_patching_up_with, user, this, tool)),
+            span_notice(I18n.T(Tx.you_begin_restoring_the_damage_to, this)));
 
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
 
         user.visible_message(
-            span_notice(I18n.T("[] fixes []!", user, this)),
-            span_notice(I18n.T("You restore [] to operation.", this)));
+            span_notice(I18n.T(Tx.fixes, user, this)),
+            span_notice(I18n.T(Tx.you_restore_to_operation, this)));
 
         await set_machine_stat(Dm.bitand(machine_stat, ~(int)BROKEN));
         atom_integrity = max_integrity;
@@ -202,7 +203,7 @@ public partial class obj_machinery_drone_dispenser : obj_machinery
         if (!Dm.truthy(dot))
             return dot;
         if (Dm.truthy(break_message))
-            audible_message(span_warning(I18n.T("[] []", this, break_message)));
+            audible_message(span_warning(I18n.T(Tx.text, this, break_message)));
         if (Dm.truthy(break_sound))
             playsound(this, break_sound, 50, TRUE);
         return dot;

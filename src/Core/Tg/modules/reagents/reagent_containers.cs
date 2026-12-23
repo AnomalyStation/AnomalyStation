@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_reagent_containers;
 
 namespace Anomaly.Core.Tg;
 
@@ -63,9 +64,9 @@ public partial class obj_item_reagent_containers : obj_item
         if (Dm.truthy(has_variable_transfer_amount))
         {
             if (possible_transfer_amounts.len > 1)
-                Dm.append(ref dot, span_notice(I18n.T("Left-click or right-click in-hand to increase or decrease its transfer amount. It is currently set to [] units.", amount_per_transfer_from_this)));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.left_click_or_right_click_in_hand, amount_per_transfer_from_this)));
             else if (Dm.truthy(possible_transfer_amounts.len))
-                Dm.append(ref dot, span_notice(I18n.T("Left-click or right-click in-hand to view its transfer amount.")));
+                Dm.append(ref dot, span_notice(I18n.T(Tx.left_click_or_right_click_in_hand_2)));
         }
 
         if (isliving(user) && HAS_TRAIT(user, TRAIT_REMOTE_TASTING))
@@ -138,7 +139,7 @@ public partial class obj_item_reagent_containers : obj_item
         else
             throw Dm.CRASH("change_transfer_amount() called with invalid direction value");
         amount_per_transfer_from_this = Dm.num(possible_transfer_amounts[index]);
-        balloon_alert(user, I18n.T("transferring []u", amount_per_transfer_from_this));
+        balloon_alert(user, I18n.T(Tx.transferring_u, amount_per_transfer_from_this));
         mode_change_message(user);
     }
 
@@ -171,8 +172,8 @@ public partial class obj_item_reagent_containers : obj_item
 
         user.changeNext_move(CLICK_CD_MELEE);
         user.visible_message(
-            span_danger(Dm.truthy(dry_pour) ? I18n.T("[] pours the powder from [] onto [].", user, this, target) : I18n.T("[] splashes the contents of [] onto [][]", user, this, target, punctuation)),
-            span_danger(Dm.truthy(dry_pour) ? I18n.T("You pour the powder from [] onto [].", this, target) : I18n.T("You splash the contents of [] onto [][]", this, target, punctuation)),
+            span_danger(Dm.truthy(dry_pour) ? I18n.T(Tx.pours_the_powder_from_onto, user, this, target) : I18n.T(Tx.splashes_the_contents_of_onto, user, this, target, punctuation)),
+            span_danger(Dm.truthy(dry_pour) ? I18n.T(Tx.you_pour_the_powder_from_onto, this, target) : I18n.T(Tx.you_splash_the_contents_of_onto, this, target, punctuation)),
             ignored_mobs: target
         );
         if (Dm.truthy(target._listen_lookup?[COMSIG_ATOM_SPLASHED]))
@@ -182,9 +183,9 @@ public partial class obj_item_reagent_containers : obj_item
         {
             mob target_mob = (mob)target;
             target_mob.show_message(
-                span_userdanger(I18n.T("[] splashes the contents of [] onto you!", user, this)),
+                span_userdanger(I18n.T(Tx.splashes_the_contents_of_onto_you, user, this)),
                 MSG_VISUAL,
-                span_userdanger(I18n.T("You feel drenched!"))
+                span_userdanger(I18n.T(Tx.you_feel_drenched))
             );
         }
 
@@ -214,7 +215,7 @@ public partial class obj_item_reagent_containers : obj_item
         datum_reagents holder = (datum_reagents)reagents;
         if (holder == null || !Dm.truthy(holder.total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
             return FALSE;
         }
 
@@ -227,7 +228,7 @@ public partial class obj_item_reagent_containers : obj_item
         if (Dm.truthy(covered))
         {
             object who = (user == null || eater == user) ? "your" : Dm.text("[]", eater.p_their());
-            to_chat(user, span_warning(I18n.T("You have to remove [] [] first!", who, covered)));
+            to_chat(user, span_warning(I18n.T(Tx.you_have_to_remove_first, who, covered)));
             return FALSE;
         }
         return TRUE;
@@ -316,8 +317,8 @@ public partial class obj_item_reagent_containers : obj_item
             float turf_splash_multiplier = 1 - splash_multiplier;
             mob M = (mob)target;
             turf target_turf = get_turf(target);
-            target.visible_message(span_danger(I18n.T("[] is splashed with something!", M)),
-                            span_userdanger(I18n.T("[] is splashed with something!", M)));
+            target.visible_message(span_danger(I18n.T(Tx.is_splashed_with_something, M)),
+                            span_userdanger(I18n.T(Tx.is_splashed_with_something, M)));
             if (splasher != null)
                 log_combat(splasher, M, "splashed", this, Dm.text("containing [] []", holder.get_reagent_log_string(), Dm.truthy(was_thrown) ? "(thrown)" : ""));
             holder.dm_soaked = []; // DEVIATION(DV950): expose_mob notes there what soaks into the mob (FloorPuddle.NoteSoaked)
@@ -335,7 +336,7 @@ public partial class obj_item_reagent_containers : obj_item
         }
         else if (Dm.truthy(await bartender_check(target, splasher)) && Dm.truthy(was_thrown))
         {
-            visible_message(span_notice(I18n.T("[] lands onto \\the [] without spilling a single drop.", this, target)));
+            visible_message(span_notice(I18n.T(Tx.lands_onto_without_spilling_a_single_dro, this, target)));
             return;
         }
         else
@@ -345,7 +346,7 @@ public partial class obj_item_reagent_containers : obj_item
                 log_combat(splasher, target, Dm.text("splashed []", english_list(holder.reagent_list)), this, Dm.text("in [] []", AREACOORD(target), Dm.truthy(was_thrown) ? "(thrown)" : ""));
                 message_admins(Dm.text("[] splashed (thrown) [] on [] in [].", ADMIN_LOOKUPFLW(splasher), english_list(((datum_reagents)reagents).reagent_list), target, ADMIN_VERBOSEJMP(target)));
             }
-            visible_message(span_notice(I18n.T("[] spills its contents all over [].", this, target)));
+            visible_message(span_notice(I18n.T(Tx.spills_its_contents_all_over, this, target)));
             spent = await FloorPuddle.NotingSpent(holder, () => holder.expose(target, TOUCH)); // DEVIATION(DV972): a wall's coating is spent too
             if (QDELETED(this))
                 return;
@@ -529,20 +530,20 @@ public partial class obj_item_reagent_containers : obj_item
         datum_reagents target_holder = (datum_reagents)target.reagents;
         if (!Dm.truthy(holder.total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(target_holder.holder_full()))
         {
-            to_chat(user, span_warning(I18n.T("[] is full.", target)));
+            to_chat(user, span_warning(I18n.T(Tx.is_full, target)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         float trans = round(Dm.num(await holder.trans_to(target, amount_per_transfer_from_this, transferred_by: user)), CHEMICAL_VOLUME_ROUNDING);
         playsound(target.loc, SFX_LIQUID_POUR, 50, TRUE);
         if (Dm.truthy(trans))
-            to_chat(user, span_notice(I18n.T("You transfer [] unit\\s of the solution to [].", trans, target)));
+            to_chat(user, span_notice(I18n.T(Tx.you_transfer_unit_of_the_solution_to, trans, target)));
         if (Dm.truthy(_listen_lookup?[COMSIG_REAGENTS_CUP_TRANSFER_TO]))
             _SendSignal(COMSIG_REAGENTS_CUP_TRANSFER_TO, Dm.list(this, target));
         target.update_appearance();
@@ -556,19 +557,19 @@ public partial class obj_item_reagent_containers : obj_item
         datum_reagents target_holder = (datum_reagents)target.reagents;
         if (!Dm.truthy(target_holder.total_volume))
         {
-            to_chat(user, span_warning(I18n.T("[] is empty and can't be refilled!", target)));
+            to_chat(user, span_warning(I18n.T(Tx.is_empty_and_cant_be_refilled, target)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (Dm.truthy(holder.holder_full()))
         {
-            to_chat(user, span_warning(I18n.T("[] is full.", this)));
+            to_chat(user, span_warning(I18n.T(Tx.is_full, this)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         float trans = round(Dm.num(await target_holder.trans_to(this, amount_per_transfer_from_this, transferred_by: user)), CHEMICAL_VOLUME_ROUNDING);
         playsound(target.loc, SFX_LIQUID_POUR, 50, TRUE);
-        to_chat(user, span_notice(I18n.T("You fill [] with [] unit\\s of the contents of [].", this, trans, target)));
+        to_chat(user, span_notice(I18n.T(Tx.you_fill_with_unit_of_the_contents, this, trans, target)));
         if (Dm.truthy(_listen_lookup?[COMSIG_REAGENTS_CUP_TRANSFER_FROM]))
             _SendSignal(COMSIG_REAGENTS_CUP_TRANSFER_FROM, Dm.list(this, target));
         target.update_appearance();

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_cargo_markets_market_items_clothing;
 
 namespace Anomaly.Core.Tg;
 
@@ -18,8 +19,8 @@ public partial class datum_market_item_clothing_full_spacesuit_set : datum_marke
     public override async DmTask<object> spawn_item(object loc = null, datum_market_purchase purchase = null)
     {
         var B = await base.spawn_item(loc, purchase) as obj_item_storage_box;
-        B.name = I18n.T("Spacesuit Box");
-        B.desc = I18n.T("It has an NT logo on it.");
+        B.name = I18n.T(Tx.spacesuit_box);
+        B.desc = I18n.T(Tx.it_has_an_nt_logo_on_it);
         Dm.@new<obj_item_clothing_suit_space>(B);
         Dm.@new<obj_item_clothing_head_helmet_space>(B);
         return B;

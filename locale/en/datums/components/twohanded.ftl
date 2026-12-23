@@ -1,0 +1,10 @@
+cant-wield = can't wield!
+cant-wield-with-both-hands = can't wield with both hands!
+cant-carry-in-one-hand = can't carry in one hand!
+holding-something-in-other-hand = holding something in other hand!
+not-enough-hands = not enough hands!
+you-dedicate-your-module-to = You dedicate your module to { $a1 }.
+you-grab-with-both-hands = You grab { $a1 } with both hands.
+you-free-up-your-module = You free up your module.
+you-drop = You drop { $a1 }.
+you-are-now-carrying-with-one-hand = You are now carrying { $a1 } with one hand.

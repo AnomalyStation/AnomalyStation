@@ -1,0 +1,11 @@
+looks-sick-from-something-it-ate = { $a1 } looks sick from something it ate.
+hungers-for-something-to-eat = { $a1 } hungers for something to eat...
+begins-to-move-on-own = { $a1 } begins to move on { $a2 } own...
+eats-something-from-and-looks-afterwards = { $a1 } eats something from { $a2 }, and looks { $a3 } afterwards!
+eats-your-to-sate-hunger-and-looks = { $a1 } eats your { $a2 } to sate { $a3 } hunger, and looks { $a4 } afterwards!
+eats-something-from-to-sate-hunger = { $a1 } eats something from { $a2 } to sate { $a3 } hunger.
+eats-your-to-sate-hunger = { $a1 } eats your { $a2 } to sate { $a3 } hunger.
+nibbles-on = { $a1 } nibbles on { $a2 }.
+nibbles-on-you = { $a1 } nibbles on you!
+bites = { $a1 } bites { $a2 }!
+bites-you-to-sate-hunger = { $a1 } bites you to sate { $a2 } hunger!

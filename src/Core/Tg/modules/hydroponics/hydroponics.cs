@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_hydroponics_hydroponics;
 
 namespace Anomaly.Core.Tg;
 
@@ -142,7 +143,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         if (is_reagent_container(held_item) && Dm.truthy(Dm.length(((datum_reagents)held_item.reagents).reagent_list)))
         {
             object most_common_reagent = ((datum_reagents)held_item.reagents).get_master_reagent();
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] plant", istype(most_common_reagent, typeof(datum_reagent_water)) ? "Water" : "Feed");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.plant, istype(most_common_reagent, typeof(datum_reagent_water)) ? "Water" : "Feed");
             return CONTEXTUAL_SCREENTIP_SET;
         }
 
@@ -248,7 +249,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             else
             {
                 set_self_sustaining(FALSE);
-                visible_message(span_warning(I18n.T("[]'s auto-grow functionality shuts off!", name)));
+                visible_message(span_warning(I18n.T(Tx.s_auto_grow_functionality_shuts_off, name)));
             }
         }
 
@@ -772,28 +773,28 @@ public partial class obj_machinery_hydroponics : obj_machinery
         object dot = await base.examine(user, __extra);
         if (myseed != null)
         {
-            Dm.append(ref dot, span_info(I18n.T("It has [] planted.", span_name(Dm.text("[]", myseed.plantname)))));
+            Dm.append(ref dot, span_info(I18n.T(Tx.it_has_planted, span_name(Dm.text("[]", myseed.plantname)))));
             if (plant_status == HYDROTRAY_PLANT_DEAD)
-                Dm.append(ref dot, span_warning(I18n.T("It's dead!")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.its_dead)));
             else if (plant_status == HYDROTRAY_PLANT_HARVESTABLE)
-                Dm.append(ref dot, span_info(I18n.T("It's ready to harvest.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.its_ready_to_harvest)));
             else if (Dm.num(plant_health) <= (myseed.endurance / 2))
-                Dm.append(ref dot, span_warning(I18n.T("It looks unhealthy.")));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.it_looks_unhealthy)));
         }
         else
         {
-            Dm.append(ref dot, span_info(I18n.T("It's empty.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.its_empty)));
         }
 
-        Dm.append(ref dot, span_info(I18n.T("Water: []/[].", waterlevel, maxwater)));
-        Dm.append(ref dot, span_info(I18n.T("Nutrient: []/[].", ((datum_reagents)reagents).total_volume, maxnutri)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.water, waterlevel, maxwater)));
+        Dm.append(ref dot, span_info(I18n.T(Tx.nutrient, ((datum_reagents)reagents).total_volume, maxnutri)));
         if (Dm.truthy(self_sustaining))
-            Dm.append(ref dot, span_info(I18n.T("The tray's autogrow is active, protecting it from species mutations, weeds, and pests.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.the_trays_autogrow_is_active_protecting)));
 
         if (weedlevel >= 5)
-            Dm.append(ref dot, span_warning(I18n.T("It's filled with weeds!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_filled_with_weeds)));
         if (pestlevel >= 5)
-            Dm.append(ref dot, span_warning(I18n.T("It's filled with tiny worms!")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.its_filled_with_tiny_worms)));
         return dot;
     }
 
@@ -832,7 +833,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         set_plant_health(myseed.endurance, update_icon: FALSE);
         set_weedlevel(0, update_icon: FALSE); // Reset
         set_pestlevel(0); // Reset
-        visible_message(span_warning(I18n.T("The [] is overtaken by some []!", oldPlantName, myseed.plantname)));
+        visible_message(span_warning(I18n.T(Tx.the_is_overtaken_by_some, oldPlantName, myseed.plantname)));
     }
 
     /// Mutates the stats of the current seed
@@ -899,7 +900,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         lastcycle = world.time;
         set_weedlevel(0, update_icon: FALSE);
 
-        object message = span_warning(I18n.T("[] suddenly mutates into []!", oldPlantName, myseed.plantname));
+        object message = span_warning(I18n.T(Tx.suddenly_mutates_into, oldPlantName, myseed.plantname));
         _addtimer(Dm.@new<datum_callback>(this, nameof(after_mutation), message), 0.5f * SECONDS, file: "code/modules/hydroponics/hydroponics.dm", line: 777);
     }
 
@@ -919,7 +920,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         lastcycle = world.time;
         set_weedlevel(0, update_icon: FALSE);
 
-        object message = span_warning(I18n.T("[] suddenly polymorphs into []!", oldPlantName, myseed.plantname));
+        object message = span_warning(I18n.T(Tx.suddenly_polymorphs_into, oldPlantName, myseed.plantname));
         _addtimer(Dm.@new<datum_callback>(this, nameof(after_mutation), message), 0.5f * SECONDS, file: "code/modules/hydroponics/hydroponics.dm", line: 794);
     }
 
@@ -929,7 +930,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
     {
         if (weedlevel <= 5)
         {
-            visible_message(span_warning(I18n.T("The few weeds in [] seem to react, but only for a moment...", this)));
+            visible_message(span_warning(I18n.T(Tx.the_few_weeds_in_seem_to_react, this)));
             return;
         }
 
@@ -941,7 +942,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         lastcycle = world.time;
         set_weedlevel(0, update_icon: FALSE); // Reset
 
-        object message = span_warning(I18n.T("The mutated weeds in [] spawn some []!", this, myseed.plantname));
+        object message = span_warning(I18n.T(Tx.the_mutated_weeds_in_spawn_some, this, myseed.plantname));
         _addtimer(Dm.@new<datum_callback>(this, nameof(after_mutation), message), 0.5f * SECONDS, file: "code/modules/hydroponics/hydroponics.dm", line: 813);
     }
 
@@ -1030,7 +1031,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
     {
         if (pestlevel <= 5)
         {
-            visible_message(span_warning(I18n.T("The pests seem to behave oddly in [], but quickly settle down...", this)));
+            visible_message(span_warning(I18n.T(Tx.the_pests_seem_to_behave_oddly_in, this)));
             return;
         }
 
@@ -1041,7 +1042,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             user.log_message("last altered a hydro tray, which spiderlings spawned from.", LOG_GAME);
         }
 
-        visible_message(span_warning(I18n.T("The pests seem to behave oddly...")));
+        visible_message(span_warning(I18n.T(Tx.the_pests_seem_to_behave_oddly)));
         spawn_atom_to_turf(typeof(mob_living_basic_spider_growing_spiderling_hunter), this, 3, FALSE);
     }
 
@@ -1064,13 +1065,13 @@ public partial class obj_machinery_hydroponics : obj_machinery
 
             if (!Dm.truthy(source_reagents.total_volume))
             {
-                to_chat(user, span_warning(I18n.T("[] is empty!", reagent_source)));
+                to_chat(user, span_warning(I18n.T(Tx.is_empty, reagent_source)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.num(our_reagents.total_volume) >= Dm.num(our_reagents.maximum_volume) && !Dm.truthy(source_reagents.has_reagent(typeof(datum_reagent_water), 1)))
             {
-                to_chat(user, span_notice(I18n.T("[] is full.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.is_full, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -1083,10 +1084,10 @@ public partial class obj_machinery_hydroponics : obj_machinery
             {
                 if (HAS_TRAIT(reagent_source, TRAIT_UNCOMPOSTABLE))
                 {
-                    to_chat(user, I18n.T("[] cannot be composted in its current state.", reagent_source));
+                    to_chat(user, I18n.T(Tx.cannot_be_composted_in_its_current_state, reagent_source));
                     return ITEM_INTERACT_BLOCKING;
                 }
-                visi_msg = I18n.T("[] composts [], spreading it through []", user, reagent_source, target);
+                visi_msg = I18n.T(Tx.composts_spreading_it_through, user, reagent_source, target);
                 transfer_amount = Dm.num(source_reagents.total_volume);
                 if (Dm.truthy(reagent_source._listen_lookup?[COMSIG_ITEM_ON_COMPOSTED]))
                     reagent_source._SendSignal(COMSIG_ITEM_ON_COMPOSTED, Dm.list(reagent_source, user));
@@ -1103,7 +1104,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
                 obj_item_reagent_containers container = reagent_source as obj_item_reagent_containers;
                 transfer_amount = Dm.min(Dm.num(container.amount_per_transfer_from_this), Dm.num(source_reagents.total_volume));
                 if (reagent_source is obj_item_reagent_containers_syringe)
-                    visi_msg = I18n.T("[] injects [] with []", user, target, reagent_source);
+                    visi_msg = I18n.T(Tx.injects_with, user, target, reagent_source);
                 // Beakers, bottles, buckets, etc.
                 if (Dm.truthy(reagent_source.is_drainable()))
                 {
@@ -1168,11 +1169,11 @@ public partial class obj_machinery_hydroponics : obj_machinery
         {
             if (!Dm.truthy(weedlevel))
             {
-                to_chat(user, span_warning(I18n.T("This plot is completely devoid of weeds! It doesn't need uprooting.")));
+                to_chat(user, span_warning(I18n.T(Tx.this_plot_is_completely_devoid_of_weeds)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            user.visible_message(span_notice(I18n.T("[] uproots the weeds.", user)), span_notice(I18n.T("You remove the weeds from [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.uproots_the_weeds, user)), span_notice(I18n.T(Tx.you_remove_the_weeds_from, this)));
             set_weedlevel(0);
             tray_burst(typeof(particles_tray_burst_weeds), SFX_RUSTLE); // DEVIATION(DV936)
             return ITEM_INTERACT_SUCCESS;
@@ -1182,22 +1183,22 @@ public partial class obj_machinery_hydroponics : obj_machinery
         {
             if (myseed == null)
             {
-                to_chat(user, span_notice(I18n.T("This plot is empty.")));
+                to_chat(user, span_notice(I18n.T(Tx.this_plot_is_empty)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (plant_status != HYDROTRAY_PLANT_HARVESTABLE)
             {
-                to_chat(user, span_notice(I18n.T("This plant must be harvestable in order to be grafted.")));
+                to_chat(user, span_notice(I18n.T(Tx.this_plant_must_be_harvestable_in_order)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (myseed.grafts_taken >= (Dm.truthy(Dm.bitand(tray_flags, MULTIGRAFT)) ? MULTI_GRAFT_MAX_COUNT : 1))
             {
-                to_chat(user, span_notice(I18n.T("You can't take any more cuttings from this plant!")));
+                to_chat(user, span_notice(I18n.T(Tx.you_cant_take_any_more_cuttings_from)));
                 return ITEM_INTERACT_BLOCKING;
             }
-            user.visible_message(span_notice(I18n.T("[] grafts off a limb from [].", user, this)), span_notice(I18n.T("You carefully graft off a portion of [].", this)));
+            user.visible_message(span_notice(I18n.T(Tx.grafts_off_a_limb_from, user, this)), span_notice(I18n.T(Tx.you_carefully_graft_off_a_portion_of, this)));
             obj_item_graft snip = myseed.create_graft() as obj_item_graft;
             if (snip == null)
                 return ITEM_INTERACT_BLOCKING; // The plant did not return a graft.
@@ -1212,13 +1213,13 @@ public partial class obj_machinery_hydroponics : obj_machinery
         {
             if (myseed == null)
             {
-                to_chat(user, span_notice(I18n.T("The tray is empty.")));
+                to_chat(user, span_notice(I18n.T(Tx.the_tray_is_empty)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (Dm.num(plant_health) <= GENE_SHEAR_MIN_HEALTH)
             {
-                to_chat(user, span_notice(I18n.T("This plant looks too unhealty to be sheared right now.")));
+                to_chat(user, span_notice(I18n.T(Tx.this_plant_looks_too_unhealty_to_be)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -1233,7 +1234,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
                     continue; // Don't show genes that can't be removed.
                 current_traits[gene.name] = gene;
             }
-            object removed_trait = await tgui_input_list(user, I18n.T("Trait to remove from the []", myseed.plantname), "Plant Trait Removal", sort_list(current_traits) as DmList);
+            object removed_trait = await tgui_input_list(user, I18n.T(Tx.trait_to_remove_from_the, myseed.plantname), "Plant Trait Removal", sort_list(current_traits) as DmList);
             if (removed_trait == null)
                 return ITEM_INTERACT_BLOCKING;
 
@@ -1260,7 +1261,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             }
             myseed.reagents_from_genes();
             adjust_plant_health(-15);
-            to_chat(user, span_notice(I18n.T("You carefully shear the genes off of the [], leaving the plant looking weaker.", myseed.plantname)));
+            to_chat(user, span_notice(I18n.T(Tx.you_carefully_shear_the_genes_off_of, myseed.plantname)));
             update_appearance();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -1271,7 +1272,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             {
                 if (!Dm.truthy(Dm.bitand(tray_flags, GRAFT_MEDIUM)))
                 {
-                    to_chat(user, span_notice(I18n.T("The tray is empty.")));
+                    to_chat(user, span_notice(I18n.T(Tx.the_tray_is_empty)));
                     return ITEM_INTERACT_BLOCKING;
                 }
 
@@ -1284,12 +1285,12 @@ public partial class obj_machinery_hydroponics : obj_machinery
             datum_plant_gene grafted_trait = myseed.apply_graft(snip_graft) as datum_plant_gene;
             if (grafted_trait != null)
             {
-                to_chat(user, span_notice(I18n.T("You carefully integrate the grafted plant limb onto [], granting it [].", myseed.plantname, grafted_trait.get_name())));
+                to_chat(user, span_notice(I18n.T(Tx.you_carefully_integrate_the_grafted_plan, myseed.plantname, grafted_trait.get_name())));
                 dot = ITEM_INTERACT_SUCCESS;
             }
             else
             {
-                to_chat(user, span_notice(I18n.T("You try to integrate the grafted plant limb onto [], but it rejects the trait from the [].", myseed.plantname, snip_graft)));
+                to_chat(user, span_notice(I18n.T(Tx.you_try_to_integrate_the_grafted_plant, myseed.plantname, snip_graft)));
                 dot = ITEM_INTERACT_BLOCKING;
             }
             qdel(snip_graft);
@@ -1313,7 +1314,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
 
             if (plant_status == HYDROTRAY_PLANT_DEAD)
             {
-                to_chat(user, span_notice(I18n.T("You remove the dead plant from [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_dead_plant_from, this)));
                 await set_seed(null);
                 tray_burst(typeof(particles_tray_burst_dead), Dm.resource("sound/items/potted_plant/potted_plant_pickup1.ogg")); // DEVIATION(DV936)
                 return ITEM_INTERACT_SUCCESS;
@@ -1326,16 +1327,16 @@ public partial class obj_machinery_hydroponics : obj_machinery
         {
             if (myseed == null && !Dm.truthy(weedlevel))
             {
-                to_chat(user, span_warning(I18n.T("[] doesn't have any plants or weeds!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.doesnt_have_any_plants_or_weeds, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            user.visible_message(span_notice(I18n.T("[] starts digging out []'s plants...", user, this)),
-                                span_notice(I18n.T("You start digging out []'s plants...", this)));
+            user.visible_message(span_notice(I18n.T(Tx.starts_digging_out_s_plants, user, this)),
+                                span_notice(I18n.T(Tx.you_start_digging_out_s_plants, this)));
             if (!Dm.truthy(await tool.use_tool(this, user, 5 * SECONDS, volume: 50)) || (myseed == null && !Dm.truthy(weedlevel)))
                 return ITEM_INTERACT_BLOCKING;
 
-            user.visible_message(span_notice(I18n.T("[] digs out the plants in []!", user, this)), span_notice(I18n.T("You dig out all of []'s plants!", this)));
+            user.visible_message(span_notice(I18n.T(Tx.digs_out_the_plants_in, user, this)), span_notice(I18n.T(Tx.you_dig_out_all_of_s_plants, this)));
             await remove_plant();
             tray_burst(typeof(particles_tray_burst_soil), Dm.resource("sound/effects/soil_plop.ogg")); // DEVIATION(DV936): the shovel's own sound played while digging
             return ITEM_INTERACT_SUCCESS;
@@ -1346,25 +1347,25 @@ public partial class obj_machinery_hydroponics : obj_machinery
             obj_item_stock_parts_power_store gun_cell = flowergun.cell as obj_item_stock_parts_power_store;
             if (Dm.num(gun_cell.charge) < Dm.num(gun_cell.maxcharge))
             {
-                to_chat(user, span_notice(I18n.T("[] must be fully charged to lock in a mutation!", flowergun)));
+                to_chat(user, span_notice(I18n.T(Tx.must_be_fully_charged_to_lock_in, flowergun)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (myseed == null)
             {
-                to_chat(user, span_warning(I18n.T("[] is empty!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.is_empty, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (myseed.endurance <= FLORA_GUN_MIN_ENDURANCE)
             {
-                to_chat(user, span_warning(I18n.T("[] isn't hardy enough to sequence its mutation!", myseed.plantname)));
+                to_chat(user, span_warning(I18n.T(Tx.isnt_hardy_enough_to_sequence_its_mutati, myseed.plantname)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (!Dm.truthy(LAZYLEN(myseed.mutatelist)))
             {
-                to_chat(user, span_warning(I18n.T("[] has nothing else to mutate into!", myseed.plantname)));
+                to_chat(user, span_warning(I18n.T(Tx.has_nothing_else_to_mutate_into, myseed.plantname)));
                 return ITEM_INTERACT_BLOCKING;
             }
 
@@ -1388,7 +1389,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             myseed.set_endurance(myseed.endurance / 2);
             await gun_cell.use(gun_cell.charge);
             flowergun.update_appearance();
-            to_chat(user, span_notice(I18n.T("[]'s mutation was set to [], depleting []'s cell!", myseed.plantname, locked_mutation, flowergun)));
+            to_chat(user, span_notice(I18n.T(Tx.s_mutation_was_set_to_depleting_s, myseed.plantname, locked_mutation, flowergun)));
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -1396,17 +1397,17 @@ public partial class obj_machinery_hydroponics : obj_machinery
         {
             if (plant_status != HYDROTRAY_NO_PLANT)
             {
-                balloon_alert(user, I18n.T("remove the plants first!"));
+                balloon_alert(user, I18n.T(Tx.remove_the_plants_first));
                 return ITEM_INTERACT_BLOCKING;
             }
 
             if (current_soil != null)
             {
-                balloon_alert(user, I18n.T("tray is full!"));
+                balloon_alert(user, I18n.T(Tx.tray_is_full));
                 return ITEM_INTERACT_BLOCKING;
             }
 
-            balloon_alert(user, I18n.T("filling the tray..."));
+            balloon_alert(user, I18n.T(Tx.filling_the_tray));
             if (!Dm.truthy(await do_after(user, 2 * SECONDS, this)))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -1430,7 +1431,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
     {
         if (tool is obj_item_reagent_containers_syringe)
         {
-            to_chat(user, span_warning(I18n.T("You can't get any extract out of this plant.")));
+            to_chat(user, span_warning(I18n.T(Tx.you_cant_get_any_extract_out_of)));
             return ITEM_INTERACT_BLOCKING;
         }
         return NONE;
@@ -1463,7 +1464,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
 
         else if (plant_status == HYDROTRAY_PLANT_DEAD)
         {
-            to_chat(user, span_notice(I18n.T("You remove the dead plant from [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_remove_the_dead_plant_from, this)));
             await set_seed(null);
             tray_burst(typeof(particles_tray_burst_dead), Dm.resource("sound/items/potted_plant/potted_plant_pickup1.ogg")); // DEVIATION(DV936)
         }
@@ -1485,13 +1486,13 @@ public partial class obj_machinery_hydroponics : obj_machinery
 
         if (!Dm.truthy(powered__proc()))
         {
-            to_chat(user, span_warning(I18n.T("[] has no power.", name)));
+            to_chat(user, span_warning(I18n.T(Tx.has_no_power, name)));
             update_use_power(NO_POWER_USE);
             return CLICK_ACTION_BLOCKING;
         }
 
         set_self_sustaining(!Dm.truthy(self_sustaining) ? TRUE : FALSE);
-        to_chat(user, span_notice(I18n.T("You [] []'s autogrow function[].", Dm.truthy(self_sustaining) ? "activate" : "deactivated", this, Dm.truthy(self_sustaining) ? ", maintaining the tray's health while using high amounts of power" : "")));
+        to_chat(user, span_notice(I18n.T(Tx.you_s_autogrow_function, Dm.truthy(self_sustaining) ? "activate" : "deactivated", this, Dm.truthy(self_sustaining) ? ", maintaining the tray's health while using high amounts of power" : "")));
         return CLICK_ACTION_SUCCESS;
     }
 
@@ -1516,7 +1517,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         await ((datum_reagents)reagents).clear_reagents();
         foreach (obj_item_mob_holder_snail possible_snail in Dm.each<obj_item_mob_holder_snail>(contents))
             await possible_snail.forceMove(drop_location() as atom);
-        to_chat(user, span_warning(I18n.T("You empty []'s nutrient tank.", this)));
+        to_chat(user, span_warning(I18n.T(Tx.you_empty_s_nutrient_tank, this)));
     }
 
     /**
@@ -1531,11 +1532,11 @@ public partial class obj_machinery_hydroponics : obj_machinery
     {
         lastproduce = Dm.num(age);
         if (myseed is obj_item_seeds_replicapod)
-            to_chat(user, span_notice(I18n.T("You harvest from the [].", myseed.plantname)));
+            to_chat(user, span_notice(I18n.T(Tx.you_harvest_from_the, myseed.plantname)));
         else if (Dm.num(product_count) <= 0)
-            to_chat(user, span_warning(I18n.T("You fail to harvest anything useful!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_fail_to_harvest_anything_useful)));
         else
-            to_chat(user, span_notice(I18n.T("You harvest [] items from the [].", product_count, myseed.plantname)));
+            to_chat(user, span_notice(I18n.T(Tx.you_harvest_items_from_the, product_count, myseed.plantname)));
         if (myseed.get_gene(typeof(datum_plant_gene_trait_repeated_harvest)) == null)
         {
             await set_seed(null);
@@ -1572,12 +1573,12 @@ public partial class obj_machinery_hydroponics : obj_machinery
             return;
         if (myseed != null)
         {
-            to_chat(user, span_warning(I18n.T("[] already has a plant growing in it!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.already_has_a_plant_growing_in_it, this)));
             return;
         }
         if (Dm.truthy(Dm.bitand(young_plant.seed_flags, NO_PLANTING)))
         {
-            to_chat(user, span_warning(I18n.T("[] cannot be planted in []!", young_plant, this)));
+            to_chat(user, span_warning(I18n.T(Tx.cannot_be_planted_in, young_plant, this)));
             return;
         }
         if (istype(young_plant, typeof(obj_item_seeds_kudzu)))
@@ -1586,7 +1587,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             return;
         if (Dm.truthy(young_plant._listen_lookup?[COMSIG_SEED_ON_PLANTED]))
             young_plant._SendSignal(COMSIG_SEED_ON_PLANTED, Dm.list(young_plant, this));
-        to_chat(user, span_notice(I18n.T("You plant [].", young_plant)));
+        to_chat(user, span_notice(I18n.T(Tx.you_plant, young_plant)));
         await set_seed(young_plant);
         set_plant_health(myseed.endurance);
         lastcycle = world.time;
@@ -1688,9 +1689,9 @@ public partial class obj_machinery_hydroponics_constructable : obj_machinery_hyd
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use <b>Ctrl-Click</b> to activate autogrow. <b>RMB</b> to empty the tray's nutrients.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_ctrl_click_to_activate_autogrow_rmb)));
         if (Dm.truthy(in_range(user, this)) || isobserver(user))
-            Dm.append(ref dot, span_notice(I18n.T("The status display reads: Tray efficiency at <b>[]%</b>.", Dm.num(rating) * 100)));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.the_status_display_reads_tray_efficiency, Dm.num(rating) * 100)));
         return dot;
     }
 

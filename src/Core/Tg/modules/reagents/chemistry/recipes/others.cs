@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_reagents_chemistry_recipes_others;
 
 namespace Anomaly.Core.Tg;
 
@@ -365,12 +366,12 @@ public partial class datum_chemical_reaction_monkey : datum_chemical_reaction
             if (HAS_TRAIT(maybe_monkey, TRAIT_LESSER_HUMANOID))
             {
                 await maybe_monkey.gib(DROP_ALL_REMAINS);
-                to_chat(maybe_monkey, span_danger(I18n.T("You body is torn to shreds as a monkey bursts out of you!")));
+                to_chat(maybe_monkey, span_danger(I18n.T(Tx.you_body_is_torn_to_shreds_as)));
             }
             else
             {
                 await maybe_monkey.vomit(VOMIT_CATEGORY_BLOOD);
-                to_chat(maybe_monkey, span_danger(I18n.T("You vomit out blood, making you feel grossly monkeyish.")));
+                to_chat(maybe_monkey, span_danger(I18n.T(Tx.you_vomit_out_blood_making_you_feel)));
             }
 
             object monkey_cap = config.Get(typeof(datum_config_entry_number_monkeycap));
@@ -397,12 +398,12 @@ public partial class datum_chemical_reaction_angry_monkey : datum_chemical_react
             if (HAS_TRAIT(maybe_monkey, TRAIT_LESSER_HUMANOID))
             {
                 await maybe_monkey.gib(DROP_ALL_REMAINS);
-                to_chat(maybe_monkey, span_danger(I18n.T("You body is torn to shreds as a pissed off monkey bursts out of you!")));
+                to_chat(maybe_monkey, span_danger(I18n.T(Tx.you_body_is_torn_to_shreds_as_2)));
             }
             else
             {
                 await maybe_monkey.vomit(VOMIT_CATEGORY_BLOOD);
-                to_chat(maybe_monkey, span_danger(I18n.T("You vomit out blood, making you feel grossly monkeyish.")));
+                to_chat(maybe_monkey, span_danger(I18n.T(Tx.you_vomit_out_blood_making_you_feel)));
             }
 
             object monkey_cap = config.Get(typeof(datum_config_entry_number_monkeycap));

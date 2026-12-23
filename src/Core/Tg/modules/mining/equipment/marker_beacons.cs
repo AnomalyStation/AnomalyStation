@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mining_equipment_marker_beacons;
 
 namespace Anomaly.Core.Tg;
 
@@ -54,7 +55,7 @@ public partial class obj_item_stack_marker_beacon : obj_item_stack
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Use in-hand to place a [].\nAlt-click to select a color. Current color is [].", singular_name, picked_color)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.use_in_hand_to_place_a_alt, singular_name, picked_color)));
         return dot;
     }
 
@@ -70,17 +71,17 @@ public partial class obj_item_stack_marker_beacon : obj_item_stack
     {
         if (!isturf(user.loc))
         {
-            to_chat(user, span_warning(I18n.T("You need more space to place a [] here.", singular_name)));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_more_space_to_place_a, singular_name)));
             return null;
         }
         if (Dm.locate<obj_structure_marker_beacon>(user.loc) != null)
         {
-            to_chat(user, span_warning(I18n.T("There is already a [] here.", singular_name)));
+            to_chat(user, span_warning(I18n.T(Tx.there_is_already_a_here, singular_name)));
             return null;
         }
         if (Dm.truthy(await use(1)))
         {
-            to_chat(user, span_notice(I18n.T("You activate and anchor [] [] in place.", Dm.truthy(amount) ? "a" : "the", singular_name)));
+            to_chat(user, span_notice(I18n.T(Tx.you_activate_and_anchor_in_place, Dm.truthy(amount) ? "a" : "the", singular_name)));
             playsound(user, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
             obj_structure_marker_beacon M = Dm.@new<obj_structure_marker_beacon>(user.loc, picked_color);
             transfer_fingerprints_to(M);
@@ -91,7 +92,7 @@ public partial class obj_item_stack_marker_beacon : obj_item_stack
     // tg: code/modules/mining/equipment/marker_beacons.dm:61
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        object input_color = await tgui_input_list(user, I18n.T("Choose a color"), I18n.T("Beacon Color"), GLOB.marker_beacon_colors);
+        object input_color = await tgui_input_list(user, I18n.T(Tx.choose_a_color), I18n.T(Tx.beacon_color), GLOB.marker_beacon_colors);
         if (input_color == null || !Dm.truthy(await user.can_perform_action(this)))
             return CLICK_ACTION_BLOCKING;
         picked_color = input_color as string;
@@ -127,7 +128,7 @@ public partial class obj_structure_marker_beacon : obj_structure
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("Alt-click to select a color. Current color is [].", picked_color)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.alt_click_to_select_a_color_current, picked_color)));
         return dot;
     }
 
@@ -155,7 +156,7 @@ public partial class obj_structure_marker_beacon : obj_structure
         object dot = await base.attack_hand(user, modifiers, __extra);
         if (Dm.truthy(dot))
             return dot;
-        to_chat(user, span_notice(I18n.T("You start picking [] up...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_picking_up, this)));
         if (Dm.truthy(await do_after(user, remove_speed, target: this)))
         {
             obj_item_stack_marker_beacon M = Dm.@new<obj_item_stack_marker_beacon>(loc);
@@ -182,7 +183,7 @@ public partial class obj_structure_marker_beacon : obj_structure
     {
         if (tool is obj_item_stack_marker_beacon collection)
         {
-            to_chat(user, span_notice(I18n.T("You start picking [] up...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_start_picking_up, this)));
             if (!Dm.truthy(await do_after(user, remove_speed, target: this)) || Dm.num(collection.amount) + 1 > Dm.num(collection.max_amount))
                 return ITEM_INTERACT_BLOCKING;
 
@@ -195,8 +196,8 @@ public partial class obj_structure_marker_beacon : obj_structure
         if (tool is obj_item_light_eater)
         {
             obj_effect_decal_cleanable_ash A = Dm.@new<obj_effect_decal_cleanable_ash>(drop_location() as atom);
-            A.desc += I18n.T("\nLooks like this used to be [] some time ago.", Dm.text("\\a []", this));
-            visible_message(span_danger(I18n.T("[] is disintegrated by []!", this, tool)));
+            A.desc += I18n.T(Tx.looks_like_this_used_to_be_some, Dm.text("\\a []", this));
+            visible_message(span_danger(I18n.T(Tx.is_disintegrated_by, this, tool)));
             playsound(this, Dm.resource("sound/items/tools/welder.ogg"), 50, TRUE);
             qdel(this);
             return ITEM_INTERACT_SUCCESS;
@@ -208,7 +209,7 @@ public partial class obj_structure_marker_beacon : obj_structure
     // tg: code/modules/mining/equipment/marker_beacons.dm:157
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        object input_color = await tgui_input_list(user, I18n.T("Choose a color"), I18n.T("Beacon Color"), GLOB.marker_beacon_colors);
+        object input_color = await tgui_input_list(user, I18n.T(Tx.choose_a_color), I18n.T(Tx.beacon_color), GLOB.marker_beacon_colors);
         if (input_color == null || !Dm.truthy(await user.can_perform_action(this)))
             return CLICK_ACTION_BLOCKING;
         picked_color = input_color;

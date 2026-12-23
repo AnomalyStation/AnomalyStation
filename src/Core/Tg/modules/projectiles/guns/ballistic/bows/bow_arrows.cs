@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_ballistic_bows_bow_arrows;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,12 +82,12 @@ public partial class obj_projectile_bullet_arrow_blazing : obj_projectile_bullet
         mob_living_carbon_human human_target = (mob_living_carbon_human)target;
         if (!Dm.truthy(human_target.on_fire))
         {
-            to_chat(human_target, span_danger(I18n.T("[] explodes into flames which quickly envelop you!", this)));
+            to_chat(human_target, span_danger(I18n.T(Tx.explodes_into_flames_which_quickly_envel, this)));
             await human_target.adjust_fire_stacks(2);
             human_target.ignite_mob();
             return dot;
         }
-        to_chat(human_target, span_danger(I18n.T("[] reacts with the flames enveloping you! Oh shit!", this)));
+        to_chat(human_target, span_danger(I18n.T(Tx.reacts_with_the_flames_enveloping_you_oh, this)));
         await explosion(this, light_impact_range: 1, flame_range: 2); //ow
         return dot;
     }

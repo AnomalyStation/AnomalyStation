@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_ai_generic_behaviors_break_spine;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,7 +30,7 @@ public partial class datum_bt_node_ai_behavior_break_spine : datum_bt_node_ai_be
 
         Waiting.Detach(big_guy.start_pulling(batman));
         big_guy.face_atom(batman);
-        batman.visible_message(span_warning(I18n.T("[] gets a slightly too tight hug from []!", batman, big_guy)), span_userdanger(I18n.T("You feel your body break as [] embraces you!", big_guy)));
+        batman.visible_message(span_warning(I18n.T(Tx.gets_a_slightly_too_tight_hug_from, batman, big_guy)), span_userdanger(I18n.T(Tx.you_feel_your_body_break_as_embraces, big_guy)));
         foreach (object zone in Dm.each(Dm.sub(GLOB.all_body_zones, BODY_ZONE_HEAD)))
             Waiting.NoSleep(batman.apply_damage(15, BRUTE, zone, wound_bonus: 35));
 

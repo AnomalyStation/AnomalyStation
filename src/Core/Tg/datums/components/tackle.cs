@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_tackle;
 
 namespace Anomaly.Core.Tg;
 
@@ -45,7 +46,7 @@ public partial class datum_component_tackler : datum_component
 
         if (!Dm.truthy(silent_gain))
         {
-            to_chat(parent, span_notice(I18n.T("You are now able to launch tackles! You can do so by activating throw mode, and ")) + span_boldnotice(I18n.T("RIGHT-CLICKING on your target with an empty hand.")));
+            to_chat(parent, span_notice(I18n.T(Tx.you_are_now_able_to_launch_tackles)) + span_boldnotice(I18n.T(Tx.right_clicking_on_your_target_with_an)));
         }
 
         _addtimer(Dm.@new<datum_callback>(this, nameof(resetTackle)), Dm.num(this.base_knockdown), TIMER_STOPPABLE, file: "code/datums/components/tackle.dm", line: 49);
@@ -55,7 +56,7 @@ public partial class datum_component_tackler : datum_component
     // tg: code/datums/components/tackle.dm:51
     public override object Destroy(float? force = null)
     {
-        to_chat(parent, span_notice(I18n.T("You can no longer tackle.")));
+        to_chat(parent, span_notice(I18n.T(Tx.you_can_no_longer_tackle)));
         return base.Destroy(force);
     }
 
@@ -98,31 +99,31 @@ public partial class datum_component_tackler : datum_component
 
         if (HAS_TRAIT(user, TRAIT_HULK))
         {
-            to_chat(user, span_warning(I18n.T("You're too angry to remember how to tackle!")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_too_angry_to_remember_how_to)));
             return null;
         }
 
         if (HAS_TRAIT(user, TRAIT_HANDS_BLOCKED))
         {
-            to_chat(user, span_warning(I18n.T("You need free use of your hands to tackle!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_free_use_of_your_hands)));
             return null;
         }
 
         if (user.body_position == LYING_DOWN)
         {
-            to_chat(user, span_warning(I18n.T("You must be standing to tackle!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_standing_to_tackle)));
             return null;
         }
 
         if (Dm.truthy(tackling))
         {
-            to_chat(user, span_warning(I18n.T("You're not ready to tackle!")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_not_ready_to_tackle)));
             return null;
         }
 
         if (Dm.truthy(user.get_timed_status_effect_duration(typeof(datum_status_effect_staggered)))) // can't tackle if you're staggered
         {
-            to_chat(user, span_warning(I18n.T("You're too off balance to tackle!")));
+            to_chat(user, span_warning(I18n.T(Tx.youre_too_off_balance_to_tackle)));
             return null;
         }
 
@@ -132,11 +133,11 @@ public partial class datum_component_tackler : datum_component
         RegisterSignal(user, COMSIG_MOVABLE_MOVED, nameof(checkObstacle));
         playsound(user, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 40, TRUE, -1);
 
-        string leap_word = HAS_TRAIT(user, TRAIT_CATLIKE_INSTINCT) || HAS_TRAIT(user, TRAIT_TACKLING_TAILED_POUNCE) ? I18n.T("pounce") : I18n.T("leap"); //If cat, "pounce" instead of "leap".
+        string leap_word = HAS_TRAIT(user, TRAIT_CATLIKE_INSTINCT) || HAS_TRAIT(user, TRAIT_TACKLING_TAILED_POUNCE) ? I18n.T(Tx.pounce) : I18n.T(Tx.leap); //If cat, "pounce" instead of "leap".
         if (Dm.truthy(can_see(user, clicked_atom, 7)))
-            user.visible_message(span_warning(I18n.T("[] []s at []!", user, leap_word, clicked_atom)), span_danger(I18n.T("You [] at []!", leap_word, clicked_atom)));
+            user.visible_message(span_warning(I18n.T(Tx.s_at, user, leap_word, clicked_atom)), span_danger(I18n.T(Tx.you_at, leap_word, clicked_atom)));
         else
-            user.visible_message(span_warning(I18n.T("[] []s!", user, leap_word)), span_danger(I18n.T("You []!", leap_word)));
+            user.visible_message(span_warning(I18n.T(Tx.s, user, leap_word)), span_danger(I18n.T(Tx.you, leap_word)));
 
         if (Dm.num(get_dist(user, clicked_atom)) < Dm.num(min_distance))
         {
@@ -171,7 +172,7 @@ public partial class datum_component_tackler : datum_component
         }
 
         mob_living_carbon target = hit as mob_living_carbon;
-        string tackle_word = HAS_TRAIT(user, TRAIT_CATLIKE_INSTINCT) ? I18n.T("pounce") : I18n.T("tackle"); //If cat, "pounce" instead of "tackle".
+        string tackle_word = HAS_TRAIT(user, TRAIT_CATLIKE_INSTINCT) ? I18n.T(Tx.pounce) : I18n.T(Tx.tackle); //If cat, "pounce" instead of "tackle".
 
         float roll = rollTackle(target);
         tackling = FALSE;
@@ -179,8 +180,8 @@ public partial class datum_component_tackler : datum_component
 
         if (Dm.truthy(Waiting.NoSleep(target.check_block(user, 0, user.name, attack_type: LEAP_ATTACK))))
         {
-            user.visible_message(span_danger(I18n.T("[]'s tackle is blocked by [], softening the effect!", user, target)), span_userdanger(I18n.T("Your tackle is blocked by [], softening the effect!", target)), ignored_mobs: target);
-            to_chat(target, span_userdanger(I18n.T("[] blocks []'s tackle attempt, softening the effect!", target, user)));
+            user.visible_message(span_danger(I18n.T(Tx.s_tackle_is_blocked_by_softening_the, user, target)), span_userdanger(I18n.T(Tx.your_tackle_is_blocked_by_softening_the, target)), ignored_mobs: target);
+            to_chat(target, span_userdanger(I18n.T(Tx.blocks_s_tackle_attempt_softening_the_ef, target, user)));
             Waiting.Detach(neutral_outcome(user, target, tackle_word)); //Forces a neutral outcome so you're not screwed too much from being blocked while tackling
             return COMPONENT_MOVABLE_IMPACT_FLIP_HITPUSH;
         }
@@ -214,7 +215,7 @@ public partial class datum_component_tackler : datum_component
     // tg: code/datums/components/tackle.dm:206
     public virtual async DmTask positive_outcome(mob_living_carbon user = null, mob_living_carbon target = null, float roll = 1, string tackle_word = null)
     {
-        tackle_word ??= I18n.T("tackle");
+        tackle_word ??= I18n.T(Tx.tackle);
         float potential_outcome = roll * 10;
 
         if (ishuman(target))
@@ -229,8 +230,8 @@ public partial class datum_component_tackler : datum_component
         }
         else if (potential_outcome >= 1 && potential_outcome <= 20)
         {
-            user.visible_message(span_warning(I18n.T("[] lands a solid [] on [], knocking them both down hard!", user, tackle_word, target)), span_userdanger(I18n.T("You land a solid [] on [], knocking you both down hard!", tackle_word, target)), ignored_mobs: target);
-            to_chat(target, span_userdanger(I18n.T("[] lands a solid [] on you, knocking you both down hard!", user, tackle_word)));
+            user.visible_message(span_warning(I18n.T(Tx.lands_a_solid_on_knocking_them_both, user, tackle_word, target)), span_userdanger(I18n.T(Tx.you_land_a_solid_on_knocking_you, tackle_word, target)), ignored_mobs: target);
+            to_chat(target, span_userdanger(I18n.T(Tx.lands_a_solid_on_you_knocking_you, user, tackle_word)));
 
             await target.apply_damage(30, STAMINA);
             await target.Paralyze(0.5f * SECONDS);
@@ -240,8 +241,8 @@ public partial class datum_component_tackler : datum_component
         }
         else if (potential_outcome >= 21 && potential_outcome <= 49) // really good hit, the target is definitely worse off here. Without positive modifiers, this is as good a tackle as you can land
         {
-            user.visible_message(span_warning(I18n.T("[] lands an expert [] on [], knocking [] down hard while landing on [] feet with a passive grip!", user, tackle_word, target, target.p_them(), user.p_their())), span_userdanger(I18n.T("You land an expert [] on [], knocking [] down hard while landing on your feet with a passive grip!", tackle_word, target, target.p_them())), ignored_mobs: target);
-            to_chat(target, span_userdanger(I18n.T("[] lands an expert [] on you, knocking you down hard and maintaining a passive grab!", user, tackle_word)));
+            user.visible_message(span_warning(I18n.T(Tx.lands_an_expert_on_knocking_down_hard, user, tackle_word, target, target.p_them(), user.p_their())), span_userdanger(I18n.T(Tx.you_land_an_expert_on_knocking_down, tackle_word, target, target.p_them())), ignored_mobs: target);
+            to_chat(target, span_userdanger(I18n.T(Tx.lands_an_expert_on_you_knocking_you, user, tackle_word)));
 
             // Ignore_canstun has to be true, or else a stunimmune user would stay knocked down.
             await user.SetKnockdown(0, ignore_canstun: TRUE);
@@ -258,8 +259,8 @@ public partial class datum_component_tackler : datum_component
             bool stamcritted_user = HAS_TRAIT_FROM(user, TRAIT_INCAPACITATED, STAMINA);
             if (stamcritted_user) // in case the user went into stamcrit from the tackle itself and cannot actually aggro grab (since they will be crit) we make the tackle effectivelly mutually assured...stamina crit
             {
-                user.visible_message(span_warning(I18n.T("[] lands a monsterly reckless [] on [], knocking both of them senseless!", user, tackle_word, target)), span_userdanger(I18n.T("You land a monsterly reckless [] on [], knocking both of you senseless!", tackle_word, target)), ignored_mobs: target);
-                to_chat(target, span_userdanger(I18n.T("[] lands a monsterly reckless [] on you, knocking the both of you senseless!", user, tackle_word)));
+                user.visible_message(span_warning(I18n.T(Tx.lands_a_monsterly_reckless_on_knocking_b, user, tackle_word, target)), span_userdanger(I18n.T(Tx.you_land_a_monsterly_reckless_on_knockin, tackle_word, target)), ignored_mobs: target);
+                to_chat(target, span_userdanger(I18n.T(Tx.lands_a_monsterly_reckless_on_you_knocki, user, tackle_word)));
                 await user.forceMove(get_turf(target) as atom);
                 await target.apply_damage(100, STAMINA); // CRASHING THIS PLANE WITH NO SURVIVORS
                 await target.Paralyze(1 * SECONDS);
@@ -268,8 +269,8 @@ public partial class datum_component_tackler : datum_component
             }
             else
             {
-                user.visible_message(span_warning(I18n.T("[] lands a monster [] on [], knocking [] senseless and applying an aggressive pin!", user, tackle_word, target, target.p_them())), span_userdanger(I18n.T("You land a monster [] on [], knocking [] senseless and applying an aggressive pin!", tackle_word, target, target.p_them())), ignored_mobs: target);
-                to_chat(target, span_userdanger(I18n.T("[] lands a monster [] on you, knocking you senseless and aggressively pinning you!", user, tackle_word)));
+                user.visible_message(span_warning(I18n.T(Tx.lands_a_monster_on_knocking_senseless_an, user, tackle_word, target, target.p_them())), span_userdanger(I18n.T(Tx.you_land_a_monster_on_knocking_senseless, tackle_word, target, target.p_them())), ignored_mobs: target);
+                to_chat(target, span_userdanger(I18n.T(Tx.lands_a_monster_on_you_knocking_you, user, tackle_word)));
 
                 // Ignore_canstun has to be true, or else a stunimmune user would stay knocked down.
                 await user.SetKnockdown(0, ignore_canstun: TRUE);
@@ -290,9 +291,9 @@ public partial class datum_component_tackler : datum_component
     // tg: code/datums/components/tackle.dm:273
     public virtual async DmTask neutral_outcome(mob_living_carbon user = null, mob_living_carbon target = null, string tackle_word = null)
     {
-        tackle_word ??= I18n.T("tackle");
-        user.visible_message(span_warning(I18n.T("[] lands a [] on [], briefly staggering them both!", user, tackle_word, target)), span_userdanger(I18n.T("You land a [] on [], briefly staggering [] and yourself!", tackle_word, target, target.p_them())), ignored_mobs: target);
-        to_chat(target, span_userdanger(I18n.T("[] lands a [] on you, briefly staggering you both!", user, tackle_word)));
+        tackle_word ??= I18n.T(Tx.tackle);
+        user.visible_message(span_warning(I18n.T(Tx.lands_a_on_briefly_staggering_them_both, user, tackle_word, target)), span_userdanger(I18n.T(Tx.you_land_a_on_briefly_staggering_and, tackle_word, target, target.p_them())), ignored_mobs: target);
+        to_chat(target, span_userdanger(I18n.T(Tx.lands_a_on_you_briefly_staggering_you, user, tackle_word)));
 
         await user.SetKnockdown(0, ignore_canstun: TRUE);
         user.get_up(TRUE);
@@ -306,7 +307,7 @@ public partial class datum_component_tackler : datum_component
     // tg: code/datums/components/tackle.dm:300
     public virtual async DmTask negative_outcome(mob_living_carbon user = null, mob_living_carbon target = null, float roll = -1, string tackle_word = null)
     {
-        tackle_word ??= I18n.T("tackle");
+        tackle_word ??= I18n.T(Tx.tackle);
         float potential_roll_outcome = roll * -10;
 
         if (ishuman(user))
@@ -322,8 +323,8 @@ public partial class datum_component_tackler : datum_component
         }
         else if (actual_roll >= 1 && actual_roll <= 20) // It's not completely terrible! But you are somewhat vulernable for doing it.
         {
-            user.visible_message(span_warning(I18n.T("[] lands a weak [] on [], briefly staggering []!", user, tackle_word, target, target.p_them())), span_userdanger(I18n.T("You land a weak [] on [], briefly staggering []!", tackle_word, target, target.p_them())), ignored_mobs: target);
-            to_chat(target, span_userdanger(I18n.T("[] lands a weak [] on you, staggering you!", user, tackle_word)));
+            user.visible_message(span_warning(I18n.T(Tx.lands_a_weak_on_briefly_staggering, user, tackle_word, target, target.p_them())), span_userdanger(I18n.T(Tx.you_land_a_weak_on_briefly_staggering, tackle_word, target, target.p_them())), ignored_mobs: target);
+            to_chat(target, span_userdanger(I18n.T(Tx.lands_a_weak_on_you_staggering_you, user, tackle_word)));
 
             await user.Knockdown(1 * SECONDS);
             await user.adjust_staggered_up_to(STAGGERED_SLOWDOWN_LENGTH * 2, 10 * SECONDS);
@@ -332,8 +333,8 @@ public partial class datum_component_tackler : datum_component
         }
         else if (actual_roll >= 21 && actual_roll <= 49) // oughe
         {
-            user.visible_message(span_warning(I18n.T("[] lands a dreadful [] on [], briefly knocking [] to the ground!", user, tackle_word, target, user.p_them())), span_userdanger(I18n.T("You land a dreadful [] on [], briefly knocking you to the ground!", tackle_word, target)), ignored_mobs: target);
-            to_chat(target, span_userdanger(I18n.T("[] lands a dreadful [] on you, briefly knocking [] to the ground!", user, tackle_word, user.p_them())));
+            user.visible_message(span_warning(I18n.T(Tx.lands_a_dreadful_on_briefly_knocking_to, user, tackle_word, target, user.p_them())), span_userdanger(I18n.T(Tx.you_land_a_dreadful_on_briefly_knocking, tackle_word, target)), ignored_mobs: target);
+            to_chat(target, span_userdanger(I18n.T(Tx.lands_a_dreadful_on_you_briefly_knocking, user, tackle_word, user.p_them())));
 
             await user.Knockdown(3 * SECONDS);
             await user.apply_damage(40, STAMINA);
@@ -341,8 +342,8 @@ public partial class datum_component_tackler : datum_component
         }
         else if (actual_roll >= 50) // It has been decided that you will suffer
         {
-            user.visible_message(span_danger(I18n.T("[] botches [] [] and slams [] head into [], knocking []self silly!", user, user.p_their(), tackle_word, user.p_their(), target, user.p_them())), span_userdanger(I18n.T("You botch your [] and slam your head into [], knocking yourself silly!", tackle_word, target)), ignored_mobs: target);
-            to_chat(target, span_userdanger(I18n.T("[] botches [] [] and slams [] head into you, knocking []self silly!", user, user.p_their(), tackle_word, user.p_their(), user.p_them())));
+            user.visible_message(span_danger(I18n.T(Tx.botches_and_slams_head_into_knocking_sel, user, user.p_their(), tackle_word, user.p_their(), target, user.p_them())), span_userdanger(I18n.T(Tx.you_botch_your_and_slam_your_head, tackle_word, target)), ignored_mobs: target);
+            to_chat(target, span_userdanger(I18n.T(Tx.botches_and_slams_head_into_you_knocking, user, user.p_their(), tackle_word, user.p_their(), user.p_them())));
 
             await user.Paralyze(3 * SECONDS);
             await user.apply_damage(80, STAMINA);
@@ -527,13 +528,13 @@ public partial class datum_component_tackler : datum_component
 
         float oopsie = Dm.num(rand(danger_zone, 100));
         if (oopsie >= 94 && oopsie_mod < 0) // good job avoiding getting paralyzed! gold star!
-            to_chat(user, span_notice(I18n.T("You're really glad you're wearing protection!")));
+            to_chat(user, span_notice(I18n.T(Tx.youre_really_glad_youre_wearing_protecti)));
         oopsie += oopsie_mod;
 
         if (oopsie >= 99)
         {
             // can you imagine standing around minding your own business when all of the sudden some guy fucking launches himself into a wall at full speed and irreparably paralyzes himself?
-            user.visible_message(span_danger(I18n.T("[] slams face-first into [] at an awkward angle, severing [] spinal column with a sickening crack! Fucking shit!", user, hit, user.p_their())), span_userdanger(I18n.T("You slam face-first into [] at an awkward angle, severing your spinal column with a sickening crack! Fucking shit!", hit)));
+            user.visible_message(span_danger(I18n.T(Tx.slams_face_first_into_at_an_awkward, user, hit, user.p_their())), span_userdanger(I18n.T(Tx.you_slam_face_first_into_at_an, hit)));
             await user.apply_damage(40, BRUTE, BODY_ZONE_HEAD, wound_bonus: 40);
             await user.apply_damage(30, STAMINA);
             playsound(user, Dm.resource("sound/effects/blob/blobattack.ogg"), 60, TRUE);
@@ -546,7 +547,7 @@ public partial class datum_component_tackler : datum_component
         }
         else if (oopsie >= 97 && oopsie <= 98)
         {
-            user.visible_message(span_danger(I18n.T("[] slams skull-first into [] with a sound like crumpled paper, revealing a horrifying breakage in [] cranium! Holy shit!", user, hit, user.p_their())), span_userdanger(I18n.T("You slam skull-first into [] and your senses are filled with warm goo flooding across your face! Your skull is open!", hit)));
+            user.visible_message(span_danger(I18n.T(Tx.slams_skull_first_into_with_a_sound, user, hit, user.p_their())), span_userdanger(I18n.T(Tx.you_slam_skull_first_into_and_your, hit)));
             await user.apply_damage(30, BRUTE, BODY_ZONE_HEAD, wound_bonus: 25);
             await user.apply_damage(30, STAMINA);
             await user.gain_trauma_type(typeof(datum_brain_trauma_mild));
@@ -558,7 +559,7 @@ public partial class datum_component_tackler : datum_component
         }
         else if (oopsie >= 93 && oopsie <= 96)
         {
-            user.visible_message(span_danger(I18n.T("[] slams face-first into [] with a concerning squish, immediately going limp!", user, hit)), span_userdanger(I18n.T("You slam face-first into [], and immediately lose consciousness!", hit)));
+            user.visible_message(span_danger(I18n.T(Tx.slams_face_first_into_with_a_concerning, user, hit)), span_userdanger(I18n.T(Tx.you_slam_face_first_into_and_immediately, hit)));
             await user.apply_damage(30, BRUTE, spread_damage: TRUE);
             await user.apply_damage(30, STAMINA);
             await user.Unconscious(10 * SECONDS);
@@ -569,7 +570,7 @@ public partial class datum_component_tackler : datum_component
         }
         else if (oopsie >= 86 && oopsie <= 92)
         {
-            user.visible_message(span_danger(I18n.T("[] slams head-first into [], suffering major cranial trauma!", user, hit)), span_userdanger(I18n.T("You slam head-first into [], and the world explodes around you!", hit)));
+            user.visible_message(span_danger(I18n.T(Tx.slams_head_first_into_suffering_major_cr, user, hit)), span_userdanger(I18n.T(Tx.you_slam_head_first_into_and_the, hit)));
             await user.apply_damage(30, BRUTE, spread_damage: TRUE);
             await user.apply_damage(30, STAMINA);
             await user.adjust_confusion(15 * SECONDS);
@@ -582,7 +583,7 @@ public partial class datum_component_tackler : datum_component
         }
         else if (oopsie >= 68 && oopsie <= 85)
         {
-            user.visible_message(span_danger(I18n.T("[] slams hard into [], knocking [] senseless!", user, hit, user.p_them())), span_userdanger(I18n.T("You slam hard into [], knocking yourself senseless!", hit)));
+            user.visible_message(span_danger(I18n.T(Tx.slams_hard_into_knocking_senseless, user, hit, user.p_them())), span_userdanger(I18n.T(Tx.you_slam_hard_into_knocking_yourself_sen, hit)));
             await user.apply_damage(10, BRUTE, spread_damage: TRUE);
             await user.apply_damage(30, STAMINA);
             await user.adjust_confusion(10 * SECONDS);
@@ -591,7 +592,7 @@ public partial class datum_component_tackler : datum_component
         }
         else if (oopsie >= 1 && oopsie <= 67)
         {
-            user.visible_message(span_danger(I18n.T("[] slams into []!", user, hit)), span_userdanger(I18n.T("You slam into []!", hit)));
+            user.visible_message(span_danger(I18n.T(Tx.slams_into, user, hit)), span_userdanger(I18n.T(Tx.you_slam_into, hit)));
             await user.apply_damage(10, BRUTE, spread_damage: TRUE);
             await user.apply_damage(20, STAMINA);
             await user.Knockdown(2 * SECONDS);
@@ -635,11 +636,11 @@ public partial class datum_component_tackler : datum_component
             await windscreen_casualty.atom_destruction();
             await user.adjust_stamina_loss(10 * speed_value);
             await user.Paralyze(3 * SECONDS);
-            user.visible_message(span_danger(I18n.T("[] smacks into [] and shatters it, shredding []self with glass!", user, windscreen_casualty, user.p_them())), span_userdanger(I18n.T("You smacks into [] and shatter it, shredding yourself with glass!", windscreen_casualty)));
+            user.visible_message(span_danger(I18n.T(Tx.smacks_into_and_shatters_it_shredding_se, user, windscreen_casualty, user.p_them())), span_userdanger(I18n.T(Tx.you_smacks_into_and_shatter_it_shredding, windscreen_casualty)));
         }
         else
         {
-            user.visible_message(span_danger(I18n.T("[] smacks into [] like a bug!", user, windscreen_casualty)), span_userdanger(I18n.T("You smacks into [] like a bug!", windscreen_casualty)));
+            user.visible_message(span_danger(I18n.T(Tx.smacks_into_like_a_bug, user, windscreen_casualty)), span_userdanger(I18n.T(Tx.you_smacks_into_like_a_bug, windscreen_casualty)));
             await user.Paralyze(1 * SECONDS);
             await user.Knockdown(3 * SECONDS);
             await windscreen_casualty.take_damage(30 * speed_value);
@@ -691,18 +692,18 @@ public partial class datum_component_tackler : datum_component
         if (mess_count > 0)
         {
             if (mess_count < MAX_TABLE_MESSES * 0.125)
-                HOW_big_of_a_miss_did_we_just_make = I18n.T(", making a mess");
+                HOW_big_of_a_miss_did_we_just_make = I18n.T(Tx.making_a_mess);
             else if (mess_count < MAX_TABLE_MESSES * 0.25)
-                HOW_big_of_a_miss_did_we_just_make = I18n.T(", making a big mess");
+                HOW_big_of_a_miss_did_we_just_make = I18n.T(Tx.making_a_big_mess);
             else if (mess_count < MAX_TABLE_MESSES * 0.5)
-                HOW_big_of_a_miss_did_we_just_make = I18n.T(", making a giant mess");
+                HOW_big_of_a_miss_did_we_just_make = I18n.T(Tx.making_a_giant_mess);
             else if (mess_count < MAX_TABLE_MESSES)
-                HOW_big_of_a_miss_did_we_just_make = I18n.T(", making a gnarly mess");
+                HOW_big_of_a_miss_did_we_just_make = I18n.T(Tx.making_a_gnarly_mess);
             else
-                HOW_big_of_a_miss_did_we_just_make = I18n.T(", making a ginormous mess!"); // an extra exclamation point!! for emphasis!!!
+                HOW_big_of_a_miss_did_we_just_make = I18n.T(Tx.making_a_ginormous_mess); // an extra exclamation point!! for emphasis!!!
         }
 
-        owner.visible_message(span_danger(I18n.T("[] trips over [] and slams into it face-first[]!", owner, kevved, HOW_big_of_a_miss_did_we_just_make)), span_userdanger(I18n.T("You trip over [] and slam into it face-first[]!", kevved, HOW_big_of_a_miss_did_we_just_make)));
+        owner.visible_message(span_danger(I18n.T(Tx.trips_over_and_slams_into_it_face, owner, kevved, HOW_big_of_a_miss_did_we_just_make)), span_userdanger(I18n.T(Tx.you_trip_over_and_slam_into_it, kevved, HOW_big_of_a_miss_did_we_just_make)));
         Waiting.Detach(owner.adjust_stamina_loss(15 + mess_count * 2, updating_stamina: FALSE));
         Waiting.Detach(owner.adjust_brute_loss(8 + mess_count, updating_health: FALSE));
         Waiting.Detach(owner.Paralyze(0.4f * SECONDS * mess_count)); // .4 seconds of paralyze for each thing you knock around
@@ -718,7 +719,7 @@ public partial class datum_component_tackler : datum_component
             if (prob(25 * (speed_value - 1))) // if our tackle speed is higher than 1, with chance (speed - 1 * 25%), throw the thing at our tackle speed + 1
                 item_launch_speed = speed_value + 1;
             Waiting.Detach(item_in_mess.throw_at(get_ranged_target_turf(item_in_mess, pick(GLOB.alldirs), item_launch_distance) as atom, item_launch_distance, item_launch_speed));
-            item_in_mess.visible_message(span_danger(I18n.T("[] goes flying[]!", item_in_mess, item_launch_speed < EMBED_THROWSPEED_THRESHOLD ? "" : I18n.T(" dangerously fast")))); // standard embed speed
+            item_in_mess.visible_message(span_danger(I18n.T(Tx.goes_flying, item_in_mess, item_launch_speed < EMBED_THROWSPEED_THRESHOLD ? "" : I18n.T(Tx.dangerously_fast)))); // standard embed speed
         }
 
         datum_thrownthing tackle = tackle_ref?.resolve() as datum_thrownthing;

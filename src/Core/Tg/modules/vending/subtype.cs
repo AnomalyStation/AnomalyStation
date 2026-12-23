@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vending_subtype;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,15 +51,15 @@ public partial class obj_machinery_vending_subtype_vendor : obj_machinery_vendin
 
         if (!Dm.truthy(user.client?.holder?.check_for_rights(Dm.bitor(R_SERVER, R_DEBUG))))
         {
-            await speak(I18n.T("Hey! You can't use this! Get outta here!"));
+            await speak(I18n.T(Tx.hey_you_cant_use_this_get_outta));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 
-        object type_to_vend_now = await tgui_input_text(user, I18n.T("What type to set it to?"), I18n.T("Set type to vend"), "/obj/item/toy/plush");
+        object type_to_vend_now = await tgui_input_text(user, I18n.T(Tx.what_type_to_set_it_to), I18n.T(Tx.set_type_to_vend), "/obj/item/toy/plush");
         Type path_to_vend = text2path(Dm.str(type_to_vend_now));
         if (!ispath(path_to_vend))
         {
-            await speak(I18n.T("That's not a real path, dumbass! Try again!"));
+            await speak(I18n.T(Tx.thats_not_a_real_path_dumbass_try));
             return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
         }
 

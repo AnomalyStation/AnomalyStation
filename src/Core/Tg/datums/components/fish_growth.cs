@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_fish_growth;
 
 namespace Anomaly.Core.Tg;
 
@@ -107,7 +108,7 @@ public partial class datum_component_fish_growth : datum_component
             result = Dm.@new(result_type, location) as atom_movable;
             if (location != source.loc)
             {
-                result.visible_message(span_boldnotice(I18n.T("[] jumps out of []!", Dm.text("\\A []", result), source.loc)));
+                result.visible_message(span_boldnotice(I18n.T(Tx.jumps_out_of, Dm.text("\\A []", result), source.loc)));
                 playsound(result, Dm.resource("sound/effects/fish_splash.ogg"), 60);
             }
             if (isbasicmob(result))
@@ -124,8 +125,8 @@ public partial class datum_component_fish_growth : datum_component
 
         if (is_evo || location == source.loc)
         {
-            string message_verb = Dm.truthy(del_on_grow) ? I18n.T("grows into") : I18n.T("lays");
-            location.visible_message(span_notice(I18n.T("[] [] [].", source, message_verb, Dm.text("\\a []", result))), vision_distance: 3);
+            string message_verb = Dm.truthy(del_on_grow) ? I18n.T(Tx.grows_into) : I18n.T(Tx.lays);
+            location.visible_message(span_notice(I18n.T(Tx.text, source, message_verb, Dm.text("\\a []", result))), vision_distance: 3);
         }
 
         if (Dm.truthy(inherit_name) && HAS_TRAIT(source, TRAIT_WAS_RENAMED))

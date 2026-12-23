@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_scooter;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,12 +37,12 @@ public partial class obj_vehicle_ridden_scooter : obj_vehicle_ridden
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
         await base.wrench_act(user, tool);
-        to_chat(user, span_notice(I18n.T("You begin to remove the handlebars...")));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_remove_the_handlebars)));
         if (!Dm.truthy(await tool.use_tool(this, user, 40, volume: 50)))
             return TRUE;
         var skater = Dm.@new<obj_vehicle_ridden_scooter_skateboard_improvised>(drop_location());
         Dm.@new<obj_item_stack_rods>(drop_location(), 2);
-        to_chat(user, span_notice(I18n.T("You remove the handlebars from [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_remove_the_handlebars_from, this)));
         if (Dm.truthy(has_buckled_mobs()))
         {
             var carbons = buckled_mobs[1] as mob_living;
@@ -155,7 +156,7 @@ public partial class obj_vehicle_ridden_scooter_skateboard : obj_vehicle_ridden_
                 await rider.Paralyze(8 * SECONDS);
                 await rider.forceMove(bumped_thing);
                 await forceMove(bumped_thing);
-                visible_message(span_danger(I18n.T("[] crashes into [], and gets dumped straight into it!", this, bumped_thing)));
+                visible_message(span_danger(I18n.T(Tx.crashes_into_and_gets_dumped_straight_in, this, bumped_thing)));
                 return dot;
             }
             await rider.throw_at(throw_target, 3, 2);
@@ -165,7 +166,7 @@ public partial class obj_vehicle_ridden_scooter_skateboard : obj_vehicle_ridden_
                 await rider.adjust_organ_loss(ORGAN_SLOT_BRAIN, 5);
                 await rider.updatehealth();
             }
-            visible_message(span_danger(I18n.T("[] crashes into [], sending [] flying!", this, bumped_thing, rider)));
+            visible_message(span_danger(I18n.T(Tx.crashes_into_sending_flying, this, bumped_thing, rider)));
             await rider.Paralyze(8 * SECONDS);
             if (bumped_thing is mob_living_carbon victim)
             {
@@ -206,7 +207,7 @@ public partial class obj_vehicle_ridden_scooter_skateboard : obj_vehicle_ridden_
             await unbuckle_mob(skater);
             var throw_target = get_edge_target_turf(this, pick(GLOB.cardinals)) as atom;
             await skater.throw_at(throw_target, 2, 2);
-            visible_message(span_danger(I18n.T("[] loses [] footing and slams on the ground!", skater, skater.p_their())));
+            visible_message(span_danger(I18n.T(Tx.loses_footing_and_slams_on_the_ground, skater, skater.p_their())));
             await skater.Paralyze(4 * SECONDS);
             grinding = FALSE;
             icon_state = Dm.text($"{initial(this, "icon_state")}");
@@ -231,7 +232,7 @@ public partial class obj_vehicle_ridden_scooter_skateboard : obj_vehicle_ridden_
                 await victim.apply_damage(damage: 25, damagetype: BRUTE, def_zone: victim.get_random_valid_zone(even_weights: TRUE), wound_bonus: 20);
                 await victim.Paralyze(1.5f * SECONDS);
                 await skater.adjust_stamina_loss(instability);
-                victim.visible_message(span_danger(I18n.T("[] straight up gets grinded into the ground by []'s []! Radical!", victim, skater, this)));
+                victim.visible_message(span_danger(I18n.T(Tx.straight_up_gets_grinded_into_the_ground, victim, skater, this)));
             }
         }
         _addtimer(Dm.@new<datum_callback>(this, nameof(grind)), 0.1f * SECONDS, file: "code/modules/vehicles/scooter.dm", line: 168);
@@ -254,7 +255,7 @@ public partial class obj_vehicle_ridden_scooter_skateboard : obj_vehicle_ridden_
             return;
         if (Dm.truthy(has_buckled_mobs()))
         {
-            to_chat(skater, span_warning(I18n.T("You can't lift this up when somebody's on it.")));
+            to_chat(skater, span_warning(I18n.T(Tx.you_cant_lift_this_up_when_somebodys)));
             return;
         }
         await skater.put_in_hands(board_item);
@@ -297,7 +298,7 @@ public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard : obj_vehi
         if (rider != null && Dm.truthy(Dm.bitand(flags, ZMOVE_CAN_FLY_CHECKS)) && Dm.eq(direction, UP))
         {
             if (Dm.truthy(Dm.bitand(flags, ZMOVE_FEEDBACK)))
-                to_chat(rider, span_warning(I18n.T("[] [] not powerful enough to fly upwards.", this, p_are())));
+                to_chat(rider, span_warning(I18n.T(Tx.not_powerful_enough_to_fly_upwards, this, p_are())));
             return FALSE;
         }
         return dot;
@@ -333,10 +334,10 @@ public partial class obj_item_scooter_frame : obj_item
             return NONE;
         if (!Dm.truthy(tool.tool_start_check(user, amount: 5)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You begin to add wheels to [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_add_wheels_to, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 80, volume: 50, amount: 5)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You finish making wheels for [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_finish_making_wheels_for, this)));
         Dm.@new<obj_vehicle_ridden_scooter_skateboard_improvised>(user.loc);
         qdel(this);
         return ITEM_INTERACT_SUCCESS;
@@ -345,7 +346,7 @@ public partial class obj_item_scooter_frame : obj_item
     // tg: code/modules/vehicles/scooter.dm:264
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)
     {
-        to_chat(user, span_notice(I18n.T("You deconstruct [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_deconstruct, this)));
         Dm.@new<obj_item_stack_rods>(drop_location(), 10);
         tool.play_tool_sound(this);
         qdel(this);
@@ -366,10 +367,10 @@ public partial class obj_vehicle_ridden_scooter_skateboard_improvised : obj_vehi
             return NONE;
         if (!Dm.truthy(tool.tool_start_check(user, amount: 2)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You begin making handlebars for [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_making_handlebars_for, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 25, volume: 50, amount: 2)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You add the rods to [], creating handlebars.", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_add_the_rods_to_creating_handlebars, this)));
         var skaterskoot = Dm.@new<obj_vehicle_ridden_scooter>(loc);
         if (Dm.truthy(has_buckled_mobs()))
         {
@@ -387,10 +388,10 @@ public partial class obj_vehicle_ridden_scooter_skateboard_improvised : obj_vehi
         object dot = await base.screwdriver_act(user, tool);
         if (Dm.truthy(dot))
             return dot;
-        to_chat(user, span_notice(I18n.T("You begin to deconstruct and remove the wheels on []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_begin_to_deconstruct_and_remove_the, this)));
         if (!Dm.truthy(await tool.use_tool(this, user, 20, volume: 50)))
             return ITEM_INTERACT_BLOCKING;
-        to_chat(user, span_notice(I18n.T("You deconstruct the wheels on [].", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_deconstruct_the_wheels_on, this)));
         Dm.@new<obj_item_stack_sheet_iron>(drop_location(), 5);
         Dm.@new<obj_item_scooter_frame>(drop_location());
         if (Dm.truthy(has_buckled_mobs()))
@@ -438,7 +439,7 @@ public partial class obj_vehicle_ridden_scooter_skateboard_wheelys : obj_vehicle
     {
         if (!Dm.truthy(has_buckled_mobs()))
         {
-            to_chat(M, span_notice(I18n.T("You pop the [] back into place.", wheel_name)));
+            to_chat(M, span_notice(I18n.T(Tx.you_pop_the_back_into_place, wheel_name)));
             await moveToNullspace();
             await shoes.toggle_wheels(FALSE);
         }
@@ -453,7 +454,7 @@ public partial class obj_vehicle_ridden_scooter_skateboard_wheelys : obj_vehicle
     // tg: code/modules/vehicles/scooter.dm:337
     public override async DmTask post_buckle_mob(mob_living M = null)
     {
-        to_chat(M, span_notice(I18n.T("You pop out the [].", wheel_name)));
+        to_chat(M, span_notice(I18n.T(Tx.you_pop_out_the, wheel_name)));
         await shoes.toggle_wheels(TRUE);
         await base.post_buckle_mob(M);
     }

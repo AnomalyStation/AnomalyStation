@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_cough;
 
 namespace Anomaly.Core.Tg;
 
@@ -50,7 +51,7 @@ public partial class datum_symptom_cough : datum_symptom
         if (active_disease.stage == 1 || active_disease.stage == 2 || active_disease.stage == 3)
         {
             if (prob(base_message_chance) && !Dm.truthy(suppress_warning))
-                to_chat(affected_mob, span_warning(I18n.T(Dm.str(pick(Dm.list("You swallow excess mucus.", "You lightly cough."))))));
+                to_chat(affected_mob, span_warning(Dm.str(pick(Dm.list(I18n.T(Tx.you_swallow_excess_mucus), I18n.T(Tx.you_lightly_cough))))));
         }
         else
         {
@@ -73,7 +74,7 @@ public partial class datum_symptom_cough : datum_symptom
             }
             if (Dm.num(power) >= 2 && prob(30))
             {
-                to_chat(affected_mob, span_userdanger(I18n.T(Dm.str(pick(Dm.list("You have a coughing fit!", "You can't stop coughing!"))))));
+                to_chat(affected_mob, span_userdanger(Dm.str(pick(Dm.list(I18n.T(Tx.you_have_a_coughing_fit), I18n.T(Tx.you_cant_stop_coughing))))));
                 await affected_mob.Immobilize(20);
                 _addtimer(Dm.@new<datum_callback>(affected_mob, nameof(mob.emote), "cough"), 0.6f * SECONDS, file: "code/datums/diseases/advance/symptoms/cough.dm", line: 82);
                 _addtimer(Dm.@new<datum_callback>(affected_mob, nameof(mob.emote), "cough"), 1.2f * SECONDS, file: "code/datums/diseases/advance/symptoms/cough.dm", line: 83);

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_fluspanish;
 
 namespace Anomaly.Core.Tg;
 
@@ -40,7 +41,7 @@ public partial class datum_disease_fluspanish : datum_disease
                 await affected_mob.emote("cough");
             if (SPT_PROB(0.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You're burning in your own skin!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.youre_burning_in_your_own_skin)));
                 await affected_mob.take_bodypart_damage(0, 5, updating_health: FALSE);
             }
         }
@@ -53,7 +54,7 @@ public partial class datum_disease_fluspanish : datum_disease
                 await affected_mob.emote("cough");
             if (SPT_PROB(2.5f, seconds_per_tick))
             {
-                to_chat(affected_mob, span_danger(I18n.T("You're burning in your own skin!")));
+                to_chat(affected_mob, span_danger(I18n.T(Tx.youre_burning_in_your_own_skin)));
                 await affected_mob.take_bodypart_damage(0, 5, updating_health: FALSE);
             }
         }

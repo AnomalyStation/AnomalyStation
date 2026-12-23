@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_granters_sign_language;
 
 namespace Anomaly.Core.Tg;
 
@@ -23,7 +24,7 @@ public partial class obj_item_book_granter_sign_language : obj_item_book_granter
             return null;
         if (Dm.truthy(user.GetComponent(typeof(datum_component_sign_language))))
         {
-            to_chat(user, span_warning(I18n.T("You already know all about sign language!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_already_know_all_about_sign_language)));
             return null;
         }
         return TRUE;
@@ -32,7 +33,7 @@ public partial class obj_item_book_granter_sign_language : obj_item_book_granter
     // tg: code/game/objects/items/granters/sign_language.dm:23
     public override async DmTask recoil(mob_living user = null)
     {
-        to_chat(user, span_warning(I18n.T("You can't read it, the pages are too faded and smudged!")));
+        to_chat(user, span_warning(I18n.T(Tx.you_cant_read_it_the_pages_are)));
         await DmTask.CompletedTask;
     }
 

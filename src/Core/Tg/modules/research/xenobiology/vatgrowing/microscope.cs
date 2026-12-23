@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_research_xenobiology_vatgrowing_microscope;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class obj_structure_microscope : obj_structure
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_item_typechecks), TgState.Current.obj_structure_microscope__Initialize__hovering_item_typechecks));
-        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("rmb_text", I18n.T("Remove petri dish"))));
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_bare_hands), Dm.named("rmb_text", I18n.T(Tx.remove_petri_dish))));
         return dot;
     }
 
@@ -145,7 +146,7 @@ public partial class obj_structure_microscope : obj_structure
             old_dish = current_dish;
         if (!Dm.truthy(await user.transferItemToLoc(new_dish, this)))
         {
-            balloon_alert(user, I18n.T("couldn't add!"));
+            balloon_alert(user, I18n.T(Tx.couldnt_add));
             return ITEM_INTERACT_FAILURE;
         }
         current_dish = new_dish;
@@ -154,10 +155,10 @@ public partial class obj_structure_microscope : obj_structure
         {
             if (!Dm.truthy(await user.put_in_hands(old_dish)))
                 await old_dish.forceMove(get_turf(this));
-            balloon_alert(user, I18n.T("dish swapped"));
+            balloon_alert(user, I18n.T(Tx.dish_swapped));
         }
         else
-            balloon_alert(user, I18n.T("dish added"));
+            balloon_alert(user, I18n.T(Tx.dish_added));
         return ITEM_INTERACT_SUCCESS;
     }
 
@@ -171,7 +172,7 @@ public partial class obj_structure_microscope : obj_structure
             await current_dish.forceMove(get_turf(this));
         current_dish = null;
         await update_static_data_for_all_viewers();
-        balloon_alert(user, I18n.T("dish removed"));
+        balloon_alert(user, I18n.T(Tx.dish_removed));
         return SECONDARY_ATTACK_CANCEL_ATTACK_CHAIN;
     }
 }

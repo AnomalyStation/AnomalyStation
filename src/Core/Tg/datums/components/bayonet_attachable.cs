@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_bayonet_attachable;
 
 namespace Anomaly.Core.Tg;
 
@@ -81,13 +82,13 @@ public partial class datum_component_bayonet_attachable : datum_component
     {
         if (bayonet == null)
         {
-            Dm.append(ref examine_list, I18n.T("It has a <b>bayonet</b> lug on it."));
+            Dm.append(ref examine_list, I18n.T(Tx.it_has_a_bayonet_lug_on_it));
             return;
         }
 
-        Dm.append(ref examine_list, I18n.T("It has \\a [] []affixed to it.", bayonet, Dm.truthy(removable) ? "" : "permanently "));
+        Dm.append(ref examine_list, I18n.T(Tx.it_has_affixed_to_it, bayonet, Dm.truthy(removable) ? "" : "permanently "));
         if (Dm.truthy(removable))
-            Dm.append(ref examine_list, span_info(I18n.T("[] looks like it can be <b>unscrewed</b> from [].", bayonet, bayonet)));
+            Dm.append(ref examine_list, span_info(I18n.T(Tx.looks_like_it_can_be_unscrewed_from, bayonet, bayonet)));
     }
 
     // tg: code/datums/components/bayonet_attachable.dm:97
@@ -109,7 +110,7 @@ public partial class datum_component_bayonet_attachable : datum_component
 
         if (bayonet != null)
         {
-            source.balloon_alert(attacker, I18n.T("already has \\a []!", bayonet));
+            source.balloon_alert(attacker, I18n.T(Tx.already_has, bayonet));
             return null;
         }
 
@@ -117,7 +118,7 @@ public partial class datum_component_bayonet_attachable : datum_component
             return null;
 
         Waiting.NoSleep(add_bayonet(attacking_item, attacker));
-        source.balloon_alert(attacker, I18n.T("attached"));
+        source.balloon_alert(attacker, I18n.T(Tx.attached));
         return COMPONENT_NO_AFTERATTACK;
     }
 
@@ -174,7 +175,7 @@ public partial class datum_component_bayonet_attachable : datum_component
     {
         if (tool != null)
             tool.play_tool_sound(source);
-        source.balloon_alert(user, I18n.T("unscrewed []", bayonet));
+        source.balloon_alert(user, I18n.T(Tx.unscrewed, bayonet));
 
         obj_item to_remove = bayonet;
         await to_remove.forceMove(source.drop_location() as atom);
@@ -222,7 +223,7 @@ public partial class datum_component_bayonet_attachable : datum_component
     {
         if (bayonet == null || Dm.truthy(allow_sawnoff))
             return null;
-        source.balloon_alert(user, I18n.T("bayonet must be removed!"));
+        source.balloon_alert(user, I18n.T(Tx.bayonet_must_be_removed));
         return COMPONENT_CANCEL_SAWING_OFF;
     }
 

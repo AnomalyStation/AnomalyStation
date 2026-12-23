@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_surgery_operations_operation_generic;
 
 namespace Anomaly.Core.Tg;
 
@@ -19,7 +20,7 @@ public partial class datum_surgery_operation_limb_incise_skin : datum_surgery_op
     // tg: code/modules/surgery/operations/operation_generic.dm:28
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp edged item");
+        return I18n.T(Tx.any_sharp_edged_item);
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:31
@@ -54,10 +55,10 @@ public partial class datum_surgery_operation_limb_incise_skin : datum_surgery_op
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to make an incision in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to make an incision in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a stabbing in your [].", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_make_an_incision_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_stabbing_in_your, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:56
@@ -76,14 +77,14 @@ public partial class datum_surgery_operation_limb_incise_skin : datum_surgery_op
             blood_name = blood_type?.get_blood_name();
         }
         if (!Dm.truthy(blood_name))
-            blood_name = I18n.T("Blood");
+            blood_name = I18n.T(Tx.blood);
 
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("[] pools around the incision in [].", blood_name, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] pools around the incision in [].", blood_name, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] pools around the incision in [].", blood_name, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.pools_around_the_incision_in, blood_name, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.pools_around_the_incision_in, blood_name, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.pools_around_the_incision_in, blood_name, FORMAT_LIMB_OWNER(limb))));
         return dot;
     }
 }
@@ -95,7 +96,7 @@ public partial class datum_surgery_operation_limb_incise_skin_thick : datum_surg
     // tg: code/modules/surgery/operations/operation_generic.dm:89
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp edged item with decent force");
+        return I18n.T(Tx.any_sharp_edged_item_with_decent_force);
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:92
@@ -122,10 +123,10 @@ public partial class datum_surgery_operation_limb_retract_skin : datum_surgery_o
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to retract the skin in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to retract the skin in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to retract the skin in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a severe stinging pain spreading across your [] as the skin is pulled back.", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_retract_the_skin_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_retract_the_skin_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_retract_the_skin_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_severe_stinging_pain_spreadin, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:134
@@ -148,7 +149,7 @@ public partial class datum_surgery_operation_limb_close_skin : datum_surgery_ope
     // tg: code/modules/surgery/operations/operation_generic.dm:172
     public override object get_any_tool()
     {
-        return I18n.T("Any heat source");
+        return I18n.T(Tx.any_heat_source);
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:175
@@ -160,7 +161,7 @@ public partial class datum_surgery_operation_limb_close_skin : datum_surgery_ope
     // tg: code/modules/surgery/operations/operation_generic.dm:178
     public override object all_required_strings()
     {
-        return Dm.add(base.all_required_strings(), Dm.list(I18n.T("the limb must have skin")));
+        return Dm.add(base.all_required_strings(), Dm.list(I18n.T(Tx.the_limb_must_have_skin)));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:181
@@ -191,10 +192,10 @@ public partial class datum_surgery_operation_limb_close_skin : datum_surgery_ope
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to mend the incision in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to mend the incision in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to mend the incision in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("Your [] is being []!", limb.plaintext_zone, istype(tool, typeof(obj_item_stack_medical_suture)) ? I18n.T("pinched") : I18n.T("burned")));
+            span_notice(I18n.T(Tx.you_begin_to_mend_the_incision_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_mend_the_incision_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_mend_the_incision_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.your_is_being, limb.plaintext_zone, istype(tool, typeof(obj_item_stack_medical_suture)) ? I18n.T(Tx.pinched) : I18n.T(Tx.burned)));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:204
@@ -226,10 +227,10 @@ public partial class datum_surgery_operation_limb_clamp_bleeders : datum_surgery
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to clamp bleeders in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to clamp bleeders in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to clamp bleeders in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a pinch as the bleeding in your [] is slowed.", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_clamp_bleeders_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_clamp_bleeders_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_clamp_bleeders_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_pinch_as_the_bleeding, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:246
@@ -259,7 +260,7 @@ public partial class datum_surgery_operation_limb_unclamp_bleeders : datum_surge
     // tg: code/modules/surgery/operations/operation_generic.dm:280
     public override object all_required_strings()
     {
-        return Dm.add(base.all_required_strings(), Dm.list(I18n.T("the limb must have blood vessels")));
+        return Dm.add(base.all_required_strings(), Dm.list(I18n.T(Tx.the_limb_must_have_blood_vessels)));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:283
@@ -275,10 +276,10 @@ public partial class datum_surgery_operation_limb_unclamp_bleeders : datum_surge
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to unclamp bleeders in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to unclamp bleeders in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to unclamp bleeders in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a pressure release as blood starts flowing in your [] again.", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_unclamp_bleeders_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_unclamp_bleeders_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_unclamp_bleeders_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_pressure_release_as_blood, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:296
@@ -299,7 +300,7 @@ public partial class datum_surgery_operation_limb_saw_bones : datum_surgery_oper
     // tg: code/modules/surgery/operations/operation_generic.dm:336
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp edged item with decent force");
+        return I18n.T(Tx.any_sharp_edged_item_with_decent_force);
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:339
@@ -322,10 +323,10 @@ public partial class datum_surgery_operation_limb_saw_bones : datum_surgery_oper
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to saw through the bone in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to saw through the bone in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to saw through the bone in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a horrid ache spread through the inside of your []!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_saw_through_the_bone, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_saw_through_the_bone_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_saw_through_the_bone_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_horrid_ache_spread_through, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:356
@@ -338,10 +339,10 @@ public partial class datum_surgery_operation_limb_saw_bones : datum_surgery_oper
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You saw [] open.", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] saws [] open!", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] saws [] open!", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("It feels like something just broke in your []!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_saw_open, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.saws_open, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.saws_open, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.it_feels_like_something_just_broke_in, limb.plaintext_zone));
         return dot;
     }
 }
@@ -359,7 +360,7 @@ public partial class datum_surgery_operation_limb_fix_bones : datum_surgery_oper
     // tg: code/modules/surgery/operations/operation_generic.dm:397
     public override object all_required_strings()
     {
-        return Dm.add(base.all_required_strings(), Dm.list(I18n.T("the limb must have bones")));
+        return Dm.add(base.all_required_strings(), Dm.list(I18n.T(Tx.the_limb_must_have_bones)));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:400
@@ -386,10 +387,10 @@ public partial class datum_surgery_operation_limb_fix_bones : datum_surgery_oper
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to fix the bones in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to fix the bones in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to fix the bones in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a grinding sensation in your [] as the bones are set back in place.", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_fix_the_bones_in, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_fix_the_bones_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_fix_the_bones_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_grinding_sensation_in_your, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:421
@@ -412,7 +413,7 @@ public partial class datum_surgery_operation_limb_drill_bones : datum_surgery_op
     // tg: code/modules/surgery/operations/operation_generic.dm:449
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp pointed item with decent force");
+        return I18n.T(Tx.any_sharp_pointed_item_with_decent_force);
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:452
@@ -435,10 +436,10 @@ public partial class datum_surgery_operation_limb_drill_bones : datum_surgery_op
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to drill into the bone in []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to drill into the bone in [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to drill into the bone in [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a horrible piercing pain in your []!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_drill_into_the_bone, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_drill_into_the_bone_in, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_drill_into_the_bone_in, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_horrible_piercing_pain_in, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:469
@@ -450,9 +451,9 @@ public partial class datum_surgery_operation_limb_drill_bones : datum_surgery_op
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You drill into [].", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] drills into []!", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] drills into []!", surgeon, FORMAT_LIMB_OWNER(limb))));
+            span_notice(I18n.T(Tx.you_drill_into, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.drills_into, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.drills_into, surgeon, FORMAT_LIMB_OWNER(limb))));
         return dot;
     }
 }
@@ -463,7 +464,7 @@ public partial class datum_surgery_operation_limb_incise_organs : datum_surgery_
     // tg: code/modules/surgery/operations/operation_generic.dm:502
     public override object get_any_tool()
     {
-        return I18n.T("Any sharp edged item");
+        return I18n.T(Tx.any_sharp_edged_item);
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:505
@@ -486,10 +487,10 @@ public partial class datum_surgery_operation_limb_incise_organs : datum_surgery_
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You begin to make an incision in the organs within []...", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to make an incision in the organs within [].", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] begins to make an incision in the organs within [].", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a stabbing in your [].", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_begin_to_make_an_incision_in_2, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in_the, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.begins_to_make_an_incision_in_the, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_stabbing_in_your, limb.plaintext_zone));
     }
 
     // tg: code/modules/surgery/operations/operation_generic.dm:522
@@ -502,10 +503,10 @@ public partial class datum_surgery_operation_limb_incise_organs : datum_surgery_
         display_results(
             surgeon,
             limb.owner,
-            span_notice(I18n.T("You make an incision in the organs within [].", FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] makes an incision in the organs within []!", surgeon, FORMAT_LIMB_OWNER(limb))),
-            span_notice(I18n.T("[] makes an incision in the organs within []!", surgeon, FORMAT_LIMB_OWNER(limb))));
-        await display_pain(limb.owner, I18n.T("You feel a sharp pain from inside your []!", limb.plaintext_zone));
+            span_notice(I18n.T(Tx.you_make_an_incision_in_the_organs, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.makes_an_incision_in_the_organs_within, surgeon, FORMAT_LIMB_OWNER(limb))),
+            span_notice(I18n.T(Tx.makes_an_incision_in_the_organs_within, surgeon, FORMAT_LIMB_OWNER(limb))));
+        await display_pain(limb.owner, I18n.T(Tx.you_feel_a_sharp_pain_from_inside, limb.plaintext_zone));
         return dot;
     }
 }

@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles__vehicle;
 
 namespace Anomaly.Core.Tg;
 
@@ -59,11 +60,11 @@ public partial class obj_vehicle : obj
         object examine_text = "";
         float integrity = Dm.num(atom_integrity) / Dm.num(max_integrity) * 100;
         if (integrity >= 50 && integrity <= 99)
-            examine_text = I18n.T("It looks slightly damaged.");
+            examine_text = I18n.T(Tx.it_looks_slightly_damaged);
         else if (integrity >= 25 && integrity <= 50)
-            examine_text = I18n.T("It appears heavily damaged.");
+            examine_text = I18n.T(Tx.it_appears_heavily_damaged);
         else if (integrity >= 0 && integrity <= 25)
-            examine_text = span_warning(I18n.T("It's falling apart!"));
+            examine_text = span_warning(I18n.T(Tx.its_falling_apart));
 
         return examine_text;
     }

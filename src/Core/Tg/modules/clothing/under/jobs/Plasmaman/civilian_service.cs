@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_clothing_under_jobs_Plasmaman_civilian_service;
 
 namespace Anomaly.Core.Tg;
 
@@ -20,7 +21,7 @@ public partial class obj_item_clothing_under_plasmaman : obj_item_clothing_under
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("There [] [] extinguisher charges left in this suit.", extinguishes_left == 1 ? "is" : "are", extinguishes_left)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.there_extinguisher_charges_left_in_this, extinguishes_left == 1 ? "is" : "are", extinguishes_left)));
         return dot;
     }
 
@@ -73,7 +74,7 @@ public partial class obj_item_clothing_under_plasmaman : obj_item_clothing_under
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:60
     public virtual async DmTask activate_fire_safety(mob_living owner = null)
     {
-        owner.visible_message(span_warning(I18n.T("[]'s suit automatically extinguishes []!", owner, owner.p_them())), span_warning(I18n.T("Your suit automatically extinguishes you.")));
+        owner.visible_message(span_warning(I18n.T(Tx.s_suit_automatically_extinguishes, owner, owner.p_them())), span_warning(I18n.T(Tx.your_suit_automatically_extinguishes_you)));
         owner.extinguish_mob();
         Dm.@new<obj_effect_particle_effect_water>(get_turf(owner));
     }
@@ -86,12 +87,12 @@ public partial class obj_item_clothing_under_plasmaman : obj_item_clothing_under
 
         if (extinguishes_left == 5)
         {
-            to_chat(user, span_notice(I18n.T("The inbuilt extinguisher is full.")));
+            to_chat(user, span_notice(I18n.T(Tx.the_inbuilt_extinguisher_is_full)));
             return ITEM_INTERACT_BLOCKING;
         }
 
         extinguishes_left = 5;
-        to_chat(user, span_notice(I18n.T("You refill the suit's built-in extinguisher, using up the cartridge.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_refill_the_suits_built_in_extinguish)));
         check_fire_state();
         qdel(tool);
         return ITEM_INTERACT_SUCCESS;
@@ -113,7 +114,7 @@ public partial class obj_item_clothing_under_plasmaman_clown : obj_item_clothing
     // tg: code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:166
     public override async DmTask activate_fire_safety(mob_living owner = null)
     {
-        owner.visible_message(span_warning(I18n.T("[]'s suit spews space lube everywhere!", owner)), span_warning(I18n.T("Your suit spews space lube everywhere!")));
+        owner.visible_message(span_warning(I18n.T(Tx.s_suit_spews_space_lube_everywhere, owner)), span_warning(I18n.T(Tx.your_suit_spews_space_lube_everywhere)));
         owner.extinguish_mob();
         await do_foam(4, this, get_turf(owner), typeof(datum_reagent_lube), 15);
     }

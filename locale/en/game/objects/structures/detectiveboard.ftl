@@ -1,0 +1,10 @@
+there-are-no-cases = There are no cases!
+you-already-attaching-evidence = You already attaching evidence!
+please-enter-the-evidence-name = Please enter the evidence name
+detectives-board = Detective's Board
+please-enter-the-evidence-description = Please enter the evidence description
+you-pin-the-to-the-detective-board = You pin the { $a1 } to the detective board.
+please-enter-the-case-name = Please enter the case name
+please-choose-case-color = Please choose case color
+please-enter-the-new-name-for-the = Please enter the new name for the case
+removed-from-board = removed from board

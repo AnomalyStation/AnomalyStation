@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_shuttle_mobile_port_mobile_port;
 
 namespace Anomaly.Core.Tg;
 
@@ -985,7 +986,7 @@ public partial class obj_docking_port_mobile : obj_docking_port
     public virtual void announce_shuttle_events()
     {
         foreach (datum_shuttle_event @event in Dm.each_cast<datum_shuttle_event>(event_list))
-            notify_ghosts(I18n.T("\\The [] has selected: []", this, @event.name));
+            notify_ghosts(I18n.T(Tx.has_selected, this, @event.name));
     }
 
     // tg: code/modules/shuttle/mobile_port/mobile_port.dm:769

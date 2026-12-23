@@ -1,0 +1,3 @@
+add-params-to-the-emote = Add params to the emote...
+couldnt-get-a-preview-sound-for = Couldn't get a preview sound for { $a1 }.
+previewed-sound-for = Previewed sound for { $a1 }.

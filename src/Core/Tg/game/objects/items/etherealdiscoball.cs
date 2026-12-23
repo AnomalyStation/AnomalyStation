@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_etherealdiscoball;
 
 namespace Anomaly.Core.Tg;
 
@@ -22,7 +23,7 @@ public partial class obj_item_etherealballdeployer : obj_item
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         object dot = await base.attack_self(user, modifiers, __extra);
-        to_chat(user, span_notice(I18n.T("You deploy the Ethereal Disco Ball.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_deploy_the_ethereal_disco_ball)));
         Dm.@new<obj_structure_etherealball>(user.loc);
         qdel(this);
         return dot;
@@ -52,12 +53,12 @@ public partial class obj_structure_etherealball : obj_structure
         if (Dm.truthy(TurnedOn))
         {
             await TurnOff();
-            to_chat(user, span_notice(I18n.T("You turn the disco ball off!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_turn_the_disco_ball_off)));
         }
         else
         {
             await TurnOn();
-            to_chat(user, span_notice(I18n.T("You turn the disco ball on!")));
+            to_chat(user, span_notice(I18n.T(Tx.you_turn_the_disco_ball_on)));
         }
         return dot;
     }
@@ -66,7 +67,7 @@ public partial class obj_structure_etherealball : obj_structure
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
         await set_anchored(Dm.not(anchored));
-        to_chat(user, span_notice(I18n.T("You []lock the disco ball.", Dm.truthy(anchored) ? null : I18n.T("un"))));
+        to_chat(user, span_notice(I18n.T(Tx.you_lock_the_disco_ball, Dm.truthy(anchored) ? null : I18n.T(Tx.un))));
         return CLICK_ACTION_SUCCESS;
     }
 

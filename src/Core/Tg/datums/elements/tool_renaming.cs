@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_elements_tool_renaming;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class datum_element_tool_renaming : datum_element
     {
         if (!Dm.truthy(renamed_obj.rename_checks(user)))
             return;
-        object custom_choice = await tgui_input_list(user, I18n.T("What would you like to edit?"), I18n.T("Customization"), Dm.list(OPTION_RENAME, Dm.truthy(description_option) ? OPTION_DESCRIPTION : null, OPTION_RESET));
+        object custom_choice = await tgui_input_list(user, I18n.T(Tx.what_would_you_like_to_edit), I18n.T(Tx.customization), Dm.list(OPTION_RENAME, Dm.truthy(description_option) ? OPTION_DESCRIPTION : null, OPTION_RESET));
         if (QDELETED(renamed_obj) || !Dm.truthy(await user.can_perform_action(renamed_obj)) || custom_choice == null)
             return;
 
@@ -76,38 +77,38 @@ public partial class datum_element_tool_renaming : datum_element
             case OPTION_RENAME:
             {
                 string old_name = renamed_obj.name;
-                object input = await tgui_input_text(user, I18n.T("What do you want to name []?", renamed_obj), I18n.T("Object Name"), Dm.text("[]", old_name), MAX_NAME_LEN);
+                object input = await tgui_input_text(user, I18n.T(Tx.what_do_you_want_to_name, renamed_obj), I18n.T(Tx.object_name), Dm.text("[]", old_name), MAX_NAME_LEN);
                 if (QDELETED(renamed_obj) || !Dm.truthy(await user.can_perform_action(renamed_obj)))
                     return;
                 if (Dm.eq(input, old_name) || !Dm.truthy(input))
                 {
-                    to_chat(user, span_notice(I18n.T("You changed [] to... well... [].", renamed_obj, renamed_obj)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_changed_to_well, renamed_obj, renamed_obj)));
                     return;
                 }
                 await renamed_obj.AddComponent(typeof(datum_component_rename), await renamed_obj.nameformat(input, user), renamed_obj.desc);
-                to_chat(user, span_notice(I18n.T("You have successfully renamed \\the [] to [].", old_name, renamed_obj)));
+                to_chat(user, span_notice(I18n.T(Tx.you_have_successfully_renamed_to, old_name, renamed_obj)));
                 renamed_obj.update_appearance(UPDATE_NAME);
                 break;
             }
             case OPTION_DESCRIPTION:
             {
                 string old_desc = renamed_obj.desc;
-                object input = await tgui_input_text(user, I18n.T("Describe []", renamed_obj), I18n.T("Description"), Dm.text("[]", old_desc), MAX_DESC_LEN);
+                object input = await tgui_input_text(user, I18n.T(Tx.describe, renamed_obj), I18n.T(Tx.description), Dm.text("[]", old_desc), MAX_DESC_LEN);
                 if (QDELETED(renamed_obj) || !Dm.truthy(await user.can_perform_action(renamed_obj)))
                     return;
                 if (Dm.eq(input, old_desc) || !Dm.truthy(input))
                 {
-                    to_chat(user, span_notice(I18n.T("You decide against changing []'s description.", renamed_obj)));
+                    to_chat(user, span_notice(I18n.T(Tx.you_decide_against_changing_s_descriptio, renamed_obj)));
                     return;
                 }
                 await renamed_obj.AddComponent(typeof(datum_component_rename), renamed_obj.name, await renamed_obj.descformat(input, user));
-                to_chat(user, span_notice(I18n.T("You have successfully changed []'s description.", renamed_obj)));
+                to_chat(user, span_notice(I18n.T(Tx.you_have_successfully_changed_s_descript, renamed_obj)));
                 renamed_obj.update_appearance(UPDATE_DESC);
                 break;
             }
             case OPTION_RESET:
                 qdel(renamed_obj.GetComponent(typeof(datum_component_rename)));
-                to_chat(user, span_notice(I18n.T("You have successfully reset []'s name[]", renamed_obj, Dm.truthy(Dm.bitand(renamed_obj.obj_flags, RENAME_NO_DESC)) ? "." : I18n.T(" and description."))));
+                to_chat(user, span_notice(I18n.T(Tx.you_have_successfully_reset_s_name, renamed_obj, Dm.truthy(Dm.bitand(renamed_obj.obj_flags, RENAME_NO_DESC)) ? "." : I18n.T(Tx.and_description))));
                 await renamed_obj.rename_reset();
                 renamed_obj.update_appearance(Dm.bitor(UPDATE_NAME, UPDATE_DESC));
                 break;

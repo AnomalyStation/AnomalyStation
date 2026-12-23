@@ -1,0 +1,13 @@
+mod-capacity-remaining = <b>{ $a1 }%</b> mod capacity remaining.
+you-can-use-a-crowbar-to-remove = You can use a <b>crowbar</b> to remove all modules or <b>right-click</b> with an empty hand to remove a specific one.
+there-is-installed-using-capacity = There is \a { $a1 } installed, using <b>{ $a2 }%</b> capacity.
+you-pry-all-the-modifications-out = You pry all the modifications out.
+there-are-no-modifications-currently-ins = There are no modifications currently installed.
+youre-struck-by-a = You're struck by a { $a1 }!
+occupies-of-mod-capacity = Occupies <b>{ $a1 }%</b> of mod capacity.
+the-modkit-youre-trying-to-install-is = The modkit you're trying to install is only rated for minebot use.
+the-modkit-youre-trying-to-install-is-2 = The modkit you're trying to install is not rated for minebot use.
+the-modkit-youre-trying-to-install-would = The modkit you're trying to install would conflict with an already installed modkit. Remove existing modkits first.
+you-dont-have-room-remaining-needed-to = You don't have room(<b>{ $a1 }%</b> remaining, { $a2 }% needed) to install this modkit. Use a crowbar or right click with an empty hand to remove existing modkits.
+you-install-the-modkit = You install the modkit.
+choose-color = Choose Color

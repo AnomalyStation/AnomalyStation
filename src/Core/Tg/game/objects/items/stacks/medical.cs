@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_stacks_medical;
 
 namespace Anomaly.Core.Tg;
 
@@ -102,7 +103,7 @@ public partial class obj_item_stack_medical : obj_item_stack
         if (!Dm.truthy(try_heal_checks(patient, user, heal_zone)))
             return FALSE;
         SSblackbox.record_feedback("nested tally", "medical_item_used", 1, Dm.list(Dm.text("[]", Dm.truthy(auto_change_zone) ? "auto" : "manual"), Dm.text("[]", GetType())));
-        patient.balloon_alert(user, I18n.T("[] []...", apply_verb, parse_zone(heal_zone)));
+        patient.balloon_alert(user, I18n.T(Tx.text, apply_verb, parse_zone(heal_zone)));
         Waiting.Detach(try_heal(patient, user, heal_zone, FALSE, iscarbon(patient) && Dm.truthy(auto_change_zone) ? TRUE : FALSE)); // auto change is useless for non-carbons
         return TRUE;
     }
@@ -136,8 +137,8 @@ public partial class obj_item_stack_medical : obj_item_stack
         {
             if (!Dm.truthy(silent))
                 user.visible_message(
-                    span_notice(I18n.T("[] starts to apply [] on []self...", user, this, user.p_them())),
-                    span_notice(I18n.T("You begin applying [] on yourself...", this)),
+                    span_notice(I18n.T(Tx.starts_to_apply_on_self, user, this, user.p_them())),
+                    span_notice(I18n.T(Tx.you_begin_applying_on_yourself, this)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             if (!Dm.truthy(await do_after(
                 user,
@@ -154,8 +155,8 @@ public partial class obj_item_stack_medical : obj_item_stack
         {
             if (!Dm.truthy(silent))
                 user.visible_message(
-                    span_notice(I18n.T("[] starts to apply [] on [].", user, this, patient)),
-                    span_notice(I18n.T("You begin applying [] on []...", this, patient)),
+                    span_notice(I18n.T(Tx.starts_to_apply_on, user, this, patient)),
+                    span_notice(I18n.T(Tx.you_begin_applying_on, this, patient)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             if (!Dm.truthy(await do_after(
                 user,
@@ -172,8 +173,8 @@ public partial class obj_item_stack_medical : obj_item_stack
         {
             if (!Dm.truthy(silent))
                 user.visible_message(
-                    span_notice(I18n.T("[] applies [] on [].", user, this, patient)),
-                    span_notice(I18n.T("You apply [] on [].", this, patient)),
+                    span_notice(I18n.T(Tx.applies_on, user, this, patient)),
+                    span_notice(I18n.T(Tx.you_apply_on, this, patient)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         }
 
@@ -194,7 +195,7 @@ public partial class obj_item_stack_medical : obj_item_stack
         if (!Dm.truthy(await use(1)) || !Dm.truthy(repeating) || Dm.num(amount) <= 0)
         {
             atom alert_loc = QDELETED(this) ? user : this;
-            alert_loc.balloon_alert(user, Dm.truthy(repeating) ? I18n.T("all used up!") : I18n.T("treated []", parse_zone(healed_zone)));
+            alert_loc.balloon_alert(user, Dm.truthy(repeating) ? I18n.T(Tx.all_used_up) : I18n.T(Tx.treated, parse_zone(healed_zone)));
             play_heal_end_sound(patient);
             return;
         }
@@ -209,7 +210,7 @@ public partial class obj_item_stack_medical : obj_item_stack
         if (Dm.truthy(try_heal_checks(patient, user, preferred_target, silent: TRUE)))
         {
             if (!Dm.eq(preferred_target, healed_zone))
-                patient.balloon_alert(user, I18n.T("[] []...", apply_verb, parse_zone(preferred_target)));
+                patient.balloon_alert(user, I18n.T(Tx.text, apply_verb, parse_zone(preferred_target)));
             await try_heal(patient, user, preferred_target, TRUE, auto_change_zone, TRUE);
             return;
         }
@@ -218,7 +219,7 @@ public partial class obj_item_stack_medical : obj_item_stack
         if (!iscarbon(patient))
         {
             // behavior 0: non-carbons have no limbs so we can assume they are fully healed
-            patient.balloon_alert(user, I18n.T("fully treated"));
+            patient.balloon_alert(user, I18n.T(Tx.fully_treated));
         }
         else if (Dm.truthy(auto_change_zone))
         {
@@ -262,13 +263,13 @@ public partial class obj_item_stack_medical : obj_item_stack
 
         if (!Dm.truthy(Dm.length(other_affected_limbs)))
         {
-            patient.balloon_alert(user, I18n.T("fully treated"));
+            patient.balloon_alert(user, I18n.T(Tx.fully_treated));
             return;
         }
 
         object next_picked = Dm.@in(preferred_target, other_affected_limbs) ? preferred_target : other_affected_limbs[1];
         if (!Dm.eq(next_picked, last_zone))
-            patient.balloon_alert(user, I18n.T("[] []...", apply_verb, parse_zone(next_picked)));
+            patient.balloon_alert(user, I18n.T(Tx.text, apply_verb, parse_zone(next_picked)));
         await try_heal(patient, user, next_picked, silent: TRUE, auto_change_zone: TRUE, continuous: TRUE);
     }
 
@@ -277,13 +278,13 @@ public partial class obj_item_stack_medical : obj_item_stack
     {
         // PRIVATE_PROC(TRUE)
 
-        patient.balloon_alert(user, I18n.T("assessing injury..."));
+        patient.balloon_alert(user, I18n.T(Tx.assessing_injury));
         if (!Dm.truthy(await do_after(user, 1 * SECONDS, patient)))
             return;
         object new_zone = check_zone(user.zone_selected);
         if (!Dm.truthy(try_heal_checks(patient, user, new_zone)))
             return;
-        patient.balloon_alert(user, I18n.T("[] []...", apply_verb, parse_zone(new_zone)));
+        patient.balloon_alert(user, I18n.T(Tx.text, apply_verb, parse_zone(new_zone)));
         await try_heal(patient, user, new_zone, silent: TRUE, auto_change_zone: FALSE, continuous: TRUE);
     }
 
@@ -312,7 +313,7 @@ public partial class obj_item_stack_medical : obj_item_stack
         if (!Dm.truthy(works_on_dead) && Dm.eq(patient.stat, DEAD))
         {
             if (!Dm.truthy(silent))
-                patient.balloon_alert(user, I18n.T("[] dead!", patient.p_theyre()));
+                patient.balloon_alert(user, I18n.T(Tx.dead, patient.p_theyre()));
             return FALSE;
         }
 
@@ -323,13 +324,13 @@ public partial class obj_item_stack_medical : obj_item_stack
             if (affecting == null) //Missing limb?
             {
                 if (!Dm.truthy(silent))
-                    carbon_patient.balloon_alert(user, I18n.T("no []!", parse_zone(healed_zone)));
+                    carbon_patient.balloon_alert(user, I18n.T(Tx.no, parse_zone(healed_zone)));
                 return FALSE;
             }
             if (!Dm.truthy(IS_ORGANIC_LIMB(affecting))) //Limb must be organic to be healed - RR
             {
                 if (!Dm.truthy(silent))
-                    carbon_patient.balloon_alert(user, I18n.T("[] is not organic!", affecting.plaintext_zone));
+                    carbon_patient.balloon_alert(user, I18n.T(Tx.is_not_organic, affecting.plaintext_zone));
                 return FALSE;
             }
 
@@ -344,13 +345,13 @@ public partial class obj_item_stack_medical : obj_item_stack
                 if (!Dm.truthy(silent))
                 {
                     if (!brute_to_heal && Dm.truthy(stop_bleeding)) // no brute, no bleeding
-                        carbon_patient.balloon_alert(user, I18n.T("[] is not bleeding or bruised!", affecting.plaintext_zone));
+                        carbon_patient.balloon_alert(user, I18n.T(Tx.is_not_bleeding_or_bruised, affecting.plaintext_zone));
                     else if (!burn_to_heal && (Dm.truthy(flesh_regeneration) || Dm.truthy(sanitization)) && any_burn_wound != null) // no burns, existing burn wounds are treated
-                        carbon_patient.balloon_alert(user, I18n.T("[] is fully treated, give it time!", affecting.plaintext_zone));
+                        carbon_patient.balloon_alert(user, I18n.T(Tx.is_fully_treated_give_it_time, affecting.plaintext_zone));
                     else if (!Dm.truthy(affecting.brute_dam) && !Dm.truthy(affecting.burn_dam)) // not hurt at all
-                        carbon_patient.balloon_alert(user, I18n.T("[] is not hurt!", affecting.plaintext_zone));
+                        carbon_patient.balloon_alert(user, I18n.T(Tx.is_not_hurt, affecting.plaintext_zone));
                     else // probably hurt in some way but we are not the right item for this
-                        carbon_patient.balloon_alert(user, I18n.T("can't heal [] with []!", affecting.plaintext_zone, name));
+                        carbon_patient.balloon_alert(user, I18n.T(Tx.cant_heal_with, affecting.plaintext_zone, name));
                 }
                 return FALSE;
             }
@@ -362,19 +363,19 @@ public partial class obj_item_stack_medical : obj_item_stack
             if (!Dm.truthy(heal_brute)) // only brute can heal
             {
                 if (!Dm.truthy(silent))
-                    patient.balloon_alert(user, I18n.T("can't heal with []!", name));
+                    patient.balloon_alert(user, I18n.T(Tx.cant_heal_with_2, name));
                 return FALSE;
             }
             if (!Dm.truthy(Dm.bitand(patient.mob_biotypes, MOB_ORGANIC)))
             {
                 if (!Dm.truthy(silent))
-                    patient.balloon_alert(user, I18n.T("no organic tissue!"));
+                    patient.balloon_alert(user, I18n.T(Tx.no_organic_tissue));
                 return FALSE;
             }
             if (Dm.eq(patient.health, patient.maxHealth))
             {
                 if (!Dm.truthy(silent))
-                    patient.balloon_alert(user, I18n.T("not hurt!"));
+                    patient.balloon_alert(user, I18n.T(Tx.not_hurt));
                 return FALSE;
             }
             return TRUE;
@@ -391,8 +392,8 @@ public partial class obj_item_stack_medical : obj_item_stack
     {
         obj_item_bodypart affecting = patient.get_bodypart((string)healed_zone) as obj_item_bodypart;
         user.visible_message(
-            span_green(I18n.T("[] applies [] on []'s [].", user, this, patient, affecting.plaintext_zone)),
-            span_green(I18n.T("You apply [] on []'s [].", this, patient, affecting.plaintext_zone)),
+            span_green(I18n.T(Tx.applies_on_s, user, this, patient, affecting.plaintext_zone)),
+            span_green(I18n.T(Tx.you_apply_on_s, this, patient, affecting.plaintext_zone)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         float previous_damage = Dm.num(affecting.get_damage());
         if (Dm.truthy(await affecting.heal_damage(heal_brute, heal_burn)))
@@ -431,8 +432,8 @@ public partial class obj_item_stack_medical : obj_item_stack
     {
         await patient.adjust_brute_loss(-1 * (Dm.num(heal_brute) * Dm.num(patient.maxHealth) / 100));
         user.visible_message(
-            span_green(I18n.T("[] applies [] on [].", user, this, patient)),
-            span_green(I18n.T("You apply [] on [].", this, patient)),
+            span_green(I18n.T(Tx.applies_on, user, this, patient)),
+            span_green(I18n.T(Tx.you_apply_on, this, patient)),
             visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         return TRUE;
     }
@@ -492,7 +493,7 @@ public partial class obj_item_stack_medical_wrap : obj_item_stack_medical
         if (!can_gauze)
         {
             if (!surgery_prepped)
-                patient.balloon_alert(user, Dm.truthy(LAZYLEN(limb.wounds)) ? I18n.T("can't gauze!") : I18n.T("no wounds!"));
+                patient.balloon_alert(user, Dm.truthy(LAZYLEN(limb.wounds)) ? I18n.T(Tx.cant_gauze) : I18n.T(Tx.no_wounds));
             dot = Dm.bitor(dot, LIMB_APPLICABLE_BLOCK_APPLICATION);
             return dot;
         }
@@ -501,7 +502,7 @@ public partial class obj_item_stack_medical_wrap : obj_item_stack_medical
         if (current_gauze != null && (Dm.num(current_gauze.absorption_capacity) * 1.2f > Dm.num(absorption_capacity))) // ignore if our new wrap is < 20% better than the current one, so someone doesn't bandage it 5 times in a row
         {
             if (!surgery_prepped)
-                patient.balloon_alert(user, Dm.pick(I18n.T("already bandaged!"), I18n.T("bandage is clean!"))); // good enough
+                patient.balloon_alert(user, Dm.pick(I18n.T(Tx.already_bandaged), I18n.T(Tx.bandage_is_clean))); // good enough
             dot = Dm.bitor(dot, LIMB_APPLICABLE_BLOCK_APPLICATION);
             return dot;
         }
@@ -534,26 +535,26 @@ public partial class obj_item_stack_medical_wrap : obj_item_stack_medical
                 treatment_delay *= 0.5f;
                 if (user == patient)
                     user.visible_message(
-                        span_warning(I18n.T("[] begins expertly wrapping the wounds on []'s [] with []...", user, user.p_their(), limb.plaintext_zone, this)),
-                        span_warning(I18n.T("You begin quickly wrapping the wounds on your [] with [], keeping the holo-image indications in mind...", limb.plaintext_zone, this)),
+                        span_warning(I18n.T(Tx.begins_expertly_wrapping_the_wounds_on_s, user, user.p_their(), limb.plaintext_zone, this)),
+                        span_warning(I18n.T(Tx.you_begin_quickly_wrapping_the_wounds_on, limb.plaintext_zone, this)),
                         visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
                 else
                     user.visible_message(
-                        span_warning(I18n.T("[] begins expertly wrapping the wounds on []'s [] with []...", user, patient, limb.plaintext_zone, this)),
-                        span_warning(I18n.T("You begin quickly wrapping the wounds on []'s [] with [], keeping the holo-image indications in mind...", patient, limb.plaintext_zone, this)),
+                        span_warning(I18n.T(Tx.begins_expertly_wrapping_the_wounds_on_s, user, patient, limb.plaintext_zone, this)),
+                        span_warning(I18n.T(Tx.you_begin_quickly_wrapping_the_wounds_on_2, patient, limb.plaintext_zone, this)),
                         visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             }
             else
             {
                 if (user == patient)
                     user.visible_message(
-                        span_warning(I18n.T("[] begins wrapping the wounds on [] [] with []...", user, user.p_their(), limb.plaintext_zone, this)),
-                        span_warning(I18n.T("You begin wrapping the wounds on your [] with []...", limb.plaintext_zone, this)),
+                        span_warning(I18n.T(Tx.begins_wrapping_the_wounds_on_with, user, user.p_their(), limb.plaintext_zone, this)),
+                        span_warning(I18n.T(Tx.you_begin_wrapping_the_wounds_on_your, limb.plaintext_zone, this)),
                         visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
                 else
                     user.visible_message(
-                        span_warning(I18n.T("[] begins wrapping the wounds on []'s [] with []...", user, patient, limb.plaintext_zone, this)),
-                        span_warning(I18n.T("You begin wrapping the wounds on []'s [] with []...", patient, limb.plaintext_zone, this)),
+                        span_warning(I18n.T(Tx.begins_wrapping_the_wounds_on_s_with, user, patient, limb.plaintext_zone, this)),
+                        span_warning(I18n.T(Tx.you_begin_wrapping_the_wounds_on_s, patient, limb.plaintext_zone, this)),
                         visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             }
         }
@@ -562,13 +563,13 @@ public partial class obj_item_stack_medical_wrap : obj_item_stack_medical
             treatment_delay *= 1.25f;
             if (user == patient)
                 user.visible_message(
-                    span_notice(I18n.T("[] begins to wrap []'s [] with []...", user, patient, limb.plaintext_zone, this)),
-                    span_notice(I18n.T("You begin to wrap your [] with []...", limb.plaintext_zone, this)),
+                    span_notice(I18n.T(Tx.begins_to_wrap_s_with, user, patient, limb.plaintext_zone, this)),
+                    span_notice(I18n.T(Tx.you_begin_to_wrap_your_with, limb.plaintext_zone, this)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             else
                 user.visible_message(
-                    span_notice(I18n.T("[] begins to wrap []'s [] with []...", user, patient, limb.plaintext_zone, this)),
-                    span_notice(I18n.T("You begin to wrap []'s [] with []...", patient, limb.plaintext_zone, this)),
+                    span_notice(I18n.T(Tx.begins_to_wrap_s_with, user, patient, limb.plaintext_zone, this)),
+                    span_notice(I18n.T(Tx.you_begin_to_wrap_s_with, patient, limb.plaintext_zone, this)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         }
 
@@ -604,31 +605,31 @@ public partial class obj_item_stack_medical_wrap : obj_item_stack_medical
             }
         }
 
-        patient.balloon_alert(user, I18n.T("wrapped []", limb.plaintext_zone));
+        patient.balloon_alert(user, I18n.T(Tx.wrapped, limb.plaintext_zone));
         if (any_wound)
         {
             if (user == patient)
                 user.visible_message(
-                    span_green(I18n.T("[] applies [] to []'s [].", user, this, user.p_their(), limb.plaintext_zone)),
-                    span_green(I18n.T("You bandage the wounds on your [].", limb.plaintext_zone)),
+                    span_green(I18n.T(Tx.applies_to_s, user, this, user.p_their(), limb.plaintext_zone)),
+                    span_green(I18n.T(Tx.you_bandage_the_wounds_on_your, limb.plaintext_zone)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             else
                 user.visible_message(
-                    span_green(I18n.T("[] applies [] to []'s [].", user, this, patient, limb.plaintext_zone)),
-                    span_green(I18n.T("You bandage the wounds on []'s [].", patient, limb.plaintext_zone)),
+                    span_green(I18n.T(Tx.applies_to_s, user, this, patient, limb.plaintext_zone)),
+                    span_green(I18n.T(Tx.you_bandage_the_wounds_on_s, patient, limb.plaintext_zone)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         }
         else
         {
             if (user == patient)
                 user.visible_message(
-                    span_notice(I18n.T("[] applies [] to []'s [].", user, this, user.p_their(), limb.plaintext_zone)),
-                    span_notice(I18n.T("You wrap your [] with [].", limb.plaintext_zone, this)),
+                    span_notice(I18n.T(Tx.applies_to_s, user, this, user.p_their(), limb.plaintext_zone)),
+                    span_notice(I18n.T(Tx.you_wrap_your_with, limb.plaintext_zone, this)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
             else
                 user.visible_message(
-                    span_notice(I18n.T("[] applies [] to []'s [].", user, this, patient, limb.plaintext_zone)),
-                    span_notice(I18n.T("You wrap []'s [] with [].", patient, limb.plaintext_zone, this)),
+                    span_notice(I18n.T(Tx.applies_to_s, user, this, patient, limb.plaintext_zone)),
+                    span_notice(I18n.T(Tx.you_wrap_s_with, patient, limb.plaintext_zone, this)),
                     visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
         }
 
@@ -687,11 +688,11 @@ public partial class obj_item_stack_medical_wrap_gauze : obj_item_stack_medical_
 
         string initial_name = (string)Dm.initial(this, (obj_item_stack_medical_wrap_gauze g) => g.name);
         if (Dm.num(absorption_capacity) <= 0)
-            name = I18n.T("used []", initial_name);
+            name = I18n.T(Tx.used, initial_name);
         else if (Dm.num(absorption_capacity) <= base_cap * 0.2f)
-            name = I18n.T("dirty []", initial_name);
+            name = I18n.T(Tx.dirty, initial_name);
         else if (Dm.num(absorption_capacity) <= base_cap * 0.8f)
-            name = I18n.T("worn []", initial_name);
+            name = I18n.T(Tx.worn, initial_name);
         else
             name = initial_name;
         return dot;
@@ -735,17 +736,17 @@ public partial class obj_item_stack_medical_wrap_gauze : obj_item_stack_medical_
         {
             if (Dm.num(get_amount()) < 2)
             {
-                balloon_alert(user, I18n.T("not enough gauze!"));
+                balloon_alert(user, I18n.T(Tx.not_enough_gauze));
                 return ITEM_INTERACT_BLOCKING;
             }
             Dm.@new<obj_item_stack_sheet_cloth>(tool.drop_location());
             if (Dm.truthy(await IsReachableBy(user)))
-                user.visible_message(span_notice(I18n.T("[] cuts [] into pieces of cloth with [].", user, this, tool)),
-                    span_notice(I18n.T("You cut [] into pieces of cloth with [].", this, tool)),
-                    span_hear(I18n.T("You hear cutting.")));
+                user.visible_message(span_notice(I18n.T(Tx.cuts_into_pieces_of_cloth_with, user, this, tool)),
+                    span_notice(I18n.T(Tx.you_cut_into_pieces_of_cloth_with, this, tool)),
+                    span_hear(I18n.T(Tx.you_hear_cutting)));
             else //telekinesis
-                visible_message(span_notice(I18n.T("[] cuts [] into pieces of cloth.", tool, this)),
-                    blind_message: span_hear(I18n.T("You hear cutting.")));
+                visible_message(span_notice(I18n.T(Tx.cuts_into_pieces_of_cloth, tool, this)),
+                    blind_message: span_hear(I18n.T(Tx.you_hear_cutting)));
             await use(Dm.num(absorption_capacity) <= Dm.num(Dm.initial(this, (obj_item_stack_medical_wrap_gauze g) => g.absorption_capacity)) * 0.5f ? 1 : 2);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -756,7 +757,7 @@ public partial class obj_item_stack_medical_wrap_gauze : obj_item_stack_medical_
     // tg: code/game/objects/items/stacks/medical.dm:662
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins tightening [] around [] neck! It looks like [] forgot how to use medical supplies!", user, this, user.p_their(), user.p_they())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_tightening_around_neck_it_looks_l, user, this, user.p_their(), user.p_they())));
         return OXYLOSS;
     }
 }
@@ -776,7 +777,7 @@ public partial class obj_item_stack_medical_bruise_pack : obj_item_stack_medical
     // tg: code/game/objects/items/stacks/medical.dm:391
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is bludgeoning []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_bludgeoning_self_with_it_looks_like, user, user.p_them(), this, user.p_theyre())));
         return BRUTELOSS;
     }
 }
@@ -813,7 +814,7 @@ public partial class obj_item_stack_medical_ointment : obj_item_stack_medical
     // tg: code/game/objects/items/stacks/medical.dm:746
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] is squeezing [] into [] mouth! []n't [] know that stuff is toxic?", user, this, user.p_their(), capitalize(user.p_do()), user.p_they())));
+        user.visible_message(span_suicide(I18n.T(Tx.is_squeezing_into_mouth_nt_know_that, user, this, user.p_their(), capitalize(user.p_do()), user.p_they())));
         return TOXLOSS;
     }
 }
@@ -856,7 +857,7 @@ public partial class obj_item_stack_medical_mesh : obj_item_stack_medical
         if (!Dm.truthy(is_open))
         {
             if (!Dm.truthy(silent))
-                balloon_alert(user, I18n.T("open it first!"));
+                balloon_alert(user, I18n.T(Tx.open_it_first));
             return FALSE;
         }
         return base.try_heal_checks(patient, user, healed_zone, silent);
@@ -867,7 +868,7 @@ public partial class obj_item_stack_medical_mesh : obj_item_stack_medical
     {
         if (!Dm.truthy(is_open))
         {
-            balloon_alert(user, I18n.T("open it first!"));
+            balloon_alert(user, I18n.T(Tx.open_it_first));
             return CLICK_ACTION_BLOCKING;
         }
         return CLICK_ACTION_SUCCESS;
@@ -878,7 +879,7 @@ public partial class obj_item_stack_medical_mesh : obj_item_stack_medical
     {
         if (!Dm.truthy(is_open) && user.get_inactive_held_item() == this)
         {
-            balloon_alert(user, I18n.T("open it first!"));
+            balloon_alert(user, I18n.T(Tx.open_it_first));
             return null;
         }
         return await base.attack_hand(user, modifiers, __extra);
@@ -890,7 +891,7 @@ public partial class obj_item_stack_medical_mesh : obj_item_stack_medical
         if (!Dm.truthy(is_open))
         {
             is_open = TRUE;
-            balloon_alert(user, I18n.T("opened"));
+            balloon_alert(user, I18n.T(Tx.opened));
             update_appearance();
             playsound(this, Dm.resource("sound/items/poster/poster_ripped.ogg"), 20, TRUE);
             return null;
@@ -956,7 +957,7 @@ public partial class obj_item_stack_medical_bone_gel : obj_item_stack_medical
     [DmParams("patient", "user")]
     public override async DmTask<object> attack__proc(mob_living target_mob = null, mob_living user = null, DmList modifiers = null, object attack_modifiers = null, params object[] __extra)
     {
-        target_mob.balloon_alert(user, I18n.T("no fractures!"));
+        target_mob.balloon_alert(user, I18n.T(Tx.no_fractures));
         return null;
     }
 
@@ -966,10 +967,10 @@ public partial class obj_item_stack_medical_bone_gel : obj_item_stack_medical
         if (!iscarbon(user))
             return null;
         mob_living_carbon patient = user as mob_living_carbon;
-        patient.visible_message(span_suicide(I18n.T("[] is squirting all of [] into [] mouth! That's not proper procedure! It looks like [] trying to commit suicide!", patient, this, patient.p_their(), patient.p_theyre())));
+        patient.visible_message(span_suicide(I18n.T(Tx.is_squirting_all_of_into_mouth_thats, patient, this, patient.p_their(), patient.p_theyre())));
         if (!Dm.truthy(await do_after(patient, 2 * SECONDS)))
         {
-            patient.visible_message(span_suicide(I18n.T("[] screws up like an idiot and still dies anyway!", patient)));
+            patient.visible_message(span_suicide(I18n.T(Tx.screws_up_like_an_idiot_and_still, patient)));
             return BRUTELOSS;
         }
 

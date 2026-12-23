@@ -1,0 +1,14 @@
+detaching = detaching...
+connected-to = connected to { $a1 }
+no-connectable-machines-nearby = no connectable machines nearby!
+disconnecting = disconnecting...
+disconnected-from = disconnected from { $a1 }
+the-display-is-currently-not-connected-t = The display is currently not connected to anything. Use a { $a1 } to connect it to a neighboring machine.
+multitool = multitool
+the-display-is-flickering-erratically = The display is flickering erratically!
+you-are-too-far-away-to-read = <i>You are too far away to read the display.</i>
+you-try-to-comprehend-the-display-but = You try to comprehend the display, but it's too complex for you to understand.
+lets-out-a-droning-beep = lets out a droning beep.
+lets-out-an-alternating-beep = lets out an alternating beep.
+lets-out-a-high-pitch-beep = lets out a high pitch beep.
+lets-out-a-beep = lets out a beep.

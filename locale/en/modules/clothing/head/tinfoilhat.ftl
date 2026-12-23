@@ -1,0 +1,13 @@
+as-you-don-the-foiled-hat-an = As you don the foiled hat, an entire world of conspiracy theories and seemingly insane ideas suddenly rush into your mind. What you once thought unbelievable suddenly seems.. undeniable. Everything is connected and nothing happens just by accident. You know too much and now they're out to get you.{" "}
+why-would-you-want-to-take-this = Why would you want to take this off? Do you want them to get into your mind?!
+crumples-slightly-something-is-trying-to = { $a1 } crumples slightly. Something is trying to get inside your mind!
+scorched-tinfoil-hat = scorched tinfoil hat
+a-badly-warped-up-hat-quite-unlikely = A badly warped up hat. Quite unlikely this will still work against any of the fictional or real dangers it used to.
+your-zealous-conspirationism-rapidly-dis = Your zealous conspirationism rapidly dissipates as the donned hat warps up into a ruined mess. All those theories starting to sound like nothing but a ridicolous fanfare.
+gets-a-crazed-look-in-eyes-witnessed = { $a1 } gets a crazed look in { $a2 } eyes! { $a3 } { $a4 } witnessed the truth, and try to commit suicide!
+theyre-hiding-cameras-in-the-ceilings-th = ;THEY'RE HIDING CAMERAS IN THE CEILINGS! THEY WITNESS EVERYTHING WE DO!!
+how-can-i-live-in-a-world = ;HOW CAN I LIVE IN A WORLD WHERE MY FATE AND EXISTENCE IS DECIDED BY A GROUP OF INDIVIDUALS?!!
+theyre-toying-with-all-of-your-minds = ;THEY'RE TOYING WITH ALL OF YOUR MINDS AND TREATING YOU AS EXPERIMENTS!!
+they-hire-assistants-without-doing-backg = ;THEY HIRE ASSISTANTS WITHOUT DOING BACKGROUND CHECKS!!
+we-live-in-a-zoo-and-we = ;WE LIVE IN A ZOO AND WE ARE THE ONES BEING OBSERVED!!
+we-repeat-our-lives-daily-without-furthe = ;WE REPEAT OUR LIVES DAILY WITHOUT FURTHER QUESTIONS!!

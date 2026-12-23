@@ -1,0 +1,11 @@
+you-begin-to-sever-s = You begin to sever { $a1 }'s { $a2 }...
+begins-to-sever-s = { $a1 } begins to sever { $a2 }'s { $a3 }.
+begins-to-sever-s-with = { $a1 } begins to sever { $a2 }'s { $a3 } with { $a4 }.
+you-feel-a-gruesome-pain-in-your = You feel a gruesome pain in your { $a1 }'s joint!
+you-successfully-amputate-s = You successfully amputate { $a1 }'s { $a2 }!
+successfully-amputates-s = { $a1 } successfully amputates { $a2 }'s { $a3 }!
+finishes-severing-s = { $a1 } finishes severing { $a2 }'s { $a3 }.
+you-can-no-longer-feel-your = You can no longer feel your { $a1 }!
+if-operating-on-the-head-the-bone = if operating on the head, the bone MUST be sawed
+otherwise-the-state-of-the-bone-doesnt = otherwise, the state of the bone doesn't matter
+the-limb-must-be-wooden = the limb must be wooden

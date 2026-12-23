@@ -1,0 +1,6 @@
+is-very-rusty-you-could-probably-burn = { $a1 } is very rusty, you could probably <i>burn</i> or <i>scrape</i> it off, hell maybe even pour some <i>space cola</i> on it to remove the rust.
+burning-off-rust = burning off rust...
+burned-off-rust = burned off rust
+scraping-off-rust = scraping off rust...
+scraped-off-rust = scraped off rust
+floor-too-rusted = floor too rusted!

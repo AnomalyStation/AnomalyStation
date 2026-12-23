@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_components_list_filter;
 
 namespace Anomaly.Core.Tg;
 
@@ -76,7 +77,7 @@ public partial class obj_item_circuit_component_filter_list : obj_item_circuit_c
             DmList result = SScircuit_component.execute_instant_run() as DmList;
             if (!Dm.truthy(result))
             {
-                balloon_alert_to_viewers(I18n.T("[] starts to overheat!", this));
+                balloon_alert_to_viewers(I18n.T(Tx.starts_to_overheat, this));
                 on_failed.set_output(COMPONENT_SIGNAL);
                 return null;
             }

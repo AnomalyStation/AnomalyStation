@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_spells_spell_types_aoe_spell_repulse;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,7 +37,7 @@ public partial class datum_action_cooldown_spell_aoe_repulse : datum_action_cool
         if (cast_on.loc is obj_structure_closet open_closet)
         {
             await open_closet.open(force: TRUE);
-            open_closet.visible_message(span_warning(I18n.T("[] suddenly flies open!", open_closet)));
+            open_closet.visible_message(span_warning(I18n.T(Tx.suddenly_flies_open, open_closet)));
         }
 
         return await base.cast(cast_on);
@@ -77,7 +78,7 @@ public partial class datum_action_cooldown_spell_aoe_repulse : datum_action_cool
             {
                 await victim_living.Paralyze(10 * SECONDS);
                 await victim_living.adjust_brute_loss(5);
-                to_chat(victim, span_userdanger(I18n.T("You're slammed into the floor by []!", caster)));
+                to_chat(victim, span_userdanger(I18n.T(Tx.youre_slammed_into_the_floor_by, caster)));
             }
         }
         else
@@ -91,7 +92,7 @@ public partial class datum_action_cooldown_spell_aoe_repulse : datum_action_cool
             if (victim is mob_living victim_living)
             {
                 await victim_living.Paralyze(4 * SECONDS);
-                to_chat(victim, span_userdanger(I18n.T("You're thrown back by []!", caster)));
+                to_chat(victim, span_userdanger(I18n.T(Tx.youre_thrown_back_by, caster)));
             }
 
             // So stuff gets tossed around at the same time.

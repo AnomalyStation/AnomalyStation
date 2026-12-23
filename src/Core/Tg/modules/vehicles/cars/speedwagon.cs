@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_vehicles_cars_speedwagon;
 
 namespace Anomaly.Core.Tg;
 
@@ -39,7 +40,7 @@ public partial class obj_vehicle_sealed_car_speedwagon : obj_vehicle_sealed_car
                 atom_movable flying_debris = (atom_movable)bumped;
                 Waiting.Detach(flying_debris.throw_at(get_edge_target_turf(bumped, Dm.num(dir)) as atom, 4, 3));
             }
-            visible_message(span_danger(I18n.T("[] crashes into []!", this, bumped)));
+            visible_message(span_danger(I18n.T(Tx.crashes_into, this, bumped)));
             playsound(this, Dm.resource("sound/effects/bang.ogg"), 50, TRUE);
         }
         if (!ishuman(bumped))
@@ -51,7 +52,7 @@ public partial class obj_vehicle_sealed_car_speedwagon : obj_vehicle_sealed_car
         if (!Dm.truthy(crash_all))
         {
             Waiting.Detach(rammed.throw_at(get_edge_target_turf(bumped, Dm.num(dir)) as atom, 4, 3));
-            visible_message(span_danger(I18n.T("[] crashes into []!", this, rammed)));
+            visible_message(span_danger(I18n.T(Tx.crashes_into, this, rammed)));
             playsound(this, Dm.resource("sound/effects/bang.ogg"), 50, TRUE);
         }
         return dot;

@@ -9,6 +9,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_heretic_items_crimson_cleaver;
 
 namespace Anomaly.Core.Tg;
 
@@ -21,7 +22,7 @@ public partial class obj_item_knife_butcher_heretic : obj_item_knife_butcher
         object dot = base.Initialize(mapload, __extra);
         add_lifesteal_filter();
         if (!Dm.truthy(boomerang_examine))
-            boomerang_examine = span_mansus(I18n.T("[]'s blade is curved so subtly, that it may return to your hand when thrown...", this));
+            boomerang_examine = span_mansus(I18n.T(Tx.s_blade_is_curved_so_subtly_that, this));
         Waiting.NoSleep(AddComponent(typeof(datum_component_boomerang), boomerange_range, FALSE, boomerang_examine));
         return dot;
     }
@@ -95,9 +96,9 @@ public partial class obj_item_knife_butcher_heretic : obj_item_knife_butcher
             if (coeff < 1)
             {
                 if (IS_HERETIC_OR_MONSTER(user))
-                    to_chat(user, span_warning(I18n.T("You fail to unleash the energies within [] - something is suppressing it!", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.you_fail_to_unleash_the_energies_within, this)));
                 else
-                    to_chat(user, span_warning(I18n.T("Some evil energy attempts to escape from [], but you suppress it!", this)));
+                    to_chat(user, span_warning(I18n.T(Tx.some_evil_energy_attempts_to_escape_from, this)));
             }
             return;
         }
@@ -106,9 +107,9 @@ public partial class obj_item_knife_butcher_heretic : obj_item_knife_butcher
         {
             start_lifesteal_cd(8 * SECONDS);
             if (IS_HERETIC_OR_MONSTER(user))
-                to_chat(user, span_warning(I18n.T("Your attempt to siphon the life force of [] is resisted!", target)));
+                to_chat(user, span_warning(I18n.T(Tx.your_attempt_to_siphon_the_life_force, target)));
             else
-                to_chat(user, span_warning(I18n.T("Some evil energy attempts to flow into [], but they resist it!", target)));
+                to_chat(user, span_warning(I18n.T(Tx.some_evil_energy_attempts_to_flow_into, target)));
             return;
         }
 
@@ -116,7 +117,7 @@ public partial class obj_item_knife_butcher_heretic : obj_item_knife_butcher
         await user.adjust_nutrition(0.75f * coeff * amt);
         await target.transfer_blood_to(user, coeff * amt, ignore_low_blood: TRUE, ignore_incompatibility: TRUE, transfer_viruses: FALSE);
         await target.adjust_nutrition(-0.75f * coeff * amt);
-        to_chat(target, span_warning(I18n.T("You feel your life force drain away...")));
+        to_chat(target, span_warning(I18n.T(Tx.you_feel_your_life_force_drain_away)));
         Dm.@new(typeof(obj_effect_temp_visual_cleave), get_turf(target));
 
         foreach (datum_wound active_wound in Dm.each<datum_wound>((user as mob_living_carbon)?.all_wounds))
@@ -287,15 +288,15 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
         switch (curse_level)
         {
             case 2:
-                to_chat(owner, span_mansus(I18n.T("You feel pleased that the cleaver has returned to your hand.")));
+                to_chat(owner, span_mansus(I18n.T(Tx.you_feel_pleased_that_the_cleaver_has)));
                 Waiting.NoSleep(owner.add_mood_event(Dm.text("[]_lost", id), typeof(datum_mood_event_crimson_curse_reunited_low)));
                 break;
             case 3:
-                to_chat(owner, span_hypnophrase(I18n.T("The cleaver is back! Time to get to work!")));
+                to_chat(owner, span_hypnophrase(I18n.T(Tx.the_cleaver_is_back_time_to_get)));
                 Waiting.NoSleep(owner.add_mood_event(Dm.text("[]_lost", id), typeof(datum_mood_event_crimson_curse_reunited_medium)));
                 break;
             case 4:
-                to_chat(owner, span_hypnophrase(I18n.T("YES! THERE IS STILL BLOOD TO BE SPILT!")));
+                to_chat(owner, span_hypnophrase(I18n.T(Tx.yes_there_is_still_blood_to_be)));
                 Waiting.NoSleep(owner.add_mood_event(Dm.text("[]_lost", id), typeof(datum_mood_event_crimson_curse_reunited_severe)));
                 break;
         }
@@ -317,15 +318,15 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
         switch (curse_level)
         {
             case 2:
-                to_chat(owner, span_mansus(I18n.T("You feel reluctant to part with the cleaver.")));
+                to_chat(owner, span_mansus(I18n.T(Tx.you_feel_reluctant_to_part_with_the)));
                 Waiting.NoSleep(owner.add_mood_event(Dm.text("[]_lost", id), typeof(datum_mood_event_crimson_curse_separated_low)));
                 break;
             case 3:
-                to_chat(owner, span_hypnophrase(I18n.T("No! The cleaver! How will I satiate myself now?!")));
+                to_chat(owner, span_hypnophrase(I18n.T(Tx.no_the_cleaver_how_will_i_satiate)));
                 Waiting.NoSleep(owner.add_mood_event(Dm.text("[]_lost", id), typeof(datum_mood_event_crimson_curse_separated_medium)));
                 break;
             case 4:
-                to_chat(owner, span_hypnophrase(I18n.T("MY TOOL! MY WEAPON! IT HAS BEEN WRESTED FROM ME! I MUST HAVE IT BACK!")));
+                to_chat(owner, span_hypnophrase(I18n.T(Tx.my_tool_my_weapon_it_has_been)));
                 Waiting.NoSleep(owner.add_mood_event(Dm.text("[]_lost", id), typeof(datum_mood_event_crimson_curse_separated_severe)));
                 break;
         }
@@ -340,7 +341,7 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
         {
             // it's clearly mind based, and it's clearly magical, and it's clearly unholy. so everything fits
             if (Dm.truthy(owner.can_block_magic(ALL_MAGIC_RESISTANCE, charge_cost: SPT_PROB(50, seconds_between_ticks) ? 1 : 0)))
-                to_chat(owner, span_notice(I18n.T("The cleaver thrums ominously.")));
+                to_chat(owner, span_notice(I18n.T(Tx.the_cleaver_thrums_ominously)));
             else
             {
                 curse_timer += spt;
@@ -361,7 +362,7 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
             if (curse_level < 1)
             {
                 curse_level = 1;
-                to_chat(owner, span_mansus(I18n.T("The cleaver sits firmly in your hand. It feels unnaturally well balanced - it would be a joy to swing.")));
+                to_chat(owner, span_mansus(I18n.T(Tx.the_cleaver_sits_firmly_in_your_hand)));
                 await owner.add_mood_event(id, typeof(datum_mood_event_crimson_curse_low));
                 return null;
             }
@@ -371,7 +372,7 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
             if (curse_level == 1)
             {
                 curse_level = 0;
-                to_chat(owner, span_mansus(I18n.T("Your mind clears. The cleaver still sits in your hand. It unsettles you.")));
+                to_chat(owner, span_mansus(I18n.T(Tx.your_mind_clears_the_cleaver_still_sits)));
                 owner.clear_mood_event(id);
                 return null;
             }
@@ -382,7 +383,7 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
             if (curse_level < 2)
             {
                 curse_level = 2;
-                to_chat(owner, span_mansus(I18n.T("The cleaver starts to feel heavy in your hand. You feel like bringing it down. Hard.")));
+                to_chat(owner, span_mansus(I18n.T(Tx.the_cleaver_starts_to_feel_heavy_in)));
                 await owner.add_mood_event(id, typeof(datum_mood_event_crimson_curse_medium));
                 return null;
             }
@@ -392,7 +393,7 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
             if (curse_level == 2)
             {
                 curse_level = 1;
-                to_chat(owner, span_mansus(I18n.T("The cleaver starts to slip from your hand. Your grip is no longer as sure as it was.")));
+                to_chat(owner, span_mansus(I18n.T(Tx.the_cleaver_starts_to_slip_from_your)));
                 owner.clear_mood_event(id);
                 return null;
             }
@@ -403,7 +404,7 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
             if (curse_level < 3)
             {
                 curse_level = 3;
-                to_chat(owner, span_mansus(I18n.T("The cleaver was made to spill blood and cleave flesh. You grip it with all your life, compelled to fulfill its purpose.")));
+                to_chat(owner, span_mansus(I18n.T(Tx.the_cleaver_was_made_to_spill_blood)));
                 await owner.add_mood_event(id, typeof(datum_mood_event_crimson_curse_severe));
                 // tg adds the no-drop trait to the curse itself here, not to the cleaver (crimson_cleaver.dm:294); the cleaver is
                 // clamped when it is next equipped (on_equipped_item)
@@ -425,10 +426,10 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
                 if (prob(33))
                 {
                     to_chat(owner, span_notice(Dm.str(pick(
-                        I18n.T("The cleaver yearns to cut."),
-                        I18n.T("The hunger pangs are back..."),
-                        I18n.T("You can't stop thinking about meat..."),
-                        I18n.T("You hunger for flesh.")))));
+                        I18n.T(Tx.the_cleaver_yearns_to_cut),
+                        I18n.T(Tx.the_hunger_pangs_are_back),
+                        I18n.T(Tx.you_cant_stop_thinking_about_meat),
+                        I18n.T(Tx.you_hunger_for_flesh)))));
                 }
             }
             if (SPT_PROB(10, seconds_between_ticks))
@@ -446,7 +447,7 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
             if (curse_level == 3)
             {
                 curse_level = 2;
-                to_chat(owner, span_mansus(I18n.T("The cleaver's compulsions fade. Your fingers unclench from the hilt.")));
+                to_chat(owner, span_mansus(I18n.T(Tx.the_cleavers_compulsions_fade_your_finge)));
                 owner.clear_mood_event(id);
                 foreach (obj_item_knife_butcher_heretic cleaver in Dm.each<obj_item_knife_butcher_heretic>(owner.contents))
                     REMOVE_TRAIT(this, TRAIT_NODROP, TRAIT_STATUS_EFFECT(id));
@@ -465,8 +466,8 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
             if (curse_level < 4)
             {
                 curse_level = 4;
-                to_chat(owner, span_mansus(I18n.T("The cleaver is an extension of you. It is a tool to rend flesh from bone. You are a tool to rend flesh from bone.")));
-                to_chat(owner, span_hypnophrase(I18n.T("Swing it. Swing it now.")));
+                to_chat(owner, span_mansus(I18n.T(Tx.the_cleaver_is_an_extension_of_you)));
+                to_chat(owner, span_hypnophrase(I18n.T(Tx.swing_it_swing_it_now)));
                 await owner.add_mood_event(id, typeof(datum_mood_event_crimson_curse_extreme));
                 await owner.apply_status_effect(typeof(datum_status_effect_forced_combat), INFINITY);
                 curse_timer += 20; // medium buffer
@@ -478,7 +479,7 @@ public partial class datum_status_effect_crimson_cleaver_curse : datum_status_ef
             if (curse_level == 4)
             {
                 curse_level = 3;
-                to_chat(owner, span_mansus(I18n.T("You return to your senses. Or have you truly? The cleaver is still in your hands.")));
+                to_chat(owner, span_mansus(I18n.T(Tx.you_return_to_your_senses_or_have)));
                 owner.clear_mood_event(id);
                 owner.remove_status_effect(typeof(datum_status_effect_forced_combat));
                 return null;

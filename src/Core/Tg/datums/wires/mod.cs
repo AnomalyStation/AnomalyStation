@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_wires_mod;
 
 namespace Anomaly.Core.Tg;
 
@@ -41,10 +42,10 @@ public partial class datum_wires_mod : datum_wires
     {
         obj_item_mod_control mod = holder as obj_item_mod_control;
         DmList status = Dm.list();
-        Dm.append(ref status, Dm.truthy(mod.seconds_electrified) ? I18n.T("The orange light is on.") : I18n.T("The orange light is off."));
-        Dm.append(ref status, Dm.truthy(mod.malfunctioning) ? I18n.T("The red light is off.") : I18n.T("The red light is blinking."));
-        Dm.append(ref status, Dm.truthy(mod.locked) ? I18n.T("The green light is on.") : I18n.T("The green light is off."));
-        Dm.append(ref status, Dm.truthy(mod.interface_break) ? I18n.T("The yellow light is off.") : I18n.T("The yellow light is on."));
+        Dm.append(ref status, Dm.truthy(mod.seconds_electrified) ? I18n.T(Tx.the_orange_light_is_on) : I18n.T(Tx.the_orange_light_is_off));
+        Dm.append(ref status, Dm.truthy(mod.malfunctioning) ? I18n.T(Tx.the_red_light_is_off) : I18n.T(Tx.the_red_light_is_blinking));
+        Dm.append(ref status, Dm.truthy(mod.locked) ? I18n.T(Tx.the_green_light_is_on) : I18n.T(Tx.the_green_light_is_off));
+        Dm.append(ref status, Dm.truthy(mod.interface_break) ? I18n.T(Tx.the_yellow_light_is_off) : I18n.T(Tx.the_yellow_light_is_on));
         return status;
     }
 

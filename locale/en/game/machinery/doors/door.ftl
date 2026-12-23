@@ -1,0 +1,11 @@
+due-to-a-security-threat-its-access = Due to a security threat, its access requirements have been lifted!
+in-the-event-of-a-red-alert = In the event of a red alert, its access requirements will automatically lift.
+its-maintenance-panel-is = Its maintenance panel is { $a1 }.
+open = open
+screwed-in-place = <b>screwed</b> in place
+whirr-as-automatically-lift-access-requi = { $a1 } whirr{ $a2 } as { $a3 } automatically lift{ $a4 } access requirements!
+activating-unrestricted-latch = activating unrestricted latch...
+resisting-pressure = resisting pressure!
+youre-holding-onto-the-unrestricted-latc = You're holding onto the unrestricted latch, preventing pressure from pushing you away!
+closes-on-crushing = { $a1 } closes on { $a2 }, crushing { $a3 }!
+closes-on-you-and-crushes-you = { $a1 } closes on you and crushes you!

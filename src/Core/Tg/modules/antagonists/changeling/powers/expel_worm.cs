@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_changeling_powers_expel_worm;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,8 +37,8 @@ public partial class datum_action_changeling_expel_worm : datum_action
         if (!Dm.truthy(dot))
             return dot;
         mob_living_basic_blood_worm invader = Dm.locate<mob_living_basic_blood_worm>(owner.loc);
-        to_chat(owner, span_danger(I18n.T("You expel \\the [] from your body!", invader)));
-        to_chat(invader, span_userdanger(I18n.T("You are forcefully expelled by the body of \\the []!", owner.loc)));
+        to_chat(owner, span_danger(I18n.T(Tx.you_expel_from_your_body, invader)));
+        to_chat(invader, span_userdanger(I18n.T(Tx.you_are_forcefully_expelled_by_the_body, owner.loc)));
         invader.leave_host(); // hasta la vista, worm
         return TRUE;
     }

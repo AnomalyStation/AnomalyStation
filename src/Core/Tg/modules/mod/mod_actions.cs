@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mod_mod_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -62,7 +63,7 @@ public partial class datum_action_item_action_mod : datum_action_item_action
         obj_item_mod_control mod = target as obj_item_mod_control;
         if (Dm.truthy(mod.malfunctioning) && prob(MOD_MALFUNCTION_PROB))
         {
-            mod.balloon_alert(usr, I18n.T("button malfunctions!"));
+            mod.balloon_alert(usr, I18n.T(Tx.button_malfunctions));
             return FALSE;
         }
         return TRUE;
@@ -204,8 +205,8 @@ public partial class datum_action_item_action_mod_pinnable_module : datum_action
             // clears check hands and check conscious
             check_flags = NONE;
         }
-        name = I18n.T("Activate []", capitalize(linked_module.name));
-        desc = I18n.T("Quickly activate [].", linked_module);
+        name = I18n.T(Tx.activate, capitalize(linked_module.name));
+        desc = I18n.T(Tx.quickly_activate, linked_module);
         RegisterSignals(linked_module, Dm.list(
             COMSIG_MODULE_ACTIVATED,
             COMSIG_MODULE_DEACTIVATED,

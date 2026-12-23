@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_equipment_glands_heal;
 
 namespace Anomaly.Core.Tg;
 
@@ -106,7 +107,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
         if (Dm.num(owner.get_blood_volume()) < BLOOD_VOLUME_OKAY)
         {
             owner.set_blood_volume(BLOOD_VOLUME_NORMAL);
-            to_chat(owner, span_warning(I18n.T("You feel your blood pulsing within you.")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_your_blood_pulsing_within_you)));
             return;
         }
 
@@ -121,7 +122,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     // tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:97
     public virtual async DmTask reject_implant(obj_item_implant implant = null)
     {
-        owner.visible_message(span_warning(Dm.text("[] vomits up a tiny mangled implant!", owner)), span_userdanger(I18n.T("You suddenly vomit up a tiny mangled implant!")));
+        owner.visible_message(span_warning(Dm.text("[] vomits up a tiny mangled implant!", owner)), span_userdanger(I18n.T(Tx.you_suddenly_vomit_up_a_tiny_mangled)));
         await owner.vomit(REJECTION_VOMIT_FLAGS, lost_nutrition: 0);
         await implant.removed(owner);
         qdel(implant);
@@ -148,7 +149,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
         }
         else
         {
-            to_chat(owner, span_warning(I18n.T("You feel a weird rumble in your bowels...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_weird_rumble_in_your)));
         }
 
         Type appendix_type = typeof(obj_item_organ_appendix);
@@ -171,7 +172,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
         }
         else
         {
-            to_chat(owner, span_warning(I18n.T("You feel a weird rumble in your bowels...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_weird_rumble_in_your)));
         }
 
         Type liver_type = typeof(obj_item_organ_liver);
@@ -194,7 +195,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
         }
         else
         {
-            to_chat(owner, span_warning(I18n.T("You feel a weird rumble inside your chest...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_weird_rumble_inside_your)));
         }
 
         Type lung_type = typeof(obj_item_organ_lungs);
@@ -217,7 +218,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
         }
         else
         {
-            to_chat(owner, span_warning(I18n.T("You feel a weird rumble in your bowels...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_weird_rumble_in_your)));
         }
 
         Type stomach_type = typeof(obj_item_organ_stomach);
@@ -240,7 +241,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
         }
         else
         {
-            to_chat(owner, span_warning(I18n.T("You feel a weird rumble behind your eye sockets...")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_feel_a_weird_rumble_behind_your)));
         }
 
         _addtimer(Dm.@new<datum_callback>(this, nameof(finish_replace_eyes)), rand(10 * SECONDS, 20 * SECONDS), file: "code/modules/antagonists/abductor/equipment/glands/heal.dm", line: 189);
@@ -255,7 +256,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
             eye_type = species.mutanteyes;
         var new_eyes = Dm.@new(eye_type) as obj_item_organ_eyes;
         await new_eyes.Insert(owner);
-        owner.visible_message(span_warning(Dm.text("A pair of new eyes suddenly inflates into []'s eye sockets!", owner)), span_userdanger(I18n.T("A pair of new eyes suddenly inflates into your eye sockets!")));
+        owner.visible_message(span_warning(Dm.text("A pair of new eyes suddenly inflates into []'s eye sockets!", owner)), span_userdanger(I18n.T(Tx.a_pair_of_new_eyes_suddenly_inflates)));
     }
 
     // tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:199
@@ -280,7 +281,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     {
         owner.visible_message(span_warning(Dm.text("With a loud snap, []'s [] rapidly grows back from [] body!", owner, parse_zone(body_zone), owner.p_their())),
             span_userdanger(Dm.text("With a loud snap, your [] rapidly grows back from your body!", parse_zone(body_zone))),
-            span_warning(I18n.T("Your hear a loud snap.")));
+            span_warning(I18n.T(Tx.your_hear_a_loud_snap)));
         playsound(owner, "sound/effects/magic/demon_consume.ogg", 50, TRUE);
         await owner.regenerate_limb(body_zone);
     }
@@ -288,7 +289,7 @@ public partial class obj_item_organ_heart_gland_heal : obj_item_organ_heart_glan
     // tg: code/modules/antagonists/abductor/equipment/glands/heal.dm:218
     public virtual async DmTask replace_blood()
     {
-        owner.visible_message(span_warning(Dm.text("[] starts vomiting huge amounts of blood!", owner)), span_userdanger(I18n.T("You suddenly start vomiting huge amounts of blood!")));
+        owner.visible_message(span_warning(Dm.text("[] starts vomiting huge amounts of blood!", owner)), span_userdanger(I18n.T(Tx.you_suddenly_start_vomiting_huge_amounts)));
         await keep_replacing_blood();
     }
 

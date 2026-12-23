@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_abductor;
 
 namespace Anomaly.Core.Tg;
 
@@ -103,7 +104,7 @@ public partial class datum_antagonist_abductor : datum_antagonist
     public override async DmTask greet()
     {
         await base.greet();
-        to_chat(owner.current, span_notice(I18n.T("With the help of your teammate, kidnap and experiment on station crew members!")));
+        to_chat(owner.current, span_notice(I18n.T(Tx.with_the_help_of_your_teammate_kidnap)));
         to_chat(owner.current, span_notice(Dm.text("[]", greet_text)));
         await owner.announce_objectives();
     }
@@ -151,16 +152,16 @@ public partial class datum_antagonist_abductor : datum_antagonist
         DmList current_teams = Dm.list();
         foreach (datum_team_abductor_team T in Dm.each<datum_team_abductor_team>(GLOB.antagonist_teams))
             current_teams[T.name] = T;
-        object choice = await tgui_input_list(admin, I18n.T("Add to which team ?"), I18n.T("Abductor Teams"), Dm.list(current_teams, "new team"));
+        object choice = await tgui_input_list(admin, I18n.T(Tx.add_to_which_team), I18n.T(Tx.abductor_teams), Dm.list(current_teams, "new team"));
         if (Dm.eq(choice, "new team"))
         {
             team = await Dm.new_async<datum_team_abductor_team>();
-            if (Dm.eq(await tgui_alert(admin, I18n.T("Use a Custom Skin Color?"), I18n.T("Alien Spraypainter"), Dm.list("Yes", "No")), "Yes"))
+            if (Dm.eq(await tgui_alert(admin, I18n.T(Tx.use_a_custom_skin_color), I18n.T(Tx.alien_spraypainter), Dm.list("Yes", "No")), "Yes"))
             {
                 // Keep in mind the darker colors don't look all that great, but it's easier to just reference an existing color list than make a new one
-                object colorchoice = await tgui_input_list(admin, I18n.T("Select Which Color?"), I18n.T("Alien Spraypainter"), Dm.list(GLOB.color_list_ethereal, "Custom Color"));
+                object colorchoice = await tgui_input_list(admin, I18n.T(Tx.select_which_color), I18n.T(Tx.alien_spraypainter), Dm.list(GLOB.color_list_ethereal, "Custom Color"));
                 if (Dm.eq(colorchoice, "Custom Color"))
-                    colorchoice = await tgui_color_picker(admin, I18n.T("Pick new color"), I18n.T("Alien Spraypainter"), COLOR_WHITE);
+                    colorchoice = await tgui_color_picker(admin, I18n.T(Tx.pick_new_color), I18n.T(Tx.alien_spraypainter), COLOR_WHITE);
                 else
                     colorchoice = GLOB.color_list_ethereal[colorchoice];
                 team.team_skincolor = colorchoice;
@@ -188,11 +189,11 @@ public partial class datum_antagonist_abductor : datum_antagonist
     {
         if (!ishuman(owner.current))
         {
-            to_chat(admin, span_warning(I18n.T("This only works on humans!")));
+            to_chat(admin, span_warning(I18n.T(Tx.this_only_works_on_humans)));
             return;
         }
         var new_abductor = owner.current as mob_living_carbon_human;
-        object gear = await tgui_alert(admin, I18n.T("Agent or Scientist Gear"), I18n.T("Gear"), Dm.list("Agent", "Scientist"));
+        object gear = await tgui_alert(admin, I18n.T(Tx.agent_or_scientist_gear), I18n.T(Tx.gear), Dm.list("Agent", "Scientist"));
         if (Dm.truthy(gear))
         {
             if (Dm.eq(gear, "Agent"))

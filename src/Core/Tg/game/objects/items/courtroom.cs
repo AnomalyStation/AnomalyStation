@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_courtroom;
 
 namespace Anomaly.Core.Tg;
 
@@ -30,7 +31,7 @@ public partial class obj_item_gavelhammer : obj_item
     // tg: code/game/objects/items/courtroom.dm:23
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] has sentenced []self to death with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.has_sentenced_self_to_death_with_it, user, user.p_them(), this, user.p_theyre())));
         playsound(loc, Dm.resource("sound/items/gavel.ogg"), 50, TRUE, -1);
         return BRUTELOSS;
     }
@@ -45,7 +46,7 @@ public partial class obj_item_gavelblock : obj_item
         if (!(tool is obj_item_gavelhammer))
             return NONE;
         playsound(loc, Dm.resource("sound/items/gavel.ogg"), 100, TRUE);
-        user.visible_message(span_warning(I18n.T("[] strikes [] with [].", user, this, tool)));
+        user.visible_message(span_warning(I18n.T(Tx.strikes_with, user, this, tool)));
         user.changeNext_move(CLICK_CD_MELEE);
         return ITEM_INTERACT_SUCCESS;
     }

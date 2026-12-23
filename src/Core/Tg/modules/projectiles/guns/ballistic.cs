@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_guns_ballistic;
 
 namespace Anomaly.Core.Tg;
 
@@ -258,13 +259,13 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         {
             burst_size = 1;
             fire_delay = 0 * SECONDS;
-            balloon_alert(user, I18n.T("switched to semi-automatic"));
+            balloon_alert(user, I18n.T(Tx.switched_to_semi_automatic));
         }
         else
         {
             burst_size = Dm.num(Dm.initial(this, (obj_item_gun p) => p.burst_size));
             fire_delay = Dm.num(Dm.initial(this, (obj_item_gun p) => p.fire_delay));
-            balloon_alert(user, I18n.T("switched to []-round burst", burst_size));
+            balloon_alert(user, I18n.T(Tx.switched_to_round_burst, burst_size));
         }
         if (burst_select_sound != null)
             playsound(user, burst_select_sound, 50, TRUE);
@@ -311,9 +312,9 @@ public partial class obj_item_gun_ballistic : obj_item_gun
                                 {
                                     hitting_ground = true;
                                     wielder.visible_message(
-                                        span_warning(I18n.T("[] reaches out for \\the [] as it ejects from [], and catches it... before fumbling it because it's a hot casing. Uncool!", wielder, casing, this)),
-                                        span_warning(I18n.T("You reach out and catch \\the [] as it ejects from []... before dropping it, because it's a hot casing! Ouch! Uncool!", casing, this)),
-                                        span_notice(I18n.T("You hear someone reaching for something before a hiss of pain and the sound of something clattering.")));
+                                        span_warning(I18n.T(Tx.reaches_out_for_as_it_ejects_from, wielder, casing, this)),
+                                        span_warning(I18n.T(Tx.you_reach_out_and_catch_as_it, casing, this)),
+                                        span_notice(I18n.T(Tx.you_hear_someone_reaching_for_something)));
                                     obj_item_bodypart affecting = wielder.get_inactive_hand() as obj_item_bodypart;
                                     await wielder.apply_damage(2, BURN, affecting, wound_bonus: CANT_WOUND);
                                     break;
@@ -322,13 +323,13 @@ public partial class obj_item_gun_ballistic : obj_item_gun
                                 {
                                     hitting_ground = true;
                                     wielder.visible_message(
-                                        span_warning(I18n.T("[] reaches out for \\the [] as it ejects from []... before fumbling it in an incredibly unlikely, comical manner! Uncool!", wielder, casing, this)),
-                                        span_warning(I18n.T("You reach out and catch \\the [] as it ejects from []... before fumbling it in an incredibly unlikely, comical manner! Uncool!", casing, this)),
-                                        span_notice(I18n.T("You hear someone reaching for something, shortly followed by an embarassingly loud, comedic clattering.")));
+                                        span_warning(I18n.T(Tx.reaches_out_for_as_it_ejects_from_2, wielder, casing, this)),
+                                        span_warning(I18n.T(Tx.you_reach_out_and_catch_as_it_2, casing, this)),
+                                        span_notice(I18n.T(Tx.you_hear_someone_reaching_for_something_2)));
                                     if (!(world.time >= casing.shot_timestamp + CASING_HOT_DELAY))
                                     {
                                         obj_item_bodypart affecting = wielder.get_inactive_hand() as obj_item_bodypart;
-                                        to_chat(wielder, span_warning(I18n.T("As if to add insult to injury, \\the [] lands in the perfect way... to burn your [].", casing, affecting.plaintext_zone)));
+                                        to_chat(wielder, span_warning(I18n.T(Tx.as_if_to_add_insult_to_injury, casing, affecting.plaintext_zone)));
                                         await wielder.apply_damage(5, BURN, affecting, wound_bonus: CANT_WOUND);
                                     }
                                     break;
@@ -336,21 +337,21 @@ public partial class obj_item_gun_ballistic : obj_item_gun
                             case CASING_CATCH_FAILED_PLACEMENT:
                                 hitting_ground = true;
                                 wielder.visible_message(
-                                    span_warning(I18n.T("[] reaches out for \\the [] as it ejects from [] and fumbles it due to [] full hands. Uncool!", wielder, casing, this, wielder.p_their())),
-                                    span_warning(I18n.T("You try and reach out for \\the [] as it ejects from [], and fumble it because your hands are full. Uncool!", casing, this)),
-                                    span_notice(I18n.T("You hear someone reaching for something, before a metallic clattering.")));
+                                    span_warning(I18n.T(Tx.reaches_out_for_as_it_ejects_from_3, wielder, casing, this, wielder.p_their())),
+                                    span_warning(I18n.T(Tx.you_try_and_reach_out_for_as, casing, this)),
+                                    span_notice(I18n.T(Tx.you_hear_someone_reaching_for_something_3)));
                                 break;
                             case CASING_CATCH_SUCCESSFUL:
                                 hitting_ground = false;
                                 casing.update_appearance();
-                                to_chat(wielder, span_notice(I18n.T("You reach out and catch \\the [] as it ejects from []. Awesome.", casing, this)));
+                                to_chat(wielder, span_notice(I18n.T(Tx.you_reach_out_and_catch_as_it_3, casing, this)));
                                 break;
                             case CASING_CATCH_SUCCESSFUL_OUCH:
                                 {
                                     hitting_ground = false;
                                     casing.update_appearance();
                                     obj_item_bodypart affecting = wielder.get_inactive_hand() as obj_item_bodypart;
-                                    to_chat(wielder, span_notice(I18n.T("You reach out and catch \\the [] as it ejects from []. Awesome. Your [] hurts, though.", casing, this, affecting.plaintext_zone)));
+                                    to_chat(wielder, span_notice(I18n.T(Tx.you_reach_out_and_catch_as_it_4, casing, this, affecting.plaintext_zone)));
                                     await wielder.apply_damage(4, BURN, affecting, wound_bonus: CANT_WOUND);
                                     break;
                                 }
@@ -439,13 +440,13 @@ public partial class obj_item_gun_ballistic : obj_item_gun
             if (!Dm.truthy(bolt_locked)) //If it's an open bolt, racking again would do nothing
             {
                 if (user != null)
-                    balloon_alert(user, I18n.T("[] already cocked!", bolt_wording));
+                    balloon_alert(user, I18n.T(Tx.already_cocked, bolt_wording));
                 return;
             }
             bolt_locked = FALSE;
         }
         if (user != null)
-            balloon_alert(user, I18n.T("[] racked", bolt_wording));
+            balloon_alert(user, I18n.T(Tx.racked, bolt_wording));
         await process_chamber(chambered == null ? TRUE : FALSE, FALSE);
         if (bolt_type == BOLT_TYPE_LOCKING && chambered == null)
         {
@@ -466,7 +467,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
     {
         playsound(this, bolt_drop_sound, bolt_drop_sound_volume, FALSE);
         if (user != null)
-            balloon_alert(user, I18n.T("[] dropped", bolt_wording));
+            balloon_alert(user, I18n.T(Tx.dropped, bolt_wording));
         chamber_round();
         bolt_locked = FALSE;
         HeldMotionSeam.Report(user, HeldMotion.Rack); // DEVIATION(DV213): the user's first-person gun moves
@@ -480,14 +481,14 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         display_message ??= TRUE;
         if (!istype(AM, accepted_magazine_type))
         {
-            balloon_alert(user, I18n.T("[] doesn't fit!", AM.name));
+            balloon_alert(user, I18n.T(Tx.doesnt_fit, AM.name));
             return FALSE;
         }
         if (Dm.truthy(await user.transferItemToLoc(AM, this)))
         {
             magazine = AM;
             if (Dm.truthy(display_message))
-                balloon_alert(user, I18n.T("[] loaded", magazine_wording));
+                balloon_alert(user, I18n.T(Tx.loaded, magazine_wording));
             if (magazine.ammo_count() != 0)
                 playsound(this, load_sound, load_sound_volume, load_sound_vary);
             else
@@ -500,7 +501,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         }
         else
         {
-            to_chat(user, span_warning(I18n.T("You cannot seem to get [] out of your hands!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.you_cannot_seem_to_get_out_of, this)));
             return FALSE;
         }
     }
@@ -522,13 +523,13 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         if (tac_load != null)
         {
             if (Dm.truthy(await insert_magazine(user, tac_load, FALSE)))
-                balloon_alert(user, I18n.T("[] swapped", magazine_wording));
+                balloon_alert(user, I18n.T(Tx.swapped, magazine_wording));
             else
-                to_chat(user, span_warning(I18n.T("You dropped the old [], but the new one doesn't fit. How embarassing.", magazine_wording)));
+                to_chat(user, span_warning(I18n.T(Tx.you_dropped_the_old_but_the_new, magazine_wording)));
         }
         await user.put_in_hands(old_mag);
         if (Dm.truthy(display_message))
-            balloon_alert(user, I18n.T("[] unloaded", magazine_wording));
+            balloon_alert(user, I18n.T(Tx.unloaded, magazine_wording));
     }
 
     // tg: code/modules/projectiles/guns/ballistic.dm:546
@@ -555,7 +556,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
                 await eject_magazine(user, FALSE, tool as obj_item_ammo_box_magazine);
                 return ITEM_INTERACT_SUCCESS;
             }
-            balloon_alert(user, I18n.T("already loaded!"));
+            balloon_alert(user, I18n.T(Tx.already_loaded));
             return ITEM_INTERACT_FAILURE;
         }
         if (istype(tool, typeof(obj_item_ammo_casing)) || istype(tool, typeof(obj_item_ammo_box)))
@@ -573,25 +574,25 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         {
             if (!Dm.truthy(can_suppress))
             {
-                balloon_alert(user, I18n.T("[] doesn't fit!", tool.name));
+                balloon_alert(user, I18n.T(Tx.doesnt_fit, tool.name));
                 return ITEM_INTERACT_FAILURE;
             }
             if (!Dm.truthy(user.is_holding(this)))
             {
-                balloon_alert(user, I18n.T("not in hand!"));
+                balloon_alert(user, I18n.T(Tx.not_in_hand));
                 return ITEM_INTERACT_FAILURE;
             }
             if (Dm.truthy(suppressed))
             {
-                balloon_alert(user, I18n.T("already has a suppressor!"));
+                balloon_alert(user, I18n.T(Tx.already_has_a_suppressor));
                 return ITEM_INTERACT_FAILURE;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
             {
-                balloon_alert(user, I18n.T("cannot attach!"));
+                balloon_alert(user, I18n.T(Tx.cannot_attach));
                 return ITEM_INTERACT_FAILURE;
             }
-            balloon_alert(user, I18n.T("[] attached", tool.name));
+            balloon_alert(user, I18n.T(Tx.attached, tool.name));
             install_suppressor(tool as obj_item_suppressor);
             return ITEM_INTERACT_SUCCESS;
         }
@@ -613,7 +614,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         float num_loaded = magazine != null ? Dm.num(await magazine.try_load(user, ammo, silent: TRUE)) : 0;
         if (num_loaded == 0)
             return FALSE;
-        balloon_alert(user, I18n.T("[] []\\s loaded", num_loaded, cartridge_wording));
+        balloon_alert(user, I18n.T(Tx.loaded_2, num_loaded, cartridge_wording));
         playsound(this, load_sound, load_sound_volume, load_sound_vary);
         HeldMotionSeam.Report(user, HeldMotion.Load); // DEVIATION(DV213): the user's first-person gun moves
         if (chambered == null && bolt_type == BOLT_TYPE_NO_BOLT)
@@ -640,7 +641,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         bool could_it_misfire = Dm.truthy(can_misfire) || Dm.truthy(chambered?.can_misfire);
         if (target != user && chambered?.loaded_projectile != null && could_it_misfire && prob(misfire_probability) && Dm.truthy(await blow_up(user)))
         {
-            to_chat(user, span_userdanger(I18n.T("[] misfires!", this)));
+            to_chat(user, span_userdanger(I18n.T(Tx.misfires, this)));
             return null;
         }
         if (Dm.truthy(sawn_off))
@@ -708,7 +709,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
             return CLICK_ACTION_BLOCKING;
         if (!Dm.truthy(user.is_holding(this)))
             return CLICK_ACTION_BLOCKING;
-        balloon_alert(user, I18n.T("[] removed", suppressor.name));
+        balloon_alert(user, I18n.T(Tx.removed, suppressor.name));
         await user.put_in_hands(suppressor);
         clear_suppressor();
         return CLICK_ACTION_SUCCESS;
@@ -815,11 +816,11 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         if (num_unloaded == 0)
         {
             if (!Dm.truthy(forced))
-                balloon_alert(user, I18n.T("it's empty!"));
+                balloon_alert(user, I18n.T(Tx.its_empty));
             return;
         }
         if (!Dm.truthy(forced))
-            balloon_alert(user, I18n.T("[] []\\s unloaded", num_unloaded, cartridge_wording));
+            balloon_alert(user, I18n.T(Tx.unloaded_2, num_unloaded, cartridge_wording));
         playsound(user, eject_sound, eject_sound_volume, eject_sound_vary);
         HeldMotionSeam.Report(user, HeldMotion.Unload); // DEVIATION(DV213): the user's first-person gun moves
         update_appearance();
@@ -883,13 +884,13 @@ public partial class obj_item_gun_ballistic : obj_item_gun
         obj_item_organ_brain B = user.get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
         if (B != null && chambered != null && chambered.loaded_projectile != null && Dm.truthy(await can_trigger_gun(user)) && chambered.loaded_projectile.damage > 0)
         {
-            user.visible_message(span_suicide(I18n.T("[] is putting the barrel of [] in [] mouth. It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_putting_the_barrel_of_in_mouth, user, this, user.p_their(), user.p_theyre())));
             await sleep(2.5f * SECONDS);
             if (Dm.truthy(user.is_holding(this)))
             {
                 turf T = get_turf(user);
                 await process_fire(user, user, FALSE, null, BODY_ZONE_HEAD);
-                user.visible_message(span_suicide(I18n.T("[] blows [] brain[] out with []!", user, user.p_their(), user.p_s(), this)));
+                user.visible_message(span_suicide(I18n.T(Tx.blows_brain_out_with, user, user.p_their(), user.p_s(), this)));
                 object target = get_ranged_target_turf(user, REVERSE_DIR(user.dir), BRAINS_BLOWN_THROW_RANGE);
                 await B.Remove(user as mob_living_carbon);
                 await B.forceMove(T);
@@ -899,13 +900,13 @@ public partial class obj_item_gun_ballistic : obj_item_gun
             }
             else
             {
-                user.visible_message(span_suicide(I18n.T("[] panics and starts choking to death!", user)));
+                user.visible_message(span_suicide(I18n.T(Tx.panics_and_starts_choking_to_death, user)));
                 return OXYLOSS;
             }
         }
         else
         {
-            user.visible_message(span_suicide(I18n.T("[] is pretending to blow [] brain[] out with []! It looks like [] trying to commit suicide!</b>", user, user.p_their(), user.p_s(), this, user.p_theyre())));
+            user.visible_message(span_suicide(I18n.T(Tx.is_pretending_to_blow_brain_out_with, user, user.p_their(), user.p_s(), this, user.p_theyre())));
             playsound(this, dry_fire_sound, 30, TRUE);
             return OXYLOSS;
         }
@@ -919,18 +920,18 @@ public partial class obj_item_gun_ballistic : obj_item_gun
             return null;
         if (Dm.truthy(sawn_off))
         {
-            balloon_alert(user, I18n.T("it's already shortened!"));
+            balloon_alert(user, I18n.T(Tx.its_already_shortened));
             return null;
         }
         if (Dm.truthy(Dm.bitand(!Dm.truthy(_listen_lookup?[COMSIG_GUN_BEING_SAWNOFF]) ? (object)NONE : _SendSignal(COMSIG_GUN_BEING_SAWNOFF, Dm.list(this, user)), COMPONENT_CANCEL_SAWING_OFF)))
             return null;
         user.changeNext_move(CLICK_CD_MELEE);
-        user.visible_message(span_notice(I18n.T("[] begins to shorten [].", user, this)), span_notice(I18n.T("You begin to shorten []...", this)));
+        user.visible_message(span_notice(I18n.T(Tx.begins_to_shorten, user, this)), span_notice(I18n.T(Tx.you_begin_to_shorten, this)));
 
         //if there's any live ammo inside the gun, makes it go off
         if (Dm.truthy(await blow_up(user)))
         {
-            user.visible_message(span_danger(I18n.T("[] goes off!", this)), span_danger(I18n.T("[] goes off in your face!", this)));
+            user.visible_message(span_danger(I18n.T(Tx.goes_off, this)), span_danger(I18n.T(Tx.goes_off_in_your_face, this)));
             return null;
         }
 
@@ -939,7 +940,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
 
         if (Dm.truthy(sawn_off))
             return null;
-        user.visible_message(span_notice(I18n.T("[] shortens []!", user, this)), span_notice(I18n.T("You shorten [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.shortens, user, this)), span_notice(I18n.T(Tx.you_shorten, this)));
         object dot = do_sawoff();
         update_appearance();
         return dot;
@@ -974,20 +975,20 @@ public partial class obj_item_gun_ballistic : obj_item_gun
             return null;
         if (!Dm.truthy(user.is_holding(this)))
         {
-            balloon_alert(user, I18n.T("hold to modify!"));
+            balloon_alert(user, I18n.T(Tx.hold_to_modify));
             return TRUE;
         }
         if (get_ammo() != 0)
         {
-            balloon_alert(user, I18n.T("can't modify while loaded!"));
+            balloon_alert(user, I18n.T(Tx.cant_modify_while_loaded));
             return null;
         }
         if (!Dm.truthy(bolt_locked) && bolt_type == BOLT_TYPE_LOCKING)
         {
-            balloon_alert(user, I18n.T("the bolt is in the way!"));
+            balloon_alert(user, I18n.T(Tx.the_bolt_is_in_the_way));
             return null;
         }
-        balloon_alert(user, I18n.T("tinkering..."));
+        balloon_alert(user, I18n.T(Tx.tinkering));
         I.play_tool_sound(this);
         if (!Dm.truthy(await I.use_tool(this, user, 3 * SECONDS)))
             return TRUE;
@@ -998,7 +999,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
             if (Dm.truthy(alternative_ammo_misfires))
                 can_misfire = TRUE;
             fire_sound = alternative_fire_sound;
-            to_chat(user, span_notice(I18n.T("You modify []. Now it will fire [] rounds.", this, alternative_caliber)));
+            to_chat(user, span_notice(I18n.T(Tx.you_modify_now_it_will_fire_rounds, this, alternative_caliber)));
         }
         else
         {
@@ -1006,7 +1007,7 @@ public partial class obj_item_gun_ballistic : obj_item_gun
             if (Dm.truthy(alternative_ammo_misfires))
                 can_misfire = FALSE;
             fire_sound = initial_fire_sound;
-            to_chat(user, span_notice(I18n.T("You reset []. Now it will fire [] rounds.", this, initial_caliber)));
+            to_chat(user, span_notice(I18n.T(Tx.you_reset_now_it_will_fire_rounds, this, initial_caliber)));
         }
         return null;
     }

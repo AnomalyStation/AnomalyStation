@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_blob_minions_blob_mob;
 
 namespace Anomaly.Core.Tg;
 
@@ -49,5 +50,5 @@ public partial class mob_living_basic_blob_minion : mob_living_basic
 
     // tg: code/modules/mob/living/basic/blob_minions/blob_mob.dm:55
     [SignalHandler]
-    public virtual void on_factory_destroyed() => to_chat(this, span_userdanger(I18n.T("Your factory was destroyed! You feel yourself dying!")));
+    public virtual void on_factory_destroyed() => to_chat(this, span_userdanger(I18n.T(Tx.your_factory_was_destroyed_you_feel_your)));
 }

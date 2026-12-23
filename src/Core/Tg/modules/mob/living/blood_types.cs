@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_blood_types;
 
 namespace Anomaly.Core.Tg;
 
@@ -525,7 +526,7 @@ public partial class datum_blood_type_xeno : datum_blood_type
     // tg: code/modules/mob/living/blood_types.dm:329
     public override object get_blood_name()
     {
-        return I18n.T("Acid"); // "pool of sulphuric acid" is a bit too lengthy of a name
+        return I18n.T(Tx.acid); // "pool of sulphuric acid" is a bit too lengthy of a name
     }
 
     // tg: code/modules/mob/living/blood_types.dm:332
@@ -538,7 +539,7 @@ public partial class datum_blood_type_xeno : datum_blood_type
         blood.can_dry = FALSE;
         // Replace only the default description
         if (blood.desc == Dm.initial(typeof(obj_effect_decal_cleanable_blood), (atom p) => p.desc))
-            blood.desc = I18n.T("It's green and acidic. It looks like... <i>blood?</i>");
+            blood.desc = I18n.T(Tx.its_green_and_acidic_it_looks_like);
     }
 }
 

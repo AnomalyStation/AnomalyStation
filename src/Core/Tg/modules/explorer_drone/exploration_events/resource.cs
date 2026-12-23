@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_explorer_drone_exploration_events_resource;
 
 namespace Anomaly.Core.Tg;
 
@@ -122,9 +123,9 @@ public partial class datum_exploration_event_simple_resource_mineral_deposit : d
         chosen_material_type = pick(possible_materials ??= Dm.list(typeof(datum_material_silver), typeof(datum_material_bananium), typeof(datum_material_pizza))); //only add materials with sheet type here
         datum_material chosen_mat = await SSmaterials.get_material(chosen_material_type) as datum_material;
         name = Dm.text("[] Deposit", chosen_mat.name);
-        discovery_log = I18n.T("Discovered a sizeable [] deposit", chosen_mat.name);
-        success_log = I18n.T("Extracted [].", chosen_mat.name);
-        description = I18n.T("You locate a rich surface deposit of [].", chosen_mat.name);
+        discovery_log = I18n.T(Tx.discovered_a_sizeable_deposit, chosen_mat.name);
+        success_log = I18n.T(Tx.extracted, chosen_mat.name);
+        description = I18n.T(Tx.you_locate_a_rich_surface_deposit_of, chosen_mat.name);
     }
 
     // tg: code/modules/explorer_drone/exploration_events/resource.dm:298

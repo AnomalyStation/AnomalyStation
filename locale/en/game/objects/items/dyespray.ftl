@@ -1,0 +1,14 @@
+hair = Hair
+facial-hair = Facial Hair
+external-body-parts = External Body Parts
+doesnt-have-anything-that-can-be-dyed = { $a1 } doesn't have anything that can be dyed.
+you-have-nothing-to-dye = You have nothing to dye.
+what-do-you-want-to-dye = What do you want to dye?
+character-preference = Character Preference
+choose-a-color-pattern = Choose a color pattern
+choose-a-secondary-hair-color = Choose a secondary hair color:
+you-start-applying-the-hair-dye = You start applying the hair dye...
+do-you-want-to-un-dye = Do you want to un-dye { $a1 }?
+yes = Yes
+no = No
+choose-a-color-for = Choose a color for { $a1 }:

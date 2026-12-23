@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_mob_living_basic_lavaland_bileworm_bileworm_actions;
 
 namespace Anomaly.Core.Tg;
 
@@ -43,7 +44,7 @@ public partial class datum_action_cooldown_mob_cooldown_resurface : datum_action
         turf unburrow_turf = get_unburrow_turf(burrower, target) as turf;
         if (unburrow_turf == null) // means all the turfs nearby are station turfs or something, not lavaland
         {
-            to_chat(burrower, span_warning(I18n.T("Couldn't burrow anywhere near the target!")));
+            to_chat(burrower, span_warning(I18n.T(Tx.couldnt_burrow_anywhere_near_the_target)));
             if (Dm.eq((burrower.ai_controller as datum_ai_controller)?.ai_status, AI_STATUS_ON))
                 //this is a valid reason to give up on a target
                 (burrower.ai_controller as datum_ai_controller).clear_blackboard_key(BB_CURRENT_TARGET);
@@ -280,7 +281,7 @@ public partial class obj_effect_bileworm_acid : obj_effect
 
             hit_something = TRUE;
             await victim.apply_damage(damage, BURN, null, Dm.num(blocked), wound_bonus: CANT_WOUND);
-            to_chat(victim, span_userdanger(I18n.T("You're hit by []!", this)));
+            to_chat(victim, span_userdanger(I18n.T(Tx.youre_hit_by, this)));
         }
 
         foreach (obj thing in Dm.each<obj>(target))
@@ -326,18 +327,18 @@ public partial class datum_action_cooldown_mob_cooldown_devour : datum_action_co
     {
         if (target_atom == owner)
         {
-            to_chat(owner, span_warning(I18n.T("You can't eat yourself!")));
+            to_chat(owner, span_warning(I18n.T(Tx.you_cant_eat_yourself)));
             return null;
         }
         if (!isliving(target_atom))
         {
-            to_chat(owner, span_warning(I18n.T("That's not food!")));
+            to_chat(owner, span_warning(I18n.T(Tx.thats_not_food)));
             return null;
         }
         mob_living living_target = target_atom as mob_living;
         if (!IS_UNCONSCIOUS(living_target))
         {
-            to_chat(owner, span_warning(I18n.T("No way you're eating that while it's still kicking! It should at least be unconscious first.")));
+            to_chat(owner, span_warning(I18n.T(Tx.no_way_youre_eating_that_while_its)));
             return null;
         }
         await burrow_and_devour(owner as mob_living, living_target);
@@ -350,7 +351,7 @@ public partial class datum_action_cooldown_mob_cooldown_devour : datum_action_co
         turf devour_turf = get_turf(target) as turf;
         if (!(devour_turf is turf_open_misc)) // means all the turfs nearby are station turfs or something, not lavaland
         {
-            to_chat(devourer, span_warning(I18n.T("Your target is on something you can't burrow through!")));
+            to_chat(devourer, span_warning(I18n.T(Tx.your_target_is_on_something_you_cant)));
             return; //this will give up on devouring the target which is fine by me
         }
         playsound(devourer, Dm.resource("sound/effects/break_stone.ogg"), 50, TRUE);
@@ -369,11 +370,11 @@ public partial class datum_action_cooldown_mob_cooldown_devour : datum_action_co
         devourer.RemoveInvisibility(type);
         if (!Dm.@in(target, devour_turf))
         {
-            to_chat(devourer, span_warning(I18n.T("Someone stole your dinner!")));
+            to_chat(devourer, span_warning(I18n.T(Tx.someone_stole_your_dinner)));
             return;
         }
-        to_chat(target, span_userdanger(I18n.T("You are consumed by []!", devourer)));
-        devourer.visible_message(span_warning(I18n.T("[] consumes []!", devourer, target)));
+        to_chat(target, span_userdanger(I18n.T(Tx.you_are_consumed_by, devourer)));
+        devourer.visible_message(span_warning(I18n.T(Tx.consumes, devourer, target)));
         await devourer.fully_heal();
         playsound(devourer, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
         //to be received on death

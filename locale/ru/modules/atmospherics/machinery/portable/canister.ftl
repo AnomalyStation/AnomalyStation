@@ -1,0 +1,30 @@
+# machine draft
+error-unauthorized-user = Ошибка - неавторизованный пользователь.
+# machine draft
+hatch = люк { CASE($a1, "gen") }
+# machine draft
+integrity-compromised-repair-hull-with-a = Целостность нарушена, отремонтируйте корпус сварочным инструментом.
+# machine draft
+the-hull-is-welded-together-and-can = Корпус <b>заварен</b> и может быть разрезан.
+# machine draft
+the-internal-cell-has-of-its-total = Во внутреннем элементе питания { $a1 }% от общего заряда.
+# machine draft
+hatch-open-close-it-with-a-screwdriver = Люк открыт, закройте его отвёрткой.
+# machine draft
+new-canister-label = Новая этикетка баллона
+# machine draft
+canister = Канистра
+# machine draft
+open-hatch-first = сначала откройте люк!
+# machine draft
+you-replace-the-cell = вы заменяете батарею
+# machine draft
+you-install-the-cell = вы устанавливаете батарею
+# BandaStation: code/modules/modular_computers/computers/item/computer.dm
+cell-removed = батарея извлечена
+# machine draft
+the-pressure-gauge-on-indicates-a-high = Манометр на { CASE($a1, "pre") } показывает высокое давление внутри... может, стоит передумать?
+# machine draft
+you-begin-cutting-apart = Вы начинаете разрезать { CASE($a1, "acc") }...
+# machine draft
+you-cut-apart = Вы разрезаете { CASE($a1, "acc") } на части.

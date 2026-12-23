@@ -170,4 +170,7 @@ public enum MessageId : byte
 
     /// <summary>Version 123: <see cref="Anomaly.Protocol.InventoryFitsMessage"/>: server to client, State channel (where that item fits, tg's checks; the answer to an ask).</summary>
     InventoryFits = 49,
+
+    /// <summary>Version 125: <see cref="Anomaly.Protocol.KeyedText"/>: server to client, Control channel (a <see cref="ServerText"/> with the templates and arguments behind its text, for a client that shows another language).</summary>
+    KeyedText = 50,
 }

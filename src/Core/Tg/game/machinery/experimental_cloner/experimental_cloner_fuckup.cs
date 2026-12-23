@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_machinery_experimental_cloner_experimental_cloner_fuckup;
 
 namespace Anomaly.Core.Tg;
 
@@ -201,8 +202,8 @@ public partial class datum_experimental_cloner_fuckup_monkey : datum_experimenta
     {
         await DmTask.CompletedTask;
         victim.visible_message(
-            span_boldwarning(I18n.T("[]'s hair begins to grow rapidly!", victim)),
-            span_boldwarning(I18n.T("As you emerge from the pod, all the hair on your body starts to grow!")));
+            span_boldwarning(I18n.T(Tx.s_hair_begins_to_grow_rapidly, victim)),
+            span_boldwarning(I18n.T(Tx.as_you_emerge_from_the_pod_all)));
         (victim as mob_living_carbon).monkeyize();
     }
 }
@@ -216,8 +217,8 @@ public partial class datum_experimental_cloner_fuckup_skeletised : datum_experim
     {
         await victim.emote("scream");
         victim.visible_message(
-            span_boldwarning(I18n.T("[]'s flesh slithers off in a disgusting heap!", victim)),
-            span_boldwarning(I18n.T("As you emerge from the pod, your skin slithers off onto the ground!")));
+            span_boldwarning(I18n.T(Tx.s_flesh_slithers_off_in_a_disgusting, victim)),
+            span_boldwarning(I18n.T(Tx.as_you_emerge_from_the_pod_your)));
         victim.set_species(typeof(datum_species_skeleton));
         Dm.@new<obj_effect_gibspawner_human_bodypartless>(victim.drop_location(), victim);
     }
@@ -240,8 +241,8 @@ public partial class datum_experimental_cloner_fuckup_total_failure : datum_expe
     {
         await victim.emote("scream");
         victim.visible_message(
-            span_boldwarning(I18n.T("[] collapses bonelessly into a writhing heap of flesh!", victim)),
-            span_boldwarning(I18n.T("As you emerge from the pod, your boneless flesh collapses into a writhing heap!")));
+            span_boldwarning(I18n.T(Tx.collapses_bonelessly_into_a_writhing_hea, victim)),
+            span_boldwarning(I18n.T(Tx.as_you_emerge_from_the_pod_your_2)));
         mob_living_basic_fleshblob blob = Dm.@new<mob_living_basic_fleshblob>(victim.drop_location());
         blob.name = Dm.str(victim.real_name);
         blob.real_name = Dm.str(victim.real_name);

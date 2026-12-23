@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_diseases_advance_symptoms_heal;
 
 namespace Anomaly.Core.Tg;
 
@@ -202,7 +203,7 @@ public partial class datum_symptom_heal_starlight : datum_symptom_heal
     {
         object heal_amt = actual_power;
         if (Dm.truthy(carbon_host.get_tox_loss()) && prob(5))
-            to_chat(carbon_host, span_notice(I18n.T("Your skin tingles as the starlight seems to heal you.")));
+            to_chat(carbon_host, span_notice(I18n.T(Tx.your_skin_tingles_as_the_starlight_seems)));
         object needs_update = FALSE;
         needs_update = Dm.add(needs_update, await carbon_host.adjust_tox_loss(-4 * Dm.num(heal_amt), updating_health: FALSE, required_biotype: healable_bodytypes)); // Most effective on toxins
         needs_update = Dm.add(needs_update, await carbon_host.heal_overall_damage(Dm.num(heal_amt), Dm.num(heal_amt), required_bodytype: healable_bodytypes, updating_health: FALSE));
@@ -254,7 +255,7 @@ public partial class datum_symptom_heal_chem : datum_symptom_heal
             if (Dm.truthy(food_conversion))
                 await living_host.adjust_nutrition(0.3f * Dm.num(food));
             if (prob(2))
-                to_chat(living_host, span_notice(I18n.T("You feel a mild warmth as your blood purifies itself.")));
+                to_chat(living_host, span_notice(I18n.T(Tx.you_feel_a_mild_warmth_as_your)));
         }
         return TRUE;
     }
@@ -297,7 +298,7 @@ public partial class datum_symptom_heal_metabolism : datum_symptom_heal
         float lost_nutrition = 9 - (Dm.num(reduced_hunger) * 5);
         await carbon_host.adjust_nutrition(-lost_nutrition * HUNGER_FACTOR); //Hunger depletes at 10x the normal speed
         if (prob(2))
-            to_chat(carbon_host, span_notice(I18n.T("You feel an odd gurgle in your stomach, as if it was working much faster than normal.")));
+            to_chat(carbon_host, span_notice(I18n.T(Tx.you_feel_an_odd_gurgle_in_your)));
         return TRUE;
     }
 }
@@ -348,7 +349,7 @@ public partial class datum_symptom_heal_darkness : datum_symptom_heal
         float heal_amt = 2 * Dm.num(actual_power);
         await carbon_host.heal_overall_damage(heal_amt, heal_amt * 0.5f, required_bodytype: healable_bodytypes);
         if (prob(5))
-            to_chat(carbon_host, span_notice(I18n.T("The darkness soothes and mends your wounds.")));
+            to_chat(carbon_host, span_notice(I18n.T(Tx.the_darkness_soothes_and_mends_your_woun)));
         return TRUE;
     }
 
@@ -432,7 +433,7 @@ public partial class datum_symptom_heal_coma : datum_symptom_heal
             return Dm.num(power) * 0.5f;
         if (Dm.num(living_host.get_brute_loss()) + Dm.num(living_host.get_fire_loss()) >= living_host.maxHealth * 0.7f && !Dm.truthy(active_coma) && !(HAS_TRAIT(living_host, TRAIT_NOSOFTCRIT)))
         {
-            to_chat(living_host, span_warning(I18n.T("You feel yourself slip into a regenerative coma...")));
+            to_chat(living_host, span_warning(I18n.T(Tx.you_feel_yourself_slip_into_a_regenerati)));
             active_coma = TRUE;
             _addtimer(Dm.@new<datum_callback>(this, nameof(coma), living_host), 6 * SECONDS, file: "code/datums/diseases/advance/symptoms/heal.dm", line: 377);
         }
@@ -524,7 +525,7 @@ public partial class datum_symptom_heal_water : datum_symptom_heal
     {
         float heal_amt = 2 * Dm.num(actual_power);
         if (Dm.truthy(await carbon_host.heal_overall_damage(heal_amt * 0.5f, heal_amt, required_bodytype: healable_bodytypes)) && prob(5))
-            to_chat(carbon_host, span_notice(I18n.T("You feel yourself absorbing the water around you to soothe your damaged skin.")));
+            to_chat(carbon_host, span_notice(I18n.T(Tx.you_feel_yourself_absorbing_the_water_ar)));
         return TRUE;
     }
 
@@ -639,14 +640,14 @@ public partial class datum_symptom_heal_plasma : datum_symptom_heal
     {
         float heal_amt = BASE_HEAL_PLASMA_FIXATION * Dm.num(actual_power);
         if (prob(5))
-            to_chat(carbon_host, span_notice(I18n.T("You feel yourself absorbing plasma inside and around you...")));
+            to_chat(carbon_host, span_notice(I18n.T(Tx.you_feel_yourself_absorbing_plasma_insid)));
         float difference = Dm.num(carbon_host.get_body_temp_normal()) - carbon_host.bodytemperature;
         if (prob(5))
         {
             if (difference > -1) // Yes, it's supposed to be -1 and not 0. Probably so you keep getting passive messages even at normal temperature.
-                to_chat(carbon_host, span_notice(I18n.T("You feel warmer.")));
+                to_chat(carbon_host, span_notice(I18n.T(Tx.you_feel_warmer)));
             if (difference < 0)
-                to_chat(carbon_host, span_notice(I18n.T("You feel less hot.")));
+                to_chat(carbon_host, span_notice(I18n.T(Tx.you_feel_less_hot)));
         }
         carbon_host.adjust_bodytemperature(clamp(difference, -20 * temp_rate, 20 * temp_rate));
         object needs_update = FALSE;
@@ -654,7 +655,7 @@ public partial class datum_symptom_heal_plasma : datum_symptom_heal
         object brute_burn_heal = await carbon_host.heal_overall_damage(heal_amt, heal_amt, required_bodytype: healable_bodytypes, updating_health: FALSE);
         needs_update = Dm.add(needs_update, brute_burn_heal);
         if (Dm.truthy(brute_burn_heal) && prob(5))
-            to_chat(carbon_host, span_notice(I18n.T("The pain from your wounds fades rapidly.")));
+            to_chat(carbon_host, span_notice(I18n.T(Tx.the_pain_from_your_wounds_fades_rapidly)));
         if (Dm.truthy(needs_update))
             await carbon_host.updatehealth();
         return TRUE;
@@ -696,7 +697,7 @@ public partial class datum_symptom_heal_radiation : datum_symptom_heal
         if (Dm.truthy(needs_update))
             await carbon_host.updatehealth();
         if (Dm.truthy(brute_burn_heal) && prob(4))
-            to_chat(carbon_host, span_notice(I18n.T("Your skin glows faintly, and you feel your wounds mending themselves.")));
+            to_chat(carbon_host, span_notice(I18n.T(Tx.your_skin_glows_faintly_and_you_feel)));
         return TRUE;
     }
 
@@ -761,7 +762,7 @@ public partial class datum_symptom_heal_genetic : datum_symptom_heal
     public override async DmTask<object> Heal(mob_living carbon_host = null, datum_disease_advance our_disease = null, object actual_power = null)
     {
         if (Dm.truthy(await carbon_host.heal_overall_damage(Dm.num(actual_power), Dm.num(actual_power), required_bodytype: healable_bodytypes)) && prob(5))
-            to_chat(carbon_host, span_notice(I18n.T("You feel your injuries slowly fading away.")));
+            to_chat(carbon_host, span_notice(I18n.T(Tx.you_feel_your_injuries_slowly_fading_awa)));
         return TRUE;
     }
 }

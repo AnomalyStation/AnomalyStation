@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_client_verbs_suicide;
 
 namespace Anomaly.Core.Tg;
 
@@ -105,7 +106,7 @@ public partial class mob_living : mob
         if (Dm.eq(confirm, "Yes"))
             return TRUE;
 
-        balloon_alert(this, I18n.T("suicide attempt aborted!"));
+        balloon_alert(this, I18n.T(Tx.suicide_attempt_aborted));
         return FALSE;
     }
 
@@ -115,14 +116,14 @@ public partial class mob_living : mob
     {
         if (HAS_TRAIT_FROM_ONLY(this, TRAIT_SUICIDED, REF(this)))
         {
-            to_chat(this, span_warning(I18n.T("You are already commiting suicide!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_are_already_commiting_suicide)));
             return FALSE;
         }
 
         area checkable = get_area(this) as area;
         if (Dm.truthy(Dm.bitand(checkable.area_flags, BLOCK_SUICIDE)))
         {
-            to_chat(this, span_warning(I18n.T("You can't commit suicide here! You can ghost if you'd like.")));
+            to_chat(this, span_warning(I18n.T(Tx.you_cant_commit_suicide_here_you_can)));
             return FALSE;
         }
 
@@ -131,17 +132,17 @@ public partial class mob_living : mob
 
         if (stat == DEAD)
         {
-            to_chat(this, span_warning(I18n.T("You're already dead!")));
+            to_chat(this, span_warning(I18n.T(Tx.youre_already_dead)));
             return FALSE;
         }
 
         if (IS_UNCONSCIOUS(this))
         {
-            to_chat(this, span_warning(I18n.T("You need to be conscious to commit suicide!")));
+            to_chat(this, span_warning(I18n.T(Tx.you_need_to_be_conscious_to_commit)));
             return FALSE;
         }
 
-        to_chat(this, span_warning(I18n.T("You can't commit suicide while in a critical condition!")));
+        to_chat(this, span_warning(I18n.T(Tx.you_cant_commit_suicide_while_in_a)));
         return FALSE;
     }
 
@@ -172,7 +173,7 @@ public partial class mob_living : mob
     // tg: code/modules/client/verbs/suicide.dm:103
     public virtual object get_visible_suicide_message()
     {
-        return I18n.T("[] begins to fall down. It looks like [] lost the will to live.", this, p_theyve());
+        return I18n.T(Tx.begins_to_fall_down_it_looks_like, this, p_theyve());
     }
 
     /// Returns an appropriate string for what people who lack visibility hear when this mob kills itself.
@@ -180,7 +181,7 @@ public partial class mob_living : mob
     // tg: code/modules/client/verbs/suicide.dm:108
     public virtual object get_blind_suicide_message()
     {
-        return I18n.T("You hear something hitting the floor.");
+        return I18n.T(Tx.you_hear_something_hitting_the_floor);
     }
 
     /// Inserts logging in both the mob's logs and the investigate log pertaining to their death. Suicide tool is the object we used to commit suicide, if one was held and used (presently only humans use this arg).

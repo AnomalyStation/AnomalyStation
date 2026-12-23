@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_atmospherics_machinery_components_unary_devices_vent_scrubber;
 
 namespace Anomaly.Core.Tg;
 
@@ -391,7 +392,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_scrubber :
     {
         object dot = await base.examine(user, __extra);
         if (Dm.truthy(welded))
-            Dm.append(ref dot, I18n.T("It seems welded shut."));
+            Dm.append(ref dot, I18n.T(Tx.it_seems_welded_shut));
         return dot;
     }
 
@@ -409,17 +410,17 @@ public partial class obj_machinery_atmospherics_components_unary_vent_scrubber :
         await base.welder_act(user, tool);
         if (!Dm.truthy(welder.tool_start_check(user, amount: 1)))
             return TRUE;
-        to_chat(user, span_notice(I18n.T("Now welding the scrubber.")));
+        to_chat(user, span_notice(I18n.T(Tx.now_welding_the_scrubber)));
         if (Dm.truthy(await welder.use_tool(this, user, 20, volume: 50)))
         {
             if (!Dm.truthy(welded))
             {
-                user.visible_message(span_notice(I18n.T("[] welds the scrubber shut.", user)), span_notice(I18n.T("You weld the scrubber shut.")), span_hear(I18n.T("You hear welding.")));
+                user.visible_message(span_notice(I18n.T(Tx.welds_the_scrubber_shut, user)), span_notice(I18n.T(Tx.you_weld_the_scrubber_shut)), span_hear(I18n.T(Tx.you_hear_welding)));
                 welded = TRUE;
             }
             else
             {
-                user.visible_message(span_notice(I18n.T("[] unwelds the scrubber.", user)), span_notice(I18n.T("You unweld the scrubber.")), span_hear(I18n.T("You hear welding.")));
+                user.visible_message(span_notice(I18n.T(Tx.unwelds_the_scrubber, user)), span_notice(I18n.T(Tx.you_unweld_the_scrubber)), span_hear(I18n.T(Tx.you_hear_welding)));
                 welded = FALSE;
             }
             update_appearance(UPDATE_ICON);
@@ -441,7 +442,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_scrubber :
     {
         if (!Dm.truthy(welded) || !Dm.truthy(await do_after(user, 2 * SECONDS, target: this)))
             return null;
-        user.visible_message(span_warning(I18n.T("[] furiously claws at []!", user, this)), span_notice(I18n.T("You manage to clear away the stuff blocking the scrubber.")), span_hear(I18n.T("You hear loud scraping noises.")));
+        user.visible_message(span_warning(I18n.T(Tx.furiously_claws_at, user, this)), span_notice(I18n.T(Tx.you_manage_to_clear_away_the_stuff)), span_hear(I18n.T(Tx.you_hear_loud_scraping_noises)));
         welded = FALSE;
         update_appearance(UPDATE_ICON);
         pipe_vision_img = Dm.image(this, loc, dir: dir);

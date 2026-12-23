@@ -1,0 +1,14 @@
+withers-away = { $a1 } withers away.
+the-petals-of-s-glow-faintly = The petals of { $a1 }'s { $a2 } glow faintly.
+the-petals-of-on-s-glow-faintly = The petals of { $a1 } on { $a2 }'s { $a3 } glow faintly.
+no-limb-there = no limb there!
+no-wounds-to-heal = no wounds to heal!
+already-healing = already healing!
+lays-over-own = { $a1 } lays { $a2 } over { $a3 } own { $a4 }.
+lays-over-s = { $a1 } lays { $a2 } over { $a3 }'s { $a4 }.
+you-lay-over-your = You lay { $a1 } over your { $a2 }.
+you-lay-over-s = You lay { $a1 } over { $a2 }'s { $a3 }.
+lays-over-own-the-petals-begin-to = { $a1 } lays { $a2 } over { $a3 } own { $a4 }. The petals begin to glow, as vines begin to wrap the limb.
+lays-over-s-the-petals-begin-to = { $a1 } lays { $a2 } over { $a3 }'s { $a4 }. The petals begin to glow, as vines begin to wrap the limb.
+you-lay-over-your-the-petals-begin = You lay { $a1 } over your { $a2 }. The petals begin to glow, as vines begin to wrap the limb.
+you-lay-over-s-the-petals-begin = You lay { $a1 } over { $a2 }'s { $a3 }. The petals begin to glow, as vines begin to wrap the limb.

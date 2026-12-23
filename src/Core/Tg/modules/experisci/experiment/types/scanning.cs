@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_experisci_experiment_types_scanning;
 
 namespace Anomaly.Core.Tg;
 
@@ -94,7 +95,7 @@ public partial class datum_experiment_scanning : datum_experiment
     public virtual async DmTask<object> serialize_progress_stage(Type target = null, DmList seen_instances = null)
     {
         object scanned_total = (Dm.truthy(Dm.bitand(traits, EXPERIMENT_TRAIT_DESTRUCTIVE)) && !Dm.truthy(Dm.bitand(traits, EXPERIMENT_TRAIT_TYPECACHE))) ? scanned[target] : seen_instances.len;
-        object message = (scan_message is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T("Scan samples of \\a []", Dm.initial(target, (atom p) => p.name)));
+        object message = (scan_message is var or__1 && Dm.truthy(or__1) ? or__1 : I18n.T(Tx.scan_samples_of, Dm.initial(target, (atom p) => p.name)));
         return EXPERIMENT_PROG_INT(message, scanned_total, required_atoms[target]);
     }
 

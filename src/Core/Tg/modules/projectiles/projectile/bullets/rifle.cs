@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_projectiles_projectile_bullets_rifle;
 
 namespace Anomaly.Core.Tg;
 
@@ -91,6 +92,6 @@ public partial class obj_projectile_bullet_rebar_supermatter : obj_projectile_bu
     public virtual void dust_feedback(atom target = null)
     {
         playsound(get_turf(this), Dm.resource("sound/effects/supermatter.ogg"), 10, TRUE);
-        visible_message(span_danger(I18n.T("[] is hit by [], turning [] to dust in a brilliant flash of light!", target, this, target.p_them())));
+        visible_message(span_danger(I18n.T(Tx.is_hit_by_turning_to_dust_in, target, this, target.p_them())));
     }
 }

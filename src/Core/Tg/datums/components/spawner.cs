@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_spawner;
 
 namespace Anomaly.Core.Tg;
 
@@ -238,7 +239,7 @@ public partial class datum_component_spawner : datum_component
             Waiting.NoSleep(spawn_callback.Invoke(spawned_mob));
 
         if (Dm.truthy(spawn_text))
-            spawner.visible_message(span_danger(I18n.T("A creature [] [].", spawn_text, spawner)));
+            spawner.visible_message(span_danger(I18n.T(Tx.a_creature, spawn_text, spawner)));
     }
 
     /// Remove weakrefs to atoms which have been killed or deleted without us picking it up somehow

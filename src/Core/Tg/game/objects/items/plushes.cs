@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_plushes;
 
 namespace Anomaly.Core.Tg;
 
@@ -36,11 +37,11 @@ public partial class obj_item_toy_plush : obj_item_toy
 
         offspring_type ??= GetType();
 
-        love_message = Dm.list(I18n.T("\n[] is so happy, \\he could rip a seam!", this));
-        partner_message = Dm.list(I18n.T("\n[] has a ring on \\his finger! It says bound to my dear [].", this, partner));
-        heartbroken_message = Dm.list(I18n.T("\n[] looks so sad.", this));
-        vowbroken_message = Dm.list(I18n.T("\n[] lost \\his ring...", this));
-        parent_message = Dm.list(I18n.T("\n[] can't remember what sleep is.", this));
+        love_message = Dm.list(I18n.T(Tx.is_so_happy_could_rip_a_seam, this));
+        partner_message = Dm.list(I18n.T(Tx.has_a_ring_on_finger_it_says, this, partner));
+        heartbroken_message = Dm.list(I18n.T(Tx.looks_so_sad, this));
+        vowbroken_message = Dm.list(I18n.T(Tx.lost_ring, this));
+        parent_message = Dm.list(I18n.T(Tx.cant_remember_what_sleep_is, this));
 
         normal_desc = desc;
         return dot;
@@ -124,7 +125,7 @@ public partial class obj_item_toy_plush : obj_item_toy
         object dot = await base.attack_self(user, modifiers, __extra);
         if (Dm.truthy(stuffed) || grenade != null)
         {
-            to_chat(user, span_notice(I18n.T("You pet []. D'awww.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_pet_dawww, this)));
             if (grenade != null && !Dm.truthy(grenade.active))
             {
                 user.log_message(Dm.text("activated a hidden grenade in [].", this), LOG_VICTIM);
@@ -132,7 +133,7 @@ public partial class obj_item_toy_plush : obj_item_toy
             }
         }
         else
-            to_chat(user, span_notice(I18n.T("You try to pet [], but it has no stuffing. Aww...", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_try_to_pet_but_it_has, this)));
         return dot;
     }
 
@@ -143,33 +144,33 @@ public partial class obj_item_toy_plush : obj_item_toy
         {
             if (grenade != null)
             {
-                to_chat(user, span_notice(I18n.T("You remove the grenade from [].", this)));
+                to_chat(user, span_notice(I18n.T(Tx.you_remove_the_grenade_from, this)));
                 await user.put_in_hands(grenade);
                 return ITEM_INTERACT_SUCCESS;
             }
             if (!Dm.truthy(stuffed))
             {
-                to_chat(user, span_warning(I18n.T("You already murdered it!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_already_murdered_it)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(divine))
             {
-                user.visible_message(span_notice(I18n.T("[] tears out the stuffing from []!", user, this)), span_notice(I18n.T("You rip a bunch of the stuffing from []. Murderer.", this)));
+                user.visible_message(span_notice(I18n.T(Tx.tears_out_the_stuffing_from, user, this)), span_notice(I18n.T(Tx.you_rip_a_bunch_of_the_stuffing, this)));
                 tool.play_tool_sound(this);
                 stuffed = FALSE;
                 return ITEM_INTERACT_SUCCESS;
             }
 
-            to_chat(user, span_notice(I18n.T("What a fool you are. [] is a god, how can you kill a god? What a grand and intoxicating innocence.", this)));
+            to_chat(user, span_notice(I18n.T(Tx.what_a_fool_you_are_is_a, this)));
             await user.adjust_drunk_effect(20, up_to: 50);
 
             turf current_location = get_turf(user);
             area current_area = current_location?.loc as area; //copied from hand tele code
             if (current_location != null && current_area != null && ((int)Dm.num(current_area.area_flags) & NOTELEPORT) != 0)
-                to_chat(user, span_notice(I18n.T("There is no escape. No recall or intervention can work in this place.")));
+                to_chat(user, span_notice(I18n.T(Tx.there_is_no_escape_no_recall_or)));
             else
-                to_chat(user, span_notice(I18n.T("There is no escape. Although recall or intervention can work in this place, attempting to flee from []'s immense power would be futile.", this)));
-            user.visible_message(span_notice(I18n.T("[] lays down their weapons and begs for []'s mercy!", user, this)), span_notice(I18n.T("You lay down your weapons and beg for []'s mercy.", this)));
+                to_chat(user, span_notice(I18n.T(Tx.there_is_no_escape_although_recall_or, this)));
+            user.visible_message(span_notice(I18n.T(Tx.lays_down_their_weapons_and_begs_for, user, this)), span_notice(I18n.T(Tx.you_lay_down_your_weapons_and_beg, this)));
             await user.drop_all_held_items();
             return ITEM_INTERACT_SUCCESS;
         }
@@ -178,18 +179,18 @@ public partial class obj_item_toy_plush : obj_item_toy
         {
             if (Dm.truthy(stuffed))
             {
-                to_chat(user, span_warning(I18n.T("You need to remove some stuffing first!")));
+                to_chat(user, span_warning(I18n.T(Tx.you_need_to_remove_some_stuffing_first)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (grenade != null)
             {
-                to_chat(user, span_warning(I18n.T("[] already has a grenade!", this)));
+                to_chat(user, span_warning(I18n.T(Tx.already_has_a_grenade, this)));
                 return ITEM_INTERACT_BLOCKING;
             }
             if (!Dm.truthy(await user.transferItemToLoc(tool, this)))
                 return ITEM_INTERACT_BLOCKING;
             // tg names [grenade] here before setting it (null: an empty name)
-            user.visible_message(span_warning(I18n.T("[] slides [] into [].", user, grenade, this)), span_danger(I18n.T("You slide [] into [].", tool, this)));
+            user.visible_message(span_warning(I18n.T(Tx.slides_into, user, grenade, this)), span_danger(I18n.T(Tx.you_slide_into, tool, this)));
             grenade = (obj_item_grenade)tool;
             user.log_message(Dm.text("added a grenade ([]) to []", tool.name, this), LOG_GAME);
             return ITEM_INTERACT_SUCCESS;
@@ -216,7 +217,7 @@ public partial class obj_item_toy_plush : obj_item_toy
         //we are not catholic
         if (young == TRUE || Kisser.young == TRUE)
         {
-            user.show_message(span_notice(I18n.T("[] plays tag with [].", this, Kisser)), MSG_VISUAL, span_notice(I18n.T("They're happy.")), NONE);
+            user.show_message(span_notice(I18n.T(Tx.plays_tag_with, this, Kisser)), MSG_VISUAL, span_notice(I18n.T(Tx.theyre_happy)), NONE);
             Kisser.cheer_up();
             cheer_up();
         }
@@ -225,11 +226,11 @@ public partial class obj_item_toy_plush : obj_item_toy
         else if (Dm.@in(Kisser, scorned))
         {
             //message, visible, alternate message, neither visible nor audible
-            user.show_message(span_notice(I18n.T("[] rejects the advances of []!", this, Kisser)), MSG_VISUAL, span_notice(I18n.T("That didn't feel like it worked.")), NONE);
+            user.show_message(span_notice(I18n.T(Tx.rejects_the_advances_of, this, Kisser)), MSG_VISUAL, span_notice(I18n.T(Tx.that_didnt_feel_like_it_worked)), NONE);
         }
         else if (Dm.@in(this, Kisser.scorned))
         {
-            user.show_message(span_notice(I18n.T("[] realises who [] is and turns away.", Kisser, this)), MSG_VISUAL, span_notice(I18n.T("That didn't feel like it worked.")), NONE);
+            user.show_message(span_notice(I18n.T(Tx.realises_who_is_and_turns_away, Kisser, this)), MSG_VISUAL, span_notice(I18n.T(Tx.that_didnt_feel_like_it_worked)), NONE);
         }
 
         //first comes love
@@ -247,20 +248,20 @@ public partial class obj_item_toy_plush : obj_item_toy
 
             if (prob(chance)) //did we bag a date?
             {
-                user.visible_message(span_notice(I18n.T("[] makes [] kiss []!", user, Kisser, this)), span_notice(I18n.T("You make [] kiss []!", Kisser, this)));
+                user.visible_message(span_notice(I18n.T(Tx.makes_kiss, user, Kisser, this)), span_notice(I18n.T(Tx.you_make_kiss, Kisser, this)));
                 if (lover != null) //who cares for the past, we live in the present
                     lover.heartbreak(this);
                 new_lover(Kisser);
                 Kisser.new_lover(this);
             }
             else
-                user.show_message(span_notice(I18n.T("[] rejects the advances of [], maybe next time?", this, Kisser)), MSG_VISUAL, span_notice(I18n.T("That didn't feel like it worked, this time.")), NONE);
+                user.show_message(span_notice(I18n.T(Tx.rejects_the_advances_of_maybe_next_time, this, Kisser)), MSG_VISUAL, span_notice(I18n.T(Tx.that_didnt_feel_like_it_worked_this)), NONE);
         }
 
         //then comes marriage
         else if (Kisser.lover == this && Kisser.partner != this) //need to be lovers (assumes loving is a two way street) but not married (also assumes similar)
         {
-            user.visible_message(span_notice(I18n.T("[] pronounces [] and [] married! D'aw.", user, Kisser, this)), span_notice(I18n.T("You pronounce [] and [] married!", Kisser, this)));
+            user.visible_message(span_notice(I18n.T(Tx.pronounces_and_married_daw, user, Kisser, this)), span_notice(I18n.T(Tx.you_pronounce_and_married, Kisser, this)));
             new_partner(Kisser);
             Kisser.new_partner(this);
         }
@@ -268,21 +269,21 @@ public partial class obj_item_toy_plush : obj_item_toy
         //then comes a baby in a baby's carriage, or an adoption in an adoption's orphanage
         else if (Kisser.partner == this && plush_child == null) //the one advancing does not take ownership of the child and we have a one child policy in the toyshop
         {
-            user.visible_message(span_notice(I18n.T("[] is going to break [] and [] by bashing them like that.", user, Kisser, this)), span_notice(I18n.T("[] passionately embraces [] in your hands. Look away you perv!", Kisser, this)));
+            user.visible_message(span_notice(I18n.T(Tx.is_going_to_break_and_by_bashing, user, Kisser, this)), span_notice(I18n.T(Tx.passionately_embraces_in_your_hands_look, Kisser, this)));
             user.client.give_award(typeof(datum_award_achievement_misc_rule8), user);
             if (plop(Kisser))
-                user.visible_message(span_notice(I18n.T("Something drops at the feet of [].", user)), span_notice(I18n.T("The miracle of oh god did that just come out of []?!", this)));
+                user.visible_message(span_notice(I18n.T(Tx.something_drops_at_the_feet_of, user)), span_notice(I18n.T(Tx.the_miracle_of_oh_god_did_that, this)));
         }
 
         //then comes protection, or abstinence if we are catholic
         else if (Kisser.partner == this && plush_child != null)
         {
-            user.visible_message(span_notice(I18n.T("[] makes [] nuzzle []!", user, Kisser, this)), span_notice(I18n.T("You make [] nuzzle []!", Kisser, this)));
+            user.visible_message(span_notice(I18n.T(Tx.makes_nuzzle, user, Kisser, this)), span_notice(I18n.T(Tx.you_make_nuzzle, Kisser, this)));
         }
 
         //then oh fuck something unexpected happened
         else
-            user.show_message(span_warning(I18n.T("[] and [] don't know what to do with one another.", Kisser, this)), NONE);
+            user.show_message(span_warning(I18n.T(Tx.and_dont_know_what_to_do_with, Kisser, this)), NONE);
     }
 
     // tg: code/game/objects/items/plushes.dm:250
@@ -376,7 +377,7 @@ public partial class obj_item_toy_plush : obj_item_toy
         paternal_parent = Dada;
         young = TRUE;
         name = Dm.text("[] Jr", Mama); //Icelandic naming convention pending
-        normal_desc = I18n.T("[] is a little baby of [] and []!", this, maternal_parent, paternal_parent); //original desc won't be used so the child can have moods
+        normal_desc = I18n.T(Tx.is_a_little_baby_of_and, this, maternal_parent, paternal_parent); //original desc won't be used so the child can have moods
         transform = Dm.mul(transform, 0.75f);
         update_desc();
 
@@ -521,7 +522,7 @@ public partial class obj_item_toy_plush_ratplush : obj_item_toy_plush
             }
             if (!Dm.truthy(await Adjacent(P)))
             {
-                visible_message(span_warning(I18n.T("The two plushies angrily flail at each other before giving up.")));
+                visible_message(span_warning(I18n.T(Tx.the_two_plushies_angrily_flail_at_each)));
                 clash_target = null;
                 P.clashing = FALSE;
                 return;
@@ -723,13 +724,13 @@ public partial class obj_item_toy_plush_moth : obj_item_toy_plush
     // tg: code/game/objects/items/plushes.dm:698
     public override async DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] stares deeply into the eyes of [] and it begins consuming []!  It looks like [] trying to commit suicide!", user, this, user.p_them(), user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.stares_deeply_into_the_eyes_of_and, user, this, user.p_them(), user.p_theyre())));
         suicide_count++;
         if (suicide_count < 3)
-            desc = I18n.T("A plushie depicting an unsettling mothperson. After killing [] [] it's not looking so huggable now...", suicide_count, suicide_count == 1 ? I18n.T("person") : I18n.T("people"));
+            desc = I18n.T(Tx.a_plushie_depicting_an_unsettling_mothpe, suicide_count, suicide_count == 1 ? I18n.T(Tx.person) : I18n.T(Tx.people));
         else
         {
-            desc = I18n.T("A plushie depicting a creepy mothperson. It's killed [] people! I don't think I want to hug it any more!", suicide_count);
+            desc = I18n.T(Tx.a_plushie_depicting_a_creepy_mothperson, suicide_count);
             divine = TRUE;
             resistance_flags = INDESTRUCTIBLE | FIRE_PROOF | ACID_PROOF | LAVA_PROOF;
         }
@@ -755,7 +756,7 @@ public partial class obj_item_toy_plush_monkey : obj_item_toy_plush
         if (tool is not obj_item_food_grown_banana nana)
             return await base.item_interaction(user, tool, modifiers, __extra);
         await nana.forceMove(this); // go into the cotton stomach
-        to_chat(feeder, span_notice(I18n.T("You hand over the [] to [] and watch as it eats...", nana, this)));
+        to_chat(feeder, span_notice(I18n.T(Tx.you_hand_over_the_to_and_watch, nana, this)));
         playsound(this, Dm.resource("sound/items/eatfood.ogg"), 75, TRUE);
         _addtimer(Dm.@new<datum_callback>(this, nameof(eat), feeder, nana), 3 * SECONDS, file: "code/game/objects/items/plushes.dm", line: 816);
         return ITEM_INTERACT_SUCCESS;

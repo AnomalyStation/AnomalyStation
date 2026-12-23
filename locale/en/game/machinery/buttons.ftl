@@ -1,0 +1,17 @@
+the-button-already-contains-a-device = The button already contains a device!
+wont-really-do-anything-meaningful-insid = \The { $a1 } won't really do anything meaningful inside of the button...
+is-stuck-to-you = \The { $a1 } is stuck to you!
+you-add-to-the-button = You add \the { $a1 } to the button.
+the-button-already-contains-a-board = The button already contains a board!
+access-denied = access denied
+open-button-first = open button first!
+empty-button-first = empty button first!
+you-start-unsecuring-the-button-frame = You start unsecuring the button frame...
+you-unsecure-the-button-frame = You unsecure the button frame.
+you-change-the-button-frames-front-panel = You change the button frame's front panel to warning lines.
+you-change-the-button-frames-front-panel-2 = You change the button frame's front panel to default.
+style-swapped = style swapped
+you-remove-from-the-button-frame = You remove \the { $a1 } from the button frame.
+you-remove-the-board-from-the-button = You remove the board from the button frame.
+there-is-inside-which-could-be-removed = There is \a { $a1 } inside, which could be removed with an <b>empty hand</b>.
+there-is-nothing-currently-installed-in = There is nothing currently installed in \the { $a1 }.

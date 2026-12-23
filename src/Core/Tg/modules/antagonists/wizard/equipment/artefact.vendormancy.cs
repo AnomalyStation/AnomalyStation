@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_wizard_equipment_artefact_vendormancy;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,7 +33,7 @@ public partial class obj_item_runic_vendor_scepter : obj_item
     {
         if (Dm.truthy(scepter_is_busy_recharging))
         {
-            user.balloon_alert(user, I18n.T("busy!"));
+            user.balloon_alert(user, I18n.T(Tx.busy));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(check_allowed_items(interacting_with, not_inside: TRUE)))
@@ -47,19 +48,19 @@ public partial class obj_item_runic_vendor_scepter : obj_item
         }
         if (!Dm.truthy(summon_vendor_charges) || get_dist(tile, this) > max_summon_range || get_turf(this) == tile || Dm.truthy(scepter_is_busy_summoning))
         {
-            user.balloon_alert(user, !Dm.truthy(summon_vendor_charges) ? I18n.T("no charges!") : get_dist(tile, this) > max_summon_range
-                ? I18n.T("too far!") : get_turf(this) == tile ? I18n.T("too close!") : I18n.T("already summoning!"));
+            user.balloon_alert(user, !Dm.truthy(summon_vendor_charges) ? I18n.T(Tx.no_charges) : get_dist(tile, this) > max_summon_range
+                ? I18n.T(Tx.too_far) : get_turf(this) == tile ? I18n.T(Tx.too_close) : I18n.T(Tx.already_summoning));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(await tile.is_blocked_turf(TRUE)))
         {
-            user.balloon_alert(user, I18n.T("blocked!"));
+            user.balloon_alert(user, I18n.T(Tx.blocked));
             return ITEM_INTERACT_BLOCKING;
         }
         if (Dm.truthy(summoning_time))
         {
             scepter_is_busy_summoning = TRUE;
-            user.balloon_alert(user, I18n.T("summoning..."));
+            user.balloon_alert(user, I18n.T(Tx.summoning));
             var completed = await do_after(user, summoning_time, target: interacting_with);
             scepter_is_busy_summoning = FALSE;
             if (!Dm.truthy(completed))
@@ -68,7 +69,7 @@ public partial class obj_item_runic_vendor_scepter : obj_item
         if (!Dm.truthy(summon_vendor_charges))
             return NONE;
         playsound(this, Dm.resource("sound/items/weapons/resonator_fire.ogg"), 50, TRUE);
-        user.visible_message(span_warning(I18n.T("[] summons a runic vendor!", user)));
+        user.visible_message(span_warning(I18n.T(Tx.summons_a_runic_vendor, user)));
         Dm.@new<obj_machinery_vending_runic_vendor>(tile);
         summon_vendor_charges--;
         user.changeNext_move(CLICK_CD_MELEE);
@@ -79,13 +80,13 @@ public partial class obj_item_runic_vendor_scepter : obj_item
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
         var result = await base.attack_self(user, modifiers, __extra);
-        user.balloon_alert(user, I18n.T("recharging..."));
+        user.balloon_alert(user, I18n.T(Tx.recharging));
         scepter_is_busy_recharging = TRUE;
         var completed = await do_after(user, 50);
         scepter_is_busy_recharging = FALSE;
         if (Dm.truthy(completed))
         {
-            user.balloon_alert(user, I18n.T("fully charged"));
+            user.balloon_alert(user, I18n.T(Tx.fully_charged));
             summon_vendor_charges = RUNIC_SCEPTER_MAX_CHARGES;
         }
         return result;

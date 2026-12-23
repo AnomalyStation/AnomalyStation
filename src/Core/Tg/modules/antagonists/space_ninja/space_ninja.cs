@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_space_ninja_space_ninja;
 
 namespace Anomaly.Core.Tg;
 
@@ -32,8 +33,8 @@ public partial class datum_antagonist_ninja : datum_antagonist
     // tg: code/modules/antagonists/space_ninja/space_ninja.dm:35
     public virtual void addMemories()
     {
-        antag_memory = Dm.text("[][]", antag_memory, I18n.T("I am an elite mercenary of the mighty Spider Clan. A <font color='red'><B>SPACE NINJA</B></font>!<br>"));
-        antag_memory = Dm.text("[][]", antag_memory, I18n.T("Surprise is my weapon. Shadows are my armor. Without them, I am nothing.<br>"));
+        antag_memory = Dm.text("[][]", antag_memory, I18n.T(Tx.i_am_an_elite_mercenary_of_the));
+        antag_memory = Dm.text("[][]", antag_memory, I18n.T(Tx.surprise_is_my_weapon_shadows_are_my));
     }
 
     /// Adds all the ninja's objectives to the antag datum.  Called when the datum is gained.
@@ -51,7 +52,7 @@ public partial class datum_antagonist_ninja : datum_antagonist
         //Door jacks, flag will be set to complete on when the last door is hijacked
         var doorobjective = Dm.@new<datum_objective_door_jack>();
         doorobjective.doors_required = rand(15, 40);
-        doorobjective.explanation_text = I18n.T("Use your gloves to doorjack [] airlocks on the station.", doorobjective.doors_required);
+        doorobjective.explanation_text = I18n.T(Tx.use_your_gloves_to_doorjack_airlocks_on, doorobjective.doors_required);
         Dm.append(ref objectives, doorobjective);
 
         //Explosive plant, the bomb will register its completion on priming
@@ -66,7 +67,7 @@ public partial class datum_antagonist_ninja : datum_antagonist
         }
         if (bombobjective.detonation_location != null)
         {
-            bombobjective.explanation_text = I18n.T("Detonate your starter bomb in [].  Note that the bomb will not work anywhere else!", bombobjective.detonation_location);
+            bombobjective.explanation_text = I18n.T(Tx.detonate_your_starter_bomb_in_note_that, bombobjective.detonation_location);
             Dm.append(ref objectives, bombobjective);
         }
 
@@ -89,9 +90,9 @@ public partial class datum_antagonist_ninja : datum_antagonist
     {
         await base.greet();
         Dm.output_to(owner.current, Dm.sound("sound/music/antag/ninja_greeting.ogg")); // SEND_SOUND (DIRECT_OUTPUT, rules 12)
-        to_chat(owner.current, span_danger(I18n.T("I am an elite mercenary of the mighty Spider Clan!")));
-        to_chat(owner.current, span_warning(I18n.T("Surprise is my weapon. Shadows are my armor. Without them, I am nothing.")));
-        to_chat(owner.current, span_notice(I18n.T("The station is located to your []. A thrown ninja star will be a great way to get there.",
+        to_chat(owner.current, span_danger(I18n.T(Tx.i_am_an_elite_mercenary_of_the_2)));
+        to_chat(owner.current, span_warning(I18n.T(Tx.surprise_is_my_weapon_shadows_are_my_2)));
+        to_chat(owner.current, span_notice(I18n.T(Tx.the_station_is_located_to_your_a,
             dir2text(get_dir(owner.current, locate(world.maxx / 2, world.maxy / 2, owner.current.z))))));
         await owner.announce_objectives();
     }

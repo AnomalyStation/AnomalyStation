@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_point_point;
 
 namespace Anomaly.Core.Tg;
 
@@ -212,7 +213,7 @@ public partial class mob : atom_movable
                 }
                 else
                 {
-                    to_chat(this, span_warning(I18n.T("You need to wait before pointing again!")));
+                    to_chat(this, span_warning(I18n.T(Tx.you_need_to_wait_before_pointing_again)));
                     return FALSE;
                 }
             }
@@ -241,7 +242,7 @@ public partial class mob_living : mob
         if (!Dm.truthy(await base._pointed(pointing_at)))
             return FALSE;
         log_message(Dm.text("points at []", pointing_at), LOG_EMOTE);
-        visible_message(span_infoplain(I18n.T("[] points at [].", span_name(Dm.text("[]", this)), pointing_at)), span_notice(I18n.T("You point at [].", pointing_at)));
+        visible_message(span_infoplain(I18n.T(Tx.points_at, span_name(Dm.text("[]", this)), pointing_at)), span_notice(I18n.T(Tx.you_point_at, pointing_at)));
         return null;
     }
 }

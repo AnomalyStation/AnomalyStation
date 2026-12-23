@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_wiremod_shell_dispenser;
 
 namespace Anomaly.Core.Tg;
 
@@ -37,7 +38,7 @@ public partial class obj_structure_dispenser_bot : obj_structure
     // tg: code/modules/wiremod/shell/dispenser.dm:30
     public virtual void add_item(mob user = null, obj_item to_add = null)
     {
-        balloon_alert(user, I18n.T("inserted item"));
+        balloon_alert(user, I18n.T(Tx.inserted_item));
         Dm.append(stored_items, to_add);
         Waiting.NoSleep(to_add.forceMove(this));
         RegisterSignal(to_add, COMSIG_MOVABLE_MOVED, nameof(handle_stored_item_moved));
@@ -92,13 +93,13 @@ public partial class obj_structure_dispenser_bot : obj_structure
 
         if (tool.w_class > max_weight && !istype(tool, typeof(obj_item_storage_bag)))
         {
-            balloon_alert(user, I18n.T("item too big!"));
+            balloon_alert(user, I18n.T(Tx.item_too_big));
             return ITEM_INTERACT_BLOCKING;
         }
 
         if (length(stored_items) >= capacity)
         {
-            balloon_alert(user, I18n.T("at maximum capacity!"));
+            balloon_alert(user, I18n.T(Tx.at_maximum_capacity));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -126,7 +127,7 @@ public partial class obj_structure_dispenser_bot : obj_structure
             return null;
         await set_anchored(Dm.not(anchored));
         tool.play_tool_sound(this);
-        balloon_alert(user, Dm.text("[]", Dm.truthy(anchored) ? I18n.T("secured") : I18n.T("unsecured")));
+        balloon_alert(user, Dm.text("[]", Dm.truthy(anchored) ? I18n.T(Tx.secured) : I18n.T(Tx.unsecured)));
         return TRUE;
     }
 }
@@ -202,7 +203,7 @@ public partial class obj_item_circuit_component_dispenser_bot : obj_item_circuit
         {
             if (length(vendor_components) >= max_vendor_components)
             {
-                balloon_alert(user, I18n.T("you have hit vendor component limit!"));
+                balloon_alert(user, I18n.T(Tx.you_have_hit_vendor_component_limit));
                 return;
             }
             obj_item_circuit_component_vendor_component vendor_component = Dm.@new<obj_item_circuit_component_vendor_component>(parent);

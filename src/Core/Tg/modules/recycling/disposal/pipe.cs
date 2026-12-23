@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_recycling_disposal_pipe;
 
 namespace Anomaly.Core.Tg;
 
@@ -194,11 +195,11 @@ public partial class obj_structure_disposalpipe : obj_structure
         if (!Dm.truthy(I.tool_start_check(user, amount: 1, heat_required: HIGH_TEMPERATURE_REQUIRED)))
             return TRUE;
 
-        to_chat(user, span_notice(I18n.T("You start slicing []...", this)));
+        to_chat(user, span_notice(I18n.T(Tx.you_start_slicing, this)));
         if (Dm.truthy(await I.use_tool(this, user, 30, volume: 50)))
         {
             await deconstruct();
-            to_chat(user, span_notice(I18n.T("You slice [].", this)));
+            to_chat(user, span_notice(I18n.T(Tx.you_slice, this)));
         }
         return TRUE;
     }
@@ -363,7 +364,7 @@ public partial class obj_structure_disposalpipe_trunk : obj_structure_disposalpi
         mob user = Dm.arg<mob>(__extra, 0);
         if (Dm.truthy(linked))
         {
-            to_chat(user, span_warning(I18n.T("You need to deconstruct disposal machinery above this pipe!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_deconstruct_disposal_machine)));
             return FALSE;
         }
         return TRUE;

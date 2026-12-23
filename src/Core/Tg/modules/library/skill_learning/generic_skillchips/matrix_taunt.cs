@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_library_skill_learning_generic_skillchips_matrix_taunt;
 
 namespace Anomaly.Core.Tg;
 
@@ -44,7 +45,7 @@ public partial class obj_item_skillchip_matrix_taunt : obj_item_skillchip
             return null;
         if ((source.maxHealth - (Dm.num(source.get_stamina_loss()) + TAUNT_STAMINA_COST)) <= Dm.num(source.crit_threshold))
         {
-            source.balloon_alert(source, I18n.T("too tired!"));
+            source.balloon_alert(source, I18n.T(Tx.too_tired));
             return COMPONENT_CANT_EMOTE;
         }
         return null;

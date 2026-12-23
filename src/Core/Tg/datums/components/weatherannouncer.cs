@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.datums_components_weatherannouncer;
 
 namespace Anomaly.Core.Tg;
 
@@ -158,16 +159,16 @@ public partial class datum_component_weather_announcer : datum_component
     public virtual object get_warning_message()
     {
         if (warning_level == WEATHER_ALERT_CLEAR)
-            return I18n.T("All clear, no weather alerts to report.");
+            return I18n.T(Tx.all_clear_no_weather_alerts_to_report);
         else if (warning_level == WEATHER_ALERT_INCOMING)
-            return I18n.T("Weather front incoming, begin to seek shelter.");
+            return I18n.T(Tx.weather_front_incoming_begin_to_seek_she);
         else if (warning_level == WEATHER_ALERT_IMMINENT_OR_ACTIVE)
         {
             if (!Dm.truthy(is_weather_dangerous))
-                return I18n.T("No risk expected from incoming weather front.");
-            return I18n.T("Weather front imminent, find shelter immediately.");
+                return I18n.T(Tx.no_risk_expected_from_incoming_weather_f);
+            return I18n.T(Tx.weather_front_imminent_find_shelter_imme);
         }
-        return I18n.T("Error in meteorological calculation. Please report this deviation to a trained programmer.");
+        return I18n.T(Tx.error_in_meteorological_calculation_plea);
     }
 
     // tg: code/datums/components/weatherannouncer.dm:144
@@ -280,12 +281,12 @@ public partial class datum_component_weather_announcer : datum_component
         if (time_until_next == null)
             return;
         if (Dm.num(time_until_next) == 0)
-            Dm.append(examine_texts, span_warning(I18n.T("A storm is currently active, please seek shelter.")));
+            Dm.append(examine_texts, span_warning(I18n.T(Tx.a_storm_is_currently_active_please_seek)));
         else
-            Dm.append(examine_texts, span_notice(I18n.T("The next storm is inbound in [].", DisplayTimeText(time_until_next))));
+            Dm.append(examine_texts, span_notice(I18n.T(Tx.the_next_storm_is_inbound_in, DisplayTimeText(time_until_next))));
 
         if (!Dm.truthy(check_accuracy()))
-            Dm.append(examine_texts, span_smallnoticeital(I18n.T("Due to insufficient radar coverage, the timing of this forecast may be inaccurate.")));
+            Dm.append(examine_texts, span_smallnoticeital(I18n.T(Tx.due_to_insufficient_radar_coverage_the_t)));
     }
 
     // tg: code/datums/components/weatherannouncer.dm:231

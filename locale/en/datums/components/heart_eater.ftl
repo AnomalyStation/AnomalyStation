@@ -1,0 +1,9 @@
+this-heart-is-utterly-lifeless-you-wont = This heart is utterly lifeless, you won't receive any boons from consuming it!
+this-heart-is-perfect-you-feel-a = This heart is perfect. You feel a surge of vital energy.
+this-heart-is-not-right-for-you = This heart is not right for you. You now have { $a1 } mutation.
+interrupted = interrupted!
+no-heart = no heart!?
+you-rip-s-out-of-chest = You rip { $a1 }'s { $a2 } out of { $a3 } chest!
+rips-s-out-of-chest = { $a1 } rips { $a2 }'s { $a3 } out of { $a4 } chest!
+rips-your-out-of-your-chest = { $a1 } rips your { $a2 } out of your chest!
+you-feel-something-being-torn-out-of = You feel something being torn out of your chest!

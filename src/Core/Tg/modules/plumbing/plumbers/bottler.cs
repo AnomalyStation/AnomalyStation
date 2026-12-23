@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_plumbing_plumbers_bottler;
 
 namespace Anomaly.Core.Tg;
 
@@ -29,9 +30,9 @@ public partial class obj_machinery_plumbing_bottler : obj_machinery_plumbing
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        Dm.append(ref dot, span_notice(I18n.T("A small screen indicates that it will fill for []u.", wanted_amount)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.a_small_screen_indicates_that_it_will, wanted_amount)));
         if (!Dm.truthy(valid_output_configuration))
-            Dm.append(ref dot, span_warning(I18n.T("A flashing notification on the screen reads: \"Output location error!\"")));
+            Dm.append(ref dot, span_warning(I18n.T(Tx.a_flashing_notification_on_the_screen_re)));
         return dot;
     }
 
@@ -80,14 +81,14 @@ public partial class obj_machinery_plumbing_bottler : obj_machinery_plumbing
         object dot = await base.interact(user, __extra);
         if (!Dm.truthy(valid_output_configuration))
         {
-            to_chat(user, span_warning(I18n.T("A flashing notification on the screen reads: \"Output location error!\"")));
+            to_chat(user, span_warning(I18n.T(Tx.a_flashing_notification_on_the_screen_re)));
             return dot;
         }
         object new_amount = await tgui_input_number(user, "Set Amount to Fill", "Desired Amount", max_value: ((datum_reagents)reagents).maximum_volume, round_value: TRUE);
         if (!Dm.truthy(new_amount) || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)))
             return dot;
         wanted_amount = Dm.num(new_amount);
-        to_chat(user, span_notice(I18n.T(" The [] will now fill for []u.", this, wanted_amount)));
+        to_chat(user, span_notice(I18n.T(Tx.the_will_now_fill_for_u, this, wanted_amount)));
         return dot;
     }
 

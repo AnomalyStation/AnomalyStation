@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.game_objects_items_cards_ids;
 
 namespace Anomaly.Core.Tg;
 
@@ -110,7 +111,7 @@ public partial class obj_item_card_id : obj_item_card
         object dot = base.Initialize(mapload, __extra);
 
         // tg: :146  (SSjob?: a test harness world that creates items without Master has no SSjob, as SSid_access below, rules 10.6)
-        var blank_bank_account = Dm.@new<datum_bank_account>(I18n.T("Unassigned"), SSjob?.get_job_type(typeof(datum_job_unassigned)), Dm.named("player_account", FALSE));
+        var blank_bank_account = Dm.@new<datum_bank_account>(I18n.T(Tx.unassigned), SSjob?.get_job_type(typeof(datum_job_unassigned)), Dm.named("player_account", FALSE));
         set_account(blank_bank_account);
         registered_account.replaceable = TRUE;
 
@@ -598,7 +599,7 @@ public partial class obj_item_card_id : obj_item_card
         if (registered_account != null)
         {
             if (Dm.truthy(transfer_funds))
-                account?.transfer_money(registered_account, registered_account.account_balance, I18n.T("Account transfer"));
+                account?.transfer_money(registered_account, registered_account.account_balance, I18n.T(Tx.account_transfer));
             clear_account();
         }
         if (account == null)
@@ -676,8 +677,8 @@ public partial class obj_item_card_id : obj_item_card
         {
             object minor = null;
             if (Dm.truthy(registered_name) && Dm.truthy(registered_age) && registered_age < AGE_MINOR)
-                minor = I18n.T(" <b>(MINOR)</b>");
-            user.visible_message(span_notice(I18n.T("[] shows you: [] [][].", user, icon2html(this, viewers(user)), name, minor)), span_notice(I18n.T("You show \\the [][].", name, minor)));
+                minor = I18n.T(Tx.minor);
+            user.visible_message(span_notice(I18n.T(Tx.shows_you, user, icon2html(this, viewers(user)), name, minor)), span_notice(I18n.T(Tx.you_show, name, minor)));
         }
         // tg: code/game/objects/items/cards_ids.dm:571
         add_fingerprint(user);
@@ -708,21 +709,21 @@ public partial class obj_item_card_id : obj_item_card
     {
         object dot = base.add_context(source, context, held_item, user);
 
-        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Project pay stand");
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.project_pay_stand);
 
         if (held_item == null || (held_item == this))
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Show ID");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.show_id);
         else if (iscash(held_item) || held_item is obj_item_storage_bag_money)
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert);
         else if (held_item is obj_item_rupee)
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert?");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_2);
 
         if (registered_account == null || Dm.truthy(registered_account.replaceable)) //Same check we use when we check if we can assign an account
-            context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T("Assign account");
+            context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T(Tx.assign_account);
         else if (Dm.num(registered_account.account_balance) > 0)
-            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Withdraw []", MONEY_NAME);
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T(Tx.withdraw, MONEY_NAME);
         if (Dm.truthy(trim) && Dm.truthy(length((trim as datum_id_trim)?.honorifics)))
-            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Toggle honorific");
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T(Tx.toggle_honorific);
         return CONTEXTUAL_SCREENTIP_SET;
     }
 
@@ -732,7 +733,7 @@ public partial class obj_item_card_id : obj_item_card
         object dot = base.add_item_context(source, context, target, user);
         if (iscash(target))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert into card");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.insert_into_card);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -743,13 +744,13 @@ public partial class obj_item_card_id : obj_item_card
     {
         if (!(last_holopay_projection <= world.time)) // COOLDOWN_FINISHED (__DEFINES/cooldowns.dm), inline (rules 11.1)
         {
-            balloon_alert(user, I18n.T("still recharging"));
+            balloon_alert(user, I18n.T(Tx.still_recharging));
             return;
         }
         if (!Dm.truthy(can_be_used_in_payment(user as mob_living)))
         {
-            balloon_alert(user, I18n.T("no account!"));
-            to_chat(user, span_warning(I18n.T("You need a valid bank account to do this.")));
+            balloon_alert(user, I18n.T(Tx.no_account));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_a_valid_bank_account_to)));
             return;
         }
         /// Determines where the holopay will be placed based on tile contents
@@ -764,8 +765,8 @@ public partial class obj_item_card_id : obj_item_card
             projection = user_loc;
         if (projection == null)
         {
-            balloon_alert(user, I18n.T("no space"));
-            to_chat(user, span_warning(I18n.T("You need to be standing on or near an open tile to do this.")));
+            balloon_alert(user, I18n.T(Tx.no_space));
+            to_chat(user, span_warning(I18n.T(Tx.you_need_to_be_standing_on_or)));
             return;
         }
         /// Success: Valid tile for holopay placement
@@ -849,7 +850,7 @@ public partial class obj_item_card_id : obj_item_card
     public virtual void set_holopay_name(object name = null)
     {
         if (length(name) < 3 || length(name) > MAX_NAME_LEN)
-            to_chat(usr, span_warning(I18n.T("Must be between 3 - 42 characters.")));
+            to_chat(usr, span_warning(I18n.T(Tx.must_be_between_3_42_characters)));
         else
             holopay_name = html_encode(trim(Dm.str(name), MAX_NAME_LEN));
     }
@@ -859,7 +860,7 @@ public partial class obj_item_card_id : obj_item_card
     {
         if (tool is obj_item_rupee)
         {
-            to_chat(user, span_warning(I18n.T("Your ID smartly rejects the strange shard of glass. Who knew, apparently it's not ACTUALLY valuable!")));
+            to_chat(user, span_warning(I18n.T(Tx.your_id_smartly_rejects_the_strange_shar)));
             return ITEM_INTERACT_BLOCKING;
         }
         else if (iscash(tool))
@@ -870,7 +871,7 @@ public partial class obj_item_card_id : obj_item_card
             object money_added = mass_insert_money(money_contained, user);
             if (!Dm.truthy(money_added))
                 return ITEM_INTERACT_BLOCKING;
-            to_chat(user, span_notice(I18n.T("You stuff the contents into the card! They disappear in a puff of bluespace smoke, adding [] worth of [] to the linked account.", money_added, MONEY_NAME)));
+            to_chat(user, span_notice(I18n.T(Tx.you_stuff_the_contents_into_the_card, money_added, MONEY_NAME)));
             return ITEM_INTERACT_SUCCESS;
         }
         return NONE;
@@ -885,24 +886,24 @@ public partial class obj_item_card_id : obj_item_card
 
         if (registered_account == null)
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't have a linked account to deposit [] into!", this, money)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_have_a_linked_account_to_deposit, this, money)));
             return FALSE;
         }
         object cash_money = money.get_item_credit_value();
         if (!Dm.truthy(cash_money))
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't seem to be worth anything!", money)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_seem_to_be_worth_anything, money)));
             return FALSE;
         }
-        registered_account.adjust_money(cash_money, I18n.T("System: Deposit"));
+        registered_account.adjust_money(cash_money, I18n.T(Tx.system_deposit));
         SSblackbox.record_feedback("amount", "credits_inserted", cash_money);
         log_econ(Dm.text("[] [] were inserted into [] owned by []", cash_money, MONEY_NAME, this, this.registered_name));
         if (physical_currency)
-            to_chat(user, span_notice(I18n.T("You stuff [] into []. It disappears in a small puff of bluespace smoke, adding [] [] to the linked account.", money, this, cash_money, MONEY_NAME)));
+            to_chat(user, span_notice(I18n.T(Tx.you_stuff_into_it_disappears_in_a, money, this, cash_money, MONEY_NAME)));
         else
-            to_chat(user, span_notice(I18n.T("You insert [] into [], adding [] [] to the linked account.", money, this, cash_money, MONEY_NAME)));
+            to_chat(user, span_notice(I18n.T(Tx.you_insert_into_adding_to_the_linked, money, this, cash_money, MONEY_NAME)));
 
-        to_chat(user, span_notice(I18n.T("The linked account now reports a balance of [] [].", registered_account.account_balance, MONEY_SYMBOL)));
+        to_chat(user, span_notice(I18n.T(Tx.the_linked_account_now_reports_a_balance, registered_account.account_balance, MONEY_SYMBOL)));
         qdel(money);
         return TRUE;
     }
@@ -912,7 +913,7 @@ public partial class obj_item_card_id : obj_item_card
     {
         if (registered_account == null)
         {
-            to_chat(user, span_warning(I18n.T("[] doesn't have a linked account to deposit into!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.doesnt_have_a_linked_account_to_deposit_2, this)));
             return FALSE;
         }
 
@@ -927,7 +928,7 @@ public partial class obj_item_card_id : obj_item_card
             CHECK_TICK();
         }
 
-        registered_account.adjust_money(total, I18n.T("System: Deposit"));
+        registered_account.adjust_money(total, I18n.T(Tx.system_deposit));
         SSblackbox.record_feedback("amount", "credits_inserted", total);
         log_econ(Dm.text("[] [] were inserted into [] owned by []", total, MONEY_NAME, this, this.registered_name));
         QDEL_LIST(money);
@@ -948,28 +949,28 @@ public partial class obj_item_card_id : obj_item_card
     {
         if (loc != user)
         {
-            to_chat(user, span_warning(I18n.T("You must be holding the ID to continue!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_holding_the_id_to)));
             return FALSE;
         }
         DmList user_memories = user.mind.memories;
         var user_key = user_memories[typeof(datum_memory_key_account)] as datum_memory_key_account;
         object default_account = (user_key != null && Dm.truthy(user_key.remembered_id)) ? user_key.remembered_id : 11111;
-        object new_bank_id = await tgui_input_number(user, I18n.T("Enter the account ID to associate with this card."), I18n.T("Link Bank Account"), default_account, 999999, 111111);
+        object new_bank_id = await tgui_input_number(user, I18n.T(Tx.enter_the_account_id_to_associate_with), I18n.T(Tx.link_bank_account), default_account, 999999, 111111);
         if (!Dm.truthy(new_bank_id) || QDELETED(user) || QDELETED(this) || issilicon(user) || !Dm.truthy(alt_click_can_use_id(user)) || loc != user)
             return FALSE;
         if (Dm.eq(registered_account?.account_id, new_bank_id))
         {
-            to_chat(user, span_warning(I18n.T("The account ID was already assigned to this card.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_account_id_was_already_assigned_to)));
             return FALSE;
         }
         var account = SSeconomy.bank_accounts_by_id[Dm.text("[]", new_bank_id)] as datum_bank_account;
         if (account == null)
         {
-            to_chat(user, span_warning(I18n.T("The account ID number provided is invalid.")));
+            to_chat(user, span_warning(I18n.T(Tx.the_account_id_number_provided_is_invali)));
             return FALSE;
         }
         set_account(account, transfer_funds: TRUE);
-        to_chat(user, span_notice(I18n.T("The provided account has been linked to this ID card. It contains [] [].", account.account_balance, MONEY_NAME)));
+        to_chat(user, span_notice(I18n.T(Tx.the_provided_account_has_been_linked_to, account.account_balance, MONEY_NAME)));
         return TRUE;
     }
 
@@ -986,10 +987,10 @@ public partial class obj_item_card_id : obj_item_card
         }
         if (Dm.truthy(registered_account.account_debt))
         {
-            object choice = await tgui_alert(user, I18n.T("Choose An Action"), I18n.T("Bank Account"), Dm.list(I18n.T("Withdraw"), I18n.T("Pay Debt")));
+            object choice = await tgui_alert(user, I18n.T(Tx.choose_an_action), I18n.T(Tx.bank_account), Dm.list(I18n.T(Tx.withdraw_2), I18n.T(Tx.pay_debt)));
             if (!Dm.truthy(choice) || QDELETED(user) || QDELETED(this) || !Dm.truthy(alt_click_can_use_id(living_user)) || loc != user)
                 return CLICK_ACTION_BLOCKING;
-            if (Dm.eq(choice, I18n.T("Pay Debt")))
+            if (Dm.eq(choice, I18n.T(Tx.pay_debt)))
             {
                 await pay_debt(user);
                 return CLICK_ACTION_SUCCESS;
@@ -997,35 +998,35 @@ public partial class obj_item_card_id : obj_item_card
         }
         if (loc != user)
         {
-            to_chat(user, span_warning(I18n.T("You must be holding the ID to continue!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_holding_the_id_to)));
             return CLICK_ACTION_BLOCKING;
         }
         if (Dm.truthy(registered_account.replaceable) && !Dm.truthy(registered_account.account_balance))
         {
-            object choice = await tgui_alert(user, I18n.T("This card's account is unassigned. Would you like to link a bank account?"), I18n.T("Bank Account"), Dm.list(I18n.T("Link Account"), I18n.T("Leave Unassigned")));
+            object choice = await tgui_alert(user, I18n.T(Tx.this_cards_account_is_unassigned_would_y), I18n.T(Tx.bank_account), Dm.list(I18n.T(Tx.link_account), I18n.T(Tx.leave_unassigned)));
             if (!Dm.truthy(choice) || QDELETED(user) || QDELETED(this) || !Dm.truthy(alt_click_can_use_id(living_user)) || loc != user)
                 return CLICK_ACTION_BLOCKING;
-            if (Dm.eq(choice, I18n.T("Link Account")))
+            if (Dm.eq(choice, I18n.T(Tx.link_account)))
             {
                 await set_new_account(living_user);
                 return CLICK_ACTION_SUCCESS;
             }
         }
-        object amount_to_remove = await tgui_input_number(user, I18n.T("How much do you want to withdraw? (Max: [] [])", registered_account.account_balance, MONEY_SYMBOL), I18n.T("Withdraw Funds"), max_value: registered_account.account_balance);
+        object amount_to_remove = await tgui_input_number(user, I18n.T(Tx.how_much_do_you_want_to_withdraw, registered_account.account_balance, MONEY_SYMBOL), I18n.T(Tx.withdraw_funds), max_value: registered_account.account_balance);
         if (!Dm.truthy(amount_to_remove) || QDELETED(user) || QDELETED(this) || issilicon(user) || loc != user)
             return CLICK_ACTION_BLOCKING;
         if (!Dm.truthy(alt_click_can_use_id(living_user)))
             return CLICK_ACTION_BLOCKING;
-        if (!Dm.truthy(registered_account.adjust_money(-Dm.num(amount_to_remove), I18n.T("System: Withdrawal"))))
+        if (!Dm.truthy(registered_account.adjust_money(-Dm.num(amount_to_remove), I18n.T(Tx.system_withdrawal))))
         {
             float difference = Dm.num(amount_to_remove) - registered_account.account_balance;
             // MONEY_NAME_AUTOPURAL(difference) (__DEFINES/economy.dm:99), inline (rules 11.1)
-            await registered_account.bank_card_talk(span_warning(I18n.T("ERROR: The linked account requires [] more [] to perform that withdrawal.", difference, Dm.text("credit[]", difference == 1 ? "" : "s"))), TRUE);
+            await registered_account.bank_card_talk(span_warning(I18n.T(Tx.error_the_linked_account_requires_more_t, difference, Dm.text("credit[]", difference == 1 ? "" : "s"))), TRUE);
             return CLICK_ACTION_BLOCKING;
         }
         var holochip = Dm.@new<obj_item_holochip>(user.drop_location(), amount_to_remove);
         await user.put_in_hands(holochip);
-        to_chat(user, span_notice(I18n.T("You withdraw [] [] into a holochip.", amount_to_remove, MONEY_NAME)));
+        to_chat(user, span_notice(I18n.T(Tx.you_withdraw_into_a_holochip, amount_to_remove, MONEY_NAME)));
         SSblackbox.record_feedback("amount", "credits_removed", amount_to_remove);
         log_econ(Dm.text("[] [] were removed from [] owned by []", amount_to_remove, MONEY_NAME, this, registered_name));
         return CLICK_ACTION_SUCCESS;
@@ -1044,16 +1045,16 @@ public partial class obj_item_card_id : obj_item_card
     // tg: code/game/objects/items/cards_ids.dm:867
     public virtual async DmTask pay_debt(object user = null)
     {
-        object amount_to_pay = await tgui_input_number(user, I18n.T("How much do you want to pay? (Max: [] [])", registered_account.account_balance, MONEY_SYMBOL), I18n.T("Debt Payment"), max_value: min(registered_account.account_balance, registered_account.account_debt));
+        object amount_to_pay = await tgui_input_number(user, I18n.T(Tx.how_much_do_you_want_to_pay, registered_account.account_balance, MONEY_SYMBOL), I18n.T(Tx.debt_payment), max_value: min(registered_account.account_balance, registered_account.account_debt));
         if (!Dm.truthy(amount_to_pay) || QDELETED(this) || loc != user || !Dm.truthy(alt_click_can_use_id(user as mob_living)))
             return;
         float prev_debt = registered_account.account_debt;
         float amount_paid = registered_account.pay_debt(amount_to_pay);
         if (Dm.truthy(amount_paid))
         {
-            string message = span_notice(I18n.T("You pay [] [] of a [] [] debt. [] [] to go.", amount_to_pay, MONEY_NAME, prev_debt, MONEY_SYMBOL, registered_account.account_debt, MONEY_SYMBOL));
+            string message = span_notice(I18n.T(Tx.you_pay_of_a_debt_to_go, amount_to_pay, MONEY_NAME, prev_debt, MONEY_SYMBOL, registered_account.account_debt, MONEY_SYMBOL));
             if (!Dm.truthy(registered_account.account_debt))
-                message = span_nicegreen(I18n.T("You pay the last [] [] of your debt, extinguishing it. Congratulations!", amount_to_pay, MONEY_NAME));
+                message = span_nicegreen(I18n.T(Tx.you_pay_the_last_of_your_debt, amount_to_pay, MONEY_NAME));
             to_chat(user, message);
         }
     }
@@ -1067,23 +1068,23 @@ public partial class obj_item_card_id : obj_item_card
 
         if (Dm.truthy(registered_account) && registered_account.account_id != null)
         {
-            Dm.append(ref dot, I18n.T("The account linked to the ID belongs to '[]' and reports a balance of [] [].", registered_account.account_holder, registered_account.account_balance, MONEY_SYMBOL));
+            Dm.append(ref dot, I18n.T(Tx.the_account_linked_to_the_id_belongs, registered_account.account_holder, registered_account.account_balance, MONEY_SYMBOL));
             if (Dm.@in(ACCESS_COMMAND, access))
             {
                 datum_bank_account linked_dept = SSeconomy.get_dep_account(registered_account.account_job.paycheck_department);
-                Dm.append(ref dot, I18n.T("The [] linked to the ID reports a balance of [] [].", linked_dept.account_holder, linked_dept.account_balance, MONEY_SYMBOL));
+                Dm.append(ref dot, I18n.T(Tx.the_linked_to_the_id_reports_a, linked_dept.account_holder, linked_dept.account_balance, MONEY_SYMBOL));
             }
         }
         else
-            Dm.append(ref dot, span_notice(I18n.T("Alt-Right-Click the ID to set the linked bank account.")));
+            Dm.append(ref dot, span_notice(I18n.T(Tx.alt_right_click_the_id_to_set)));
 
         if (HAS_TRAIT(user, TRAIT_ID_APPRAISER))
         {
-            Dm.append(ref dot, HAS_TRAIT(this, TRAIT_JOB_FIRST_ID_CARD) ? span_boldnotice(I18n.T("Hmm... yes, this ID was issued from Central Command!")) : span_boldnotice(I18n.T("This ID was created in this sector, not by Central Command.")));
+            Dm.append(ref dot, HAS_TRAIT(this, TRAIT_JOB_FIRST_ID_CARD) ? span_boldnotice(I18n.T(Tx.hmm_yes_this_id_was_issued_from)) : span_boldnotice(I18n.T(Tx.this_id_was_created_in_this_sector)));
             if (HAS_TRAIT(this, TRAIT_TASTEFULLY_THICK_ID_CARD) && (Dm.truthy(user.is_holding(this)) || (Dm.truthy(await IsReachableBy(user)) && Dm.truthy(await user.put_in_hands(this, ignore_animation: FALSE)))))
             {
                 ADD_TRAIT(this, TRAIT_NODROP, "psycho");
-                Dm.append(ref dot, span_hypnophrase(I18n.T("Look at that subtle coloring... The tasteful thickness of it. Oh my God, it even has a watermark...")));
+                Dm.append(ref dot, span_hypnophrase(I18n.T(Tx.look_at_that_subtle_coloring_the_tastefu)));
                 sound slowbeat = sound(Dm.resource("sound/effects/health/slowbeat.ogg"), repeat: TRUE);
                 user.playsound_local(get_turf(this), slowbeat, 40, 0, channel: CHANNEL_HEARTBEAT, use_reverb: FALSE);
                 if (isliving(user))
@@ -1094,7 +1095,7 @@ public partial class obj_item_card_id : obj_item_card
                 _addtimer(Dm.@new<datum_callback>(this, nameof(drop_card), user), 10 * SECONDS, file: "code/game/objects/items/cards_ids.dm", line: 901);
             }
         }
-        Dm.append(ref dot, span_notice(I18n.T("<i>There's more information below, you can look again to take a closer look...</i>")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.theres_more_information_below_you_can_lo)));
         return dot;
     }
 
@@ -1105,39 +1106,39 @@ public partial class obj_item_card_id : obj_item_card
         if (!Dm.truthy(user.can_read(this)))
             return dot;
 
-        Dm.append(ref dot, span_notice(I18n.T("<i>You examine [] closer, and note the following...</i>", this)));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_examine_closer_and_note_the_followin, this)));
 
         if (Dm.truthy(registered_age))
-            Dm.append(ref dot, I18n.T("The card indicates that the holder is [] years old. []", registered_age, (registered_age < AGE_MINOR) ? I18n.T("There's a holographic stripe that reads <b>[]</b> along the bottom of the card.", span_danger(I18n.T("'MINOR: DO NOT SERVE ALCOHOL OR TOBACCO'"))) : ""));
+            Dm.append(ref dot, I18n.T(Tx.the_card_indicates_that_the_holder_is, registered_age, (registered_age < AGE_MINOR) ? I18n.T(Tx.theres_a_holographic_stripe_that_reads_a, span_danger(I18n.T(Tx.minor_do_not_serve_alcohol_or_tobacco))) : ""));
         if (Dm.truthy(registered_account))
         {
             if (Dm.truthy(registered_account.mining_points))
-                Dm.append(ref dot, I18n.T("There's [] mining point[] loaded onto the card's bank account.", registered_account.mining_points, registered_account.mining_points == 1 ? "" : "s"));
-            Dm.append(ref dot, I18n.T("The account linked to the ID belongs to '[]' and reports a balance of [] [].", registered_account.account_holder, registered_account.account_balance, MONEY_SYMBOL));
+                Dm.append(ref dot, I18n.T(Tx.theres_mining_point_loaded_onto_the_card, registered_account.mining_points, registered_account.mining_points == 1 ? "" : "s"));
+            Dm.append(ref dot, I18n.T(Tx.the_account_linked_to_the_id_belongs, registered_account.account_holder, registered_account.account_balance, MONEY_SYMBOL));
             if (Dm.truthy(registered_account.account_debt))
-                Dm.append(ref dot, span_warning(I18n.T("The account is currently indebted for [] []. []% of all earnings will go towards extinguishing it.", registered_account.account_debt, MONEY_SYMBOL, 100 * DEBT_COLLECTION_COEFF)));
+                Dm.append(ref dot, span_warning(I18n.T(Tx.the_account_is_currently_indebted_for_of, registered_account.account_debt, MONEY_SYMBOL, 100 * DEBT_COLLECTION_COEFF)));
             if (registered_account.account_job != null)
             {
                 datum_bank_account D = SSeconomy.get_dep_account(registered_account.account_job.paycheck_department);
                 if (D != null)
-                    Dm.append(ref dot, I18n.T("The [] reports a balance of [] [].", D.account_holder, D.account_balance, MONEY_SYMBOL));
+                    Dm.append(ref dot, I18n.T(Tx.the_reports_a_balance_of, D.account_holder, D.account_balance, MONEY_SYMBOL));
             }
-            Dm.append(ref dot, span_info(I18n.T("Alt-Click the ID to pull money from the linked account in the form of holochips.")));
-            Dm.append(ref dot, span_info(I18n.T("You can insert [] into the linked account by pressing holochips, cash, or coins against the ID.", MONEY_NAME)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.alt_click_the_id_to_pull_money)));
+            Dm.append(ref dot, span_info(I18n.T(Tx.you_can_insert_into_the_linked_account, MONEY_NAME)));
             if (Dm.truthy(registered_account.replaceable))
-                Dm.append(ref dot, span_info(I18n.T("Alt-Right-Click the ID to change the linked bank account.")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.alt_right_click_the_id_to_change)));
             if (registered_account.civilian_bounty != null)
             {
-                Dm.append(ref dot, span_info(I18n.T("<b>There is an active civilian bounty.</b>")));
+                Dm.append(ref dot, span_info(I18n.T(Tx.there_is_an_active_civilian_bounty)));
                 Dm.append(ref dot, span_info(Dm.text("<i>[]</i>", registered_account.bounty_text())));
-                Dm.append(ref dot, span_info(I18n.T("Quantity: []", registered_account.bounty_num())));
-                Dm.append(ref dot, span_info(I18n.T("Reward: []", registered_account.bounty_value())));
+                Dm.append(ref dot, span_info(I18n.T(Tx.quantity, registered_account.bounty_num())));
+                Dm.append(ref dot, span_info(I18n.T(Tx.reward, registered_account.bounty_value())));
             }
             if (Dm.eq(registered_account.account_holder, user.real_name))
-                Dm.append(ref dot, span_boldnotice(I18n.T("If you lose this ID card, you can reclaim your account by Alt-Clicking a blank ID card while holding it and entering your account ID number.")));
+                Dm.append(ref dot, span_boldnotice(I18n.T(Tx.if_you_lose_this_id_card_you)));
         }
         else
-            Dm.append(ref dot, span_info(I18n.T("There is no registered account linked to this card. Alt-Click to add one.")));
+            Dm.append(ref dot, span_info(I18n.T(Tx.there_is_no_registered_account_linked_to)));
 
         return dot;
     }
@@ -1153,7 +1154,7 @@ public partial class obj_item_card_id : obj_item_card
         {
             if (IS_UNCONSCIOUS_OR_CRIT(viewing_mob) || viewing_mob == user)
                 continue;
-            await viewing_mob.say(I18n.T("Is something wrong? []... you're sweating.", first_name(user.name)), forced: "psycho");
+            await viewing_mob.say(I18n.T(Tx.is_something_wrong_youre_sweating, first_name(user.name)), forced: "psycho");
             break;
         }
     }
@@ -1209,9 +1210,9 @@ public partial class obj_item_card_id : obj_item_card
         if (Dm.truthy(registered_name))
         {
             if (Dm.truthy(trim) && Dm.truthy(Dm.bitand(honorific_position, Dm.bitnot(HONORIFIC_POSITION_NONE))))
-                name_string = I18n.T("[]'s ID Card", update_honorific());
+                name_string = I18n.T(Tx.s_id_card, update_honorific());
             else
-                name_string = I18n.T("[]'s ID Card", registered_name);
+                name_string = I18n.T(Tx.s_id_card, registered_name);
         }
         else
             name_string = Dm.initial(this, (atom p) => p.name);
@@ -1223,15 +1224,15 @@ public partial class obj_item_card_id : obj_item_card
             if (Dm.truthy(assignment))
             {
                 object intern_alt_name = (trim as datum_id_trim)?.intern_alt_name;
-                assignment_string = Dm.truthy(intern_alt_name) ? intern_alt_name : I18n.T("Intern []", assignment);
+                assignment_string = Dm.truthy(intern_alt_name) ? intern_alt_name : I18n.T(Tx.intern, assignment);
             }
             else
-                assignment_string = I18n.T("Intern");
+                assignment_string = I18n.T(Tx.intern_2);
         }
         else
             assignment_string = assignment;
 
-        name = I18n.T("[] ([])", name_string, assignment_string);
+        name = I18n.T(Tx.text, name_string, assignment_string);
 
         if (ishuman(loc))
         {
@@ -1246,13 +1247,13 @@ public partial class obj_item_card_id : obj_item_card
     {
         float sw__1 = honorific_position;
         if (sw__1 == HONORIFIC_POSITION_FIRST)
-            honorific_title = I18n.T("[] []", chosen_honorific, first_name(registered_name));
+            honorific_title = I18n.T(Tx.text_2, chosen_honorific, first_name(registered_name));
         else if (sw__1 == HONORIFIC_POSITION_LAST)
-            honorific_title = I18n.T("[] []", chosen_honorific, last_name(registered_name));
+            honorific_title = I18n.T(Tx.text_2, chosen_honorific, last_name(registered_name));
         else if (sw__1 == HONORIFIC_POSITION_FIRST_FULL)
-            honorific_title = I18n.T("[] []", chosen_honorific, registered_name);
+            honorific_title = I18n.T(Tx.text_2, chosen_honorific, registered_name);
         else if (sw__1 == HONORIFIC_POSITION_LAST_FULL)
-            honorific_title = I18n.T("[][]", registered_name, chosen_honorific);
+            honorific_title = I18n.T(Tx.text_3, registered_name, chosen_honorific);
         return honorific_title;
     }
 
@@ -1300,8 +1301,8 @@ public partial class obj_item_card_id_departmental_budget : obj_item_card_id
         if (department_account != null)
         {
             set_account(department_account);
-            name = I18n.T("departmental card ([])", department_name);
-            desc = I18n.T("Provides access to the [].", department_name);
+            name = I18n.T(Tx.departmental_card, department_name);
+            desc = I18n.T(Tx.provides_access_to_the, department_name);
         }
         if (SSeconomy != null)
             Dm.append(ref SSeconomy.dep_cards, this);
@@ -1324,7 +1325,7 @@ public partial class obj_item_card_id_departmental_budget : obj_item_card_id
     // tg: code/game/objects/items/cards_ids.dm:1164
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)
     {
-        await registered_account.bank_card_talk(span_warning(I18n.T("Withdrawing is not compatible with this card design.")), TRUE); //prevents the vault bank machine being useless and putting money from the budget to your card to go over personal crates
+        await registered_account.bank_card_talk(span_warning(I18n.T(Tx.withdrawing_is_not_compatible_with_this)), TRUE); //prevents the vault bank machine being useless and putting money from the budget to your card to go over personal crates
         return CLICK_ACTION_BLOCKING;
     }
 }
@@ -1357,7 +1358,7 @@ public partial class obj_item_card_id_advanced : obj_item_card_id
         object dot = base.add_context(source, context, held_item, user);
         if (held_item is obj_item_toy_crayon)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Recolor ID");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.recolor_id);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -1388,7 +1389,7 @@ public partial class obj_item_card_id_advanced : obj_item_card_id
     {
         if (Dm.truthy(our_crayon.is_capped))
         {
-            balloon_alert(user, I18n.T("take the cap off first!"));
+            balloon_alert(user, I18n.T(Tx.take_the_cap_off_first));
             return ITEM_INTERACT_BLOCKING;
         }
         object choice = await tgui_alert(usr, "Recolor Department or Subdepartment?", "Recoloring ID...", Dm.list("Department", "Subdepartment"));
@@ -1405,14 +1406,14 @@ public partial class obj_item_card_id_advanced : obj_item_card_id
             if (!Dm.truthy(await do_after(user, 2 * SECONDS)))
                 return ITEM_INTERACT_BLOCKING;
             department_color_override = our_crayon.paint_color;
-            balloon_alert(user, I18n.T("recolored"));
+            balloon_alert(user, I18n.T(Tx.recolored));
         }
         else if (Dm.eq(choice, "Subdepartment"))
         {
             if (!Dm.truthy(await do_after(user, 1 * SECONDS)))
                 return ITEM_INTERACT_BLOCKING;
             subdepartment_color_override = our_crayon.paint_color;
-            balloon_alert(user, I18n.T("recolored"));
+            balloon_alert(user, I18n.T(Tx.recolored));
         }
         await update_icon();
         return ITEM_INTERACT_SUCCESS;
@@ -1487,7 +1488,7 @@ public partial class obj_item_card_id_advanced : obj_item_card_id
     {
         if (Dm.truthy(inherent_assigned_name) && Dm.eq(registered_name, inherent_assigned_name))
         {
-            name = I18n.T("[][]", Dm.initial(this, (atom p) => p.name), (!Dm.truthy(assignment) || Dm.eq(assignment, inherent_assigned_name)) ? "" : I18n.T(" ([])", assignment));
+            name = I18n.T(Tx.text_3, Dm.initial(this, (atom p) => p.name), (!Dm.truthy(assignment) || Dm.eq(assignment, inherent_assigned_name)) ? "" : I18n.T(Tx.text_4, assignment));
             return;
         }
 
@@ -1593,7 +1594,7 @@ public partial class obj_item_card_id_advanced_debug : obj_item_card_id_advanced
         object dot = base.alt_click_can_use_id(user);
         if (!Dm.truthy(dot) || user.client?.holder == null) // admins only as a safety so people don't steal all the dollars. spawn in a holochip if you want them to get some dosh
         {
-            Waiting.Detach(registered_account.bank_card_talk(span_warning(I18n.T("Only authorized representatives of Nanotrasen may use this card.")), force: TRUE));
+            Waiting.Detach(registered_account.bank_card_talk(span_warning(I18n.T(Tx.only_authorized_representatives_of_nanot)), force: TRUE));
             return FALSE;
         }
 
@@ -1606,7 +1607,7 @@ public partial class obj_item_card_id_advanced_debug : obj_item_card_id_advanced
         object dot = base.can_be_used_in_payment(user);
         if (!Dm.truthy(dot) || user.client?.holder == null)
         {
-            Waiting.Detach(registered_account.bank_card_talk(span_warning(I18n.T("Only authorized representatives of Nanotrasen may use this card.")), force: TRUE));
+            Waiting.Detach(registered_account.bank_card_talk(span_warning(I18n.T(Tx.only_authorized_representatives_of_nanot)), force: TRUE));
             return FALSE;
         }
 
@@ -1623,7 +1624,7 @@ public partial class obj_item_card_id_advanced_prisoner : obj_item_card_id_advan
         object dot = base.add_context(source, context, held_item, user);
         if (isidcard(held_item))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Set sentence time");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.set_sentence_time);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -1647,12 +1648,12 @@ public partial class obj_item_card_id_advanced_prisoner : obj_item_card_id_advan
         DmList id_access = our_card.GetAccess() as DmList;
         if (!Dm.@in(ACCESS_BRIG, id_access))
         {
-            balloon_alert(user, I18n.T("access denied!"));
+            balloon_alert(user, I18n.T(Tx.access_denied));
             return ITEM_INTERACT_BLOCKING;
         }
         if (!Dm.truthy(user.is_holding(this)))
         {
-            to_chat(user, span_warning(I18n.T("You must be holding the ID to continue!")));
+            to_chat(user, span_warning(I18n.T(Tx.you_must_be_holding_the_id_to)));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -1662,15 +1663,15 @@ public partial class obj_item_card_id_advanced_prisoner : obj_item_card_id_advan
             time_to_assign = Dm.initial(this, (obj_item_card_id_advanced_prisoner p) => p.time_to_assign);
             registered_name = Dm.initial(this, (obj_item_card_id_advanced_prisoner p) => p.registered_name);
             STOP_PROCESSING(SSobj, this);
-            to_chat(user, I18n.T("Resetting prisoner ID to default parameters."));
+            to_chat(user, I18n.T(Tx.resetting_prisoner_id_to_default_paramet));
             return ITEM_INTERACT_SUCCESS;
         }
 
-        object choice = await tgui_input_number(user, I18n.T("Sentence time in seconds"), I18n.T("Sentencing"));
+        object choice = await tgui_input_number(user, I18n.T(Tx.sentence_time_in_seconds), I18n.T(Tx.sentencing));
         if (choice == null || QDELETED(user) || QDELETED(this) || !Dm.truthy(await user.can_perform_action(this, FORBID_TELEKINESIS_REACH)) || !Dm.truthy(user.is_holding(this)))
             return ITEM_INTERACT_BLOCKING;
         time_to_assign = choice;
-        to_chat(user, I18n.T("You set the sentence time to [].", DisplayTimeText(Dm.num(time_to_assign) * 10)));
+        to_chat(user, I18n.T(Tx.you_set_the_sentence_time_to, DisplayTimeText(Dm.num(time_to_assign) * 10)));
         timed = TRUE;
         return ITEM_INTERACT_SUCCESS;
     }
@@ -1678,7 +1679,7 @@ public partial class obj_item_card_id_advanced_prisoner : obj_item_card_id_advan
     // tg: code/game/objects/items/cards_ids.dm:1599
     public virtual async DmTask start_timer()
     {
-        await say(I18n.T("Sentence started, welcome to the corporate rehabilitation center!"));
+        await say(I18n.T(Tx.sentence_started_welcome_to_the_corporat));
         START_PROCESSING(SSobj, this);
     }
 
@@ -1692,15 +1693,15 @@ public partial class obj_item_card_id_advanced_prisoner : obj_item_card_id_advan
         if (Dm.truthy(timed))
         {
             if (Dm.num(time_to_assign) > 0)
-                dot.Add(span_notice(I18n.T("The digital timer on the card is set to []. The timer will start once the prisoner passes through the prison gate scanners.", DisplayTimeText(Dm.num(time_to_assign) * 10))));
+                dot.Add(span_notice(I18n.T(Tx.the_digital_timer_on_the_card_is, DisplayTimeText(Dm.num(time_to_assign) * 10))));
             else if (Dm.num(time_left) <= 0)
-                dot.Add(span_notice(I18n.T("The digital timer on the card has zero seconds remaining. You leave a changed man, but a free man nonetheless.")));
+                dot.Add(span_notice(I18n.T(Tx.the_digital_timer_on_the_card_has)));
             else
-                dot.Add(span_notice(I18n.T("The digital timer on the card has [] remaining. Don't do the crime if you can't do the time.", DisplayTimeText(Dm.num(time_left) * 10))));
+                dot.Add(span_notice(I18n.T(Tx.the_digital_timer_on_the_card_has_2, DisplayTimeText(Dm.num(time_left) * 10))));
         }
 
-        dot.Add(span_notice(I18n.T("[] a security ID on the card to []set the genpop sentence time.", EXAMINE_HINT(I18n.T("Swipe")), Dm.truthy(timed) ? "re" : "")));
-        dot.Add(span_notice(I18n.T("Remember to [] the card on a genpop locker to link it.", EXAMINE_HINT(I18n.T("swipe")))));
+        dot.Add(span_notice(I18n.T(Tx.a_security_id_on_the_card_to, EXAMINE_HINT(I18n.T(Tx.swipe)), Dm.truthy(timed) ? "re" : "")));
+        dot.Add(span_notice(I18n.T(Tx.remember_to_the_card_on_a_genpop, EXAMINE_HINT(I18n.T(Tx.swipe_2)))));
         return dot;
     }
 
@@ -1712,7 +1713,7 @@ public partial class obj_item_card_id_advanced_prisoner : obj_item_card_id_advan
         time_left = Dm.num(time_left) - Dm.num(seconds_per_tick);
         if (Dm.num(time_left) <= 0)
         {
-            Waiting.Detach(say(I18n.T("Sentence time has been served. Thank you for your cooperation in our corporate rehabilitation program!")));
+            Waiting.Detach(say(I18n.T(Tx.sentence_time_has_been_served_thank_you)));
             STOP_PROCESSING(SSobj, this);
         }
         return null;
@@ -1721,7 +1722,7 @@ public partial class obj_item_card_id_advanced_prisoner : obj_item_card_id_advan
     // tg: code/game/objects/items/cards_ids.dm:1627
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        to_chat(usr, span_notice(I18n.T("You have accumulated [] out of the [] points you need for freedom.", points, goal)));
+        to_chat(usr, span_notice(I18n.T(Tx.you_have_accumulated_out_of_the_points, points, goal)));
         return null;
     }
 }
@@ -1735,7 +1736,7 @@ public partial class obj_item_card_id_advanced_plainclothes : obj_item_card_id_a
         object dot = base.add_context(source, context, held_item, user);
         if (held_item == null || (held_item == this))
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Show/Flip ID");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.show_flip_id);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -1746,21 +1747,21 @@ public partial class obj_item_card_id_advanced_plainclothes : obj_item_card_id_a
     {
         DmList dot = await base.examine(user, __extra) as DmList;
         if (Dm.truthy(trim_assignment_override))
-            dot.Add(span_smallnotice(I18n.T("it's currently under plainclothes identity.")));
+            dot.Add(span_smallnotice(I18n.T(Tx.its_currently_under_plainclothes_identit)));
         else
-            dot.Add(span_smallnotice(I18n.T("flip it to switch to the plainclothes identity.")));
+            dot.Add(span_smallnotice(I18n.T(Tx.flip_it_to_switch_to_the_plainclothes)));
         return dot;
     }
 
     // tg: code/game/objects/items/cards_ids.dm:1697
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        object popup_input = await tgui_input_list(user, I18n.T("Choose Action"), I18n.T("Two-Sided ID"), Dm.list("Show", "Flip"));
+        object popup_input = await tgui_input_list(user, I18n.T(Tx.choose_action), I18n.T(Tx.two_sided_id), Dm.list("Show", "Flip"));
         if (!Dm.truthy(popup_input) || !Dm.truthy(await after_input_check(user)))
             return TRUE;
         if (Dm.eq(popup_input, "Show"))
             return await base.attack_self(user, modifiers, __extra);
-        balloon_alert(user, I18n.T("flipped"));
+        balloon_alert(user, I18n.T(Tx.flipped));
         if (Dm.truthy(trim_assignment_override))
             SSid_access.remove_trim_override(this);
         else
@@ -1778,7 +1779,7 @@ public partial class obj_item_card_id_advanced_plainclothes : obj_item_card_id_a
             base.update_label();
             return;
         }
-        object name_string = Dm.truthy(registered_name) ? I18n.T("[]'s ID Card", registered_name) : Dm.initial(this, (obj_item_card_id_advanced_plainclothes p) => p.name);
+        object name_string = Dm.truthy(registered_name) ? I18n.T(Tx.s_id_card, registered_name) : Dm.initial(this, (obj_item_card_id_advanced_plainclothes p) => p.name);
         datum_id_trim fake = SSid_access.trim_singletons_by_path[alt_trim] as datum_id_trim;
         name = Dm.text("[] ([])", name_string, fake.assignment);
     }
@@ -1981,7 +1982,7 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
         obj_item_card_id target_card = theft_target?.resolve() as obj_item_card_id;
         if (QDELETED(target_card))
         {
-            to_chat(usr, span_notice(I18n.T("The ID card you were attempting to scan is no longer in range.")));
+            to_chat(usr, span_notice(I18n.T(Tx.the_id_card_you_were_attempting_to)));
             target_card = null;
             return TRUE;
         }
@@ -1991,7 +1992,7 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
         turf target_turf = get_turf(target_card);
         if (!Dm.truthy(await our_turf.Adjacent(target_turf)))
         {
-            to_chat(usr, span_notice(I18n.T("The ID card you were attempting to scan is no longer in range.")));
+            to_chat(usr, span_notice(I18n.T(Tx.the_id_card_you_were_attempting_to)));
             target_card = null;
             return TRUE;
         }
@@ -2009,21 +2010,21 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
 
             if (!Dm.@in(access_type, target_card.access))
             {
-                to_chat(usr, span_notice(I18n.T("ID error: ID card rejected your attempted access modification.")));
+                to_chat(usr, span_notice(I18n.T(Tx.id_error_id_card_rejected_your_attempted)));
                 LOG_ID_ACCESS_CHANGE(usr, this, Dm.text("failed to add [][]", SSid_access.get_access_desc(access_type), Dm.truthy(try_wildcard) ? Dm.text(" with wildcard []", try_wildcard) : ""));
                 return TRUE;
             }
 
             if (!Dm.truthy(can_add_wildcards(Dm.list(access_type), try_wildcard)))
             {
-                to_chat(usr, span_notice(I18n.T("ID error: ID card rejected your attempted access modification.")));
+                to_chat(usr, span_notice(I18n.T(Tx.id_error_id_card_rejected_your_attempted)));
                 LOG_ID_ACCESS_CHANGE(usr, this, Dm.text("failed to add [][]", SSid_access.get_access_desc(access_type), Dm.truthy(try_wildcard) ? Dm.text(" with wildcard []", try_wildcard) : ""));
                 return TRUE;
             }
 
             if (!Dm.truthy(add_access(Dm.list(access_type), try_wildcard)))
             {
-                to_chat(usr, span_notice(I18n.T("ID error: ID card rejected your attempted access modification.")));
+                to_chat(usr, span_notice(I18n.T(Tx.id_error_id_card_rejected_your_attempted)));
                 LOG_ID_ACCESS_CHANGE(usr, this, Dm.text("failed to add [][]", SSid_access.get_access_desc(access_type), Dm.truthy(try_wildcard) ? Dm.text(" with wildcard []", try_wildcard) : ""));
                 return TRUE;
             }
@@ -2063,7 +2064,7 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
             update_label();
             update_appearance();
             forged = FALSE;
-            to_chat(user, span_notice(I18n.T("You successfully reset the ID card.")));
+            to_chat(user, span_notice(I18n.T(Tx.you_successfully_reset_the_id_card)));
             return null;
         }
 
@@ -2110,7 +2111,7 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
         update_label();
         update_appearance();
         forged = TRUE;
-        to_chat(user, span_notice(I18n.T("You successfully forge the ID card.")));
+        to_chat(user, span_notice(I18n.T(Tx.you_successfully_forge_the_id_card)));
         user.log_message(Dm.text("forged \\the [] with name \"[]\", occupation \"[]\" and trim \"[]\".", Dm.initial(this, (atom p) => p.name), registered_name, assignment, (trim as datum_id_trim)?.assignment), LOG_GAME);
 
         if (!ishuman(user) || registered_account != null)
@@ -2121,7 +2122,7 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
         if (account != null)
         {
             set_account(account);
-            to_chat(user, span_notice(I18n.T("Your account number has been automatically assigned.")));
+            to_chat(user, span_notice(I18n.T(Tx.your_account_number_has_been_automatical)));
         }
         return null;
     }
@@ -2135,17 +2136,17 @@ public partial class obj_item_card_id_advanced_chameleon : obj_item_card_id_adva
             return dot;
         if (target is obj_item_card_id)
         {
-            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Copy access");
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T(Tx.copy_access);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (target is mob_living_carbon_human)
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Copy access");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.copy_access);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         if (target is obj_item)
         {
-            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Scan for access");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T(Tx.scan_for_access);
             return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
@@ -2200,13 +2201,13 @@ public partial class obj_item_card_cardboard : obj_item_card
     {
         if (user.mind == null)
             return;
-        object popup_input = await tgui_input_list(user, I18n.T("What To Change"), I18n.T("Cardboard ID"), Dm.list("Name", "Assignment", "Trim", "Reset"));
+        object popup_input = await tgui_input_list(user, I18n.T(Tx.what_to_change), I18n.T(Tx.cardboard_id), Dm.list("Name", "Assignment", "Trim", "Reset"));
         if (!Dm.truthy(await after_input_check(user, item, popup_input)))
             return;
         object sw__1 = popup_input;
         if (Dm.eq(sw__1, "Name"))
         {
-            object raw_input = await tgui_input_text(user, I18n.T("What name would you like to put on this card?"), I18n.T("Cardboard card name"), Dm.truthy(scribbled_name) ? scribbled_name : (ishuman(user) ? user.real_name : user.name), max_length: MAX_NAME_LEN);
+            object raw_input = await tgui_input_text(user, I18n.T(Tx.what_name_would_you_like_to_put), I18n.T(Tx.cardboard_card_name), Dm.truthy(scribbled_name) ? scribbled_name : (ishuman(user) ? user.real_name : user.name), max_length: MAX_NAME_LEN);
             object input_name = await sanitize_name(raw_input, allow_numbers: TRUE);
             if (!Dm.truthy(await after_input_check(user, item, input_name, scribbled_name)))
                 return;
@@ -2217,7 +2218,7 @@ public partial class obj_item_card_cardboard : obj_item_card
         }
         else if (Dm.eq(sw__1, "Assignment"))
         {
-            object input_assignment = await tgui_input_text(user, I18n.T("What assignment would you like to put on this card?"), I18n.T("Cardboard card job ssignment"), Dm.truthy(scribbled_assignment) ? scribbled_assignment : "Assistant", max_length: MAX_NAME_LEN);
+            object input_assignment = await tgui_input_text(user, I18n.T(Tx.what_assignment_would_you_like_to_put), I18n.T(Tx.cardboard_card_job_ssignment), Dm.truthy(scribbled_assignment) ? scribbled_assignment : "Assistant", max_length: MAX_NAME_LEN);
             if (!Dm.truthy(await after_input_check(user, item, input_assignment, scribbled_assignment)))
                 return;
             playsound(this, SFX_WRITING_PEN, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls: FALSE);
@@ -2239,7 +2240,7 @@ public partial class obj_item_card_cardboard : obj_item_card
                 }
                 sortTim(possible_trims, "/proc/" + nameof(cmp_typepaths_asc));
             }
-            object input_trim = await tgui_input_list(user, I18n.T("Select trim to apply to your card.\nNote: This will not grant any trim accesses."), I18n.T("Forge Trim"), possible_trims);
+            object input_trim = await tgui_input_list(user, I18n.T(Tx.select_trim_to_apply_to_your_card), I18n.T(Tx.forge_trim), possible_trims);
             if (!Dm.truthy(input_trim) || !Dm.truthy(await after_input_check(user, item, input_trim, scribbled_trim)))
                 return;
             playsound(this, SFX_WRITING_PEN, 50, TRUE, SHORT_RANGE_SOUND_EXTRARANGE, SOUND_FALLOFF_EXPONENT + 3, ignore_walls: FALSE);
@@ -2274,7 +2275,7 @@ public partial class obj_item_card_cardboard : obj_item_card
     {
         if (!Dm.truthy(await Adjacent(user)))
             return null;
-        user.visible_message(span_notice(I18n.T("[] shows you: [] [].", user, icon2html(this, viewers(user)), name)), span_notice(I18n.T("You show \\the [].", name)));
+        user.visible_message(span_notice(I18n.T(Tx.shows_you_2, user, icon2html(this, viewers(user)), name)), span_notice(I18n.T(Tx.you_show_2, name)));
         add_fingerprint(user);
         return null;
     }
@@ -2288,7 +2289,7 @@ public partial class obj_item_card_cardboard : obj_item_card
             name = Dm.initial(typeof(obj_item_card_cardboard), (obj_item_card_cardboard c) => c.name);
             return dot;
         }
-        name = I18n.T("[]'s ID Card ([])", scribbled_name, scribbled_assignment);
+        name = I18n.T(Tx.s_id_card_2, scribbled_name, scribbled_assignment);
         return dot;
     }
 
@@ -2338,7 +2339,7 @@ public partial class obj_item_card_cardboard : obj_item_card
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         DmList dot = await base.examine(user, __extra) as DmList;
-        Dm.append(ref dot, span_notice(I18n.T("You could use a pen or crayon to forge a name, assignment or trim.")));
+        Dm.append(ref dot, span_notice(I18n.T(Tx.you_could_use_a_pen_or_crayon)));
         return dot;
     }
 
@@ -2375,7 +2376,7 @@ public partial class obj_item_card : obj_item
     // tg: code/game/objects/items/cards_ids.dm:38
     public override DmTask<object> suicide_act(mob_living user = null)
     {
-        user.visible_message(span_suicide(I18n.T("[] begins to swipe [] neck with \\the []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        user.visible_message(span_suicide(I18n.T(Tx.begins_to_swipe_neck_with_it_looks, user, user.p_their(), this, user.p_theyre())));
         return DmTask<object>.FromResult(BRUTELOSS);
     }
 }
@@ -2426,14 +2427,14 @@ public partial class obj_item_card_id : obj_item_card
 
         if (!Dm.truthy(trim))
         {
-            balloon_alert(user, I18n.T("card has no trim!"));
+            balloon_alert(user, I18n.T(Tx.card_has_no_trim));
             return null;
         }
 
         datum_id_trim id_trim = trim as datum_id_trim;
         if (!Dm.truthy(length(id_trim.honorifics)))
         {
-            balloon_alert(user, I18n.T("card has no honorific to use!"));
+            balloon_alert(user, I18n.T(Tx.card_has_no_honorific_to_use));
             return null;
         }
 
@@ -2451,7 +2452,7 @@ public partial class obj_item_card_id : obj_item_card
                 Dm.append(ref choices, i);
         }
 
-        object chosen_position = await tgui_input_list(user, I18n.T("What position do you want your honorific in?"), I18n.T("Flair!"), choices);
+        object chosen_position = await tgui_input_list(user, I18n.T(Tx.what_position_do_you_want_your_honorific), I18n.T(Tx.flair), choices);
         if (Dm.truthy(user.incapacitated) || !Dm.truthy(in_contents_of(user)))
             return null;
         object honorific_position_to_use = readable_names[chosen_position];
@@ -2460,10 +2461,10 @@ public partial class obj_item_card_id : obj_item_card
         honorific_title = null; //We reset this regardless so that we don't stack titles on accident.
 
         if (Dm.truthy(Dm.bitand(honorific_position_to_use, HONORIFIC_POSITION_NONE)))
-            balloon_alert(user, I18n.T("honorific disabled"));
+            balloon_alert(user, I18n.T(Tx.honorific_disabled));
         else
         {
-            object new_honorific = await tgui_input_list(user, I18n.T("What honorific do you want to use?"), I18n.T("Flair!!!"), id_trim.honorifics);
+            object new_honorific = await tgui_input_list(user, I18n.T(Tx.what_honorific_do_you_want_to_use), I18n.T(Tx.flair_2), id_trim.honorifics);
             if (!Dm.truthy(new_honorific) || Dm.truthy(user.incapacitated) || !Dm.truthy(in_contents_of(user)))
                 return null;
             chosen_honorific = new_honorific;
@@ -2471,19 +2472,19 @@ public partial class obj_item_card_id : obj_item_card
             {
                 case HONORIFIC_POSITION_FIRST:
                     honorific_position = HONORIFIC_POSITION_FIRST;
-                    balloon_alert(user, I18n.T("honorific set: display first name"));
+                    balloon_alert(user, I18n.T(Tx.honorific_set_display_first_name));
                     break;
                 case HONORIFIC_POSITION_LAST:
                     honorific_position = HONORIFIC_POSITION_LAST;
-                    balloon_alert(user, I18n.T("honorific set: display last name"));
+                    balloon_alert(user, I18n.T(Tx.honorific_set_display_last_name));
                     break;
                 case HONORIFIC_POSITION_FIRST_FULL:
                     honorific_position = HONORIFIC_POSITION_FIRST_FULL;
-                    balloon_alert(user, I18n.T("honorific set: start of full name"));
+                    balloon_alert(user, I18n.T(Tx.honorific_set_start_of_full_name));
                     break;
                 case HONORIFIC_POSITION_LAST_FULL:
                     honorific_position = HONORIFIC_POSITION_LAST_FULL;
-                    balloon_alert(user, I18n.T("honorific set: end of full name"));
+                    balloon_alert(user, I18n.T(Tx.honorific_set_end_of_full_name));
                     break;
             }
         }

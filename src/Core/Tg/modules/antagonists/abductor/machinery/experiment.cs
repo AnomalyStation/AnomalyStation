@@ -6,6 +6,7 @@ using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
+using Tx = Anomaly.Core.Tg.Texts.modules_antagonists_abductor_machinery_experiment;
 
 namespace Anomaly.Core.Tg;
 
@@ -67,7 +68,7 @@ public partial class obj_machinery_abductor_experiment : obj_machinery_abductor
         if (Dm.num(message_cooldown) <= world.time)
         {
             message_cooldown = world.time + 50;
-            to_chat(user, span_warning(I18n.T("[]'s door won't budge!", this)));
+            to_chat(user, span_warning(I18n.T(Tx.s_door_wont_budge, this)));
         }
         return null;
     }
@@ -76,15 +77,15 @@ public partial class obj_machinery_abductor_experiment : obj_machinery_abductor
     public override async DmTask<object> container_resist_act(mob_living user = null, params object[] __extra)
     {
         user.change_next_special_move(CLICK_CD_BREAKOUT);
-        user.visible_message(span_notice(I18n.T("You see [] kicking against the door of []!", user, this)),
-            span_notice(I18n.T("You lean on the back of [] and start pushing the door open... (this will take about [].)", this, DisplayTimeText(breakout_time))),
-            span_hear(I18n.T("You hear a metallic creaking from [].", this)));
+        user.visible_message(span_notice(I18n.T(Tx.you_see_kicking_against_the_door_of, user, this)),
+            span_notice(I18n.T(Tx.you_lean_on_the_back_of_and, this, DisplayTimeText(breakout_time))),
+            span_hear(I18n.T(Tx.you_hear_a_metallic_creaking_from, this)));
         if (Dm.truthy(await do_after(user, breakout_time, target: this)))
         {
             if (user == null || IS_UNCONSCIOUS_OR_CRIT(user) || user.loc != this || Dm.truthy(state_open))
                 return null;
-            user.visible_message(span_warning(I18n.T("[] successfully broke out of []!", user, this)),
-                span_notice(I18n.T("You successfully break out of []!", this)));
+            user.visible_message(span_warning(I18n.T(Tx.successfully_broke_out_of, user, this)),
+                span_notice(I18n.T(Tx.you_successfully_break_out_of, this)));
             await open_machine();
         }
         return null;
@@ -196,7 +197,7 @@ public partial class obj_machinery_abductor_experiment : obj_machinery_abductor
             return "Specimen already in database.";
         if (Dm.num(occupant.stat) == DEAD)
         {
-            await say(I18n.T("Specimen deceased - please provide fresh sample."));
+            await say(I18n.T(Tx.specimen_deceased_please_provide_fresh_s));
             return "Specimen deceased.";
         }
         obj_item_organ_heart_gland GlandTest = null;
@@ -207,7 +208,7 @@ public partial class obj_machinery_abductor_experiment : obj_machinery_abductor
         }
         if (GlandTest == null)
         {
-            await say(I18n.T("Experimental dissection not detected!"));
+            await say(I18n.T(Tx.experimental_dissection_not_detected));
             return "No glands detected!";
         }
         if (occupant.mind != null && occupant.ckey != null)
@@ -215,18 +216,18 @@ public partial class obj_machinery_abductor_experiment : obj_machinery_abductor
             abductee_minds ??= Dm.list();
             Dm.append(ref history, occupant);
             Dm.append(ref abductee_minds, occupant.mind);
-            await say(I18n.T("Processing specimen..."));
+            await say(I18n.T(Tx.processing_specimen));
             await Dm.sleep(5);
             switch ((int)Dm.num(text2num(type_)))
             {
                 case 1:
-                    to_chat(occupant, span_warning(I18n.T("You feel violated.")));
+                    to_chat(occupant, span_warning(I18n.T(Tx.you_feel_violated)));
                     break;
                 case 2:
-                    to_chat(occupant, span_warning(I18n.T("You feel yourself being sliced apart and put back together.")));
+                    to_chat(occupant, span_warning(I18n.T(Tx.you_feel_yourself_being_sliced_apart_and)));
                     break;
                 case 3:
-                    to_chat(occupant, span_warning(I18n.T("You feel intensely watched.")));
+                    to_chat(occupant, span_warning(I18n.T(Tx.you_feel_intensely_watched)));
                     break;
             }
             await Dm.sleep(5);
@@ -257,7 +258,7 @@ public partial class obj_machinery_abductor_experiment : obj_machinery_abductor
         }
         else
         {
-            await say(I18n.T("Brain activity nonexistent - disposing sample..."));
+            await say(I18n.T(Tx.brain_activity_nonexistent_disposing_sam));
             await open_machine();
             await send_back(occupant);
             return "Specimen braindead - disposed.";
